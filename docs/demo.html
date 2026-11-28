@@ -5624,6 +5624,7 @@ html.dynx[data-theme=dynamic] #rd .rf-next[hz-cgoj3z]::after{content:"";position
 .we:not(.we-day) .we-sp{--wb:#10151d;--wi:#e2ddd2;--wm:#99a0ad;--wl:#2a3344;background:var(--wb);color:var(--wi)}
 /* the cover spread is ONE picture across both pages: the rule down the middle that separates two pages has nothing to separate there (David, 28 Nov) */
 .we-pg.we-cs2:nth-child(even){border-left:0}
+.we-nd .we-sd{display:none}
 .we-cv .we-cls{flex-shrink:0}
 /* on the framed cover the lead story follows the cover lines: it keeps its own air above it, and the page number, which landed on the frame's rule, is not printed on a cover */
 .we-fr .we-cls+.we-lead{margin-top:4cqw}.we-fr>.we-fo{display:none}
@@ -14042,7 +14043,7 @@ async function diagInfo(){
  const bad=S.feeds.filter(f=>state[f.id]==='err').map(f=>(FLG[f.id]||[]).slice(0,4).join('; ').replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b/gi,'(site)')).slice(0,8);/* a24: no site names here; they go only with "Include the addresses of my sites" (privacy page) */
  let nat='web';try{const p=CyN();if(p){const i=await p.info();nat='native '+i.versionName+' ('+i.versionCode+')'}}catch(e){}
  return ['CyPress diagnostics','app '+APP_VERSION+' · '+nat+' · '+(/cypress-preview/.test(location.href)?'preview':'production'),'ai '+(AIST||'unchecked')+(AIWHY?' ('+AIWHY.slice(0,120)+')':''),
-   'edition '+(function(){try{const d=WE&&WE.d;if(!d)return 'not loaded yet';let n=0,first='';for(const e of d.editions||[])for(const s of e.sections||[])for(const t of s.stories||[])if(t.art){n++;if(!first)first=weArtUrl(t.art.url)}return (d.date||'?')+' rev '+(d.rev||'none')+' · '+n+' drawing'+(n===1?'':'s')+' · reads '+(WEU||'(not settled)')+(first?' · first drawing '+first:'')}catch(e){return 'could not read: '+e.message}})(),'screen '+innerWidth+'x'+innerHeight+' @'+devicePixelRatio,'ua '+navigator.userAgent.slice(0,140),'theme '+(S.theme||'auto')+' · light/dark '+(S.sch||'theme')+' · cover '+(S.cvs||'clean')+' · view '+(S.view||'tiles')+(S.setall?' · all settings':'')+' · showing '+document.documentElement.dataset.theme+(S.fth&&Object.keys(S.fth).length?' · folder themes '+Object.values(S.fth).join('/'):'')+(isOn('gtop')?' · green bar':''),'feeds '+S.feeds.length+' · failing '+bad.length+' · saved '+S.saved.length,'last refresh '+(S.lastLoad?new Date(S.lastLoad).toISOString():'never'),'online '+navigator.onLine+(S.offline?' · offline mode':''),bad.length?'failing: '+bad.join(' | '):'',FTR.length?'failed requests: '+FTR.slice(-12).map(x=>x[1]).join(' | '):'',CRUMB.length?'recent taps: '+CRUMB.slice(-20).join(' > '):'',ELOG.length?'recent errors:\n'+ELOG.slice(-40).map(x=>new Date(x.t).toISOString().slice(11,19)+' '+x.g.replace(/^feed .*/,'feed')+': '+x.m+(x.w?' @'+x.w:'')).join('\n'):''].filter(Boolean).join('\n')}
+   'edition '+(function(){try{const d=WE&&WE.d;if(!d)return 'not loaded yet';let n=0,first='';for(const e of d.editions||[])for(const s of e.sections||[])for(const t of s.stories||[])if(t.art){n++;if(!first)first=weArtUrl(t.art.url)}return (d.date||'?')+' rev '+(d.rev||'none')+' · '+n+' drawing'+(n===1?'':'s')+' · reads '+(WEU||'(not settled)')+(first?' · first drawing '+first:'')}catch(e){return 'could not read: '+e.message}})(),/* THE MAGAZINE REPORTS ITS OWN PAGES (28 Nov 2026). Every page is fitted on the phone; a page that still does not fit after every step, or whose number had to be hidden, is named here, with the size Android is really drawing text at - the one fact every layout bug of that day turned on and none of David's reports could show. Nothing is sent anywhere: it is one more line in the report he chooses to copy. */'magazine pages '+(function(){try{const b=(typeof WE!=='undefined'&&WE.bad)||{},k=Object.keys(b);const d=document.createElement('div');d.style.cssText='position:absolute;visibility:hidden;font:100px/1 serif';d.textContent='M';document.body.appendChild(d);const z=Math.round(d.getBoundingClientRect().height);d.remove();return(k.length?k.length+' with a fault: '+k.slice(0,8).map(x=>x+' ('+b[x]+')').join('; '):'every page fits')+' · text drawn at '+z+'%'}catch(e){return 'could not read: '+e.message}})(),'screen '+innerWidth+'x'+innerHeight+' @'+devicePixelRatio,'ua '+navigator.userAgent.slice(0,140),'theme '+(S.theme||'auto')+' · light/dark '+(S.sch||'theme')+' · cover '+(S.cvs||'clean')+' · view '+(S.view||'tiles')+(S.setall?' · all settings':'')+' · showing '+document.documentElement.dataset.theme+(S.fth&&Object.keys(S.fth).length?' · folder themes '+Object.values(S.fth).join('/'):'')+(isOn('gtop')?' · green bar':''),'feeds '+S.feeds.length+' · failing '+bad.length+' · saved '+S.saved.length,'last refresh '+(S.lastLoad?new Date(S.lastLoad).toISOString():'never'),'online '+navigator.onLine+(S.offline?' · offline mode':''),bad.length?'failing: '+bad.join(' | '):'',FTR.length?'failed requests: '+FTR.slice(-12).map(x=>x[1]).join(' | '):'',CRUMB.length?'recent taps: '+CRUMB.slice(-20).join(' > '):'',ELOG.length?'recent errors:\n'+ELOG.slice(-40).map(x=>new Date(x.t).toISOString().slice(11,19)+' '+x.g.replace(/^feed .*/,'feed')+': '+x.m+(x.w?' @'+x.w:'')).join('\n'):''].filter(Boolean).join('\n')}
 $('#diagb').onclick=async()=>{const t=await diagInfo()+mzSum();
  try{await navigator.clipboard.writeText(t);toast('Diagnostics copied')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();try{document.execCommand('copy');toast('Diagnostics copied')}catch(_){toast('Couldn’t copy')}ta.remove()}
 };
@@ -15317,7 +15318,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.11.28j';const APP_LABEL='1.425';
-const CHANGES=["Fixed: The World Edition stayed in its night colors after the rest of the app had gone back to day.","If an issue arrives without a cover picture, the cover now finds a photograph elsewhere in the issue and leads with that story.","On a folding phone the cover spread no longer has a line down the middle of its photograph."];
+const CHANGES=["Fixed: The World Edition stayed in its night colors after the rest of the app had gone back to day.","If an issue arrives without a cover picture, the cover now finds a photograph elsewhere in the issue and leads with that story.","On a folding phone the cover spread no longer has a line down the middle of its photograph.","With larger text, headline words are no longer split in two, list pages no longer lose their last story, and the \"Next story\" line at the end of a story is no longer cut off."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17199,6 +17200,15 @@ function weFolio(){const sc=document.querySelector('.we-sc');if(!sc)return;let n
    and wrong at any other: the credit grew, wrapped, and sat on the outlet line; the number sat on the credit.
    weFoot gives the credit room above the number and the text room above the credit, from their real sizes;
    weNum hides a page number rather than let it sit on a line of text. tests: TEXTZOOM=1.15 (scripts/edition/app.js). */
+/* A HEADLINE WORD IS NEVER BROKEN IN TWO (the grid, 28 Nov 2026: 'spokesperson', 'Championship' and 'Hunchback,'
+   split mid-word at 130% text and on a 320-wide screen). Headlines wrap anywhere rather than run off the page,
+   which is right as a last resort and wrong as a habit. weWide says how much of its line a headline's longest
+   word would take; over 1 the headline steps down just far enough for the word to sit whole. */
+function weWide(h){const w=(h.textContent.match(/\S+/g)||[]).sort((a,b)=>b.length-a.length)[0];if(!w||w.length<8)return 0;
+ const s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';s.textContent=w;h.appendChild(s);
+ const r=s.offsetWidth/((h.clientWidth||h.parentNode.clientWidth)||1);s.remove();return r}
+function weWords(pg){for(const h of pg.querySelectorAll('h3,.we-sh,.we-th')){h.style.removeProperty('font-size');const r=weWide(h);
+ if(r>1)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)/r*.98).toFixed(2)+'px'}}
 function weFoot(pg,b){const fo=pg.querySelector('.we-fo'),fc=b.querySelector(':scope>.we-fg>figcaption');
  if(!fc||getComputedStyle(fc).position!=='absolute')return;
  if(fo)fc.style.paddingBottom=Math.ceil(pg.getBoundingClientRect().bottom-fo.getBoundingClientRect().top+8)+'px';
@@ -17208,7 +17218,7 @@ function weNum(pg,b){const fo=pg.querySelector('.we-fo');if(!fo)return;fo.style.
  const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),r=document.createRange();let n;
  while((n=w.nextNode())){if(!n.nodeValue.trim()||fo.contains(n))continue;r.selectNodeContents(n);
   for(const q of r.getClientRects())if(q.bottom>f.top+1&&q.top<f.bottom-1&&q.right>f.left+f.width/2-18&&q.left<f.left+f.width/2+18){fo.style.visibility='hidden';return}}}
-function weFitPg(pg){if(!pg)return;const b=pg.querySelector('.we-in');if(!b)return;pg.style.removeProperty('--wz');weFoot(pg,b);
+function weFitPg(pg){if(!pg)return;const b=pg.querySelector('.we-in');if(!b)return;pg.style.removeProperty('--wz');weWords(pg);weFoot(pg,b);
  /* a column of text can slide down into the room kept for the credit without the page ever reporting an overflow (found at 320 wide, 28 Nov), so on a full-picture page the test is the real one: does the text end above the credit */
  const fc0=b.querySelector(':scope>.we-fg>figcaption'),ar0=fc0&&getComputedStyle(fc0).position==='absolute'&&b.querySelector(':scope>article'),ov=()=>b.scrollHeight>b.clientHeight+1||(ar0&&ar0.getBoundingClientRect().bottom>fc0.getBoundingClientRect().top+1);
  /* MEASURE INSIDE THE ZOOM, NEVER ACROSS IT: --wz is a `zoom` on .we-in, and a zoomed element reports its own
@@ -17229,7 +17239,15 @@ function weFitPg(pg){if(!pg)return;const b=pg.querySelector('.we-in');if(!b)retu
     rungs at most and then lets the list scroll, which is the one place in the magazine where that is
     understood, because a reader can SEE a row continuing past the foot. */
  const toc=pg.classList.contains('we-toc');
- for(const z of (toc?[1,.95,.9]:[1,.95,.9,.85,.8,.75,.7,.64,.58])){pg.style.setProperty('--wz',z);if(!ov())break}
+ /* A SUMMARY LINE GIVES WAY BEFORE THE TYPE DOES (the grid, 28 Nov 2026). Every story now carries a summary, and
+    on a list page with long ones the whole page was stepped down to 58% and STILL lost its last story off the
+    foot. A page first tries to fit a little smaller; if it cannot, it drops its summary lines and starts
+    again at full size, and only then goes on down the ladder. */
+ {const L=toc?[1,.95,.9]:[1,.95,.9,.85,.8,.75,.7,.64,.58],run=l=>{for(const z of l){pg.style.setProperty('--wz',z);if(!ov())return 1}return 0};
+  pg.classList.remove('we-nd');
+  if(toc)run(L);else if(!run(L.slice(0,4))){if(pg.querySelector('.we-sd')){pg.classList.add('we-nd');run(L)}else run(L.slice(4))}
+  /* what could not be made to fit is written down, by the page's own name (see 'magazine pages' in the diagnostics) */
+  {const k=(pg.getAttribute('aria-label')||'a page').slice(0,30);WE.bad=WE.bad||{};if(!toc&&ov())WE.bad[k]='too full at the smallest size';else delete WE.bad[k]}}
  if(toc)weTocMore(pg);else weNum(pg,b)}
 /* the fade at the foot of the contents is on only while there is more below it: a fade over the last row
    would say there is more when there is not. */
@@ -17546,7 +17564,13 @@ let said=!!q,who='';
    /* issue 49: a full last page used to lose its end mark altogether. Every story ends with one: when even the bare mark
       does not fit, the story's last block goes over the page with it, so the mark never sits alone on an empty page. */
    if(lb.scrollHeight>lb.clientHeight+1){fin.remove();const tail=lb.lastElementChild,pg2=wePage(a,false,!two);pg2.className=last.className;{const z=last.style.getPropertyValue('--wsz');if(z)pg2.style.setProperty('--wsz',z)}sc.insertBefore(pg2,last.nextSibling);pages.push(pg2);
-    const b2=pg2.querySelector('.we-bd');if(tail&&lb.children.length>1)b2.append(tail);if(u)fin.append(u);b2.append(fin)}}}
+    const b2=pg2.querySelector('.we-bd');if(tail&&lb.children.length>1)b2.append(tail);if(u)fin.append(u);b2.append(fin)}}
+  /* ASKED AGAIN ONCE THE PAGE HAS SETTLED (the grid, 28 Nov 2026: at 130% text on the fold the 'Next story'
+     headline was cut off at the foot of the last page). The question above is asked the instant the block is
+     added; the headline face arriving a moment later made it a line taller, and nothing asked again. The link
+     to the next story is the one thing here a reader can do without - the page turn does the same job. */
+  if(two){const again=()=>{const b=fin.parentNode;if(b&&b.isConnected&&b.scrollHeight>b.clientHeight+1){const u=fin.querySelector('.we-nu');if(u)u.remove()}};
+   setTimeout(again,350);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(again,60))}}
  if(pages.length){const lm=pages[pages.length-1].querySelector('.we-more');if(lm)lm.hidden=true}
  if(out.length<=3&&!out.some(x=>x.tagName==='P'&&!x.className&&x.textContent.length>120))pages[0].classList.add('we-note');/* nothing but an opening and a note: it sits in the middle of the leaf, not at the top */
  wePad(sc,sc.clientWidth>=600);weFolio();
@@ -17569,12 +17593,12 @@ function weRdClose(fromPop){if(WE.resettle)setTimeout(()=>{WE.resettle=0;weSettl
  const opn=WE.opn&&WE.opn.isConnected?WE.opn:bk;WE.opn=null;
  if(WE.snap)WE.snap();if(WE.lab)WE.lab();if(opn)try{opn.focus({preventScroll:true})}catch(e){}}
 function weFit(){const cv=document.querySelector('.we-cv'),h=cv&&cv.querySelector('.we-h');if(!h||!cv.clientHeight)return;cv.classList.remove('we-ns','we-tall');
- if(cv.classList.contains('we-cs')){/* the cover spread: the headline has half the screen's width and the room under the picture */const ci=cv.querySelector('.we-ci');for(const z of [12,11,10,9,8.2,7.4,6.6,5.8]){h.style.fontSize=z+'cqw';if(ci.scrollHeight<=cv.clientHeight+1)break}/* the right-hand page: on a short screen, or with the phone's text turned up, three cover lines do not fit under the picture - the last was cut by the page number and 'Swipe to open' fell off the page. A cover line that does not fit is not printed. */const c2=document.querySelector('.we-cv.we-cs2'),s2=c2&&c2.querySelector('.we-sw'),l2=c2&&c2.querySelector('.we-cls');if(s2&&l2)while(l2.children.length>1&&s2.getBoundingClientRect().bottom>c2.getBoundingClientRect().bottom-c2.clientWidth*.07)l2.lastElementChild.remove();return}/* the publisher's headline is never cut: it steps down in size until it fits, then the shape goes, then the cover grows */
- const Z=cv.classList.contains('we-on')?[8.4,7.6,6.8,6,5.4]:[11,10,9,8,7,6],ci=cv.firstElementChild,sw=cv.querySelector('.we-sw'),over=()=>ci.scrollHeight>cv.clientHeight+1||(sw&&sw.getBoundingClientRect().bottom>cv.getBoundingClientRect().bottom-cv.clientWidth*.05);/* the last line on the cover stays clear of the frame and the page number: a flex column lets it slide into the padding without ever reporting an overflow */
+ if(cv.classList.contains('we-cs')){/* the cover spread: the headline has half the screen's width and the room under the picture */const ci=cv.querySelector('.we-ci');for(const z of [12,11,10,9,8.2,7.4,6.6,5.8]){h.style.fontSize=z+'cqw';if(ci.scrollHeight<=cv.clientHeight+1)break}/* the right-hand page: on a short screen, or with the phone's text turned up, three cover lines do not fit under the picture - the last was cut by the page number and 'Swipe to open' fell off the page. A cover line that does not fit is not printed. */const c2=document.querySelector('.we-cv.we-cs2'),s2=c2&&c2.querySelector('.we-sw'),l2=c2&&c2.querySelector('.we-cls');if(s2){const o2=()=>s2.getBoundingClientRect().bottom>c2.getBoundingClientRect().bottom-c2.clientWidth*.07;while(l2&&l2.children.length&&o2())l2.lastElementChild.remove();const dk=c2.querySelector('.we-cdk');if(dk&&o2())dk.remove()}return}/* the publisher's headline is never cut: it steps down in size until it fits, then the shape goes, then the cover grows */
+ const Z=cv.classList.contains('we-on')?[8.4,7.6,6.8,6,5.4]:[11,10,9,8,7,6],ci=cv.firstElementChild,sw=cv.querySelector('.we-sw'),over=()=>ci.scrollHeight>cv.clientHeight+1||weWide(h)>1||(sw&&sw.getBoundingClientRect().bottom>cv.getBoundingClientRect().bottom-cv.clientWidth*.05);/* the last line on the cover stays clear of the frame and the page number: a flex column lets it slide into the padding without ever reporting an overflow */
  for(const z of Z){h.style.fontSize=z+'cqw';if(!over())return}
  /* then a cover line goes before the cover's shape does: two lines that fit beat three that push 'Swipe to open' onto the frame */
- {const cl=cv.querySelector('.we-cls');while(cl&&cl.children.length>1&&over())cl.lastElementChild.remove();if(!over())return}
- cv.classList.add('we-ns');if(over())cv.classList.add('we-tall')}
+ {const cl=cv.querySelector('.we-cls');while(cl&&cl.children.length&&over())cl.lastElementChild.remove();if(!over())return}
+ cv.classList.add('we-ns');if(over())cv.classList.add('we-tall');WE.bad=WE.bad||{};if(over())WE.bad.Cover='too full, it scrolls';else delete WE.bad.Cover}
 function renderWE(){
  const g=$('#grid');$('#ttl').textContent='The World Edition';['#mr','#ref','#vw'].forEach(q=>{const b=$(q);if(b)b.hidden=true});
  if(!WE.d){cur=[];

@@ -13923,7 +13923,7 @@ async function diagInfo(){
  const bad=S.feeds.filter(f=>state[f.id]==='err').map(f=>(FLG[f.id]||[]).slice(0,4).join('; ').replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b/gi,'(site)')).slice(0,8);/* a24: no site names here; they go only with "Include the addresses of my sites" (privacy page) */
  let nat='web';try{const p=CyN();if(p){const i=await p.info();nat='native '+i.versionName+' ('+i.versionCode+')'}}catch(e){}
  return ['CyPress diagnostics','app '+APP_VERSION+' · '+nat+' · '+(/cypress-preview/.test(location.href)?'preview':'production'),'ai '+(AIST||'unchecked')+(AIWHY?' ('+AIWHY.slice(0,120)+')':''),
-   'edition '+(function(){try{const d=WE&&WE.d;if(!d)return 'not loaded yet';let n=0,first='';for(const e of d.editions||[])for(const s of e.sections||[])for(const t of s.stories||[])if(t.art){n++;if(!first)first=weArtUrl(t.art.url)}return (d.date||'?')+' rev '+(d.rev||'none')+' · '+n+' drawing'+(n===1?'':'s')+' · reads '+(WEU||'(not settled)')+(first?' · first drawing '+first:'')}catch(e){return 'could not read: '+e.message}})(),'screen '+innerWidth+'x'+innerHeight+' @'+devicePixelRatio,'ua '+navigator.userAgent.slice(0,140),'theme '+(S.theme||'auto')+' · light/dark '+(S.sch||'theme')+' · cover '+(S.cvs||'clean')+' · view '+(S.view||'tiles')+(S.setall?' · all settings':'')+' · showing '+document.documentElement.dataset.theme+(S.fth&&Object.keys(S.fth).length?' · folder themes '+Object.values(S.fth).join('/'):'')+(isOn('gtop')?' · green bar':''),'feeds '+S.feeds.length+' · failing '+bad.length+' · saved '+S.saved.length,'last refresh '+(S.lastLoad?new Date(S.lastLoad).toISOString():'never'),'online '+navigator.onLine+(S.offline?' · offline mode':''),bad.length?'failing: '+bad.join(' | '):'',FTR.length?'failed requests: '+FTR.slice(-12).map(x=>x[1]).join(' | '):'',CRUMB.length?'recent taps: '+CRUMB.slice(-20).join(' > '):'',ELOG.length?'recent errors:\n'+ELOG.slice(-40).map(x=>new Date(x.t).toISOString().slice(11,19)+' '+x.g.replace(/^feed .*/,'feed')+': '+x.m+(x.w?' @'+x.w:'')).join('\n'):''].filter(Boolean).join('\n')}
+   'edition '+(function(){try{const d=WE&&WE.d;if(!d)return 'not loaded yet';let n=0,first='';for(const e of d.editions||[])for(const s of e.sections||[])for(const t of s.stories||[])if(t.art){n++;if(!first)first=weArtUrl(t.art.url)}return (d.date||'?')+' rev '+(d.rev||'none')+' · '+n+' drawing'+(n===1?'':'s')+' · reads '+(WEU||'(not settled)')+(first?' · first drawing '+first:'')}catch(e){return 'could not read: '+e.message}})(),/* THE MAGAZINE REPORTS ITS OWN PAGES (28 Nov 2026). Every page is fitted on the phone; a page that still does not fit after every step, or whose number had to be hidden, is named here, with the size Android is really drawing text at - the one fact every layout bug of that day turned on and none of David's reports could show. Nothing is sent anywhere: it is one more line in the report he chooses to copy. */'magazine pages '+(function(){try{const b=(typeof WE!=='undefined'&&WE.bad)||{},k=Object.keys(b);const d=document.createElement('div');d.style.cssText='position:absolute;visibility:hidden;font:100px/1 serif';d.textContent='M';document.body.appendChild(d);const z=Math.round(d.getBoundingClientRect().height);d.remove();return(k.length?k.length+' with a fault: '+k.slice(0,8).map(x=>x+' ('+b[x]+')').join('; '):'every page fits')+' · text drawn at '+z+'%'}catch(e){return 'could not read: '+e.message}})(),'screen '+innerWidth+'x'+innerHeight+' @'+devicePixelRatio,'ua '+navigator.userAgent.slice(0,140),'theme '+(S.theme||'auto')+' · light/dark '+(S.sch||'theme')+' · cover '+(S.cvs||'clean')+' · view '+(S.view||'tiles')+(S.setall?' · all settings':'')+' · showing '+document.documentElement.dataset.theme+(S.fth&&Object.keys(S.fth).length?' · folder themes '+Object.values(S.fth).join('/'):'')+(isOn('gtop')?' · green bar':''),'feeds '+S.feeds.length+' · failing '+bad.length+' · saved '+S.saved.length,'last refresh '+(S.lastLoad?new Date(S.lastLoad).toISOString():'never'),'online '+navigator.onLine+(S.offline?' · offline mode':''),bad.length?'failing: '+bad.join(' | '):'',FTR.length?'failed requests: '+FTR.slice(-12).map(x=>x[1]).join(' | '):'',CRUMB.length?'recent taps: '+CRUMB.slice(-20).join(' > '):'',ELOG.length?'recent errors:\n'+ELOG.slice(-40).map(x=>new Date(x.t).toISOString().slice(11,19)+' '+x.g.replace(/^feed .*/,'feed')+': '+x.m+(x.w?' @'+x.w:'')).join('\n'):''].filter(Boolean).join('\n')}
 $('#diagb').onclick=async()=>{const t=await diagInfo()+mzSum();
  try{await navigator.clipboard.writeText(t);toast('Diagnostics copied')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();try{document.execCommand('copy');toast('Diagnostics copied')}catch(_){toast('Couldn’t copy')}ta.remove()}
 };
@@ -15198,7 +15198,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.11.28j';const APP_LABEL='1.425';
-const CHANGES=["Fixed: The World Edition stayed in its night colors after the rest of the app had gone back to day.","If an issue arrives without a cover picture, the cover now finds a photograph elsewhere in the issue and leads with that story.","On a folding phone the cover spread no longer has a line down the middle of its photograph."];
+const CHANGES=["Fixed: The World Edition stayed in its night colors after the rest of the app had gone back to day.","If an issue arrives without a cover picture, the cover now finds a photograph elsewhere in the issue and leads with that story.","On a folding phone the cover spread no longer has a line down the middle of its photograph.","With larger text, headline words are no longer split in two, list pages no longer lose their last story, and the \"Next story\" line at the end of a story is no longer cut off."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17125,7 +17125,9 @@ function weFitPg(pg){if(!pg)return;const b=pg.querySelector('.we-in');if(!b)retu
     again at full size, and only then goes on down the ladder. */
  {const L=toc?[1,.95,.9]:[1,.95,.9,.85,.8,.75,.7,.64,.58],run=l=>{for(const z of l){pg.style.setProperty('--wz',z);if(!ov())return 1}return 0};
   pg.classList.remove('we-nd');
-  if(toc)run(L);else if(!run(L.slice(0,4))){if(pg.querySelector('.we-sd')){pg.classList.add('we-nd');run(L)}else run(L.slice(4))}}
+  if(toc)run(L);else if(!run(L.slice(0,4))){if(pg.querySelector('.we-sd')){pg.classList.add('we-nd');run(L)}else run(L.slice(4))}
+  /* what could not be made to fit is written down, by the page's own name (see 'magazine pages' in the diagnostics) */
+  {const k=(pg.getAttribute('aria-label')||'a page').slice(0,30);WE.bad=WE.bad||{};if(!toc&&ov())WE.bad[k]='too full at the smallest size';else delete WE.bad[k]}}
  if(toc)weTocMore(pg);else weNum(pg,b)}
 /* the fade at the foot of the contents is on only while there is more below it: a fade over the last row
    would say there is more when there is not. */
@@ -17442,7 +17444,13 @@ let said=!!q,who='';
    /* issue 49: a full last page used to lose its end mark altogether. Every story ends with one: when even the bare mark
       does not fit, the story's last block goes over the page with it, so the mark never sits alone on an empty page. */
    if(lb.scrollHeight>lb.clientHeight+1){fin.remove();const tail=lb.lastElementChild,pg2=wePage(a,false,!two);pg2.className=last.className;{const z=last.style.getPropertyValue('--wsz');if(z)pg2.style.setProperty('--wsz',z)}sc.insertBefore(pg2,last.nextSibling);pages.push(pg2);
-    const b2=pg2.querySelector('.we-bd');if(tail&&lb.children.length>1)b2.append(tail);if(u)fin.append(u);b2.append(fin)}}}
+    const b2=pg2.querySelector('.we-bd');if(tail&&lb.children.length>1)b2.append(tail);if(u)fin.append(u);b2.append(fin)}}
+  /* ASKED AGAIN ONCE THE PAGE HAS SETTLED (the grid, 28 Nov 2026: at 130% text on the fold the 'Next story'
+     headline was cut off at the foot of the last page). The question above is asked the instant the block is
+     added; the headline face arriving a moment later made it a line taller, and nothing asked again. The link
+     to the next story is the one thing here a reader can do without - the page turn does the same job. */
+  if(two){const again=()=>{const b=fin.parentNode;if(b&&b.isConnected&&b.scrollHeight>b.clientHeight+1){const u=fin.querySelector('.we-nu');if(u)u.remove()}};
+   setTimeout(again,350);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(again,60))}}
  if(pages.length){const lm=pages[pages.length-1].querySelector('.we-more');if(lm)lm.hidden=true}
  if(out.length<=3&&!out.some(x=>x.tagName==='P'&&!x.className&&x.textContent.length>120))pages[0].classList.add('we-note');/* nothing but an opening and a note: it sits in the middle of the leaf, not at the top */
  wePad(sc,sc.clientWidth>=600);weFolio();
@@ -17470,7 +17478,7 @@ function weFit(){const cv=document.querySelector('.we-cv'),h=cv&&cv.querySelecto
  for(const z of Z){h.style.fontSize=z+'cqw';if(!over())return}
  /* then a cover line goes before the cover's shape does: two lines that fit beat three that push 'Swipe to open' onto the frame */
  {const cl=cv.querySelector('.we-cls');while(cl&&cl.children.length&&over())cl.lastElementChild.remove();if(!over())return}
- cv.classList.add('we-ns');if(over())cv.classList.add('we-tall')}
+ cv.classList.add('we-ns');if(over())cv.classList.add('we-tall');WE.bad=WE.bad||{};if(over())WE.bad.Cover='too full, it scrolls';else delete WE.bad.Cover}
 function renderWE(){
  const g=$('#grid');$('#ttl').textContent='The World Edition';['#mr','#ref','#vw'].forEach(q=>{const b=$(q);if(b)b.hidden=true});
  if(!WE.d){cur=[];

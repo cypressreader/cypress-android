@@ -2843,3 +2843,4 @@ headline lying across it. Both the grid track and the row itself now have a cont
 ## 1.425 (needs a real phone)
 - [ ] The World Edition follows the app between day and night while it is open: leave the magazine open across the scheduled switch (or change theme and come back) and the story pages change with it.
 - [ ] An issue with no cover picture shows a framed photograph from another story on its cover, with that story as the lead.
+- [ ] Diagnostics (1.425): the report has a line starting "magazine pages" that says "every page fits" or names the pages that do not, and "text drawn at NNN%" matching the phone's font-size setting (about 115% on David's phone).
