@@ -2,11 +2,11 @@
  "format": 1,
  "date": "2026-11-28",
  "issue": 4,
- "rev": "2026-11-28T11:47:33.432Z",
+ "rev": "2026-11-28T20:52:56.122Z",
  "sampled": 890,
  "method": [
   "This edition was built by counting. The feeds of 890 outlets were read, headlines about the same event were grouped, and a story is big when separate outlets report it. The cover story is the one reported by the most outlets. Nobody hand-picks it.",
-  "Every edition has the same sections in the same order: Home, World, Business, Science & Health, Tech, Culture, Review, Explainer, Sport, Food, Obituary, Long read, Back page. Each has a fixed number of places and a rule for what belongs in it. A section runs short on a quiet day, and its places may then go to a section with more to say. No outlet is printed more than twice in an edition.",
+  "Every edition has the same sections in the same order: Home, World, Business, Science & Health, Tech, Culture, Review, Sport, Food, From the archive, Obituary, Long read, Back page. Each has a fixed number of places and a rule for what belongs in it. A section runs short on a quiet day, and its places may then go to a section with more to say. No outlet is printed more than twice in an edition.",
   "Every story was opened and read before it was printed. A story that could not be read, that is behind a paywall or a sign-in, or that has fewer than three paragraphs or 120 words was dropped and its place left empty rather than filled with a hollow page.",
   "Every headline is the publisher’s own and opens the publisher’s story; only a label or the outlet’s name hung on the end is taken off. A summary line is the publisher’s own from its feed. A photograph is the publisher’s, and each one is looked at before it is printed. Three things are made by a machine and each is labelled where it appears: the short note on the Obituary page saying who the person was, put together from that publisher’s obituary and Wikipedia’s summary; a drawing on a page with no photograph; and a figure or a line from the story set large, which is checked word for word against the story.",
   "One link per story, to an outlet that lets you read it. The app never goes past a paywall or meter and never keeps a publisher’s story on a server.",
@@ -22,53 +22,45 @@
    "fallback": true,
    "cover": {
     "lead": [
-     1,
+     5,
      0
     ],
     "mood": "ordinary",
     "shape": "arc",
     "accent": null,
-    "photo": null,
+    "photo": {
+     "url": "https://www.billboard.com/wp-content/uploads/2026/11/P108F1O2-e1793697084142.jpg?w=1024",
+     "credit": "Billboard",
+     "w": 1024,
+     "h": 682,
+     "clear": [
+      "logo",
+      "text",
+      "child",
+      "body",
+      "grief",
+      "mugshot"
+     ],
+     "by": "Claude, looked at each one"
+    },
     "logo": "ghost",
-    "photoNote": "No photograph on the cover: no story close enough to lead had one big enough that had been looked at."
+    "photoNote": "No story near the top of the day had a photograph that could be printed. The cover carries the best one in the issue, from a story reported by 2 newsrooms.",
+    "frame": true
    },
    "sections": [
     {
      "name": "Home",
      "stories": [
       {
-       "t": "Nebraska Sen. Deb Fischer’s husband died by suicide, spokesperson says",
-       "o": "NBC News",
-       "l": "https://www.nbcnews.com/news/us-news/nebraska-sen-deb-fischers-husband-died-suicide-spokesperson-says-rcna611591",
-       "n": 6,
-       "dek": "The husband of Sen. Deb Fischer, R-Neb., died by suicide, her office announced. Bruce Fischer made headlines for refusing to shake the hand of Kamala Harris in 2025."
-      },
-      {
-       "t": "US military says it disabled another ship that tried to breach naval blockade on Iranian ports",
-       "o": "Toronto Star",
-       "l": "https://www.thestar.com/news/world/united-states/us-military-says-it-disabled-another-ship-that-tried-to-breach-naval-blockade-on-iranian-ports/article_5ab4bb37-13a6-5f0d-a535-c35bbe0e68f3.html",
-       "n": 4,
-       "dek": "A military aircraft fired \"precision munitions\" at the stern of the Palau-flagged M/V Pacific Archer on Thursday, and the \"ship's propulsion was ultimately disabled…"
-      },
-      {
-       "t": "Explosion at a school in eastern Afghanistan kills 7, wounds more than 90",
-       "o": "NPR",
-       "l": "https://www.npr.org/2026/11/28/nx-s1-6056284/explosion-school-eastern-afghanistan",
-       "n": 3,
-       "dek": "Local officials said the blast appeared to have originated in a neighboring depot for mining explosives. (Image credit: AP Photo)"
-      },
-      {
-       "t": "Norwegian budget airline Norse Atlantic files for bankruptcy after halting flights",
-       "o": "Toronto Star",
-       "l": "https://www.thestar.com/news/world/europe/norwegian-budget-airline-norse-atlantic-files-for-bankruptcy-after-halting-flights/article_d1f72ff5-ff9a-5a33-8657-2a02b81056b4.html",
-       "n": 3
-      },
-      {
-       "t": "Texas attorney general-elect refuses to defend Ten Commandments classroom law",
-       "o": "Fox News",
-       "l": "https://www.foxnews.com/politics/texas-attorney-general-elect-refuses-defend-ten-commandments-classroom-law",
+       "t": "USC marching band benched for UCLA game after vandalism prank",
+       "o": "CNN",
+       "l": "https://www.cnn.com/2026/11/28/sport/usc-marching-band-vandalism-ucla",
        "n": 2,
-       "dek": "Texas Attorney General-elect Nathan Johnson said this week that he won't defend a law requiring public schools across the state to display the Ten Commandments as the U.S"
+       "plate": {
+        "kind": "number",
+        "big": "350",
+        "sub": "marching band members"
+       }
       },
       {
        "t": "U.S. Air Force cloud platform breached by hackers, report says",
@@ -76,6 +68,12 @@
        "l": "https://www.cbsnews.com/news/u-s-air-force-cloud-platform-breached-by-hackers/",
        "n": 2,
        "dek": "The alleged incident follows a series of breaches and outages that have been reported at federal agencies this month."
+      },
+      {
+       "t": "FCC confirms NBC will pull ad criticizing US aid to Israel after backlash",
+       "o": "The Hill Politics",
+       "l": "https://thehill.com/homenews/media/6246229-nbc-fcc-pulls-gaza-ad/",
+       "why": "The only outlet checked that carried it"
       }
      ]
     },
@@ -83,18 +81,32 @@
      "name": "World",
      "stories": [
       {
+       "t": "Indian police disperse protest outside Meta offices with water cannon",
+       "o": "Tribune",
+       "l": "https://tribune.com.pk/story/2642837/indian-police-disperse-protest-outside-meta-offices-with-water-cannon",
+       "n": 3,
+       "photo": {
+        "url": "https://i.tribune.com.pk/media/images/meta1795878900-0/meta1795878900-0-640x480.webp",
+        "credit": "Tribune",
+        "w": 640,
+        "h": 480,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one"
+       }
+      },
+      {
        "t": "Canada's top court largely upholds Quebec ban on religious symbols for public servants",
        "o": "BBC World",
        "l": "https://www.bbc.co.uk/news/articles/cq3dgpy9lem3o",
-       "n": 9,
+       "n": 5,
        "dek": "The law faced legal challenges from a range of groups, including female Muslim, Sikh and Catholic teachers, who argued it violated their fundamental rights."
-      },
-      {
-       "t": "OpenAI countersues Apple for allegedly stealing trade secrets",
-       "o": "The Guardian World",
-       "l": "https://www.theguardian.com/technology/2026/nov/27/openai-countersues-apple-trade-secrets",
-       "n": 8,
-       "dek": "Lawsuit also alleging pressure on hardware suppliers comes after Apple sued OpenAI for allegedly poaching employees OpenAI sued Apple on Friday, accusing the company…"
       },
       {
        "t": "Russian military flotilla bound for Libya turns around after sinking of warship",
@@ -104,269 +116,32 @@
        "dek": "A Ukrainian military intelligence official and a Middle East security official confirmed that the flotilla had turned from heading to Libya."
       },
       {
-       "t": "Uganda begins Africa's first mRNA Ebola vaccine trial",
-       "o": "Euronews",
-       "l": "https://www.euronews.com/2026/11/27/uganda-begins-africas-first-mrna-ebola-vaccine-trial",
-       "n": 3,
-       "dek": "An experimental mRNA vaccine developed by Moderna is being tested on 224 volunteers in Uganda as health authorities seek to combat a deadly Ebola outbreak that has…"
-      },
-      {
-       "t": "Kenyan starvation cult leader guilty of manslaughter for 123 deaths in latest conviction",
-       "o": "Straits Times",
-       "l": "https://www.straitstimes.com/world/kenyan-starvation-cult-leader-guilty-of-manslaughter-for-123-deaths-in-latest-conviction",
-       "n": 3
-      },
-      {
-       "t": "Taiwan awaits local election results as China watches",
-       "o": "Toronto Star",
-       "l": "https://www.thestar.com/news/world/asia/taiwan-holds-elections-to-choose-mayors-and-other-local-leaders/article_140b50f2-3966-5626-9d04-45e4f6b751f8.html",
+       "t": "Netanyahu offers to rotate Israeli premiership with Gadi Eisenkot",
+       "o": "Al Jazeera",
+       "l": "https://www.aljazeera.com/news/2026/11/28/israels-eisenkot-offers-immediate-talks-with-netanyahu-to-test-seriousness?traffic_source=rss",
        "n": 2,
-       "dek": "Taipei Mayor ​Chiang Wan-an ​is leading in the vote count in ​an ‌election ⁠against his opponent Puma ‌Shen, Taiwan media outlets ⁠reported on Saturday."
+       "dek": "Prime Ministerial hopeful Eisenkot and caretaker leader Netanyahu agree to meet for coalition talks on Sunday."
       }
      ]
     },
     {
      "name": "Business",
-     "stories": [
-      {
-       "t": "Indian Listed New-Age Tech Company Tracker: Market Cap, Revenue & More",
-       "o": "INC42",
-       "l": "https://inc42.com/features/indian-listed-new-age-tech-company-tracker-market-cap-revenue-more/",
-       "why": "The only outlet checked that carried it",
-       "dek": "For years, we at Inc42 have tracked the Indian tech startup ecosystem and seen it grow from a kid to an adult."
-      },
-      {
-       "t": "Your Sales Pitch Isn’t the Problem. This Is What Makes Customers Say No",
-       "o": "Inc.",
-       "l": "https://www.inc.com/stephanie-davis/sales-pitch-customers-startup-founders-selling-strategy/91442724",
-       "why": "The only outlet checked that carried it",
-       "dek": "A $250 million seller shares the secret for turning skepticism into sales."
-      }
-     ]
+     "stories": []
     },
     {
      "name": "Science & Health",
      "stories": [
       {
-       "t": "Quantum: 'Five years, that's all we got…'",
-       "o": "Theregister",
-       "l": "https://www.theregister.com/hpc/2026/11/28/quantum-five-years-thats-all-we-got/5312034",
-       "n": 2,
-       "dek": "SC26 in Chicago had the usual quantum booths, discussions, and hallway optimism. A lot of people were talking about integration with classical HPC and Slurm scheduling…"
-      },
-      {
-       "t": "'It was evolution in a garbage bag': How a box of dead starlings began to unravel the secret to their extraordinary success",
-       "o": "Live Science",
-       "l": "https://www.livescience.com/animals/birds/it-was-evolution-in-a-garbage-bag-how-a-box-of-dead-starlings-began-to-unravel-the-secret-to-their-extraordinary-success",
+       "t": "Scientists Find a New Way to Unlock the Moon’s Ancient History Using Impact Craters",
+       "o": "Dailygalaxy",
+       "l": "https://dailygalaxy.com/2026/11/new-way-unlock-moon-history-impact-craters/",
        "why": "The only outlet checked that carried it",
-       "dek": "In the late 19th century, Eugene Schieffelin, an amateur ornithologist, released around 100 European starlings (Sturnus vulgaris) in New York City's Central Park."
-      },
-      {
-       "t": "The greatest brain myth you (probably) believe has now been demolished",
-       "o": "Sciencefocus",
-       "l": "https://www.sciencefocus.com/the-human-body/the-lizard-brain-lie-2",
-       "why": "The only outlet checked that carried it",
-       "dek": "You may have heard that in moments of high stress or sudden anger, a primitive part of our brain takes over."
-      },
-      {
-       "t": "Rab has raided its own archives to bring back one of its most iconic down jackets from the 1980s, and the retro Kinder Smock, with its 650-fill-power down and Pertex Quantum Pro shell, is joined by four more reimagined outdoor classics",
-       "o": "T3",
-       "l": "https://www.t3.com/active/outerwear/rab-editions-heritage-down-jackets-1126",
-       "why": "The only outlet checked that carried it",
-       "dek": "The outdoor industry's fascination with its own past shows no signs of slowing down, and the latest brand to revisit its mountaineering heritage is British outdoor…"
-      }
-     ]
-    },
-    {
-     "name": "Tech",
-     "stories": [
-      {
-       "t": "Restricted NVIDIA chips were installed at a Chinese data center linked to Alice Huang",
-       "o": "Engadget",
-       "l": "https://www.engadget.com/2329748/restricted-nvidia-chips-were-installed-at-a-chinese-data-center-linked-to-alice-huang/",
-       "n": 3,
-       "dek": "Bloomberg traced the lineage of one GB300 server rack to Gigabyte Technology."
-      },
-      {
-       "t": "HomePod Mini 2 in (RED) Seemingly Spotted Ahead of Announcement",
-       "o": "MacRumors",
-       "l": "https://www.macrumors.com/2026/11/27/red-homepod-mini-2-seemingly-spotted/",
-       "n": 2,
-       "dek": "The rumored (PRODUCT)RED version of the HomePod mini 2 has seemingly been spotted on display at a few stores before it is announced."
-      },
-      {
-       "t": "Huawei Says It Can Beat Samsung, SK Hynix, and Micron at Memory Chips, but Where’s the Proof?",
-       "o": "Gadgetreview",
-       "l": "https://www.gadgetreview.com/huawei-says-it-can-beat-samsung-sk-hynix-and-micron-at-memory-chips-but-wheres-the-proof",
-       "n": 2,
-       "dek": "Huawei's novel HBM design reportedly supports twice the data-pin density of the current products from the three leading players."
-      },
-      {
-       "t": "Apple iPhone 20 Pro said to get titanium frame and ceramic limited edition",
-       "o": "Notebookcheck",
-       "l": "https://www.notebookcheck.net/Apple-iPhone-20-Pro-said-to-get-titanium-frame-and-ceramic-limited-edition.1461516.0.html",
-       "n": 2,
-       "dek": "Over the past few years, the Apple iPhone has been made from stainless steel, titanium, or aluminum, depending on the model."
-      }
-     ]
-    },
-    {
-     "name": "Culture",
-     "stories": [
-      {
-       "t": "Singer LiSA and Voice Actor Tatsuhisa Suzuki Announce Divorce",
-       "o": "MyAnimeList News",
-       "l": "https://myanimelist.net/news/74991913?_location=rss",
-       "n": 2,
-       "dek": "Singer LiSA and voice actor Tatsuhisa Suzuki announced on Saturday that they have divorced after nearly seven years of marriage."
-      },
-      {
-       "t": "BET Announces New Chaka Khan Humanitarian Prize At Friday’s Soul Train Awards",
-       "o": "Deadline",
-       "l": "https://deadline.com/2026/11/bet-announces-new-chaka-khan-humanitarian-award-1237234511/",
-       "n": 2,
-       "dek": "BET on Friday announced the creation of the Chaka Khan Humanitarian Award to recognize “musicians and cultural figures who have made outstanding contributions…"
-      },
-      {
-       "t": "The Killers’ Dave Keuning Says He Survived a Major Stroke: ‘By Some Miracle I Am Fine’",
-       "o": "Billboard",
-       "l": "https://www.billboard.com/music/rock/the-killers-dave-keuning-stroke-recovery-instagram-1236390473/",
-       "n": 2,
-       "dek": "The group’s co-founding guitarist says doctors gave him a “40% chance of survival”"
-      }
-     ]
-    },
-    {
-     "name": "Review",
-     "stories": [
-      {
-       "t": "‘The Hunchback, Soul of Paris’ Review: Quasimodo Gets an Origin Story, for Some Reason",
-       "o": "Variety",
-       "l": "https://variety.com/2026/film/reviews/the-hunchback-soul-of-paris-review-1236959927/",
-       "why": "The only outlet checked that carried it",
-       "dek": "It isn’t necessarily a recession indicator when cinema resorts to 19th-century IP, but the raft of recent Victor Hugo and Alexandre Dumas adaptations (“The Count of Monte"
-      },
-      {
-       "t": "A review of midcentury kinetic environments: when artists turned entire rooms into moving machines",
-       "o": "designboom",
-       "l": "https://www.designboom.com/art/review-midcentury-kinetic-environments-artist-rooms-moving-machines/",
-       "why": "The only outlet checked that carried it",
-       "dek": "When motion became a property of space Throughout the 1950s and 1960s, an international network of artists began to explore the possibilities of kinetic art at the scale…"
-      }
-     ]
-    },
-    {
-     "name": "Explainer",
-     "stories": [
-      {
-       "t": "South Sudan should be rich. So, why are millions on the brink of starvation?",
-       "o": "The Independent",
-       "l": "https://www.independent.co.uk/news/world/africa/south-sudan-oil-wealth-aid-corruption-war-flooding-b3053646.html",
-       "why": "The only outlet checked that carried it",
-       "dek": "World affairs editor Sam Kiley travels to South Sudan to investigate how years of internal conflict between government and rebel factions have ruined a nation and left it"
-      }
-     ]
-    },
-    {
-     "name": "Sport",
-     "stories": [
-      {
-       "t": "Lake Oswego Wins Oregon 6A State Title in Double-Overtime Thriller, Wilsonville Claims 5A Championship",
-       "o": "Sports Illustrated",
-       "l": "https://www.si.com/high-school/oregon/lake-oswego-wins-oregon-6a-state-title-in-double-overtime-thriller-wilsonville-claims-5a-championship-01m8gkf4eb50",
-       "why": "The only outlet checked that carried it",
-       "dek": "Lake Oswego defeats West Linn 32-31 in double overtime to repeat as Oregon's 6A football state champion, while Wilsonville captures the 5A title."
-      },
-      {
-       "t": "Wout van Aert to make cyclo-cross return in Antwerp, with World Championships tilt on the cards",
-       "o": "Cycling News",
-       "l": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-to-make-cyclocross-return-in-antwerp-with-world-championships-tilt-on-the-cards/",
-       "why": "The only outlet checked that carried it",
-       "dek": "Wout van Aert has confirmed his return to the cyclo-cross field for the 2026-2027 season, with the likely aim of representing Belgium at the UCI World Championships…"
-      },
-      {
-       "t": "USWNT vs. El Salvador takeaways: Ashley Sanchez six-minute hat trick helps clinch spot in 2027 World Cup",
-       "o": "CBS Sports",
-       "l": "https://www.cbssports.com/soccer/news/uswnt-vs-el-salvador-takeaways-ashley-sanchez-six-minute-hat-trick-helps-clinch-spot-in-2027-world-cup/",
-       "why": "The only outlet checked that carried it",
-       "dek": "United States needed a win to secure one of four direct World Cup berths for the region"
-      }
-     ]
-    },
-    {
-     "name": "Food",
-     "stories": [
-      {
-       "t": "Give Latkes An Eggs Benedict Twist For A Delicious Hanukkah Breakfast",
-       "o": "Chowhound",
-       "l": "https://www.chowhound.com/2324844/latkes-eggs-benedict-hanukkah-breakfast/",
-       "why": "The only outlet checked that carried it",
-       "dek": "Eggs Benedict is already a brunch favorite, but swapping the English muffin for crispy potato latkes makes it even better, especially around Hanukkah."
-      },
-      {
-       "t": "Weekly Coffee News: Coffee Barometer Germany + The Lefty Pourover",
-       "o": "Daily Coffee News",
-       "l": "https://dailycoffeenews.com/2026/11/27/weekly-coffee-news-coffee-barometer-germany-the-lefty-pourover/",
-       "why": "The only outlet checked that carried it",
-       "dek": "Welcome to DCN’s Weekly Coffee News! Subscribe here for all the latest coffee industry news. Also, check out the latest career opportunities at CoffeeIndustryJobs.com."
-      },
-      {
-       "t": "Celsius Just Released A New Costco-Exclusive Holiday Flavor—And Fans Want It Everywhere",
-       "o": "Delish",
-       "l": "https://www.delish.com/food-news/a74549688/celsius-cranberry-apple-costco-exclusive-cheers-pack/",
-       "why": "The only outlet checked that carried it",
-       "dek": "You might need to call in a favor from Santa for this one."
-      }
-     ]
-    },
-    {
-     "name": "From the archive",
-     "stories": []
-    },
-    {
-     "name": "Obituary",
-     "stories": [
-      {
-       "t": "WWE star Bronson Reed dies at 38",
-       "o": "The Japan Times",
-       "l": "https://www.japantimes.co.jp/sports/2026/11/28/more-sports/bronson-reed-wwe-wrestling/",
-       "n": 7,
-       "dek": "The wrestler, who was last in action at the Crown Jewel 2026 in Saudi Arabia, leaves behind a daughter and a pregnant wife"
-      },
-      {
-       "t": "Actor and comedian PJ Gallagher dies aged 51",
-       "o": "BBC News",
-       "l": "https://www.bbc.co.uk/news/articles/cwp83j2k31g3o",
-       "n": 6,
-       "dek": "PJ Gallagher appeared on Irish television for more than two decades with shows including Naked Camera and The Young Offenders."
-      }
-     ]
-    },
-    {
-     "name": "Long read",
-     "stories": [
-      {
-       "t": "The energy of thought",
-       "o": "Aeon",
-       "l": "https://aeon.co/essays/all-our-models-of-how-the-mind-functions-are-missing-something",
-       "why": "The only outlet checked that carried it",
-       "dek": "We have an astonishing number of models of how the mind works. All of them neglect something essential - by David Colaço & Philipp Haueis Read on Aeon"
-      }
-     ]
-    },
-    {
-     "name": "Back page",
-     "stories": [
-      {
-       "t": "People once needed the pope’s permission to put butter in this beloved Christmas bread",
-       "o": "Upworthy",
-       "l": "https://www.upworthy.com/people-once-needed-the-popes-permission-to-put-butter-in-this-beloved-christmas-bread/",
-       "why": "The only outlet checked that carried it",
+       "dek": "Scientists have developed a mathematical model capable of estimating the age of lunar impact craters using just two physical measurements.",
        "photo": {
-        "url": "https://www.upworthy.com/wp-content/uploads/sites/2/2026/11/stollen-bread-recipe.jpg?w=1200&quality=82",
-        "credit": "Upworthy",
+        "url": "https://dailygalaxy.com/wp-content/uploads/2026/11/LEb2kLUkdpZay9QTj8srWS-1200-80.png.webp",
+        "credit": "Dailygalaxy",
         "w": 1200,
-        "h": 640,
+        "h": 675,
         "clear": [
          "logo",
          "text",
@@ -377,16 +152,287 @@
         ],
         "by": "Claude, looked at each one",
         "people": false
-       },
-       "dek": "If you’ve never had stollen bread, picture a dense, sweet, doughy loaf filled with dried fruit, nuts, and occasionally a roll of sweet marzipan or almond paste, then…"
+       }
       },
       {
-       "t": "79-Year-Old DoorDash Driver Reminds Woman of Her Grandpa. What Happens Next Is Incredible",
-       "o": "Sunny Skyz",
-       "l": "https://www.sunnyskyz.com/good-news/6365/79-Year-Old-DoorDash-Driver-Reminds-Woman-of-Her-Grandpa-What-Happens-Next-Is-Incredible",
+       "t": "New study casts doubt on how AI companies test the safety systems meant to keep their agents in check",
+       "o": "The-Decoder",
+       "l": "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/",
+       "why": "The only outlet checked that carried it",
+       "dek": "The UK AI Security Institute is questioning whether simulated sabotage tests for AI monitors actually prove anything.",
+       "plate": {
+        "kind": "chart",
+        "bars": [
+         1,
+         2,
+         6,
+         28,
+         22,
+         90,
+         100
+        ],
+        "labs": [
+         "0.2",
+         "0.5",
+         "1.3",
+         "6.4",
+         "5.1",
+         "20.8",
+         "23"
+        ],
+        "sub": "miss rate of harmful actions"
+       }
+      },
+      {
+       "t": "What keeps a woman’s egg cells viable for decades? Scientists uncover a clue to reproductive aging",
+       "o": "Earth",
+       "l": "https://www.earth.com/science/what-keeps-a-womans-egg-cells-viable-for-decades-scientists-uncover-a-clue-to-reproductive-aging/",
        "why": "The only outlet checked that carried it"
       }
      ]
+    },
+    {
+     "name": "Tech",
+     "stories": [
+      {
+       "t": "The Steam Deck's price in 2022 vs. 2026 has nearly doubled: here's why",
+       "o": "Engadget",
+       "l": "https://www.engadget.com/2326036/steam-deck-price-comparison-2022-vs-2026/",
+       "why": "The only outlet checked that carried it",
+       "dek": "The Steam Deck was a great deal when it launched, but even the entry-level model comes at a steep price now.",
+       "photo": {
+        "url": "https://www.engadget.com/img/gallery/the-steam-decks-price-in-2022-vs-2026-has-nearly-doubled-heres-why/intro-1795050199.jpg",
+        "credit": "Engadget",
+        "w": 780,
+        "h": 438,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one",
+        "people": false
+       }
+      },
+      {
+       "t": "OpenAI countersues Apple for stealing trade secrets",
+       "o": "Straits Times",
+       "l": "https://www.straitstimes.com/world/united-states/openai-countersues-apple-for-stealing-trade-secrets",
+       "n": 6,
+       "dek": "Relations between the two companies have soured as they compete to put AI-powered personal devices on the market",
+       "plate": {
+        "kind": "number",
+        "big": "400",
+        "sub": "employees left Apple for OpenAI"
+       }
+      }
+     ]
+    },
+    {
+     "name": "Culture",
+     "stories": [
+      {
+       "t": "RAYE Sets the Mood at 2026 Macy’s Thanksgiving Day Parade With ‘Joy’",
+       "o": "Billboard",
+       "l": "https://www.billboard.com/music/music-news/raye-2026-macys-thanksgiving-day-parade-joy-1236390509/",
+       "n": 2,
+       "photo": {
+        "url": "https://www.billboard.com/wp-content/uploads/2026/11/P108F1O2-e1793697084142.jpg?w=1024",
+        "credit": "Billboard",
+        "w": 1024,
+        "h": 682,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one"
+       }
+      },
+      {
+       "t": "The Killers’ Dave Keuning Says He Survived a Major Stroke: ‘By Some Miracle I Am Fine’",
+       "o": "Billboard",
+       "l": "https://www.billboard.com/music/rock/the-killers-dave-keuning-stroke-recovery-instagram-1236390473/",
+       "n": 4,
+       "dek": "The group’s co-founding guitarist says doctors gave him a “40% chance of survival”"
+      },
+      {
+       "t": "Jeff Koons’ ‘Rabbit’ Returns to the Macy’s Thanksgiving Day Parade",
+       "o": "ARTnews",
+       "l": "https://www.artnews.com/art-news/news/jeff-koons-rabbit-returns-macys-thanksgiving-day-parade-1234808153/",
+       "why": "The only outlet checked that carried it",
+       "photo": {
+        "url": "https://www.artnews.com/wp-content/uploads/2026/11/koons-macys-thanksgiving.jpg?w=1024",
+        "credit": "ARTnews",
+        "w": 1024,
+        "h": 672,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one",
+        "people": false
+       }
+      }
+     ]
+    },
+    {
+     "name": "Review",
+     "stories": []
+    },
+    {
+     "name": "Explainer",
+     "stories": []
+    },
+    {
+     "name": "Sport",
+     "stories": [
+      {
+       "t": "Joy for Wendigo's thousands of owners as he wins Gold Cup thriller at Newbury",
+       "o": "BBC Sport",
+       "l": "https://www.bbc.co.uk/sport/horse-racing/articles/cmze7wyxy9yjo",
+       "why": "The only outlet checked that carried it",
+       "dek": "Pre-race favourite Wendigo edges past Regent's Stroll in a thrilling sprint finish at Newbury to win the Gold Cup for jockey Gavin Sheehan."
+      }
+     ]
+    },
+    {
+     "name": "Food",
+     "stories": [
+      {
+       "t": "Ditch Plain Mayo: Spread This Flavorful Ingredient On Bread For Crispy Grilled Cheese",
+       "o": "Food Republic",
+       "l": "https://www.foodrepublic.com/2325204/ditch-plain-mayo-spread-flavorful-ingredient-bread-crispy-grilled-cheese-garlic-aioli/",
+       "why": "The only outlet checked that carried it",
+       "dek": "If you often spread mayo on the outside of your grilled cheese for extra crispiness but feel like something's missing, try this flavorful swap instead.",
+       "photo": {
+        "url": "https://www.foodrepublic.com/img/gallery/ditch-plain-mayo-spread-this-flavorful-ingredient-on-bread-for-crispy-grilled-cheese/l-intro-1795451884.jpg",
+        "credit": "Food Republic",
+        "w": 1600,
+        "h": 899,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one",
+        "people": false
+       }
+      },
+      {
+       "t": "Give Creamed Corn Outback Steakhouse-Style Flavor With One Cheesy Addition",
+       "o": "Chowhound",
+       "l": "https://www.chowhound.com/2326072/creamed-corn-10x-more-flavorful-when-made-outback-steakhouse-style/",
+       "why": "The only outlet checked that carried it",
+       "dek": "Creamed corn isn't everyone's first idea of a steakhouse-style side, but make it like Outback Steakhouse does, with this cheese, and it'll become a favorite.",
+       "photo": {
+        "url": "https://www.chowhound.com/img/gallery/give-creamed-corn-outback-steakhouse-style-flavor-with-one-cheesy-addition/l-intro-1795473970.jpg",
+        "credit": "Chowhound",
+        "w": 1600,
+        "h": 898,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one",
+        "people": false
+       }
+      },
+      {
+       "t": "Sprouted Coffee Is Supposed To Be Better For Your Gut—But Does It Actually Work?",
+       "o": "Delish",
+       "l": "https://www.delish.com/food/a73996151/sprouted-coffee-gut-health-benefits/",
+       "why": "The only outlet checked that carried it"
+      }
+     ]
+    },
+    {
+     "name": "From the archive",
+     "stories": [
+      {
+       "t": "The Oldest Surviving Letter from Medieval England Was Deemed ‘Useless’",
+       "o": "Medievalists.net",
+       "l": "https://www.medievalists.net/2026/11/oldest-letter-medieval-england-useless/",
+       "why": "The only outlet checked that carried it",
+       "dek": "Written in 704–705, a rare Anglo-Saxon letter reveals political rivalries, ecclesiastical disputes and the secrets of early medieval correspondence.",
+       "photo": {
+        "url": "https://medievalists.gumlet.io/wp-content/uploads/2026/11/medieval26112802.jpg?compress=true",
+        "credit": "British Library, Cotton MS Augustus II 18",
+        "w": 2000,
+        "h": 963,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one",
+        "people": false
+       }
+      }
+     ]
+    },
+    {
+     "name": "Obituary",
+     "stories": [
+      {
+       "t": "NY Senate leader Andrea Stewart-Cousins, first woman in the role, dies at 76",
+       "o": "ABC News",
+       "l": "https://abcnews.com/Politics/wireStory/ny-senate-leader-andrea-stewart-cousins-woman-role-138488279",
+       "n": 3,
+       "photo": {
+        "url": "https://i.abcnewsfe.com/a/c626976e-28a8-4dc5-83ad-19160884ef2e/wirestory_f5086f189aa76eb32e175cad1f28ecb2_16x9.jpg?w=1600",
+        "credit": "ABC News",
+        "w": 1600,
+        "h": 900,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one"
+       },
+       "note": "Andrea Stewart-Cousins was the first woman, and the first Black woman, to lead the New York state Senate. A senator from 2006 and leader of its Democrats from 2012, she became majority leader in 2019 and broke up the \"three men in a room\" habit by which the state's budget had long been settled. She used the post to pass voting rights and police accountability laws, to legalize marijuana and tighten gun control, and to put abortion rights to a vote of the people. She was 76.",
+       "noteBy": "From ABC News’s obituary"
+      }
+     ]
+    },
+    {
+     "name": "Long read",
+     "stories": [
+      {
+       "t": "The energy of thought",
+       "o": "Aeon",
+       "l": "https://aeon.co/essays/all-our-models-of-how-the-mind-functions-are-missing-something",
+       "why": "The only outlet checked that carried it"
+      }
+     ]
+    },
+    {
+     "name": "Back page",
+     "stories": []
     }
    ]
   },
@@ -428,30 +474,124 @@
    "fallback": false,
    "cover": {
     "lead": [
-     0,
-     1
+     1,
+     0
     ],
     "mood": "ordinary",
     "shape": "arc",
     "accent": null,
-    "photo": null,
+    "photo": {
+     "url": "https://i.guim.co.uk/img/media/7da230064c1eaf9ac951b3f7766a1a4a840051b7/0_0_5596_3731/master/5596.jpg?width=1200&dpr=2&s=none&crop=none",
+     "credit": "Elon Musk at the ‘New Golden Age’ summit in Washington last month. Photograph: Evan Vucci/Reuters",
+     "w": 2400,
+     "h": 1600,
+     "clear": [
+      "logo",
+      "text",
+      "child",
+      "body",
+      "grief",
+      "mugshot"
+     ],
+     "by": "Claude, looked at each one"
+    },
     "logo": "ghost",
-    "photoNote": "No photograph on the cover: no story close enough to lead had one big enough that had been looked at."
+    "photoNote": "No story near the top of the day had a photograph that could be printed. The cover carries the best one in the issue, from a story reported by 2 newsrooms."
    },
    "sections": [
     {
      "name": "Around the world",
      "stories": [
       {
+       "t": "Indian police disperse protest outside Meta offices with water cannon",
+       "o": "Tribune",
+       "l": "https://tribune.com.pk/story/2642837/indian-police-disperse-protest-outside-meta-offices-with-water-cannon",
+       "n": 3,
+       "photo": {
+        "url": "https://i.tribune.com.pk/media/images/meta1795878900-0/meta1795878900-0-640x480.webp",
+        "credit": "Tribune",
+        "w": 640,
+        "h": 480,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one"
+       }
+      },
+      {
        "t": "Hackers breach U.S. Air Force flagship Cloud One computing platform",
        "o": "The Japan Times",
        "l": "https://www.japantimes.co.jp/news/2026/11/28/world/hackers-us-air-force-computing-platform/",
+       "n": 7,
+       "dek": "The development could jeopardize a vast swathe of sensitive tactical, personnel and logistics data."
+      },
+      {
+       "t": "Two staff killed in Israeli strike on Gaza medical clinic, MSF says",
+       "o": "BBC World",
+       "l": "https://www.bbc.co.uk/news/articles/cm5y10yydln3o",
        "n": 6,
+       "dek": "The Israeli military says it targeted \"Hamas terrorists\" in the strike which has been condemned by the World Health Organization."
+      },
+      {
+       "t": "At least 14 dead on migrant boat rescued off Canary Islands",
+       "o": "Le Monde in English",
+       "l": "https://www.lemonde.fr/en/international/article/2026/11/28/at-least-14-dead-on-migrant-boat-rescued-off-canary-islands_6790687_4.html",
+       "n": 4,
+       "dek": "Fourteen people were found dead after a boat carrying about 100 migrants was rescued near Spain's Canary Islands, Spanish news agency EFE has reported."
+      }
+     ]
+    },
+    {
+     "name": "America",
+     "stories": [
+      {
+       "t": "US oligarchs enriched by ‘transactional’ Trump face fierce scrutiny in new Congress",
+       "o": "The Guardian US",
+       "l": "https://www.theguardian.com/us-news/2026/nov/28/oligarchs-trump-allies-congress-scrutiny",
+       "n": 2,
        "photo": {
-        "url": "https://www.japantimes.co.jp/japantimes/uploads/images/2026/11/28/576435.JPG?v=3.1",
-        "credit": "The Japan Times",
-        "w": 1500,
-        "h": 999,
+        "url": "https://i.guim.co.uk/img/media/7da230064c1eaf9ac951b3f7766a1a4a840051b7/0_0_5596_3731/master/5596.jpg?width=1200&dpr=2&s=none&crop=none",
+        "credit": "Elon Musk at the ‘New Golden Age’ summit in Washington last month. Photograph: Evan Vucci/Reuters",
+        "w": 2400,
+        "h": 1600,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one"
+       }
+      },
+      {
+       "t": "ACLU seeks court order blocking Trump administration's efforts to unmask ICE critics on social media",
+       "o": "PBS NewsHour",
+       "l": "https://www.pbs.org/newshour/nation/aclu-seeks-court-order-blocking-trump-administrations-efforts-to-unmask-ice-critics-on-social-media",
+       "n": 2
+      }
+     ]
+    },
+    {
+     "name": "Business",
+     "stories": [
+      {
+       "t": "Zillow says mortgage rates will stay above 7% until at least mid-2027",
+       "o": "Fortune",
+       "l": "https://fortune.com/2026/11/28/housing-market-outlook-zillow-30-year-fixed-mortgage-rates-7-percent-mid-2027/",
+       "why": "The only outlet checked that carried it",
+       "dek": "For would-be homebuyers hoping for a reprieve in mortgage rates next year, the outlook isn’t good as borrowing costs are expected to remain high.",
+       "photo": {
+        "url": "https://fortune.com/img-assets/wp-content/uploads/2026/11/GettyImages-2274954642-e1795879082959.jpg?resize=1200,600",
+        "credit": "Fortune",
+        "w": 1200,
+        "h": 600,
         "clear": [
          "logo",
          "text",
@@ -462,112 +602,61 @@
         ],
         "by": "Claude, looked at each one",
         "people": false
-       },
-       "dek": "The development could jeopardize a vast swathe of sensitive tactical, personnel and logistics data."
+       }
       },
       {
-       "t": "Canada's top court largely upholds Quebec ban on religious symbols for public servants",
-       "o": "BBC World",
-       "l": "https://www.bbc.co.uk/news/articles/cq3dgpy9lem3o",
-       "n": 9,
-       "dek": "The law faced legal challenges from a range of groups, including female Muslim, Sikh and Catholic teachers, who argued it violated their fundamental rights."
-      },
-      {
-       "t": "OpenAI countersues Apple for allegedly stealing trade secrets",
-       "o": "The Guardian World",
-       "l": "https://www.theguardian.com/technology/2026/nov/27/openai-countersues-apple-trade-secrets",
-       "n": 8,
-       "dek": "Lawsuit also alleging pressure on hardware suppliers comes after Apple sued OpenAI for allegedly poaching employees OpenAI sued Apple on Friday, accusing the company…"
-      },
-      {
-       "t": "Israeli air strike on Doctors Without Borders Gaza office kills two",
-       "o": "ABC News Australia",
-       "l": "https://www.abc.net.au/news/2026-11-28/two-killed-israeli-air-strike-gaza-msf/107438266",
-       "n": 7,
-       "dek": "The World Health Organization condemns attacks on health facilities after an Israeli air strike on an MSF building in Gaza killed two people."
-      },
-      {
-       "t": "Fourteen found dead on migrant boat off Canary Islands",
-       "o": "RTÉ News",
-       "l": "https://www.rte.ie/news/europe/2026/1128/1600975-canary-islands-migrants/",
-       "n": 5,
-       "dek": "Fourteen people were found dead after a boat carrying about 100 migrants was rescued near Spain's Canary Islands, Spanish news agency EFE has reported."
-      },
-      {
-       "t": "US military repelled drones at UK airbase this month, FT reports",
+       "t": "Trump-backed World Liberty crypto token falls around 50% overnight",
        "o": "Straits Times",
-       "l": "https://www.straitstimes.com/world/europe/us-military-repelled-drones-at-uk-airbase-this-month-ft-reports",
-       "n": 4
+       "l": "https://www.straitstimes.com/world/united-states/trump-backed-world-liberty-crypto-token-falls-around-50-overnight",
+       "n": 3
       },
       {
-       "t": "Kate in tears over children’s voice messages in documentary about cancer journey",
-       "o": "Evening Standard",
-       "l": "https://www.standard.co.uk/news/uk/heal-princess-of-wales-princess-scotland-wales-b1306774.html",
-       "n": 4,
-       "dek": "The Princess of Wales has reflected on her cancer journey and how her diagnosis changed her"
+       "t": "Nvidia, Oracle and the Neoclouds: Bond markets remain wary, while stock markets soothe on Jensen Huang’s return",
+       "o": "Thehindubusinessline",
+       "l": "https://www.thehindubusinessline.com/portfolio/nvidia-oracle-and-the-neoclouds-bond-markets-remain-wary-while-stock-markets-soothe-on-jensen-huangs-return/article71754365.ece",
+       "why": "The only outlet checked that carried it",
+       "dek": "Credit markets are demanding 15 per cent from some AI borrowers, even as the Nasdaq claws back its worst week since Covid"
       }
      ]
-    },
-    {
-     "name": "America",
-     "stories": [
-      {
-       "t": "Zelenskyy questions Trump’s ‘strange’ reference to Putin as a ‘friend’",
-       "o": "NBC News",
-       "l": "https://www.nbcnews.com/world/ukraine/zelenskyy-questions-trumps-strange-reference-putin-friend-rcna611653",
-       "n": 5,
-       "dek": "KYIV, Ukraine — Ukrainian President Volodymyr Zelenskyy expressed frustration with the U.S. stance toward Russian leader Vladimir Putin, in the latest sign of deepening…"
-      },
-      {
-       "t": "Two American Airlines planes clip wings before takeoff at Reagan airport in 'tense' moment",
-       "o": "BBC US & Canada",
-       "l": "https://www.bbc.co.uk/news/articles/cqkgr4g5nrnlo",
-       "n": 3,
-       "dek": "No injuries were reported, and the FAA plans to investigate the incident, which occurred during taxiing."
-      },
-      {
-       "t": "Republicans rethink tariffs, giving Democrats an opening to challenge Trump",
-       "o": "PBS NewsHour",
-       "l": "https://www.pbs.org/newshour/politics/republicans-rethink-tariffs-giving-democrats-an-opening-to-challenge-trump",
-       "n": 2,
-       "dek": "After devastating election losses that centered on rising costs, many Republicans said they're open to reconsidering some of the levies that have become a central plank…"
-      }
-     ]
-    },
-    {
-     "name": "Business",
-     "stories": []
     },
     {
      "name": "Science & Health",
      "stories": [
       {
-       "t": "Quantum: 'Five years, that's all we got…'",
-       "o": "Theregister",
-       "l": "https://www.theregister.com/hpc/2026/11/28/quantum-five-years-thats-all-we-got/5312034",
-       "n": 2,
-       "dek": "SC26 in Chicago had the usual quantum booths, discussions, and hallway optimism. A lot of people were talking about integration with classical HPC and Slurm scheduling…"
+       "t": "Scientists Find a New Way to Unlock the Moon’s Ancient History Using Impact Craters",
+       "o": "Dailygalaxy",
+       "l": "https://dailygalaxy.com/2026/11/new-way-unlock-moon-history-impact-craters/",
+       "why": "The only outlet checked that carried it",
+       "dek": "Scientists have developed a mathematical model capable of estimating the age of lunar impact craters using just two physical measurements.",
+       "photo": {
+        "url": "https://dailygalaxy.com/wp-content/uploads/2026/11/LEb2kLUkdpZay9QTj8srWS-1200-80.png.webp",
+        "credit": "Dailygalaxy",
+        "w": 1200,
+        "h": 675,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one",
+        "people": false
+       }
       },
       {
-       "t": "'It was evolution in a garbage bag': How a box of dead starlings began to unravel the secret to their extraordinary success",
-       "o": "Live Science",
-       "l": "https://www.livescience.com/animals/birds/it-was-evolution-in-a-garbage-bag-how-a-box-of-dead-starlings-began-to-unravel-the-secret-to-their-extraordinary-success",
+       "t": "New study casts doubt on how AI companies test the safety systems meant to keep their agents in check",
+       "o": "The-Decoder",
+       "l": "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/",
        "why": "The only outlet checked that carried it",
-       "dek": "In the late 19th century, Eugene Schieffelin, an amateur ornithologist, released around 100 European starlings (Sturnus vulgaris) in New York City's Central Park."
+       "dek": "The UK AI Security Institute is questioning whether simulated sabotage tests for AI monitors actually prove anything."
       },
       {
-       "t": "The greatest brain myth you (probably) believe has now been demolished",
-       "o": "Sciencefocus",
-       "l": "https://www.sciencefocus.com/the-human-body/the-lizard-brain-lie-2",
-       "why": "The only outlet checked that carried it",
-       "dek": "You may have heard that in moments of high stress or sudden anger, a primitive part of our brain takes over."
-      },
-      {
-       "t": "Rab has raided its own archives to bring back one of its most iconic down jackets from the 1980s, and the retro Kinder Smock, with its 650-fill-power down and Pertex Quantum Pro shell, is joined by four more reimagined outdoor classics",
-       "o": "T3",
-       "l": "https://www.t3.com/active/outerwear/rab-editions-heritage-down-jackets-1126",
-       "why": "The only outlet checked that carried it",
-       "dek": "The outdoor industry's fascination with its own past shows no signs of slowing down, and the latest brand to revisit its mountaineering heritage is British outdoor…"
+       "t": "What keeps a woman’s egg cells viable for decades? Scientists uncover a clue to reproductive aging",
+       "o": "Earth",
+       "l": "https://www.earth.com/science/what-keeps-a-womans-egg-cells-viable-for-decades-scientists-uncover-a-clue-to-reproductive-aging/",
+       "why": "The only outlet checked that carried it"
       }
      ]
     },
@@ -575,32 +664,34 @@
      "name": "Tech",
      "stories": [
       {
-       "t": "Restricted NVIDIA chips were installed at a Chinese data center linked to Alice Huang",
+       "t": "The Steam Deck's price in 2022 vs. 2026 has nearly doubled: here's why",
        "o": "Engadget",
-       "l": "https://www.engadget.com/2329748/restricted-nvidia-chips-were-installed-at-a-chinese-data-center-linked-to-alice-huang/",
-       "n": 3,
-       "dek": "Bloomberg traced the lineage of one GB300 server rack to Gigabyte Technology."
+       "l": "https://www.engadget.com/2326036/steam-deck-price-comparison-2022-vs-2026/",
+       "why": "The only outlet checked that carried it",
+       "dek": "The Steam Deck was a great deal when it launched, but even the entry-level model comes at a steep price now.",
+       "photo": {
+        "url": "https://www.engadget.com/img/gallery/the-steam-decks-price-in-2022-vs-2026-has-nearly-doubled-heres-why/intro-1795050199.jpg",
+        "credit": "Engadget",
+        "w": 780,
+        "h": 438,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one",
+        "people": false
+       }
       },
       {
-       "t": "HomePod Mini 2 in (RED) Seemingly Spotted Ahead of Announcement",
-       "o": "MacRumors",
-       "l": "https://www.macrumors.com/2026/11/27/red-homepod-mini-2-seemingly-spotted/",
-       "n": 2,
-       "dek": "The rumored (PRODUCT)RED version of the HomePod mini 2 has seemingly been spotted on display at a few stores before it is announced."
-      },
-      {
-       "t": "Huawei Says It Can Beat Samsung, SK Hynix, and Micron at Memory Chips, but Where’s the Proof?",
-       "o": "Gadgetreview",
-       "l": "https://www.gadgetreview.com/huawei-says-it-can-beat-samsung-sk-hynix-and-micron-at-memory-chips-but-wheres-the-proof",
-       "n": 2,
-       "dek": "Huawei's novel HBM design reportedly supports twice the data-pin density of the current products from the three leading players."
-      },
-      {
-       "t": "Apple iPhone 20 Pro said to get titanium frame and ceramic limited edition",
-       "o": "Notebookcheck",
-       "l": "https://www.notebookcheck.net/Apple-iPhone-20-Pro-said-to-get-titanium-frame-and-ceramic-limited-edition.1461516.0.html",
-       "n": 2,
-       "dek": "Over the past few years, the Apple iPhone has been made from stainless steel, titanium, or aluminum, depending on the model."
+       "t": "OpenAI countersues Apple for stealing trade secrets",
+       "o": "Straits Times",
+       "l": "https://www.straitstimes.com/world/united-states/openai-countersues-apple-for-stealing-trade-secrets",
+       "n": 6,
+       "dek": "Relations between the two companies have soured as they compete to put AI-powered personal devices on the market"
       }
      ]
     },
@@ -608,82 +699,74 @@
      "name": "Culture",
      "stories": [
       {
-       "t": "Singer LiSA and Voice Actor Tatsuhisa Suzuki Announce Divorce",
-       "o": "MyAnimeList News",
-       "l": "https://myanimelist.net/news/74991913?_location=rss",
+       "t": "RAYE Sets the Mood at 2026 Macy’s Thanksgiving Day Parade With ‘Joy’",
+       "o": "Billboard",
+       "l": "https://www.billboard.com/music/music-news/raye-2026-macys-thanksgiving-day-parade-joy-1236390509/",
        "n": 2,
-       "dek": "Singer LiSA and voice actor Tatsuhisa Suzuki announced on Saturday that they have divorced after nearly seven years of marriage."
-      },
-      {
-       "t": "BET Announces New Chaka Khan Humanitarian Prize At Friday’s Soul Train Awards",
-       "o": "Deadline",
-       "l": "https://deadline.com/2026/11/bet-announces-new-chaka-khan-humanitarian-award-1237234511/",
-       "n": 2,
-       "dek": "BET on Friday announced the creation of the Chaka Khan Humanitarian Award to recognize “musicians and cultural figures who have made outstanding contributions…"
+       "photo": {
+        "url": "https://www.billboard.com/wp-content/uploads/2026/11/P108F1O2-e1793697084142.jpg?w=1024",
+        "credit": "Billboard",
+        "w": 1024,
+        "h": 682,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one"
+       }
       },
       {
        "t": "The Killers’ Dave Keuning Says He Survived a Major Stroke: ‘By Some Miracle I Am Fine’",
        "o": "Billboard",
        "l": "https://www.billboard.com/music/rock/the-killers-dave-keuning-stroke-recovery-instagram-1236390473/",
-       "n": 2,
+       "n": 4,
        "dek": "The group’s co-founding guitarist says doctors gave him a “40% chance of survival”"
+      },
+      {
+       "t": "Jeff Koons’ ‘Rabbit’ Returns to the Macy’s Thanksgiving Day Parade",
+       "o": "ARTnews",
+       "l": "https://www.artnews.com/art-news/news/jeff-koons-rabbit-returns-macys-thanksgiving-day-parade-1234808153/",
+       "why": "The only outlet checked that carried it",
+       "photo": {
+        "url": "https://www.artnews.com/wp-content/uploads/2026/11/koons-macys-thanksgiving.jpg?w=1024",
+        "credit": "ARTnews",
+        "w": 1024,
+        "h": 672,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one",
+        "people": false
+       }
       }
      ]
     },
     {
      "name": "Review",
-     "stories": [
-      {
-       "t": "‘The Hunchback, Soul of Paris’ Review: Quasimodo Gets an Origin Story, for Some Reason",
-       "o": "Variety",
-       "l": "https://variety.com/2026/film/reviews/the-hunchback-soul-of-paris-review-1236959927/",
-       "why": "The only outlet checked that carried it",
-       "dek": "It isn’t necessarily a recession indicator when cinema resorts to 19th-century IP, but the raft of recent Victor Hugo and Alexandre Dumas adaptations (“The Count of Monte"
-      },
-      {
-       "t": "A review of midcentury kinetic environments: when artists turned entire rooms into moving machines",
-       "o": "designboom",
-       "l": "https://www.designboom.com/art/review-midcentury-kinetic-environments-artist-rooms-moving-machines/",
-       "why": "The only outlet checked that carried it",
-       "dek": "When motion became a property of space Throughout the 1950s and 1960s, an international network of artists began to explore the possibilities of kinetic art at the scale…"
-      }
-     ]
+     "stories": []
     },
     {
      "name": "Explainer",
-     "stories": [
-      {
-       "t": "Is a ‘YouTube tax’ on the BBC licence fee really fair? The debate explained",
-       "o": "TechRadar",
-       "l": "https://www.techradar.com/entertainment/should-the-bbc-licence-fee-include-streaming-services-the-youtube-tax-debate-explained-as-critics-call-it-orwellian-and-backers-say-its-vital",
-       "why": "The only outlet checked that carried it",
-       "dek": "The TV licence fee in the UK has funded the BBC for over a century, though for the first 23 years it only covered radio."
-      }
-     ]
+     "stories": []
     },
     {
      "name": "Sport",
      "stories": [
       {
-       "t": "Lake Oswego Wins Oregon 6A State Title in Double-Overtime Thriller, Wilsonville Claims 5A Championship",
-       "o": "Sports Illustrated",
-       "l": "https://www.si.com/high-school/oregon/lake-oswego-wins-oregon-6a-state-title-in-double-overtime-thriller-wilsonville-claims-5a-championship-01m8gkf4eb50",
+       "t": "Joy for Wendigo's thousands of owners as he wins Gold Cup thriller at Newbury",
+       "o": "BBC Sport",
+       "l": "https://www.bbc.co.uk/sport/horse-racing/articles/cmze7wyxy9yjo",
        "why": "The only outlet checked that carried it",
-       "dek": "Lake Oswego defeats West Linn 32-31 in double overtime to repeat as Oregon's 6A football state champion, while Wilsonville captures the 5A title."
-      },
-      {
-       "t": "Wout van Aert to make cyclo-cross return in Antwerp, with World Championships tilt on the cards",
-       "o": "Cycling News",
-       "l": "https://www.cyclingnews.com/pro-cycling/racing/wout-van-aert-to-make-cyclocross-return-in-antwerp-with-world-championships-tilt-on-the-cards/",
-       "why": "The only outlet checked that carried it",
-       "dek": "Wout van Aert has confirmed his return to the cyclo-cross field for the 2026-2027 season, with the likely aim of representing Belgium at the UCI World Championships…"
-      },
-      {
-       "t": "USWNT vs. El Salvador takeaways: Ashley Sanchez six-minute hat trick helps clinch spot in 2027 World Cup",
-       "o": "CBS Sports",
-       "l": "https://www.cbssports.com/soccer/news/uswnt-vs-el-salvador-takeaways-ashley-sanchez-six-minute-hat-trick-helps-clinch-spot-in-2027-world-cup/",
-       "why": "The only outlet checked that carried it",
-       "dek": "United States needed a win to secure one of four direct World Cup berths for the region"
+       "dek": "Pre-race favourite Wendigo edges past Regent's Stroll in a thrilling sprint finish at Newbury to win the Gold Cup for jockey Gavin Sheehan."
       }
      ]
     },
@@ -691,48 +774,112 @@
      "name": "Food",
      "stories": [
       {
-       "t": "Give Latkes An Eggs Benedict Twist For A Delicious Hanukkah Breakfast",
+       "t": "Ditch Plain Mayo: Spread This Flavorful Ingredient On Bread For Crispy Grilled Cheese",
+       "o": "Food Republic",
+       "l": "https://www.foodrepublic.com/2325204/ditch-plain-mayo-spread-flavorful-ingredient-bread-crispy-grilled-cheese-garlic-aioli/",
+       "why": "The only outlet checked that carried it",
+       "dek": "If you often spread mayo on the outside of your grilled cheese for extra crispiness but feel like something's missing, try this flavorful swap instead.",
+       "photo": {
+        "url": "https://www.foodrepublic.com/img/gallery/ditch-plain-mayo-spread-this-flavorful-ingredient-on-bread-for-crispy-grilled-cheese/l-intro-1795451884.jpg",
+        "credit": "Food Republic",
+        "w": 1600,
+        "h": 899,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one",
+        "people": false
+       }
+      },
+      {
+       "t": "Give Creamed Corn Outback Steakhouse-Style Flavor With One Cheesy Addition",
        "o": "Chowhound",
-       "l": "https://www.chowhound.com/2324844/latkes-eggs-benedict-hanukkah-breakfast/",
+       "l": "https://www.chowhound.com/2326072/creamed-corn-10x-more-flavorful-when-made-outback-steakhouse-style/",
        "why": "The only outlet checked that carried it",
-       "dek": "Eggs Benedict is already a brunch favorite, but swapping the English muffin for crispy potato latkes makes it even better, especially around Hanukkah."
+       "dek": "Creamed corn isn't everyone's first idea of a steakhouse-style side, but make it like Outback Steakhouse does, with this cheese, and it'll become a favorite.",
+       "photo": {
+        "url": "https://www.chowhound.com/img/gallery/give-creamed-corn-outback-steakhouse-style-flavor-with-one-cheesy-addition/l-intro-1795473970.jpg",
+        "credit": "Chowhound",
+        "w": 1600,
+        "h": 898,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one",
+        "people": false
+       }
       },
       {
-       "t": "Weekly Coffee News: Coffee Barometer Germany + The Lefty Pourover",
-       "o": "Daily Coffee News",
-       "l": "https://dailycoffeenews.com/2026/11/27/weekly-coffee-news-coffee-barometer-germany-the-lefty-pourover/",
-       "why": "The only outlet checked that carried it",
-       "dek": "Welcome to DCN’s Weekly Coffee News! Subscribe here for all the latest coffee industry news. Also, check out the latest career opportunities at CoffeeIndustryJobs.com."
-      },
-      {
-       "t": "Celsius Just Released A New Costco-Exclusive Holiday Flavor—And Fans Want It Everywhere",
+       "t": "Sprouted Coffee Is Supposed To Be Better For Your Gut—But Does It Actually Work?",
        "o": "Delish",
-       "l": "https://www.delish.com/food-news/a74549688/celsius-cranberry-apple-costco-exclusive-cheers-pack/",
-       "why": "The only outlet checked that carried it",
-       "dek": "You might need to call in a favor from Santa for this one."
+       "l": "https://www.delish.com/food/a73996151/sprouted-coffee-gut-health-benefits/",
+       "why": "The only outlet checked that carried it"
       }
      ]
     },
     {
      "name": "From the archive",
-     "stories": []
+     "stories": [
+      {
+       "t": "The Oldest Surviving Letter from Medieval England Was Deemed ‘Useless’",
+       "o": "Medievalists.net",
+       "l": "https://www.medievalists.net/2026/11/oldest-letter-medieval-england-useless/",
+       "why": "The only outlet checked that carried it",
+       "dek": "Written in 704–705, a rare Anglo-Saxon letter reveals political rivalries, ecclesiastical disputes and the secrets of early medieval correspondence.",
+       "photo": {
+        "url": "https://medievalists.gumlet.io/wp-content/uploads/2026/11/medieval26112802.jpg?compress=true",
+        "credit": "British Library, Cotton MS Augustus II 18",
+        "w": 2000,
+        "h": 963,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one",
+        "people": false
+       }
+      }
+     ]
     },
     {
      "name": "Obituary",
      "stories": [
       {
-       "t": "WWE star Bronson Reed dies at 38",
-       "o": "The Japan Times",
-       "l": "https://www.japantimes.co.jp/sports/2026/11/28/more-sports/bronson-reed-wwe-wrestling/",
-       "n": 7,
-       "dek": "The wrestler, who was last in action at the Crown Jewel 2026 in Saudi Arabia, leaves behind a daughter and a pregnant wife"
-      },
-      {
-       "t": "Actor and comedian PJ Gallagher dies aged 51",
-       "o": "BBC News",
-       "l": "https://www.bbc.co.uk/news/articles/cwp83j2k31g3o",
-       "n": 6,
-       "dek": "PJ Gallagher appeared on Irish television for more than two decades with shows including Naked Camera and The Young Offenders."
+       "t": "NY Senate leader Andrea Stewart-Cousins, first woman in the role, dies at 76",
+       "o": "ABC News",
+       "l": "https://abcnews.com/Politics/wireStory/ny-senate-leader-andrea-stewart-cousins-woman-role-138488279",
+       "n": 3,
+       "photo": {
+        "url": "https://i.abcnewsfe.com/a/c626976e-28a8-4dc5-83ad-19160884ef2e/wirestory_f5086f189aa76eb32e175cad1f28ecb2_16x9.jpg?w=1600",
+        "credit": "ABC News",
+        "w": 1600,
+        "h": 900,
+        "clear": [
+         "logo",
+         "text",
+         "child",
+         "body",
+         "grief",
+         "mugshot"
+        ],
+        "by": "Claude, looked at each one"
+       },
+       "note": "Andrea Stewart-Cousins was the first woman, and the first Black woman, to lead the New York state Senate. A senator from 2006 and leader of its Democrats from 2012, she became majority leader in 2019 and broke up the \"three men in a room\" habit by which the state's budget had long been settled. She used the post to pass voting rights and police accountability laws, to legalize marijuana and tighten gun control, and to put abortion rights to a vote of the people. She was 76.",
+       "noteBy": "From ABC News’s obituary"
       }
      ]
     },
@@ -743,46 +890,20 @@
        "t": "The energy of thought",
        "o": "Aeon",
        "l": "https://aeon.co/essays/all-our-models-of-how-the-mind-functions-are-missing-something",
-       "why": "The only outlet checked that carried it",
-       "dek": "We have an astonishing number of models of how the mind works. All of them neglect something essential - by David Colaço & Philipp Haueis Read on Aeon"
+       "why": "The only outlet checked that carried it"
       }
      ]
     },
     {
      "name": "Back page",
-     "stories": [
-      {
-       "t": "People once needed the pope’s permission to put butter in this beloved Christmas bread",
-       "o": "Upworthy",
-       "l": "https://www.upworthy.com/people-once-needed-the-popes-permission-to-put-butter-in-this-beloved-christmas-bread/",
-       "why": "The only outlet checked that carried it",
-       "photo": {
-        "url": "https://www.upworthy.com/wp-content/uploads/sites/2/2026/11/stollen-bread-recipe.jpg?w=1200&quality=82",
-        "credit": "Upworthy",
-        "w": 1200,
-        "h": 640,
-        "clear": [
-         "logo",
-         "text",
-         "child",
-         "body",
-         "grief",
-         "mugshot"
-        ],
-        "by": "Claude, looked at each one",
-        "people": false
-       },
-       "dek": "If you’ve never had stollen bread, picture a dense, sweet, doughy loaf filled with dried fruit, nuts, and occasionally a roll of sweet marzipan or almond paste, then…"
-      },
-      {
-       "t": "79-Year-Old DoorDash Driver Reminds Woman of Her Grandpa. What Happens Next Is Incredible",
-       "o": "Sunny Skyz",
-       "l": "https://www.sunnyskyz.com/good-news/6365/79-Year-Old-DoorDash-Driver-Reminds-Woman-of-Her-Grandpa-What-Happens-Next-Is-Incredible",
-       "why": "The only outlet checked that carried it"
-      }
-     ]
+     "stories": []
     }
    ]
   }
- ]
+ ],
+ "quote": {
+  "text": "The mind is not a vessel to be filled but a fire to be kindled.",
+  "who": "Plutarch",
+  "src": ""
+ }
 }
