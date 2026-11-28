@@ -43,6 +43,12 @@ wait)
       if printf '%s' "$s" | grep -q "\"kick\": *\"$id\""; then
         if printf '%s' "$s" | grep -q '"published": *"yes"'; then
           git pull -q --rebase --autostash origin main || { echo "kick: PUBLISHED, but this checkout could not pull it"; exit 1; }
+          # a build this script started is STAGED, not live (see the Publish step in edition.yml): put the new
+          # issue into this checkout's two copies so the review works on it. Nothing is live until the reviewer pushes.
+          if [ -f .github/edition/staged.json ] && ! cmp -s .github/edition/staged.json docs/app/world-edition.json; then
+            cp .github/edition/staged.json docs/app/world-edition.json; cp .github/edition/staged.json www/world-edition.json
+            echo "kick: PUBLISHED (staged for review - NOT live until you push it) - $(git log -1 --format=%s -- .github/edition/staged.json)"; exit 0
+          fi
           echo "kick: PUBLISHED - $(git log -1 --format=%s -- docs/app/world-edition.json)"; exit 0
         fi
         echo "kick: NOT PUBLISHED - the build finished and the live edition was kept. What it said:"; printf '%s\n' "$s"; exit 3

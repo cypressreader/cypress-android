@@ -126,12 +126,26 @@ jobs:
         env:
           DATE: ${{ github.run_id }}
         run: |
-          if git diff --quiet -- www/world-edition.json docs/app/world-edition.json; then
+          # A BUILD THE REVIEWER STARTED IS STAGED, NOT PUBLISHED (David, 28 Nov 2026: 'Make the change').
+          # That morning the build went live at 11:47, the review then failed its layout check and rightly
+          # pushed nothing - and readers were left with an unread issue with no cover in place of a reviewed
+          # one. A push-started build now leaves the live files alone and hands the new issue to the reviewer
+          # at .github/edition/staged.json; only the reviewer puts it live, and only if it passes. The
+          # scheduled run stays as it was: it only fires when nothing has gone out for nine hours, which
+          # means the reviewer is not running, and an unread issue then beats a stale one.
+          FILES="www/world-edition.json docs/app/world-edition.json"
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            cp docs/app/world-edition.json .github/edition/staged.json
+            git checkout -- www/world-edition.json docs/app/world-edition.json
+            git add -N .github/edition/staged.json
+            FILES=".github/edition/staged.json"
+          fi
+          if git diff --quiet -- $FILES; then
             echo "No change to publish." >> "$GITHUB_STEP_SUMMARY"; echo "published=unchanged" >> "$GITHUB_OUTPUT"; exit 0
           fi
           git config user.name "cypressreader"
           git config user.email "davealmaguer@gmail.com"
-          git add www/world-edition.json docs/app/world-edition.json
+          git add $FILES
           git commit -m "$(head -1 "$RUNNER_TEMP/compose.txt")
 
           Written by the scheduled run. Both checks came back clean before this was committed;

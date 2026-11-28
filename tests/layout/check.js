@@ -280,8 +280,8 @@ function picScan(opts) {
        figure because its picture is the one facing it. Asking it for a second copy refused every reviewed
        edition on 28 November (the first unaided reading: 7 'problems', nothing published), because a reviewed
        issue is exactly the kind that has thin sections with pictures. The facing page's figure answers for it. */
-    const prev = pg.previousElementSibling, pl = prev && prev.classList.contains('we-op') && prev.querySelector('[data-wel]');
-    const facing = pl && lead && pl.dataset.wel === lead.dataset.wel ? prev.querySelector('figure[data-wepl]') : null;
+    /* the right-hand half is marked we-op2 and holds the lead's text; the left half holds only the picture and the headline */
+    const prev = pg.previousElementSibling, facing = pg.classList.contains('we-op2') && prev && prev.classList.contains('we-op') ? prev.querySelector('figure[data-wepl]') : null;
     if (lead) one(WE.cur[+lead.dataset.wel], (pg.getAttribute('aria-label') || '').trim(), pages.indexOf(pg) + 1, pg.querySelector('figure[data-wepl]') || facing) });
   return f;
 }

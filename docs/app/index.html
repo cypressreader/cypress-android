@@ -15194,8 +15194,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.11.28i';const APP_LABEL='1.424';
-const CHANGES=["Fixed: on small phones a photo credit in The World Edition could touch the line above it."];
+const APP_VERSION='2026.11.28j';const APP_LABEL='1.425';
+const CHANGES=["Fixed: The World Edition stayed in its night colors after the rest of the app had gone back to day.","If an issue arrives without a cover picture, the cover now finds a photograph elsewhere in the issue and leads with that story."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -16893,6 +16893,10 @@ function weAll(sc){if(DEV.dataSaver||DEV.powerSave||DEV.metered||S.offline)retur
   im._dc=1;try{im.loading='eager'}catch(e){}
   (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(next,40))};
  setTimeout(next,400)}
+/* IS THE APP DARK RIGHT NOW. The magazine asked this once, when its pages were built, and never again - so an
+   issue opened at night was still in its night colors at ten the next morning with the rest of the app in day
+   (David, 28 Nov). It is asked on every render now, and an open magazine changes with the app. */
+function weNight(){const m=(getComputedStyle($('main')||document.body).backgroundColor.match(/[\d.]+/g)||[]).concat(getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)||[255,255,255]),o=m.length>3&&+m[3]===0&&m.length>4?4:0;return .299*m[o]+.587*m[o+1]+.114*m[o+2]<128}
 function weRefresh(have){
  if(S.offline||!navigator.onLine||DEV.dataSaver||DEV.powerSave||DEV.metered)return;
  setTimeout(()=>{weUrl().then(u=>{
@@ -17473,6 +17477,7 @@ function renderWE(){
   weRefresh(WE.d);
  }
  {const sig=(S.weEd||'')+'|'+WE.d.date+'|'+WE.d.issue+'|'+(innerWidth>=600?2:1)/* folding or unfolding does rebuild: a story is laid out differently one page wide */+'|'+[...(WE.gone||[])].sort().join(',');/* sorted: the same dropped stories in another order are the same book, and used to rebuild it */
+  {const w=g.querySelector('.we');if(w)w.classList.toggle('we-day',!weNight())}
   if(WE.sig===sig&&g.querySelector('.we-sc'))return;
   /* THE BOOK IS NEVER REBUILT UNDER AN OPEN STORY (David's friend, 2026-11-28, phone: "she was on a story and
      suddenly it kicked her back to the cover"). Reproduced: with a story open, another story fails to load in
@@ -17491,11 +17496,19 @@ function renderWE(){
     or its name), not its number: the phone and the fold do not have the same pages in the same order. */
  const wePlace=(()=>{const o=g.querySelector('.we-sc'),pg=o&&o.children[WE.pg|0];
   return pg&&WE.pgEd===weEd(WE.d).id?{id:pg.id||'',lab:pg.getAttribute('aria-label')||'',i:WE.pg|0}:null})();
- const d=WE.d,e=weEd(d),c=e.cover||{},gone=WE.gone||new Set(),
+ const d=WE.d,e=weEd(d),c0=e.cover||{},gone=WE.gone||new Set(),
   secs=e.sections.map((s,i)=>({s:gone.size?Object.assign({},s,{stories:s.stories.filter(st=>!gone.has(st.l))}):s,i})).filter(x=>x.s.stories.length),
-  L=c.lead||[0,0],L0=((e.sections[L[0]]||{}).stories||[])[L[1]],lead=(L0&&!gone.has(L0.l)?L0:null)||secs[0].s.stories[0],heavy=c.mood==='heavy';
+  L=c0.lead||[0,0],L0=((e.sections[L[0]]||{}).stories||[])[L[1]],lead0=(L0&&!gone.has(L0.l)?L0:null)||secs[0].s.stories[0],heavy=c0.mood==='heavy';
+ /* A COVER WITH NO PICTURE LOOKS FOR ONE (David, 28 Nov: 'If there isn't a picture it should look at other
+    stories until it can find one'). The pipeline normally chooses the cover's picture, but an issue can reach
+    a phone before that has happened. Then the cover story becomes the first story in the issue with a
+    photograph the app would print anyway, in page order (the front of the book before the back), set as a framed picture. */
+ let c=c0,lead=lead0;
+ if(!c0.art&&!c0.draw&&!wePhotoOk(c0.photo,heavy,lead0.t)){const all=secs.flatMap(x=>x.s.stories),
+   alt=all.find(st=>st&&st.photo&&Math.max(+st.photo.w||0,+st.photo.h||0)>=1000&&wePhotoOk(st.photo,heavy,st.t));
+  if(alt){lead=alt;c=Object.assign({},c0,{photo:alt.photo,frame:1})}}
  const dt=new Date(d.date+'T12:00:00'),date=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
- const m=(getComputedStyle($('main')||document.body).backgroundColor.match(/[\d.]+/g)||[]).concat(getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)||[255,255,255]),o=m.length>3&&+m[3]===0&&m.length>4?4:0,night=.299*m[o]+.587*m[o+1]+.114*m[o+2]<128;
+ const night=weNight();
  const a='#b0362a';/* one accent for every edition (issue 46 A2) */
  const ix=new Map(),I=st=>{if(!ix.has(st)){let fu='';try{fu=new URL(st.l).origin}catch(_){}ix.set(st,cur.push({feedId:'',title:st.h||st.t,link:st.l,date:+dt,img:'',html:st.dek?'<p>'+esc(st.dek)+'</p>':'',summary:st.dek||'',ft:st.o,fu})-1)}return ix.get(st)};
  cur=WE.cur=[];secs.forEach((x,k)=>x.s.stories.forEach(st=>{const i=I(st);cur[i].wsec=x.s.name;cur[i].wnum=k+1;cur[i].wdek=st.dek||'';cur[i].wpc=(st.photo&&st.photo.credit)||'';cur[i].wph=st.photo||null;cur[i].wart=st.art||null;cur[i].wplate=st.plate||null;cur[i].winl=Array.isArray(st.inline)?st.inline:null}));
