@@ -221,7 +221,8 @@ function storyScan() {
 const LEDE = 'The decision landed late in the day, and the people who had pressed for it for years were not in the room to hear it read out. What follows is an account of how it came about, drawn from the documents and from the people who wrote them.';
 const STANDIN = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>A stand-in article for the layout check</title>'
   + '<meta property="og:title" content="A stand-in article for the layout check"></head><body><article><h1>A stand-in article for the layout check</h1>'
-  + Array.from({ length: 22 }, (_, i) => '<p>' + LEDE + ' Paragraph ' + (i + 2) + ' carries the same weight of text as the one above it, so a page fills the way a real story fills it.</p>').join('') + '</article></body></html>';
+  + /* each paragraph OPENS on its own number: when they all opened on the same sentence, a paragraph split across two pages left the same opening words on both, and at larger text the check reported 'the same paragraph is printed on two pages' 120 times for a story that was laid out correctly (the grid's first run, 28 Nov 2026) */
+  Array.from({ length: 22 }, (_, i) => '<p>Paragraph ' + (i + 2) + ' opens here. ' + LEDE + ' It carries the same weight of text as the one above it, so a page fills the way a real story fills it.</p>').join('') + '</article></body></html>';
 /* the page measures every page, on screen or not; pages that are off screen are not painted any more (issue 54), so they are shown for the measurement only */
 const shown = async (page, fn, opts) => { const h = await page.addStyleTag({ content: '.we-sc>.we-pg{visibility:visible!important}' }); const r = await page.evaluate(fn, opts); await h.evaluate(e => e.remove()); return r };
 const measure = (page, opts) => shown(page, inPage, opts);
