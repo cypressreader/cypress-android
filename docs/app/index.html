@@ -17088,7 +17088,7 @@ function weWide(h){const w=(h.textContent.match(/\S+/g)||[]).sort((a,b)=>b.lengt
  const s=document.createElement('span');s.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;left:0;top:0';s.textContent=w;h.appendChild(s);
  const r=s.offsetWidth/((h.clientWidth||h.parentNode.clientWidth)||1);s.remove();return r}
 function weWords(pg){for(const h of pg.querySelectorAll('h3,.we-sh,.we-th')){h.style.removeProperty('font-size');const r=weWide(h);
- if(r>1)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)/r*.98).toFixed(2)+'px'}}
+ if(r>.96)h.style.fontSize=(parseFloat(getComputedStyle(h).fontSize)/r*.94).toFixed(2)+'px'}}
 function weFoot(pg,b){const fo=pg.querySelector('.we-fo'),fc=b.querySelector(':scope>.we-fg>figcaption');
  if(!fc||getComputedStyle(fc).position!=='absolute')return;
  if(fo)fc.style.paddingBottom=Math.ceil(pg.getBoundingClientRect().bottom-fo.getBoundingClientRect().top+8)+'px';
@@ -17136,6 +17136,11 @@ function weTocMore(pg){const l=pg&&pg.querySelector('.we-tl');if(!l)return;
 addEventListener('scroll',e=>{const t=e.target;
  if(t&&t.classList&&t.classList.contains('we-tl'))weTocMore(t.parentNode)},true);
 function weFitAll(){document.querySelectorAll('.we-pg[data-fit]').forEach(weFitPg)}
+/* EVERY TIME A TYPEFACE ARRIVES, THE PAGES ARE FITTED AGAIN (the lock's first run on GitHub, 28 Nov 2026: the
+   same build passed here and split 'spokesperson' in two there). The pages were fitted once when drawn and once
+   when the fonts waiting AT THAT MOMENT had loaded; the headline face is asked for a little later, arrives
+   wider than the stand-in it replaces, and nothing fitted the page again. `loadingdone` fires for every batch. */
+try{document.fonts.addEventListener('loadingdone',()=>{clearTimeout(weFitAll.t);weFitAll.t=setTimeout(()=>{if(S.sel==='we'&&document.querySelector('.we-sc')){weFit();weFitAll()}},80)})}catch(e){}
 /* issue 53: the turn is a plain opaque swap. The curl (issues 33, 48) was built from copies of the pages, and the Fold's compositor kept leaving one behind (a ghost of the old page over the new one). There are no copies now: the one scroller jumps to the new page and nothing else exists in the DOM. A curl may come back later only if it is proven ghost-free on the real device. */
 /* a finger turns the page; up and down still scroll inside the page */
 function weSwipe(sc){
@@ -17474,7 +17479,7 @@ function weRdClose(fromPop){if(WE.resettle)setTimeout(()=>{WE.resettle=0;weSettl
  if(WE.snap)WE.snap();if(WE.lab)WE.lab();if(opn)try{opn.focus({preventScroll:true})}catch(e){}}
 function weFit(){const cv=document.querySelector('.we-cv'),h=cv&&cv.querySelector('.we-h');if(!h||!cv.clientHeight)return;cv.classList.remove('we-ns','we-tall');
  if(cv.classList.contains('we-cs')){/* the cover spread: the headline has half the screen's width and the room under the picture */const ci=cv.querySelector('.we-ci');for(const z of [12,11,10,9,8.2,7.4,6.6,5.8]){h.style.fontSize=z+'cqw';if(ci.scrollHeight<=cv.clientHeight+1)break}/* the right-hand page: on a short screen, or with the phone's text turned up, three cover lines do not fit under the picture - the last was cut by the page number and 'Swipe to open' fell off the page. A cover line that does not fit is not printed. */const c2=document.querySelector('.we-cv.we-cs2'),s2=c2&&c2.querySelector('.we-sw'),l2=c2&&c2.querySelector('.we-cls');if(s2){const o2=()=>s2.getBoundingClientRect().bottom>c2.getBoundingClientRect().bottom-c2.clientWidth*.07;while(l2&&l2.children.length&&o2())l2.lastElementChild.remove();const dk=c2.querySelector('.we-cdk');if(dk&&o2())dk.remove()}return}/* the publisher's headline is never cut: it steps down in size until it fits, then the shape goes, then the cover grows */
- const Z=cv.classList.contains('we-on')?[8.4,7.6,6.8,6,5.4]:[11,10,9,8,7,6],ci=cv.firstElementChild,sw=cv.querySelector('.we-sw'),over=()=>ci.scrollHeight>cv.clientHeight+1||weWide(h)>1||(sw&&sw.getBoundingClientRect().bottom>cv.getBoundingClientRect().bottom-cv.clientWidth*.05);/* the last line on the cover stays clear of the frame and the page number: a flex column lets it slide into the padding without ever reporting an overflow */
+ const Z=cv.classList.contains('we-on')?[8.4,7.6,6.8,6,5.4]:[11,10,9,8,7,6],ci=cv.firstElementChild,sw=cv.querySelector('.we-sw'),over=()=>ci.scrollHeight>cv.clientHeight+1||weWide(h)>.96||(sw&&sw.getBoundingClientRect().bottom>cv.getBoundingClientRect().bottom-cv.clientWidth*.05);/* the last line on the cover stays clear of the frame and the page number: a flex column lets it slide into the padding without ever reporting an overflow */
  for(const z of Z){h.style.fontSize=z+'cqw';if(!over())return}
  /* then a cover line goes before the cover's shape does: two lines that fit beat three that push 'Swipe to open' onto the frame */
  {const cl=cv.querySelector('.we-cls');while(cl&&cl.children.length&&over())cl.lastElementChild.remove();if(!over())return}
