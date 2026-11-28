@@ -232,7 +232,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
 
  if(made){
   f.rev=new Date().toISOString();/* an issue corrected during its own day must still reach a phone that already has it */
-  fs.writeFileSync(EDITION,JSON.stringify(f,null,1));
+  fs.writeFileSync(EDITION,JSON.stringify(f,null,1));/* THE TWO COPIES NEVER PART (the reviewer, 28 Nov 2026): told to work on the docs copy, this wrote docs only, the next tool read the www copy and mirrored it back, and a whole reading pass was silently undone. Writing the docs copy now writes its twin. */{const P=require('path'),_d=P.resolve(__dirname,'../../docs/app/world-edition.json'),_w=P.resolve(__dirname,'../../www/world-edition.json');if(P.resolve(EDITION)===_d)try{fs.writeFileSync(_w,JSON.stringify(f,null,1))}catch(e){}}
   try{if(path.resolve(EDITION)===www)fs.writeFileSync(docs,JSON.stringify(f,null,1))}catch(e){}
  }
  for(const b of briefs)console.log('  '+b);

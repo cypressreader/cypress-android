@@ -129,7 +129,7 @@ if(DROPSEC){let n=0;
  for(const c of counts)console.log('  '+c.name+': '+c.left+' stories');
  const low=counts.find(c=>c.left<10);if(low){console.error(low.name+' would be left with '+low.left+' stories - nothing written');process.exit(2)}
  console.log('dropped "'+DROPSEC+'"'+(INED?' from '+INED:'')+': '+n+' stor'+(n===1?'y':'ies'));
- if(WRITE){f.rev=new Date().toISOString();fs.writeFileSync(EDITION,JSON.stringify(f,null,1));if(!GIVEN)try{fs.writeFileSync(DOCS,JSON.stringify(f,null,1))}catch(e){}console.log('written, rev '+f.rev+' - run cover.js again')}
+ if(WRITE){f.rev=new Date().toISOString();fs.writeFileSync(EDITION,JSON.stringify(f,null,1));/* THE TWO COPIES NEVER PART (the reviewer, 28 Nov 2026): told to work on the docs copy, this wrote docs only, the next tool read the www copy and mirrored it back, and a whole reading pass was silently undone. Writing the docs copy now writes its twin. */{const P=require('path'),_d=P.resolve(__dirname,'../../docs/app/world-edition.json'),_w=P.resolve(__dirname,'../../www/world-edition.json');if(P.resolve(EDITION)===_d)try{fs.writeFileSync(_w,JSON.stringify(f,null,1))}catch(e){}}if(!GIVEN)try{fs.writeFileSync(DOCS,JSON.stringify(f,null,1))}catch(e){}console.log('written, rev '+f.rev+' - run cover.js again')}
  else console.log('(nothing written - add --write)');
  process.exit(0)}
 if(GOT&&OUT){
@@ -151,7 +151,7 @@ if(r.err){console.error('\n'+r.err);process.exit(2)}
 console.log('\nread '+sh.cards.length+', kept '+r.kept+', refused '+r.refused.length+(Object.keys(r.byRule).length?' ('+Object.entries(r.byRule).map(([k,n])=>n+' under '+k).join(', ')+')':'')+', summaries dropped '+r.dekless.length);
 for(const c of r.counts)console.log('  '+c.name+': '+c.left+' stories');
 if(WRITE){f.rev=new Date().toISOString();
- fs.writeFileSync(EDITION,JSON.stringify(f,null,1));
+ fs.writeFileSync(EDITION,JSON.stringify(f,null,1));/* THE TWO COPIES NEVER PART (the reviewer, 28 Nov 2026): told to work on the docs copy, this wrote docs only, the next tool read the www copy and mirrored it back, and a whole reading pass was silently undone. Writing the docs copy now writes its twin. */{const P=require('path'),_d=P.resolve(__dirname,'../../docs/app/world-edition.json'),_w=P.resolve(__dirname,'../../www/world-edition.json');if(P.resolve(EDITION)===_d)try{fs.writeFileSync(_w,JSON.stringify(f,null,1))}catch(e){}}
  if(!GIVEN)try{fs.writeFileSync(DOCS,JSON.stringify(f,null,1))}catch(e){}/* never the deployed copy when an explicit --edition was given: see clear.js */
  console.log('written, rev '+f.rev)}
 else console.log('(nothing written - add --write)');

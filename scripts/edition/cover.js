@@ -141,7 +141,7 @@ for(const e of f.editions||[]){
  if(r.step==='type')bare++;
 }
 if(WRITE){f.rev=new Date().toISOString();
- fs.writeFileSync(EDITION,JSON.stringify(f,null,1));
+ fs.writeFileSync(EDITION,JSON.stringify(f,null,1));/* THE TWO COPIES NEVER PART (the reviewer, 28 Nov 2026): told to work on the docs copy, this wrote docs only, the next tool read the www copy and mirrored it back, and a whole reading pass was silently undone. Writing the docs copy now writes its twin. */{const P=require('path'),_d=P.resolve(__dirname,'../../docs/app/world-edition.json'),_w=P.resolve(__dirname,'../../www/world-edition.json');if(P.resolve(EDITION)===_d)try{fs.writeFileSync(_w,JSON.stringify(f,null,1))}catch(e){}}
  if(!GIVEN)try{fs.writeFileSync(DOCS,JSON.stringify(f,null,1))}catch(e){}/* never the deployed copy when an explicit --edition was given: see clear.js */
  console.log('written, rev '+f.rev)}
 else console.log('(nothing written - add --write)');
