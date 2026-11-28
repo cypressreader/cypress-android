@@ -15318,7 +15318,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.11.28k';const APP_LABEL='1.426';
-const CHANGES=["The World Edition now arrives in full over mobile data: a newer issue, a new cover and its pictures no longer wait for Wi-Fi. Turn on Data saver in Settings, or Android Data Saver, to hold it back."];
+const CHANGES=["Fixed: with very large text, a story with a long headline could print one paragraph and stop; it now carries on overleaf, and its picture moves with it instead of being left out.","The World Edition now arrives in full over mobile data: a newer issue, a new cover and its pictures no longer wait for Wi-Fi. Turn on Data saver in Settings, or Android Data Saver, to hold it back."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17469,14 +17469,18 @@ let said=!!q,who='';
  const two=sc.clientWidth>=600;WE.two=two;/* the shape this story was cut for, so a fold can tell it is now wrong */
  let pg,bd,pages=[],cap,drop;
  /* the story is laid out at full size; if its last page would be mostly blank it is laid out again a step smaller (issue 47 item 3: a story never trails off into an empty page) */
- const lay=sz=>{pages.forEach(p=>p.remove());pages=[];cap=0;drop=1;
-  const mk=(first)=>{const p=wePage(a,first,!two);if(sz<1)p.style.setProperty('--wsz',sz);p.classList.add('we-v'+lv);return p};
+ let held=null;
+ const lay=sz=>{pages.forEach(p=>p.remove());pages=[];cap=0;drop=1;held=null;
+  /* A PICTURE THAT WILL NOT FIT ON THE OPENING PAGE GOES TO THE TOP OF THE NEXT ONE (the grid, 28 Nov 2026: at 130%
+     text on the fold's short screen four stories printed 'Photo: ...' in the byline and no photograph anywhere - the
+     headline and summary filled the page and the picture was thrown away). It used to be removed; now it is held. */
+  const mk=(first)=>{const p=wePage(a,first,!two);if(sz<1)p.style.setProperty('--wsz',sz);p.classList.add('we-v'+lv);if(!first&&held){p.querySelector('.we-bd').prepend(held);held=null}return p};
   pg=mk(1);sc.insertBefore(pg,sc.children[at]||null);bd=pg.querySelector('.we-bd');pages.push(pg);
   /* issue 42 item 4 / 47: the story prints its own picture; the page shape (lv) sets how big. A drawn plate stands in when no photo passes. */
   {const fh=weFig(a)||weArtFig(a)||wePlate(a.wplate);if(fh)bd.insertAdjacentHTML('afterbegin',fh);wePics(pg);
    const fg=bd.querySelector('.we-fst');
    if(fg&&bd.scrollHeight>bd.clientHeight+1){for(const hh of [40,32,26,20,15]){fg.style.setProperty('--wfh2',hh+'cqw');if(bd.scrollHeight<=bd.clientHeight+1)break}
-    if(bd.scrollHeight>bd.clientHeight+1)fg.remove()}}
+    if(bd.scrollHeight>bd.clientHeight+1){fg.remove();fg.style.setProperty('--wfh2','32cqw');held=fg}}}
   const q=out.map(x=>x.cloneNode(true));
   if(!two){for(const el of q){if(drop&&el.tagName==='P'&&!el.className&&el.textContent.length>40&&/^[\u201c"'\u2018]?\p{Lu}/u.test(el.textContent))el.classList.add('we-dc'),drop=0;/* issue 54: only a paragraph that opens on a capital gets a drop cap - a fragment that opens mid-word printed one huge lowercase letter */bd.append(el)}}
   else{/* issue 42 item 3: a paragraph taller than the page it landed on is split at a word and carries on. */
@@ -17528,7 +17532,15 @@ let said=!!q,who='';
      if(bd.scrollHeight<=bd.clientHeight+1)continue;
     }
     const rest=cap<13?weCut(bd,el):null;
-    if(rest)q.unshift(rest);else break;
+    if(rest)q.unshift(rest);
+    /* WHEN NOT ONE LINE OF THE STORY FITS UNDER ITS HEADLINE, THE STORY STARTS ON THE NEXT PAGE - IT DOES NOT STOP
+       (the grid, 28 Nov 2026: at 130% text on the fold's short screen a long headline and summary filled the first
+       page; the first paragraph could not be cut to fit, the loop gave up, and the reader got one overflowing
+       paragraph and 'End of the story' with twenty-one paragraphs never printed). The opening page keeps its
+       headline and the text begins overleaf. Tried once per paragraph, so a page that can hold nothing ends it. */
+    else if(cap<13&&bd.children.length===1&&!el.dataset.np){el.dataset.np=1;el.remove();pg.querySelector('.we-more').style.visibility='';
+     pg=mk(0);sc.insertBefore(pg,pages[pages.length-1].nextSibling);pages.push(pg);bd=pg.querySelector('.we-bd');cap++;q.unshift(el)}
+    else break;
    }}};
  lay(1);
  if(two){/* how full is the last page? under a third: the text steps down and is laid out again */
@@ -17569,7 +17581,10 @@ let said=!!q,who='';
    b.setAttribute('aria-pressed',String(on));b.textContent=on?'On your shelf':'Keep this story';
    toast(on?'Kept on your shelf':'Taken off your shelf');
   });
-  const last=pages[pages.length-1],lb=last.querySelector('.we-bd');lb.append(fin);
+  const last=pages[pages.length-1],lb=last.querySelector('.we-bd');
+  /* a SHORT story never reaches a second page of text, so the picture held back from the first page had nowhere to go: it takes the closing page, above the end mark */
+  if(held){const pH=wePage(a,false,!two);pH.className=last.className;{const z=last.style.getPropertyValue('--wsz');if(z)pH.style.setProperty('--wsz',z)}sc.insertBefore(pH,last.nextSibling);pages.push(pH);const bH=pH.querySelector('.we-bd');bH.append(held);held=null;bH.append(fin)}
+  else lb.append(fin);
   if(two&&lb.scrollHeight>lb.clientHeight+1){const u=fin.querySelector('.we-nu');if(u)u.remove();
    /* issue 49: a full last page used to lose its end mark altogether. Every story ends with one: when even the bare mark
       does not fit, the story's last block goes over the page with it, so the mark never sits alone on an empty page. */
