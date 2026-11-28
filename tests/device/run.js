@@ -48,6 +48,34 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
   const storyTour = async (s, turns = 2, i = 0) => { await openStory(i); await page.evaluate(TRACE); await trace(); await shot(s, 'story'); const pg = () => page.evaluate(() => { const b = document.querySelector('.book'), im = [...document.querySelectorAll('#rd .body img')].filter(x => !x.closest('.tl,.tl-leaf')); return { pg: R.pg, np: R.np, busy: R.busy, web: R.web, cls: b ? b.className : '', imgs: im.length, loaded: im.filter(x => x.complete && x.naturalWidth).length } }).catch(e => ({ err: String(e.message).slice(0, 80) }));
     /* run 17: some stories (all from one site) stayed on page 1 through every swipe although the swipes arrived as real movement. Record the page before and after each swipe, and the last touch events when the page did not move */
     for (let i = 1; i <= turns; i++) { const b4 = await pg(); await swipe(.85, .5, .15, .5); const af = await pg(); await shot(s, 'turn' + i); if (b4.pg === af.pg) note({ noTurn: s.name, swipe: i, before: b4, after: af, ev: await page.evaluate(() => (window.__tr || { ev: [] }).ev.slice(-14)).catch(() => []) }) } const f = await facts(); { const tc = await trace(); if (tc.length) note({ tour: s.name, trace: tc }) } await back(); return f };
+  /* THE MAGAZINE ON A REAL ANDROID (added 28 Nov 2026). Every layout bug David reported that day came from
+     Android itself - its font-size setting scales every font in the WebView, which no desktop browser can
+     imitate exactly - and the device test had never opened The World Edition. This opens it, turns to every
+     page, and on each one looks for a line of text sitting on another or hanging off the page. It reports
+     what it finds and photographs the cover and each page with a problem. */
+  const weTour = async (s, label = '') => {
+    await page.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.sel = 'we'; render() });
+    await page.waitForSelector('.we-sc .we-pg', { timeout: 60000 }); await sleep(9000); await shot(s, 'we-cover' + label);
+    const n = await page.evaluate(() => document.querySelector('.we-sc').children.length), probs = [];
+    for (let i = 0; i < n; i += await page.evaluate(() => innerWidth >= 600 ? 2 : 1)) {
+      await page.evaluate(i => WE.go(i, 1), i); await sleep(700);
+      const f = await page.evaluate(() => { const out = [], sc = document.querySelector('.we-sc');
+        for (const pg of [...sc.children].filter(x => x.classList.contains('we-cur'))) { const pr = pg.getBoundingClientRect(), nm = (pg.getAttribute('aria-label') || '').slice(0, 24), rs = [];
+          const w = document.createTreeWalker(pg, NodeFilter.SHOW_TEXT), r = document.createRange(); let t;
+          while ((t = w.nextNode())) { const el = t.parentElement, cs = getComputedStyle(el); if (!t.nodeValue.trim() || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
+            r.selectNodeContents(t); for (const q of r.getClientRects()) if (q.width > 3 && q.height > 3) rs.push({ q, el, s: t.nodeValue.trim().slice(0, 28) }) }
+          for (let a = 0; a < rs.length; a++) { const A = rs[a]; if (A.q.bottom > pr.bottom + 2 && A.q.top < pr.bottom && pg.scrollHeight <= pg.clientHeight + 2) out.push(nm + ': "' + A.s + '" hangs off the page');
+            for (let b = a + 1; b < rs.length; b++) { const B = rs[b]; if (A.el === B.el || A.el.contains(B.el) || B.el.contains(A.el)) continue;
+              const ox = Math.min(A.q.right, B.q.right) - Math.max(A.q.left, B.q.left), oy = Math.min(A.q.bottom, B.q.bottom) - Math.max(A.q.top, B.q.top);
+              if (ox > 4 && oy > 4) out.push(nm + ': "' + A.s + '" on "' + B.s + '" (' + Math.round(oy) + 'px)') } } }
+        return [...new Set(out)].slice(0, 6) });
+      if (f.length) { probs.push(...f); await shot(s, 'we-p' + i + label) }
+    }
+    const info = await page.evaluate(() => ({ pages: document.querySelector('.we-sc').children.length, day: document.querySelector('.we').classList.contains('we-day'), cover: !!document.querySelector('.we-cv img'),
+      textScale: (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;visibility:hidden;font:100px/1 serif'; d.textContent = 'M'; document.body.appendChild(d); const h = d.getBoundingClientRect().height; d.remove(); return +(h / 100).toFixed(2) })() }));
+    await page.evaluate(() => { S.sel = 'all'; render() }).catch(() => {});
+    return Object.assign(info, { problems: probs });
+  };
   const step = async (name, fn, always) => {
     if (!always && ONLY.length && !ONLY.includes(name)) return;
     const s = { name, ok: true, shots: [] }, t = Date.now(), e0 = errs.length;
@@ -118,6 +146,17 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
   /* other screens on the same emulator: Fold cover (411x902), Fold open (884x1104), then the open Fold turned sideways */
   await step('big-text', async s => {
     try { await sx('settings put system font_scale 1.3'); await restart(); await shot(s); return await storyTour(s, 1) }
+    finally { await sx('settings put system font_scale 1.0'); await restart() }
+  });
+
+  /* the magazine three ways: as shipped, with the font size one notch up at night (David's own phone), and two notches up */
+  await step('magazine', async s => weTour(s));
+  await step('magazine-large-night', async s => {
+    try { await sx('settings put system font_scale 1.15'); await sx('cmd uimode night yes'); await restart(); return await weTour(s, '-115n') }
+    finally { await sx('settings put system font_scale 1.0'); await sx('cmd uimode night no'); await restart() }
+  });
+  await step('magazine-xlarge', async s => {
+    try { await sx('settings put system font_scale 1.3'); await restart(); return await weTour(s, '-130') }
     finally { await sx('settings put system font_scale 1.0'); await restart() }
   });
 
