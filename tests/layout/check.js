@@ -24,7 +24,12 @@ const ROOT = path.resolve(__dirname, '../../www'), OUT = path.resolve(process.en
 /* 'cover' is the Fold folded - about 320 CSS pixels wide, and the size three passes of this check never
    looked at while every section label on David's cover screen had a headline lying across it. A phone at
    412 did not show it; 320 did. Anything that only breaks when the type has to wrap breaks here first. */
-const SIZES = { cover: [320, 720], phone: [412, 915], fold: [884, 1104] };
+/* small = a 360-wide Android; foldshort = the Fold's inner screen at the height the app really gets (David's screenshots, 28 Nov 2026) */
+const SIZES = { cover: [320, 720], small: [360, 740], phone: [412, 915], fold: [884, 1104], foldshort: [884, 871] };
+/* THE GRID'S THREE SWITCHES (tests/layout/grid.js): EDITION=file is served in place of the bundled issue, so several
+   runs can check different issues at once; TEXTZOOM=1.15 enlarges every font the way Android's font-size setting
+   does; NIGHT=1 opens the app in the dark. */
+const { bigText, TZ } = require('../../scripts/edition/app'), EDITION = process.env.EDITION || '', NIGHT = !!process.env.NIGHT;
 const WANT = (process.env.WIDTHS || 'cover,phone,fold').split(',');
 const SELF = !!process.env.SELFTEST;
 fs.mkdirSync(OUT, { recursive: true });
@@ -42,7 +47,10 @@ const serve = () => new Promise(res => { const s = https.createServer(cert(), (q
      edition whose drawing sat on a story with no photograph (found 2026-11-28: three false failures on an
      edition whose four drawings all answer on the live site). The one folder is answered from where it lives. */
   if (!fs.existsSync(f) && /^\/we-art\/[\w.-]+$/.test(q.url.split('?')[0])) f = path.join(ROOT, '../docs/app', q.url.split('?')[0]);
-  if (!(f.startsWith(ROOT) || f.startsWith(path.join(ROOT, '../docs/app/we-art'))) || !fs.existsSync(f)) { r.writeHead(404); return r.end() } r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r) });
+  if (!(f.startsWith(ROOT) || f.startsWith(path.join(ROOT, '../docs/app/we-art'))) || !fs.existsSync(f)) { r.writeHead(404); return r.end() } r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' });
+  if (EDITION && path.basename(f) === 'world-edition.json') return r.end(fs.readFileSync(EDITION));
+  if (TZ > 1 && f.endsWith('index.html')) return r.end(bigText(fs.readFileSync(f, 'utf8'), TZ));
+  fs.createReadStream(f).pipe(r) });
   s.listen(0, '127.0.0.1', () => res(s)) });
 
 /* ---- runs inside the page: everything measured on the page as drawn ---- */
@@ -218,7 +226,7 @@ const STANDIN = '<!doctype html><html lang="en"><head><meta charset="utf-8"><tit
 const shown = async (page, fn, opts) => { const h = await page.addStyleTag({ content: '.we-sc>.we-pg{visibility:visible!important}' }); const r = await page.evaluate(fn, opts); await h.evaluate(e => e.remove()); return r };
 const measure = (page, opts) => shown(page, inPage, opts);
 async function open(browser, url, w, h) {
-  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: false, hasTouch: false, ignoreHTTPSErrors: true }), page = await ctx.newPage();
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: false, hasTouch: false, ignoreHTTPSErrors: true, colorScheme: NIGHT ? 'dark' : 'light' }), page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(e.message));
   /* publishers are unreachable from a cloud runner, so without this only one story in eighteen ever loads and the check measures empty pages.
      A stand-in article answers every off-site page fetch, so the pages carry the type a reader would see. Pictures are left alone. STANDIN=0 turns it off. */

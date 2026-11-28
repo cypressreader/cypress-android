@@ -64,4 +64,4 @@ async function openApp({fixtures,viewport,wake=true}={}){
  return{page,ctx,url,close:async()=>{await browser.close();srv.close()}};
 }
 
-module.exports={openApp,ROOT};
+module.exports={openApp,ROOT,bigText,TZ};
