@@ -118,7 +118,12 @@ function build(src){
      const fresh=words.filter(w=>!hw.has(w)).length;
      if(words.length<6||fresh<Math.max(4,Math.ceil(words.length*.3)))d='';
      else d=d.replace(/^([a-z])/,c=>c.toUpperCase())}
-    if(d&&dekFits(o.t,d,r&&r.text))o.dek=d.slice(0,170);
+    /* A SUMMARY LINE ENDS ON A SENTENCE OR IT IS NOT PRINTED. This line used to be cut at 170 characters
+       wherever that fell, and feeds cut their own at about 165, so lines ended 'as the U.S' and 'a central
+       plank' - the reading pass dropped eight in one issue (28 Nov). A short line is taken whole; a long one
+       is taken back to its last full sentence inside 200 characters; with no sentence end, there is no line. */
+    if(d.length>150){const m=d.slice(0,200).match(/^[\s\S]*[.!?\u2026]["\u201d\u2019)]?(?=\s|$)/);d=m&&m[0].length>=25&&!/\b(U\.S|U\.K|Mr|Mrs|Ms|Dr|St|vs)\.$/.test(m[0])?m[0].trim():''}
+    if(d&&dekFits(o.t,d,r&&r.text))o.dek=d;
    }
    /* `kind` is left out rather than guessed */
    stories.push(o);kept.push({...st,section:s.name,words:r.words});

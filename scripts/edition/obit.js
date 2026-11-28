@@ -83,9 +83,16 @@ async function wiki(name,hint){
 (async()=>{
  if(!GOT){console.log('need --gathered <file from gather.js>');process.exit(1)}
  const got=JSON.parse(fs.readFileSync(GOT,'utf8'));
- const obit=(got.kept||[]).find(k=>k.section==='Obituary')
-   ||(got.kept||[]).find(k=>/\b(dies|died|dead) at \d{2}\b|\bobituary\b/i.test(k.title||''));
- if(!obit){console.log('no obituary in this edition');process.exit(0)}
+ /* THE SUBJECT IS THE STORY ON THE PAGE, NOT THE FIRST DEATH IN THE GATHERED FILE. The first unaided reading
+    (28 Nov) refused the gathered file's obituary, the page went to a different person, and this script
+    collected material on the refused one - it would have written one person's life onto another's page.
+    So: read the edition, take the story actually printed first on its Obituary page, and find THAT story's
+    text. If the page is empty, or its story was never gathered, there is no note. */
+ let onPage=null;try{const f=JSON.parse(fs.readFileSync(fs.existsSync(DOCS)?DOCS:EDITION,'utf8'));
+  for(const e of f.editions||[]){const sc=(e.sections||[]).find(x=>x.name==='Obituary'&&(x.stories||[]).length);if(sc){onPage=sc.stories[0];break}}}catch(e){}
+ if(!onPage){console.log('no obituary in this edition');process.exit(0)}
+ const obit=(got.kept||[]).find(k=>k.link===onPage.l||(k.swap&&k.swap.l===onPage.l)||(k.sibs||[]).some(x=>x&&x.l===onPage.l));
+ if(!obit){console.log('the obituary on the page ('+String(onPage.t).slice(0,60)+') is not in the gathered file - no note');process.exit(0)}
 
  const name=nameFrom(obit.swap&&obit.swap.t||obit.title);
  /* what the headline says about them, which is what tells two people of the same name apart */
