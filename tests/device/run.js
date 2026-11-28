@@ -50,7 +50,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     for (let i = 1; i <= turns; i++) { const b4 = await pg(); await swipe(.85, .5, .15, .5); const af = await pg(); await shot(s, 'turn' + i); if (b4.pg === af.pg) note({ noTurn: s.name, swipe: i, before: b4, after: af, ev: await page.evaluate(() => (window.__tr || { ev: [] }).ev.slice(-14)).catch(() => []) }) } const f = await facts(); { const tc = await trace(); if (tc.length) note({ tour: s.name, trace: tc }) } await back(); return f };
   /* THE MAGAZINE ON A REAL ANDROID (added 28 Nov 2026). Every layout bug David reported that day came from
      Android itself - its font-size setting scales every font in the WebView, which no desktop browser can
-     imitate exactly - and the device test had never opened The World Edition. This opens it, turns to every
+     imitate exactly - and the `world` and `we-widths` steps open The World Edition only at the standard size. This opens it, turns to every
      page, and on each one looks for a line of text sitting on another or hanging off the page. It reports
      what it finds and photographs the cover and each page with a problem. */
   const weTour = async (s, label = '') => {
