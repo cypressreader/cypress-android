@@ -2847,3 +2847,6 @@ headline lying across it. Both the grid track and the row itself now have a cont
 
 ## 1.426 (needs a real phone)
 - [ ] On mobile data (not Wi-Fi), with the magazine open, a newer issue published on the site arrives within about ten minutes; the diagnostics "edition ... rev" line changes to the newer time. With Android's Data Saver on, it does not.
+
+## 1.427 (needs a real phone)
+- [ ] Dynamic theme, phone in light mode: The World Edition's section pages and story pages are light; switch the phone to dark mode and they go dark; back to light and they return, without leaving the magazine.
