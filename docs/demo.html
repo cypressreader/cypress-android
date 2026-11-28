@@ -5624,6 +5624,15 @@ html.dynx[data-theme=dynamic] #rd .rf-next[hz-cgoj3z]::after{content:"";position
 .we:not(.we-day) .we-sp{--wb:#10151d;--wi:#e2ddd2;--wm:#99a0ad;--wl:#2a3344;background:var(--wb);color:var(--wi)}
 /* the cover spread is ONE picture across both pages: the rule down the middle that separates two pages has nothing to separate there (David, 28 Nov) */
 .we-pg.we-cs2:nth-child(even){border-left:0}
+/* THE PICTURE IS THE STAR OF A FULL-PICTURE PAGE (David, 28 Nov 2026, the first day he saw the magazine in daylight:
+   'this black text is hard to read and covers a lot of the picture'). On the fold a one-story section opens across
+   both pages, and the left page's headline sits in its own holder (.we-ldh) that the white-on-picture rules never
+   named - so in day colors it printed dark ink straight across the photograph, from the top, at full size. It now
+   does what the phone's version always did: white, at the foot of the page over the darkened band, and a size
+   that leaves the picture alone. */
+.we-ng>.we-in>.we-ldh{flex:0 0 auto;margin:0 0 8cqw;color:#fff;justify-content:flex-end}
+.we-op.we-ng .we-ldh h3{color:#fff;font-size:clamp(24px,7.4cqw,46px);line-height:1.02}
+.we-op.we-ng .we-ldh p,.we-op.we-ng .we-ldh small,.we-op.we-ng .we-ldh small *{color:rgba(255,255,255,.88)}
 .we-nd .we-sd{display:none}
 /* 'How this edition was picked' is a page of prose: it was stepped down until it fitted, to a size nobody would read (David's recordings, 28 Nov 2026). It keeps its own size and scrolls, like the contents. */
 .we .we-sc>.we-pg.we-how{overflow-y:auto;touch-action:pan-y;scrollbar-width:none}
@@ -15320,7 +15329,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.11.29a';const APP_LABEL='1.428';
-const CHANGES=["The World Edition keeps trying for a story when the phone's connection was not ready, instead of giving up on it after a few seconds.","The diagnostics report now says why a download was refused and lists the magazine's own downloads."];
+const CHANGES=["The World Edition keeps trying for a story when the phone's connection was not ready, instead of giving up on it after a few seconds.","The diagnostics report now says why a download was refused and lists the magazine's own downloads.","On a folding phone in daylight, the headline on a full-picture page is white again and sits at the foot of the page, so the photograph is not covered."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
