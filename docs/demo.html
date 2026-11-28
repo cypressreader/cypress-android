@@ -5625,6 +5625,8 @@ html.dynx[data-theme=dynamic] #rd .rf-next[hz-cgoj3z]::after{content:"";position
 /* the cover spread is ONE picture across both pages: the rule down the middle that separates two pages has nothing to separate there (David, 28 Nov) */
 .we-pg.we-cs2:nth-child(even){border-left:0}
 .we-nd .we-sd{display:none}
+/* 'How this edition was picked' is a page of prose: it was stepped down until it fitted, to a size nobody would read (David's recordings, 28 Nov 2026). It keeps its own size and scrolls, like the contents. */
+.we .we-sc>.we-pg.we-how{overflow-y:auto;touch-action:pan-y;scrollbar-width:none}
 .we-cv .we-cls{flex-shrink:0}
 /* on the framed cover the lead story follows the cover lines: it keeps its own air above it, and the page number, which landed on the frame's rule, is not printed on a cover */
 .we-fr .we-cls+.we-lead{margin-top:4cqw}.we-fr>.we-fo{display:none}
@@ -15318,7 +15320,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.11.28l';const APP_LABEL='1.427';
-const CHANGES=["Fixed: with the Dynamic theme, The World Edition stayed in its night colors all day."];
+const CHANGES=["Fixed: with the Dynamic theme, The World Edition stayed in its night colors all day.","A section page in The World Edition now fetches its own story as soon as you reach it, so pages no longer sit half empty waiting for text.","\"How this edition was picked\" is set at a readable size and scrolls.","On a folding phone, a story opened from its own section page no longer repeats the photograph showing on the page beside it.","A pulled quote is now always something someone said, never a title in quotation marks."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17029,6 +17031,20 @@ function weNight(){
  for(const el of [$('main'),document.body,r]){if(!el)continue;const m=getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
   if(m&&m.length>=3&&!(m.length>3&&+m[3]===0))return .299*m[0]+.587*m[1]+.114*m[2]<128}
  try{return matchMedia('(prefers-color-scheme:dark)').matches}catch(e){return false}}
+/* A PAGE THE READER IS LOOKING AT ASKS FOR ITS OWN STORY (David's fold recording, 28 Nov 2026: the Obituary's
+   right-hand page held a short note over a blank column, the archive story's held one line, the Long read
+   opened on a headline alone at the foot of an empty page). Those pages fill with the story's opening - but
+   only once its text has been downloaded, and the downloader works through the issue in order and gives up
+   on a story after three failures. So a page could stay hollow for as long as it was on screen, and a story
+   that had since been opened and read never went back to fill its own opener. Now the page in view asks for
+   its story at once, ahead of the queue, and pours it in when it lands. Once per story per run. */
+function weWant(sc,i){clearTimeout(weWant.t);weWant.t=setTimeout(()=>{try{if(S.sel!=='we'||S.offline||WE.sp!=null)return;
+  for(const pg of [sc.children[i],sc.children[i+1]]){if(!pg||pg.classList.contains('we-sp'))continue;
+   for(const el of pg.querySelectorAll('[data-wel]')){if(el.querySelector('.we-tz'))continue;const a=WE.cur[+el.dataset.wel];if(!a)continue;
+    if(acHas(a.link)){wePQ(a);continue}
+    if(a._ask||isPay(a)||!navigator.onLine)continue;a._ask=1;
+    getFull(a.link,false).then(n=>{weAuthor(a,n);if(!acStoreOk(n,a))return;const d=document.createElement('div');d.append(dropTitle(n.cloneNode(true),a.title));
+     acPut(a.link,d.innerHTML,1);rtSet(a.link,d);saveSoon();if(WE.slow)WE.slow.delete(a.link);wePQ(a);weSay()}).catch(()=>{})}}}catch(e){}},260)}
 function weRefresh(have){
  /* ON MOBILE DATA THE MAGAZINE NEVER ASKED FOR A NEWER ISSUE (David's diagnostics, 28 Nov 2026: 'metered true', and the
     phone still held the 11:47 issue two hours after the reviewed one went up). A phone connection counts as metered, and
@@ -17485,7 +17501,9 @@ let said=!!q,who='';
   const mk=(first)=>{const p=wePage(a,first,!two);if(sz<1)p.style.setProperty('--wsz',sz);p.classList.add('we-v'+lv);if(!first&&held){p.querySelector('.we-bd').prepend(held);held=null}return p};
   pg=mk(1);sc.insertBefore(pg,sc.children[at]||null);bd=pg.querySelector('.we-bd');pages.push(pg);
   /* issue 42 item 4 / 47: the story prints its own picture; the page shape (lv) sets how big. A drawn plate stands in when no photo passes. */
-  {const fh=weFig(a)||weArtFig(a)||wePlate(a.wplate);if(fh)bd.insertAdjacentHTML('afterbegin',fh);wePics(pg);
+  {/* THE SAME PHOTOGRAPH TWICE ON ONE SPREAD (David's recording, 28 Nov 2026): on the fold a story opened from its own section page sat beside that page, and printed again, smaller, the picture the page next to it was already showing full size. When the page just before the story carries this story's picture, the story does not repeat it. Opened from anywhere else, it still does. */
+   const beside=two&&[sc.children[at-1],sc.children[at-2]].some(x=>x&&!x.classList.contains('we-sp')&&[...x.querySelectorAll('figure[data-wepl]')].some(f=>f.getAttribute('data-wepl')===a.link));
+   const fh=beside?'':(weFig(a)||weArtFig(a)||wePlate(a.wplate));if(fh)bd.insertAdjacentHTML('afterbegin',fh);wePics(pg);
    const fg=bd.querySelector('.we-fst');
    if(fg&&bd.scrollHeight>bd.clientHeight+1){for(const hh of [40,32,26,20,15]){fg.style.setProperty('--wfh2',hh+'cqw');if(bd.scrollHeight<=bd.clientHeight+1)break}
     if(bd.scrollHeight>bd.clientHeight+1){fg.remove();fg.style.setProperty('--wfh2','32cqw');held=fg}}}
@@ -17796,7 +17814,7 @@ function renderWE(){
   if(spread)P.push(`<section class="we-pg we-op we-op2${!pk&&!ak&&!tp?' we-tyo':''}" data-fit aria-label="${esc(x.s.name)}, continued"><div class="we-in">${EC}<article class="we-ld" data-wel="${I(f)}">${weDek(f.dek)?`<p class="we-sf">${esc(weDek(f.dek))}</p>`:''}${f.note?`<aside class="we-nt"><em>Written by a machine</em><p>${esc(f.note)}</p>${f.noteBy?`<small>${esc(f.noteBy)}</small>`:''}</aside>`:''}<small><b>${esc(f.o)}</b>${w?' &middot; '+esc(w):''}</small></article></div>${FO}</section>`);
   if(split)P.push(`<section class="we-pg" data-fit aria-label="${esc(x.s.name)}, continued"><div class="we-in">${EC}${hd(1)}${r.map(st=>{const tp=stPic(st,x.s.name,r.length>2);return `<article class="we-st${r.length>2?' we-li':''}${tp&&r.length>2?' we-wp':''}" data-wel="${I(st)}">${tp}${st.region?`<em>${esc(st.region)}</em>`:''}<h3>${A(st)}</h3>${weDek(st.dek)?`<p class="we-sd">${esc(weDek(st.dek))}</p>`:''}<small><b>${esc(st.o)}</b></small></article>`}).join('')}</div>${FO}</section>`)});
 
- P.push(`<section class="we-pg we-how" data-fit id="we-how" aria-label="How this edition was picked"><div class="we-in">${EC}<em>From the editor</em><h2>How this edition was picked</h2>${(d.method||[]).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="we-sig">&mdash; The editors</p>${(()=>{const ps=wePast().filter(x=>String(x.date)!==String(d.date));return ps.length?`<div class="we-arch"><em>Earlier issues</em><ul>${ps.map((x,i)=>`<li><button type="button" data-weiss="${i}">${esc(weWhen(x.date))}<span>No. ${+x.issue||'\u2014'}</span></button></li>`).join('')}</ul></div>`:''})()}</div>${FO}</section>`);
+ P.push(`<section class="we-pg we-how" id="we-how" aria-label="How this edition was picked"><div class="we-in">${EC}<em>From the editor</em><h2>How this edition was picked</h2>${(d.method||[]).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="we-sig">&mdash; The editors</p>${(()=>{const ps=wePast().filter(x=>String(x.date)!==String(d.date));return ps.length?`<div class="we-arch"><em>Earlier issues</em><ul>${ps.map((x,i)=>`<li><button type="button" data-weiss="${i}">${esc(weWhen(x.date))}<span>No. ${+x.issue||'\u2014'}</span></button></li>`).join('')}</ul></div>`:''})()}</div>${FO}</section>`);
  /* THE LAST WORD (David, 2026-11-26: "The last page of the edition should also end with a famous quote.
     People love quotes."). The final page of the book, set like the cover - the one other page that is all
     type on the dark ground - so the issue opens and closes the same way. The line and the name come from the
@@ -17808,7 +17826,7 @@ function renderWE(){
  {const mn=$('main');if(mn)mn.scrollTop=0;const w=g.firstElementChild,sc=w.firstElementChild;
   /* issue 32 rule 1: the edition is the whole screen. No app footer bar carries the page count - every page prints its own number. */
   const two=()=>w.clientWidth>=600,pw=()=>sc.clientWidth/(two()?2:1),pgs=()=>sc.children.length,
-   lab=()=>{const w=pw()||1,sl=sc.scrollLeft,i=Math.round(sl/w),a=Math.floor((sl+2)/w),b=Math.ceil((sl+sc.clientWidth-2)/w)-1;WE.pg=i;weAhead(sc,i);[...sc.children].forEach((p,k)=>p.classList.toggle('we-cur',k>=a&&k<=b));const f=sc.children[i]&&sc.children[i].querySelector('.we-fo'),nm=f&&f.getAttribute('data-n');
+   lab=()=>{const w=pw()||1,sl=sc.scrollLeft,i=Math.round(sl/w),a=Math.floor((sl+2)/w),b=Math.ceil((sl+sc.clientWidth-2)/w)-1;WE.pg=i;weAhead(sc,i);weWant(sc,i);[...sc.children].forEach((p,k)=>p.classList.toggle('we-cur',k>=a&&k<=b));const f=sc.children[i]&&sc.children[i].querySelector('.we-fo'),nm=f&&f.getAttribute('data-n');
    sc.setAttribute('aria-label',`${e.name}, page ${nm||i+1} of ${WE.base||pgs()}`)};
   WE.lab=lab;
   const drawArt=WE.art=()=>{if(!art||WE.lite)return;const cv=w.querySelector('.we-cv');if(!cv)return;const old=w.querySelector('.we-ar'),bw=Math.round(pw()),bh=Math.round(sc.clientHeight);if(!bw||!bh)return;
@@ -17873,7 +17891,7 @@ function weBy(doc){const name=/^[\p{L}][\p{L}.'’-]*(\s+[\p{L}][\p{L}.'’-]*){
   const m=t.length<400&&t.match(/^([A-Z][\p{L}.'’-]*(?:\s+[A-Z][\p{L}.'’-]*){1,3})\s+is\s+(?:a|an|the)\s+[^.]{0,60}\b(reporter|writer|journalist|editor|correspondent|columnist|author|contributor|analyst|producer|photographer|critic)\b/u);
   if(m&&name.test(m[1]))return m[1]}
  return ''}
-function weQuote(h){let alt='';for(const p of new DOMParser().parseFromString(h,'text/html').querySelectorAll('p')){const t=p.textContent.replace(/\s+/g,' ');/* never from the page's furniture: a "Subscribe to our newsletter: \u201cGet the stories that matter most...\u201d" box is a quoted sentence of the right length, and it was being lifted into the biggest type on the page */if(WE_BOILER.test(t)||/\b(subscribe|newsletter|sign up|sign in|cookies?|advertis\w+|follow us|download (the|our) app|privacy policy|terms of (use|service)|all rights reserved)\b/i.test(t))continue;const m=t.match(/“([A-Za-z][^“”]{40,280}[.!?,;])”/)||t.match(/(?:^|[\s(])"([A-Za-z][^"]{40,280}[.!?,;])"/);if(m){const q=m[1].replace(/[,;]$/,'.'),n=q.split(' ').length;if(n>=6&&n<=46){if(/^[A-Z]/.test(q))return q;if(!alt)alt=q}}}return alt}
+function weQuote(h){let alt='';for(const p of new DOMParser().parseFromString(h,'text/html').querySelectorAll('p')){const t=p.textContent.replace(/\s+/g,' ');/* never from the page's furniture: a "Subscribe to our newsletter: \u201cGet the stories that matter most...\u201d" box is a quoted sentence of the right length, and it was being lifted into the biggest type on the page */if(WE_BOILER.test(t)||/\b(subscribe|newsletter|sign up|sign in|cookies?|advertis\w+|follow us|download (the|our) app|privacy policy|terms of (use|service)|all rights reserved)\b/i.test(t))continue;const m=t.match(/“([A-Za-z][^“”]{40,280}[.!?,;])”/)||t.match(/(?:^|[\s(])"([A-Za-z][^"]{40,280}[.!?,;])"/);if(m){const q=m[1].replace(/[,;]$/,'.'),n=q.split(' ').length;/* A TITLE IN QUOTATION MARKS IS NOT SOMEONE SPEAKING (David's recording, 28 Nov 2026: the archive story's pull quote was the name of the letter it was about). Speech has small words in small letters; a title capitalizes most of them. */if(n>=6&&n<=46&&q.split(' ').filter(w=>/^[A-Z\u2018\u2019']/.test(w)).length/n<=.6){if(/^[A-Z]/.test(q))return q;if(!alt)alt=q}}}return alt}
 function wePQ(a){/* BY LINK, not by object: a rebuild makes new story objects, and a download that finished afterwards still held the old one - indexOf said -1 and that story's opener stayed bare until the next rebuild */const i=WE.cur.findIndex(x=>x===a||(a&&x.link===a.link));if(i>=0)a=WE.cur[i];const el=i<0?null:document.querySelector('[data-wel="'+i+'"]'),lead=!!el&&el.classList.contains('we-ld'),
  h=el&&!el.querySelector('.we-tz')&&!el.querySelector('.we-pq')&&acGet(a.link);if(!h)return;let q='';try{q=lead?weQuote(h):''}catch(e){}
  /* issue 38 rule 3: the opener carries as much of the story's opening as the page holds - a page with a

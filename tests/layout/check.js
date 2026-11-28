@@ -280,7 +280,9 @@ function picScan(opts) {
     const a = (WE.cur || []).find(x => x && x.link === WE.rd);
     /* say so out loud rather than check nothing: a pass that cannot find its story is how this check went blind in the first place */
     if (!a) return f.push({ kind: 'note', pageName: 'as the reader opens it', page: pages.indexOf(sp[0]) + 1, what: 'the check could not tell which story the reader has open (' + (WE.rd || 'nothing') + ')' }), f;
-    one(a, 'as the reader opens it', pages.indexOf(sp[0]) + 1, sp.map(x => x.querySelector('figure[data-wepl]')).find(Boolean));
+    /* on the fold a story opened from its own section page does not print again the picture that page is showing beside it: the page just before the story answers for it */
+    const before = [pages[pages.indexOf(sp[0]) - 1], pages[pages.indexOf(sp[0]) - 2]].map(x => x && !x.classList.contains('we-sp') && [...x.querySelectorAll('figure[data-wepl]')].find(f => f.getAttribute('data-wepl') === a.link)).find(Boolean);
+    one(a, 'as the reader opens it', pages.indexOf(sp[0]) + 1, sp.map(x => x.querySelector('figure[data-wepl]')).find(Boolean) || before);
     return f }
   /* the section openers: the lead story is the page's own `.we-ld` article */
   pages.filter(x => x.classList.contains('we-op')).forEach(pg => { const lead = pg.querySelector('[data-wel]');
