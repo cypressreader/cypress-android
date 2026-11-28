@@ -2851,3 +2851,6 @@ headline lying across it. Both the grid track and the row itself now have a cont
 ## 1.427 (needs a real phone)
 - [ ] Dynamic theme, phone in light mode: The World Edition's section pages and story pages are light; switch the phone to dark mode and they go dark; back to light and they return, without leaving the magazine.
 - [ ] 1.427, fold: turn to the Obituary, From the archive and Long read pages right after a new issue arrives - within a few seconds each fills with the story's opening instead of staying half empty; "How this edition was picked" is readable and scrolls; opening the archive story from its own page shows no second copy of the photograph.
+
+## 1.428 (needs a real phone)
+- [ ] Diagnostics: two new lines, "refusal reasons ..." (the browser's own words for a refused download, or "none recorded") and "magazine downloads N tried, M stored ...". After opening the magazine on mobile data right after launching the app, M should reach nearly N within a minute and no section page should stay hollow.
