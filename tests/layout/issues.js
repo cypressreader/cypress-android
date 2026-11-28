@@ -1,0 +1,45 @@
+/* AWKWARD ISSUES - the shapes a real edition takes that a tidy one never shows.
+ *
+ * 28 November 2026: every layout check passed on the day's issue, and the first REVIEWED issue was refused,
+ * because reviewing makes an issue thin and pictured and the checks had only ever met a full one with few
+ * pictures. The app was right and the check was wrong that time; the next time it may be the app. So the
+ * live issue is bent into each hard shape on purpose and every one is checked (tests/layout/grid.js).
+ *
+ *   node tests/layout/issues.js --out dir     # writes one world-edition json per shape into dir
+ *   require('./issues').shapes(edition)       # { name: edition }
+ *
+ * Nothing here is published. Add a shape when a real issue breaks a page in a way none of these would have.
+ */
+const fs = require('fs'), path = require('path');
+const clone = o => JSON.parse(JSON.stringify(o));
+const PH = { url: 'https://images.example.org/standin-1600.jpg', credit: 'Stand-in Agency', w: 1600, h: 1000, clear: ['logo', 'text', 'child', 'body', 'grief', 'mugshot'], by: 'tests/layout/issues.js', people: false };
+const each = (f, fn) => { for (const e of f.editions || []) { e.sections = (e.sections || []).filter(s => (s.stories || []).length); fn(e) } return f };
+const photoOf = f => { for (const e of f.editions || []) for (const s of e.sections || []) for (const t of s.stories || []) if (t.photo && t.photo.url) return t.photo; return PH };
+const bare = t => { delete t.photo; delete t.art; delete t.plate; delete t.inline; return t };
+const fixLead = e => { if (e.cover) e.cover.lead = [0, 0] };
+const SHAPES = {
+  /* what a reviewed issue looks like: few stories, most sections one deep, and the leads pictured */
+  thin(f) { const ph = photoOf(f); let k = 0; return each(f, e => { e.sections = e.sections.filter((s, i) => i % 2 === 0 || i < 3);
+    for (const s of e.sections) { s.stories = s.stories.slice(0, k++ % 3 === 0 ? 2 : 1); s.stories[0].photo = Object.assign({}, ph, k % 2 ? {} : { credit: s.stories[0].o }) } fixLead(e) }) },
+  /* a build nobody has reviewed: not one picture anywhere, and no cover picture */
+  bare(f) { return each(f, e => { for (const s of e.sections) s.stories.forEach(bare); if (e.cover) { delete e.cover.photo; delete e.cover.art; delete e.cover.draw; delete e.cover.frame } }) },
+  /* the opposite: every story has a photograph, and every other credit is a long caption */
+  pictures(f) { const ph = photoOf(f); let k = 0; return each(f, e => { for (const s of e.sections) for (const t of s.stories) { delete t.art;
+    t.photo = Object.assign({}, ph, k++ % 2 ? { credit: 'A long line of description that a publisher filed where the credit belongs, naming the place, the day and the agency that took it' } : {}) }
+    if (e.cover) { e.cover.photo = Object.assign({}, ph, { w: 1600, h: 1000 }); delete e.cover.frame } }) },
+  /* headlines and summary lines as long as publishers really write them */
+  long(f) { const more = ' as ministers, regulators and the companies involved argue over who should pay for it and how soon'; return each(f, e => { for (const s of e.sections) for (const t of s.stories) {
+    t.t = String(t.t || '') + more; t.dek = (t.dek ? t.dek + ' ' : '') + 'A second sentence follows the first, and a third after that, because some desks file a whole paragraph where one line was asked for.' } }) },
+  /* every section exactly one story, pictured and not, in turn: the one-opener-across-both-pages form on every spread */
+  single(f) { const ph = photoOf(f); let k = 0; return each(f, e => { for (const s of e.sections) { s.stories = s.stories.slice(0, 1); bare(s.stories[0]); if (k++ % 2 === 0) s.stories[0].photo = Object.assign({}, ph) } fixLead(e) }) },
+};
+const shapes = edition => Object.fromEntries(Object.entries(SHAPES).map(([n, fn]) => { const f = fn(clone(edition)); f.rev = new Date().toISOString(); return [n, f] }));
+module.exports = { shapes, names: Object.keys(SHAPES) };
+if (require.main === module) {
+  const i = process.argv.indexOf('--out'), out = i > 0 ? process.argv[i + 1] : null;
+  if (!out) { console.log('need --out <dir>'); process.exit(1) }
+  const src = path.resolve(__dirname, '../../www/world-edition.json'), ed = JSON.parse(fs.readFileSync(src, 'utf8'));
+  fs.mkdirSync(out, { recursive: true });
+  for (const [n, f] of Object.entries(shapes(ed))) { fs.writeFileSync(path.join(out, n + '.json'), JSON.stringify(f));
+    console.log(n.padEnd(9), (f.editions || []).map(e => (e.sections || []).reduce((a, s) => a + s.stories.length, 0) + ' stories').join(' / ')) }
+}
