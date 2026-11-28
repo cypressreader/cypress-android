@@ -113,6 +113,25 @@ if(process.argv.includes('--selfcheck')){
 
 const f=JSON.parse(fs.readFileSync(EDITION,'utf8'));
 const GOT=arg('--gathered'),OUT=arg('--out'),SHEET=arg('--sheet'),VERD=arg('--verdicts');
+/* WHEN THE LAYOUT CHECK REFUSES ONE PAGE, THE ISSUE GOES OUT WITHOUT THAT SECTION (David, 28 Nov 2026).
+   The first unaided review found seven problems on a handful of pages and, by the rules it had, published
+   nothing - so readers got an unread issue instead of a reviewed one short of a section. A section named
+   here is emptied in every edition (or one, with --in); the app prints no page for an empty section.
+   The same floor applies: nothing is written if an edition would fall under ten stories.
+     node scripts/edition/edit.js --edition f.json --drop-section "Food" [--in "US Edition"] [--write] */
+const DROPSEC=arg('--drop-section'),INED=arg('--in');
+if(DROPSEC){let n=0;
+ for(const e of f.editions||[]){if(INED&&INED!==e.name&&INED!==e.id)continue;
+  for(const sc of e.sections||[])if(sc.name===DROPSEC){n+=(sc.stories||[]).length;sc.stories=[]}
+  const c=e.cover;if(c&&Array.isArray(c.lead)){const sc=(e.sections||[])[c.lead[0]];if(!sc||!(sc.stories||[])[c.lead[1]]){const si=(e.sections||[]).findIndex(x=>(x.stories||[]).length);c.lead=[Math.max(0,si),0];c.photo=null;delete c.frame}}}
+ if(!n){console.error('no section named "'+DROPSEC+'"'+(INED?' in '+INED:'')+' has any story - nothing written');process.exit(1)}
+ const counts=(f.editions||[]).map(e=>({name:e.name||e.id,left:(e.sections||[]).reduce((a,sc)=>a+(sc.stories||[]).length,0)}));
+ for(const c of counts)console.log('  '+c.name+': '+c.left+' stories');
+ const low=counts.find(c=>c.left<10);if(low){console.error(low.name+' would be left with '+low.left+' stories - nothing written');process.exit(2)}
+ console.log('dropped "'+DROPSEC+'"'+(INED?' from '+INED:'')+': '+n+' stor'+(n===1?'y':'ies'));
+ if(WRITE){f.rev=new Date().toISOString();fs.writeFileSync(EDITION,JSON.stringify(f,null,1));if(!GIVEN)try{fs.writeFileSync(DOCS,JSON.stringify(f,null,1))}catch(e){}console.log('written, rev '+f.rev+' - run cover.js again')}
+ else console.log('(nothing written - add --write)');
+ process.exit(0)}
 if(GOT&&OUT){
  const cards=lay(f,JSON.parse(fs.readFileSync(GOT,'utf8')));
  fs.mkdirSync(OUT,{recursive:true});
