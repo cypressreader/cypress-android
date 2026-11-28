@@ -69,7 +69,74 @@ env:
   SHERPA_SHA256: a8d09d1d32f3eb8520482c6d3d43fae674681c5b050385967c70a3c2c9bf0ee7
 
 jobs:
+  # THE LOCK ON SHIPPING (David, 28 Nov 2026: 'Yes do all of them'). 1.423 went to main while its layout check
+  # was still running and carried a fault to small phones; the check found it twenty minutes too late. The
+  # build now cannot start until every guard and every row of the grid (tests/layout/grid.js - screen sizes,
+  # text sizes, day and night, and the awkward test issues) has passed HERE, on the commit being built. Each
+  # row runs as its own job, so the whole gate takes about as long as one check. A red row means no build:
+  # read that row's log, fix it, push again. Never delete a row to get a build out.
+  rows:
+    if: ${{ github.event_name != 'push' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || contains(github.event.head_commit.message, '[apk]') }}
+    runs-on: ubuntu-24.04
+    outputs:
+      rows: ${{ steps.list.outputs.rows }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - id: list
+        run: echo "rows=$(node tests/layout/grid.js --list)" >> "$GITHUB_OUTPUT"
+  gate:
+    needs: rows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        row: ${{ fromJSON(needs.rows.outputs.rows) }}
+        include:
+          - row: guards
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          for i in 1 2; do
+            npm install -g --no-audit --no-fund playwright@1.63.0 && npx -y playwright@1.63.0 install --with-deps chromium && break
+            [ "$i" = 2 ] && exit 1; sleep 20
+          done
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+      - name: The guards
+        if: ${{ matrix.row == 'guards' }}
+        run: |
+          bad=0
+          for t in we_also we_square we_back fold_story we_fold_nav we_dropped we_story_kick; do
+            node tests/$t.js > "$RUNNER_TEMP/$t.log" 2>&1 || true
+            n=$(grep -c '^FAIL' "$RUNNER_TEMP/$t.log" || true)
+            echo "$t: $n failing"; [ "$n" = 0 ] || { bad=1; grep '^FAIL' "$RUNNER_TEMP/$t.log"; }
+            grep -q '^ok' "$RUNNER_TEMP/$t.log" || { echo "$t did not run"; tail -5 "$RUNNER_TEMP/$t.log"; bad=1; }
+          done
+          node scripts/edition/edit.js --selfcheck | tail -1
+          exit $bad
+      - name: One row of the grid
+        if: ${{ matrix.row != 'guards' }}
+        run: node tests/layout/grid.js --row "${{ matrix.row }}" --jobs 1
+      - name: Keep the screenshots of a failed row
+        if: ${{ failure() && matrix.row != 'guards' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: grid-${{ matrix.row }}
+          path: layout-out
+          retention-days: 7
   build:
+    needs: gate
     # main and master build and publish as always. On a branch, only a commit that says [apk] builds one, so
     # ordinary work on a preview branch never makes a release.
     if: ${{ github.event_name != 'push' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' || contains(github.event.head_commit.message, '[apk]') }}
