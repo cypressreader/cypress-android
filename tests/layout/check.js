@@ -70,7 +70,10 @@ function inPage(opts) {
   /* the nearest ancestor that actually scrolls vertically, up to the page */
   const scrollerUnder = el => { const pg = el.closest('.we-pg');
     for (let e = el.parentElement; e && e !== pg; e = e.parentElement) { const cs = getComputedStyle(e);
-      if (/auto|scroll/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 1) return e } return null };
+      if (/auto|scroll/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 1) return e }
+    /* 'How this edition was picked' scrolls as a whole page (1.427): the paragraph part-shown at its foot is the sign that there is more, as on the contents. Only that page - any other page that overflows is still a fault. */
+    if (pg && pg.classList.contains('we-how') && pg.scrollHeight > pg.clientHeight + 1) return pg;
+    return null };
   const ink = (el) => { let o = 1; for (let e = el; e; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; if (cs.clip === 'rect(0px, 0px, 0px, 0px)') return 0 } return o };
   const out = [];
   pages.forEach((pg, pi) => {
