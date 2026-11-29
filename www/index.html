@@ -5513,6 +5513,8 @@ html.dynx[data-theme=dynamic] #rd .rf-next[hz-cgoj3z]::after{content:"";position
 .we-ng>.we-in>.we-ldh{flex:0 0 auto;margin:0 0 8cqw;color:#fff;justify-content:flex-end}
 .we-op.we-ng .we-ldh h3{color:#fff;font-size:clamp(24px,7.4cqw,46px);line-height:1.02}
 .we-op.we-ng .we-ldh p,.we-op.we-ng .we-ldh small,.we-op.we-ng .we-ldh small *{color:rgba(255,255,255,.88)}
+/* the right-hand page a story of odd length ends on: the next story, set large enough to be a page */
+.we-nxp .we-fin{margin-top:18cqw;text-align:left;border-top:0}.we-nxp .we-nu{border-top:2px solid var(--wa);padding-top:5cqw}.we-nxp .we-nu b{font-size:clamp(24px,8cqw,44px);line-height:1.05}
 .we-nd .we-sd{display:none}
 /* 'How this edition was picked' is a page of prose: it was stepped down until it fitted, to a size nobody would read (David's recordings, 28 Nov 2026). It keeps its own size and scrolls, like the contents. */
 .we .we-sc>.we-pg.we-how{overflow-y:auto;touch-action:pan-y;scrollbar-width:none}
@@ -15208,8 +15210,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.11.29b';const APP_LABEL='1.429';
-const CHANGES=["On a folding phone or tablet, opening a story in The World Edition now fills the whole screen with the story, instead of sharing the screen with the page it was opened from."];
+const APP_VERSION='2026.11.29c';const APP_LABEL='1.430';
+const CHANGES=["On a folding phone or tablet, the contents of The World Edition (and every page after it) no longer splits across two screens after you have opened a story."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17519,7 +17521,17 @@ let said=!!q,who='';
      added; the headline face arriving a moment later made it a line taller, and nothing asked again. The link
      to the next story is the one thing here a reader can do without - the page turn does the same job. */
   if(two){const again=()=>{const b=fin.parentNode;if(b&&b.isConnected&&b.scrollHeight>b.clientHeight+1){const u=fin.querySelector('.we-nu');if(u)u.remove()}};
-   setTimeout(again,350);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(again,60))}}
+   setTimeout(again,350);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(again,60))}
+  /* TWO PAGES WIDE, A STORY ENDS ON A RIGHT-HAND PAGE (David's recording, 29 Nov 2026: 'after reading the cover story it
+     goes to half the contents... when you slide again you get the other half and the beginning of the next story').
+     A story of seven pages left its last page on the left, so the Contents - a two-page spread - was split across two
+     screens, and so was every spread after it until the story was closed. A story with an odd number of pages now
+     gets one more: the way on to the next story takes the right-hand page, and everything behind it stays in step. */
+  if(two&&pages.length%2){const lp=pages[pages.length-1],pE=wePage(a,false,false);pE.className=lp.className;{const z=lp.style.getPropertyValue('--wsz');if(z)pE.style.setProperty('--wsz',z)}
+   sc.insertBefore(pE,lp.nextSibling);pages.push(pE);const d=document.createElement('div'),u=fin.querySelector('.we-nu');d.className='we-fin';
+   /* the page is never left blank: it carries the way on, made again here if the full page before it had to drop it */
+   if(u)d.append(u);else if(nx)d.innerHTML=`<a class="we-nu" href="${esc(nx.link)}" data-we="${ix+1}"><small>${nx.wsec!==a.wsec?'Next section &middot; '+esc(nx.wsec):'Next story'}</small><b>${esc(nx.title)}</b></a>`;else d.innerHTML='<span class="we-mk" aria-hidden="true"></span><p>End of the edition’s stories</p>';
+   pE.querySelector('.we-bd').append(d);pE.classList.add('we-nxp')}}
  if(pages.length){const lm=pages[pages.length-1].querySelector('.we-more');if(lm)lm.hidden=true}
  if(out.length<=3&&!out.some(x=>x.tagName==='P'&&!x.className&&x.textContent.length>120))pages[0].classList.add('we-note');/* nothing but an opening and a note: it sits in the middle of the leaf, not at the top */
  wePad(sc,sc.clientWidth>=600);weFolio();
