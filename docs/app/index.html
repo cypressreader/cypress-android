@@ -15234,8 +15234,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.11.29d';const APP_LABEL='1.431';
-const CHANGES=["Fixed: after opening a story in The World Edition and swiping on, the magazine could seem to jump to random places. A story now closes once you have swiped away from it, and the pages are back in their own order.","The World Edition now wears the CyPress colors in every theme: an evergreen cover with a brass rule, cream pages by day, and deep green with brass at night.","Every kind of text in the magazine now has strong contrast against its page, by day and at night."];
+const APP_VERSION='2026.11.29e';const APP_LABEL='1.432';
+const CHANGES=["A pulled quote in The World Edition is now always something somebody said. A story with no quotation has no pulled quote."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17414,7 +17414,7 @@ let said=!!q,who='';
   if(nm&&m&&w>=9&&w<=34&&/^[A-Z\u201c"]/.test(m[1])){q=m[1];said=true;who=nm;break}}}
  /* no quoted sentence: the strongest whole sentence of the text itself, word for word - but never a piece of the page's furniture. David's Riemann page printed 'This is a human-written story voiced by AI. Got feedback?' as its pull quote, in the biggest type on the spread, because that notice was one of only two paragraphs the reader had. */
  /* ...AND NEVER THE SENTENCE IT WILL BE SET BESIDE. The quote goes in after paragraph 1, 2 or 4 depending on the page's shape, and this took the first good sentence from paragraph 1 onward - so in two shapes out of three it printed a paragraph's opening sentence directly above or below that paragraph. It is taken from at least two paragraphs past where it will sit. */
- if(!q){for(const el of out.slice(Math.max(1,[2,4,1][weHash(a.link)%3]+2))){if(el.tagName!=='P'||el.className)continue;const tx=el.textContent.trim();if(FURNJ.test(tx))continue;const m=tx.match(/^(.{50,240}?[.!?])(\s|$)/),w=m?m[1].split(' ').length:0;if(m&&w>=9&&w<=34&&/^[A-Z]/.test(m[1])&&!/https?:/.test(m[1])){q=m[1];break}}}
+ /* A PULLED QUOTE IS SOMETHING SOMEBODY SAID (David, 29 Nov 2026: 'I want it changed too'). When a story had no quoted speech, an ordinary sentence of the text was lifted and set in the biggest type on the page, dressed as a quotation - 'Now preserved in the Cotton Collection of the British Library...' - which nobody said. A story with no quotation now has no pulled quote. */
  /* a pull quote needs a story to pull FROM: on a page with two paragraphs it just prints one of them twice, which is what the Riemann page did */
  if(q&&out.filter(el=>el.tagName==='P').length>=4){const b=document.createElement('blockquote');b.className='we-pq2';b.innerHTML=`${said?'&ldquo;'+esc(q)+'&rdquo;':esc(q)}<cite>${who?esc(who):'From the story'} &middot; ${esc(a.ft||'')}</cite>`;const px=[2,4,1][lv];if(out.length>px)out.splice(px,0,b);else out.push(b)}
  if(a.wvid){const v=document.createElement('p');v.className='we-gt';v.textContent='This story is told in a video, and the player does not run inside the edition.';out.push(v)}
