@@ -5651,6 +5651,14 @@ html.dynx[data-theme=dynamic] #rd .rf-next[hz-cgoj3z]::after{content:"";position
 .we.we .we-cv,.we.we .we-cv.we-ty,.we.we .we-cv.we-cs{background:#123524;color:#f3ecdc;--wi:#f3ecdc;--wm:#c9bd9f;--wl:#2a4a38;--wa:#c9a24a;--wat:#c9a24a}
 .we.we:not(.we-day) .we-cv,.we.we:not(.we-day) .we-cv.we-ty,.we.we:not(.we-day) .we-cv.we-cs{background:#071a11}
 .we.we .we-sk{color:var(--wat)}
+/* CONTRAST, DAY AND NIGHT (David, 29 Nov 2026: 'Make sure contrast is high for both day and night mode'). Measured on
+   every kind of text in the magazine (tests/we_contrast.js): reading text was already 7:1 or better; what fell short
+   was the cover's small furniture, which is drawn at part strength, and the brass accents on a story page at night
+   (5.6:1 on the lighter green). The furniture is drawn stronger and a story page's accent is a lighter brass. */
+.we.we .we-cv .we-sw,.we.we .we-cv .we-cls b,.we.we .we-cv .we-dl,.we.we .we-cv .we-dl i,.we.we .we-cv .we-o,.we.we .we-cv .we-k{opacity:.9;color:#f3ecdc}
+.we.we .we-cv:not(.we-cs) figcaption,.we.we .we-cv:not(.we-cs) .we-cr,.we.we .we-cv .we-pc{opacity:.9;color:#f3ecdc}
+.we.we .we-cv .we-ex{opacity:1;color:#f3ecdc}
+.we.we:not(.we-day) .we-sp{--wa:#e2c27a;--wat:#e2c27a}
 .we-nd .we-sd{display:none}
 /* 'How this edition was picked' is a page of prose: it was stepped down until it fitted, to a size nobody would read (David's recordings, 28 Nov 2026). It keeps its own size and scrolls, like the contents. */
 .we .we-sc>.we-pg.we-how{overflow-y:auto;touch-action:pan-y;scrollbar-width:none}
@@ -15347,7 +15355,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.11.29d';const APP_LABEL='1.431';
-const CHANGES=["Fixed: after opening a story in The World Edition and swiping on, the magazine could seem to jump to random places. A story now closes once you have swiped away from it, and the pages are back in their own order.","The World Edition now wears the CyPress colors in every theme: an evergreen cover with a brass rule, cream pages by day, and deep green with brass at night."];
+const CHANGES=["Fixed: after opening a story in The World Edition and swiping on, the magazine could seem to jump to random places. A story now closes once you have swiped away from it, and the pages are back in their own order.","The World Edition now wears the CyPress colors in every theme: an evergreen cover with a brass rule, cream pages by day, and deep green with brass at night.","Every kind of text in the magazine now has strong contrast against its page, by day and at night."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
