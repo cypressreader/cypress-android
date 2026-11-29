@@ -5704,12 +5704,13 @@ html.lowp .we *,html.lowp .we *::before{animation:none!important;transition:none
 .we-sp .we-bd{font-size:calc(clamp(15px,3.9cqw,17px)*var(--wsz,1)*var(--wfs,1))}
 .we-sb .we-tls{display:flex;gap:.4em;margin:-10px 0}.we-sb .we-tls button{background:none;border:0;color:var(--wi);font:700 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:44px;min-width:44px;padding:0 6px;cursor:pointer}.we-sb .we-tls [data-wefs]{font:700 15px/1 Literata,Georgia,serif;letter-spacing:0;text-transform:none}
 .we-sx>.we-pr{display:none}
+#tabs button.wn span::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--a1);margin-left:4px;vertical-align:.12em}
 @supports (animation-timeline:scroll()){.we-sx>.we-pr{display:block;position:sticky;top:0;height:3px;margin-bottom:-3px;background:var(--wa);transform-origin:0 50%;transform:scaleX(0);animation:we-pr linear both;animation-timeline:scroll(nearest block);z-index:5}}
 @keyframes we-pr{to{transform:scaleX(1)}}
 /* a story already read carries a small mark wherever its headline is printed (never dimmed: the contrast rule) */
 .we-pg:not(.we-sp) a.we-rd::after,.we-toc button.we-rd .we-th::after{content:" \2713";color:var(--wa);font:700 .62em/1 system-ui,sans-serif;vertical-align:.25em}
 /* the small buttons at the top and foot of a page are a thumb's height (Android asks for 48) */
-.we .we-ex,.we .we-lk{min-height:44px}
+.we .we-pg:not(.we-cv) .we-ex,.we .we-lk{min-height:44px}
 @media (prefers-reduced-motion:reduce){.we *,.we *::before,.we *::after{animation:none!important;transition:none!important}}
 /* David, 2026-11-27: "you cut off every single one of the band members heads". A wide crop of a tall press
    photograph takes its middle by default, and the middle of a group shot is a row of jackets. Faces sit in the
@@ -7054,6 +7055,11 @@ function markSeen(sel){
 }
 const newIn=(fs,key)=>fs.reduce((n,f)=>n+(paused(f)?0:(items[f.id]||[]).filter(a=>a.date>seenOf(key||'s:'+f.id)&&!S.read[a.link]&&!junkItem(a)&&!dealHide(a)).length),0);
 const dotU='<u class="nd" role="img" aria-label="New stories"></u>';
+/* A NEW ISSUE THE READER HAS NOT OPENED (David, 2026-11-29: nothing said one had arrived). S.weNew is the
+   newest issue this phone knows of, S.weSaw the newest one opened; both are 'date number'. A dot on the way in. */
+const weKey=d=>d&&d.date?String(d.date)+' '+String(+d.issue||0).padStart(5,'0'):'',weIsNew=()=>!!S.weNew&&S.weNew>(S.weSaw||'')&&S.sel!=='we';
+function weDot(d,saw){const k=weKey(d);let ch=0;if(k&&k>(S.weNew||'')){S.weNew=k;ch=1}if(saw&&k>(S.weSaw||'')){S.weSaw=k;ch=1}if(ch){saveSoon();if(S.sel!=='we')try{side()}catch(e){}}
+ const b=document.querySelector('#tabs [data-tab="we"]');if(b){const on=weIsNew();b.classList.toggle('wn',on);on?b.setAttribute('aria-label','World Edition, new issue'):b.removeAttribute('aria-label')}}
 const navDot=(num,nn)=>S.hideCount?(nn()>0?dotU:''):bad(num());
 function waterline(sc){
  /* sc: cards just added at the end of the list. They come after everything drawn, so a line already on the page stays where it is; the date map built for this draw is reused */
@@ -7094,7 +7100,7 @@ const nIc=k=>`<svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="n
 function side(){UCC=new Map();try{side0()}finally{UCC=null}}
 function side0(){
  {const gv=$('#gv');if(gv&&!gv.textContent)gv.textContent='Version '+APP_LABEL}
- let h=`<div class="nav ${S.sel==='today'||S.sel==='brief'||S.sel==='digest'?'on':''}" data-sel="today">${nIc('daily')}<span class="nt">The Daily</span>${(()=>{const b=S.brief&&S.brief.day===new Date().toDateString()?S.brief.links.filter(l=>!S.read[l]).length:0;return b?(S.hideCount?dotU:bad(b)):''})()}</div><div class="nav ${S.sel==='we'?'on':''}" data-sel="we">${nIc('we')}<span class="nt">The World Edition</span></div><div class="nav ${S.sel==='all'?'on':''}" data-sel="all">${nIc('all')}<span class="nt">All Stories</span>${navDot(()=>uc(S.feeds),()=>newIn(S.feeds))}</div>`;
+ let h=`<div class="nav ${S.sel==='today'||S.sel==='brief'||S.sel==='digest'?'on':''}" data-sel="today">${nIc('daily')}<span class="nt">The Daily</span>${(()=>{const b=S.brief&&S.brief.day===new Date().toDateString()?S.brief.links.filter(l=>!S.read[l]).length:0;return b?(S.hideCount?dotU:bad(b)):''})()}</div><div class="nav ${S.sel==='we'?'on':''}" data-sel="we">${nIc('we')}<span class="nt">The World Edition</span>${weIsNew()?'<u class="nd" role="img" aria-label="New issue"></u>':''}</div><div class="nav ${S.sel==='all'?'on':''}" data-sel="all">${nIc('all')}<span class="nt">All Stories</span>${navDot(()=>uc(S.feeds),()=>newIn(S.feeds))}</div>`;
  const bot=`<div class="dlib" role="group" aria-label="Library"><h4 class="dlh">Library</h4><div class="dlg"><div class="nav dlt ${S.sel==='saved'?'on':''}" data-sel="saved">${nIc('saved')}<span class="nt">Saved</span>${bad(S.saved.filter(a=>!a.ar).length)}</div><div class="nav dlt ${S.sel==='notes'?'on':''}" data-sel="notes">${nIc('notes')}<span class="nt">Highlights</span>${bad(S.hl.length)}</div><div class="nav dlt ${S.sel==='hist'?'on':''}" data-sel="hist">${nIc('hist')}<span class="nt">History</span></div><div class="nav dlt ${S.sel==='stats'?'on':''}" data-sel="stats">${nIc('stats')}<span class="nt">Stats</span></div><div class="nav dlt ${S.sel==='books'?'on':''}" data-sel="books">${nIc('books')}<span class="nt">Books</span></div>${isOn('bi')?`<div class="nav dlt ${S.sel==='bi'?'on':''}" data-sel="bi">${nIc('bi')}<span class="nt">Back issues</span></div>`:''}</div></div>`;
  /* B44: all feed folders live under one collapsible "My Feeds" header, collapsed by default */
  let mf='';
@@ -15352,7 +15358,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.11.29e';const APP_LABEL='1.432';
-const CHANGES=["A pulled quote in The World Edition is now always something somebody said. A story with no quotation has no pulled quote.","A section page in The World Edition no longer prints the start of its story. It shows the headline, the picture and the section's other headlines.","On a folding phone or tablet, a section with one story and a large photograph now runs the photograph across both pages with the headline at its foot. A story without one takes a single page, and the next section sits beside it.","A story in The World Edition now has its own tools at the top: Aa changes the text size (four sizes, remembered), Listen reads that story aloud, and Share sends it on.","A thin line at the top of a story shows how far through it you are, and a story you have read carries a small check mark in the magazine.","The magazine's small buttons are easier to tap, its animations rest when your phone is set to reduce motion, and the last page lists earlier issues."];
+const CHANGES=["A pulled quote in The World Edition is now always something somebody said. A story with no quotation has no pulled quote.","A section page in The World Edition no longer prints the start of its story. It shows the headline, the picture and the section's other headlines.","On a folding phone or tablet, a section with one story and a large photograph now runs the photograph across both pages with the headline at its foot. A story without one takes a single page, and the next section sits beside it.","A story in The World Edition now has its own tools at the top: Aa changes the text size (four sizes, remembered), Listen reads that story aloud, and Share sends it on.","A thin line at the top of a story shows how far through it you are, and a story you have read carries a small check mark in the magazine.","The magazine's small buttons are easier to tap, its animations rest when your phone is set to reduce motion, and the last page lists earlier issues.","A small dot on the World Edition button tells you when a new issue has arrived that you have not opened yet."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17010,7 +17016,7 @@ async function weEdition(){
  try{if(kept)localStorage.setItem('we-ed',JSON.stringify(kept))}catch(e){}
  const fresher=weNewer;
  const use=(kept&&(!weOk(built)||fresher(kept,built)))?kept:built;
- weRefresh(use);return use}
+ weDot(use);weRefresh(use);return use}
 /* A new issue appears twice a day, so checking on every open is a request the reader pays for and nobody needs.
    Once every three hours is far more often than the edition can change, and the first open after a restart still
    checks. */
@@ -17077,6 +17083,9 @@ function weWant(sc,i){clearTimeout(weWant.t);weWant.t=setTimeout(()=>{try{if(S.s
     if(a._ask||isPay(a)||!navigator.onLine)continue;a._ask=1;
     getFull(a.link,false).then(n=>{weAuthor(a,n);if(!acStoreOk(n,a))return;const d=document.createElement('div');d.append(dropTitle(n.cloneNode(true),a.title));
      acPut(a.link,d.innerHTML,1);rtSet(a.link,d);saveSoon();if(WE.slow)WE.slow.delete(a.link);wePQ(a);weSay()}).catch(()=>{})}}}catch(e){}},260)}
+/* asked once a little after start-up and whenever the app comes back to the front, so the dot can appear without
+   the magazine being opened; weRefresh keeps its own limits (ten minutes, data saver, low power, offline) */
+{let at=0;const ck=()=>{try{if(S.sel!=='we'&&!document.hidden&&Date.now()-at>WE_EVERY){at=Date.now();weEdition().catch(()=>{})}}catch(e){}};setTimeout(ck,9000);document.addEventListener('visibilitychange',()=>setTimeout(ck,3000))}
 function weRefresh(have){
  /* ON MOBILE DATA THE MAGAZINE NEVER ASKED FOR A NEWER ISSUE (David's diagnostics, 28 Nov 2026: 'metered true', and the
     phone still held the 11:47 issue two hours after the reviewed one went up). A phone connection counts as metered, and
@@ -17110,6 +17119,7 @@ function weRefresh(have){
       address was resolved against the live site, where a preview issue's drawings do not exist, so every one
       of them 404'd and was silently dropped: David, 27 Nov, 'I didn't see a single one of those'. */
     try{localStorage.setItem('we-ed',JSON.stringify(d))}catch(e){}
+    weDot(d);
     /* AND IT IS SHOWN, not only saved for next time. It used to wait for the magazine to be closed and opened
        again, so the cover could arrive while the reader was looking at the bare one. If the magazine is on
        screen and the reader is on today's issue, it is redrawn in place - the reader keeps their page - and
@@ -17730,7 +17740,7 @@ function renderWE(){
  if(!g.querySelector('.we-sc')){
   /* the same rule as weRefresh and weEdition - a later date, OR the same date with a different rev. This one was date-only, so a correction made during the day was saved and never shown on re-opening; and `WE.live` was left pointing at an earlier issue, which put 'Back to the latest issue' on the latest issue and sent the reader a day backwards. */
   const k=weKept();if(k&&weOk(k)&&weNewer(k,WE.d)&&(String(k.date||'')>String(WE.d.date||'')||!WE.live)){if(String(k.date||'')>String(WE.d.date||''))WE.live=null;WE.d=k;WE.sig=''}
-  weRefresh(WE.d);
+  if(!WE.live)weDot(WE.d,1);weRefresh(WE.d);
  }
  {const sig=(S.weEd||'')+'|'+WE.d.date+'|'+WE.d.issue+'|'+(innerWidth>=600?2:1)/* folding or unfolding does rebuild: a story is laid out differently one page wide */+'|'+[...(WE.gone||[])].sort().join(',');/* sorted: the same dropped stories in another order are the same book, and used to rebuild it */
   {const w=g.querySelector('.we');if(w)w.classList.toggle('we-day',!weNight())}
@@ -19039,7 +19049,7 @@ function screenMode(){
  let t=$('#tabs');
  if(narrow&&!t){t=document.createElement('nav');t.id='tabs';t.setAttribute('aria-label','Main');t.innerHTML=[['today','The Daily','<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/>'],['we','World Edition','<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>'],['all','All Stories','<path d="M4 7h16M4 12h16M4 17h16"/>'],['saved','Saved','<path d="M12 4.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.8l5-.7z"/>'],['search','Search','<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>']].map(([k,n,ic])=>`<button data-tab="${k}">${svg(ic)}<span>${n}</span></button>`).join('');document.body.append(t);
   t.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const k=b.dataset.tab;drawer(false);if(k==='search'){const o=!srch.classList.contains('open');/* R15e: the Search tab searches everything, also when it is opened from Saved (the search button inside Saved still searches Saved) */if(o&&S.sel==='saved'){S.sel='all';render()}openSearch(o);return}/* tapping the tab you are already on glides to the top instead of redrawing the page */if(k===S.sel&&!srch.classList.contains('open')&&!$('#rd').classList.contains('on')){toTop();return}if(srch.classList.contains('open')){srch.classList.remove('open');TOPIC=null;$('#q').value='';$('#q').blur()}if($('#rd').classList.contains('on'))closeRd();S.sel=k;saveSoon();/* P4: the open tab needn't be written before the tap answers */t.querySelectorAll('[data-tab]').forEach(x=>{const o=x===b;x.classList.toggle('on',o);o?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});/* R3 P3: lit now, drawn a frame later (last tap wins) */const q=++TABQ;requestAnimationFrame(()=>setTimeout(()=>{if(q!==TABQ)return;render();$('main').scrollTop=0},0))})}
- if(t){tabPill(t);t.hidden=!narrow;/* F6: while the search field is open, Search is the lit tab */const so=$('#srch').classList.contains('open');t.querySelectorAll('[data-tab]').forEach(b=>{const on=so?b.dataset.tab==='search':b.dataset.tab===((S.sel==='digest'||S.sel==='brief')?'today':S.sel);b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+ if(t){weDot();tabPill(t);t.hidden=!narrow;/* F6: while the search field is open, Search is the lit tab */const so=$('#srch').classList.contains('open');t.querySelectorAll('[data-tab]').forEach(b=>{const on=so?b.dataset.tab==='search':b.dataset.tab===((S.sel==='digest'||S.sel==='brief')?'today':S.sel);b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
  const split=isOn('split')&&VW>=800&&splitShape()&&!narrow;
  const was=document.body.classList.contains('split');if(split&&!was)use1('side');document.body.classList.toggle('split',split);
  {const sm=sideMode(),hide=(sm==='always'||(sm==='portrait'&&VW<VH*1.25))&&VW>=700&&!narrow&&!split;document.body.classList.toggle('sidehide',hide);if(!hide&&!document.body.classList.contains('reading'))document.body.classList.remove('sideshow')}
