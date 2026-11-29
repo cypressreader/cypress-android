@@ -15329,7 +15329,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.11.29a';const APP_LABEL='1.428';
-const CHANGES=["The World Edition keeps trying for a story when the phone's connection was not ready, instead of giving up on it after a few seconds.","The diagnostics report now says why a download was refused and lists the magazine's own downloads.","On a folding phone in daylight, the headline on a full-picture page is white again and sits at the foot of the page, so the photograph is not covered."];
+const CHANGES=["The World Edition keeps trying for a story when the phone's connection was not ready, instead of giving up on it after a few seconds.","The diagnostics report now says why a download was refused and lists the magazine's own downloads.","On a folding phone in daylight, the headline on a full-picture page is white again and sits at the foot of the page, so the photograph is not covered.","Fixed: on a slow connection, tapping a story in The World Edition could make it vanish and change the cover to a different story. A story that does not load now says so and stays where it is; opening it again tries again."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17425,8 +17425,8 @@ function weRead(i,from){WE.at=from>=0?from+1:null;
   const late=setTimeout(()=>{if(WE.rd!==a.link||acHas(a.link))return;(WE.slow=WE.slow||new Set()).add(a.link);weSay()},7000);
   getFull(a.link,false).then(n=>{clearTimeout(late);weAuthor(a,n);const d=document.createElement('div');d.append(dropTitle(n.cloneNode(true),a.title)),st=acStoreOk(n,a);
    if(st){acPut(a.link,d.innerHTML,1);rtSet(a.link,d);saveSoon();if(WE.slow)WE.slow.delete(a.link);weSay()}
-   if(WE.rd===a.link)st?weFill(a,d.innerHTML):weDrop(a)})
-   .catch(()=>{clearTimeout(late);(WE.slow=WE.slow||new Set()).add(a.link);weSay();if(WE.rd===a.link)weDrop(a)});
+   if(WE.rd===a.link)st?weFill(a,d.innerHTML):weFail(a)})
+   .catch(()=>{clearTimeout(late);(WE.slow=WE.slow||new Set()).add(a.link);weSay();weFail(a)});
   return}
  weFill(a,html);
 }
@@ -17444,6 +17444,13 @@ function weCut(bd,el){if(el.tagName!=='P')return null;const t=(el.textContent||'
 /* A story that cannot be read inside the edition is not carried with an apology or a link out (issue 48): it leaves the
    edition, the shelf runs shorter and the ready line counts what is left. */
 function weDrop(a){(WE.gone=WE.gone||new Set()).add(a.link);weRdClose();render()}
+/* A STORY THE READER OPENED AND THAT WOULD NOT LOAD IS NOT THROWN OUT OF THE MAGAZINE (David's recordings, 29 Nov
+   2026, on a connection that was timing out: he tapped the cover story, it showed 'Opening the story' for a second,
+   then vanished - and the COVER changed to a different story, because the one he tapped had been removed from the
+   issue and the book rebuilt under him. He tapped the new one; it went the same way. Each tap deleted a story.)
+   Removing a story is for one that cannot be printed; a slow connection is not that. The page now says so and
+   stays, the story stays in the issue, and opening it again tries again. */
+function weFail(a){if(WE.rd!==a.link)return;weFill(a,'<p class="we-rl">This story did not load. Try again soon.</p>',1)}
 function weFill(a,html,wait){
  const sc=document.querySelector('.we-sc');if(!sc)return;
  const two0=sc.clientWidth>=600;let at=(WE.sp!=null?WE.sp:(WE.at!=null?WE.at:(WE.pg|0)+1));if(WE.sp==null){WE.spBack=WE.pg|0;WE.spEl=sc.children[WE.spBack]||null;WE.sp=at;pushLayer('weread')}
@@ -17710,9 +17717,11 @@ function renderWE(){
     a phone before that has happened. Then the cover story becomes the first story in the issue with a
     photograph the app would print anyway, in page order (the front of the book before the back), set as a framed picture. */
  let c=c0,lead=lead0;
- if(!c0.art&&!c0.draw&&!wePhotoOk(c0.photo,heavy,lead0.t)){const all=secs.flatMap(x=>x.s.stories),
+ /* the cover's picture belongs to the story the cover was made for: if that story is not in the book, its picture does not stay behind over another story's headline (29 Nov 2026: a singer's photograph over 'USC marching band benched') */
+ if(!(L0&&!gone.has(L0.l)))c=Object.assign({},c0,{photo:null,frame:0,draw:null,art:null});
+ if(!c.art&&!c.draw&&!wePhotoOk(c.photo,heavy,lead0.t)){const all=secs.flatMap(x=>x.s.stories),
    alt=all.find(st=>st&&st.photo&&Math.max(+st.photo.w||0,+st.photo.h||0)>=1000&&wePhotoOk(st.photo,heavy,st.t));
-  if(alt){lead=alt;c=Object.assign({},c0,{photo:alt.photo,frame:1})}}
+  if(alt){lead=alt;c=Object.assign({},c,{photo:alt.photo,frame:1})}}
  const dt=new Date(d.date+'T12:00:00'),date=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
  const night=weNight();
  const a='#b0362a';/* one accent for every edition (issue 46 A2) */
