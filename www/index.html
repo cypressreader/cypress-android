@@ -5515,6 +5515,22 @@ html.dynx[data-theme=dynamic] #rd .rf-next[hz-cgoj3z]::after{content:"";position
 .we-op.we-ng .we-ldh p,.we-op.we-ng .we-ldh small,.we-op.we-ng .we-ldh small *{color:rgba(255,255,255,.88)}
 /* the right-hand page a story of odd length ends on: the next story, set large enough to be a page */
 .we-nxp .we-fin{margin-top:18cqw;text-align:left;border-top:0}.we-nxp .we-nu{border-top:2px solid var(--wa);padding-top:5cqw}.we-nxp .we-nu b{font-size:clamp(24px,8cqw,44px);line-height:1.05}
+/* THE MAGAZINE WEARS THE CYPRESS COLORS (David, 29 Nov 2026: 'It is our brand and this magazine should represent our
+   brand'; he chose option B of the mock-ups, 'Evergreen cover, cream pages'). It had its own navy, off-white and red,
+   none of them the brand's. Now, in EVERY app theme: the cover is evergreen with a brass rule; by day the pages are
+   cream with ink type and evergreen accents and a story is read on warm white; at night the pages are deep green
+   with cream type and brass accents. Only day and night change, following the app. Written as one block, doubled
+   (.we.we) so it outranks the older color rules above and below without touching them; photographs are never
+   tinted and type over a photograph stays white. */
+.we.we{--wb:#0c2619;--wi:#f3ecdc;--wm:#c9bd9f;--wl:#2a4a38;--wk:#0c2619;--wa:#c9a24a;--wat:#c9a24a}
+.we.we.we-day{--wb:#f3ecdc;--wi:#1d1a12;--wm:#5f574a;--wl:#d9cdb2;--wk:#f3ecdc;--wa:#123524;--wat:#123524}
+.we.we.we-hv,.we.we.we-hv.we-day{--wa:var(--wm)!important}
+.we.we .we-sp{--wb:#123524;--wi:#f3ecdc;--wm:#c9bd9f;--wl:#2a4a38;background:var(--wb);color:var(--wi)}
+.we.we.we-day .we-sp{--wb:#fffdf6;--wi:#1d1a12;--wm:#5f574a;--wl:#d9cdb2;background:var(--wb);color:var(--wi)}
+.we.we .we-inv,.we.we .we-lw{background:#123524;color:#f3ecdc;--wi:#f3ecdc;--wm:#c9bd9f;--wl:#2a4a38;--wa:#c9a24a;--wat:#c9a24a}
+.we.we .we-cv,.we.we .we-cv.we-ty,.we.we .we-cv.we-cs{background:#123524;color:#f3ecdc;--wi:#f3ecdc;--wm:#c9bd9f;--wl:#2a4a38;--wa:#c9a24a;--wat:#c9a24a}
+.we.we:not(.we-day) .we-cv,.we.we:not(.we-day) .we-cv.we-ty,.we.we:not(.we-day) .we-cv.we-cs{background:#071a11}
+.we.we .we-sk{color:var(--wat)}
 .we-nd .we-sd{display:none}
 /* 'How this edition was picked' is a page of prose: it was stepped down until it fitted, to a size nobody would read (David's recordings, 28 Nov 2026). It keeps its own size and scrolls, like the contents. */
 .we .we-sc>.we-pg.we-how{overflow-y:auto;touch-action:pan-y;scrollbar-width:none}
@@ -15211,7 +15227,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.11.29d';const APP_LABEL='1.431';
-const CHANGES=["Fixed: after opening a story in The World Edition and swiping on, the magazine could seem to jump to random places. A story now closes once you have swiped away from it, and the pages are back in their own order."];
+const CHANGES=["Fixed: after opening a story in The World Edition and swiping on, the magazine could seem to jump to random places. A story now closes once you have swiped away from it, and the pages are back in their own order.","The World Edition now wears the CyPress colors in every theme: an evergreen cover with a brass rule, cream pages by day, and deep green with brass at night."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17623,7 +17639,7 @@ function renderWE(){
   if(alt){lead=alt;c=Object.assign({},c,{photo:alt.photo,frame:1})}}
  const dt=new Date(d.date+'T12:00:00'),date=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
  const night=weNight();
- const a='#b0362a';/* one accent for every edition (issue 46 A2) */
+ const a=night?'#c9a24a':'#123524';/* one accent for every edition (issue 46 A2); brass at night, evergreen by day (the CyPress colors, 29 Nov 2026). It is no longer written onto the magazine inline: the stylesheet sets it, so it changes with day and night without a rebuild. */
  const ix=new Map(),I=st=>{if(!ix.has(st)){let fu='';try{fu=new URL(st.l).origin}catch(_){}ix.set(st,cur.push({feedId:'',title:st.h||st.t,link:st.l,date:+dt,img:'',html:st.dek?'<p>'+esc(st.dek)+'</p>':'',summary:st.dek||'',ft:st.o,fu})-1)}return ix.get(st)};
  cur=WE.cur=[];secs.forEach((x,k)=>x.s.stories.forEach(st=>{const i=I(st);cur[i].wsec=x.s.name;cur[i].wnum=k+1;cur[i].wdek=st.dek||'';cur[i].wpc=(st.photo&&st.photo.credit)||'';cur[i].wph=st.photo||null;cur[i].wart=st.art||null;cur[i].wplate=st.plate||null;cur[i].winl=Array.isArray(st.inline)?st.inline:null}));
  const A=st=>`<a href="${esc(st.l)}" data-we="${I(st)}">${weStack(st.h||st.t)}</a>`,why=st=>st.why||(st.n?`Reported by ${st.n} of the ${d.sampled} outlets checked`:(d.sample?'Chosen by hand for this sample edition':'')),n=cur.length;
@@ -17739,7 +17755,7 @@ function renderWE(){
  if(d.quote&&d.quote.text&&d.quote.who)P.push(`<section class="we-pg we-lw" data-fit aria-label="The last word"><div class="we-in">${EC}<em>The last word</em><blockquote><p>${esc(d.quote.text)}</p><cite>${esc(d.quote.who)}</cite></blockquote>${d.quote.src?`<small>${esc(d.quote.src)}</small>`:''}</div>${FO}</section>`);
 
  P.push(`<section class="we-pg we-cl2${art?' we-on we-ag':''}" aria-label="End of the edition"><div class="we-in">${EC}<div class="we-mid"></div><p class="we-bkm">CyPress<small>The World Edition</small></p><p class="we-cend">${esc(e.name)} &middot; ${esc(date)} &middot; No. ${+d.issue||1}</p><p class="we-cend2">End of the edition.</p><div class="we-mid"></div></div>${FO}</section>`);
- g.innerHTML=`<div class="we${night?'':' we-day'}${heavy?' we-hv':''}" style="--wa:${a}"><div class="we-sc" tabindex="0" role="group" aria-label="${esc(e.name)}, ${P.length} pages. Left and right arrows turn the page">${P.join('')}</div></div>`;
+ g.innerHTML=`<div class="we${night?'':' we-day'}${heavy?' we-hv':''}"><div class="we-sc" tabindex="0" role="group" aria-label="${esc(e.name)}, ${P.length} pages. Left and right arrows turn the page">${P.join('')}</div></div>`;
  {const mn=$('main');if(mn)mn.scrollTop=0;const w=g.firstElementChild,sc=w.firstElementChild;
   /* issue 32 rule 1: the edition is the whole screen. No app footer bar carries the page count - every page prints its own number. */
   const two=()=>w.clientWidth>=600,pw=()=>sc.clientWidth/(two()?2:1),pgs=()=>sc.children.length,

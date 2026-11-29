@@ -2857,3 +2857,7 @@ headline lying across it. Both the grid track and the row itself now have a cont
 
 ## 1.429 (needs a real phone)
 - [ ] Fold inner screen: tap a story on a left-hand section page - both halves of the screen show the story (its first two pages), with its photograph; Back or closing returns to the section page it was opened from.
+
+## 1.431 (needs a real phone)
+- [ ] The World Edition in the CyPress colors: evergreen cover with a brass rule; by day cream pages, ink type, evergreen numerals and rules, stories on warm white; at night deep green pages, cream type, brass accents. Same in every app theme. Everything readable on the phone and on the fold; type over a photograph still white.
+- [ ] Open a story, swipe sideways off it: the story closes and the next swipe back shows the magazine's own page, not the story.
