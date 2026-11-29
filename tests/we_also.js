@@ -59,22 +59,24 @@ const WIDTHS = [{ name: 'phone', width: 412, height: 915 }, { name: 'fold', widt
         return (e.sections || []).filter(s => (s.stories || []).length).map(s => ({
           name: s.name, left: s.stories.length - 1,
           big: !!(wePhotoOk(s.stories[0].photo, false, s.stories[0].t) && weBigPic(s.stories[0].photo)),
-          /* a one-story section may take a two-page spread only if its left page has something on it */
-          carries: !!(wePhotoOk(s.stories[0].photo, false, s.stories[0].t) || weArtPass(s.stories[0].art, s.name) || String(s.stories[0].h || s.stories[0].t || '').length >= 50)
+          /* a one-story section runs its photograph across both pages only if it is big and the seam will not cut a face */
+          carries: (ph => !!(wePhotoOk(ph, false, s.stories[0].t) && weBigPic(ph) && (ph.people === false || (Array.isArray(ph.focus) && Math.abs(ph.focus[0] - 50) >= 15))))(s.stories[0].photo)
         }))
       });
 
       let merged = 0, kept = 0;
       shape.forEach((s, k) => {
         const got = r.secs[k]; if (!got) { bad(w.name + ': no opener rendered for ' + s.name); return }
-        /* THE TWO WIDTHS WANT DIFFERENT THINGS, AND THAT IS THE DESIGN (David, 2026-11-28).
+        /* THE TWO WIDTHS WANT DIFFERENT THINGS (David, 2026-11-28, and again 2026-11-29).
            On the PHONE one page is one screen, so one or two leftover headlines go to the foot of the
            opener and the page they used to have is saved.
-           On the FOLD two pages are always on screen together, and a section must take an EVEN number of
-           pages for every section to start on a left-hand page - so the leftovers stay on the facing page,
-           and a section with no leftovers at all spreads its opener over the two. */
-        const fold = w.name === 'fold';
-        const shouldSplit = fold ? s.left > 0 : (s.left > 2 || (s.left > 0 && s.big));
+           On the FOLD two pages are on screen together. A section's leftovers are its facing page - unless
+           it opens on a RIGHT-hand page (the section before it took one page), where it keeps to that page
+           so the sections after it are in step again. A one-story section with a big photograph runs the
+           picture across both pages; any other one-story section takes ONE page and the next section sits
+           beside it ('couldn't we just put another story next to it'). */
+        const fold = w.name === 'fold', rt = fold && got.idx % 2 === 1;
+        const shouldSplit = s.left > 2 || (s.left > 0 && (s.big || (fold && !rt)));
         const shouldSpread = fold && s.left === 0 && s.carries;
         if (shouldSplit) {
           kept++;
@@ -88,9 +90,9 @@ const WIDTHS = [{ name: 'phone', width: 412, height: 915 }, { name: 'fold', widt
           else if (got.als.some(x => !x.link)) bad(w.name + ': ' + s.name + ' prints a leftover headline that cannot be opened');
           else if (got.als.some(x => x.wel)) bad(w.name + ': ' + s.name + " has an 'Also in' entry carrying data-wel - wePQ will pour body text into it");
         } else if (shouldSpread) {
-          if (!got.cont) bad(w.name + ': ' + s.name + ' has one story and did not spread its opener, so every section after it starts on the wrong page');
-        } else if (fold && s.left === 0 && !s.carries) {
-          if (got.cont) bad(w.name + ': ' + s.name + ' spread a short headline over two pages, which leaves a page with nothing on it');
+          if (!got.cont) bad(w.name + ': ' + s.name + ' has one story and a big photograph, and did not run it across both pages');
+        } else if (fold && s.left === 0) {
+          if (got.cont) bad(w.name + ': ' + s.name + ' has one story and no photograph to spread, and still took a second page');
         } else if (got.als) bad(w.name + ': ' + s.name + ' prints "Also in" with nothing to put in it');
       });
       if (merged) ok(w.name + ': ' + merged + ' sections print their leftovers on the opener (' + merged + ' pages saved)');
@@ -104,13 +106,9 @@ const WIDTHS = [{ name: 'phone', width: 412, height: 915 }, { name: 'fold', widt
         if (row.num !== s.idx + 1) { wrong++; bad(w.name + ': contents prints page ' + row.num + ' for ' + s.name + ', which is page ' + (s.idx + 1)) }
       });
       if (!wrong && r.rows.length) ok(w.name + ': all ' + r.rows.length + ' contents numbers match the page they point to');
-      if (w.name === 'fold') {
-        const right = r.secs.filter(x => x.idx % 2);
-        const short = shape.some(x => x.left === 0 && !x.carries);
-        if (short) ok('fold: a one-story section with a short headline keeps one page, so the left-hand rule is not checked for this edition');
-        else if (right.length) bad('fold: ' + right.length + ' section(s) start on a right-hand page: ' + right.map(x => x.name).join(', '));
-        else ok('fold: all ' + r.secs.length + ' sections start on a left-hand page');
-      }
+      /* no section page prints part of its story (David, 2026-11-29: 'At first I thought it was a summary') */
+      const pour = await p.evaluate(async () => { for (const a of WE.cur) { acPut(a.link, Array.from({ length: 6 }, (_, i) => '<p>Paragraph ' + (i + 1) + ' of the story runs on at an ordinary length so that a page would fill with it.</p>').join('')); wePQ(a) } await new Promise(r => setTimeout(r, 600)); return [...document.querySelectorAll('.we-sc>.we-pg:not(.we-sp)')].filter(x => /Paragraph \d of the story/.test(x.textContent)).length });
+      if (pour) bad(w.name + ': ' + pour + ' section page(s) print the opening of their story'); else ok(w.name + ': no section page prints part of its story');
       if (!r.rows.length) bad(w.name + ': the contents printed no rows at all');
     } catch (e) { bad(w.name + ': we_also threw: ' + (e && e.message || e)) }
     await app.close();
