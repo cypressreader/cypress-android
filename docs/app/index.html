@@ -15210,8 +15210,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.11.29c';const APP_LABEL='1.430';
-const CHANGES=["On a folding phone or tablet, the contents of The World Edition (and every page after it) no longer splits across two screens after you have opened a story."];
+const APP_VERSION='2026.11.29d';const APP_LABEL='1.431';
+const CHANGES=["Fixed: after opening a story in The World Edition and swiping on, the magazine could seem to jump to random places. A story now closes once you have swiped away from it, and the pages are back in their own order."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17743,7 +17743,16 @@ function renderWE(){
  {const mn=$('main');if(mn)mn.scrollTop=0;const w=g.firstElementChild,sc=w.firstElementChild;
   /* issue 32 rule 1: the edition is the whole screen. No app footer bar carries the page count - every page prints its own number. */
   const two=()=>w.clientWidth>=600,pw=()=>sc.clientWidth/(two()?2:1),pgs=()=>sc.children.length,
-   lab=()=>{const w=pw()||1,sl=sc.scrollLeft,i=Math.round(sl/w),a=Math.floor((sl+2)/w),b=Math.ceil((sl+sc.clientWidth-2)/w)-1;WE.pg=i;weAhead(sc,i);weWant(sc,i);[...sc.children].forEach((p,k)=>p.classList.toggle('we-cur',k>=a&&k<=b));const f=sc.children[i]&&sc.children[i].querySelector('.we-fo'),nm=f&&f.getAttribute('data-n');
+   lab=()=>{const w=pw()||1,sl=sc.scrollLeft,i=Math.round(sl/w),a=Math.floor((sl+2)/w),b=Math.ceil((sl+sc.clientWidth-2)/w)-1;WE.pg=i;weAhead(sc,i);weWant(sc,i);[...sc.children].forEach((p,k)=>p.classList.toggle('we-cur',k>=a&&k<=b));
+    /* A STORY THE READER HAS SWIPED AWAY FROM IS CLOSED (David's friend, a Pixel, 29 Nov 2026: 'After opening a story it
+       just goes to random places in the app'). A story's pages are slotted into the magazine where it was opened and
+       STAYED there after the reader swiped past them: on the phone, where a story is one scrolling page, a sideways
+       swipe landed on whatever section came next, and swiping back showed the story again instead of the page it had
+       been opened from - so the magazine seemed to have changed order. Once no page of the story is on screen and the
+       scroller has settled, the story is closed where the reader now is, and the magazine is the magazine again. */
+    if(WE.sp!=null){clearTimeout(WE.awayT);const seen=()=>{const w2=pw()||1,l2=sc.scrollLeft,a2=Math.floor((l2+2)/w2),b2=Math.ceil((l2+sc.clientWidth-2)/w2)-1;return [...sc.children].slice(a2,b2+1).some(x=>x.classList.contains('we-sp'))};
+     if(!seen())WE.awayT=setTimeout(()=>{if(WE.sp==null||!sc.isConnected||!sc.querySelector('.we-sp')||seen())return;WE.spEl=sc.children[Math.round(sc.scrollLeft/(pw()||1))]||WE.spEl;weRdClose()},450)}
+const f=sc.children[i]&&sc.children[i].querySelector('.we-fo'),nm=f&&f.getAttribute('data-n');
    sc.setAttribute('aria-label',`${e.name}, page ${nm||i+1} of ${WE.base||pgs()}`)};
   WE.lab=lab;
   const drawArt=WE.art=()=>{if(!art||WE.lite)return;const cv=w.querySelector('.we-cv');if(!cv)return;const old=w.querySelector('.we-ar'),bw=Math.round(pw()),bh=Math.round(sc.clientHeight);if(!bw||!bh)return;
