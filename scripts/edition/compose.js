@@ -67,7 +67,7 @@ const english=(title,text)=>{const w=String(text||'').toLowerCase().split(/[^a-z
  /* 'a', 'as', 'in', 'is', 'he' and 'has' are words in other languages too ('vence a Estudiantes'), so in a headline they do not count for English */
  const t=' '+String(title||'').toLowerCase()+' ',en=t.split(/[^a-zà-ÿ']+/).filter(x=>EN_SMALL.has(x)&&!/^(a|as|in|is|he|has|at|be)$/.test(x)).length,fo=(t.match(FOREIGN_SMALL)||[]).length;
  return !(fo>=2&&en===0)};
-const MINW={'Long read':1200,'From the archive':400,'Explainer':400,'Back page':250};
+const MINW={'Long read':1200,'From the archive':400,'Explainer':400,'Back page':250,'Nature & Environment':400,'Life':400,'Ideas':600};
 /* A REBUILD ON THE SAME DAY USED TO WIPE EVERY PICTURE (review of 2026-11-28). This file is written from
    nothing each time, so the second build of a day threw away every photograph that had been looked at and
    cleared, every drawing kept and every plate set - and stamped a fresh rev, so phones took the bare version
@@ -167,7 +167,7 @@ function build(src){
    put them on the front - David, looking at the built issue: "Still showing the Duran duran story as the cover
    is that correct". Moving the death to the obituary page was only half of it; the cover was still pointing at
    it, because it was still the most reported story in the edition. */
-const NOT_COVER=new Set(['Obituary','From the archive','Back page','Review','Explainer']);
+const NOT_COVER=new Set(['Obituary','From the archive','Back page','Review','Explainer','Life','Ideas']);
 function coverOf(sections){
  const all=[];
  sections.forEach((s,si)=>{if(NOT_COVER.has(s.name))return;
@@ -249,8 +249,13 @@ const shape=e=>({
  sections:e.sections
 });
 
+/* what the feature pages have printed lately, so pick.js (which gives them a week to choose from) does not
+   offer the same essay again: this issue's, then the last file's, newest first, 300 at most */
+const weH=l=>{let h=5381;for(const c of String(l))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+const slowN=new Set((cand.editions||[]).flatMap(e=>e.sections.filter(s=>s.slow).map(s=>s.name)));
+const seen=[...new Set([...built.flatMap(e=>e.sections.filter(s=>slowN.has(s.name)).flatMap(s=>s.stories.map(st=>weH(st.l)))),...(()=>{try{return JSON.parse(fs.readFileSync(DOCS,'utf8')).seen||[]}catch(e){return []}})()])].slice(0,300);
 const file={
- format:1,date:DATE,issue,rev:new Date().toISOString(),sampled:cand.sampled||0,
+ seen,format:1,date:DATE,issue,rev:new Date().toISOString(),sampled:cand.sampled||0,
  method:[
   'This edition was built by counting. The feeds of '+(cand.sampled||0)+' outlets were read, headlines about the same event were grouped, and a story is big when separate outlets report it. The cover story is the one reported by the most outlets. Nobody hand-picks it.',
   /* THIS PAGE DESCRIBED A MAGAZINE THAT NO LONGER EXISTED (review of 2026-11-28): "the same ten sections",

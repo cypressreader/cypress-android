@@ -155,12 +155,16 @@ const DESK=[
      learn from your mistake" on a live run. An explainer says how something WORKS, not how the reader should live. */
   find:/\bexplainer\b|\bexplained\b|what to know|\bwhy (is|are|do|does|did|has|have)\b|\bhow (does|do|did)\b|\bwhat (is|are|does) (a|an|the)\b/i,
   not:new RegExp(SPORTY.source+'|\\b(burnout|self-care|your (life|career|energy|money|relationship)|at work\\?|tips|hacks?|ways to)\\b','i')},
- {name:'Sport',n:3,cats:['Sports'],
-  find:new RegExp(SPORT_WON.source+'|'+SPORT_FINAL.source+'|'+SPORT_CAREER.source,'i'),
+ /* SPORT IS FOR THE BIG MOMENTS ONLY (David, 2026-11-29: 'Keep sports but only for big moments'). One place,
+    and the headline has to name one of the events the whole world watches AND say that it was decided - a
+    final, a win, a record. A university cup final (the Vanier Cup led Sport that morning) is a result, not a
+    big moment. On most days the page is not printed, and its place goes to a section with more to say. */
+ {name:'Sport',n:1,cats:['Sports'],
+  find:new RegExp('^(?=.*(?:'+SPORT_WON.source+'))(?=.*\\b(wins?|won|beats?|final|champions?|crowned|title|gold|record|lifts?|clinch(es|ed)?)\\b)','i'),
   /* a death is an obituary, not a result, so it is left for that page */
   /* and a piece ABOUT a retirement - a reaction, a rumour, a question - is not a career ending: "Kevin Durant
      Reacts to ... Making NBA History Retirement Question" reached Sport on 26 November */
-  not:new RegExp(SPORT_NOISE.source+'|\\b(dies|died|dead at)\\b|\\b(reacts?|rumou?rs?|speculation|question|talks about|hints?)\\b|^(can|will|could|should|who|what|why|how)\\b[^?]*\\?|\\?\\s*$|\\bupsetting\\b|\\bahead of\\b','i')},
+  not:new RegExp(SPORT_NOISE.source+'|\\b(spot|qualif\\w+|berth|draw|squad|roster|bid|hosts?|tickets?)\\b|\\b(dies|died|dead at)\\b|\\b(reacts?|rumou?rs?|speculation|question|talks about|hints?)\\b|^(can|will|could|should|who|what|why|how)\\b[^?]*\\?|\\?\\s*$|\\bupsetting\\b|\\bahead of\\b','i')},
 /* THE FOOD DESK HAD NO TEST THAT A HEADLINE WAS ABOUT FOOD (David, 2026-11-27, from the phone: "that one
    story isn't even a story"). It took the whole Lifestyle category - 82 outlets - and printed whatever came
    first. On the 27th that was a Ladbible piece about the last episode of Chicken Shop Date, which reached a
@@ -184,14 +188,32 @@ const DESK=[
     15th-Century Shipwreck", "What happened to King Harold's children after the battle of Hastings?", "The
     crime-solving surgeon who inspired Sherlock Holmes". A history outlet's story IS the archive page; the
     extra test only ever removed them. */
- {name:'From the archive',not:newsNot,n:1,cats:['History']},
+ /* FOUR FEATURE PAGES (David, 2026-11-29, choosing what the magazine was missing: 'add in pictures, life,
+    ideas, nature & environment'). Each is a KIND of story, tested on the headline like Food is, because a
+    category alone prints whatever its feeds posted first. Nature chooses before Science & Health (`first`)
+    so the natural world has its own page instead of the leftovers; In pictures reads every newsroom, since
+    a photo essay can come from any of them. */
+ {name:'Nature & Environment',n:2,first:1,slow:1,cats:['Environment','Science'],outlets:['Audubon','Smithsonian','Atlas Obscura','Outside'],
+  find:/\b(wildlife|species|forests?|rainforests?|oceans?|seas?|rivers?|reefs?|coral|birds?|whales?|sharks?|wolves|bears?|elephants?|insects?|bees|butterfl(y|ies)|conservation|habitats?|rewilding|national parks?|nature reserve|drought|floods?|wildfires?|glaciers?|ice sheets?|arctic|antarctic|biodiversity|extinct(ion)?|endangered|ecosystems?|wetlands?|pollution|plastics?|climate|landscapes?|mountains?|volcano(es)?)\b/i,
+  not:new RegExp(SPORTY.source+'|'+DEATH.source+'|\\b(deals?|gift guide|hotels?|resorts?|flights?|airlines?|cruise|itinerary|gear|collection|launch(es|ed)?|jackets?|boots|best \\d+|\\d+ (best|ways|tips|things))\\b','i')},
+ /* LIFE READS NAMED OUTLETS, NOT THE LIFESTYLE CATEGORY: a trial pick from the whole category printed a career
+    fair, a '9 stories' list, a hip-hop rumour and a prayer. Food learned the same thing on 27 November. */
+ {name:'Life',n:2,slow:1,outlets:['The Guardian Lifestyle','Life Kit','Life Kit (NPR)','Greater Good Magazine','Fatherly','Outside','Tricycle','Mindful','The Art of Manliness','The Conversation Health','NPR Health','Cup of Jo'],
+  not:new RegExp(SPORTY.source+'|'+DEATH.source+'|^\\d+\\b|\\b(deals?|sale|gift guide|gifts?|shop(ping)?|buy|discount|coupon|horoscopes?|zodiac|best \\d+|\\d+ (best|ways|tips|things|signs|reasons|stories)|tips|hacks?|recipes?|celebrit(y|ies)|red carpet|outfits?|royal|rumou?rs?|prayer|quiz|giveaway|podcast|episode)\\b','i')},
+ {name:'In pictures',n:1,any:1,first:1,
+  find:/\bin pictures\b|\bin photos\b|\bin photographs\b|\bphoto essay\b|\b(pictures|photos|photographs|images) of the (day|week|month|year)\b|\bthe (day|week|year) in (pictures|photos)\b|\bphotographer of the year\b|\bthrough the lens\b|^photos:|\bphoto gallery\b/i,
+  not:new RegExp(SPORTY.source+'|\\b(red carpet|outfits?|celebrit(y|ies)|royal|fans react)\\b','i')},
+ {name:'From the archive',not:newsNot,n:1,slow:1,cats:['History']},
  /* two places, so a public figure is not lost behind whoever the most fan sites wrote about; and "dead at 25
     Elm Street" is an address, not an age - the number must not be followed by a capitalised word */
  {name:'Obituary',n:2,any:1,first:1,
   find:/\b(dies|died|dead) at \d{2,3}\b(?!\s+[A-Z])|\b(dies|died) aged \d{2,3}\b|\bobituary\b|\b(19|20)\d\d\s*[\u2013\u2014-]\s*20\d\d\b/i,
   not:/\b(found dead|shot dead|stabbed|crash|fire|collapse|accident|police|suspect|arrest\w*|charged)\b/i},
- {name:'Long read',not:SPORTY,n:3,cats:['Knowledge'],
+ {name:'Long read',not:SPORTY,n:3,slow:1,cats:['Knowledge'],
   outlets:['Longreads','Aeon','Knowable Magazine','Wait But Why','Farnam Street','Quanta Magazine','Granta','JSTOR Daily','Nautilus','The Atlantic']},
+ /* IDEAS: an essay or an argument about how things are - shorter than a Long read, which chooses first from the same shelf */
+ {name:'Ideas',n:2,slow:1,outlets:['Aeon','Big Think','Farnam Street','Wait But Why','Ness Labs','Mark Manson','James Clear','Cal Newport','Undark Magazine','Nautilus','JSTOR Daily','Knowable Magazine','Quanta Magazine','Psyche'],
+  not:new RegExp(SPORTY.source+'|^\\d+\\b|\\b(podcast|episode|newsletter|quiz|book club|webinar)\\b','i')},
  {name:'Back page',n:2,cats:['Good news']},
 ];
 
@@ -360,7 +382,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
  for(let i=0;i<ok.length;i+=BATCH){
   const part=ok.slice(i,i+BATCH).map(g=>({f:{id:g.f.id,url:g.f.url,title:g.f.title},xml:g.xml}));
   await page.evaluate(({part,hours})=>{
-   const cut=Date.now()-hours*36e5;
+   const cut=Date.now()-Math.max(hours,168)*36e5;/* a week is read; each desk then applies its own window (see `slow`) */
    /* the app's own filters, so the edition refuses what the lists already refuse: a shopping deal, a promo for
       the publisher's own newsletter, a feed's non-story pages. A magazine prints none of them, whatever the
       reader's Hide deals switch happens to say, so dealItem is asked directly rather than through dealHide.
@@ -426,6 +448,13 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     over a day old and gains one when it broke in the last six hours. The edition is printed twice a day; this
     is what stops the morning's issue being the evening's again. */
  const HOUR=36e5,now=Date.now();
+ /* A FEATURE PAGE READS A WEEK, A NEWS PAGE A DAY AND A HALF. Essays and features are published a few a week,
+    so inside 36 hours Ideas found nothing and Long read one story (trial, 29 Nov). A desk marked `slow` takes
+    anything from the last seven days - and because that would print the same essay in fourteen issues running,
+    the edition file carries `seen`, a short list of what those pages have already printed (compose.js keeps it). */
+ const weH=l=>{let h=5381;for(const c of String(l))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+ let SEEN=new Set();try{SEEN=new Set(JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../docs/app/world-edition.json'),'utf8')).seen||[])}catch(e){}
+ const stale=(d,g)=>d.slow?SEEN.has(weH(g.link)):(now-(g.date||now))>HOURS*HOUR;
  for(const g of groups){
   const age=(now-(g.date||now))/HOUR;
   g.score=g.n+(age<=6?1:0)-(age>24?1:0);
@@ -473,7 +502,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
    const mine=[];
    for(const g of groups){
     if(mine.length>=d.n)break;
-    if(!d.from.has(g.outlet)||used.has(g.link))continue;
+    if(!d.from.has(g.outlet)||used.has(g.link)||stale(d,g))continue;
     /* a desk that is a kind of story only takes a headline that is that kind */
     /* not a story on any desk, whatever the feed called it */
     if(notAStory(g.title,g.link))continue;
@@ -527,7 +556,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
    const mine=got.get(d.name)||[];let extra=0;
    for(const g of groups){
     if(extra>=max)break;
-    if(!d.from.has(g.outlet)||used.has(g.link))continue;
+    if(!d.from.has(g.outlet)||used.has(g.link)||stale(d,g))continue;
     if(notAStory(g.title,g.link))continue;
     if(d.find&&!d.find.test(g.title||''))continue;
     if(d.not&&d.not.test(g.title||''))continue;
@@ -554,13 +583,13 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
      the magazine?'). A desk offered exactly its places, and then the reading took its toll twice: a story
      that would not open or was too short was dropped when the edition was written, and the editor refused
      more - Business and Tech went out with ONE story of four on 29 November, and a one-story section is a
-     page with nothing beside it. Each desk now also offers up to three stand-bys, marked `spare`. They are
+     page with nothing beside it. Each desk now also offers up to two stand-bys (three made a hundred stories to read once the feature pages were added), marked `spare`. They are
      read like the rest; compose.js prints one only into a place a first choice left empty, and edit.js
      only into a place a refusal opened. LAST PASS, so no stand-by ever takes a story or an outlet's turn
      from any desk's own choice, and every gate still applies - the two-per-outlet promise included. */
-  for(const d of E.desk)await more(d,Math.min(3,d.n),{spare:1});
+  for(const d of E.desk)await more(d,Math.min(2,d.n),{spare:1});
   /* printed in the order they are written, whatever order they chose in */
-  for(const d of E.desk)sections.push({name:d.name,places:d.n,stories:got.get(d.name)||[]});
+  for(const d of E.desk)sections.push({name:d.name,places:d.n,...(d.slow?{slow:1}:{}),stories:got.get(d.name)||[]});
   editions.push({id:E.id,name:E.name,regions:E.regions,fallback:!!E.fallback,sections});
  }
  /* the US edition is the one printed in the report and the one the old files called "sections" */

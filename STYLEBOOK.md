@@ -76,16 +76,20 @@ Each section prints one kind of thing. **Refuse** a story that is on the wrong p
 | **America** (International) | What is happening in the United States | A US newsroom's report on another country |
 | **World** (US edition) | News from outside the United States | Domestic stories of another country with no wider meaning; sport |
 | **Business** | Companies, markets, the economy, work, money | Politics, military and diplomacy, unless the story is about their cost; personal-finance tips |
-| **Science & Health** | Research, medicine, space, climate, the natural world | Gadgets and product news; wellness advice; opinion about climate policy |
+| **Science & Health** | Research, medicine, space | Gadgets and product news; wellness advice; opinion about climate policy |
 | **Tech** | Technology and the companies that make it | A hobbyist's blog post; a rumour about an unreleased product with no source |
 | **Culture** | Arts, books, film, music, television, design | A product launch; a trailer or release-date notice; fan-site filler ("will keep you busy until…") |
 | **Review** | One critic's verdict on one work | A round-up; a "best of"; a contest |
 | **Explainer** | How or why something works or happened | Self-help ("how to avoid burnout"); a yes/no answer to a local question |
-| **Sport** | Something was **won** — a final, a title, a medal, a record — or a career ended **(David, 2026-11-26)** | An ordinary result, a preview, a rumour, a transfer, a reaction |
+| **Sport** | A **big moment** only **(David, 2026-11-29)**: an event the whole world watches — a World Cup, an Olympics, a Wimbledon, a Super Bowl — being **decided**, or a world record. One story at most; most issues have no Sport page | An ordinary result; a national or university final; qualifying for an event; a preview, a rumour, a transfer, a reaction |
+| **Nature & Environment** | The natural world and what is happening to it: wildlife, places, climate as it is lived and seen. A reported feature, best with photographs | A lab finding with no animal or place in it (that is Science); opinion about climate policy; travel deals; outdoor gear |
+| **Life** | How people live: family, work, growing up, growing old, told through real people or real findings | Advice lists and tips; shopping; celebrity; a meditation or sermon with no reporting in it; self-promotion |
+| **In pictures** | One photo essay: a set of photographs with captions, on one subject or one week | A single picture with a story; celebrity or red-carpet galleries; a gallery of products |
 | **Food** | Food and drink: cooking, restaurants, what people eat | Kitchen design; a celebrity who cooks; a product "flavor drop" |
 | **From the archive** | History: a discovery, an anniversary, a past made present | A quiz; a list |
 | **Obituary** | The death of a person, written as a life | A crime or accident report; a "cause of death revealed" follow-up |
 | **Long read** | Reported or argued writing worth fifteen minutes | Anything short; a list; a newsletter issue |
+| **Ideas** | An essay that explains or argues one idea: about science, history, language, how we think | A self-help post; a podcast or newsletter notice; a product or a course |
 | **Back page** | One thing that leaves the reader better than it found them | Anything cruel, sad, or selling something |
 
 A death is printed **once**, on the Obituary page.
@@ -133,6 +137,11 @@ one weak piece there costs more than an empty page.
 - **From the archive**: at least **400 words**, about the past, and telling the reader something — a find,
   an anniversary, a forgotten person. Not "on this day" trivia.
 - **Explainer**: at least **400 words**, and it must actually explain.
+- **Nature & Environment** and **Life**: at least **400 words**, reported — somebody went somewhere or asked
+  someone. A page of advice is not Life; a press release about a study is not Nature.
+- **Ideas**: at least **600 words**, one idea carried through. If it could be a list, it is not an essay.
+- **In pictures**: the pictures are the story. Refuse it if the text that was read is a list of unrelated
+  captions with nothing to say what the set is, or if the subject is celebrity.
 - **Back page**: at least **250 words**. Something kind, surprising or funny that is true. Never a story
   that ends "…what happens next is incredible".
 - **Obituary**: a person of public note, written as a life. Prefer the person the wider world will
