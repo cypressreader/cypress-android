@@ -52,6 +52,12 @@ writing. **Refuse** anything that is really one of these, however it is dressed:
 - **A fragment** — the opening shows the article did not download: a paywall message, a cookie notice, a
   sign-in prompt, a price ticker, navigation links.
 
+**It is in English.** The edition is printed in English and the magazine never rewrites a publisher's words, so it
+does not translate. A story whose headline or text is in another language is refused under 2.1, however good it is
+(David, 29 November 2026: a Spanish-language match report ran on the Sport page). The build refuses these itself by
+counting English's small words; the editor refuses any that slip through, including a story with an English headline
+over a foreign-language text.
+
 ### 2.2 Is it news, or is it opinion?
 
 The method page promises **no opinion columns**. **Refuse** a piece whose opening argues rather than

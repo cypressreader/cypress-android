@@ -54,6 +54,19 @@ const issue=(prev&&prev.date!==DATE&&prev.issue?prev.issue+1:(prev&&prev.issue)|
    a quiet day; the back is the reason to keep the magazine open, and these sections took whatever arrived
    first. A "long read" of 400 words is not one. These are the floors, on words that were actually read; the
    reading pass then asks whether a piece that clears its floor also deserves its page. */
+/* THE EDITION IS IN ENGLISH (David, 29 Nov 2026, looking at 'Palmeiras vence a Estudiantes y es campeon de la Copa
+   Libertadores' on the Sport page: 'it should either use the translator if possible or not use a story in a different
+   language than the user'). The magazine never rewrites a publisher's words, so it does not translate; it does not
+   print the story. English is told by its small words: in English prose about one word in four is one of these, in
+   Spanish, Portuguese, French or German almost none. The body decides when there is one; a headline alone is refused
+   only when it carries the other languages' small words and none of English's. */
+const EN_SMALL=new Set('the and of to in a is that for on with as was it by at from this are be has have he she they his her their were been not but which who will would said'.split(' '));
+const FOREIGN_SMALL=/(^|\s)(el|la|los|las|del|una|uno|y|es|en|por|para|con|que|su|sus|al|como|pero|más|o|os|as|um|uma|do|da|dos|das|não|em|le|les|des|du|et|est|une|dans|pour|sur|der|die|das|und|ist|von|mit|für|auf|il|lo|gli|di|che|per|non)(?=\s|$)/gi;
+const english=(title,text)=>{const w=String(text||'').toLowerCase().split(/[^a-zà-ÿ']+/).filter(Boolean).slice(0,400);
+ if(w.length>=60)return w.filter(x=>EN_SMALL.has(x)).length/w.length>=.1;
+ /* 'a', 'as', 'in', 'is', 'he' and 'has' are words in other languages too ('vence a Estudiantes'), so in a headline they do not count for English */
+ const t=' '+String(title||'').toLowerCase()+' ',en=t.split(/[^a-zà-ÿ']+/).filter(x=>EN_SMALL.has(x)&&!/^(a|as|in|is|he|has|at|be)$/.test(x)).length,fo=(t.match(FOREIGN_SMALL)||[]).length;
+ return !(fo>=2&&en===0)};
 const MINW={'Long read':1200,'From the archive':400,'Explainer':400,'Back page':250};
 /* A REBUILD ON THE SAME DAY USED TO WIPE EVERY PICTURE (review of 2026-11-28). This file is written from
    nothing each time, so the second build of a day threw away every photograph that had been looked at and
@@ -74,6 +87,7 @@ function build(src){
   for(const st of s.stories||[]){
    const r=read.get(st.l);if(!r)continue;            /* pass 1 dropped it: not read, too short, or gated */
    if(MINW[s.name]&&(r.words||0)<MINW[s.name])continue; /* too short for the page it was offered */
+   if(!english(st.t,r.text))continue;                  /* the edition is in English; a story in another language is not printed */
    if(drop.has(st.l))continue;
    /* the swap rule: when the publisher's own page would not answer, another newsroom's version of the same
       story was read instead, so that is the one printed - its masthead, its headline, its address */
