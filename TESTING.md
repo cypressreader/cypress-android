@@ -2854,3 +2854,6 @@ headline lying across it. Both the grid track and the row itself now have a cont
 
 ## 1.428 (needs a real phone)
 - [ ] Diagnostics: two new lines, "refusal reasons ..." (the browser's own words for a refused download, or "none recorded") and "magazine downloads N tried, M stored ...". After opening the magazine on mobile data right after launching the app, M should reach nearly N within a minute and no section page should stay hollow.
+
+## 1.429 (needs a real phone)
+- [ ] Fold inner screen: tap a story on a left-hand section page - both halves of the screen show the story (its first two pages), with its photograph; Back or closing returns to the section page it was opened from.

@@ -15208,8 +15208,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.11.29a';const APP_LABEL='1.428';
-const CHANGES=["The World Edition keeps trying for a story when the phone's connection was not ready, instead of giving up on it after a few seconds.","The diagnostics report now says why a download was refused and lists the magazine's own downloads.","On a folding phone in daylight, the headline on a full-picture page is white again and sits at the foot of the page, so the photograph is not covered.","Fixed: on a slow connection, tapping a story in The World Edition could make it vanish and change the cover to a different story. A story that does not load now says so and stays where it is; opening it again tries again.","The other headlines on the cover of The World Edition now open their stories when tapped."];
+const APP_VERSION='2026.11.29b';const APP_LABEL='1.429';
+const CHANGES=["On a folding phone or tablet, opening a story in The World Edition now fills the whole screen with the story, instead of sharing the screen with the page it was opened from."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17333,7 +17333,10 @@ function weDrop(a){(WE.gone=WE.gone||new Set()).add(a.link);weRdClose();render()
 function weFail(a){if(WE.rd!==a.link)return;weFill(a,'<p class="we-rl">This story did not load. Try again soon.</p>',1)}
 function weFill(a,html,wait){
  const sc=document.querySelector('.we-sc');if(!sc)return;
- const two0=sc.clientWidth>=600;let at=(WE.sp!=null?WE.sp:(WE.at!=null?WE.at:(WE.pg|0)+1));if(WE.sp==null){WE.spBack=WE.pg|0;WE.spEl=sc.children[WE.spBack]||null;WE.sp=at;pushLayer('weread')}
+ const two0=sc.clientWidth>=600;let at=(WE.sp!=null?WE.sp:(WE.at!=null?WE.at:(WE.pg|0)+1));
+ /* ON THE BIG SCREEN A STORY TAKES THE WHOLE SCREEN (David, 29 Nov 2026: 'Click on a story on a big screen should load the story on the whole screen not just the right panel'). A story's pages went in straight after the page that was tapped, so a story opened from a left-hand page began on the RIGHT, sharing the screen with the page it came from. Two pages wide, it now begins on the next left-hand page: the first thing on screen is the story's own first two pages. */
+ if(WE.sp==null&&two0&&at%2)at++;
+ if(WE.sp==null){WE.spBack=WE.pg|0;WE.spEl=sc.children[WE.spBack]||null;WE.sp=at;pushLayer('weread')}
  [...sc.querySelectorAll('.we-sp')].forEach(x=>x.remove());
  const doc=new DOMParser().parseFromString(html||'','text/html'),out=[];
  {const txt=el=>{const c=el.cloneNode(true);c.querySelectorAll('*').forEach(x=>{x.before(' ');x.append(' ')});return c.textContent.replace(/\s+/g,' ').replace(/\*\*|__/g,'').replace(/\s+([,.;:!?%’'])/g,'$1').replace(/([“(\[])\s+/g,'$1').replace(/^(.{4,40}?)\s*\1\b/,'$1').trim()};
@@ -17397,9 +17400,8 @@ let said=!!q,who='';
   const mk=(first)=>{const p=wePage(a,first,!two);if(sz<1)p.style.setProperty('--wsz',sz);p.classList.add('we-v'+lv);if(!first&&held){p.querySelector('.we-bd').prepend(held);held=null}return p};
   pg=mk(1);sc.insertBefore(pg,sc.children[at]||null);bd=pg.querySelector('.we-bd');pages.push(pg);
   /* issue 42 item 4 / 47: the story prints its own picture; the page shape (lv) sets how big. A drawn plate stands in when no photo passes. */
-  {/* THE SAME PHOTOGRAPH TWICE ON ONE SPREAD (David's recording, 28 Nov 2026): on the fold a story opened from its own section page sat beside that page, and printed again, smaller, the picture the page next to it was already showing full size. When the page just before the story carries this story's picture, the story does not repeat it. Opened from anywhere else, it still does. */
-   const beside=two&&[sc.children[at-1],sc.children[at-2]].some(x=>x&&!x.classList.contains('we-sp')&&[...x.querySelectorAll('figure[data-wepl]')].some(f=>f.getAttribute('data-wepl')===a.link));
-   const fh=beside?'':(weFig(a)||weArtFig(a)||wePlate(a.wplate));if(fh)bd.insertAdjacentHTML('afterbegin',fh);wePics(pg);
+  {/* (1.427 skipped the story's picture when it opened beside its own section page. From 1.429 a story on the big screen opens on its own spread, so there is nothing beside it to repeat and it prints its picture again.) */
+   const fh=weFig(a)||weArtFig(a)||wePlate(a.wplate);if(fh)bd.insertAdjacentHTML('afterbegin',fh);wePics(pg);
    const fg=bd.querySelector('.we-fst');
    if(fg&&bd.scrollHeight>bd.clientHeight+1){for(const hh of [40,32,26,20,15]){fg.style.setProperty('--wfh2',hh+'cqw');if(bd.scrollHeight<=bd.clientHeight+1)break}
     if(bd.scrollHeight>bd.clientHeight+1){fg.remove();fg.style.setProperty('--wfh2','32cqw');held=fg}}}
