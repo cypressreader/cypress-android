@@ -290,14 +290,8 @@ function picScan(opts) {
     return f }
   /* the section openers: the lead story is the page's own `.we-ld` article */
   pages.filter(x => x.classList.contains('we-op')).forEach(pg => { const lead = pg.querySelector('[data-wel]');
-    /* A ONE-STORY SECTION ON THE FOLD IS ONE OPENER ACROSS BOTH PAGES: the picture is on the left, the story
-       carries on at the right, and the right-hand page is still an opener holding the same lead. It draws no
-       figure because its picture is the one facing it. Asking it for a second copy refused every reviewed
-       edition on 28 November (the first unaided reading: 7 'problems', nothing published), because a reviewed
-       issue is exactly the kind that has thin sections with pictures. The facing page's figure answers for it. */
-    /* the right-hand half is marked we-op2 and holds the lead's text; the left half holds only the picture and the headline */
-    const prev = pg.previousElementSibling, facing = pg.classList.contains('we-op2') && prev && prev.classList.contains('we-op') ? prev.querySelector('figure[data-wepl]') : null;
-    if (lead) one(WE.cur[+lead.dataset.wel], (pg.getAttribute('aria-label') || '').trim(), pages.indexOf(pg) + 1, pg.querySelector('figure[data-wepl]') || facing) });
+    /* (a one-story section's picture spread has no `.we-ld` on either page: it is a photograph and a headline, and is not asked for a second figure) */
+    if (lead) one(WE.cur[+lead.dataset.wel], (pg.getAttribute('aria-label') || '').trim(), pages.indexOf(pg) + 1, pg.querySelector('figure[data-wepl]')) });
   return f;
 }
 

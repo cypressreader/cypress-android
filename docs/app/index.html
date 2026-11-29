@@ -5513,6 +5513,7 @@ html.dynx[data-theme=dynamic] #rd .rf-next[hz-cgoj3z]::after{content:"";position
 .we-ng>.we-in>.we-ldh{flex:0 0 auto;margin:0 0 8cqw;color:#fff;justify-content:flex-end}
 .we-op.we-ng .we-ldh h3{color:#fff;font-size:clamp(24px,7.4cqw,46px);line-height:1.02}
 .we-op.we-ng .we-ldh p,.we-op.we-ng .we-ldh small,.we-op.we-ng .we-ldh small *{color:rgba(255,255,255,.88)}
+.we-op.we-ng.we-ps>.we-in>.we-fg img{width:200%;max-width:none}.we-op.we-ng.we-ps2>.we-in>.we-fg img{margin-left:-100%}
 /* the right-hand page a story of odd length ends on: the next story, set large enough to be a page */
 .we-nxp .we-fin{margin-top:18cqw;text-align:left;border-top:0}.we-nxp .we-nu{border-top:2px solid var(--wa);padding-top:5cqw}.we-nxp .we-nu b{font-size:clamp(24px,8cqw,44px);line-height:1.05}
 /* THE MAGAZINE WEARS THE CYPRESS COLORS (David, 29 Nov 2026: 'It is our brand and this magazine should represent our
@@ -5617,22 +5618,9 @@ html.lowp .we *,html.lowp .we *::before{animation:none!important;transition:none
    page-filling 76px to a size that leaves room for the story, the deck becomes a standfirst, the opening
    paragraphs are set at reading size with the house drop cap on the first, and the type starts at the TOP of
    the page instead of sitting on a baseline - because there is now something underneath it. */
-.we-op.we-tyo.we-opa>.we-in>.we-ld{justify-content:flex-start}
-.we-op.we-tyo.we-opa>.we-in>.we-ld>:first-child{margin-top:0}
-.we-op.we-tyo.we-opa .we-ld h3{font-size:clamp(26px,8.2cqw,48px)}
-.we-op.we-tyo.we-opa .we-ld>p:not(.we-tz){font-size:clamp(15px,4cqw,20px);max-width:30em;margin-top:2.6cqw}
-.we-op.we-tyo.we-opa .we-tz{font-size:clamp(14px,3.7cqw,18px);line-height:1.5;margin-top:1.05em;max-width:34em}
-.we-op.we-tyo.we-opa .we-tz+.we-tz{clear:left}
-.we-op.we-tyo.we-opa .we-dc::first-letter{float:left;font:700 3.6em/.82 var(--wd);padding:.04em .1em 0 0;color:var(--wa)}
 .we-inv .we-als{border-top-color:currentColor}
 .we-op .we-ldh{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start}
 .we-op .we-ldh h3{font-size:clamp(34px,11.4cqw,76px);line-height:1;font-family:var(--wd);font-weight:700;letter-spacing:-.015em;margin:0}
-.we-op.we-op2>.we-in>.we-ld{flex:1 1 auto;justify-content:flex-start;gap:.3em}
-.we-op.we-op2 .we-sf{font-size:clamp(17px,4.6cqw,23px);line-height:1.35;margin:0 0 .2em;max-width:30em}
-.we-op.we-op2 .we-tz{font-size:clamp(14px,3.7cqw,18px);line-height:1.5;margin-top:1.05em;max-width:34em}
-.we-op.we-op2 .we-tz+.we-tz{clear:left}
-.we-op.we-op2 .we-dc::first-letter{float:left;font:700 3.6em/.82 var(--wd);padding:.04em .1em 0 0;color:var(--wa)}
-.we-op.we-op2 .we-ld small{margin-top:auto;padding-top:5cqw}
 /* the framed cover: the picture takes the room between the nameplate and the lead, at its own shape */
 /* its height comes from the FILE's own shape, not from the image once it has loaded: the cover headline is fitted the moment the page is built, and a picture that grew afterwards pushed the headline off the foot of the page */
 .we-cv.we-fr .we-mid{flex:0 0 auto;min-height:0;display:block;margin:3cqw 0 3cqw;position:relative;z-index:2}
@@ -15235,7 +15223,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.11.29e';const APP_LABEL='1.432';
-const CHANGES=["A pulled quote in The World Edition is now always something somebody said. A story with no quotation has no pulled quote."];
+const CHANGES=["A pulled quote in The World Edition is now always something somebody said. A story with no quotation has no pulled quote.","A section page in The World Edition no longer prints the start of its story. It shows the headline, the picture and the section's other headlines.","On a folding phone or tablet, a section with one story and a large photograph now runs the photograph across both pages with the headline at its foot. A story without one takes a single page, and the next section sits beside it."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -16955,7 +16943,7 @@ function weNight(){
    its story at once, ahead of the queue, and pours it in when it lands. Once per story per run. */
 function weWant(sc,i){clearTimeout(weWant.t);weWant.t=setTimeout(()=>{try{if(S.sel!=='we'||S.offline||WE.sp!=null)return;
   for(const pg of [sc.children[i],sc.children[i+1]]){if(!pg||pg.classList.contains('we-sp'))continue;
-   for(const el of pg.querySelectorAll('[data-wel]')){if(el.querySelector('.we-tz'))continue;const a=WE.cur[+el.dataset.wel];if(!a)continue;
+   for(const el of pg.querySelectorAll('[data-wel]')){if(el.dataset.pq)continue;const a=WE.cur[+el.dataset.wel];if(!a)continue;
     if(acHas(a.link)){wePQ(a);continue}
     if(a._ask||isPay(a)||!navigator.onLine)continue;a._ask=1;
     getFull(a.link,false).then(n=>{weAuthor(a,n);if(!acStoreOk(n,a))return;const d=document.createElement('div');d.append(dropTitle(n.cloneNode(true),a.title));
@@ -17685,8 +17673,12 @@ function renderWE(){
     weSplit is the SINGLE source of truth - the contents' page numbers and the pages themselves both
     read it, so they cannot disagree (they did when the rule lived in two places). */
  const weSplit=x=>{const st=x.s.stories||[],f=st[0],r=st.length-1;if(r<=0)return false;if(r>2)return true;
-  if(WTWO)return true;/* on the fold the other headlines ARE the right-hand page of the section's spread */
-  const pk=!!f&&wePhotoOk(f.photo,false,f.t);return !!(pk&&weBigPic(f.photo))};
+  const pk=!!f&&wePhotoOk(f.photo,false,f.t);if(pk&&weBigPic(f.photo))return true;
+  /* on the fold the other headlines ARE the right-hand page of the section's spread - unless the section
+     before it took a single page and this one opens on a right-hand page (x.rt, set where the pages are
+     counted). Then it keeps to that one page, its other headlines at the foot, and the sections after it
+     start on a left-hand page again instead of every one of them being split across two spreads. */
+  return WTWO&&!x.rt};
  /* EVERY SECTION STARTS ON A LEFT-HAND PAGE, which it can only do if every section takes an EVEN number of
     pages (the pager rounds each index down to even, so a spread is always 0-1, 2-3, 4-5...). A section with
     other stories gets its two pages from them. A section with only ONE story used to take a single page and
@@ -17701,8 +17693,15 @@ function renderWE(){
     the section keeps the ordinary single opener, which fills with the story. That section's neighbours
     then start a page out of step, which is the lesser fault by a long way: it is not an empty page. */
  const weSpread=x=>{const st=x.s.stories||[],f=st[0];if(!WTWO||!f||st.length>1||weSplit(x))return false;
-  return !!(wePhotoOk(f.photo,false,f.t)||weArtPass(f.art,x.s.name)||String(f.h||f.t||'').length>=50)};
- let pn0=WTWO?5:3;const pnum=secs.map(x=>{const p=pn0;pn0+=1+((weSplit(x)||weSpread(x))?1:0);return p});
+  /* DAVID, 2026-11-29: the right-hand page used to print the story's opening ('At first I thought it was a
+     summary') and he wanted neither a summary nor part of the story there. A one-story section whose
+     photograph is big enough runs the PICTURE across both pages with the headline at its foot, like the
+     cover. Any other one-story section takes ONE page and the next section opens beside it: 'couldn't we
+     just put another story next to it so we have more stories in the magazine?' */
+  /* ...and never a picture of people unless the file says where they are and it is off the middle: the seam
+     between the two pages is the hinge of the phone, and it ran straight down the face on the Obituary page. */
+  const p=f.photo;return !!(wePhotoOk(p,false,f.t)&&weBigPic(p)&&(p.people===false||(Array.isArray(p.focus)&&Math.abs(p.focus[0]-50)>=15)))};
+ let pn0=WTWO?5:3;const pnum=secs.map(x=>{const p=pn0;x.rt=WTWO&&p%2===0;pn0+=1+((weSplit(x)||weSpread(x))?1:0);return p});
   /* WITHOUT A PICTURE THE MASTHEAD AND THE HEADLINE EACH TAKE A PAGE (David, 2026-11-27, on issue No. 3:
     'This looks bad'). The first cut gave the picture the left page and the words the right, and was only
     ever rendered against an issue that HAD a cover photograph - most carry none, so the left page came out
@@ -17749,10 +17748,9 @@ function renderWE(){
   const src=pk?st.photo.url:weArtUrl(st.art.url),fo=pk&&Array.isArray(st.photo.focus)?` style="object-position:${+st.photo.focus[0]||50}% ${+st.photo.focus[1]||50}%"`:'';
   return `<figure class="we-fg we-ok ${small?'we-stt':'we-stf'}${ak?' we-ill':''}" data-wepl="${esc(st.l)}"><img alt="" referrerpolicy="no-referrer" data-wep src="${esc(src)}"${fo}>${small?'':`<figcaption>${pk?`Photo: <span class="we-cr">${esc(weCred(st.photo.credit))}</span>`:'Illustration made by a machine'}</figcaption>`}</figure>`};
  secs.forEach((x,k)=>{const[f,...r]=x.s.stories,w=why(f),pk=wePhotoOk(f.photo,false,f.t),ak=!pk&&weArtPass(f.art,x.s.name),tp=!pk&&!ak?wePlate(f.plate):'',ng=pk&&weBigPic(f.photo),split=weSplit(x),spread=weSpread(x),als=!split&&!spread&&r.length?`<div class="we-als"><em>Also in ${esc(x.s.name)}</em><ul>${r.map(st=>{const tp=stPic(st,x.s.name,true);return `<li${tp?' class="we-wp"':''}>${tp}<h4>${A(st)}</h4><small><b>${esc(st.o)}</b></small></li>`}).join('')}</ul></div>`:'',hd=more=>`<header class="we-hd${more?' we-hc':''}"><i aria-hidden="true">${x.i+1}</i><h2>${esc(x.s.name)}${more?', continued':''}</h2></header>`,last=k===secs.length-1;
-  P.push(`<section class="we-pg we-op${ng?' we-ng':''}${!pk&&!ak&&!tp?' we-tyo':''}${!pk&&!ak&&!tp&&k%2?' we-inv':''}" data-fit id="we-s${x.i}" aria-label="${esc(x.s.name)}"><div class="we-in">${EC}${pk?`<figure class="we-fg we-ok" data-wepl="${esc(f.l)}">${pic(f.photo,'')}<figcaption>Photo: <span class="we-cr">${esc(weCred(f.photo.credit))}</span></figcaption></figure>`:ak?`<figure class="we-fg we-ok we-ill" data-wepl="${esc(f.l)}"><img alt="" referrerpolicy="no-referrer" data-wep src="${esc(weArtUrl(f.art.url))}"><figcaption>Illustration made by a machine</figcaption></figure>`:tp}${hd()}${spread?`<div class="we-ldh">${f.region?`<em>${esc(f.region)}</em>`:''}<h3>${A(f)}</h3></div>`:`<article class="we-ld" data-wel="${I(f)}">${f.region?`<em>${esc(f.region)}</em>`:''}<h3>${A(f)}</h3>${weDek(f.dek)?`<p>${esc(weDek(f.dek))}</p>`:''}${f.note?`<aside class="we-nt"><em>Written by a machine</em><p>${esc(f.note)}</p>${f.noteBy?`<small>${esc(f.noteBy)}</small>`:''}</aside>`:''}<small><b>${esc(f.o)}</b>${w?' &middot; '+esc(w):''}</small></article>`}${als}</div>${FO}</section>`);
-  /* the right-hand half of a one-story section's spread: the story's own opening, which wePQ fills as soon
-     as the text arrives, with the deck standing in until it does */
-  if(spread)P.push(`<section class="we-pg we-op we-op2${!pk&&!ak&&!tp?' we-tyo':''}" data-fit aria-label="${esc(x.s.name)}, continued"><div class="we-in">${EC}<article class="we-ld" data-wel="${I(f)}">${weDek(f.dek)?`<p class="we-sf">${esc(weDek(f.dek))}</p>`:''}${f.note?`<aside class="we-nt"><em>Written by a machine</em><p>${esc(f.note)}</p>${f.noteBy?`<small>${esc(f.noteBy)}</small>`:''}</aside>`:''}<small><b>${esc(f.o)}</b>${w?' &middot; '+esc(w):''}</small></article></div>${FO}</section>`);
+  P.push(`<section class="we-pg we-op${ng?' we-ng':''}${spread?' we-ps':''}${!pk&&!ak&&!tp?' we-tyo':''}${!pk&&!ak&&!tp&&k%2?' we-inv':''}" data-fit id="we-s${x.i}" aria-label="${esc(x.s.name)}"><div class="we-in">${EC}${pk?`<figure class="we-fg we-ok" data-wepl="${esc(f.l)}">${pic(f.photo,'')}${spread?'':`<figcaption>Photo: <span class="we-cr">${esc(weCred(f.photo.credit))}</span></figcaption>`}</figure>`:ak?`<figure class="we-fg we-ok we-ill" data-wepl="${esc(f.l)}"><img alt="" referrerpolicy="no-referrer" data-wep src="${esc(weArtUrl(f.art.url))}"><figcaption>Illustration made by a machine</figcaption></figure>`:tp}${hd()}${spread?`<div class="we-ldh">${f.region?`<em>${esc(f.region)}</em>`:''}<h3>${A(f)}</h3><small><b>${esc(f.o)}</b></small></div>`:`<article class="we-ld" data-wel="${I(f)}">${f.region?`<em>${esc(f.region)}</em>`:''}<h3>${A(f)}</h3>${weDek(f.dek)?`<p>${esc(weDek(f.dek))}</p>`:''}${f.note?`<aside class="we-nt"><em>Written by a machine</em><p>${esc(f.note)}</p>${f.noteBy?`<small>${esc(f.noteBy)}</small>`:''}</aside>`:''}<small><b>${esc(f.o)}</b>${w?' &middot; '+esc(w):''}</small></article>`}${als}</div>${FO}</section>`);
+  /* the right-hand half of a one-story section's picture spread: the other half of the same photograph and its credit */
+  if(spread)P.push(`<section class="we-pg we-op we-ng we-ps we-ps2" aria-label="${esc(x.s.name)}, continued"><div class="we-in">${EC}<figure class="we-fg we-ok" data-wepl="${esc(f.l)}">${pic(f.photo,'')}<figcaption>Photo: <span class="we-cr">${esc(weCred(f.photo.credit))}</span></figcaption></figure></div>${FO}</section>`);
   if(split)P.push(`<section class="we-pg" data-fit aria-label="${esc(x.s.name)}, continued"><div class="we-in">${EC}${hd(1)}${r.map(st=>{const tp=stPic(st,x.s.name,r.length>2);return `<article class="we-st${r.length>2?' we-li':''}${tp&&r.length>2?' we-wp':''}" data-wel="${I(st)}">${tp}${st.region?`<em>${esc(st.region)}</em>`:''}<h3>${A(st)}</h3>${weDek(st.dek)?`<p class="we-sd">${esc(weDek(st.dek))}</p>`:''}<small><b>${esc(st.o)}</b></small></article>`}).join('')}</div>${FO}</section>`)});
 
  P.push(`<section class="we-pg we-how" id="we-how" aria-label="How this edition was picked"><div class="we-in">${EC}<em>From the editor</em><h2>How this edition was picked</h2>${(d.method||[]).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="we-sig">&mdash; The editors</p>${(()=>{const ps=wePast().filter(x=>String(x.date)!==String(d.date));return ps.length?`<div class="we-arch"><em>Earlier issues</em><ul>${ps.map((x,i)=>`<li><button type="button" data-weiss="${i}">${esc(weWhen(x.date))}<span>No. ${+x.issue||'\u2014'}</span></button></li>`).join('')}</ul></div>`:''})()}</div>${FO}</section>`);
@@ -17842,48 +17840,19 @@ function weBy(doc){const name=/^[\p{L}][\p{L}.'’-]*(\s+[\p{L}][\p{L}.'’-]*){
   if(m&&name.test(m[1]))return m[1]}
  return ''}
 function weQuote(h){let alt='';for(const p of new DOMParser().parseFromString(h,'text/html').querySelectorAll('p')){const t=p.textContent.replace(/\s+/g,' ');/* never from the page's furniture: a "Subscribe to our newsletter: \u201cGet the stories that matter most...\u201d" box is a quoted sentence of the right length, and it was being lifted into the biggest type on the page */if(WE_BOILER.test(t)||/\b(subscribe|newsletter|sign up|sign in|cookies?|advertis\w+|follow us|download (the|our) app|privacy policy|terms of (use|service)|all rights reserved)\b/i.test(t))continue;const m=t.match(/“([A-Za-z][^“”]{40,280}[.!?,;])”/)||t.match(/(?:^|[\s(])"([A-Za-z][^"]{40,280}[.!?,;])"/);if(m){const q=m[1].replace(/[,;]$/,'.'),n=q.split(' ').length;/* A TITLE IN QUOTATION MARKS IS NOT SOMEONE SPEAKING (David's recording, 28 Nov 2026: the archive story's pull quote was the name of the letter it was about). Speech has small words in small letters; a title capitalizes most of them. */if(n>=6&&n<=46&&q.split(' ').filter(w=>/^[A-Z\u2018\u2019']/.test(w)).length/n<=.6){if(/^[A-Z]/.test(q))return q;if(!alt)alt=q}}}return alt}
-function wePQ(a){/* BY LINK, not by object: a rebuild makes new story objects, and a download that finished afterwards still held the old one - indexOf said -1 and that story's opener stayed bare until the next rebuild */const i=WE.cur.findIndex(x=>x===a||(a&&x.link===a.link));if(i>=0)a=WE.cur[i];const el=i<0?null:document.querySelector('[data-wel="'+i+'"]'),lead=!!el&&el.classList.contains('we-ld'),
- h=el&&!el.querySelector('.we-tz')&&!el.querySelector('.we-pq')&&acGet(a.link);if(!h)return;let q='';try{q=lead?weQuote(h):''}catch(e){}
- /* issue 38 rule 3: the opener carries as much of the story's opening as the page holds - a page with a
-    headline, one line and a void is not a magazine page. The paragraphs are added, then taken back one at
-    a time until the page holds them, so the type is sized to the page and nothing is ever cut. */
- if(!el.querySelector('.we-tz')){try{const D=new DOMParser().parseFromString(h,'text/html'),R=[...D.body.querySelectorAll('p')].map(x=>[x,x.textContent.replace(/\s+/g,' ').trim()]).filter(x=>x[1].length>1);
-  let k=0;while(k<R.length&&!weReal(R[k][0],R[k][1]))k++;
-  /* the same opening printed twice (deck, then the paragraph it was drawn from) reads as a mistake */
-  const key=t=>String(t||'').replace(/\s+/g,' ').trim().toLowerCase().slice(0,40),seen=new Set([key(a.wdek)]);
-  const op=R.slice(k).filter(x=>!weJunk(x[0],x[1],a.wdek,a.title)).map(x=>x[1]).filter(t=>{const k2=key(t);if(!k2||seen.has(k2))return false;seen.add(k2);return true}).slice(0,lead?7:4);
-  const sm=el.querySelector('small'),put=x=>sm?sm.insertAdjacentHTML('beforebegin',x):el.insertAdjacentHTML('beforeend',x);/* the source line stays at the foot of the page */
-  /* FORM A, "the story starts here" - David's pick from the review of 2026-11-27, and the fault it fixes was
-     in the SIZE of the type, not in the text. A type opener sets its headline to fill the page ON ITS OWN, so
-     the instant these paragraphs were added the page was over-full and the loop below took every one of them
-     straight back: measured on the real issue, eight of twelve openers kept a single paragraph and two kept
-     none, which is the "thirteen openers are the same page" the review reported.
-     A page that carries words sizes its headline for a page that carries words. The class goes on BEFORE the
-     measuring loop, so the loop trims to taste instead of to nothing, and comes off again below if even then
-     nothing fits - a shrunken headline over an empty page would be the worst of both. */
-  const pgA=el.closest('.we-pg'),formA=op.length&&pgA&&pgA.classList.contains('we-tyo');if(formA)pgA.classList.add('we-opa');
-  /* the house rule for a drop cap, the same one the story body uses: only a paragraph that opens on a capital
-     gets one, or a fragment starting mid-word prints a single huge lowercase letter */
-  op.forEach((t,qi)=>put(`<p class="we-tz${formA&&qi===0&&/^[\u201c"'\u2018]?\p{Lu}/u.test(t)?' we-dc':''}">${esc(t)}</p>`))}catch(e){}}
- /* a page whose PICTURE is a sentence from this story does not also print a pull quote: that is the same line twice,
-    and it reads as a mistake. The plate is the loud one, so the quiet one gives way. */
- if(q&&el.closest('.we-pg')&&el.closest('.we-pg').querySelector('.we-tp-s'))q='';
- /* AND IT DOES NOT PRINT A SENTENCE THE PAGE HAS ALREADY PRINTED. Now that an opener carries up to four of
-    the story's opening paragraphs, the quote weQuote lifted is often sitting a few lines above it - the
-    Business spread printed "Today's historic judgment finally delivers some semblance of justice..." as
-    paragraph three and again as the pull quote. Same rule as the plate above: the quiet one gives way. */
- if(q){const kq=q.replace(/\s+/g,' ').trim().toLowerCase().slice(0,60);
-  if(kq&&[...el.querySelectorAll('.we-tz')].some(x=>x.textContent.replace(/\s+/g,' ').trim().toLowerCase().includes(kq)))q=''}
- if(q){const sm=el.querySelector('small'),qh=`<blockquote class="we-pq">“${esc(q)}”<cite>From the story · ${esc(a.ft)}</cite></blockquote>`;sm?sm.insertAdjacentHTML('beforebegin',qh):el.insertAdjacentHTML('beforeend',qh)}
- try{const pg=el.closest('.we-pg'),inn=pg&&pg.querySelector('.we-in'),fit=pg&&pg.hasAttribute('data-fit');
+function wePQ(a){/* BY LINK, not by object: a rebuild makes new story objects, and a download that finished afterwards still held the old one - indexOf said -1 and that story's opener stayed bare until the next rebuild */const i=WE.cur.findIndex(x=>x===a||(a&&x.link===a.link));if(i>=0)a=WE.cur[i];const el=i<0?null:document.querySelector('[data-wel="'+i+'"]'),pg=el&&el.closest('.we-pg'),
+ h=el&&!el.dataset.pq&&acGet(a.link);if(!h)return;el.dataset.pq=1;
+ /* A SECTION PAGE DOES NOT PRINT PART OF THE STORY (David, 2026-11-29: 'At first I thought it was a summary').
+    It used to pour in as many of the story's opening paragraphs as the page held. What is left is the one
+    thing that is not the story's own telling: a line somebody said, on the lead, and never over a
+    full-page photograph or beside a plate that is already a sentence from the story. */
+ let q='';try{q=el.classList.contains('we-ld')&&!pg.classList.contains('we-ng')&&!pg.querySelector('.we-tp-s')?weQuote(h):''}catch(e){}
+ if(!q)return;
+ {const sm=el.querySelector('small'),qh=`<blockquote class="we-pq">“${esc(q)}”<cite>From the story · ${esc(a.ft)}</cite></blockquote>`;sm?sm.insertAdjacentHTML('beforebegin',qh):el.insertAdjacentHTML('beforeend',qh)}
+ try{const inn=pg.querySelector('.we-in'),fit=pg.hasAttribute('data-fit');
   if(inn){if(fit)pg.style.setProperty('--wz',1);/* measured at full size: a page that has already been shrunk reads as if it fits */
-   const over=()=>inn.scrollHeight>inn.clientHeight+1;
-   let z=[...el.querySelectorAll('.we-tz')];
-   while(z.length&&over())z.pop().remove(),z=[...el.querySelectorAll('.we-tz')];
-   /* nothing survived after all: the page goes back to being an announcement, and takes its big headline back */
-   if(!el.querySelector('.we-tz'))pg.classList.remove('we-opa');
-   /* a page carrying a photograph has its content already: the opening gives way to it rather than shrink the page */
-   if(over()){const b=el.querySelector('.we-pq');if(b)b.remove()}
+   /* a page carrying a photograph has its content already: the quote gives way to it rather than shrink the page */
+   if(inn.scrollHeight>inn.clientHeight+1){const b=el.querySelector('.we-pq');if(b)b.remove()}
    if(fit)weFitPg(pg)}}catch(e){}}
 /* How long each one takes, on the Contents (David's choices sheet). A page number says where a story is; the
    minutes say whether there is time for it before the train. It can only be known once the story is stored,
