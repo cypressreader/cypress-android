@@ -522,11 +522,11 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
      any one desk, so a single loud section cannot swallow a thin day; and every gate above still applies,
      because a spare place is not a reason to lower the bar. */
   let spare=E.desk.reduce((n,d)=>n+Math.max(0,d.n-(got.get(d.name)||[]).length),0);
-  for(const d of E.desk){
-   if(spare<=0)break;
+  /* the same gates for an overflow place and for a stand-by: up to `max` more for this desk, each marked with `flag` */
+  const more=async(d,max,flag)=>{
    const mine=got.get(d.name)||[];let extra=0;
    for(const g of groups){
-    if(spare<=0||extra>=3)break;
+    if(extra>=max)break;
     if(!d.from.has(g.outlet)||used.has(g.link))continue;
     if(notAStory(g.title,g.link))continue;
     if(d.find&&!d.find.test(g.title||''))continue;
@@ -545,11 +545,20 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     used.add(g.link);for(const m of g.more)if(m.l)used.add(m.l);
     mine.push({t:ownWords(g.title,g.outlet),o:g.outlet,l:g.link,n:g.n,
      dek:g.summary||'',img:g.img||'',date:g.date,outlets:g.outlets,
-     sibs:(g.more||[]).filter(m=>m.l&&!/news\.google\.com/.test(m.l)).map(m=>({o:outletOf[m.f]||'',l:m.l,t:ownWords(m.t||'',outletOf[m.f]||''),img:m.img||''})).slice(0,4)});
-    extra++;spare--;
+     sibs:(g.more||[]).filter(m=>m.l&&!/news\.google\.com/.test(m.l)).map(m=>({o:outletOf[m.f]||'',l:m.l,t:ownWords(m.t||'',outletOf[m.f]||''),img:m.img||''})).slice(0,4),...flag});
+    extra++;
    }
-   got.set(d.name,mine);
-  }
+   got.set(d.name,mine);return extra};
+  for(const d of E.desk){if(spare<=0)break;spare-=await more(d,Math.min(3,spare),{})}
+  /* STAND-BYS (David, 2026-11-29: 'couldn't we just put another story next to it so we have more stories in
+     the magazine?'). A desk offered exactly its places, and then the reading took its toll twice: a story
+     that would not open or was too short was dropped when the edition was written, and the editor refused
+     more - Business and Tech went out with ONE story of four on 29 November, and a one-story section is a
+     page with nothing beside it. Each desk now also offers up to three stand-bys, marked `spare`. They are
+     read like the rest; compose.js prints one only into a place a first choice left empty, and edit.js
+     only into a place a refusal opened. LAST PASS, so no stand-by ever takes a story or an outlet's turn
+     from any desk's own choice, and every gate still applies - the two-per-outlet promise included. */
+  for(const d of E.desk)await more(d,Math.min(3,d.n),{spare:1});
   /* printed in the order they are written, whatever order they chose in */
   for(const d of E.desk)sections.push({name:d.name,places:d.n,stories:got.get(d.name)||[]});
   editions.push({id:E.id,name:E.name,regions:E.regions,fallback:!!E.fallback,sections});

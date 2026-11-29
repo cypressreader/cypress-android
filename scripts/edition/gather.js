@@ -50,12 +50,13 @@ function candidates(){
   const d=JSON.parse(fs.readFileSync(CAND,'utf8'));
   /* every edition's stories, not just the first one's: the two editions share most of them, and `add` keeps
      each address once, so the extra edition costs almost nothing to gate */
-  for(const e of d.editions||[{name:'picked',sections:d.sections||[]}])
-   for(const s of e.sections||[])for(const st of s.stories||[])add(st,s.name,e.name||'picked');
+  /* the desks' own choices first, the stand-bys after: if the deadline cuts the reading short it cuts a stand-by */
+  for(const sp of [0,1])for(const e of d.editions||[{name:'picked',sections:d.sections||[]}])
+   for(const s of e.sections||[])for(const st of s.stories||[])if(!st.spare==!sp)add(st,s.name,e.name||'picked');
   return out;
  }
  const d=JSON.parse(fs.readFileSync(EDITION,'utf8'));
- for(const e of d.editions||[])for(const s of e.sections||[])for(const st of s.stories||[])add(st,s.name,e.name);
+ for(const e of d.editions||[])for(const s of e.sections||[])for(const st of [...(s.stories||[]),...(s.spare||[])])add(st,s.name,e.name);
  return out;
 }
 

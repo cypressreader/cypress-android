@@ -83,7 +83,9 @@ let kept=[];
 function build(src){
  const sections=[];
  for(const s of src){
-  const stories=[];
+  /* a stand-by (pick.js) fills a place one of the desk's own choices left empty; the rest wait in `spare`
+     for the editor's refusals (edit.js). The app reads `stories` and nothing else. */
+  const stories=[],spare=[],want=(s.stories||[]).filter(x=>!x.spare).length;
   for(const st of s.stories||[]){
    const r=read.get(st.l);if(!r)continue;            /* pass 1 dropped it: not read, too short, or gated */
    if(MINW[s.name]&&(r.words||0)<MINW[s.name])continue; /* too short for the page it was offered */
@@ -140,6 +142,7 @@ function build(src){
     if(d&&dekFits(o.t,d,r&&r.text))o.dek=d;
    }
    /* `kind` is left out rather than guessed */
+   if(st.spare&&stories.length>=want){spare.push(o);continue}
    stories.push(o);kept.push({...st,section:s.name,words:r.words});
   }
   /* The lead follows the picture. A section opens on a page of its own, and that page is a photograph when its
@@ -147,7 +150,7 @@ function build(src){
      decides the rest. This is how magazines have always chosen what opens a section. */
   const li=stories.findIndex(x=>x.photo);
   if(li>0)stories.unshift(stories.splice(li,1)[0]);
-  sections.push({name:s.name,stories});
+  sections.push(spare.length?{name:s.name,stories,spare}:{name:s.name,stories});
  }
  return sections;
 }
