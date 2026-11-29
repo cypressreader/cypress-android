@@ -34,6 +34,15 @@ const OUT=arg('--json'),HOURS=Number(arg('--hours')||36);
    by the name they carry in the app's catalogue - the addresses stay in the app, which is where they are kept
    up to date. Home is the US desk and World the foreign one, which is the only reason they are split: they
    read the same kind of feed. */
+/* THIRTY-THREE STORIES AN EDITION (David, 2026-11-29: 'aim for 33 stories an edition. Spread out however a
+   magazine editor would distribute them'). The places below add up to 33 in each edition:
+     the news, two thirds of the book - Home 5, World 5 (International: Around the world 7, America 3),
+       Business 3, Science & Health 3, Tech 3, Culture 3                                              = 22
+     the features - Nature & Environment 2, and one each of Explainer, Food, Life, In pictures,
+       Long read, Ideas                                                                               =  8
+     the back - From the archive 1, Obituary 1, Back page 1                                           =  3
+   Sport and Review are extras: each has one place, used only on a day something qualifies, so an issue can
+   reach 35. A place a desk cannot fill goes to a stand-by, then to a section with more to say. */
 /* THE DESK. The sections, in the order they are printed, each with its fixed number of places. A desk reads
    whole categories of the app's own catalogue (735 feeds, kept up to date in the app) rather than a list of
    outlet names kept here - that is what "drastically more outlets" means in practice, and it costs nothing:
@@ -129,28 +138,28 @@ const DESK=[
  /* `count` is read for the COUNTING and never printed from: how widely a story is reported is what ranks it
     and chooses the cover, and that needs every newsroom, not only the ones this desk prints. Dropping the
     categories without it cut the lead from 12 newsrooms to 4 on a live run. */
- {name:'Home',not:newsNot,n:6,home:1,count:['News','Politics'],
+ {name:'Home',not:newsNot,n:5,home:1,count:['News','Politics'],
   outlets:['NPR','PBS NewsHour','NBC News','CBS News','AP News','Axios','The Hill','CNN','Fox News','Semafor','ProPublica','NPR Politics','The Hill Politics','Roll Call','Politico','The Intercept','FiveThirtyEight']},
  /* BBC News and Global News are DOMESTIC feeds - Britain's and Canada's - and filed a body found in a wood, a
     local sentencing and an ice hockey result under World on 28 November. The world feeds stay. */
- {name:'World',not:newsNot,n:6,
+ {name:'World',not:newsNot,n:5,
   outlets:['BBC World','The Guardian World','Al Jazeera','Deutsche Welle','Reuters','The Guardian','Foreign Policy','Foreign Affairs','BBC Politics','France 24','The Japan Times','CNA','Africanews','MercoPress','Euronews']},
- {name:'Business',find:MONEY,not:newsNot,n:4,cats:['Business','Money']},
+ {name:'Business',find:MONEY,not:newsNot,n:3,cats:['Business','Money']},
 /* SCIENCE & HEALTH WAS THREE-QUARTERS TECHNOLOGY on 27 November - Nvidia chips in a Shanghai data centre,
    smartphone shipments, a Razer audio driver - because its feeds overlap Tech's and nothing asked what the
    story was ABOUT. Enumerating technology to refuse is the losing end of that argument: a chip can be a real
    science story. So it works the way Food now works and asks for its own subject. A science story that uses
    none of these words is refused and its place goes to a section that has more to say, which is the trade
    David asked for. */
- {name:'Science & Health',n:4,cats:['Science','Health','Space','Environment'],
+ {name:'Science & Health',n:3,cats:['Science','Health','Space','Environment'],
   find:/\b(stud(y|ies)|research(ers)?|scientists?|trial|clinical|patients?|doctors?|disease|cancer|virus|vaccine|infection|outbreak|diagnos(is|ed)|symptoms?|therapy|treatment|drug|brain|genes?|genetic|dna|species|fossil|evolution|climate|emissions?|warming|glacier|wildlife|ecosystem|telescope|astronomers?|galaxy|orbit|spacecraft|asteroid|mars|moon|nasa|quantum|physicists?|chemistry|antibiotic|microb|neurons?|immune|surgery|mental health|nutrition|sleep|exercise)\b/i},
- {name:'Tech',n:4,cats:['Tech','Mobile','AI & Security','Developers']},
- {name:'Culture',not:new RegExp(SPORTY.source+'|'+DEATH.source,'i'),n:4,cats:['Culture','Entertainment','Design','Music','Film & TV','Books']},
- {name:'Review',n:2,cats:['Books','Film & TV','Music','Design','Culture'],
+ {name:'Tech',n:3,cats:['Tech','Mobile','AI & Security','Developers']},
+ {name:'Culture',not:new RegExp(SPORTY.source+'|'+DEATH.source,'i'),n:3,cats:['Culture','Entertainment','Design','Music','Film & TV','Books']},
+ {name:'Review',n:1,cats:['Books','Film & TV','Music','Design','Culture'],
   find:/\breview\b|\bverdict\b|\breviewed\b|\u2605/i,
   /* a review is of ONE thing: a contest, a round-up or a "best of" is a list with the word review in it */
   not:/\bcontest\b|\bwinners?\b|\bround-?up\b|\bbest (books|films|albums|shows|games) of\b|\byear in review\b|\bweek in review\b|\breview of the (year|week)\b/i},
- {name:'Explainer',n:2,any:1,
+ {name:'Explainer',n:1,any:1,
   /* "how to" is OUT: it let in "How to Avoid the December Burnout Trap" and "Screwed up at work? Here's how to
      learn from your mistake" on a live run. An explainer says how something WORKS, not how the reader should live. */
   find:/\bexplainer\b|\bexplained\b|what to know|\bwhy (is|are|do|does|did|has|have)\b|\bhow (does|do|did)\b|\bwhat (is|are|does) (a|an|the)\b/i,
@@ -175,7 +184,7 @@ const DESK=[
    outcome - the method page already tells a reader a quiet section means a quiet day. */
  /* FOOD READS FOOD. With the 82 Lifestyle outlets in the pool a live pick filled the section with a cocktail
     night listing, a rapper called Stove God Cooks, and Guy Fieri's haircut. */
- {name:'Food',n:3,cats:['Food'],
+ {name:'Food',n:1,cats:['Food'],
   find:/\b(recipes?|cook(s|ed|ing|book)?|bake[drs]?|baking|roast(ed|ing)?|grill(ed|ing)?|chefs?|restaurants?|diner|menus?|dish(es)?|meals?|dinner|lunch|breakfast|brunch|supper|foods?|eat(s|en|ing)?|flavou?rs?|ingredients?|pantry|wines?|beers?|cocktails?|whisk(e)?y|coffee|teas?|bread|pasta|pizza|cheese|dessert|cakes?|sauces?|spice[sd]?|michelin|tast(e|es|ing)|feast|butcher|bakery|farmers'? market|grocer(y|ies)|dining|appetite|leftovers?)\b/i,
   /* A KITCHEN IS A ROOM. Both of the Food section's stories on 28 November were interior design - "Cher's
      Anti-Minimalist Kitchen is a Lesson in Pairing Textured Wood, Stone, and Antiques" and "Instead of
@@ -198,7 +207,7 @@ const DESK=[
   not:new RegExp(SPORTY.source+'|'+DEATH.source+'|\\b(deals?|gift guide|hotels?|resorts?|flights?|airlines?|cruise|itinerary|gear|collection|launch(es|ed)?|jackets?|boots|best \\d+|\\d+ (best|ways|tips|things))\\b','i')},
  /* LIFE READS NAMED OUTLETS, NOT THE LIFESTYLE CATEGORY: a trial pick from the whole category printed a career
     fair, a '9 stories' list, a hip-hop rumour and a prayer. Food learned the same thing on 27 November. */
- {name:'Life',n:2,slow:1,outlets:['The Guardian Lifestyle','Life Kit','Life Kit (NPR)','Greater Good Magazine','Fatherly','Outside','Tricycle','Mindful','The Art of Manliness','The Conversation Health','NPR Health','Cup of Jo'],
+ {name:'Life',n:1,slow:1,outlets:['The Guardian Lifestyle','Life Kit','Life Kit (NPR)','Greater Good Magazine','Fatherly','Outside','Tricycle','Mindful','The Art of Manliness','The Conversation Health','NPR Health','Cup of Jo'],
   not:new RegExp(SPORTY.source+'|'+DEATH.source+'|^\\d+\\b|\\b(deals?|sale|gift guide|gifts?|shop(ping)?|buy|discount|coupon|horoscopes?|zodiac|best \\d+|\\d+ (best|ways|tips|things|signs|reasons|stories)|tips|hacks?|recipes?|celebrit(y|ies)|red carpet|outfits?|royal|rumou?rs?|prayer|quiz|giveaway|podcast|episode)\\b','i')},
  {name:'In pictures',n:1,any:1,first:1,
   find:/\bin pictures\b|\bin photos\b|\bin photographs\b|\bphoto essay\b|\b(pictures|photos|photographs|images) of the (day|week|month|year)\b|\bthe (day|week|year) in (pictures|photos)\b|\bphotographer of the year\b|\bthrough the lens\b|^photos:|\bphoto gallery\b/i,
@@ -206,15 +215,15 @@ const DESK=[
  {name:'From the archive',not:newsNot,n:1,slow:1,cats:['History']},
  /* two places, so a public figure is not lost behind whoever the most fan sites wrote about; and "dead at 25
     Elm Street" is an address, not an age - the number must not be followed by a capitalised word */
- {name:'Obituary',n:2,any:1,first:1,
+ {name:'Obituary',n:1,any:1,first:1,
   find:/\b(dies|died|dead) at \d{2,3}\b(?!\s+[A-Z])|\b(dies|died) aged \d{2,3}\b|\bobituary\b|\b(19|20)\d\d\s*[\u2013\u2014-]\s*20\d\d\b/i,
   not:/\b(found dead|shot dead|stabbed|crash|fire|collapse|accident|police|suspect|arrest\w*|charged)\b/i},
- {name:'Long read',not:SPORTY,n:3,slow:1,cats:['Knowledge'],
+ {name:'Long read',not:SPORTY,n:1,slow:1,cats:['Knowledge'],
   outlets:['Longreads','Aeon','Knowable Magazine','Wait But Why','Farnam Street','Quanta Magazine','Granta','JSTOR Daily','Nautilus','The Atlantic']},
  /* IDEAS: an essay or an argument about how things are - shorter than a Long read, which chooses first from the same shelf */
- {name:'Ideas',n:2,slow:1,outlets:['Aeon','Big Think','Farnam Street','Wait But Why','Ness Labs','Mark Manson','James Clear','Cal Newport','Undark Magazine','Nautilus','JSTOR Daily','Knowable Magazine','Quanta Magazine','Psyche'],
+ {name:'Ideas',n:1,slow:1,outlets:['Aeon','Big Think','Farnam Street','Wait But Why','Ness Labs','Mark Manson','James Clear','Cal Newport','Undark Magazine','Nautilus','JSTOR Daily','Knowable Magazine','Quanta Magazine','Psyche'],
   not:new RegExp(SPORTY.source+'|^\\d+\\b|\\b(podcast|episode|newsletter|quiz|book club|webinar)\\b','i')},
- {name:'Back page',n:2,cats:['Good news']},
+ {name:'Back page',n:1,cats:['Good news']},
 ];
 
 /* TWO EDITIONS, AND THE SECOND IS ITS OWN MAGAZINE AT THE FRONT (David, 2026-11-28: "Make the International
@@ -251,7 +260,7 @@ const INTL=[
   /* "Canada's Supreme Court..." matched on the words Supreme Court, and a Los Angeles high-school final ran as
      American news. Another country named in the headline, or a school result, is not America. */
   not:new RegExp(newsNot.source+'|\\b(Canada|Canadian|Quebec|Mexico|Britain|UK|China|Russia|Israel|Gaza|Ukraine|Taiwan|India|Europe\\w*|Costa Rica|Afghan\\w*|French|Germany?)\\b|\\b(Division (I|II|III|IV|V)|City Section|high school|prep (football|basketball))\\b','i')},
- {name:'Business',find:MONEY,not:newsNot,n:4,
+ {name:'Business',find:MONEY,not:newsNot,n:3,
   outlets:['The Guardian Business','BBC Business','Reuters','The Economist','Cityam','Bworldonline','Thehindubusinessline','Businesstoday','Forbesindia','CNBC','Fortune','Flightglobal']},
  ...DESK.filter(d=>!['Home','World','Business'].includes(d.name))];
 const EDITIONS=[
@@ -587,7 +596,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
      read like the rest; compose.js prints one only into a place a first choice left empty, and edit.js
      only into a place a refusal opened. LAST PASS, so no stand-by ever takes a story or an outlet's turn
      from any desk's own choice, and every gate still applies - the two-per-outlet promise included. */
-  for(const d of E.desk)await more(d,Math.min(2,d.n),{spare:1});
+  for(const d of E.desk)await more(d,2,{spare:1});
   /* printed in the order they are written, whatever order they chose in */
   for(const d of E.desk)sections.push({name:d.name,places:d.n,...(d.slow?{slow:1}:{}),stories:got.get(d.name)||[]});
   editions.push({id:E.id,name:E.name,regions:E.regions,fallback:!!E.fallback,sections});
