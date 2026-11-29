@@ -217,7 +217,8 @@ function storyScan() {
      words when the stories repeat a sentence, as the stand-in article does, so they are left out of this scan
      entirely. Whole paragraphs printed twice - the fault this is here to catch - are still caught. */
   { const seenT = new Map(); sp.forEach((pg, i) => pg.querySelectorAll('.we-bd p:not(.we-ct)').forEach(q => { const t = q.textContent.replace(/\s+/g, ' ').trim(); if (t.length < 40) return; if (seenT.has(t) && seenT.get(t) !== i) f.push({ kind: 'dup', what: 'the same paragraph is printed on two pages of one story: "' + t.slice(0, 40) + '"', text: t.slice(0, 40) }); else seenT.set(t, i) })) }
-  if (sp.length) { const fin = sp[sp.length - 1].querySelector('.we-fin'); if (!fin || !/end of the story/i.test(fin.textContent)) f.push({ kind: 'endmark', what: 'the story does not end with the "End of the story" mark' }); else if (!fin.querySelector('.we-mk')) f.push({ kind: 'endmark', what: 'the end mark has no rule/mark glyph' }) }
+  /* two pages wide, a story of odd length ends on one more page that carries only the way to the next story (.we-nxp, 1.430), so the screen after it starts on a left-hand page; the End mark is then on the page before */
+  if (sp.length) { const endPg = sp[sp.length - 1].classList.contains('we-nxp') && sp.length > 1 ? sp[sp.length - 2] : sp[sp.length - 1], fin = endPg.querySelector('.we-fin'); if (!fin || !/end of the story/i.test(fin.textContent)) f.push({ kind: 'endmark', what: 'the story does not end with the "End of the story" mark' }); else if (!fin.querySelector('.we-mk')) f.push({ kind: 'endmark', what: 'the end mark has no rule/mark glyph' }) }
   return f;
 }
 
