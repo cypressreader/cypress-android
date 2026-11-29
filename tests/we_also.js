@@ -60,7 +60,7 @@ const WIDTHS = [{ name: 'phone', width: 412, height: 915 }, { name: 'fold', widt
           name: s.name, left: s.stories.length - 1,
           big: !!(wePhotoOk(s.stories[0].photo, false, s.stories[0].t) && weBigPic(s.stories[0].photo)),
           /* a one-story section runs its photograph across both pages only if it is big and the seam will not cut a face */
-          carries: (ph => !!(wePhotoOk(ph, false, s.stories[0].t) && weBigPic(ph) && (ph.people === false || (Array.isArray(ph.focus) && Math.abs(ph.focus[0] - 50) >= 15))))(s.stories[0].photo)
+          carries: !s.stories[0].note && (ph => !!(wePhotoOk(ph, false, s.stories[0].t) && weBigPic(ph) && (ph.people === false || (Array.isArray(ph.focus) && Math.abs(ph.focus[0] - 50) >= 15))))(s.stories[0].photo)
         }))
       });
 
@@ -108,6 +108,10 @@ const WIDTHS = [{ name: 'phone', width: 412, height: 915 }, { name: 'fold', widt
       if (!wrong && r.rows.length) ok(w.name + ': all ' + r.rows.length + ' contents numbers match the page they point to');
       /* no section page prints part of its story (David, 2026-11-29: 'At first I thought it was a summary') */
       const pour = await p.evaluate(async () => { for (const a of WE.cur) { acPut(a.link, Array.from({ length: 6 }, (_, i) => '<p>Paragraph ' + (i + 1) + ' of the story runs on at an ordinary length so that a page would fill with it.</p>').join('')); wePQ(a) } await new Promise(r => setTimeout(r, 600)); return [...document.querySelectorAll('.we-sc>.we-pg:not(.we-sp)')].filter(x => /Paragraph \d of the story/.test(x.textContent)).length });
+      /* David's two pictures, 29 Nov: a line down the middle of a picture spread; a machine-written note laid over a full-page photograph */
+      const pic = await p.evaluate(() => ({ seam: [...document.querySelectorAll('.we-ps2')].filter(x => parseFloat(getComputedStyle(x).borderLeftWidth) > 0).length, note: document.querySelectorAll('.we-ng .we-nt').length }));
+      if (pic.seam) bad(w.name + ': a picture spread has a line down its middle'); else ok(w.name + ': no line down the middle of a picture spread');
+      if (pic.note) bad(w.name + ': a machine-written note is laid over a full-page photograph'); else ok(w.name + ': no note laid over a full-page photograph');
       if (pour) bad(w.name + ': ' + pour + ' section page(s) print the opening of their story'); else ok(w.name + ': no section page prints part of its story');
       if (!r.rows.length) bad(w.name + ': the contents printed no rows at all');
     } catch (e) { bad(w.name + ': we_also threw: ' + (e && e.message || e)) }
