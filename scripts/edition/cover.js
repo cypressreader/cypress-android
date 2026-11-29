@@ -66,6 +66,7 @@ function openOnPicture(e){let moved=0;
  }
  return moved}
 
+const FRONT_MIN=800,FRONT=['Home','World','Around the world','America','Business','Science & Health','Tech'];
 function choose(e){
  const all=[];
  (e.sections||[]).forEach((s,si)=>{if(NOT_COVER.has(s.name))return;
@@ -81,6 +82,15 @@ function choose(e){
  if(l.length)return{step:'strong',pick:l[0],top,frame:!usable(l[0].st,BIG)};
  const d=e.cover&&e.cover.draw;
  if(d&&d.url&&d.w&&d.h)return{step:'drawn',top,draw:d};
+ /* THE COVER OF A NEWS MAGAZINE IS A NEWS STORY (David, 29 Nov 2026, after a parade performance led one day's
+    US edition and a macaroni-cheese recipe the next: 'The word'). When neither the lead nor a widely reported
+    story had a picture, the rule went straight to 'the best photograph anywhere in the issue', and the best
+    photograph is usually in Culture or Food. Before that, it now takes the best one from the FRONT of the book -
+    the news sections - in the order they are printed, and a framed picture there may be a little smaller (800px: it is set
+    above the headline, not across the page). A drawing made for the lead story still comes first: that is the
+    day's biggest story with a picture of its own. Only if the whole front has nothing does the back get the cover. */
+ for(const name of FRONT){l=best(all.filter(p=>p.sec===name&&usable(p.st,FRONT_MIN)));
+  if(l.length)return{step:'front',pick:l[0],top,frame:!usable(l[0].st,BIG)}}
  l=best(all.filter(p=>usable(p.st,FRAMED)));
  if(l.length)return{step:'any',pick:l[0],top,frame:!usable(l[0].st,BIG)};
  return{step:'type',top,why:'no photograph in this edition has been cleared at 1,000px or more, and no cover drawing was kept'};
@@ -90,6 +100,7 @@ const NOTE={
  'near-big':()=>'The lead story’s own photograph, looked at before it was printed.',
  'near-framed':()=>'The lead story’s own photograph, looked at before it was printed.',
  strong:r=>'The most reported story of the day had no photograph that could be printed, so the cover carries the next one that did: reported by '+r.pick.n+' newsrooms against '+r.top.n+'.',
+ front:r=>'The most reported stories of the day had no photograph that could be printed, so the cover carries the best one from the news pages: '+r.pick.sec+', reported by '+r.pick.n+' newsroom'+(r.pick.n===1?'':'s')+'.',
  drawn:()=>'No photograph of the lead story could be printed, so the cover carries a drawing made for it by a machine and looked at before it was printed.',
  any:r=>'No story near the top of the day had a photograph that could be printed. The cover carries the best one in the issue, from a story reported by '+r.pick.n+' newsroom'+(r.pick.n===1?'':'s')+'.',
  type:()=>'No photograph on the cover: none in this edition had been looked at and was big enough, and no drawing was kept.'
@@ -117,7 +128,9 @@ if(process.argv.includes('--selfcheck')){
   ['the lead has only a smaller photograph',iss([{t:'Lead',n:12,photo:ph(1200,675)},{t:'Other',n:2,photo:ph(3000,1500)}]),'near-framed',[0,0],true],
   ['nothing near, a strong story has one (issue No. 4)',iss([{t:'Lead',n:12},{t:'Second',n:10},{t:'Hack',n:8,photo:ph(1500,999)},{t:'Kitchen',n:1,photo:ph(2560,1440)}]),'strong',[0,0],true],
   ['nothing strong, a drawing was kept',iss([{t:'Lead',n:12},{t:'Kitchen',n:1,photo:ph(2560,1440)}],true),'drawn',[0,1],undefined],
-  ['nothing strong and no drawing: the best in the issue',iss([{t:'Lead',n:12},{t:'Kitchen',n:1,photo:ph(2560,1440)}]),'any',[0,0],false],
+  ['nothing strong and no drawing: the best picture on the news pages',iss([{t:'Lead',n:12},{t:'Kitchen',n:1,photo:ph(2560,1440)}]),'front',[0,0],false],
+  ['a smaller news photograph beats a bigger one at the back',{cover:{lead:[0,0]},sections:[{name:'World',stories:[{t:'Court ruling',n:3,photo:ph(940,529)},{t:'Lead',n:12}]},{name:'Food',stories:[{t:'Mac and cheese',n:1,photo:ph(1600,899)}]}]},'front',[0,0],true],
+  ['nothing on the news pages: the best in the issue',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12}]},{name:'Food',stories:[{t:'Mac and cheese',n:1,photo:ph(1600,899)}]}]},'any',[1,0],false],
   ['a photograph that was not fully cleared is never taken',iss([{t:'Lead',n:12,photo:ph(2400,1350,{clear:['logo','text']})}]),'type',[0,0],undefined],
   ['an identifiable person under an accusing headline is never taken',iss([{t:'Minister charged with fraud',n:12,photo:ph(2400,1350,{people:true})}]),'type',[0,0],undefined],
   ['a portrait-shaped photograph is never taken',iss([{t:'Lead',n:12,photo:ph(1400,2100)}]),'type',[0,0],undefined],
@@ -134,7 +147,7 @@ const f=JSON.parse(fs.readFileSync(EDITION,'utf8'));
 let bare=0;
 for(const e of f.editions||[]){
  const r=apply(e),st=r.pick?r.pick.st:(r.top&&r.top.st);
- console.log((e.name||e.id)+': '+({'near-big':'a full-page photograph','near-framed':'a framed photograph',strong:'a photograph from a strong story',drawn:'a drawing for the lead',any:'the best photograph in the issue',type:'NO PICTURE'})[r.step]
+ console.log((e.name||e.id)+': '+({'near-big':'a full-page photograph','near-framed':'a framed photograph',strong:'a photograph from a strong story',front:'the best photograph on the news pages',drawn:'a drawing for the lead',any:'the best photograph in the issue',type:'NO PICTURE'})[r.step]
   +(st?'  -  '+String(st.h||st.t||'').slice(0,64)+' ('+(r.pick?r.pick.n:r.top.n)+' newsroom'+((r.pick?r.pick.n:r.top.n)===1?'':'s')+')':'')
   +(r.pick?'  '+r.pick.st.photo.w+'x'+r.pick.st.photo.h+(e.cover.frame?', framed':', full page')+', '+r.pick.st.photo.credit:'')
   +(r.moved?'  [the cover story moved]':'')+(r.why?'  - '+r.why:'')+(r.opened?'\n   '+r.opened+' section'+(r.opened===1?' now opens':'s now open')+' on a pictured story':''));
