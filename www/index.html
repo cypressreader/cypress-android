@@ -6944,7 +6944,7 @@ const dotU='<u class="nd" role="img" aria-label="New stories"></u>';
 /* A NEW ISSUE THE READER HAS NOT OPENED (David, 2026-11-29: nothing said one had arrived). S.weNew is the
    newest issue this phone knows of, S.weSaw the newest one opened; both are 'date number'. A dot on the way in. */
 const weKey=d=>d&&d.date?String(d.date)+' '+String(+d.issue||0).padStart(5,'0'):'',weIsNew=()=>!!S.weNew&&S.weNew>(S.weSaw||'')&&S.sel!=='we';
-function weDot(d,saw){const k=weKey(d);let ch=0;if(k&&k>(S.weNew||'')){S.weNew=k;ch=1}if(saw&&k>(S.weSaw||'')){S.weSaw=k;ch=1}if(ch){saveSoon();if(S.sel!=='we')try{side()}catch(e){}}
+function weDot(d,saw){const k=weKey(d);let ch=0;if(k&&k>(S.weNew||'')){S.weNew=k;ch=1}if(d&&d.rev&&S.weDlK!==k+' '+d.rev)setTimeout(()=>weArrive(d),4000);if(saw&&k>(S.weSaw||'')){S.weSaw=k;ch=1}if(ch){saveSoon();if(S.sel!=='we')try{side()}catch(e){}}
  const b=document.querySelector('#tabs [data-tab="we"]');if(b){const on=weIsNew();b.classList.toggle('wn',on);on?b.setAttribute('aria-label','World Edition, new issue'):b.removeAttribute('aria-label')}}
 const navDot=(num,nn)=>S.hideCount?(nn()>0?dotU:''):bad(num());
 function waterline(sc){
@@ -17978,6 +17978,31 @@ async function wePreload(){if(WE.on||S.sel!=='we')return;WE.on=true;WE.quick=0;W
   /* a story that came back has to be put back on the page: render() settles by its own signature, so this
      does nothing when the same ones failed again, and never while the reader is inside a story */
   if(had&&WE.sp==null)render()}}
+/* THE NEW ISSUE IS ON THE PHONE BEFORE ANYONE OPENS IT (David, 30 Nov 2026: 'Do the download on arrival but
+   cell phone too unless data saver is on ... Give it a list so it doesn't fill our space and deleted after it's no
+   longer needed'). When the app learns of a newer issue it fetches every story's text and its pictures quietly,
+   two at a time, on Wi-Fi or mobile data - never with the app's or the phone's data saver on, on low power, on a
+   low battery or offline (dpOk(1), the same gate the open magazine uses). Nothing goes through our server: each
+   story comes from its publisher to this phone, as when it is tapped.
+   THE LIST: S.weDl keeps, for the last two issues, the addresses this fetched. When a third arrives, the stories
+   only the oldest needed are deleted from the phone - unless the reader kept that story or has it open. */
+async function weArrive(d){if(!weOk(d))return;if(weArrive.on){weArrive.next=d;return}/* a newer issue that lands mid-pass is taken right after it */const k=weKey(d)+' '+d.rev;if(S.weDlK===k)return;weArrive.on=1;
+ try{const e=weEd(d);if(!e)return;
+  const all=(e.sections||[]).flatMap(s=>s.stories||[]).filter(x=>x&&x.l),ls=all.map(x=>x.l);
+  /* the list, and the cleaning: keep this issue's and the one before; drop what only older ones needed */
+  const L=(S.weDl||[]).filter(x=>x&&x.k!==weKey(d));L.unshift({k:weKey(d),ls});const keep=new Set(L.slice(0,2).flatMap(x=>x.ls)),saved=new Set((S.saved||[]).map(a=>a.link));
+  for(const x of L.slice(2))for(const l of x.ls)if(!keep.has(l)&&!saved.has(l)&&l!==WE.rd&&AC[l])acDrop(l);
+  S.weDl=L.slice(0,2);saveSoon();
+  const want=all.filter(x=>!acHas(x.l)&&!isPay({link:x.l}));let ok=0;
+  const one=async x=>{for(let go=0;go<2;go++){if(!dpOk(1)||acHas(x.l))return;
+   try{const a={link:x.l,title:x.h||x.t||''},n=await getFull(x.l,true);
+    if(acStoreOk(n,a)){const dv=document.createElement('div');dv.append(dropTitle(n.cloneNode(true),a.title));acPut(x.l,dv.innerHTML,1);rtSet(x.l,dv);ok++;return}
+    return}catch(er){await new Promise(r=>setTimeout(r,3000))}}};
+  for(let i=0;i<want.length;i+=2){if(!dpOk(1))break;await Promise.all(want.slice(i,i+2).map(one))}
+  /* the pictures go into the phone's own picture store the same way they would on first sight */
+  if(dpOk(1))for(const u of [...all.map(x=>x.photo&&x.photo.url),...(d.editions||[]).map(x=>x.cover&&x.cover.photo&&x.cover.photo.url)].filter(u=>u&&/^https:\/\//.test(u))){const im=new Image();im.referrerPolicy='no-referrer';im.decoding='async';im.src=u}
+  saveSoon();if(!want.some(x=>!acHas(x.l)))S.weDlK=k;/* done once every story it could fetch is here; a partial pass tries again next time */
+ }catch(er){}finally{weArrive.on=0;const nx=weArrive.next;weArrive.next=null;if(nx)setTimeout(()=>weArrive(nx),1000)}}
 function weExit(){WE.sp=null;WE.pg=0;WE.sig='';S.sel=(typeof LASTHOME!=='undefined'&&LASTHOME)||'all';save();render();if(WE.refq){WE.refq=0;setTimeout(()=>{const b=$('#ref');if(b&&S.sel!=='we')b.click()},1500)}}
 function weClick(e){const t=e.target;if(!t.closest||!t.closest('.we,[data-wer]'))return false;
  if(t.closest('[data-wex]')){weExit();return true}
