@@ -80,10 +80,12 @@ const NEVER=new Set([]);
 const STYLE='Two-colour screen print, flat vector editorial illustration in the style of a 1960s printed '
  +'newspaper cartoon. Solid flat fills, hard edges, bold poster shapes, no photographic rendering, no 3D, '
  +'no gradients, no soft shadows, no texture, no grain, no halftone, no distressed or weathered surface. '
- +'ONE single object, centred, drawn very large so that it FILLS the frame '
- +'edge to edge and is cropped by the edges. Extreme close up. No small object floating in empty space, '
- +'no background scene, no room, no landscape behind it. '
- +'An empty scene or a still life with NO living thing in it whatsoever. Absolutely no people, no human '
+ +'ONE subject, close to the viewer and drawn large, filling most of the frame and cropped by its edges. '
+ +'Behind it a SIMPLE setting of two or three large flat shapes and nothing more - a sill, a horizon, a '
+ +'window, a wall, a table. No clutter, no furnished room, no many small objects, no busy detail, and never '
+ +'a small object floating alone in an empty field. ONE subject only, never two objects side by side. '
+ +'Square corners, full bleed, the drawing runs to all four '
+ +'edges. NO LIVING THING in it whatsoever. Absolutely no people, no human '
  +'figures, no faces, no hands, no crowds, no animals, no text, no letters, no numbers, no logos, no watermark, '
  +'no signature, no border, no frame, no margin.';
 /* THREE ADDITIONS ON 30 NOV 2026, each for a fault seen on a real plate and not guessed at:
@@ -113,11 +115,28 @@ const STYLE='Two-colour screen print, flat vector editorial illustration in the 
    the standfirst and names ONE concrete object. If it will not, NOTHING IS DRAWN - a bad picture is worse
    than a bare page, which is the whole rule of this file. */
 const BRIEF='You are a magazine picture editor briefing an illustrator. You are given a headline and a '
- +'standfirst. Reply with ONE sentence of at most 22 words naming a single concrete inanimate object to draw, '
- +'and how it is seen. The object must be one a reader connects to the story the moment they read the '
- +'headline. Never a person, a face, a body part, an animal, a crowd, a weapon, a flag or a logo. Never '
- +'anything carrying writing: no sign, no book cover, no screen showing text, no newspaper, no label. Never '
+ +'standfirst. Reply with ONE sentence of at most 28 words: name a single concrete inanimate subject to draw, '
+ +'say how it is seen, and say WHERE IT SITS in two or three plain things an illustrator can draw - a sill, a '
+ +'tate, a window, a horizon, a wall, a floor. THE SETTING IS SURFACES AND ARCHITECTURE ONLY - never a '
+ +'second object beside the subject, never "next to a" anything: one subject, and what it rests on or '
+ +'stands against. The subject must be one a reader connects to the story the '
+ +'moment they read the headline, and it must be close and dominant, not lost in its setting. Keep the setting '
+ +'ordinary and specific; never an empty desert, a void or a vast nowhere. Never a person, a face, a body '
+ +'part, an animal, a crowd, a weapon, a flag or a logo - AND NEVER AN OBJECT THAT DEPICTS ONE: no '
+ +'statue, no carving, no portrait, no figurine, no animal-shaped pin or badge, because an illustrator '
+ +'draws the living thing and not the trinket. Never the emblem of a film, a team or a company. Never '
+ +'anything carrying writing, and nothing that is normally PRINTED ON: no sign, no book cover, no screen '
+ +'showing text, no newspaper, no label, no ticket or stub, no receipt, no card, no poster, no banknote. '
+ +'An illustrator hands those back covered in invented lettering. Never '
  +'the literal event. Begin with "A single". No preamble, no quotation marks, no explanation.';
+/* THE BRIEF AND THE STYLE USED TO CONTRADICT EACH OTHER (fixed 30 Nov 2026, the first thing the real
+   pipeline showed). The brief was asked for an object and nothing else, and the style forbade any setting at
+   all - so when the brief wrote "a rusted iron key abandoned on a cracked stone table in the middle of a vast
+   desert", the desert was thrown away and the page got a key on a flat ground. Meanwhile the two plates of
+   that day that actually looked like magazine illustrations came from a brief describing a COHERENT SCENE
+   the style allowed: a radio, a sill, a window, the sun low, a curtain at the edge. So both halves now ask
+   for the same thing - one dominant subject, and a simple setting of two or three large flat shapes. The
+   prohibitions did not move: nothing living, no lettering, never the literal event. */
 /* THE BRIEF WRITER MOVED OFF CLOUDFLARE ON 30 NOV 2026. It ran on the free Workers AI allowance, which is
    10,000 neurons for the whole account for the whole day and is shared with the plates, the last word and the
    obituary note. Spend it and the magazine draws nothing - which is exactly what happened the day the picture
