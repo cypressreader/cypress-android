@@ -335,8 +335,13 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
  if(SAMPLE){
   const out=arg('--out')||'we-art-sample';
   fs.mkdirSync(out,{recursive:true});
+  /* --only "Long read,Ideas" draws just those sections, so a page can be looked at without paying for a
+     dozen others. */
+  const want=(arg('--only')||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
   const seen=new Set(),pick=[];
-  for(const j of jobs){const k=j.e+'/'+j.section;if(seen.has(k))continue;seen.add(k);pick.push(j);if(pick.length>=SAMPLE)break}
+  for(const j of jobs){
+   if(want.length&&!want.includes(j.section.toLowerCase()))continue;
+   const k=j.e+'/'+j.section;if(seen.has(k))continue;seen.add(k);pick.push(j);if(pick.length>=SAMPLE)break}
   const {openApp}=require('./app');
   const app=await openApp(),tab=await app.ctx.newPage();
   let ok=0;
