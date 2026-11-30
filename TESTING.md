@@ -2861,3 +2861,10 @@ headline lying across it. Both the grid track and the row itself now have a cont
 ## 1.431 (needs a real phone)
 - [ ] The World Edition in the CyPress colors: evergreen cover with a brass rule; by day cream pages, ink type, evergreen numerals and rules, stories on warm white; at night deep green pages, cream type, brass accents. Same in every app theme. Everything readable on the phone and on the fold; type over a photograph still white.
 - [ ] Open a story, swipe sideways off it: the story closes and the next swipe back shows the magazine's own page, not the story.
+
+## 1.436 natural voice by default, Who reads, charging-time audio, download on arrival (30 Nov 2026) - implemented, UNVERIFIED on a phone
+- [ ] On Wi-Fi AND charging, on a phone with 4 GB+ memory and 6+ cores, the Compact natural voice downloads by itself (Settings, Listen shows "Downloading…"), then reads; the first story says "Reading with the Natural voice. Change it in Settings, Listen." once.
+- [ ] It does NOT download on mobile data, unplugged, with data saver or low power on, after "Not now" on the offer, after setting Natural voice to Off, or after Delete; it does not replace a voice chosen by hand.
+- [ ] Settings, Listen: "Who reads" lists nine readers once the voice is ready; picking one changes the reader of the next story and the Voice list agrees.
+- [ ] Charging-time audio: plug in, let a new issue arrive (or reopen the app with a newer one), wait a few minutes, unplug, open a story, Listen: the first paragraphs start at once. No change to how it sounds; nothing breaks if the cache is cleared. Cache stays under ~40 MB (Settings > Apps > CyPress > Storage, cache).
+- [ ] Download on arrival: a new issue's stories open instantly with no connection; on mobile data it still downloads; with data saver on it does not; after two more issues the first issue's stories are gone unless saved.

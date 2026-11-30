@@ -47,6 +47,8 @@ final class CyTts {
         void tier(String t);
         void speak(String id, String voice, String text, float rate, float pitch, float volume, int pauseMs, boolean add);
         void stop();
+        /** Speaks nothing: makes the audio for these texts ahead of time and keeps it, so reading them later starts at once. */
+        int warm(String voice, float rate, org.json.JSONArray texts);
     }
 
     static final String NEURAL_ID = "neural:kokoro-en"; // plus ":<speaker>" for the other voices in the same download

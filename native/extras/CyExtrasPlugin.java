@@ -413,6 +413,19 @@ public class CyExtrasPlugin extends Plugin {
         }
     }
 
+    /** Charging-time audio (David, 30 Nov 2026): the natural voice makes the opening of each new story ahead of time. */
+    @PluginMethod
+    public void ttsWarm(PluginCall call) {
+        try {
+            CyTts.Neural n = CyTts.get(getContext()).neural();
+            JSObject o = new JSObject();
+            o.put("queued", n == null || !n.ready() ? 0 : n.warm(call.getString("voice"), call.getFloat("rate", 1f), call.getArray("texts", new com.getcapacitor.JSArray())));
+            call.resolve(o);
+        } catch (Throwable t) {
+            call.reject("ttsWarm failed: " + msg(t));
+        }
+    }
+
     @PluginMethod
     public void ttsSleepAt(PluginCall call) {
         try {

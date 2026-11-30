@@ -93,10 +93,19 @@ final class CyNeural implements CyTts.Neural {
     private volatile long got = 0, need = 0; // download progress, bytes
     private AudioTrack track;
     private int trackRate = 0;
+    // CHARGING-TIME AUDIO (David, 30 Nov 2026). While the phone charges, the app hands over the opening paragraphs of a
+    // new issue's stories and the sentences are made here and kept as 16-bit files in the cache; speak() plays a kept
+    // sentence instead of making it again, so Listen starts at once. The files are a list with a ceiling: past WARM_MAX
+    // bytes the oldest go first, and Android may clear the cache whenever it needs the space. Any fault here falls back
+    // to making the sentence live, as before.
+    private static final long WARM_MAX = 40L * 1024 * 1024;
+    private volatile long lastSpeak = 0;
+    private File warmDir;
 
     CyNeural(Context c) {
         ctx = c.getApplicationContext();
         dir = new File(ctx.getFilesDir(), "voices/kokoro-en");
+        warmDir = new File(ctx.getCacheDir(), "tts-warm");
         // the test build downloaded model.onnx before sizes existed: that phone is on Full; everyone else starts on the phone's voice
         tier = prefs().getString("tier", new File(dir, MODELS[1]).length() == MSIZES[1] ? "full" : "phone");
         Thread t = new Thread(this::playLoop, "CyNeuralPlay");
@@ -140,6 +149,11 @@ final class CyNeural implements CyTts.Neural {
         o.put("need", need);
         o.put("compact", total(0));
         o.put("full", total(1));
+        try {
+            o.put("free", ctx.getFilesDir().getUsableSpace()); // so the app can leave a nearly full phone alone
+        } catch (Throwable e) {
+            // unknown
+        }
         return o;
     }
 
@@ -381,6 +395,7 @@ final class CyNeural implements CyTts.Neural {
             // keep Heart
         }
         final int speaker = sid;
+        lastSpeak = System.currentTimeMillis();
         synth.execute(() -> {
             try {
                 int lead = 0;
@@ -400,7 +415,10 @@ final class CyNeural implements CyTts.Neural {
                     String ph = g2p.phonemes(piece);
                     float[] s = new float[0];
                     int sr = 24000;
-                    if (!ph.isEmpty()) { // nothing speakable (only symbols): an empty clip still keeps start/end events in order
+                    float[] kept = warmGet(speaker, rate, piece);
+                    if (kept != null) {
+                        s = kept;
+                    } else if (!ph.isEmpty()) { // nothing speakable (only symbols): an empty clip still keeps start/end events in order
                         GenerationConfig gc = new GenerationConfig();
                         gc.setSid(speaker);
                         gc.setSpeed(rate);
@@ -421,6 +439,99 @@ final class CyNeural implements CyTts.Neural {
                 if (g == gen) CyTts.emitEvent("ttsError", id, "neural");
             }
         });
+    }
+
+    // ---------------------------------------------------------------- charging-time audio
+
+    private File warmFile(int speaker, float rate, String piece) {
+        return new File(warmDir, speaker + "_" + Math.round(rate * 100) + "_" + Integer.toHexString(piece.hashCode()) + "_" + piece.length() + ".pcm");
+    }
+
+    /** A kept sentence at 24 kHz, or null. Never throws. */
+    private float[] warmGet(int speaker, float rate, String piece) {
+        try {
+            File f = warmFile(speaker, rate, piece);
+            if (!f.isFile()) return null;
+            byte[] b = new byte[(int) f.length()];
+            try (java.io.DataInputStream in = new java.io.DataInputStream(new java.io.FileInputStream(f))) {
+                in.readFully(b);
+            }
+            java.nio.ShortBuffer sb = java.nio.ByteBuffer.wrap(b).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer();
+            float[] s = new float[sb.remaining()];
+            for (int i = 0; i < s.length; i++) s[i] = sb.get(i) / 32767f;
+            f.setLastModified(System.currentTimeMillis());
+            return s;
+        } catch (Throwable e) {
+            return null;
+        }
+    }
+
+    private void warmPut(int speaker, float rate, String piece, float[] s) {
+        try {
+            if (!warmDir.isDirectory() && !warmDir.mkdirs()) return;
+            java.nio.ByteBuffer bb = java.nio.ByteBuffer.allocate(s.length * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+            for (float v : s) bb.putShort((short) Math.max(-32767, Math.min(32767, Math.round(v * 32767f))));
+            try (java.io.FileOutputStream out = new java.io.FileOutputStream(warmFile(speaker, rate, piece))) {
+                out.write(bb.array());
+            }
+            File[] fs = warmDir.listFiles();
+            if (fs == null) return;
+            long sum = 0;
+            for (File f : fs) sum += f.length();
+            if (sum <= WARM_MAX) return;
+            java.util.Arrays.sort(fs, (a, b) -> Long.compare(a.lastModified(), b.lastModified()));
+            for (File f : fs) {
+                if (sum <= WARM_MAX * 3 / 4) break;
+                sum -= f.length();
+                f.delete();
+            }
+        } catch (Throwable e) {
+            Log.w(TAG, "warm keep: " + e);
+        }
+    }
+
+    /** Queues each text's sentences, one small job at a time, so a reading that starts meanwhile waits a sentence at most. */
+    @Override
+    public int warm(String voice, float rate0, org.json.JSONArray texts) {
+        if (broken || !ready() || texts == null) return 0;
+        int sid = SID;
+        try {
+            int c = voice == null ? -1 : voice.lastIndexOf(':');
+            if (c > CyTts.NEURAL_ID.length() - 1) sid = Integer.parseInt(voice.substring(c + 1));
+        } catch (Throwable e) {
+            // Heart
+        }
+        final int speaker = sid;
+        final float rate = Math.max(.3f, Math.min(3f, rate0));
+        int n = 0;
+        for (int k = 0; k < texts.length(); k++) {
+            String text = texts.optString(k, "").trim();
+            if (text.isEmpty()) continue;
+            for (int[] sp : sentences(text)) {
+                final String piece = text.substring(sp[0], sp[1]);
+                n++;
+                synth.execute(() -> {
+                    try {
+                        if (broken || System.currentTimeMillis() - lastSpeak < 60000) return; // never in the way of a reading
+                        if (warmFile(speaker, rate, piece).isFile()) return;
+                        OfflineTts t = engine();
+                        String ph = g2p.phonemes(piece);
+                        if (ph.isEmpty()) return;
+                        GenerationConfig gc = new GenerationConfig();
+                        gc.setSid(speaker);
+                        gc.setSpeed(rate);
+                        gc.setSilenceScale(1f);
+                        gc.setPhonemeCodepoints(new int[][]{ph.codePoints().toArray()});
+                        GeneratedAudio a = t.generateWithConfig(piece, gc);
+                        if (a.getSampleRate() != 24000) return;
+                        warmPut(speaker, rate, piece, trim(a.getSamples(), a.getSampleRate(), piece, rate, true));
+                    } catch (Throwable e) {
+                        Log.w(TAG, "warm: " + e);
+                    }
+                });
+            }
+        }
+        return n;
     }
 
     private static final java.util.regex.Pattern END = java.util.regex.Pattern.compile("[.!?…]+[\"'”’)\\]]*(?=\\s)");
