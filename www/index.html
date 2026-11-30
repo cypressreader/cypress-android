@@ -17124,7 +17124,13 @@ function wePlate(p){if(!p||WE.lite)return '';
    picture inside a story is no less printed than one on the opener, and clearing it is the same human judgement.
    ITS HEIGHT COMES FROM THE FILE, not from the image: the page is paginated before the picture has loaded, so a
    figure of unknown height would be measured as nothing and the page would overflow once it arrived. */
-const WE_INL_OK=new Set(['Long read']);
+/* WIDENED 30 Nov 2026 (David: 'the magazine doesn't show more than one image when reading the story...
+   usually articles carry multiple images inside a story. Why don't those ever cross over?'). It began on the
+   Long read alone. These are the three pages where the pictures ARE the story rather than decoration, and
+   'In pictures' is the sharpest case: its stories are galleries, so throwing their pictures away leaves a
+   page of captions and a reader wondering what happened. Nothing is printed without clearance either way -
+   wePhotoOk requires every mark in WE_CLEAR, so a picture nobody has looked at cannot appear here. */
+const WE_INL_OK=new Set(['Long read','In pictures','Back page']);
 function weInl(a,p){if(!p||!WE_INL_OK.has(a.wsec)||!wePhotoOk(p,0,a.title))return null;
  const w=+p.w||0,h=+p.h||0;if(!(w>0&&h>0))return null;
  const f=document.createElement('figure');f.className='we-fg we-ok we-inl';
@@ -17389,7 +17395,10 @@ function weRead(i,from){WE.at=from>=0?from+1:null;
   const late=setTimeout(()=>{if(WE.rd!==a.link||acHas(a.link))return;(WE.slow=WE.slow||new Set()).add(a.link);weSay()},7000);
   getFull(a.link,false).then(n=>{clearTimeout(late);weAuthor(a,n);const d=document.createElement('div');d.append(dropTitle(n.cloneNode(true),a.title)),st=acStoreOk(n,a);
    if(st){acPut(a.link,d.innerHTML,1);rtSet(a.link,d);saveSoon();if(WE.slow)WE.slow.delete(a.link);weSay()}
-   if(WE.rd===a.link)st?weFill(a,d.innerHTML):weFail(a)})
+   if(WE.rd===a.link){if(st)weFill(a,d.innerHTML);
+    else{/* it arrived; it is just not prose. Tell the reader which of those two happened. */
+     const few=(n.textContent||'').length<600&&!n.pw&&!n.gated_preview;
+     weFail(a,few?'pictures':'')}}})
    .catch(()=>{clearTimeout(late);(WE.slow=WE.slow||new Set()).add(a.link);weSay();weFail(a)});
   return}
  weFill(a,html);
@@ -17414,7 +17423,16 @@ function weDrop(a){(WE.gone=WE.gone||new Set()).add(a.link);weRdClose();render()
    issue and the book rebuilt under him. He tapped the new one; it went the same way. Each tap deleted a story.)
    Removing a story is for one that cannot be printed; a slow connection is not that. The page now says so and
    stays, the story stays in the issue, and opening it again tries again. */
-function weFail(a){if(WE.rd!==a.link)return;weFill(a,'<p class="we-rl">This story did not load. Try again soon.</p>',1)}
+/* A STORY MADE OF PICTURES IS NOT A STORY THAT FAILED (David, 30 Nov 2026: "I've seen this once or twice and
+   ive been in the magazine for over 30 seconds long enough for it to load"). He was right that waiting could
+   not help: nothing had timed out. The fetch had SUCCEEDED, and the page was a Guardian photo gallery -
+   captions and almost no prose - which falls under the 600 characters acStoreOk asks for before it will call
+   a story readable. So the magazine told him to try again at something retrying cannot fix. A page that is
+   mostly pictures now says so and sends him where the pictures are. */
+function weFail(a,why){if(WE.rd!==a.link)return;
+ const msg=why==='pictures'?'This one is mostly pictures, and they are best seen where they were published.'
+  :'This story did not load. Try again soon.';
+ weFill(a,'<p class="we-rl">'+msg+'</p>',1)}
 function weFill(a,html,wait){
  const sc=document.querySelector('.we-sc');if(!sc)return;
  const two0=sc.clientWidth>=600;let at=(WE.sp!=null?WE.sp:(WE.at!=null?WE.at:(WE.pg|0)+1));
