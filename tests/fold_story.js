@@ -32,6 +32,9 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'
    scroll:document.querySelectorAll('.we-sc .we-sp.we-sx').length}));
  ck('opened wide, the story is a spread',wide.two===true&&wide.pages>0,JSON.stringify(wide));
  ck('and no page is the single scrolling kind',wide.scroll===0,JSON.stringify(wide));
+ /* David's tablet, 30 Nov: '‹ The World Edition | The Hollywood Reporter · Nov 30' on both pages. Left page: the way back; right page: the outlet */
+ const heads=await p.evaluate(()=>{const sc=document.querySelector('.we-sc'),vis=e=>!!e&&getComputedStyle(e).display!=='none';return [...sc.querySelectorAll('.we-sp')].slice(1).map(x=>{const R=[...sc.children].indexOf(x)%2===1;return R?(!vis(x.querySelector('.we-sb>.we-ex'))&&vis(x.querySelector('.we-sb>small'))):(vis(x.querySelector('.we-sb>.we-ex'))&&!vis(x.querySelector('.we-sb>small')))})});
+ ck('each page of the spread carries one running head: the way back on the left, the outlet on the right',heads.length>0&&heads.every(Boolean),JSON.stringify(heads));
  /* close the phone */
  await p.setViewportSize({width:412,height:915});await p.waitForTimeout(2500);
  const fold=await p.evaluate(()=>({two:WE.two,pages:document.querySelectorAll('.we-sc .we-sp').length,
