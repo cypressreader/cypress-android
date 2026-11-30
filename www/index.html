@@ -5587,7 +5587,7 @@ html.lowp .we *,html.lowp .we *::before{animation:none!important;transition:none
 .we-sb .we-tls{display:flex;gap:.4em;margin:-10px 0}.we-sb .we-tls button{background:none;border:0;color:var(--wi);font:700 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:44px;min-width:44px;padding:0 6px;cursor:pointer}.we-sb .we-tls [data-wefs]{font:700 15px/1 Literata,Georgia,serif;letter-spacing:0;text-transform:none}
 .we-sx>.we-pr{display:none}
 /* a cover with no picture sets its nameplate at the top of the page, and at large text on a short folding screen the 'Contents' button sat on the C of CyPress (build 670, an unreviewed issue with no cover picture) */
-.we-cv.we-ty>.we-ci>.we-top{padding-top:16px}
+.we-cv.we-ty>.we-ci>.we-top,.we-cv.we-ag>.we-ci>.we-top{padding-top:16px}/* and the drawn cover, which every picture-less cover is since 1.436 */
 #tabs button.wn span::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--a1);margin-left:4px;vertical-align:.12em}
 @supports (animation-timeline:scroll()){.we-sx>.we-pr{display:block;position:sticky;top:0;height:3px;margin-bottom:-3px;background:var(--wa);transform-origin:0 50%;transform:scaleX(0);animation:we-pr linear both;animation-timeline:scroll(nearest block);z-index:5}}
 @keyframes we-pr{to{transform:scaleX(1)}}
@@ -15261,7 +15261,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.11.30b';const APP_LABEL='1.436';
-const CHANGES=["A World Edition page without a photograph now carries a drawing in the CyPress colors instead of empty space, and a cover without a photograph is always drawn.","The magazine's drawings use the CyPress colors (evergreen, brass and cream) in place of the old navy and red."];
+const CHANGES=["A World Edition page without a photograph now carries a drawing in the CyPress colors instead of empty space, and a cover without a photograph is always drawn.","The magazine's drawings use the CyPress colors (evergreen, brass and cream) in place of the old navy and red.","A new World Edition now downloads to your phone in the background as soon as it comes out, on Wi-Fi or mobile data (never with data saver on), so it opens instantly, even offline. Only the latest two issues are kept.","The Natural voice now becomes the reading voice by itself: it downloads on Wi-Fi while your phone charges, on phones with room for it. You can turn it off in Settings, Listen.","Settings, Listen has a new \"Who reads\" list: choose from the Natural voice's nine readers.","While your phone charges, the Natural voice prepares the start of each new story, so Listen begins right away."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
