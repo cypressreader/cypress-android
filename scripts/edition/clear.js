@@ -33,13 +33,12 @@
  *   node scripts/edition/clear.js --photos tmp/photos/photos.json --verdicts v.json
  *   node scripts/edition/clear.js --photos tmp/photos/photos.json --verdicts v.json --write
  */
-const fs = require('fs'), path = require('path'), { ROOT } = require('./app');
+const fs = require('fs'), path = require('path'), ED = require('./twin');
 
 const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null };
 const WRITE = process.argv.includes('--write');
 const GIVEN = arg('--edition');
-const EDITION = GIVEN || path.join(ROOT, 'world-edition.json');
-const DOCS = path.resolve(__dirname, '../../docs/app/world-edition.json');
+const EDITION = GIVEN || ED.live();
 const PHOTOS = arg('--photos'), VERDICTS = arg('--verdicts');
 const BY = arg('--by') || 'Claude, looked at each one';
 const MARKS = ['logo', 'text', 'child', 'body', 'grief', 'mugshot'];
@@ -71,7 +70,7 @@ if (process.argv.includes('--recheck')) {
       if (e.cover && e.cover.photo && e.cover.photo.url) { seen++; if (!await alive(e.cover.photo.url)) { gone++; console.log('  gone  the cover photograph'); if (WRITE) e.cover.photo = null } }
     }
     console.log(seen + ' cleared picture' + (seen === 1 ? '' : 's') + ' asked for again, ' + gone + ' no longer there');
-    if (WRITE && gone) { d.rev = new Date().toISOString(); fs.writeFileSync(EDITION, JSON.stringify(d, null, 1)); if (!GIVEN && fs.existsSync(DOCS)) fs.writeFileSync(DOCS, JSON.stringify(d, null, 1)); console.log('written, issue stamped ' + d.rev) }
+    if (WRITE && gone) { d.rev = new Date().toISOString(); ED.write(EDITION, d); /* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */ console.log('written, issue stamped ' + d.rev) }
     else if (gone) console.log('nothing written (no --write)');
   })(); return }
 if (!PHOTOS || !VERDICTS) { console.error('need --photos photos.json and --verdicts v.json'); process.exit(1) }
@@ -132,9 +131,5 @@ if (!WRITE) { console.log('nothing written (pass --write)'); process.exit(0) }
 if (!cleared) { console.log('nothing to write'); process.exit(0) }
 /* the rev stamp, or the correction never travels to a phone that already holds today's issue */
 d.rev = new Date().toISOString();
-fs.writeFileSync(EDITION, JSON.stringify(d, null, 1));
-/* Only mirror into the DEPLOYED copy when we are writing the default edition. With an explicit --edition
-   this must not touch docs/app: a test run of clear.js with a four-story fixture replaced the live 33-story
-   edition in the working tree on 27 Nov, and only the uncommitted-changes hook caught it before it was pushed. */
-if (!GIVEN && fs.existsSync(DOCS)) fs.writeFileSync(DOCS, JSON.stringify(d, null, 1));
+ED.write(EDITION, d);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
 console.log('written, issue stamped ' + d.rev);

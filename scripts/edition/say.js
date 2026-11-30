@@ -20,9 +20,8 @@
  *     digits, spaces, hyphens, apostrophes and . , only - no markup, no phonetic alphabet;
  *   - at most 120 'say' and 60 'read' entries; the same printed word twice keeps the first.
  */
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), TWIN = require('./twin');
 const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null };
-const DOCS = path.resolve(__dirname, '../../docs/app/world-edition.json'), WWW = path.resolve(__dirname, '../../www/world-edition.json');
 const LIM = { say: 120, read: 60 };
 const SAID = /^[\p{L}\p{N} '’.,-]+$/u;
 
@@ -57,7 +56,7 @@ if (process.argv.includes('--selfcheck')) {
   console.log(bad ? bad + ' case(s) wrong' : 'every case behaved'); process.exit(bad ? 1 : 0);
 }
 
-const ED = arg('--edition') || WWW, LIST = arg('--list'), GOT = arg('--gathered'), WRITE = process.argv.includes('--write');
+const ED = arg('--edition') || TWIN.live(), LIST = arg('--list'), GOT = arg('--gathered'), WRITE = process.argv.includes('--write');
 if (!LIST) { console.error('need --list say.json  ({"say":[["Feijóo","fay-HOH-oh"]],"read":[["$83.5M","83.5 million dollars"]]})'); process.exit(1) }
 const f = JSON.parse(fs.readFileSync(ED, 'utf8')), list = JSON.parse(fs.readFileSync(LIST, 'utf8'));
 let text = '';
@@ -67,8 +66,5 @@ for (const x of refused) console.log('  --  [' + x.k + '] ' + x.w + ' -> ' + x.s
 console.log('kept ' + out.say.length + ' pronunciations and ' + out.read.length + ' reading hints, refused ' + refused.length);
 if (!WRITE) { console.log('(nothing written - add --write)'); process.exit(0) }
 f.say = out.say; f.read = out.read; f.rev = new Date().toISOString();
-const s = JSON.stringify(f, null, 1);
-fs.writeFileSync(ED, s);
-/* the two copies never part (see edit.js): writing either one writes its twin */
-for (const twin of [DOCS, WWW]) if (path.resolve(ED) !== twin && (path.resolve(ED) === DOCS || path.resolve(ED) === WWW)) fs.writeFileSync(twin, s);
+TWIN.write(ED, f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
 console.log('written, rev ' + f.rev);

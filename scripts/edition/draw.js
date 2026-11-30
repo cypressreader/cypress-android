@@ -25,10 +25,10 @@
  *   node scripts/edition/draw.js --edition world-edition.json            # what it would draw, nothing written
  *   node scripts/edition/draw.js --edition world-edition.json --write    # draw them and write them in
  */
-const fs=require('fs'),path=require('path'),https=require('https'),{ROOT}=require('./app');
+const fs=require('fs'),path=require('path'),https=require('https'),ED=require('./twin');
 
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
-const EDITION=arg('--edition')||path.join(ROOT,'world-edition.json');
+const EDITION=arg('--edition')||ED.live();
 const WRITE=process.argv.includes('--write');
 const REDRAW=process.argv.includes('--redraw');
 const ART=path.resolve(__dirname,'../../docs/app/we-art');
@@ -226,14 +226,12 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
     published drawing the test file did not mention, and then wrote the test file over the copy the site
     serves - the clear.js accident of 27 November, still open here. The folder is pruned, and the deployed
     copy mirrored, only when the file being written IS one of the two live copies. */
- const docs=path.resolve(__dirname,'../../docs/app/world-edition.json'),www=path.resolve(ROOT,'world-edition.json');
- const LIVE=path.resolve(EDITION)===docs||path.resolve(EDITION)===www;
+ const LIVE=ED.isLive(EDITION);
  if(LIVE)for(const old of fs.readdirSync(ART))if(/\.jpg$/.test(old)&&!live.has(old))fs.unlinkSync(path.join(ART,old));
 
  if(made){
   f.rev=new Date().toISOString();/* an issue corrected during its own day must still reach a phone that already has it */
-  fs.writeFileSync(EDITION,JSON.stringify(f,null,1));/* THE TWO COPIES NEVER PART (the reviewer, 28 Nov 2026): told to work on the docs copy, this wrote docs only, the next tool read the www copy and mirrored it back, and a whole reading pass was silently undone. Writing the docs copy now writes its twin. */{const P=require('path'),_d=P.resolve(__dirname,'../../docs/app/world-edition.json'),_w=P.resolve(__dirname,'../../www/world-edition.json');if(P.resolve(EDITION)===_d)try{fs.writeFileSync(_w,JSON.stringify(f,null,1))}catch(e){}}
-  try{if(path.resolve(EDITION)===www)fs.writeFileSync(docs,JSON.stringify(f,null,1))}catch(e){}
+  ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
  }
  for(const b of briefs)console.log('  '+b);
  console.log(made+' drawn, '+failed+' not'+(why?' ('+why+')':''));

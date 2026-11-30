@@ -19,12 +19,11 @@
  *   node scripts/edition/obit.js --gathered got.json --out obit.json         # collect the material
  *   node scripts/edition/obit.js --gathered got.json --note "..." --write    # write the note into the edition
  */
-const fs=require('fs'),path=require('path'),https=require('https'),{ROOT}=require('./app');
+const fs=require('fs'),path=require('path'),https=require('https'),ED=require('./twin');
 
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const GOT=arg('--gathered'),OUT=arg('--out'),NOTE=arg('--note'),WRITE=process.argv.includes('--write');
-const EDITION=arg('--edition')||path.join(ROOT,'world-edition.json');
-const DOCS=path.resolve(__dirname,'../../docs/app/world-edition.json');
+const EDITION=arg('--edition')||ED.live();
 
 const get=(url)=>new Promise(res=>{
  const r=https.get(url,{timeout:15000,headers:{'accept':'application/json','user-agent':'CyPress edition builder'}},q=>{
@@ -88,7 +87,7 @@ async function wiki(name,hint){
     collected material on the refused one - it would have written one person's life onto another's page.
     So: read the edition, take the story actually printed first on its Obituary page, and find THAT story's
     text. If the page is empty, or its story was never gathered, there is no note. */
- let onPage=null;try{const f=JSON.parse(fs.readFileSync(fs.existsSync(DOCS)?DOCS:EDITION,'utf8'));
+ let onPage=null;try{const f=JSON.parse(fs.readFileSync(EDITION,'utf8'));
   for(const e of f.editions||[]){const sc=(e.sections||[]).find(x=>x.name==='Obituary'&&(x.stories||[]).length);if(sc){onPage=sc.stories[0];break}}}catch(e){}
  if(!onPage){console.log('no obituary in this edition');process.exit(0)}
  const obit=(got.kept||[]).find(k=>k.link===onPage.l||(k.swap&&k.swap.l===onPage.l)||(k.sibs||[]).some(x=>x&&x.l===onPage.l));
@@ -117,8 +116,7 @@ async function wiki(name,hint){
   }
   if(!n){console.log('\nno obituary page in the edition file to write it into');process.exit(2)}
   if(!WRITE){console.log('\nwould write the note onto '+n+' page(s). Pass --write.');process.exit(0)}
-  fs.writeFileSync(EDITION,JSON.stringify(f,null,1));
-  try{fs.writeFileSync(DOCS,JSON.stringify(f,null,1))}catch(e){}
+  ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
   console.log('\nwritten onto '+n+' page(s), and the page says who wrote it.');
   process.exit(0);
  }

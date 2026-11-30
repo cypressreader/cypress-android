@@ -154,7 +154,7 @@ module.exports={fromArchive,candidates,realThings,credit,keep,NEVER};
 
 if(require.main===module)(async()=>{
  const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
- const ED=arg('--edition')||'docs/app/world-edition.json';
+ const ED=arg('--edition')||require('./twin').live();
  const f=JSON.parse(fs.readFileSync(ED,'utf8'));
  const rows=[];
  for(const e of f.editions||[])for(const s of e.sections||[])for(const st of s.stories||[])

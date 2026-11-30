@@ -38,12 +38,10 @@
  *   - if the verdicts would leave an edition with fewer than 10 stories it writes NOTHING and says so. An
  *     editor who refuses most of an issue has misread the stylebook, and the unedited issue is the safer one.
  */
-const fs=require('fs'),path=require('path');
+const fs=require('fs'),path=require('path'),ED=require('./twin');
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const WRITE=process.argv.includes('--write'),GIVEN=arg('--edition');
-const ROOT=path.resolve(__dirname,'../../www');
-const EDITION=GIVEN||path.join(ROOT,'world-edition.json');
-const DOCS=path.resolve(__dirname,'../../docs/app/world-edition.json');
+const EDITION=GIVEN||ED.live();
 const MIN=10,TOPUP=30;
 
 /* every story in the file once, however many editions and pages carry it */
@@ -149,7 +147,7 @@ if(DROPSEC){let n=0;
  for(const c of counts)console.log('  '+c.name+': '+c.left+' stories');
  const low=counts.find(c=>c.left<10);if(low){console.error(low.name+' would be left with '+low.left+' stories - nothing written');process.exit(2)}
  console.log('dropped "'+DROPSEC+'"'+(INED?' from '+INED:'')+': '+n+' stor'+(n===1?'y':'ies'));
- if(WRITE){f.rev=new Date().toISOString();fs.writeFileSync(EDITION,JSON.stringify(f,null,1));/* THE TWO COPIES NEVER PART (the reviewer, 28 Nov 2026): told to work on the docs copy, this wrote docs only, the next tool read the www copy and mirrored it back, and a whole reading pass was silently undone. Writing the docs copy now writes its twin. */{const P=require('path'),_d=P.resolve(__dirname,'../../docs/app/world-edition.json'),_w=P.resolve(__dirname,'../../www/world-edition.json');if(P.resolve(EDITION)===_d)try{fs.writeFileSync(_w,JSON.stringify(f,null,1))}catch(e){}}if(!GIVEN)try{fs.writeFileSync(DOCS,JSON.stringify(f,null,1))}catch(e){}console.log('written, rev '+f.rev+' - run cover.js again')}
+ if(WRITE){f.rev=new Date().toISOString();ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */console.log('written, rev '+f.rev+' - run cover.js again')}
  else console.log('(nothing written - add --write)');
  process.exit(0)}
 if(GOT&&OUT){
@@ -173,7 +171,6 @@ if(r.topped)console.log('  '+r.topped+' more kept stand-by stor'+(r.topped===1?'
 if(r.promoted)console.log('  '+r.promoted+' stand-by stor'+(r.promoted===1?'y':'ies')+' took a refused story\u2019s place');
 for(const c of r.counts)console.log('  '+c.name+': '+c.left+' stories'+(r.promoted?' before the stand-bys':''));
 if(WRITE){f.rev=new Date().toISOString();
- fs.writeFileSync(EDITION,JSON.stringify(f,null,1));/* THE TWO COPIES NEVER PART (the reviewer, 28 Nov 2026): told to work on the docs copy, this wrote docs only, the next tool read the www copy and mirrored it back, and a whole reading pass was silently undone. Writing the docs copy now writes its twin. */{const P=require('path'),_d=P.resolve(__dirname,'../../docs/app/world-edition.json'),_w=P.resolve(__dirname,'../../www/world-edition.json');if(P.resolve(EDITION)===_d)try{fs.writeFileSync(_w,JSON.stringify(f,null,1))}catch(e){}}
- if(!GIVEN)try{fs.writeFileSync(DOCS,JSON.stringify(f,null,1))}catch(e){}/* never the deployed copy when an explicit --edition was given: see clear.js */
+ ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
  console.log('written, rev '+f.rev)}
 else console.log('(nothing written - add --write)');
