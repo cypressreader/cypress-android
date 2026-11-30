@@ -419,6 +419,34 @@ async function mailIn(message, env) {
     return true;
   } catch (e) { return false; }
 }
+// THE SPARE COPY OF THE EDITION (David, 30 Nov 2026: 'and then spare copy. Give it a list so it doesn't fill our
+// space and deleted after it's no longer needed'). The issue lives on GitHub Pages; if Pages is down or slow the app
+// would get nothing. Every good answer from Pages is also kept in the EDITION store under 'latest', and the copy it
+// replaces moves to 'prev' - two copies, never more, and each deletes itself 14 days after it was written, so an
+// abandoned store empties on its own. When Pages fails, 'latest' is served instead (marked x-cypress-spare: 1).
+// Written once per new `rev` (each worker copy remembers the last one it saw), so the store is written a few times a
+// day, not on every request. Without the EDITION binding this is the old pass-through.
+let EDREV = '';
+async function edition(req, u, env, ctx) {
+  const head = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=120' };
+  let txt = null, d = null, status = 502;
+  try { const r = await site(req, u); status = r.status; if (r.ok) { txt = await r.text(); d = JSON.parse(txt); if (!d || !Array.isArray(d.editions) || !d.editions.length) txt = null } } catch (e) { txt = null }
+  if (txt) {
+    const rev = String(d.rev || d.date || '');
+    if (env.EDITION && rev && rev !== EDREV) { EDREV = rev; const keep = (async () => {
+      const cur = await env.EDITION.getWithMetadata('latest');
+      if (cur && cur.metadata && cur.metadata.rev === rev) return;
+      const ttl = { expirationTtl: 14 * 86400 };
+      if (cur && cur.value) await env.EDITION.put('prev', cur.value, { ...ttl, metadata: cur.metadata || {} });
+      await env.EDITION.put('latest', txt, { ...ttl, metadata: { rev, at: new Date().toISOString() } });
+    })().catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(keep); }
+    return new Response(txt, { status: 200, headers: head });
+  }
+  const spare = env.EDITION ? await env.EDITION.get('latest').catch(() => null) : null;
+  if (spare) return new Response(spare, { status: 200, headers: { ...head, 'cache-control': 'public, max-age=60', 'x-cypress-spare': '1' } });
+  return new Response('', { status: status >= 400 ? status : 502, headers: { 'access-control-allow-origin': '*' } });
+}
+
 export default {
   async email(message, env) {
     // forward first (the inbox copy matters most), keep a report either way, and only refuse the mail when it was kept nowhere
@@ -426,7 +454,7 @@ export default {
     if (!err) try { await message.forward(env.MAIL_TO); } catch (e) { err = e; }
     if (!(await mailIn(message, env)) && err) throw err;
   },
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const u = new URL(req.url);
     // THE EDITION IS PUBLIC, AND THE APP COULD NEVER FETCH IT (found 2026-11-28).
     // The Android app asks for /app/world-edition.json and its drawings in /app/we-art/. Both rules below sent
@@ -434,6 +462,7 @@ export default {
     // an edition and kept the copy it was installed with - for good. No production phone ever received one.
     // These two paths are not the private web app: they are the magazine, already public on the Pages site.
     // The app asks from its own origin, so the answer also has to say any origin may read it.
+    if (u.pathname === '/app/world-edition.json') return edition(req, u, env, ctx);
     if (/^\/app\/(world-edition\.json|we-art\/[\w.-]+)$/.test(u.pathname)) {
       const r = await site(req, u), h = new Headers(r.headers);
       h.set('access-control-allow-origin', '*'); h.set('cache-control', 'public, max-age=120');
