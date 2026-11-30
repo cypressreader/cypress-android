@@ -116,7 +116,9 @@ const STYLE='Two-colour screen print, flat vector editorial illustration in the 
    than a bare page, which is the whole rule of this file. */
 const BRIEF='You are a magazine picture editor briefing an illustrator. You are given a headline and a '
  +'standfirst. Reply with ONE sentence of at most 28 words: name a single concrete inanimate subject to draw, '
- +'say how it is seen, and say WHERE IT SITS in two or three plain things an illustrator can draw - a sill, a '
+ +'say plainly how it is seen, and say WHERE IT SITS - a windowsill, a tabletop beside a window, a shelf, a '
+ +'doorway, a roof, a stone step, a workbench. Name a real everyday place, not a bare floor and not a '
+ +'nowhere; a floor on its own gives the page nothing to look at. A sill, a '
  +'tate, a window, a horizon, a wall, a floor. THE SETTING IS SURFACES AND ARCHITECTURE ONLY - never a '
  +'second object beside the subject, never "next to a" anything: one subject, and what it rests on or '
  +'stands against. The subject must be one a reader connects to the story the '
@@ -128,7 +130,12 @@ const BRIEF='You are a magazine picture editor briefing an illustrator. You are 
  +'anything carrying writing, and nothing that is normally PRINTED ON: no sign, no book cover, no screen '
  +'showing text, no newspaper, no label, no ticket or stub, no receipt, no card, no poster, no banknote. '
  +'An illustrator hands those back covered in invented lettering. Never '
- +'the literal event. Begin with "A single". No preamble, no quotation marks, no explanation.';
+ +'the literal event. KEEP THE VIEWPOINT PLAIN: the subject seen whole and the right way up, as anyone '
+ +'would come across it. Never "seen from behind", never "coiled", "folded", "shattered" or "tangled", and '
+ +'never an adjective about texture, grain, focus or light. Those read as instructions to the illustrator '
+ +'and come back as something a reader cannot name: asked for a dish seen from behind it drew a lid with a '
+ +'knob on it, and asked for a tightly coiled pipe it drew a tangle of rings. '
+ +'Begin with "A single". No preamble, no quotation marks, no explanation.';
 /* THE BRIEF AND THE STYLE USED TO CONTRADICT EACH OTHER (fixed 30 Nov 2026, the first thing the real
    pipeline showed). The brief was asked for an object and nothing else, and the style forbade any setting at
    all - so when the brief wrote "a rusted iron key abandoned on a cracked stone table in the middle of a vast
