@@ -129,6 +129,15 @@ const MONEY=/\b(markets?|stocks?|share price|shares (fall|fell|rise|rose|jump|sl
 /* "shares" alone let in "Rumer Willis shares touching moment with dad Bruce", and "million" alone let in "A million
    satellites?" - both on the first live International pick. A share is a business word when it MOVES, and a
    million when it counts money. */
+/* WHAT MAKES A STORY AMERICAN. A headline has to name the country, its government, its politics or one of its
+   places. Shared by Home (US edition) and America (International). David, 30 Nov 2026: 'Fix the Home section to
+   only pick American stories for the US version' - the night before, Home's American newsrooms offered the
+   Spanish election and North Korean hackers, the reviewer rightly refused both, and Home went out with ONE
+   story. A story ABOUT America that names another country still counts ("Trump urges Putin..."); Home does not
+   refuse foreign names, only stories with nothing American in them. Case matters: "US" is the country, "us" is not. */
+/* college sport reads like news to the sport filter: 'Auburn beats No. 6 Alabama and potentially knocks the Crimson Tide out of the CFP' reached Home on a trial pick (30 Nov) */
+const COLLEGE=/\b(CFP|College Football Playoff|college football|bowl game|Heisman|March Madness|Final Four|NCAA|Crimson Tide|Buckeyes|Longhorns|Seminoles|Sooners|quarterback|touchdowns?|tailback|head coach)\b|\bNo\. \d{1,2} [A-Z]|\b(upsets?|upsetting|knocks? .{0,30} out of)\b/i;
+const USA=new RegExp('\\b(U\\.S\\.|US\\b|USA|United States|Americans?\\b|Washington|White House|Congress\\w*|Senat(e|or|ors)|House (Republicans|Democrats|Speaker)|Capitol|Pentagon|Supreme Court justices?|Trump|Biden|Vance|Harris|Republicans?|Democrats?|GOP|governor|federal (judge|court|government|agency|agencies|workers|prosecutors?)|FBI|CIA|ICE\\b|FDA|CDC|EPA|IRS|FAA|NTSB|DOJ|Justice Department|Medicare|Medicaid|Social Security|Wall Street|Chicago|Los Angeles|L\\.A\\.|San Francisco|Houston|Philadelphia|Boston|Atlanta|Detroit|Miami|Seattle|Phoenix|Denver|Dallas|Minneapolis|New Orleans|Brooklyn|Manhattan|AG-elect|attorney general|state (senate|house|legislature)|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming)\\b');
 const DESK=[
  /* HOME IS HOME. It read the whole News and Politics categories - 110 outlets, most of them not American -
     with the named list merely added on top. On 28 November the US edition's Home section led on a Canadian
@@ -138,7 +147,7 @@ const DESK=[
  /* `count` is read for the COUNTING and never printed from: how widely a story is reported is what ranks it
     and chooses the cover, and that needs every newsroom, not only the ones this desk prints. Dropping the
     categories without it cut the lead from 12 newsrooms to 4 on a live run. */
- {name:'Home',not:newsNot,n:5,home:1,count:['News','Politics'],
+ {name:'Home',find:USA,not:new RegExp(newsNot.source+'|'+COLLEGE.source,'i'),n:5,home:1,count:['News','Politics'],
   outlets:['NPR','PBS NewsHour','NBC News','CBS News','AP News','Axios','The Hill','CNN','Fox News','Semafor','ProPublica','NPR Politics','The Hill Politics','Roll Call','Politico','The Intercept','FiveThirtyEight']},
  /* BBC News and Global News are DOMESTIC feeds - Britain's and Canada's - and filed a body found in a wood, a
     local sentencing and an ice hockey result under World on 28 November. The world feeds stay. */
@@ -256,10 +265,10 @@ const INTL=[
  /* what is happening IN America - so a US newsroom's report on Taiwan or Gaza is not it. The words are the
     country's own: its government, its states, its courts, its money. */
  {name:'America',n:3,outlets:AMERICAN,
-  find:/\b(U\.S\.|US\b|United States|American?s?\b|Washington|White House|Congress|Senate|Capitol|Pentagon|Trump|Biden|Vance|Republicans?|Democrats?|GOP|governor|federal (judge|court|government|agency|workers)|FBI|CIA|ICE\b|Medicare|Medicaid|Wall Street|New York|California|Texas|Florida|Chicago|Los Angeles|AG-elect|attorney general|state (senate|house|legislature))\b/,
+  find:USA,
   /* "Canada's Supreme Court..." matched on the words Supreme Court, and a Los Angeles high-school final ran as
      American news. Another country named in the headline, or a school result, is not America. */
-  not:new RegExp(newsNot.source+'|\\b(Canada|Canadian|Quebec|Mexico|Britain|UK|China|Russia|Israel|Gaza|Ukraine|Taiwan|India|Europe\\w*|Costa Rica|Afghan\\w*|French|Germany?)\\b|\\b(Division (I|II|III|IV|V)|City Section|high school|prep (football|basketball))\\b','i')},
+  not:new RegExp(newsNot.source+'|'+COLLEGE.source+'|\\b(Canada|Canadian|Quebec|Mexico|Britain|UK|China|Russia|Israel|Gaza|Ukraine|Taiwan|India|Europe\\w*|Costa Rica|Afghan\\w*|French|Germany?)\\b|\\b(Division (I|II|III|IV|V)|City Section|high school|prep (football|basketball))\\b','i')},
  {name:'Business',find:MONEY,not:newsNot,n:3,
   outlets:['The Guardian Business','BBC Business','Reuters','The Economist','Cityam','Bworldonline','Thehindubusinessline','Businesstoday','Forbesindia','CNBC','Fortune','Flightglobal']},
  ...DESK.filter(d=>!['Home','World','Business'].includes(d.name))];
