@@ -1,17 +1,25 @@
 /* World Edition, pass 4d: the illustration, for the pages that are allowed one.
  *
- * David said yes to this on 2026-11-27, under a rule with a hard line down the middle of it. A machine-made
- * picture beside a news story is a picture of something that did not happen as shown, and a caption does not
- * undo that, because people remember pictures and forget captions. So:
+ * David said yes to this on 2026-11-27 under a rule with a hard line down the middle of it - drawings on
+ * Explainer, Long read, Review, From the archive and Back page only, never on a news page, because a
+ * machine-made picture beside a news story is a picture of something that did not happen as shown and a
+ * caption does not undo that: people remember pictures and forget captions.
  *
- *   NEVER   Home, Around the world, World, Business, Science & Health, Tech, Sport, Food, Obituary.
- *           Real events and real people. A photograph, or type.
- *   ALLOWED Explainer, Long read, Review, From the archive, Back page.
- *           An argument, an opinion, history held at a distance - where a magazine has always commissioned a
- *           drawing, and nobody has ever taken one for evidence.
+ * ON 30 NOVEMBER 2026 HE TOOK THAT LINE OUT: 'any section with no picture including news is fine to get a
+ * drawing'. He had just been shown two bare pages carrying nothing but an abstract mark. So a bare page is
+ * now judged the worse of the two, and `NEVER` below is empty.
  *
- * The rule is held in two places on purpose: here, so nothing is drawn for a page that may not have one, and
- * again in the app (`WE_ART_OK`), so a bad edition file cannot put a drawing on the obituary either.
+ * EVERYTHING THE OLD RULE RESTED ON NOW RESTS ON THESE, so do not quietly weaken one of them:
+ *   - a drawing is made ONLY where there is no photograph, and a photograph always wins;
+ *   - the brief may never name the literal event, a person, a face, a body part, a crowd or an animal;
+ *   - nothing living and no lettering may appear in the picture;
+ *   - EVERY drawing is looked at by eye before it prints, and rejecting all of them is a correct outcome;
+ *   - the page labels it "Illustration made by a machine" - David's wording, 2026-11-27.
+ * The Obituary is the page where this is thinnest: a drawn object beside a named person who has just died.
+ * It is allowed because he said every section, but it is the first one to look hard at.
+ *
+ * The gate is held in two places on purpose: here, and again in the app (`WE_ART_NO`), so a bad edition file
+ * cannot put a drawing on a page this repo has decided against.
  *
  * THE STYLE IS LOCKED, because a model left to itself makes the glossy rendered thing everyone recognises on
  * sight, and that would be worse than a bare page. Flat, two or three colours from the edition's own palette,
@@ -35,7 +43,15 @@ const ART=path.resolve(__dirname,'../../docs/app/we-art');
 const ACCOUNT=process.env.CF_ACCOUNT||'cbc8ef24792cbf676d3717119cf1abb6';
 const MODEL='@cf/black-forest-labs/flux-1-schnell';
 
-const ALLOWED=new Set(['Explainer','Long read','Review','From the archive','Back page']);
+/* WHICH PAGES MAY CARRY A DRAWING - WIDENED BY DAVID, 30 Nov 2026: 'any section with no picture including
+   news is fine to get a drawing'. It was Explainer, Long read, Review, From the archive and Back page only,
+   on the 27 Nov rule that a machine-made picture beside a real event is a picture of something that did not
+   happen. He has taken that call; a bare page is now the worse of the two. WHAT STILL HOLDS, and what the
+   27 Nov rule now rests on entirely: a drawing is only ever made when there is NO photograph, the brief may
+   never name the literal event or any person, nothing living or lettered may be in it, every one is looked
+   at by eye before it prints, and the page labels it 'Illustration made by a machine'. To narrow it again,
+   name sections here. */
+const NEVER=new Set([]);
 
 /* The style, word for word on every prompt. The negative half matters more than the positive half. */
 /* The style, word for word on every prompt. Tested 27 Nov: the model obeys the SHAPE instructions well and
@@ -164,7 +180,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
  const f=JSON.parse(fs.readFileSync(EDITION,'utf8'));
  const jobs=[];
  for(const e of f.editions||[])for(const s of e.sections||[])for(const st of s.stories||[]){
-  if(!ALLOWED.has(s.name))continue;
+  if(NEVER.has(s.name))continue;
   if(st.photo&&st.photo.url)continue;/* a real photograph always wins */
   if(st.art&&st.art.url&&!REDRAW)continue;/* a drawing already passed an eye: do not spend it again */
   jobs.push({e:e.id,section:s.name,st});

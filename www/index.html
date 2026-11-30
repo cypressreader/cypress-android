@@ -17044,11 +17044,13 @@ const WE_CLEAR=['logo','text','child','body','grief','mugshot'];
    purpose: a machine-made picture beside a real event reads as evidence, so a bad edition file must not be able
    to put one on the Obituary or on any news page. An argument, an opinion and history held at a distance are
    where a magazine has always commissioned a drawing. */
-const WE_ART_OK=new Set(['Explainer','Long read','Review','From the archive','Back page']);
+/* widened with draw.js on 30 Nov 2026 (David: 'any section with no picture including news is fine to get a
+   drawing'). Held here too so a bad edition file still cannot put a drawing on a page that is named here. */
+const WE_ART_NO=new Set([]);
 /* the drawing is published beside the edition file, so its address is read against the edition's own */
 /* kept as a plain pass-through: an issue's addresses are absolute before anything draws them */
 function weArtUrl(u){return String(u||'')}
-function weArtPass(p,sec){const u=p&&weArtUrl(p.url);return !!(u&&/^https:\/\//.test(u)&&WE_ART_OK.has(sec)&&!WE.lite&&Math.max(+p.w||0,+p.h||0)>=WE_SM)}
+function weArtPass(p,sec){const u=p&&weArtUrl(p.url);return !!(u&&/^https:\/\//.test(u)&&!WE_ART_NO.has(sec)&&!WE.lite&&Math.max(+p.w||0,+p.h||0)>=WE_SM)}
 function weEd(d){const E=d.editions;let e=E.find(x=>x.id===S.weEd);if(e)return e;let r='';for(const l of navigator.languages||[navigator.language]){try{r=new Intl.Locale(l).region||''}catch(_){}if(r)break}return E.find(x=>(x.regions||[]).includes(r))||E.find(x=>x.fallback)||E[0]}
 /* the photo checklist: everything the app can check is checked here; what only a person or the pipeline can see (a logo, baked-in text, a child, a body, grief in close-up, a mugshot) must each be marked clear in the file, and a missing mark fails */
 const WE_BIG=1600,WE_SM=600;/* a cover is printed full-bleed and needs the big file; a picture set at story size does not (MJ's picks, issue 42) */
