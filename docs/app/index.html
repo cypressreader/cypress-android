@@ -15269,8 +15269,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.11.30e';const APP_LABEL='1.439';
-const CHANGES=["A story in the magazine can now carry its own pictures, not just the one at the top, on the three pages where the pictures are the story: the Long read, In pictures and the Back page. Every one of them is still looked at by a person before it is printed.","A story that is mostly pictures, like a photo gallery, now says so and points you to the publisher. It used to say it had failed to load and ask you to try again, which could never have worked.","The line counting how many outlets carried a story has been taken off the page. The count still decides what leads the magazine and what goes on the cover; it is simply no longer printed."];
+const APP_VERSION='2026.11.30f';const APP_LABEL='1.440';
+const CHANGES=["When a publisher refuses to hand a story over, the magazine now says so plainly instead of telling you to try again soon. Trying again was never going to work, and the story can still be read on the publisher's own site. A story that will not open because you are offline now says that instead."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
