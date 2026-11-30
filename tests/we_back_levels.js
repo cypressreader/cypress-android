@@ -12,7 +12,15 @@ const { openApp } = require('../scripts/edition/app');
       await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.sel = 'we'; render() });
       await p.waitForSelector('.we-sc .we-pg', { timeout: 30000 }); await p.waitForTimeout(2500);
       await p.evaluate(() => { const B = Array.from({ length: 10 }, (_, i) => '<p>Paragraph ' + (i + 1) + ' of the story runs on at an ordinary length so that the page fills the way a real story fills it.</p>').join(''); for (const a of WE.cur) acPut(a.link, B) });
-      const where = () => p.evaluate(() => { const sc = document.querySelector('.we-sc'), c = sc && sc.children[WE.pg | 0]; return { sel: S.sel, open: WE.sp != null, page: c ? c.getAttribute('aria-label') : '' } });
+      /* Back is history.back(), and the last one leaves the magazine. Reading the page in the same breath
+         races that navigation: the guard failed once in CI (run 695) with "Execution context was destroyed,
+         most likely because of a navigation" while passing every time locally. That is the harness losing its
+         footing, not the app misbehaving, so it is given its footing back rather than the assertion weakened -
+         only a destroyed context is retried, and only while the page settles. */
+      const look = () => p.evaluate(() => { const sc = document.querySelector('.we-sc'), c = sc && sc.children[WE.pg | 0]; return { sel: S.sel, open: WE.sp != null, page: c ? c.getAttribute('aria-label') : '' } });
+      const where = async () => { for (let i = 0; ; i++) { try { return await look() } catch (e) {
+        if (i >= 3 || !/Execution context was destroyed|Target closed|Cannot find context/.test(e && e.message || '')) throw e;
+        await p.waitForTimeout(500) } } };
       const sec = await p.evaluate(() => { const sc = document.querySelector('.we-sc'), i = [...sc.children].findIndex(x => x.classList.contains('we-op') && x.querySelector('a[data-we]') && !x.classList.contains('we-toc')); WE.go(i, 1); return sc.children[i].getAttribute('aria-label') });
       await p.waitForTimeout(800); await p.click('.we-sc>.we-pg.we-cur a[data-we]'); await p.waitForTimeout(2000);
       const s0 = await where(); if (!s0.open) { bad(w.name + ': the story did not open'); await app.close(); continue }
