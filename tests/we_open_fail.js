@@ -16,7 +16,7 @@ const { openApp } = require('../scripts/edition/app');
     try {
       await p.waitForTimeout(1200); await p.click('text=Get started', { timeout: 1500 }).catch(() => {});
       /* every story download fails the way a dead connection fails it */
-      await p.evaluate(() => { const real = getFull; window.__bad = 1; getFull = function () { if (window.__bad) return new Promise((_, rej) => setTimeout(() => rej(new Error('Could not fetch (timed out)')), 300)); return real.apply(this, arguments) } });
+      await p.evaluate(() => { const real = getFull; window.__bad = 1; getFull = function () { if (window.__bad === 2) return new Promise(res => setTimeout(() => res(null), 300)); if (window.__bad) return new Promise((_, rej) => setTimeout(() => rej(new Error('Could not fetch (timed out)')), 300)); return real.apply(this, arguments) } });
       await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.sel = 'we'; render() });
       await p.waitForSelector('.we-sc .we-pg', { timeout: 30000 }); await p.waitForTimeout(2500);
       const st = () => p.evaluate(() => ({ lead: (document.querySelector('.we-cv .we-h') || {}).textContent, open: WE.sp != null, said: [...document.querySelectorAll('.we-sp p')].some(x => /did not load/i.test(x.textContent)), n: document.querySelectorAll('.we-sc a[data-we]').length, gone: (WE.gone && WE.gone.size) || 0 }));
@@ -27,6 +27,15 @@ const { openApp } = require('../scripts/edition/app');
       await p.evaluate(() => weRdClose()); await p.waitForTimeout(900);
       const c = await st();
       if (c.lead !== a.lead) bad(w.name + ': the cover story changed from "' + String(a.lead).slice(0, 30) + '" to "' + String(c.lead).slice(0, 30) + '"'); else if (c.gone) bad(w.name + ': ' + c.gone + ' story was removed from the issue'); else ok(w.name + ': the cover and the issue are as they were');
+      /* build 695, David's diagnostics: 'nothing came back' in 542 ms and 14x TypeError: Failed to fetch.
+         getFull RESOLVES with nothing - it does not reject - and the reader must be told retrying will not help. */
+      await p.evaluate(() => { window.__bad = 2 }); await p.click('.we-cv .we-h a'); await p.waitForTimeout(2000);
+      const r = await p.evaluate(() => ({ open: WE.sp != null, gone: (WE.gone && WE.gone.size) || 0, said: [...document.querySelectorAll('.we-sp p')].map(x => x.textContent).join(' ') }));
+      if (!r.open) bad(w.name + ': the refused story was closed under the reader');
+      else if (!/would not send the story/i.test(r.said)) bad(w.name + ': a refused story still says "' + r.said.slice(0, 60) + '"');
+      else if (r.gone) bad(w.name + ': the refused story was removed from the issue');
+      else ok(w.name + ': a story the publisher refuses says so, and stays in the issue');
+      await p.evaluate(() => weRdClose()); await p.waitForTimeout(900);
       await p.evaluate(() => { window.__bad = 0 }); await p.click('.we-cv .we-h a'); await p.waitForTimeout(6000);
       const d = await st();
       if (!d.open || d.said) bad(w.name + ': opening it again with the connection back did not load it'); else ok(w.name + ': opening it again loads it');

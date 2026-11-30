@@ -17393,7 +17393,9 @@ function weRead(i,from){WE.at=from>=0?from+1:null;
   /* the note after 7 s says the wait is long; it must not throw the story away. Trying every route can take
      longer than that on a phone, and the answer that finally lands is still the story the reader asked for. */
   const late=setTimeout(()=>{if(WE.rd!==a.link||acHas(a.link))return;(WE.slow=WE.slow||new Set()).add(a.link);weSay()},7000);
-  getFull(a.link,false).then(n=>{clearTimeout(late);weAuthor(a,n);const d=document.createElement('div');d.append(dropTitle(n.cloneNode(true),a.title)),st=acStoreOk(n,a);
+  getFull(a.link,false).then(n=>{clearTimeout(late);
+   if(!n){weFail(a,S.offline||!navigator.onLine?'offline':'refused');return}
+   weAuthor(a,n);const d=document.createElement('div');d.append(dropTitle(n.cloneNode(true),a.title)),st=acStoreOk(n,a);
    if(st){acPut(a.link,d.innerHTML,1);rtSet(a.link,d);saveSoon();if(WE.slow)WE.slow.delete(a.link);weSay()}
    if(WE.rd===a.link){if(st)weFill(a,d.innerHTML);
     else{/* it arrived; it is just not prose. Tell the reader which of those two happened. */
@@ -17425,12 +17427,18 @@ function weDrop(a){(WE.gone=WE.gone||new Set()).add(a.link);weRdClose();render()
    stays, the story stays in the issue, and opening it again tries again. */
 /* A STORY MADE OF PICTURES IS NOT A STORY THAT FAILED (David, 30 Nov 2026: "I've seen this once or twice and
    ive been in the magazine for over 30 seconds long enough for it to load"). He was right that waiting could
-   not help: nothing had timed out. The fetch had SUCCEEDED, and the page was a Guardian photo gallery -
-   captions and almost no prose - which falls under the 600 characters acStoreOk asks for before it will call
-   a story readable. So the magazine told him to try again at something retrying cannot fix. A page that is
-   mostly pictures now says so and sends him where the pictures are. */
+   not help, but the first reading of why was WRONG and is corrected here. The guess was that the fetch had
+   succeeded and the gallery had simply fallen under the 600 characters acStoreOk wants. His diagnostics from
+   build 695 said otherwise: 'Australia's best photos (go 2, 542 ms): nothing came back' and 'refusal reasons
+   14x TypeError: Failed to fetch - direct'. 542 ms is a refusal, not a slow page. getFull resolves null, so
+   the thin-page branch below can never be reached for it; weRead threw on the null and landed in .catch(),
+   which is why 'Try again soon' kept showing. THE LESSON: read the log the device gives before believing a
+   branch ran. Three endings now, and each says what actually happened: a publisher that will not hand the
+   page over, a phone with no connection, and a page that really is mostly pictures. */
 function weFail(a,why){if(WE.rd!==a.link)return;
  const msg=why==='pictures'?'This one is mostly pictures, and they are best seen where they were published.'
+  :why==='refused'?'This publisher would not send the story. It is on their own site.'
+  :why==='offline'?'This one needs a connection, and will open once you are back online.'
   :'This story did not load. Try again soon.';
  weFill(a,'<p class="we-rl">'+msg+'</p>',1)}
 function weFill(a,html,wait){
