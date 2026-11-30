@@ -129,7 +129,7 @@ async function drawTwice(prompt){
    on the day, and the result reads as a real two-colour print rather than a flat render.
    Done on the canvas of the browser the pipeline already runs, so there is no new dependency and nothing
    extra has to exist on the machine that runs the scheduled build. */
-const PAPER=[243,239,230],INK=[22,38,63],RED=[168,55,42];
+const PAPER=[243,236,220],INK=[18,53,36],RED=[201,162,74];/* the CyPress colors since 30 Nov 2026: cream, evergreen, brass (they were cream, navy and red) */
 async function housePalette(tab,bytes){
  const mime=(bytes[0]===0xFF&&bytes[1]===0xD8)?'image/jpeg':'image/png';
  const out=await tab.evaluate(async ([d,m,P,I,R])=>await new Promise(res=>{

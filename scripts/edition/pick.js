@@ -605,7 +605,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
      read like the rest; compose.js prints one only into a place a first choice left empty, and edit.js
      only into a place a refusal opened. LAST PASS, so no stand-by ever takes a story or an outlet's turn
      from any desk's own choice, and every gate still applies - the two-per-outlet promise included. */
-  for(const d of E.desk)await more(d,2,{spare:1});
+  for(const d of E.desk)await more(d,d.n>=5?3:2,{spare:1});/* the big news desks keep three: they are refused most often (Home went out with one story on 29 Nov) */
   /* printed in the order they are written, whatever order they chose in */
   for(const d of E.desk)sections.push({name:d.name,places:d.n,...(d.slow?{slow:1}:{}),stories:got.get(d.name)||[]});
   editions.push({id:E.id,name:E.name,regions:E.regions,fallback:!!E.fallback,sections});

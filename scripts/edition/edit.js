@@ -44,7 +44,7 @@ const WRITE=process.argv.includes('--write'),GIVEN=arg('--edition');
 const ROOT=path.resolve(__dirname,'../../www');
 const EDITION=GIVEN||path.join(ROOT,'world-edition.json');
 const DOCS=path.resolve(__dirname,'../../docs/app/world-edition.json');
-const MIN=10;
+const MIN=10,TOPUP=30;
 
 /* every story in the file once, however many editions and pages carry it */
 function lay(f,got){
@@ -92,7 +92,16 @@ function applyVerdicts(f,cards,vs){
   for(const s of e.sections||[]){const want=(s.stories||[]).length;s.stories=(s.stories||[]).filter(st=>!gone(e,st));
    /* a place a refusal opened goes to a stand-by that was read and kept; the stand-bys nobody needed are not printed */
    for(const st of s.spare||[]){if(s.stories.length>=want)break;if(!gone(e,st)&&!s.stories.some(x=>x.l===st.l)){s.stories.push(st);out.promoted=(out.promoted||0)+1}}
-   delete s.spare;for(const st of s.stories)if(nodek.has(st.l))delete st.dek}
+   s.left=(s.spare||[]).filter(st=>!gone(e,st)&&!s.stories.some(x=>x.l===st.l));delete s.spare;for(const st of s.stories)if(nodek.has(st.l))delete st.dek}
+  /* A THIN ISSUE TAKES MORE FROM THE SECTIONS THAT HAVE IT (David, 30 Nov 2026: 'Shouldn't we have fall back sites
+     or sections we can use if that happens?'). After every place a refusal opened has been filled, an edition
+     still under TOPUP stories takes the stand-bys the editor read and KEPT but no place needed - one at a time,
+     round the sections in order, at most two extra to any one section. Every one of them was read and passed;
+     nothing unread is ever printed to make up a number. */
+  {let n=(e.sections||[]).reduce((a,s)=>a+s.stories.length,0),extra=new Map(),moved=true;
+   while(n<TOPUP&&moved){moved=false;for(const s of e.sections||[]){if(n>=TOPUP)break;const k=extra.get(s)||0;if(k>=2||!(s.left||[]).length||!s.stories.length)continue;
+    const st=s.left.shift();if(nodek.has(st.l))delete st.dek;s.stories.push(st);extra.set(s,k+1);n++;moved=true;out.topped=(out.topped||0)+1}}
+   for(const s of e.sections||[])delete s.left}
   /* the cover names a story by position; cover.js runs after this and chooses again, but never leave it dangling */
   const c=e.cover;if(c&&Array.isArray(c.lead)){const s=(e.sections||[])[c.lead[0]];if(!s||!(s.stories||[])[c.lead[1]]){const si=(e.sections||[]).findIndex(x=>(x.stories||[]).length);c.lead=[Math.max(0,si),0];c.photo=null;delete c.frame}}}
  return{...out,counts}}
@@ -118,7 +127,7 @@ if(process.argv.includes('--selfcheck')){
  {const f=mk();f.editions[0].sections[1].spare=[{t:'Food stand-by A',o:'Other',l:'https://x/sa'},{t:'Food stand-by B',o:'Other',l:'https://x/sb'},{t:'Food stand-by C',o:'Other',l:'https://x/sc'}];
   const c=lay(f,got),all=Object.fromEntries(c.map(x=>[x.no,{keep:true}])),no=l=>c.find(x=>x.link===l).no;all[no('https://x/f2')]={keep:false,rule:'2.2',why:'a column'};all[no('https://x/sa')]={keep:false,rule:'2.1',why:'not a story'};
   const r=applyVerdicts(f,c,all),fd=f.editions[0].sections[1];
-  t('a stand-by is read, and one that was kept takes a refused story\u2019s place - no more than that',!r.err&&c.length===17&&fd.stories.length===6&&fd.stories[5].l==='https://x/sb'&&!('spare' in fd)&&r.promoted===1&&f.editions[0].sections[0].stories.length===8)}
+  t('a kept stand-by takes a refused story\u2019s place, and an issue under 30 then takes the other kept one; a refused stand-by never',!r.err&&c.length===17&&fd.stories.length===7&&fd.stories[5].l==='https://x/sb'&&fd.stories[6].l==='https://x/sc'&&!('spare' in fd)&&!('left' in fd)&&r.promoted===1&&r.topped===1&&f.editions[0].sections[0].stories.length===8)}
  console.log(bad?bad+' case(s) wrong':'every case behaved');process.exit(bad?1:0)}
 
 const f=JSON.parse(fs.readFileSync(EDITION,'utf8'));
@@ -159,6 +168,7 @@ for(const x of r.partial||[])console.log('  -/  #'+x.no+' ['+x.rule+'] taken out
 for(const x of r.dekless||[])console.log('  ~~  #'+x.no+' summary dropped: '+String(x.title).slice(0,50)+(x.why?'  -  '+x.why:''));
 if(r.err){console.error('\n'+r.err);process.exit(2)}
 console.log('\nread '+sh.cards.length+', kept '+r.kept+', refused '+r.refused.length+(Object.keys(r.byRule).length?' ('+Object.entries(r.byRule).map(([k,n])=>n+' under '+k).join(', ')+')':'')+', summaries dropped '+r.dekless.length);
+if(r.topped)console.log('  '+r.topped+' more kept stand-by stor'+(r.topped===1?'y':'ies')+' added to editions under '+TOPUP+' stories');
 if(r.promoted)console.log('  '+r.promoted+' stand-by stor'+(r.promoted===1?'y':'ies')+' took a refused story\u2019s place');
 for(const c of r.counts)console.log('  '+c.name+': '+c.left+' stories'+(r.promoted?' before the stand-bys':''));
 if(WRITE){f.rev=new Date().toISOString();
