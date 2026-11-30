@@ -605,7 +605,12 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
      read like the rest; compose.js prints one only into a place a first choice left empty, and edit.js
      only into a place a refusal opened. LAST PASS, so no stand-by ever takes a story or an outlet's turn
      from any desk's own choice, and every gate still applies - the two-per-outlet promise included. */
-  for(const d of E.desk)await more(d,d.n>=5?3:2,{spare:1});/* the big news desks keep three: they are refused most often (Home went out with one story on 29 Nov) */
+  /* RESERVES DEEP ENOUGH TO SURVIVE THE READING (30 Nov 2026). A stand-by is cheap - it is only read, and an
+     unused one is never printed - while a desk that runs dry costs a half-empty page. The 30 Nov issue was
+     refused 37 stories out of 68 and four sections went out empty, so a desk needs enough reserve to lose
+     half its offer and still fill. One per place on the big desks, two elsewhere, which took Home from 8
+     candidates to 10 and Review from 3 to 3 (it has only what the feeds carry). */
+  for(const d of E.desk)await more(d,d.n>=5?d.n:Math.max(2,d.n+1),{spare:1});
   /* printed in the order they are written, whatever order they chose in */
   for(const d of E.desk)sections.push({name:d.name,places:d.n,...(d.slow?{slow:1}:{}),stories:got.get(d.name)||[]});
   editions.push({id:E.id,name:E.name,regions:E.regions,fallback:!!E.fallback,sections});

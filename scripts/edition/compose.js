@@ -80,12 +80,19 @@ if(prev)for(const e of prev.editions||[])for(const sc of e.sections||[])for(cons
 /* Build one edition's sections from what survived. Both editions draw on the same gathered stories, so this
    runs once per edition and the pictures and the drop list apply to both. */
 let kept=[];
+const tally=[];
 function build(src){
  const sections=[];
  for(const s of src){
   /* a stand-by (pick.js) fills a place one of the desk's own choices left empty; the rest wait in `spare`
      for the editor's refusals (edit.js). The app reads `stories` and nothing else. */
-  const stories=[],spare=[],want=(s.stories||[]).filter(x=>!x.spare).length;
+  /* WHAT THE DESK ASKED FOR, NOT WHAT SURVIVED (30 Nov 2026). This read the number of first choices that
+     made it through the gate, so a desk whose choices were thinned by the gate could never be filled back up:
+     its stand-bys were gathered, were sitting right here, and were shelved into `spare` unread. On the 30 Nov
+     issue the picking found 8 Home candidates for 5 places and Home printed 2. `places` has been carried from
+     pick.js all along; nothing was reading it. */
+  const asked=+s.places||0, survived=(s.stories||[]).filter(x=>!x.spare).length;
+  const stories=[],spare=[],want=asked||survived;
   for(const st of s.stories||[]){
    const r=read.get(st.l);if(!r)continue;            /* pass 1 dropped it: not read, too short, or gated */
    if(MINW[s.name]&&(r.words||0)<MINW[s.name])continue; /* too short for the page it was offered */
@@ -150,7 +157,10 @@ function build(src){
      decides the rest. This is how magazines have always chosen what opens a section. */
   const li=stories.findIndex(x=>x.photo);
   if(li>0)stories.unshift(stories.splice(li,1)[0]);
-  sections.push(spare.length?{name:s.name,stories,spare}:{name:s.name,stories});
+  /* `places` travels on so edit.js can fill a refused story's place from the desk's size too, not from
+     whatever this pass happened to print. The app reads `stories` and ignores the rest. */
+  sections.push(Object.assign({name:s.name},asked?{places:asked}:{},{stories},spare.length?{spare}:{}));
+  tally.push({name:s.name,asked:asked||survived,offered:(s.stories||[]).length,printed:stories.length,held:spare.length});
  }
  return sections;
 }
@@ -274,6 +284,15 @@ console.log('EDITION '+DATE+'  No. '+issue+'  '+(cand.sampled||0)+' outlets read
 for(const s of sections)console.log('  '+s.name.padEnd(18)+s.stories.length+(s.stories.length?'  '+s.stories.map(x=>x.o).join(', '):''));
 for(const e of built.slice(1))console.log('  + '+e.name+': '+e.count+' stories');
 console.log('\n'+total+' stories printed, '+((got.dropped||[]).length)+' dropped at the gate.');
+/* THE FUNNEL, PER DESK. Printed against what the desk asked for, so a desk that cannot fill itself is visible
+   in the run that made it rather than three days later in a screenshot of a half-empty page. */
+if(tally.length){
+ const short=tally.filter(t=>t.printed<t.asked);
+ console.log('\ndesk'.padEnd(21)+'asked  offered  printed  held back');
+ for(const t of tally)console.log('  '+t.name.padEnd(18)+String(t.asked).padEnd(7)+String(t.offered).padEnd(9)+String(t.printed).padEnd(9)+t.held);
+ console.log(short.length?'\n'+short.length+' desk'+(short.length===1?'':'s')+' could not be filled: '+short.map(t=>t.name+' '+t.printed+'/'+t.asked).join(', ')
+   :'\nevery desk filled.');
+}
 if(leadStory)console.log('cover: '+leadStory.t.slice(0,70)+'  ('+(leadStory.n||1)+' newsrooms, '+leadStory.o+')'
   +(built[0]&&built[0].followedPicture?'  [chosen over a story with the same count because it has a cover photograph]':''));
 {const c=file.editions[0].cover;

@@ -92,7 +92,10 @@ function applyVerdicts(f,cards,vs){
  const thin=counts.filter(c=>c.left<MIN);
  if(thin.length)return{...out,err:'these verdicts would leave '+thin.map(c=>c.name+' with '+c.left+' stories').join(' and ')+' (the minimum is '+MIN+'). Nothing written: re-read STYLEBOOK.md section 2.4, "these are not reasons to refuse".',counts};
  for(const e of f.editions||[]){
-  for(const s of e.sections||[]){const want=(s.stories||[]).length;s.stories=(s.stories||[]).filter(st=>!gone(e,st));
+  /* THE DESK'S SIZE, NOT THE COUNT THIS ISSUE HAPPENED TO CARRY (30 Nov 2026). `want` was the number of
+     stories already in the section, so a refusal could only ever be made back up to the thin number the
+     section arrived with - never to the places the desk asked for. compose.js now carries `places`. */
+  for(const s of e.sections||[]){const want=+s.places||(s.stories||[]).length;s.stories=(s.stories||[]).filter(st=>!gone(e,st));
    /* a place a refusal opened goes to a stand-by that was read and kept; the stand-bys nobody needed are not printed */
    for(const st of s.spare||[]){if(s.stories.length>=want)break;if(!gone(e,st)&&!s.stories.some(x=>x.l===st.l)){s.stories.push(st);out.promoted=(out.promoted||0)+1}}
    s.left=(s.spare||[]).filter(st=>!gone(e,st)&&!s.stories.some(x=>x.l===st.l));delete s.spare;for(const st of s.stories)if(nodek.has(st.l))delete st.dek}
@@ -127,6 +130,21 @@ if(process.argv.includes('--selfcheck')){
   applyVerdicts(f,c,all);t('the cover never points at a removed story',!!f.editions[0].sections[f.editions[0].cover.lead[0]].stories[f.editions[0].cover.lead[1]])}
  {const f=mk();f.editions.push(JSON.parse(JSON.stringify(f.editions[0])));f.editions[1].name='INT';const c=lay(f,got),all=Object.fromEntries(c.map(x=>[x.no,{keep:true}]));all[1]={keep:true,except:['US']};
   applyVerdicts(f,c,all);t('a story can be kept in one edition and taken out of the other',f.editions[0].sections[0].stories.length===7&&f.editions[1].sections[0].stories.length===8)}
+ /* THE HALF-EMPTY MAGAZINE (30 Nov 2026). A desk thinned before it got here could never be filled back up:
+    `want` was the count the section arrived with, so its stand-bys stayed shelved however many there were.
+    The picking had found 8 Home candidates for 5 places and Home printed 2. Guard the rule, not that page. */
+ {const f=mk(),sec=f.editions[0].sections[1];
+  sec.places=5;sec.stories=sec.stories.slice(0,2);
+  sec.spare=[{t:'Stand-by A',o:'Other',l:'https://x/qa'},{t:'Stand-by B',o:'Other',l:'https://x/qb'},{t:'Stand-by C',o:'Other',l:'https://x/qc'}];
+  const c=lay(f,got),all=Object.fromEntries(c.map(x=>[x.no,{keep:true}]));
+  applyVerdicts(f,c,all);
+  t('a desk that arrives thin is filled back up to the places it asked for',f.editions[0].sections[1].stories.length===5)}
+ {const f=mk(),sec=f.editions[0].sections[1];
+  sec.places=5;sec.stories=sec.stories.slice(0,2);
+  sec.spare=[{t:'Only stand-by',o:'Other',l:'https://x/qz'}];
+  const c=lay(f,got),all=Object.fromEntries(c.map(x=>[x.no,{keep:true}]));
+  applyVerdicts(f,c,all);
+  t('a desk with too few stand-bys takes what there is and no filler',f.editions[0].sections[1].stories.length===3)}
  {const f=mk();f.editions[0].sections[1].spare=[{t:'Food stand-by A',o:'Other',l:'https://x/sa'},{t:'Food stand-by B',o:'Other',l:'https://x/sb'},{t:'Food stand-by C',o:'Other',l:'https://x/sc'}];
   const c=lay(f,got),all=Object.fromEntries(c.map(x=>[x.no,{keep:true}])),no=l=>c.find(x=>x.link===l).no;all[no('https://x/f2')]={keep:false,rule:'2.2',why:'a column'};all[no('https://x/sa')]={keep:false,rule:'2.1',why:'not a story'};
   const r=applyVerdicts(f,c,all),fd=f.editions[0].sections[1];
