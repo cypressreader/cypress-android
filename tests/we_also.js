@@ -106,6 +106,10 @@ const WIDTHS = [{ name: 'phone', width: 412, height: 915 }, { name: 'fold', widt
         if (row.num !== s.idx + 1) { wrong++; bad(w.name + ': contents prints page ' + row.num + ' for ' + s.name + ', which is page ' + (s.idx + 1)) }
       });
       if (!wrong && r.rows.length) ok(w.name + ': all ' + r.rows.length + ' contents numbers match the page they point to');
+      /* David's recording, 30 Nov: section numbers ran 1-6, 10, 12, 17 because they counted empty sections; and three number banners in a row */
+      const num = await p.evaluate(() => { const ops = [...document.querySelectorAll('.we-sc>.we-pg.we-op:not(.we-ps2)')].filter(x => /^we-s\d+$/.test(x.id)); const ns = ops.map(x => +((x.querySelector('.we-hd i') || {}).textContent || 0)); const kinds = ops.map(x => { const t = x.querySelector('.we-tp'); return t ? (t.className.match(/we-tp-(\w)/) || [])[1] || '' : '' }); return { ns, twice: kinds.some((k, i) => k && k === kinds[i - 1]) } });
+      if (num.ns.some((n, i) => n !== i + 1)) bad(w.name + ': section numbers do not run 1, 2, 3...: ' + num.ns.join(',')); else ok(w.name + ': section numbers run 1 to ' + num.ns.length);
+      if (num.twice) bad(w.name + ': two sections in a row open on the same kind of banner'); else ok(w.name + ': no banner repeats on the next section');
       /* no section page prints part of its story (David, 2026-11-29: 'At first I thought it was a summary') */
       const pour = await p.evaluate(async () => { for (const a of WE.cur) { acPut(a.link, Array.from({ length: 6 }, (_, i) => '<p>Paragraph ' + (i + 1) + ' of the story runs on at an ordinary length so that a page would fill with it.</p>').join('')); wePQ(a) } await new Promise(r => setTimeout(r, 600)); return [...document.querySelectorAll('.we-sc>.we-pg:not(.we-sp)')].filter(x => /Paragraph \d of the story/.test(x.textContent)).length });
       /* David's two pictures, 29 Nov: a line down the middle of a picture spread; a machine-written note laid over a full-page photograph */
