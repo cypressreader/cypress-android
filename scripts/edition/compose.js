@@ -80,8 +80,6 @@ if(prev)for(const e of prev.editions||[])for(const sc of e.sections||[])for(cons
 /* Build one edition's sections from what survived. Both editions draw on the same gathered stories, so this
    runs once per edition and the pictures and the drop list apply to both. */
 let kept=[];
-/* the pages where pictures are the story, matching WE_INL_OK in the app */
-const INL_OK=new Set(['Long read','In pictures','Back page']),INL_MAX=6,INL_MIN=600;
 const tally=[];
 function build(src){
  const sections=[];
@@ -149,32 +147,6 @@ function build(src){
        is taken back to its last full sentence inside 200 characters; with no sentence end, there is no line. */
     if(d.length>150){const m=d.slice(0,200).match(/^[\s\S]*[.!?\u2026]["\u201d\u2019)]?(?=\s|$)/);d=m&&m[0].length>=25&&!/\b(U\.S|U\.K|Mr|Mrs|Ms|Dr|St|vs)\.$/.test(m[0])?m[0].trim():''}
     if(d&&dekFits(o.t,d,r&&r.text))o.dek=d;
-   }
-   /* THE PICTURES INSIDE A STORY, WHICH WERE GATHERED AND THEN DROPPED ON THE FLOOR (David, 30 Nov 2026:
-      "the magazine doesn't show more than one image when reading the story... Why don't those ever cross
-      over?"). gather.js has collected every picture in an article all along - where it sits in the text, its
-      size, its alt text - and nothing here ever read them, so `inline` was only ever carried forward from an
-      older issue and in practice was always empty. The app's side was built and working the whole time.
-      ONLY the pages where the pictures ARE the story (the app agrees, in WE_INL_OK), at most six, each one
-      https and big enough, never the picture already printed at the top, and in the order they appear.
-      The credit is the publisher: a picture inside an article rarely carries its own, and showing whose
-      article it came from is both true and the least we can say. NOTHING PRINTS UNCLEARED - the app needs
-      every mark in WE_CLEAR, so these sit in the file until somebody has looked at them. */
-   if(INL_OK.has(s.name)&&Array.isArray(r&&r.pics)){
-    const top=o.photo&&o.photo.url?String(o.photo.url).split(/[?#]/)[0]:'';
-    const seen=new Set(),inl=[];
-    for(const q of r.pics){
-     const src=String((q&&q.src)||'');
-     if(!/^https:\/\//.test(src))continue;
-     const key=src.split(/[?#]/)[0];
-     if(key===top||seen.has(key))continue;
-     if(Math.max(+q.w||0,+q.h||0)<INL_MIN)continue;
-     seen.add(key);
-     inl.push({url:src,w:+q.w||0,h:+q.h||0,after:Math.max(0,+q.after||0),credit:o.o||'',
-       ...(String(q.cap||q.alt||'').trim()?{cap:String(q.cap||q.alt).trim().slice(0,160)}:{})});
-     if(inl.length>=INL_MAX)break;
-    }
-    if(inl.length)o.inline=inl;
    }
    /* `kind` is left out rather than guessed */
    if(st.spare&&stories.length>=want){spare.push(o);continue}

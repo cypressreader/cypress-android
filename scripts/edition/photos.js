@@ -190,7 +190,17 @@ if(cand)for(const s of cand.sections||[])for(const st of s.stories||[]){
       - THREE OR MORE SHARING ONE POSITION IS A STRIP, and the whole cluster goes;
       - at most three, and never two within two paragraphs of each other, so they are spread through the read.
     They are still only CANDIDATES: like every picture, each one needs its six marks before it can print. */
- const INL_OK=new Set(['Long read']);
+ /* WIDENED 30 Nov 2026 (David, on a Guardian gallery that printed nothing: "the magazine doesn't show
+    more than one image when reading the story"). The whole path already existed - gather collects the
+    pictures, this offers them, the editor clears them, clear.js writes them in and the app lays them out -
+    and it was switched on for the Long read ALONE, so in practice almost nothing ever qualified and no
+    reader ever saw a second picture. These are the three pages where the pictures ARE the story, and
+    'In pictures' is the sharpest case: its stories are galleries, so offering none of their pictures
+    leaves a page of captions. The list must match WE_INL_OK in www/index.html - the app refuses a section
+    this does not know about, and a picture offered for a section the app will not lay out is wasted work
+    for the editor. The qualifying rules below do not move: a publisher's caption, a real position, never
+    a strip, at most three, and every one still needs its six marks before it can print. */
+ const INL_OK=new Set(['Long read','In pictures','Back page']);
  for(const s of have){
   if(!INL_OK.has(s.section))continue;
   const by={};(s.all||[]).forEach(p=>{if(p.after>0)by[p.after]=(by[p.after]||0)+1});
@@ -200,7 +210,7 @@ if(cand)for(const s of cand.sections||[])for(const st of s.stories||[]){
   s.inl=keep;
  }
  const inls=have.flatMap(s=>(s.inl||[]).map(p=>({s,p})));
- if(inls.length)console.log(inls.length+' picture'+(inls.length===1?'':'s')+' offered from inside long reads');
+ if(inls.length)console.log(inls.length+' picture'+(inls.length===1?'':'s')+' offered from inside stories');
 
  /* one numbered list for the sheet and for photos.json, so a verdict about number 7 means number 7 in both */
  const cards=[...have.map(s=>({s,p:s.best,kind:'opener'})),...inls.map(x=>({s:x.s,p:x.p,kind:'inline'}))]
