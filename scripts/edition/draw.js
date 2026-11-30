@@ -46,15 +46,21 @@ const WRITE=process.argv.includes('--write');
 const SAMPLE=+arg('--sample')||0;
 const REDRAW=process.argv.includes('--redraw');
 const ART=path.resolve(__dirname,'../../docs/app/we-art');
-const ACCOUNT=process.env.CF_ACCOUNT||'cbc8ef24792cbf676d3717119cf1abb6';
-/* THE PICTURE MODEL (David's choice, 30 Nov 2026). It was flux-1-schnell at 6 steps, the oldest and
-   cheapest on the account, and it did not obey the composition half of the prompt at all: asked for ONE
-   object filling the frame it drew a cluttered room with a tiny object in it, which is where the reviewer's
-   'jumble of cut-off objects' came from. Two generations newer, and still inside Cloudflare's free daily
-   allowance at about 32 drawings a day (roughly 160 of the 10,000 neurons per picture, against 77 for the
-   old one). The good-looking alternative, leonardo/lucid-origin, is about 3,800 a picture - some $35 a
-   month at this rate - and was turned down for that reason, not on looks. */
-const MODEL='@cf/black-forest-labs/flux-2-klein-4b';
+/* THE PICTURE MODEL (David chose it on 30 Nov 2026 after looking at plates from five of them).
+   The road here, so nobody re-walks it: flux-1-schnell (the original) ignored the composition half of the
+   prompt completely - asked for ONE object filling the frame it drew a furnished ROOM with a thumbnail object
+   in it, which is where the reviewer's 'jumble of cut-off objects' came from. flux-2-klein-4b was wired up but
+   never drew a single picture, because the day's free allowance was spent before it could. Gemini 3 Pro Image
+   draws beautifully but costs $0.134 a picture, about $129 a month at this rate. Recraft is built for flat
+   vector illustration rather than photographs, which is exactly this magazine, and its CHEAPEST tier beat
+   everything else on composition: full bleed, no rounded corners, no border, and it held a blank dial.
+     $0.007 a picture - about $6.70 a month for every bare page in both editions.
+   Sizes are a fixed list (1280x832 is the closest to the page's shape); 'vector_illustration' as a style
+   returns real SVG and is billed at the dearer vector rate, so it is not used here - the plate is raster and
+   the house palette is imposed below. */
+const MODEL='recraftv4_1_flash_v2';
+const DRAW_URL='https://external.api.recraft.ai/v1/images/generations';
+const DRAW_SIZE='1280x832';
 
 /* WHICH PAGES MAY CARRY A DRAWING - WIDENED BY DAVID, 30 Nov 2026: 'any section with no picture including
    news is fine to get a drawing'. It was Explainer, Long read, Review, From the archive and Back page only,
@@ -112,18 +118,23 @@ const BRIEF='You are a magazine picture editor briefing an illustrator. You are 
  +'headline. Never a person, a face, a body part, an animal, a crowd, a weapon, a flag or a logo. Never '
  +'anything carrying writing: no sign, no book cover, no screen showing text, no newspaper, no label. Never '
  +'the literal event. Begin with "A single". No preamble, no quotation marks, no explanation.';
-const WORDS='@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+/* THE BRIEF WRITER MOVED OFF CLOUDFLARE ON 30 NOV 2026. It ran on the free Workers AI allowance, which is
+   10,000 neurons for the whole account for the whole day and is shared with the plates, the last word and the
+   obituary note. Spend it and the magazine draws nothing - which is exactly what happened the day the picture
+   model changed. A brief is about 60 words and costs a fraction of a cent here, and it no longer competes
+   with anything. */
+const WORDS='gemini-3.1-flash-lite';
+const WORDS_URL='https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
 
 async function askIdea(st){
- const r=await post('https://api.cloudflare.com/client/v4/accounts/'+ACCOUNT+'/ai/run/'+WORDS,
-  {messages:[{role:'system',content:BRIEF},
-    {role:'user',content:'Headline: '+String(st.t||'')+'\nStandfirst: '+String(st.dek||'')}],
-   max_tokens:60,temperature:.4});
- if(r.code!==200||!r.json||!r.json.success){
-  const why=(r.json&&r.json.errors&&r.json.errors[0]&&r.json.errors[0].message)||r.raw||('HTTP '+r.code);
+ const r=await post(WORDS_URL,{model:WORDS,max_tokens:60,temperature:.4,
+  messages:[{role:'system',content:BRIEF},
+   {role:'user',content:'Headline: '+String(st.t||'')+'\nStandfirst: '+String(st.dek||'')}]});
+ if(r.code!==200||!r.json||r.json.error||!r.json.choices){
+  const why=(r.json&&r.json.error&&r.json.error.message)||r.raw||('HTTP '+r.code);
   return{err:why};
  }
- let t=String((r.json.result&&(r.json.result.response||r.json.result.output))||'').replace(/\s+/g,' ').trim();
+ let t=String((((r.json.choices||[])[0]||{}).message||{}).content||'').replace(/\s+/g,' ').trim();
  t=t.replace(/^["\u201c\u2018']+|["\u201d\u2019']+$/g,'').trim();
  const m=t.match(/^(.{10,240}?[.!?])(\s|$)/);if(m)t=m[1];/* one sentence was asked for; hold it to one */
  if(!/^A single/i.test(t)||t.length<12)return{err:'the brief came back in a shape I did not ask for: '+t.slice(0,70)};
@@ -146,29 +157,24 @@ const post=(url,body)=>new Promise(res=>{
  c.stdin.end(JSON.stringify(body));
 });
 
-/* THE FLUX.2 FAMILY TAKES A FORM, NOT JSON (30 Nov 2026). Its Workers AI schema is an opaque `multipart`
-   that is forwarded to Black Forest Labs, so a JSON body is refused outright: 'required properties at / are
-   multipart'. The shape was settled by the error code it answers with - a wrong body is 5006 'Bad input', a
-   right one gets as far as the billing check - because the day's allowance was already spent when this was
-   written. The text model below still takes JSON; only the picture call changed. */
-const postForm=(url,fields)=>new Promise(res=>{
- const args=['-s','--max-time','180','-X','POST',url];
- for(const k of Object.keys(fields))args.push('--form-string',k+'='+String(fields[k]));
- const c=spawn('curl',args);
- let out='',bad='';
- c.stdout.setEncoding('utf8');c.stdout.on('data',d=>out+=d);
- c.stderr.setEncoding('utf8');c.stderr.on('data',d=>bad+=d);
- c.on('error',e=>res({code:0,json:null,raw:String(e.message).slice(0,200)}));
- c.on('close',()=>{try{res({code:200,json:JSON.parse(out)})}catch(e){res({code:0,json:null,raw:(bad||out||'empty answer').slice(0,200)})}});
+/* the picture comes back as a URL that expires, so it is fetched straight away and in bytes, not text */
+const getBytes=url=>new Promise(res=>{
+ const c=spawn('curl',['-s','--max-time','120','-L',url]);
+ const ch=[];c.stdout.on('data',d=>ch.push(d));
+ c.on('error',()=>res(null));
+ c.on('close',()=>res(Buffer.concat(ch)));
 });
 async function draw(prompt){
- const r=await postForm('https://api.cloudflare.com/client/v4/accounts/'+ACCOUNT+'/ai/run/'+MODEL,{prompt,width:ART_W,height:ART_H});
- if(r.code!==200||!r.json||!r.json.success){
-  const why=(r.json&&r.json.errors&&r.json.errors[0]&&r.json.errors[0].message)||r.raw||('HTTP '+r.code);
-  return{err:why};
+ const r=await post(DRAW_URL,{prompt,model:MODEL,size:DRAW_SIZE,n:1});
+ if(r.code!==200||!r.json||r.json.error||!r.json.data){
+  const why=(r.json&&(r.json.error||r.json.message))||r.raw||('HTTP '+r.code);
+  return{err:typeof why==='string'?why:JSON.stringify(why).slice(0,160)};
  }
- const b64=r.json.result&&(r.json.result.image||r.json.result.images&&r.json.result.images[0]);
- return b64?{png:Buffer.from(b64,'base64')}:{err:'the service answered without a picture'};
+ const d=(r.json.data||[])[0]||{};
+ if(d.b64_json)return{png:Buffer.from(d.b64_json,'base64')};
+ /* it answers with a URL unless b64 is asked for, and that URL expires - fetch it now, not later */
+ if(d.url){const b=await getBytes(d.url);return b&&b.length>1000?{png:b}:{err:'the picture could not be fetched from '+d.url}}
+ return{err:'the service answered without a picture'};
 }
 /* The safety filter refuses about one prompt in five, and it is not reading the subject: the same story
    drew fine in the other edition on the same run. It is a coin toss, so it is tossed twice. */
