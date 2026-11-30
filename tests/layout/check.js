@@ -236,7 +236,11 @@ async function open(browser, url, w, h) {
   /* publishers are unreachable from a cloud runner, so without this only one story in eighteen ever loads and the check measures empty pages.
      A stand-in article answers every off-site page fetch, so the pages carry the type a reader would see. Pictures are left alone. STANDIN=0 turns it off. */
   if (process.env.STANDIN !== '0') await ctx.route(u => !/^(127\.0\.0\.1|localhost)$/.test(u.hostname), (r, q) =>
-    /^(document|fetch|xhr)$/.test(q.resourceType()) ? r.fulfill({ contentType: 'text/html', body: STANDIN }) : r.continue().catch(() => {}));
+    /* the awkward-issue shapes (issues.js) hand out a stand-in photograph at images.example.org when the live issue has none of
+       its own - 29 Nov, an unreviewed issue with no pictures: the address did not exist, every stand-in failed to load and six
+       rows reported 'no figure' on pages that were fine. It is answered here with a plain 1600x1000 picture, drawn, not stored. */
+    q.url().includes('images.example.org') ? r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000"><rect width="1600" height="1000" fill="#7d8a7f"/><circle cx="560" cy="420" r="210" fill="#b9c4b4"/></svg>' })
+    : /^(document|fetch|xhr)$/.test(q.resourceType()) ? r.fulfill({ contentType: 'text/html', body: STANDIN }) : r.continue().catch(() => {}));
   await page.addInitScript(() => { try { localStorage.setItem('cy_tip_seen', '1') } catch (e) {} });
   await page.goto(url, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(1500);
   await page.click('text=Get started', { timeout: 1500 }).catch(() => {});
