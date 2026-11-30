@@ -212,3 +212,34 @@ When David says something should or should not be printed, write it here in his 
 the section it belongs to. A rule that lives only in a session's instructions, or only in a regular
 expression in `pick.js`, will be forgotten or contradicted. The word-matching in `pick.js` is a first
 sieve that saves the reader's time; **this book is the standard, and the reading pass is what enforces it.**
+
+## 8. The voice: how the issue is said
+
+**(David, 2026-11-30: "are we making sure to teach the TTS the right way to pronounce words and phrases while
+also giving it the right prosody?" — "Yes do both.")** Many readers listen to the magazine. Both of the app's
+voices read every line through one swap list, and the editor writes this issue's part of it. Do it **after
+the verdicts are written in, before the photographs**, from the stories you KEPT.
+
+Write `tmp-say.json`: `{"say": [["as printed", "as said"], ...], "read": [["as printed", "as said"], ...]}`.
+Then `node scripts/edition/say.js --edition docs/app/world-edition.json --list tmp-say.json --gathered "$PWD/tmp-got.json"`,
+read what it refuses, fix your file, and run it again with `--write`. Delete `tmp-say.json`.
+
+**`say` — names and words the voice will not know.** People, places, organisations, brands, foreign words and
+acronyms spoken as words: `["Feijóo", "fay-HOH-oh"]`, `["Umm Kulthum", "oom kul-THOOM"]`, `["KATSEYE", "cat's eye"]`,
+`["Nguyen", "win"]`. Common acronyms (NASA, FBI, NATO) need nothing.
+- Respell in plain English syllables, hyphens between them, the stressed one in capitals. No phonetic alphabet,
+  no markup, nothing but letters, digits, spaces, hyphens, apostrophes, full stops and commas.
+- **Only what you are sure of.** A wrong pronunciation printed into every reader's ear is worse than the
+  voice's own guess. If you do not know how a name is said, leave it out.
+- Not ordinary English words, not names any English speaker knows (Trump, London, Google).
+- Write the name as it is printed, including accents; a possessive is matched for you ("Feijóo's").
+
+**`read` — text the reading rules get wrong.** How a careful newsreader would say it:
+- money with letters: `["$83.5M", "83.5 million dollars"]`, `["£2bn", "2 billion pounds"]`;
+- version and model numbers: `["27.04", "twenty-seven oh four"]`, `["iOS 26", "i O S twenty-six"]`;
+- scores and ranks: `["2-1", "two one"]`, `["No. 6", "number six"]`;
+- symbols read as words: `["&", "and"]` only inside a name where it is said ("AT&T" → "A T and T").
+- Never change what the sentence means, never add words that are not there, never "fix" a quotation.
+
+**Rhythm is not yours to change.** The app already reads headlines slower and weightier, sets quotations apart
+and pauses between paragraphs; the voices have no other control. Do not add punctuation to stories.

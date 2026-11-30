@@ -64,7 +64,8 @@ function lay(f,got){
 function sheet(cards,f){
  const L=['# Reading sheet - '+f.date+', No. '+f.issue,'',
   'Read STYLEBOOK.md first. For each story answer its five questions (section 2) and write a verdict.',
-  'A story with no verdict is removed. `¶` marks a paragraph break. '+cards.length+' stories.',''];
+  'A story with no verdict is removed. `¶` marks a paragraph break. '+cards.length+' stories.',
+  'After the verdicts are written in: the voice\u2019s word list for the stories you kept - STYLEBOOK.md section 8, scripts/edition/say.js.',''];
  for(const c of cards){
   L.push('## '+c.no+'. '+c.title);
   L.push('- **where**: '+c.where.join('; '));
