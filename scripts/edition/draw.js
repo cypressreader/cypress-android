@@ -32,12 +32,18 @@
  *
  *   node scripts/edition/draw.js --edition world-edition.json            # what it would draw, nothing written
  *   node scripts/edition/draw.js --edition world-edition.json --write    # draw them and write them in
+ *   node scripts/edition/draw.js --sample 4 --out dir                    # draw 4, one per section, into dir;
+ *                                                                       # the issue is NOT touched. For judging
+ *                                                                       # a model or a prompt by eye first.
+ *   node scripts/edition/draw.js --plate picture.jpg                     # ONLY the finishing step, on a picture
+ *                                                                       # already on disk. No model, no allowance.
  */
 const fs=require('fs'),path=require('path'),https=require('https'),ED=require('./twin');
 
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const EDITION=arg('--edition')||ED.live();
 const WRITE=process.argv.includes('--write');
+const SAMPLE=+arg('--sample')||0;
 const REDRAW=process.argv.includes('--redraw');
 const ART=path.resolve(__dirname,'../../docs/app/we-art');
 const ACCOUNT=process.env.CF_ACCOUNT||'cbc8ef24792cbf676d3717119cf1abb6';
@@ -287,6 +293,37 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
  console.log('pages that may carry an illustration and have no photograph: '+jobs.length);
  for(const j of jobs)console.log('  '+j.e+'  '+j.section.padEnd(17)+j.st.t.slice(0,54));
  if(!jobs.length)process.exit(0);
+
+ /* --sample N [--out dir] : draw N plates and put them in a folder, TOUCHING NOTHING. Same model, same
+    brief, same style, same finishing step as a real run - the only difference is that the issue is not
+    written and the art folder is not pruned. It exists so a picture model or a prompt can be judged by eye
+    BEFORE an issue depends on it: when the model changed on 30 Nov the day's allowance was already spent, and
+    the first anyone would have seen of its work was the published magazine. One per section, so the sample
+    shows the range rather than four goes at the same page. */
+ if(SAMPLE){
+  const out=arg('--out')||'we-art-sample';
+  fs.mkdirSync(out,{recursive:true});
+  const seen=new Set(),pick=[];
+  for(const j of jobs){const k=j.e+'/'+j.section;if(seen.has(k))continue;seen.add(k);pick.push(j);if(pick.length>=SAMPLE)break}
+  const {openApp}=require('./app');
+  const app=await openApp(),tab=await app.ctx.newPage();
+  let ok=0;
+  for(const j of pick){
+   console.log('\n['+j.section+'] '+j.st.t.slice(0,62));
+   const bb=await askIdea(j.st);
+   if(bb.err){console.log('  no brief - '+bb.err.slice(0,90));continue}
+   console.log('  brief: '+bb.idea);
+   const r=await drawTwice(STYLE+' '+bb.idea);
+   if(r.err){console.log('  not drawn - '+String(r.err).slice(0,90));continue}
+   const jp=await housePalette(tab,r.png);
+   if(!jp){console.log('  the finishing step could not read it');continue}
+   const f=path.join(out,j.section.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.jpg');
+   fs.writeFileSync(f,jp.buf);console.log('  -> '+f+'  ('+jp.w+'x'+jp.h+')');ok++;
+  }
+  await app.close();
+  console.log('\n'+ok+' of '+pick.length+' drawn. The issue was not touched.');
+  process.exit(ok?0:1);
+ }
 
  if(!WRITE){
   const b=await askIdea(jobs[0].st);
