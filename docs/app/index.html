@@ -15296,8 +15296,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.01h';const APP_LABEL='1.446';
-const CHANGES=["The line crediting a photographer could end up stranded in the middle of a story, as if it were a sentence of its own. It now sits with the picture it belongs to."];
+const APP_VERSION='2026.12.01i';const APP_LABEL='1.446';
+const CHANGES=["Back could leave the app instead of going up one level. If anything was on screen when a page was drawn - the welcome panel on a first run, or the what’s-new panel after an update - that page never got a Back step of its own, so Back from inside the magazine jumped straight out. This was behind the magazine seeming to throw you back to the cover, too.","The line crediting a photographer could end up stranded in the middle of a story, as if it were a sentence of its own. It now sits with the picture it belongs to."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -19675,7 +19675,23 @@ let NAVAT=0;
 function navBusy(){return !!POPSKIP||POPQ.length>0||Date.now()-NAVAT<1500}
 try{if(history.state&&history.state.cp)history.replaceState(null,'')}catch(e){}
 function pushLayer(name){if(LAYER[LAYER.length-1]===name)return;LAYER.push(name);if(POPSKIP){POPQ.push(name);return}try{history.pushState({cp:name,n:LAYER.length},'')}catch(e){}}
-function dropLayer(name){const i=LAYER.lastIndexOf(name);if(i<0)return false;if(i===LAYER.length-1&&history.state&&history.state.cp===name){popSkip();history.back();}LAYER.splice(i,1);return true}
+function dropLayer(name){const i=LAYER.lastIndexOf(name);if(i<0)return false;if(i===LAYER.length-1&&history.state&&history.state.cp===name){popSkip();history.back();}LAYER.splice(i,1);
+ if(name!=='view')keepView();return true}
+/* THE VIEW NEVER GOT ITS OWN BACK LEVEL IF ANYTHING WAS OPEN WHEN IT WAS DRAWN (1 Dec 2026, and this is the
+   bug behind 'Back on a section page left the magazine at once', 'it kept kicking me back', and every
+   intermittent failure of `we_back_levels` - run 8 of 8 locally, with the trail printed, showed the app
+   already holding L=[] in the magazine BEFORE a story was ever opened).
+   `viewLayer` gives a view its level only when the layer stack is COMPLETELY empty - rightly, because a
+   level pushed on top of an open dialog would put the magazine above it and Back would close them in the
+   wrong order. But nothing ever asserted it AFTERWARDS. Measured: with a dialog open when the magazine is
+   drawn, the stack holds only the dialog; when that dialog closes, the stack is EMPTY and the reader is in
+   the magazine with no level at all. Opening a story then pushes one level, Back closes the story, and the
+   next Back has nothing under it, so it leaves the app.
+   The intro dialog on a first run and 'what's new' after an update are both open exactly when the first view
+   is drawn, which is why it looked random. So: whenever the stack empties, the view takes its level back.
+   It cannot trap anyone in the app - leaving a view sets the selection to a home view first, and a home view
+   is not given a level. */
+function keepView(){if(!LAYER.length)try{viewLayer()}catch(e){}}
 let POPSKIP=false,PSKT=0;
 /* THE SKIP FLAG MUST NEVER STAY SET (1 Dec 2026, found by chasing a test that kept dying in CI). dropLayer
    closes a layer by calling history.back(), and sets POPSKIP first so the app does not mistake its own back
@@ -19694,6 +19710,9 @@ const DLG={};let DLGN=0;
 document.addEventListener('close',e=>{const d=e.target;if(d&&d._ly){const n=d._ly;d._ly=null;delete DLG[n];dropLayer(n)}},true);
 addEventListener('popstate',()=>{
  NAVAT=Date.now();
+ /* and after this has run, whichever way it ends: a dialog closed by Back empties the stack without going
+    through dropLayer, and leaves the same hole. */
+ Promise.resolve().then(keepView);
  if(POPSKIP){POPSKIP=false;PSKT++;popFlush();return}
  const top=LAYER.pop();if(!top)return;
  if(top.startsWith('dlg:')){const d=DLG[top];if(d&&d.open&&((d.id==='set'&&window.setBackHook&&window.setBackHook())||(d.id==='dlg'&&window.addBackHook&&window.addBackHook())||(d.id==='ob'&&obBack()))){LAYER.push(top);try{history.pushState({cp:top,n:LAYER.length},'')}catch(e){}return}delete DLG[top];if(d&&d.open){d._ly=null;d.close()}return}

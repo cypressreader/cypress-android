@@ -105,6 +105,24 @@ const { openApp } = require('../scripts/edition/app');
       else ok(w.name + ': a layer opened after that still gets its own history entry');
       await p.evaluate(() => dropLayer('probe'));
       if (s3.sel === 'we') bad(w.name + ': Back from the Contents stayed in the magazine'); else ok(w.name + ': Contents -> out of the magazine (' + s3.sel + ')');
+
+      /* THE HOLE THAT MADE THIS GUARD LOOK FLAKY FOR DAYS, now driven on purpose instead of waited for.
+         A view is given its own Back level only when the layer stack is COMPLETELY empty. If anything is
+         open when the view is drawn - the intro dialog on a first run, "what's new" after an update - it
+         never got one, and nothing asserted it afterwards: when that dialog closed, the reader was left in
+         the magazine with no level at all, so Back walked out of the app. Measured on the broken app:
+         "dlg:probe:1" during, and NOTHING after. That is the state this guard used to stumble into about
+         one run in eight, and every time it did, it reported the symptom and not this. */
+      const lvl = await p.evaluate(async () => {
+        S.sel = 'all'; render(); LAYER.length = 0; await new Promise(r => setTimeout(r, 200));
+        pushLayer('dlg:probe:1'); S.sel = 'we'; render(); await new Promise(r => setTimeout(r, 250));
+        const during = LAYER.slice().join('>');
+        dropLayer('dlg:probe:1'); await new Promise(r => setTimeout(r, 500));
+        return { during, after: LAYER.slice().join('>'), st: history.state && history.state.cp, sel: S.sel };
+      }).catch(e => ({ err: String(e && e.message || e).slice(0, 80) }));
+      if (lvl.err || !/(^|>)view($|>)/.test(lvl.after || '') || lvl.st !== 'view')
+        bad(w.name + ': the magazine was left with no Back level of its own after a dialog closed over it ' + JSON.stringify(lvl));
+      else ok(w.name + ': a view drawn under a dialog takes its Back level back when the dialog closes');
     } catch (e) { bad(w.name + ': threw ' + (e && e.message || e)) }
     await app.close();
   }
