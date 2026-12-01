@@ -2648,3 +2648,7 @@ Fixes for cover flicker, Back button, tablet and fold covers, and pull to refres
 1.441
 - The magazine's cover could keep changing its own story. If the story the cover was built for could not be downloaded, the cover moved to another one, and then moved back as soon as that story arrived, over and over. The cover now settles on one story and stays there, and only changes if its own story is genuinely missing.
 - A cover showing a photograph no longer says it was drawn for this edition, and the drawn artwork no longer shows through from behind the picture.
+
+1.443
+- The magazine was throwing out stories it could have read. When a publisher would not hand a story over, the magazine gave up after three tries - even though tapping that story yourself would have sent the app after several other routes, including the publisher's own lightweight mobile copy. The magazine now goes after those routes too, quietly in the background, so fewer stories go missing and the issue arrives whole more often.
+- Closing a story could, now and then, rebuild the page you were coming back to while you were still arriving on it - and take you out of the magazine instead. The magazine now waits until you have come to rest before it tidies up.

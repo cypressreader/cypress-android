@@ -15269,8 +15269,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.01d';const APP_LABEL='1.442';
-const CHANGES=["The magazine was throwing out stories it could have read. When a publisher would not hand a story over, the magazine gave up after three tries - even though tapping that story yourself would have sent the app after several other routes, including the publisher's own lightweight mobile copy. Those routes are now tried before a story is dropped, so fewer stories go missing and the issue arrives whole more often."];
+const APP_VERSION='2026.12.01e';const APP_LABEL='1.443';
+const CHANGES=["The magazine was throwing out stories it could have read. When a publisher would not hand a story over, the magazine gave up after three tries - even though tapping that story yourself would have sent the app after several other routes, including the publisher's own lightweight mobile copy. The magazine now goes after those routes too, quietly in the background, so fewer stories go missing and the issue arrives whole more often.","Closing a story could, now and then, rebuild the page you were coming back to while you were still arriving on it - and take you out of the magazine instead. The magazine now waits until you have come to rest before it tidies up."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17653,7 +17653,12 @@ let said=!!q,who='';
 }
 const WE_FRONT=new Set(['Home','World','Around the world','America','Business','Science & Health','Tech','Culture']);
 function weSeen(){document.querySelectorAll('.we-sc [data-we],.we-sc [data-wek]').forEach(el=>{const a=WE.cur[+(el.dataset.we||el.dataset.wek)];el.classList.toggle('we-rd',!!(a&&S.read[a.link]))})}
-function weRdClose(fromPop){weSeen();if(WE.resettle)setTimeout(()=>{WE.resettle=0;weSettle()},60);/* the phone was folded or unfolded while this story was open: the book behind it is still laid out for the other width */if(WE.redo||WE.pend||(WE.wcls&&WE.wcls!==(innerWidth>=600?2:1)))setTimeout(()=>{if(WE.sp==null&&S.sel==='we'){if(WE.pend){if(!WE.live&&weNewer(WE.pend,WE.d)){WE.d=WE.pend;WE.sig=''}WE.pend=null}render()}},120);const sc=document.querySelector('.we-sc');WE.rd=null;if(WE.sp==null)return;const bk=sc;
+function weRdClose(fromPop){weSeen();NAVAT=Date.now();
+ /* THE SETTLE USED TO RUN 60 ms AFTER THIS, WHICH IS THE MIDDLE OF THE BACK THAT CLOSED THE STORY
+    (1 Dec 2026). It dropped a story and rebuilt the magazine while the reader was still arriving on the
+    page behind it, so the page went from under them. It now waits for them to come to rest, like every
+    other rebuild: `weSettle` re-arms itself while a finger is moving or a layer is in flight. */
+ if(WE.resettle){WE.resettle=0;clearTimeout(WE.stl);WE.stl=setTimeout(weSettle,2000)}/* the phone was folded or unfolded while this story was open: the book behind it is still laid out for the other width */if(WE.redo||WE.pend||(WE.wcls&&WE.wcls!==(innerWidth>=600?2:1)))setTimeout(()=>{if(WE.sp==null&&S.sel==='we'){if(WE.pend){if(!WE.live&&weNewer(WE.pend,WE.d)){WE.d=WE.pend;WE.sig=''}WE.pend=null}render()}},120);const sc=document.querySelector('.we-sc');WE.rd=null;if(WE.sp==null)return;const bk=sc;
  const back=WE.spBack|0;WE.sp=null;
  if(sc)[...sc.querySelectorAll('.we-sp')].forEach(x=>x.remove());
  wePad(sc,sc.clientWidth>=600);weFolio();if(!fromPop)dropLayer('weread');
@@ -18008,6 +18013,20 @@ function weSay(){weMins();const el=document.querySelector('.we-rdy');if(!el)retu
 /* A story that could not be prepared after its three goes leaves the edition: the shelf runs shorter, and the
    edition never carries a story that opens on the publisher's site. If NOTHING could be prepared (no network),
    nothing is dropped - an empty magazine is worse than an unprepared one. */
+/* WHY a story was not usable, and not merely that it wasn't (1 Dec 2026). One string covered four different
+   causes, so a report of sixteen failures could not be read at all. Same order as `acStoreOk`, so the reason
+   printed always matches the verdict that produced it. */
+function weWhy(n,a){const tx=n.textContent||'';
+ if(acHas(a.link))return 'already here';
+ if(n.pw)return 'the site asked for a subscription';
+ if(n.gated_preview)return 'only a preview, behind a sign-in';
+ try{if(footerish(tx))return 'the page sent links and notices, not a story'}catch(e){}
+ let have=0;try{have=fromHTML(a.html||'',a.link).textContent.length}catch(e){}
+ if(tx.length<Math.max(600,have+100))return 'too little text ('+tx.length+' chars, against '+have+' the edition already holds)';
+ return 'not usable ('+tx.length+' chars)'}
+/* keeping a story: the store, the read-later copy and the opener on its section page. Touches no layout. */
+function weKeep(a,n){if(!acStoreOk(n,a))return false;
+ const d=document.createElement('div');d.append(dropTitle(n.cloneNode(true),a.title));acPut(a.link,d.innerHTML,1);rtSet(a.link,d);saveSoon();if(WE.slow)WE.slow.delete(a.link);wePQ(a);return true}
 function weSettle(){if(S.sel!=='we'||!WE.d||WE.on)return;
  if(!WE.cur.some(a=>acHas(a.link)))return;
  const gone=WE.gone=WE.gone||new Set();
@@ -18020,7 +18039,7 @@ function weSettle(){if(S.sel!=='we'||!WE.d||WE.on)return;
     kills a fling dead and, near the front of the edition, reads as being thrown back to the cover - David on a
     Fold, 2026-11-27: "it kept kicking me back to the cover randomly", while a bad network was failing story
     after story. Dropping a story is never urgent: it waits for a pause. */
- if(userRest()){clearTimeout(WE.stl);WE.stl=setTimeout(weSettle,1200);return}
+ if(userRest()||navBusy()){clearTimeout(WE.stl);WE.stl=setTimeout(weSettle,1200);return}
  miss.forEach(a=>gone.add(a.link));
  /* and the pass this rebuild schedules must NOT hand those stories another chance: on a bad network they fail
     again, the set of failures differs each time, and the edition rebuilds in a loop under the reader. A second
@@ -18044,19 +18063,6 @@ async function wePreload(){if(WE.on||S.sel!=='we')return;WE.on=true;WE.quick=0;W
  const again=!WE.nochance;WE.nochance=0;
  const had=again&&WE.gone&&WE.gone.size?[...WE.gone]:null;
  if(had){had.forEach(l=>{delete WE.try[l]});WE.gone=new Set()}
- /* WHY a story was not usable, and not merely that it wasn't (1 Dec 2026). One string covered four different
-    causes, so a report of sixteen failures could not be read at all. Same order as `acStoreOk`, so the reason
-    printed always matches the verdict that produced it. */
- const weWhy=(n,a)=>{const tx=n.textContent||'';
-  if(acHas(a.link))return 'already here';
-  if(n.pw)return 'the site asked for a subscription';
-  if(n.gated_preview)return 'only a preview, behind a sign-in';
-  try{if(footerish(tx))return 'the page sent links and notices, not a story'}catch(e){}
-  let have=0;try{have=fromHTML(a.html||'',a.link).textContent.length}catch(e){}
-  if(tx.length<Math.max(600,have+100))return 'too little text ('+tx.length+' chars, against '+have+' the edition already holds)';
-  return 'not usable ('+tx.length+' chars)'};
- const weKeep=(a,n)=>{if(!acStoreOk(n,a))return false;
-  const d=document.createElement('div');d.append(dropTitle(n.cloneNode(true),a.title));acPut(a.link,d.innerHTML,1);rtSet(a.link,d);saveSoon();if(WE.slow)WE.slow.delete(a.link);wePQ(a);return true};
  const one=async a=>{WE.try[a.link]=(WE.try[a.link]||0)+1;const t0=Date.now(),k=WE.try[a.link];
   const say=w=>{WE.lg.push({t:a.title.slice(0,40),go:k,ms:Date.now()-t0,w:String(w).slice(0,140)});if(WE.lg.length>60)WE.lg.shift()};
   try{const n=await getFull(a.link,false);weAuthor(a,n);
@@ -18075,45 +18081,56 @@ async function wePreload(){if(WE.on||S.sel!=='we')return;WE.on=true;WE.quick=0;W
     if(!b.length)break;weSay();await Promise.all(b);if(WE.nap){WE.nap=0;await new Promise(r=>setTimeout(r,5000))}}
    if(left()&&round<2)await new Promise(r=>setTimeout(r,2500));
   }
-  /* THE MAGAZINE GAVE UP SOONER THAN THE READER DOES (1 Dec 2026). After three goes a story simply left the
-     edition - and the four last-resort routes the reader offers behind "Trying another way" (the reading
-     service in browser mode, the same service on the page source, and the publisher's own AMP copy, twice
-     over) had never been tried for it. Those are exactly the routes that answer when a publisher will not,
-     which is why sixteen of sixty downloads failed and the issue came up short. They are slow (up to half a
-     minute each) and they are not free, so they run only here, at the very end, and only for stories that
-     would otherwise be dropped: one at a time, at most six, never while a story is open, and under the same
-     network rules as the rest of the pass. A story kept this way is a story that stays in the edition. */
-  /* AND IT MUST NEVER OUTLIVE THE READER'S PATIENCE (1 Dec 2026, `we_back_levels` on the runner, BOTH widths).
-     These routes take up to half a minute each, which kept the whole pass alive long after it used to finish -
-     and `weSettle` runs when the pass ends. So a story was still being dropped, and the magazine rebuilt,
-     while the reader was pressing Back out of a story, and the page they came back to was rebuilt from under
-     them: the level they were holding went with it. That is the same fault as the old "it kept kicking me back
-     to the cover randomly", arriving by a new road. Dropping a story is never urgent; holding the reader's
-     place is. So the route in flight is ABANDONED the moment a story is opened or the magazine is left, and
-     the whole last-resort pass has a budget of forty seconds. `getFullDeep` already takes a signal. */
-  const dac=new AbortController(),due=Date.now()+4e4,
-   giveUp=setInterval(()=>{if(WE.sp!=null||S.sel!=='we'||Date.now()>due)dac.abort()},200);
-  try{
-   for(const a of WE.cur.filter(x=>!acHas(x.link)&&!isPay(x)).slice(0,6)){
-    if(dac.signal.aborted||!dpOk(1))break;
-    const t0=Date.now(),lg=LG['deep:'+a.link]=[];let n=null,f=null;
-    try{n=await getFullDeep(a.link,lg,dac.signal)}catch(e){}
-    /* a story that arrived as the reader opened something is left for the next pass rather than stored now:
-       keeping it touches the section page's own opener (wePQ), and that is the page being navigated. */
-    if(dac.signal.aborted)break;
-    if(n){f=tidy(n.cloneNode(true));try{junkClean(f,a.link)}catch(e){}const tx=f.textContent||'';
-     if(!textQuality(tx).ok){lg.push('the text looked garbled, so it was not used');f=null}
-     else if(paywalled(tx))f.pw=true}
-    if(f)weAuthor(a,f);
-    const w=f?(weKeep(a,f)?'stored, another way':weWhy(f,a)):'no other route had it';
-    WE.lg.push({t:a.title.slice(0,40),go:'last',ms:Date.now()-t0,w});if(WE.lg.length>60)WE.lg.shift();
-    weSay();
-   }
-  }finally{clearInterval(giveUp);dac.abort()}
- }finally{WE.on=false;weSay();weSettle();
+ }finally{WE.on=false;weSay();
+  /* THE STORIES THAT ARE ABOUT TO BE DROPPED, CAUGHT BEFORE THE DROP. A dropped story leaves the book, and
+     with it `WE.cur` - so the last-resort pass below, reading that list afterwards, would find nothing left
+     to go after. This is the list it works from. */
+  const last=WE.cur?WE.cur.filter(x=>!acHas(x.link)&&!isPay(x)).slice(0,6):[];
+  weSettle();
   /* a story that came back has to be put back on the page: render() settles by its own signature, so this
-     does nothing when the same ones failed again, and never while the reader is inside a story */
-  if(had&&WE.sp==null)render()}}
+     does nothing when the same ones failed again, and never while the reader is inside a story - nor while
+     a Back is in flight, which used to take the level the reader was returning to with it */
+  if(had&&WE.sp==null&&!navBusy())render();
+  weDeep(last).catch(()=>{})}}
+/* THE MAGAZINE GAVE UP SOONER THAN THE READER DOES (1 Dec 2026). After three goes a story simply left the
+   edition - and the four last-resort routes the reader offers behind "Trying another way" (the reading
+   service in browser mode, the same service on the page source, and the publisher's own AMP copy, twice
+   over) had never been tried for it. Those are exactly the routes that answer when a publisher will not,
+   which is why sixteen of sixty downloads failed and the issue came up short. Sixteen stories were being
+   thrown out that opening by hand would have read. */
+/* AND IT RUNS IN A PASS OF ITS OWN, AFTER THE EDITION HAS SETTLED - WHICH IS THE WHOLE POINT (1 Dec 2026,
+   `we_back_levels` on the runner, BOTH widths, three times). The first attempt put these routes at the end
+   of the download pass, inside it. They take up to half a minute each, and `weSettle` runs when that pass
+   ENDS: so the drop, and the rebuild it causes, moved out of the quiet first seconds and into the middle of
+   the reader's own navigation. The page they were coming back to was rebuilt from under them. Abandoning the
+   route in flight only made the pass end sooner - that is, exactly when they tapped - so the fix is not a
+   shorter pass but a separate one: this calls `weSettle` never and `render()` never. A story it rescues is
+   stored, taken off the dropped list, and is simply in the book the next time the magazine is laid out.
+   On the ordinary path - a new issue downloaded before anyone opens it - that is before the first page is
+   drawn, so nothing is missing at all. Dropping a story is never urgent; holding the reader's place is. */
+async function weDeep(list){if(WE.deep||WE.on||S.sel!=='we'||!WE.d||!list||!list.length)return;WE.deep=1;
+ const ac=new AbortController(),stop=setInterval(()=>{if(S.sel!=='we')ac.abort()},250);
+ try{
+  for(const a of list){
+   /* one at a time, at most six, under the same network rules as the rest of the pass; a reader who opens
+      a story, or starts a pass of their own, has the phone to themselves and the rest waits for next time */
+   if(ac.signal.aborted||WE.on||WE.sp!=null||!dpOk(1))break;
+   if(acHas(a.link))continue;
+   const t0=Date.now(),lg=LG['deep:'+a.link]=[];let n=null,f=null;
+   try{n=await getFullDeep(a.link,lg,ac.signal)}catch(e){}
+   if(ac.signal.aborted)break;
+   if(n){f=tidy(n.cloneNode(true));try{junkClean(f,a.link)}catch(e){}const tx=f.textContent||'';
+    if(!textQuality(tx).ok){lg.push('the text looked garbled, so it was not used');f=null}
+    else if(paywalled(tx))f.pw=true}
+   if(f)weAuthor(a,f);
+   const w=f?(weKeep(a,f)?'stored, another way':weWhy(f,a)):'no other route had it';
+   /* a story rescued here is no longer a story that failed: off the dropped list, off the try count. The
+      next time the edition is laid out - for any reason, none of them this function's doing - it is there. */
+   if(acHas(a.link)){if(WE.gone)WE.gone.delete(a.link);delete WE.try[a.link]}
+   WE.lg.push({t:a.title.slice(0,40),go:'last',ms:Date.now()-t0,w});if(WE.lg.length>60)WE.lg.shift();
+   weSay();
+  }
+ }finally{clearInterval(stop);ac.abort();WE.deep=0}}
 /* THE NEW ISSUE IS ON THE PHONE BEFORE ANYONE OPENS IT (David, 30 Nov 2026: 'Do the download on arrival but
    cell phone too unless data saver is on ... Give it a list so it doesn't fill our space and deleted after it's no
    longer needed'). When the app learns of a newer issue it fetches every story's text and its pictures quietly,
@@ -19608,6 +19625,13 @@ window.cyBackP=(p,edge)=>{try{const r=$('#rd.on');if(!r||matchMedia('(prefers-re
  r.style.transition='none';r.style.transform='translateX('+(edge?-1:1)*p*18+'px) scale('+(1-p*.1).toFixed(3)+')';r.style.borderRadius=Math.round(p*28)+'px';
  clearTimeout(window._cbpT);window._cbpT=setTimeout(()=>{r.style.transition='';r.style.transform='';r.style.borderRadius=''},900)}catch(e){}};
 let POPQ=[];
+/* WHEN THE READER'S OWN BACK IS STILL IN FLIGHT (1 Dec 2026). Background work that rebuilds the page is
+   harmless at rest and ruinous mid-navigation: a rebuild during a Back takes the level the reader was
+   returning to with it, and they land outside the magazine. `we_back_levels` caught it three times on the
+   runner. So the one question everything background asks before it rebuilds: has a layer moved just now,
+   or is one of our own history entries still queued? Rebuilding waits; the reader never does. */
+let NAVAT=0;
+function navBusy(){return !!POPSKIP||POPQ.length>0||Date.now()-NAVAT<1500}
 try{if(history.state&&history.state.cp)history.replaceState(null,'')}catch(e){}
 function pushLayer(name){if(LAYER[LAYER.length-1]===name)return;LAYER.push(name);if(POPSKIP){POPQ.push(name);return}try{history.pushState({cp:name,n:LAYER.length},'')}catch(e){}}
 function dropLayer(name){const i=LAYER.lastIndexOf(name);if(i<0)return false;if(i===LAYER.length-1&&history.state&&history.state.cp===name){popSkip();history.back();}LAYER.splice(i,1);return true}
@@ -19628,6 +19652,7 @@ const DLG={};let DLGN=0;
 (()=>{const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const was=this.open;sm.apply(this,arguments);if(!was&&this.open){const n='dlg:'+(this.id||'x')+':'+(++DLGN);this._ly=n;DLG[n]=this;pushLayer(n)}}})();
 document.addEventListener('close',e=>{const d=e.target;if(d&&d._ly){const n=d._ly;d._ly=null;delete DLG[n];dropLayer(n)}},true);
 addEventListener('popstate',()=>{
+ NAVAT=Date.now();
  if(POPSKIP){POPSKIP=false;PSKT++;popFlush();return}
  const top=LAYER.pop();if(!top)return;
  if(top.startsWith('dlg:')){const d=DLG[top];if(d&&d.open&&((d.id==='set'&&window.setBackHook&&window.setBackHook())||(d.id==='dlg'&&window.addBackHook&&window.addBackHook())||(d.id==='ob'&&obBack()))){LAYER.push(top);try{history.pushState({cp:top,n:LAYER.length},'')}catch(e){}return}delete DLG[top];if(d&&d.open){d._ly=null;d.close()}return}
