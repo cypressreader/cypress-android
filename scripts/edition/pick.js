@@ -270,7 +270,7 @@ const INTL=[
      American news. Another country named in the headline, or a school result, is not America. */
   not:new RegExp(newsNot.source+'|'+COLLEGE.source+'|\\b(Canada|Canadian|Quebec|Mexico|Britain|UK|China|Russia|Israel|Gaza|Ukraine|Taiwan|India|Europe\\w*|Costa Rica|Afghan\\w*|French|Germany?)\\b|\\b(Division (I|II|III|IV|V)|City Section|high school|prep (football|basketball))\\b','i')},
  {name:'Business',find:MONEY,not:newsNot,n:3,
-  outlets:['The Guardian Business','BBC Business','Reuters','The Economist','Cityam','Bworldonline','Thehindubusinessline','Businesstoday','Forbesindia','CNBC','Fortune','Flightglobal']},
+  outlets:['The Guardian Business','BBC Business','Reuters','The Economist','City A.M.','BusinessWorld Online','The Hindu BusinessLine','Business Today','Forbes India','CNBC','Fortune','FlightGlobal']},
  ...DESK.filter(d=>!['Home','World','Business'].includes(d.name))];
 const EDITIONS=[
  {id:'us',name:'US Edition',regions:['US'],fallback:true,desk:DESK},
@@ -369,7 +369,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     contributors' notes ("U.S. Government Interest Payments On Debt, Interest Rates, Tax Receipts..."). */
  const NOT_NEWSROOMS=new Set(['Hacker News','DEV Community','Seeking Alpha','Lobsters','Product Hunt','Reddit','Medium',
   /* stock-tip mills: "The Best Natural Gas Stocks to Buy and Hold Through 2040" led a live Business pick */
-  'The Motley Fool','Motley Fool','Insidermonkey','Insider Monkey','Zacks','Benzinga','InvestorPlace','24/7 Wall St.']);
+  'The Motley Fool','Motley Fool','Insider Monkey','Insider Monkey','Zacks','Benzinga','InvestorPlace','24/7 Wall St.']);
  const want=[...new Set(DESKS.flatMap(d=>[...(d.cats||[]).flatMap(inCat),...(d.count||[]).flatMap(inCat),...(d.outlets||[])]))].filter(o=>!NOT_NEWSROOMS.has(o));
  const missing=[...new Set(DESKS.flatMap(d=>d.outlets||[]))].filter(o=>!cat.m[o]);
  if(missing.length)console.log('named but not in the app catalogue, skipped: '+missing.join(', '));
