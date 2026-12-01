@@ -2887,3 +2887,7 @@ headline lying across it. Both the grid track and the row itself now have a cont
 ## 1.446 (the stranded credit line) — needs a real phone
 - **A credit under a picture must never read as a sentence of the story.** Open a Verge story with pictures (David's recording, 1 Dec: "GIF: Disney" appeared twice as its own line). Guarded offline in `tests/body_images.js`; a phone confirms it reads right in both reading modes.
 - **Watch that nothing real was swallowed:** a paragraph that merely begins "Video: ..." must still be part of the story. Guarded, but worth an eye on a real article.
+
+## 1.446 (Back keeps its level) — what to try on the phone
+- **The situation that caused it:** a fresh install (welcome panel) or the first open after an update (what's-new panel). Dismiss the panel, go into the magazine, open a story, then press Back twice. It must go story -> section page -> Contents, never straight out of the app.
+- **Also worth checking the old symptom is gone:** the magazine seeming to throw you back to the cover at random while reading.
