@@ -182,31 +182,36 @@ if(cand)for(const s of cand.sections||[])for(const st of s.stories||[]){
     three from the body, where the publisher had them. The rules are mechanical, and they exist because the
     raw list is mostly furniture - one story offered twelve pictures all sitting after paragraph 23, which is
     a related-articles strip, not the article:
-      - the section must be one that may carry them (the app holds the same list as WE_INL_OK);
       - the publisher must have written a caption under it - that caption becomes the credit the app requires,
         and a picture nobody captioned is usually furniture;
       - never a share card, never the one already opening the story;
       - `after` (how many paragraphs stood before it) must be a real position in the body;
       - THREE OR MORE SHARING ONE POSITION IS A STRIP, and the whole cluster goes;
-      - at most three, and never two within two paragraphs of each other, so they are spread through the read.
+      - never two within two paragraphs of each other, so they are spread through the read - except in a
+        gallery, where the pictures are the article and spacing them would print every other one.
     They are still only CANDIDATES: like every picture, each one needs its six marks before it can print. */
- /* WIDENED 30 Nov 2026 (David, on a Guardian gallery that printed nothing: "the magazine doesn't show
-    more than one image when reading the story"). The whole path already existed - gather collects the
-    pictures, this offers them, the editor clears them, clear.js writes them in and the app lays them out -
-    and it was switched on for the Long read ALONE, so in practice almost nothing ever qualified and no
-    reader ever saw a second picture. These are the three pages where the pictures ARE the story, and
-    'In pictures' is the sharpest case: its stories are galleries, so offering none of their pictures
-    leaves a page of captions. The list must match WE_INL_OK in www/index.html - the app refuses a section
-    this does not know about, and a picture offered for a section the app will not lay out is wasted work
-    for the editor. The qualifying rules below do not move: a publisher's caption, a real position, never
-    a strip, at most three, and every one still needs its six marks before it can print. */
- const INL_OK=new Set(['Long read','In pictures','Back page']);
+ /* WIDENED 30 Nov 2026, then opened to every section on 1 Dec (see below). The whole path already existed -
+    gather collects the pictures, this offers them, the editor clears them, clear.js writes them in and the app
+    lays them out - and it was switched on for the Long read ALONE, so in practice almost nothing ever
+    qualified and no reader ever saw a second picture. */
+ /* OPENED TO EVERY SECTION, AND THE THREE-PICTURE CAP LIFTED (David, 1 Dec 2026: 'if a story carries more
+    pictures it should come with the pictures that are part of the article, assuming they aren't restricted').
+    It ran on three sections and kept at most three, because an ordinary news story's extra pictures are
+    usually a related-stories rail rather than the article's own. That guess is no longer needed: the rules
+    that remain already say which pictures belong to the article - the publisher must have captioned it, it
+    must sit at a real place in the body, it is never the share card or the opener, and three sharing one
+    position is a strip and goes as a cluster. What a story has after all that IS what the article carries.
+    Measured on ten ordinary stories: 20 pictures between them and 4 captioned, so this is a small change
+    away from galleries and a large one for them. Everything still needs all six marks before it prints. */
+ /* The spacing rule stays everywhere EXCEPT a gallery. Two photographs within two paragraphs crowd a column
+    of prose - but in 'In pictures' the pictures ARE the article, one to a caption, so spacing them would
+    print every other one and silently halve the story. */
  for(const s of have){
-  if(!INL_OK.has(s.section))continue;
   const by={};(s.all||[]).forEach(p=>{if(p.after>0)by[p.after]=(by[p.after]||0)+1});
   const body=(s.all||[]).filter(p=>p!==s.best&&p.cap&&!p.card&&p.after>0&&by[p.after]<3)
     .sort((a,b)=>a.after-b.after);
-  const keep=[];for(const p of body){if(keep.length>=3)break;if(keep.length&&p.after-keep[keep.length-1].after<2)continue;keep.push(p)}
+  const gallery=s.section==='In pictures';
+  const keep=[];for(const p of body){if(!gallery&&keep.length&&p.after-keep[keep.length-1].after<2)continue;keep.push(p)}
   s.inl=keep;
  }
  const inls=have.flatMap(s=>(s.inl||[]).map(p=>({s,p})));
