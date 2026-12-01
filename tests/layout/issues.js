@@ -14,7 +14,13 @@ const fs = require('fs'), path = require('path');
 const clone = o => JSON.parse(JSON.stringify(o));
 const PH = { url: 'https://images.example.org/standin-1600.jpg', credit: 'Stand-in Agency', w: 1600, h: 1000, clear: ['logo', 'text', 'child', 'body', 'grief', 'mugshot'], by: 'tests/layout/issues.js', people: false };
 const each = (f, fn) => { for (const e of f.editions || []) { e.sections = (e.sections || []).filter(s => (s.stories || []).length); fn(e) } return f };
-const photoOf = f => { for (const e of f.editions || []) for (const s of e.sections || []) for (const t of s.stories || []) if (t.photo && t.photo.url) return t.photo; return PH };
+/* A REAL picture, so the rows are measured on a real file - but made editorially neutral like PH before it is
+   copied onto EVERY story. The borrowed one keeps whatever `people` that day's reviewer happened to set, and
+   the app refuses a photograph on a story that names someone accused unless the picture says `people:false`.
+   On 1 Dec 2026 the borrowed photo had no `people` and the day's issue carried "Ex-president Duterte pleads
+   not guilty": the app rightly refused it on three widths and the row failed on the news of the day rather
+   than on anything about the layout, which is the one thing this fixture must never do. */
+const photoOf = f => { for (const e of f.editions || []) for (const s of e.sections || []) for (const t of s.stories || []) if (t.photo && t.photo.url) return Object.assign({}, t.photo, { clear: PH.clear, people: false }); return PH };
 const bare = t => { delete t.photo; delete t.art; delete t.plate; delete t.inline; return t };
 const fixLead = e => { if (e.cover) e.cover.lead = [0, 0] };
 const SHAPES = {
