@@ -40,7 +40,13 @@ const { openApp } = require('../scripts/edition/app');
           if (r && r.st && !r.q) break;
           r = null; await p.waitForTimeout(250);
         }
-        if (!r) throw new Error('the app held a layer with no history entry of its own, so Back would have left the app instead of going one level up');
+        if (!r) {
+          /* Say what was actually there. Run 700 failed here on the runner while a diagnostic run on the SAME
+             runner showed the healthy sequence, so the condition is intermittent and the next occurrence has
+             to name its own cause rather than cost another build to investigate. */
+          const now = await p.evaluate(() => ({ L: (typeof LAYER !== 'undefined' ? LAYER.slice() : '?'), q: (typeof POPQ !== 'undefined' ? POPQ.slice() : '?'), skip: (typeof POPSKIP !== 'undefined' ? POPSKIP : '?'), st: history.state, hl: history.length, sel: S.sel, sp: WE.sp })).catch(e => ({ GONE: String(e.message || e).slice(0, 60) }));
+          throw new Error('Back would have left the app instead of going one level up - no history entry for the level the app is holding. The page held ' + JSON.stringify(now));
+        }
         /* history.back() tears down the context its own evaluate runs in; the back still happened, and the
            read that follows is what judges where it went. */
         await p.evaluate(() => history.back()).catch(e => {
