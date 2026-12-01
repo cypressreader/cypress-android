@@ -5628,6 +5628,12 @@ html.lowp .we *,html.lowp .we *::before{animation:none!important;transition:none
 .we-v2 .we-bd .we-dc::first-line{font-variant-caps:all-small-caps;letter-spacing:.06em}
 .we-fin{margin-top:auto;padding-top:6cqw;text-align:center}
 .we-bd>.we-fin{margin-top:6cqw}
+/* THE MARK CLOSES UP BEFORE IT COSTS A PAGE. It is furniture - a glyph, three words and the shelf button -
+   and when the last page is nearly full it was the thing that pushed a new page into being, carrying one
+   paragraph with it. Tried at this spacing first; only if it still will not fit does the story spill. */
+.we-bd>.we-fin.we-fth{margin-top:2cqw;padding-top:2cqw}
+.we-fin.we-fth .we-mk{margin-bottom:.35em}
+.we-fin.we-fth .we-sv{margin-top:.5em}
 .we-fin .we-mk{display:block;width:.9em;height:.9em;background:var(--wa);margin:0 auto .7em;font-size:max(12px,3cqw)}
 .we-fin p{margin:0;font:700 11px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--wm)}
 .we-fin .we-nu{display:block;margin:6cqw 0 0;padding:4cqw 0 0;border-top:1px solid var(--wi);text-align:left;text-decoration:none;color:var(--wi)}
@@ -17650,7 +17656,7 @@ let said=!!q,who='';
      pg=mk(0);sc.insertBefore(pg,pages[pages.length-1].nextSibling);pages.push(pg);bd=pg.querySelector('.we-bd');cap++;q.unshift(el)}
     else break;
    }}};
- lay(1);
+ let curZ=1;lay(1);
  if(two){/* how full is the last page? under a third: the text steps down and is laid out again */
   const full=()=>{const k=bd.lastElementChild,h=bd.clientHeight;return pages.length<2||!k||!h?1:(k.getBoundingClientRect().bottom-bd.getBoundingClientRect().top)/h};
   /* How full the emptiest page in the MIDDLE of the story is. The last page may end wherever the story ends -
@@ -17674,10 +17680,11 @@ let said=!!q,who='';
     const sc=score();
     if(sc>best+.01&&pages.length<=n0+1){best=sc;bestZ=z}
    }
-   if(bestZ!==.88||score()<best-.01)lay(bestZ);
+   if(bestZ!==.88||score()<best-.01)lay(bestZ);curZ=bestZ;
   }}
  /* issue 47 item 4: a story ends with a mark, and the next story is offered as a pause before the next section - never a hard cut */
- {const ix=WE.cur.indexOf(a),nx=ix>=0?WE.cur[ix+1]:null,fin=document.createElement('div');fin.className='we-fin';
+ {const ix=WE.cur.indexOf(a),nx=ix>=0?WE.cur[ix+1]:null;let fin;
+  const mkFin=()=>{fin=document.createElement('div');fin.className='we-fin';
   /* Keeping a story (David's choices sheet). It belongs at the end, where a reader has just decided what they
      think of it, and it is set as one more quiet line of furniture rather than a button competing with the
      next story. It is the shelf's own save, so a kept story behaves exactly like one kept anywhere else. */
@@ -17689,6 +17696,10 @@ let said=!!q,who='';
    b.setAttribute('aria-pressed',String(on));b.textContent=on?'On your shelf':'Keep this story';
    toast(on?'Kept on your shelf':'Taken off your shelf');
   });
+   return fin};
+  /* THE MARK IS PART OF THE LAYOUT, NOT AN AFTERTHOUGHT. Placing it is its own step now, so it can be asked
+     again after the story is re-laid: see the retry under it. */
+  const placeFin=()=>{mkFin();const nWas=pages.length;
   const last=pages[pages.length-1],lb=last.querySelector('.we-bd');
   /* a SHORT story never reaches a second page of text, so the picture held back from the first page had nowhere to go: it takes the closing page, above the end mark */
   if(held){const pH=wePage(a,false,!two);pH.className=last.className;{const z=last.style.getPropertyValue('--wsz');if(z)pH.style.setProperty('--wsz',z)}sc.insertBefore(pH,last.nextSibling);pages.push(pH);const bH=pH.querySelector('.we-bd');bH.append(held);held=null;bH.append(fin)}
@@ -17696,8 +17707,34 @@ let said=!!q,who='';
   if(two&&lb.scrollHeight>lb.clientHeight+1){const u=fin.querySelector('.we-nu');if(u)u.remove();
    /* issue 49: a full last page used to lose its end mark altogether. Every story ends with one: when even the bare mark
       does not fit, the story's last block goes over the page with it, so the mark never sits alone on an empty page. */
-   if(lb.scrollHeight>lb.clientHeight+1){fin.remove();const tail=lb.lastElementChild,pg2=wePage(a,false,!two);pg2.className=last.className;{const z=last.style.getPropertyValue('--wsz');if(z)pg2.style.setProperty('--wsz',z)}sc.insertBefore(pg2,last.nextSibling);pages.push(pg2);
-    const b2=pg2.querySelector('.we-bd');if(tail&&lb.children.length>1)b2.append(tail);if(u)fin.append(u);b2.append(fin)}}
+   fin.classList.add('we-fth');/* let the mark close up before it costs a page */
+   if(lb.scrollHeight>lb.clientHeight+1){fin.classList.remove('we-fth');fin.remove();const pg2=wePage(a,false,!two);pg2.className=last.className;{const z=last.style.getPropertyValue('--wsz');if(z)pg2.style.setProperty('--wsz',z)}sc.insertBefore(pg2,last.nextSibling);pages.push(pg2);
+    const b2=pg2.querySelector('.we-bd');if(u)fin.append(u);b2.append(fin);
+    /* A CLOSING PAGE IS NOT A STUB. Moving ONLY the last block over with the mark is what left a story
+       trailing off into a page 17% full - measured on the fold, six story lengths in thirty. The first
+       block still goes over unconditionally, because the mark must never sit alone on an empty page
+       (issue 49); after that the story keeps feeding the closing page until it carries a reasonable
+       column, and stops before the page it came from falls below half. Neither page is left a stub. */
+    const fillOf=b=>{const k=b.lastElementChild;return !k||!b.clientHeight?1:(k.getBoundingClientRect().bottom-b.getBoundingClientRect().top)/b.clientHeight};
+    {const t0=lb.lastElementChild;if(t0&&lb.children.length>1)b2.insertBefore(t0,b2.firstChild);}
+    for(let g2=0;lb.children.length>1&&g2<12&&fillOf(b2)<.45;g2++){
+     const t=lb.lastElementChild;if(!t)break;b2.insertBefore(t,b2.firstChild);
+     if(b2.scrollHeight>b2.clientHeight+1||fillOf(lb)<.5){lb.append(t);break}}
+   }}
+  return pages.length-nWas};
+  /* A STORY DOES NOT GAIN A PAGE JUST TO CARRY THREE WORDS (David, 1 Dec 2026: the half-empty last page).
+     The type already steps down when the last page is thin, but that was judged BEFORE the end mark existed,
+     so a story whose pages were full to the inch still grew one more page the moment the mark was added - and
+     that page held the mark and whatever came over with it, and nothing else. Measured on the fold: six story
+     lengths in thirty ended on a page 17% full. If the mark cost a page, the story is laid out a step smaller
+     and asked again; the first step that ends the story without that page is the one the reader gets, and if
+     no step does, the layout goes back EXACTLY as it was rather than leaving the reader smaller type AND the
+     page it was meant to save. */
+  if(two&&placeFin()&&pages.length>2){
+   let saved=false;
+   for(const z of [.96,.92,.88]){if(z>=curZ)continue;lay(z);if(!placeFin()){saved=true;break}}
+   if(!saved){lay(curZ);placeFin()}
+  }
   /* ASKED AGAIN ONCE THE PAGE HAS SETTLED (the grid, 28 Nov 2026: at 130% text on the fold the 'Next story'
      headline was cut off at the foot of the last page). The question above is asked the instant the block is
      added; the headline face arriving a moment later made it a line taller, and nothing asked again. The link
