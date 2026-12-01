@@ -2644,3 +2644,7 @@ Fixes for cover flicker, Back button, tablet and fold covers, and pull to refres
 1.440
 - When a publisher refuses to hand a story over, the magazine now says so plainly instead of telling you to try again soon. Trying again was never going to work, and the story can still be read on the publisher's own site. A story that will not open because you are offline now says that instead.
 - The Back button could stop working one level at a time. After closing something, the app waits for the phone to confirm it went back; if that confirmation never arrived, every screen opened afterwards was no longer recorded, and Back would leave CyPress instead of returning to what you were reading. It now recovers on its own.
+
+1.441
+- The magazine's cover could keep changing its own story. If the story the cover was built for could not be downloaded, the cover moved to another one, and then moved back as soon as that story arrived, over and over. The cover now settles on one story and stays there, and only changes if its own story is genuinely missing.
+- A cover showing a photograph no longer says it was drawn for this edition, and the drawn artwork no longer shows through from behind the picture.

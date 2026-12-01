@@ -305,7 +305,15 @@ const INJECT = () => {
   const ops = pgs.filter(x => x.classList.contains('we-op'));
   /* a: text on text, as the Nvidia/World/Business collisions were - pull a headline down over the one beneath it */
   const h = ops[0] && ops[0].querySelector('h2,h3,.we-h'); const tgt = ops[0] && [...ops[0].querySelectorAll('p,h3,small,.we-dk,.we-o')].filter(x => x !== h && x.textContent.trim())[0];
-  if (h) h.style.cssText += ';position:relative;top:' + (tgt ? Math.round(tgt.getBoundingClientRect().top - h.getBoundingClientRect().top) : 30) + 'px';
+  /* LAND IT ON A LINE THAT IS REALLY THERE, sideways as well as down. Aligning the tops alone relied on the
+     target's FIRST LINE happening to wrap far enough right to reach under a right-aligned section name - and when
+     the type changed to Newsreader 400 (30 Nov) the lines got narrower, the label landed in the margin beside the
+     headline instead of over it, and the overlap detector stopped firing for five runs while the step still 'failed'
+     for that reason alone. Measure the target's own first line box and sit on it. */
+  if (h && tgt) { const rr = document.createRange(); rr.selectNodeContents(tgt);
+    const q = [...rr.getClientRects()].find(x => x.width > 20 && x.height > 3) || tgt.getBoundingClientRect(), b = h.getBoundingClientRect();
+    h.style.cssText += ';position:relative;top:' + Math.round(q.top - b.top + 2) + 'px;left:' + Math.round(q.left - b.left + 2) + 'px' }
+  else if (h) h.style.cssText += ';position:relative;top:30px';
   /* b: a wrong NEXT SECTION label */
   /* (the NEXT SECTION leaf this used to break was removed in issue 49; a Contents row that names the wrong section is the same kind of fault) */
   const z = document.querySelector('.we-toc .we-tl button[aria-label]'); if (z) z.setAttribute('aria-label', z.getAttribute('aria-label').replace(/^.*?: /, 'Nowhere in particular: '));
