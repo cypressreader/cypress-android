@@ -219,10 +219,18 @@ const about=t=>new Set(String(t||'').toLowerCase().replace(/[‘’']s\b/g,'').r
 const dekFits=(head,dek,text)=>{const d=about(dek),h=about(head);for(const w of d)if(h.has(w))return true;
  const t=about(String(text||'').split(/\s+/).slice(0,200).join(' '));let n=0;for(const w of d)if(t.has(w))n++;return n>=2};
 /* FURNITURE OFF A HEADLINE, AND NOTHING ELSE. The method page promises the publisher's own words, so nothing
-   here rewrites one. Three things are not words: a label hung on the end ("... on Earth, space? - explainer"),
-   the outlet's own name hung on the end, and a first letter the feed left in lower case. */
+   here rewrites one. Four things are not words: a label hung on the end ("... on Earth, space? - explainer"),
+   the outlet's own name hung on the end, a trailing ellipsis or dash, and a first letter the feed left in
+   lower case. */
+/* THE TRAILING ELLIPSIS BLOCKED A WHOLE EDITION (1 Dec 2026, run 22 of the World Edition: FAIL, 6 problems,
+   all of them one headline). Some publishers end every headline that way as house style - Drudge Report
+   does - so the story arrived as "White House Christmas features hologram tree...". Nothing had been cut,
+   but the page check cannot tell a house style from a clipped line and rightly refuses a headline that ends
+   on an ellipsis, so the edition did not publish at all and the previous day's issue stayed live. It is
+   punctuation, not words: the headline reads whole without it. A trailing dash goes the same way. */
 const tidyHead=(t,outlet)=>{let x=String(t||'').replace(/\s+/g,' ').trim();
  x=x.replace(/\s+[-–—|]\s+(explainer|analysis|opinion|review|video|watch|live|update[sd]?|exclusive|podcast)\s*$/i,'');
+ x=x.replace(/\s*(?:\u2026|\.\s*\.\s*\.)\s*$/,'').replace(/\s*[-\u2013\u2014]\s*$/,'').trim();
  if(outlet){const o=String(outlet).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');x=x.replace(new RegExp('\\s+[-\\u2013\\u2014|]\\s+'+o+'\\s*$','i'),'')}
  return x.replace(/^([a-z])/,c=>c.toUpperCase())};
 
