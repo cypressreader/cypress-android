@@ -17,6 +17,30 @@ const { openApp } = require('../scripts/edition/app');
          most likely because of a navigation" while passing every time locally. That is the harness losing its
          footing, not the app misbehaving, so it is given its footing back rather than the assertion weakened -
          only a destroyed context is retried, and only while the page settles. */
+      /* RECORD WHAT ACTUALLY HAPPENS, because three sessions have now guessed at this from the wreckage.
+         The failure says the app is holding a level with no history entry - but by the time it says so the
+         story has already closed ITSELF (sp:null) and every layer is gone. Printing the state afterwards
+         cannot show which call did it. So every layer operation is wrapped here, in the TEST, and the trail
+         is printed when the guard fails. Nothing is added to the app. */
+      await p.evaluate(() => {
+        window.__tr = [];
+        const rec = (op, extra) => { try { window.__tr.push(Object.assign({ ms: Date.now() % 100000, op,
+          L: LAYER.slice().join('>'), st: history.state && history.state.cp, hl: history.length,
+          skip: POPSKIP, q: POPQ.length, sp: WE.sp, sel: S.sel }, extra || {})) } catch (e) {} };
+        const why = () => { try { return (new Error().stack || '').split('\n').slice(2, 5)
+          .map(l => l.replace(/^\s*at\s*/, '').replace(/ \(.*/, '').slice(0, 34)).join(' < ') } catch (e) { return '' } };
+        const w = (name, orig, wrap) => { try { wrap(orig) } catch (e) { rec('COULD NOT WRAP ' + name) } };
+        w('pushLayer', pushLayer, o => { pushLayer = n => { rec('push ' + n, { by: why() }); return o(n) } });
+        w('dropLayer', dropLayer, o => { dropLayer = n => { rec('drop ' + n, { by: why() }); return o(n) } });
+        w('weRdClose', weRdClose, o => { weRdClose = f => { rec('weRdClose fromPop=' + !!f, { by: why() }); return o(f) } });
+        w('weSettle', weSettle, o => { weSettle = () => { rec('weSettle', { by: why() }); return o() } });
+        w('weFill', weFill, o => { weFill = (...a) => { rec('weFill', { by: why() }); return o(...a) } });
+        w('render', render, o => { render = (...a) => { rec('render', { by: why() }); return o(...a) } });
+        addEventListener('popstate', () => rec('POPSTATE'), true);
+      });
+      const trail = async () => { const t = await p.evaluate(() => (window.__tr || []).slice(-28)).catch(() => []);
+        return '\n    ' + t.map(x => x.ms + ' ' + x.op + '  L=[' + x.L + '] st=' + x.st + ' hl=' + x.hl
+          + ' skip=' + x.skip + ' q=' + x.q + ' sp=' + x.sp + (x.by ? '   <- ' + x.by : '')).join('\n    ') };
       const look = () => p.evaluate(() => { const sc = document.querySelector('.we-sc'), c = sc && sc.children[WE.pg | 0]; return { sel: S.sel, open: WE.sp != null, page: c ? c.getAttribute('aria-label') : '' } });
       const where = async () => { for (let i = 0; ; i++) { try { return await look() } catch (e) {
         if (i >= 3 || !/Execution context was destroyed|Target closed|Cannot find context/.test(e && e.message || '')) throw e;
@@ -45,7 +69,8 @@ const { openApp } = require('../scripts/edition/app');
              runner showed the healthy sequence, so the condition is intermittent and the next occurrence has
              to name its own cause rather than cost another build to investigate. */
           const now = await p.evaluate(() => ({ L: (typeof LAYER !== 'undefined' ? LAYER.slice() : '?'), q: (typeof POPQ !== 'undefined' ? POPQ.slice() : '?'), skip: (typeof POPSKIP !== 'undefined' ? POPSKIP : '?'), st: history.state, hl: history.length, sel: S.sel, sp: WE.sp })).catch(e => ({ GONE: String(e.message || e).slice(0, 60) }));
-          throw new Error('Back would have left the app instead of going one level up - no history entry for the level the app is holding. The page held ' + JSON.stringify(now));
+          throw new Error('Back would have left the app instead of going one level up - no history entry for the level the app is holding. The page held ' + JSON.stringify(now)
+            + '\n  WHAT HAPPENED, most recent last:' + await trail());
         }
         /* history.back() tears down the context its own evaluate runs in; the back still happened, and the
            read that follows is what judges where it went. */
