@@ -71,6 +71,21 @@ const refuses = u => { let d = u; try { d = decodeURIComponent(u) } catch (e) {}
     if (!first.gone) bad('the harness never dropped a story, so this test proved nothing (network stand-in too kind?)');
     else console.log('ok   a story that cannot be prepared leaves the edition (' + first.gone + ' of ' + first.cur + ')');
 
+    /* THE COVER MUST NOT CLAIM TO BE DRAWN WHILE IT IS SHOWING A PHOTOGRAPH (David, 1 Dec 2026, a screenshot of
+       the cover: a globe showing through from behind the picture, and "it says drawn... while showing an actual
+       picture"). This is the situation that makes it: the story the cover was made for is one of the dropped
+       ones, so its picture is dropped with it and an alternative photograph is FRAMED in its place - and the
+       cover still laid its drawn artwork behind that photograph and printed "Cover drawn for this edition". */
+    const cov = await p.evaluate(() => { const c = document.querySelector('.we-cv'); if (!c) return null;
+      const fig = c.querySelector('figure.we-cf img, figure.we-fg img');
+      return { framed: !!fig, drawnClass: c.classList.contains('we-ag') || c.classList.contains('we-on'),
+        saysDrawn: /drawn for this edition/i.test(c.textContent || ''), art: !!c.querySelector('svg.we-ar') } });
+    if (!cov) bad('there is no cover page to check');
+    else if (!cov.framed) console.log('ok   (the cover is not showing a framed photograph on this run, nothing to check)');
+    else if (cov.saysDrawn) bad('the cover shows a photograph but still says it was drawn for this edition');
+    else if (cov.drawnClass || cov.art) bad('the cover shows a photograph but the drawn artwork is still laid behind it');
+    else console.log('ok   a cover that falls back to a framed photograph does not call itself drawn');
+
     /* the publishers answer again, and the reader refreshes: the next pass must bring them back */
     state.fail = false;
     await p.evaluate(() => { WE.sig = ''; render() });
