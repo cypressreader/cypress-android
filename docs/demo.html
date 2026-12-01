@@ -17840,17 +17840,30 @@ function renderWE(){
   return pg&&WE.pgEd===weEd(WE.d).id?{id:pg.id||'',lab:pg.getAttribute('aria-label')||'',i:WE.pg|0}:null})();
  const d=WE.d,e=weEd(d),c0=e.cover||{},gone=WE.gone||new Set(),
   secs=e.sections.map((s,i)=>({s:gone.size?Object.assign({},s,{stories:s.stories.filter(st=>!gone.has(st.l))}):s,i})).filter(x=>x.s.stories.length),
-  L=c0.lead||[0,0],L0=((e.sections[L[0]]||{}).stories||[])[L[1]],lead0=(L0&&!gone.has(L0.l)?L0:null)||secs[0].s.stories[0],heavy=c0.mood==='heavy';
+  L=c0.lead||[0,0],L0=((e.sections[L[0]]||{}).stories||[])[L[1]],cvk=(d.rev||d.date||'')+'|'+(e.id||''),
+  /* THE COVER SETTLES ITS STORY ONCE PER EDITION AND THEN HOLDS IT (David, 1 Dec: the cover 'will switch between
+     two pictures', caught on video flipping from the story the file asks for to the first story on Home and back).
+     Nothing is wrong with the drop-and-retry behind it - `weSettle` drops a story it cannot prepare and the next
+     pass starts the dropped ones from zero on purpose (tests/we_dropped.js, after the 1.407 'editions are smaller'
+     report). But the COVER read `gone` afresh on every render, so each drop and each retry moved the cover story.
+     It now reuses the story it settled on while that story is still in the book, so a cover changes at most once
+     when its own story really is lost, and never flips back. A new edition (`rev`) or the other edition re-chooses. */
+  lead0=(()=>{if(WE.cvl&&WE.cvl.k===cvk){const s=secs.flatMap(x=>x.s.stories).find(st=>st.l===WE.cvl.l);if(s)return s}
+   return (L0&&!gone.has(L0.l)?L0:null)||secs[0].s.stories[0]})(),heavy=c0.mood==='heavy';
  /* A COVER WITH NO PICTURE LOOKS FOR ONE (David, 28 Nov: 'If there isn't a picture it should look at other
     stories until it can find one'). The pipeline normally chooses the cover's picture, but an issue can reach
     a phone before that has happened. Then the cover story becomes the first story in the issue with a
     photograph the app would print anyway, in page order (the front of the book before the back), set as a framed picture. */
  let c=c0,lead=lead0;
  /* the cover's picture belongs to the story the cover was made for: if that story is not in the book, its picture does not stay behind over another story's headline (29 Nov 2026: a singer's photograph over 'USC marching band benched') */
- if(!(L0&&!gone.has(L0.l)))c=Object.assign({},c0,{photo:null,frame:0,draw:null,art:null});
+ if(lead0!==L0)c=Object.assign({},c0,{photo:null,frame:0,draw:null,art:null});/* the settled lead, not merely whether L0 is in the book: the cover can be led by another story while L0 is present */
  if(!c.art&&!c.draw&&!wePhotoOk(c.photo,heavy,lead0.t)){const all=secs.flatMap(x=>x.s.stories),
-   alt=all.find(st=>st&&st.photo&&Math.max(+st.photo.w||0,+st.photo.h||0)>=1000&&wePhotoOk(st.photo,heavy,st.t));
+   big=st=>!!(st&&st.photo&&Math.max(+st.photo.w||0,+st.photo.h||0)>=1000&&wePhotoOk(st.photo,heavy,st.t)),
+   /* the cover's own story first: taking the first story in the book with a big enough photograph moved the
+      cover story as stories came and went, and put a picture on the cover that was about something else. */
+   alt=big(lead0)?lead0:all.find(st=>big(st));
   if(alt){lead=alt;c=Object.assign({},c,{photo:alt.photo,frame:1})}}
+ WE.cvl={k:cvk,l:lead&&lead.l};/* what the cover settled on, held until the story leaves the book or a new edition arrives */
  const dt=new Date(d.date+'T12:00:00'),date=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
  const night=weNight();
  const a=night?'#c9a24a':'#123524';/* one accent for every edition (issue 46 A2); brass at night, evergreen by day (the CyPress colors, 29 Nov 2026). It is no longer written onto the magazine inline: the stylesheet sets it, so it changes with day and night without a rebuild. */
