@@ -15399,6 +15399,16 @@ async function startFresh(){
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.12.01f';const APP_LABEL='1.444';
 const CHANGES=["Stories that are mostly photographs - a day-in-pictures gallery, for instance - arrived with every caption and not one picture. The cleaner that strips a page down to the story was throwing away any picture that stood on its own, which is how galleries are usually built. Those pictures are kept now, so a gallery reads as a gallery again."];
+const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
+DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
+/* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
+/* a touch screen. The Android WebView does not always answer 'coarse' to the plain pointer question the way a browser does, so a finger is also looked for the two other ways */
+const touchy=()=>{try{if(matchMedia('(any-pointer:coarse)').matches)return true}catch(e){}try{if((navigator.maxTouchPoints|0)>0)return true}catch(e){}return 'ontouchstart' in window};
+const splitAuto=()=>{try{const w=VW,h=VH;return w>=800&&h>=600&&w>h&&touchy()}catch(e){return false}};
+const splitMode=()=>S.splitm||(S.split===false?'off':S.split===true?'always':splitAuto()?'land':'off');
+const sideways=()=>{try{const a=screen.width,b=screen.height;if(a>0&&b>0&&a!==b)return a>b&&VW>=VH*.9}catch(e){}return VW>VH};/* the whole display, not the window: on the near-square Fold the status bar alone makes the window look wider than tall upright */
+const splitShape=()=>splitMode()==='always'||sideways();/* 'Sideways' means the display really is wider than tall: near-square upright windows (open Fold 859x847) stay single, per David; choose Always for those */
+/* mag3 (photo magazine look) is now always on: the hidden testing switch is gone */const isOn=k=>(k==='caps'||k==='typo'||k==='mag3')?true:k==='split'?splitMode()!=='off':DEF_ON.has(k)?S[k]!==false:!!S[k];
 /* the window size is read once per resize: reading innerWidth right after a story is put in made the browser lay out the whole story there and then (and again once its columns were set) */
 let VWH=null;addEventListener('resize',()=>{VWH=null},true);
 const isWide=()=>{const v=VWH||(VWH=[innerWidth,innerHeight]);return Math.min(v[0],v[1])>=600||v[0]>=760};
