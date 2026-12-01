@@ -17850,7 +17850,12 @@ let said=!!q,who='';
      and asked again; the first step that ends the story without that page is the one the reader gets, and if
      no step does, the layout goes back EXACTLY as it was rather than leaving the reader smaller type AND the
      page it was meant to save. */
-  if(two&&placeFin()&&pages.length>2){
+  /* THE MARK IS PLACED EVERY TIME, AND THE RETRY IS A SEPARATE QUESTION. Folding the call into the retry's
+     condition (`if(two&&placeFin()&&...)`) meant that on a PHONE, where `two` is false, the && stopped before
+     placeFin() ever ran and every story lost its end mark - caught by the grid's `endmark` row, on ten of ten
+     phone stories. The call comes first now; only the retry is asked about the fold. */
+  const finGrew=placeFin();
+  if(two&&finGrew&&pages.length>2){
    let saved=false;
    for(const z of [.96,.92,.88]){if(z>=curZ)continue;lay(z);if(!placeFin()){saved=true;break}}
    if(!saved){lay(curZ);placeFin()}
