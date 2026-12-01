@@ -15277,8 +15277,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.01f';const APP_LABEL='1.444';
-const CHANGES=["Stories that are mostly photographs - a day-in-pictures gallery, for instance - arrived with every caption and not one picture. The cleaner that strips a page down to the story was throwing away any picture that stood on its own, which is how galleries are usually built. Those pictures are kept now, so a gallery reads as a gallery again."];
+const APP_VERSION='2026.12.01g';const APP_LABEL='1.445';
+const CHANGES=["A story now carries the pictures that belong to it, not just one. A gallery arrives as a gallery, and an ordinary story shows the photographs the publisher put inside it. Every picture still has to be the publisher's own, big enough to print, and cleared before it appears."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17138,8 +17138,16 @@ function wePlate(p){if(!p||WE.lite)return '';
    'In pictures' is the sharpest case: its stories are galleries, so throwing their pictures away leaves a
    page of captions and a reader wondering what happened. Nothing is printed without clearance either way -
    wePhotoOk requires every mark in WE_CLEAR, so a picture nobody has looked at cannot appear here. */
-const WE_INL_OK=new Set(['Long read','In pictures','Back page']);
-function weInl(a,p){if(!p||!WE_INL_OK.has(a.wsec)||!wePhotoOk(p,0,a.title))return null;
+/* OPENED TO EVERY SECTION (David, 1 Dec 2026: 'if a story carries more pictures it should come with the
+   pictures that are part of the article, assuming they aren't restricted'). This named three sections, and
+   the pipeline held the same list, because an ordinary news story's extra pictures are usually a
+   related-stories rail. The edition file now decides that on its own - the pass only offers a picture the
+   publisher captioned, at a real place in the body, that is not the opener, the share card or part of a
+   strip - so there is nothing left for a section name to protect against. The gate that matters is below
+   and has not moved: wePhotoOk requires every mark in WE_CLEAR, so a picture nobody has looked at cannot
+   appear here whatever the file says. (A DRAWING is different and still has WE_ART_NO: a machine-made
+   picture beside a real event reads as evidence, so it stays off the news pages and the Obituary.) */
+function weInl(a,p){if(!p||!wePhotoOk(p,0,a.title))return null;
  const w=+p.w||0,h=+p.h||0;if(!(w>0&&h>0))return null;
  const f=document.createElement('figure');f.className='we-fg we-ok we-inl';
  f.style.setProperty('--ar',(w/h).toFixed(3));
@@ -17480,10 +17488,16 @@ function weFill(a,html,wait){
  /* the publisher's own pictures, put back where they stood. `after` is how many paragraphs preceded one in the
     article; it is clamped so a picture never opens the story and never follows another straight away. */
  if(Array.isArray(a.winl)&&a.winl.length&&out.length>3){
+  /* THE SPACING IS THE APP'S TOO, AND IN A GALLERY IT HALVED THE STORY (1 Dec 2026). Three paragraphs
+     between pictures is right for prose, where two photographs together crowd a column. In 'In pictures'
+     the pictures ARE the article - one to a caption - so three-apart placed about six of eighteen and the
+     rest fell off the end of the story. A gallery places each picture at its own caption. The pipeline
+     holds the same exception; if one is changed the other has to move with it. */
+  const gap=a.wsec==='In pictures'?1:3;
   const fs=[];let last=-9;
   for(const q of a.winl.slice().sort((m,n)=>(+m.after||0)-(+n.after||0))){
    const f=weInl(a,q);if(!f)continue;
-   let at=Math.max(2,Math.min(out.length,+q.after||2));if(at-last<3)at=last+3;if(at>out.length)break;
+   let at=Math.max(2,Math.min(out.length,+q.after||2));if(at-last<gap)at=last+gap;if(at>out.length)break;
    last=at;fs.push([at,f])}
   let add=0;for(const [at,f] of fs){out.splice(at+add,0,f);add++}
  }
