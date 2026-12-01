@@ -54,6 +54,25 @@ const { openApp } = require('../scripts/edition/app');
       await back(); await p.waitForTimeout(1500); const s2 = await where();
       if (s2.sel !== 'we' || s2.page !== 'Contents') bad(w.name + ': Back from a section page went to ' + JSON.stringify(s2)); else ok(w.name + ': section page -> Contents');
       await back(); await p.waitForTimeout(1500); const s3 = await where();
+      /* THE STUCK SKIP FLAG, the cause of builds 695 and 698 dying here. dropLayer sets the flag and calls
+         history.back(); the popstate that back causes clears it. If that popstate never arrives the flag
+         used to stay set for the session, pushLayer only queued, and every later layer had no history entry
+         - so Back left the app instead of going one level up. This drives exactly that: arm the skip and
+         never send the back. After the watchdog the flag must be clear and a layer opened afterwards must
+         get a real history entry of its own. */
+      /* the app's own way of arming the skip, whichever version is loaded, so this guard describes the
+         BEHAVIOUR and not a function name: it must fail on an app that cannot recover the flag. */
+      await p.evaluate(() => { typeof popSkip === 'function' ? popSkip() : (POPSKIP = true) });
+      await p.waitForTimeout(1100);
+      const stuck = await p.evaluate(() => ({ skip: POPSKIP, q: POPQ.length }));
+      if (stuck.skip) bad(w.name + ': the skip flag stayed set after a back that never reported, so Back would leave the app');
+      else ok(w.name + ': a back that never reports does not leave the skip flag set');
+      await p.evaluate(() => { typeof popSkip === 'function' ? popSkip() : (POPSKIP = true); pushLayer('probe') });
+      await p.waitForTimeout(1100);
+      const land = await p.evaluate(() => ({ skip: POPSKIP, q: POPQ.length, cp: history.state && history.state.cp }));
+      if (land.cp !== 'probe' || land.q) bad(w.name + ': a layer opened after a stuck skip got no history entry of its own (' + JSON.stringify(land) + ')');
+      else ok(w.name + ': a layer opened after that still gets its own history entry');
+      await p.evaluate(() => dropLayer('probe'));
       if (s3.sel === 'we') bad(w.name + ': Back from the Contents stayed in the magazine'); else ok(w.name + ': Contents -> out of the magazine (' + s3.sel + ')');
     } catch (e) { bad(w.name + ': threw ' + (e && e.message || e)) }
     await app.close();

@@ -15269,8 +15269,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.11.30f';const APP_LABEL='1.440';
-const CHANGES=["When a publisher refuses to hand a story over, the magazine now says so plainly instead of telling you to try again soon. Trying again was never going to work, and the story can still be read on the publisher's own site. A story that will not open because you are offline now says that instead."];
+const APP_VERSION='2026.12.01a';const APP_LABEL='1.440';
+const CHANGES=["When a publisher refuses to hand a story over, the magazine now says so plainly instead of telling you to try again soon. Trying again was never going to work, and the story can still be read on the publisher's own site. A story that will not open because you are offline now says that instead.","The Back button could stop working one level at a time. After closing something, the app waits for the phone to confirm it went back; if that confirmation never arrived, every screen opened afterwards was no longer recorded, and Back would leave CyPress instead of returning to what you were reading. It now recovers on its own."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -19549,13 +19549,25 @@ window.cyBackP=(p,edge)=>{try{const r=$('#rd.on');if(!r||matchMedia('(prefers-re
 let POPQ=[];
 try{if(history.state&&history.state.cp)history.replaceState(null,'')}catch(e){}
 function pushLayer(name){if(LAYER[LAYER.length-1]===name)return;LAYER.push(name);if(POPSKIP){POPQ.push(name);return}try{history.pushState({cp:name,n:LAYER.length},'')}catch(e){}}
-function dropLayer(name){const i=LAYER.lastIndexOf(name);if(i<0)return false;if(i===LAYER.length-1&&history.state&&history.state.cp===name){POPSKIP=true;history.back();}LAYER.splice(i,1);return true}
-let POPSKIP=false;
+function dropLayer(name){const i=LAYER.lastIndexOf(name);if(i<0)return false;if(i===LAYER.length-1&&history.state&&history.state.cp===name){popSkip();history.back();}LAYER.splice(i,1);return true}
+let POPSKIP=false,PSKT=0;
+/* THE SKIP FLAG MUST NEVER STAY SET (1 Dec 2026, found by chasing a test that kept dying in CI). dropLayer
+   closes a layer by calling history.back(), and sets POPSKIP first so the app does not mistake its own back
+   for the reader pressing Back. The flag is cleared by the popstate that the back causes - so if that
+   popstate never arrives, the flag stays set for the REST OF THE SESSION. From then on pushLayer only
+   QUEUES into POPQ (see above), every layer the reader opens has no history entry of its own, and the
+   phone's Back button leaves CyPress instead of going one level up. That disagreement between LAYER and the
+   real history is what killed the Back guard in builds 695 and 698: the guard pressed Back once more than
+   there were entries and walked off the end of the app. A back reports within a task, so 700 ms later it is
+   not coming: the flag is cleared and anything queued becomes real history entries. PSKT makes each wait
+   belong to one back, so a popstate that does arrive cancels its own watchdog. */
+function popFlush(){const q=POPQ;POPQ=[];q.forEach(n=>{try{history.pushState({cp:n,n:LAYER.length},'')}catch(e){}})}
+function popSkip(){POPSKIP=true;const t=++PSKT;setTimeout(()=>{if(POPSKIP&&PSKT===t){POPSKIP=false;popFlush()}},700)}
 const DLG={};let DLGN=0;
 (()=>{const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const was=this.open;sm.apply(this,arguments);if(!was&&this.open){const n='dlg:'+(this.id||'x')+':'+(++DLGN);this._ly=n;DLG[n]=this;pushLayer(n)}}})();
 document.addEventListener('close',e=>{const d=e.target;if(d&&d._ly){const n=d._ly;d._ly=null;delete DLG[n];dropLayer(n)}},true);
 addEventListener('popstate',()=>{
- if(POPSKIP){POPSKIP=false;const q=POPQ;POPQ=[];q.forEach(n=>{try{history.pushState({cp:n,n:LAYER.length},'')}catch(e){}});return}
+ if(POPSKIP){POPSKIP=false;PSKT++;popFlush();return}
  const top=LAYER.pop();if(!top)return;
  if(top.startsWith('dlg:')){const d=DLG[top];if(d&&d.open&&((d.id==='set'&&window.setBackHook&&window.setBackHook())||(d.id==='dlg'&&window.addBackHook&&window.addBackHook())||(d.id==='ob'&&obBack()))){LAYER.push(top);try{history.pushState({cp:top,n:LAYER.length},'')}catch(e){}return}delete DLG[top];if(d&&d.open){d._ly=null;d.close()}return}
  const active={mn:()=>$('#mn')&&!$('#mn').hidden,gal:()=>$('#gal')&&!$('#gal').hidden,rdnav:()=>$('#rdnav')&&!$('#rdnav').hidden,reader:()=>$('#rd').classList.contains('on'),drawer:()=>document.body.classList.contains('open'),yir:()=>!!$('#yir'),fin:()=>FIN.open,hub:()=>!!$('#hub')&&$('#hub').classList.contains('on'),weread:()=>WE.sp!=null}[top];/* the story open in the magazine is a STATE, not a thing in the DOM. This asked for a `.we-sp` page, and the edition rebuilds those pages whenever it re-renders - a refresh, a fold, a corrected issue arriving during the day. The layer then looked dead, the press was thrown away, a SECOND back fired, and it popped the magazine: one press, straight out to the app. David reported it from the phone, 2026-11-27. WE.sp is the truth and weRdClose tidies up whatever is left. */
