@@ -21,13 +21,31 @@ const { openApp } = require('../scripts/edition/app');
       const where = async () => { for (let i = 0; ; i++) { try { return await look() } catch (e) {
         if (i >= 3 || !/Execution context was destroyed|Target closed|Cannot find context/.test(e && e.message || '')) throw e;
         await p.waitForTimeout(500) } } };
-      /* Run 698 flaked here again after run 695's fix, because that fix only guarded the READS. These three
-         calls are the ones that navigate: history.back() tears down the very context the evaluate is running
-         in, so Playwright can report the context destroyed for a call that did exactly what was asked. The
-         back has happened either way - the where() that follows is what judges whether it went to the right
-         place - so a destroyed context on the back itself is the expected outcome, not a failure. */
-      const back = () => p.evaluate(() => history.back()).catch(e => {
-        if (!/Execution context was destroyed|Target closed|Cannot find context/.test(e && e.message || '')) throw e });
+      /* WHY THIS KEPT FLAKING, measured on 1 Dec 2026 after run 695 and run 698 both died here and two
+         half-fixes did not help. The app's pushLayer QUEUES its history entry while POPSKIP is set (POPQ),
+         so LAYER can hold a layer that has NO history entry yet - the two disagree by design. This guard
+         pressed Back a fixed three times regardless. When a push had not landed there was one entry fewer
+         than levels, so the last Back went past index.html to the about:blank the browser opened with: the
+         document the test was reading from was gone, which Playwright reports as "Execution context was
+         destroyed, most likely because of a navigation". The destroyed context was the SYMPTOM; walking off
+         the end of the app's own history was the cause, and no amount of retrying a read could fix it.
+         Measured healthy sequence (both widths): state {cp:weread,n:2} -> {cp:view,n:1} -> {cp:view,n:1}
+         -> null, LAYER ["view","weread"] -> ["view"] -> ["view"] -> [], never leaving index.html.
+         So: Back is never pressed while the document's own entry is already the current one, and a queued
+         push is waited out rather than raced. */
+      const back = async () => {
+        let r = null;
+        for (let i = 0; i < 24; i++) {
+          r = await p.evaluate(() => ({ st: history.state, q: (typeof POPQ !== 'undefined' ? POPQ.length : 0), n: (typeof LAYER !== 'undefined' ? LAYER.length : 0) })).catch(() => null);
+          if (r && r.st && !r.q) break;
+          r = null; await p.waitForTimeout(250);
+        }
+        if (!r) throw new Error('the app held a layer with no history entry of its own, so Back would have left the app instead of going one level up');
+        /* history.back() tears down the context its own evaluate runs in; the back still happened, and the
+           read that follows is what judges where it went. */
+        await p.evaluate(() => history.back()).catch(e => {
+          if (!/Execution context was destroyed|Target closed|Cannot find context/.test(e && e.message || '')) throw e });
+      };
       const sec = await p.evaluate(() => { const sc = document.querySelector('.we-sc'), i = [...sc.children].findIndex(x => x.classList.contains('we-op') && x.querySelector('a[data-we]') && !x.classList.contains('we-toc')); WE.go(i, 1); return sc.children[i].getAttribute('aria-label') });
       await p.waitForTimeout(800); await p.click('.we-sc>.we-pg.we-cur a[data-we]'); await p.waitForTimeout(2000);
       const s0 = await where(); if (!s0.open) { bad(w.name + ': the story did not open'); await app.close(); continue }
