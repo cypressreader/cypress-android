@@ -18164,11 +18164,24 @@ async function wePreload(){if(WE.on||S.sel!=='we')return;WE.on=true;WE.quick=0;W
  const again=!WE.nochance;WE.nochance=0;
  const had=again&&WE.gone&&WE.gone.size?[...WE.gone]:null;
  if(had){had.forEach(l=>{delete WE.try[l]});WE.gone=new Set()}
+ /* WHY a story was not usable, and not merely that it wasn't (1 Dec 2026). One string covered four different
+    causes, so a report of sixteen failures could not be read at all. Same order as `acStoreOk`, so the reason
+    printed always matches the verdict that produced it. */
+ const weWhy=(n,a)=>{const tx=n.textContent||'';
+  if(acHas(a.link))return 'already here';
+  if(n.pw)return 'the site asked for a subscription';
+  if(n.gated_preview)return 'only a preview, behind a sign-in';
+  try{if(footerish(tx))return 'the page sent links and notices, not a story'}catch(e){}
+  let have=0;try{have=fromHTML(a.html||'',a.link).textContent.length}catch(e){}
+  if(tx.length<Math.max(600,have+100))return 'too little text ('+tx.length+' chars, against '+have+' the edition already holds)';
+  return 'not usable ('+tx.length+' chars)'};
+ const weKeep=(a,n)=>{if(!acStoreOk(n,a))return false;
+  const d=document.createElement('div');d.append(dropTitle(n.cloneNode(true),a.title));acPut(a.link,d.innerHTML,1);rtSet(a.link,d);saveSoon();if(WE.slow)WE.slow.delete(a.link);wePQ(a);return true};
  const one=async a=>{WE.try[a.link]=(WE.try[a.link]||0)+1;const t0=Date.now(),k=WE.try[a.link];
   const say=w=>{WE.lg.push({t:a.title.slice(0,40),go:k,ms:Date.now()-t0,w:String(w).slice(0,140)});if(WE.lg.length>60)WE.lg.shift()};
   try{const n=await getFull(a.link,false);weAuthor(a,n);
-   if(acStoreOk(n,a)){const d=document.createElement('div');d.append(dropTitle(n.cloneNode(true),a.title));acPut(a.link,d.innerHTML,1);rtSet(a.link,d);saveSoon();if(WE.slow)WE.slow.delete(a.link);wePQ(a);say('stored')}
-   else say(n?'not usable ('+((n.textContent||'').length)+' chars)':'nothing came back')}
+   if(weKeep(a,n))say('stored');
+   else say(n?weWhy(n,a):'nothing came back')}
   catch(e){say(e&&e.message||e);
    /* A REFUSED CONNECTION IS NOT A FAILED STORY (28 Nov 2026). Three goes two and a half seconds apart is right for a publisher that will not answer; it is wrong for a phone whose connection is not usable for ten seconds after launch or while it changes network - every story burned its three goes and stayed missing until the magazine was reopened. When the reason is the connection, the go is given back and the round waits five seconds before going on. At most thirty times in one pass, so a phone that really is offline stops asking. */
    if(/blocked or offline|offline|network/i.test(String(e&&e.message||e))&&(WE.quick=(WE.quick||0)+1)<=30){WE.try[a.link]=Math.max(0,(WE.try[a.link]||1)-1);WE.nap=1}
@@ -18181,6 +18194,26 @@ async function wePreload(){if(WE.on||S.sel!=='we')return;WE.on=true;WE.quick=0;W
     while(b.length<at&&(a=WE.cur.find(x=>!acHas(x.link)&&!isPay(x)&&(WE.try[x.link]||0)<=round)))b.push(one(a));
     if(!b.length)break;weSay();await Promise.all(b);if(WE.nap){WE.nap=0;await new Promise(r=>setTimeout(r,5000))}}
    if(left()&&round<2)await new Promise(r=>setTimeout(r,2500));
+  }
+  /* THE MAGAZINE GAVE UP SOONER THAN THE READER DOES (1 Dec 2026). After three goes a story simply left the
+     edition - and the four last-resort routes the reader offers behind "Trying another way" (the reading
+     service in browser mode, the same service on the page source, and the publisher's own AMP copy, twice
+     over) had never been tried for it. Those are exactly the routes that answer when a publisher will not,
+     which is why sixteen of sixty downloads failed and the issue came up short. They are slow (up to half a
+     minute each) and they are not free, so they run only here, at the very end, and only for stories that
+     would otherwise be dropped: one at a time, at most six, never while a story is open, and under the same
+     network rules as the rest of the pass. A story kept this way is a story that stays in the edition. */
+  for(const a of WE.cur.filter(x=>!acHas(x.link)&&!isPay(x)).slice(0,6)){
+   if(S.sel!=='we'||WE.sp!=null||!dpOk(1))break;
+   const t0=Date.now(),lg=LG['deep:'+a.link]=[];let n=null,f=null;
+   try{n=await getFullDeep(a.link,lg)}catch(e){}
+   if(n){f=tidy(n.cloneNode(true));try{junkClean(f,a.link)}catch(e){}const tx=f.textContent||'';
+    if(!textQuality(tx).ok){lg.push('the text looked garbled, so it was not used');f=null}
+    else if(paywalled(tx))f.pw=true}
+   if(f)weAuthor(a,f);
+   const w=f?(weKeep(a,f)?'stored, another way':weWhy(f,a)):'no other route had it';
+   WE.lg.push({t:a.title.slice(0,40),go:'last',ms:Date.now()-t0,w});if(WE.lg.length>60)WE.lg.shift();
+   weSay();
   }
  }finally{WE.on=false;weSay();weSettle();
   /* a story that came back has to be put back on the page: render() settles by its own signature, so this
