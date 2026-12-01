@@ -59,6 +59,11 @@ jobs:
           done
           exit $fail
 
+      # DIAGNOSTIC, on the claude/diag-back-levels branch only. Never fails the run; delete with the branch.
+      - name: What the runner's app holds through Back
+        if: ${{ github.ref == 'refs/heads/claude/diag-back-levels' }}
+        run: node tests/diag_back_levels.js 2>&1 || true
+
       - name: Keep the screenshots of a failed run
         if: failure()
         uses: actions/upload-artifact@v4
