@@ -4,9 +4,16 @@ name: Build CyPress APK
 
 on:
   push:
-    # A preview APK is asked for from a branch by putting [apk] in the commit message (see the job's `if`).
-    # A run started by hand through the API by an app cannot create a release - the token it is given is not
-    # allowed to - so a push is the way a preview build gets published without anyone pressing a button.
+    # A preview APK is asked for from a branch by putting [apk] in the commit message (see the job's `if`),
+    # and ONLY from a branch named below - a push to any other branch runs nothing at all, whatever the
+    # commit message says.
+    #
+    # CORRECTED 1 Dec 2026, because the line that stood here was wrong and it cost a release nobody asked
+    # for. It read "a run started by hand through the API by an app cannot create a release - the token it
+    # is given is not allowed to". It can, and it does: dispatch 713 published v713 / 1.443 as a FULL
+    # release, which the app's update check offers to every phone, from a branch that had never been merged.
+    # A workflow_dispatch IS a build. To run the gates without offering anything to a phone, dispatch it
+    # with `preview: true`, which carries its own app id and pre-release status (see PREVIEW_BUILD below).
     branches: [main, master, "preview/**", "claude/**"]
     # whats-new.txt must still start a build; notes (*.md), tests, review material and the workflow files
     # themselves never change the app, so they do not publish a release
