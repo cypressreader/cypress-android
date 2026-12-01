@@ -1,0 +1,119 @@
+/* EVERY LINE ON THE COVER IS LEGIBLE OVER ANY PHOTOGRAPH (David, 1 Dec 2026: "make sure the text will
+ * always be legible", on the full-bleed cover he picked).
+ *
+ * The cover lays its type over the picture, so a fixed darkening cannot promise anything: it is set against
+ * an average photograph and the next one is a snowfield, a white building or a bright sky. This drives the
+ * WORST CASE - a pure white photograph - and then measures the real pixels behind every line, rather than
+ * trusting the gradient to be enough.
+ *
+ * It reads what is actually rendered: the glyphs are made transparent (NOT hidden - `visibility:hidden`
+ * also removes an element's own background, which on the first run reported the caption and the Contents
+ * link as failing because it had hidden the very panels put there to carry them), the page is photographed,
+ * and each line's own colour is compared with the average of what sits behind it.
+ *
+ *   node tests/we_cover_legible.js
+ */
+const zlib = require('zlib');
+const { openApp } = require('../scripts/edition/app');
+
+/* Playwright hands back an 8-bit RGBA PNG; undo the per-row filters and read it. No dependencies, so this
+   runs the same here and on the build machine. */
+function pngPixels(buf) {
+  let p = 8, w = 0, h = 0, bpp = 4; const idat = [];
+  while (p < buf.length) {
+    const len = buf.readUInt32BE(p), type = buf.toString('ascii', p + 4, p + 8);
+    if (type === 'IHDR') { w = buf.readUInt32BE(p + 8); h = buf.readUInt32BE(p + 12);
+      const depth = buf[p + 16], colour = buf[p + 17];
+      bpp = colour === 2 ? 3 : colour === 6 ? 4 : 0;   /* RGB or RGBA; anything else is not worth guessing at */
+      if (depth !== 8 || !bpp || buf[p + 20] !== 0) throw new Error('unexpected PNG format: depth ' + depth + ', colour type ' + colour) }
+    else if (type === 'IDAT') idat.push(buf.subarray(p + 8, p + 8 + len));
+    else if (type === 'IEND') break;
+    p += len + 12;
+  }
+  const raw = zlib.inflateSync(Buffer.concat(idat)), out = Buffer.alloc(w * h * bpp), stride = w * bpp;
+  for (let y = 0, q = 0; y < h; y++) {
+    const f = raw[q++], row = y * stride, prev = row - stride;
+    for (let x = 0; x < stride; x++) {
+      const a = x >= bpp ? out[row + x - bpp] : 0, b = y ? out[prev + x] : 0, c = (x >= bpp && y) ? out[prev + x - bpp] : 0;
+      let v = raw[q + x];
+      if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1;
+      else if (f === 4) { const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c);
+        v += (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c) }
+      out[row + x] = v & 255;
+    }
+    q += stride;
+  }
+  return { w, h, out, bpp };
+}
+const lin = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4) };
+const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+
+(async () => {
+  let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m) };
+  const app = await openApp({ viewport: { width: 859, height: 847 }, wake: false });
+  const p = app.page;
+  try {
+    await p.waitForTimeout(1200);
+    await p.click('text=Get started', { timeout: 1500 }).catch(() => {});
+    await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.sel = 'we'; render() });
+    await p.waitForSelector('.we-sc .we-pg', { timeout: 30000 });
+    await p.waitForTimeout(3000);
+
+    /* THE WORST GROUND CREAM TYPE CAN BE ASKED TO SIT ON. Serving a white image instead was the first
+       attempt and it proved nothing: the stand-in failed to load, the app removed the figure as it is meant
+       to, and the test then measured the plain cover colour and passed with no scrim at all. Painting the
+       picture's own frame white cannot fail that way - it is the picture area, white, with the real
+       gradient over it. */
+    const painted = await p.evaluate(() => {
+      const f = [...document.querySelectorAll('.we-cv.we-csp .we-csf')];
+      f.forEach(x => { x.style.background = '#fff'; const im = x.querySelector('img'); if (im) im.style.visibility = 'hidden' });
+      return f.length;
+    });
+    if (!painted) throw new Error('no full-bleed cover picture on screen, so this proves nothing');
+
+    const lines = await p.evaluate(() => {
+      const out = [];
+      for (const cv of document.querySelectorAll('.we-cv.we-csp')) {
+        const sel = '.we-m, .we-m small, .we-dl, .we-k, .we-h, .we-o, figcaption, .we-ex, .we-cls b, .we-cls span, .we-sw, .we-cdk';
+        for (const el of cv.querySelectorAll(sel)) {
+          const t = (el.textContent || '').trim(); if (!t) continue;
+          const b = el.getBoundingClientRect(); if (b.width < 4 || b.height < 4) continue;
+          const cs = getComputedStyle(el), m = (cs.color || '').match(/\d+/g) || [255, 255, 255];
+          out.push({ what: t.replace(/\s+/g, ' ').slice(0, 36), col: [+m[0], +m[1], +m[2]],
+            size: parseFloat(cs.fontSize) || 16, weight: +cs.fontWeight || 400,
+            x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) });
+        }
+      }
+      /* transparent, not hidden: an element's own background has to stay */
+      for (const el of document.querySelectorAll('.we-cv.we-csp *')) {
+        el.style.color = 'transparent'; el.style.textShadow = 'none';
+        try { el.style.setProperty('-webkit-text-fill-color', 'transparent') } catch (e) {}
+      }
+      return out;
+    });
+    if (lines.length < 8) throw new Error('only ' + lines.length + ' lines found on the cover, so this proves nothing');
+
+    await p.waitForTimeout(300);
+    const { w, h, out, bpp } = pngPixels(await p.screenshot());
+    let worst = 99, worstWhat = '';
+    for (const L of lines) {
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let y = Math.max(0, L.y); y < Math.min(h, L.y + L.h); y++)
+        for (let x = Math.max(0, L.x); x < Math.min(w, L.x + L.w); x++) {
+          const i = (y * w + x) * bpp; r += out[i]; g += out[i + 1]; b += out[i + 2]; n++;
+        }
+      if (!n) continue;
+      const back = lum(r / n, g / n, b / n), fore = lum(...L.col);
+      const c = (Math.max(fore, back) + 0.05) / (Math.min(fore, back) + 0.05);
+      /* WCAG: 3:1 for large text (24px, or 18.66px bold), 4.5:1 for the rest */
+      const large = L.size >= 24 || (L.size >= 18.66 && L.weight >= 700), need = large ? 3 : 4.5;
+      if (c < need) bad('"' + L.what + '" is ' + c.toFixed(1) + ':1 on a white photograph, under the ' + need + ':1 it needs');
+      if (c < worst) { worst = c; worstWhat = L.what }
+    }
+    if (!fails) console.log('ok   every line on the cover holds over a pure white photograph (worst '
+      + worst.toFixed(1) + ':1, "' + worstWhat + '", across ' + lines.length + ' lines)');
+  } catch (e) { bad('we_cover_legible threw: ' + (e && e.message || e)) }
+  await app.close();
+  console.log(fails ? '\n' + fails + ' FAIL' + (fails > 1 ? 'S' : '') : '\nall ok');
+  process.exit(fails ? 1 : 0);
+})();
