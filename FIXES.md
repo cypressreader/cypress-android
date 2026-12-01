@@ -389,3 +389,12 @@ STILL OPEN
 - B7 Account: new personal developer accounts had a closed-test rule (a group of testers for two weeks before production); NOT re-verified today, check in the console.
 - B8 arm64 only (NEURAL=1): no x86 Chromebooks/emulators. Accepted unless David wants them.
 - B9 privacy.html says 'made by Cy': Play's news policy wants clear ownership/contact; consider a fuller developer name to match the Play developer name.
+
+## we_back_levels closes its own story (intermittent, runner only)
+Seen on builds 700 and 716; the re-run of the identical commit passes. The story
+closes itself within a second or two of opening (`sp:null`, `L:[]`, `st:null`,
+`hl:3`, still in the magazine) so the first Back has no level to go up to. Not
+the last-resort pass (fixed in 1.443) and not the gallery fix (the magazine's
+story pages are built from `p,h2,h3` only). Look at the `WE.awayT` watchdog
+calling `weRdClose()` with no `fromPop`, which drops a layer. Instrument, do not
+retune. Gates can be run on a branch for free with `[apk]` in the commit message.
