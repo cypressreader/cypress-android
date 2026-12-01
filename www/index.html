@@ -10148,6 +10148,14 @@ function tidy(fr){
  fr.querySelectorAll('strong,b').forEach(b=>{if(!/^Follow topics and authors$/i.test(b.textContent.trim()))return;const pp=b.parentNode,box=pp&&pp.nodeType===1&&/^Follow topics and authors\s+from this story/i.test(pp.textContent.trim())?pp:null,n=(box||b).nextSibling,t=!box&&n&&n.nodeType===3&&/personalized homepage feed/i.test(n.data)?n:null,u=t?t.nextSibling:n;if(u&&u.nodeType===1&&/^(UL|OL)$/.test(u.tagName))u.remove();if(t)t.remove();(box||b).remove()})}catch(e){}
  const txt=k=>(k.textContent||'').trim(),els=()=>[...fr.childNodes].filter(k=>k.nodeType===1);
  const drop=k=>{if(k.parentNode)k.remove();else k.removed=true};
+ /* A PICTURE ON ITS OWN IS STILL A PICTURE (1 Dec 2026, David on a gallery that printed every caption and
+    not one photograph). The tests below all asked `querySelector('img')`, which looks at a block's
+    DESCENDANTS - so a block that IS an image answered no, and an image carries no text, so it was dropped
+    as an empty block. Reading a page flattens it, and a gallery's pictures arrive as bare top-level <img>:
+    measured on that story, 66 images on the page, 19 real ones after it was read, 1 after this function -
+    and the captions, being paragraphs, all stayed. That is how a page of captions with no pictures was
+    printed. It cost the magazine every inline picture it ever tried to offer, not just this gallery. */
+ const hasPic=k=>k.tagName==='IMG'||!!(k.querySelector&&k.querySelector('img'));
  /* 1. bylines, bios, roles, captions, share/follow rows and raw markdown left over */
  const names=new Set(),seen={};
  for(const k of els()){
@@ -10156,7 +10164,7 @@ function tidy(fr){
   seen[t]=(seen[t]||0)+1;if(seen[t]>1&&NAME.test(t))names.add(t);
  }
  for(const k of els()){
-  const t=txt(k),hasImg=k.querySelector&&k.querySelector('img');
+  const t=txt(k),hasImg=hasPic(k);
   /* what is left of a byline once the names are gone: ', Gaza correspondent, Istanbul, and' (no sentence starts with a comma) */
   if(k.tagName==='P'&&!hasImg&&t.length<120&&/^,/.test(t)){drop(k);continue}
   if(!t){if(!hasImg)drop(k);continue}
@@ -10178,7 +10186,7 @@ function tidy(fr){
  for(let i=0;i<kids.length;i++){
   const t=txt(kids[i]);
   /* a picture or its caption is never the end: a photo credit ('© Name') is a caption, and the story goes on after it */
-  if(acc>total*.35&&t.length<240&&END.test(t)&&kids[i].tagName!=='FIGURE'&&!kids[i].querySelector('img')){
+  if(acc>total*.35&&t.length<240&&END.test(t)&&kids[i].tagName!=='FIGURE'&&!hasPic(kids[i])){
    const rest=kids.slice(i+1);
    /* a short promo line mid-story ("Read more: …") is not the end when real story follows it: only that line goes */
    if((rest.filter(k=>txt(k).length>=90).length>=2&&rest.reduce((q,k)=>q+txt(k).length,0)>total*.25)||(/^(read (more|next)|related)\b/i.test(t)&&rest.some(k=>txt(k).length>=200))){drop(kids[i]);continue}
@@ -10193,7 +10201,7 @@ function tidy(fr){
  }
  els().forEach(k=>{
   const t=txt(k);
-  if(t.length<60&&!(k.querySelector&&k.querySelector('img'))&&(t===''||JUNK.test(t)))drop(k);
+  if(t.length<60&&!hasPic(k)&&(t===''||JUNK.test(t)))drop(k);
  });
  return isolateExtras(fr);
 }
@@ -15269,18 +15277,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.01e';const APP_LABEL='1.443';
-const CHANGES=["The magazine was throwing out stories it could have read. When a publisher would not hand a story over, the magazine gave up after three tries - even though tapping that story yourself would have sent the app after several other routes, including the publisher's own lightweight mobile copy. The magazine now goes after those routes too, quietly in the background, so fewer stories go missing and the issue arrives whole more often.","Closing a story could, now and then, rebuild the page you were coming back to while you were still arriving on it - and take you out of the magazine instead. The magazine now waits until you have come to rest before it tidies up."];
-const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
-DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
-/* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
-/* a touch screen. The Android WebView does not always answer 'coarse' to the plain pointer question the way a browser does, so a finger is also looked for the two other ways */
-const touchy=()=>{try{if(matchMedia('(any-pointer:coarse)').matches)return true}catch(e){}try{if((navigator.maxTouchPoints|0)>0)return true}catch(e){}return 'ontouchstart' in window};
-const splitAuto=()=>{try{const w=VW,h=VH;return w>=800&&h>=600&&w>h&&touchy()}catch(e){return false}};
-const splitMode=()=>S.splitm||(S.split===false?'off':S.split===true?'always':splitAuto()?'land':'off');
-const sideways=()=>{try{const a=screen.width,b=screen.height;if(a>0&&b>0&&a!==b)return a>b&&VW>=VH*.9}catch(e){}return VW>VH};/* the whole display, not the window: on the near-square Fold the status bar alone makes the window look wider than tall upright */
-const splitShape=()=>splitMode()==='always'||sideways();/* 'Sideways' means the display really is wider than tall: near-square upright windows (open Fold 859x847) stay single, per David; choose Always for those */
-/* mag3 (photo magazine look) is now always on: the hidden testing switch is gone */const isOn=k=>(k==='caps'||k==='typo'||k==='mag3')?true:k==='split'?splitMode()!=='off':DEF_ON.has(k)?S[k]!==false:!!S[k];
+const APP_VERSION='2026.12.01f';const APP_LABEL='1.444';
+const CHANGES=["Stories that are mostly photographs - a day-in-pictures gallery, for instance - arrived with every caption and not one picture. The cleaner that strips a page down to the story was throwing away any picture that stood on its own, which is how galleries are usually built. Those pictures are kept now, so a gallery reads as a gallery again."];
 /* the window size is read once per resize: reading innerWidth right after a story is put in made the browser lay out the whole story there and then (and again once its columns were set) */
 let VWH=null;addEventListener('resize',()=>{VWH=null},true);
 const isWide=()=>{const v=VWH||(VWH=[innerWidth,innerHeight]);return Math.min(v[0],v[1])>=600||v[0]>=760};

@@ -2652,3 +2652,6 @@ Fixes for cover flicker, Back button, tablet and fold covers, and pull to refres
 1.443
 - The magazine was throwing out stories it could have read. When a publisher would not hand a story over, the magazine gave up after three tries - even though tapping that story yourself would have sent the app after several other routes, including the publisher's own lightweight mobile copy. The magazine now goes after those routes too, quietly in the background, so fewer stories go missing and the issue arrives whole more often.
 - Closing a story could, now and then, rebuild the page you were coming back to while you were still arriving on it - and take you out of the magazine instead. The magazine now waits until you have come to rest before it tidies up.
+
+1.444
+- Stories that are mostly photographs - a day-in-pictures gallery, for instance - arrived with every caption and not one picture. The cleaner that strips a page down to the story was throwing away any picture that stood on its own, which is how galleries are usually built. Those pictures are kept now, so a gallery reads as a gallery again.

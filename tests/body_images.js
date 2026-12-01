@@ -42,6 +42,32 @@ const md='Title: x\n\nURL Source: https://x.test/a\n\nMarkdown Content:\n'+['Fir
  ck('"[Image: url]" is never shown as text',!/\[\s*Image/i.test(r.mdText),r.mdText.slice(0,200));
  ck('backup reader drops an ad network picture',!r.mdImgs.some(s=>/doubleclick/.test(s)),JSON.stringify(r.mdImgs));
  ck('backup reader still drops an author photo',!r.mdImgs.some(s=>/authors/.test(s)),JSON.stringify(r.mdImgs));
+
+ /* A GALLERY WHOSE PICTURES ARE NOT IN FIGURES (David, 1 Dec 2026: an "In pictures" story that printed every
+    caption and not one photograph). The publisher wraps each shot in plain divs and writes the caption in a
+    <p> beside it - no <figure>, no <figcaption> - and the reader flattens that to a bare top-level <img>
+    followed by its caption. Every "does this block hold a picture?" test used querySelector('img'), which
+    looks at DESCENDANTS, so a block that IS an image answered no and was dropped as empty. Measured on the
+    real story: 66 images on the page, 19 after it was read, 1 after the cleaner. */
+ const G='https://media.citizen.co.za/wp-content/uploads/2026/11/';
+ const CAP=i=>'Demonstrators gather in the square on November 30, 2026, the '+['first','second','third','fourth','fifth'][i-1]
+   +' day of a protest that has drawn crowds from across the region and shows no sign of ending. (Photo by A Photographer/Agency via Getty Images)';
+ const gal='<html><body><nav>menu</nav><article><h1>24 hours in pictures</h1>'
+   +[1,2,3,4,5].map(i=>'<div class="gallery-lightbox-item"><div class="gallery-lightbox-image">'
+     +'<img src="data:image/svg+xml,%3Csvg%3E%3C/svg%3E" data-lazy-src="'+G+'shot'+i+'.jpg" data-full-url="'+G+'shot'+i+'.jpg" alt="">'
+     +'</div><div class="gallery-lightbox-caption"><p>'+CAP(i)+'</p></div></div>').join('')
+   +'</article><footer>foot</footer></body></html>';
+ /* `tidy(fromHTML(...))` on purpose, which is the path a story really takes on its way to the reader and to
+    the magazine's picture pass. Measured on the real story: fromHTML gave 19 pictures and tidy left 1, so a
+    guard that stops at the parse cannot see this at all - the first version of this check passed on the
+    broken app. */
+ const g=await p0.evaluate(gal=>{const w=document.createElement('div');w.append(tidy(fromHTML(gal,'https://www.citizen.co.za/multimedia/x/')));
+   return {srcs:[...w.querySelectorAll('img')].map(i=>i.getAttribute('src')||''),text:w.textContent}},gal);
+ const shots=[1,2,3,4,5].filter(i=>g.srcs.some(s=>s.includes('shot'+i+'.jpg')));
+ const caps=[1,2,3,4,5].filter(i=>g.text.includes(CAP(i).slice(0,60)));
+ ck('a gallery keeps every photograph, not just its captions ('+shots.length+' of 5)',shots.length===5,JSON.stringify(g.srcs));
+ ck('a gallery keeps every caption ('+caps.length+' of 5)',caps.length===5,g.text.slice(0,160));
+ ck('a gallery prints as many pictures as captions',shots.length===caps.length,shots.length+' pictures, '+caps.length+' captions');
  await ctx0.close();
  /* layout: figure + caption stay together and never overlap the text, phone and tablet, both reading modes */
  for(const [name,vw,vh,mode] of [['phone scroll',390,800,'vertical'],['tablet pages',820,1180,'pages'],['phone pages',390,800,'pages']]){
