@@ -2883,3 +2883,7 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - **A gallery should read as a gallery:** open the "In pictures" story and count the photographs. The fixture proves 12 of 12 are drawn and the grid row `carried-large-day` finds no layout problem at four widths with larger text, but only a phone shows whether twelve pictures one caption apart actually READ well.
 - **Ordinary news stories can now carry their own pictures too** (Home, World, Business, Tech... — the three-section limit is gone). Watch for a related-stories rail sneaking in as if it were the article: the strip rule should stop it, and anything that slips through is a clearance question, not a layout one.
 - **Nothing uncleared can appear:** every picture still needs all six marks. If a picture ever appears that should not have, that is `clear` in the edition file, not the app.
+
+## 1.446 (the stranded credit line) — needs a real phone
+- **A credit under a picture must never read as a sentence of the story.** Open a Verge story with pictures (David's recording, 1 Dec: "GIF: Disney" appeared twice as its own line). Guarded offline in `tests/body_images.js`; a phone confirms it reads right in both reading modes.
+- **Watch that nothing real was swallowed:** a paragraph that merely begins "Video: ..." must still be part of the story. Guarded, but worth an eye on a real article.

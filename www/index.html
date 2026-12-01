@@ -6371,7 +6371,9 @@ function clean(n,base){
 const PROMOP=/(see more like this|personalized homepage feed|receive email updates|follow topics and authors|to your (daily )?(feed|homepage))/i;
 const PROMO2=t=>/^(enjoy the read\?|power up with unlimited access|join our newsletter|original reporting\. fearless)/i.test(t)||(t.length<80&&/^(become a member|join us\.? ?become a member|subscribe (today|to get the best of))/i.test(t));
 /* B100/B101/B-Verge: pictures and their captions as units. A converter's "[Image: address]" left in the text becomes the picture (or goes), a gallery's small copies of pictures already shown are dropped, and a photo credit set loose under a picture is tied to it as its caption */
-const CREDLINE=/^(photo|image|picture|credit|illustration|source|courtesy)s?(\s+by)?\s*[:\/]/i;
+/* WIDENED 1 Dec 2026: a moving picture is credited by what it is - 'GIF: Disney' on a Verge story David
+   recorded - and those words were not on the list, so the credit stood alone in the prose. */
+const CREDLINE=/^(photo|image|picture|credit|illustration|source|courtesy|gif|video|screenshot|graphic|animation)s?(\s+by)?\s*[:\/]/i;
 function figureUnits(w){
  const tw=document.createTreeWalker(w,4),hits=[];let nd;while(nd=tw.nextNode())if(/\[\s*(image|photo|picture|img)\b[^\]]*\]/i.test(nd.data))hits.push(nd);
  hits.forEach(t=>{
@@ -6399,6 +6401,17 @@ function figureUnits(w){
   const tx=nx.textContent.replace(/\s+/g,' ').trim();if(!tx||tx.length>200||!CREDLINE.test(tx))return;
   const f=document.createElement('figure'),c=document.createElement('figcaption');
   blk.replaceWith(f);f.append(blk);c.append(...nx.childNodes);nx.remove();f.append(c);tidyFigure(f);
+ });
+ /* AND A CREDIT THAT FOLLOWS A FIGURE WHICH ALREADY HAS A CAPTION (1 Dec 2026, David's recording of a Verge
+    story: the picture carried "Disney Plus is adding a hub for live TV." and then "GIF: Disney" stood on its
+    own in the prose, twice in one story). The pass above only wraps an image that is NOT already in a figure,
+    so a publisher who files the caption and the credit as two separate blocks left the second one loose - the
+    very thing the rule exists to prevent. It joins the caption it belongs to. */
+ [...w.querySelectorAll('figure')].forEach(fg=>{
+  const nx=fg.nextElementSibling;if(!nx||!/^(P|DIV|SMALL|SPAN|EM|I)$/.test(nx.tagName)||nx.querySelector('img,picture,figure'))return;
+  const tx=nx.textContent.replace(/\s+/g,' ').trim();if(!tx||tx.length>200||!CREDLINE.test(tx))return;
+  let c=fg.querySelector('figcaption');if(!c){c=document.createElement('figcaption');fg.append(c)}
+  c.append(document.createTextNode((c.textContent.trim()?' ':'')+tx));nx.remove();
  });
 }
 function tidyFrag(f){
@@ -10203,6 +10216,12 @@ function tidy(fr){
   const t=txt(k);
   if(t.length<60&&!hasPic(k)&&(t===''||JUNK.test(t)))drop(k);
  });
+ /* THE CREDIT UNDER A PICTURE, JOINED HERE TOO (1 Dec 2026). `figureUnits` does this already, but it runs
+    while the page is still being pulled apart, and a figure that is only put together afterwards was never
+    offered to it - which is how "GIF: Disney" stood alone in the prose of a Verge story David recorded, twice,
+    under a picture that already had its caption. This is the last pass over the finished article, so it is
+    where the shape is final. Doing it twice costs nothing: there is no loose credit left to join. */
+ try{figureUnits(fr)}catch(e){}
  return isolateExtras(fr);
 }
 /* ---------- author and site notes: fold bios and site blurbs at the very start or end of a story ---------- */
@@ -15277,8 +15296,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.01g';const APP_LABEL='1.445';
-const CHANGES=["A story now carries the pictures that belong to it, not just one. A gallery arrives as a gallery, and an ordinary story shows the photographs the publisher put inside it. Every picture still has to be the publisher's own, big enough to print, and cleared before it appears."];
+const APP_VERSION='2026.12.01h';const APP_LABEL='1.446';
+const CHANGES=["The line crediting a photographer could end up stranded in the middle of a story, as if it were a sentence of its own. It now sits with the picture it belongs to."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */

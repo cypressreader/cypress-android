@@ -68,6 +68,27 @@ const md='Title: x\n\nURL Source: https://x.test/a\n\nMarkdown Content:\n'+['Fir
  ck('a gallery keeps every photograph, not just its captions ('+shots.length+' of 5)',shots.length===5,JSON.stringify(g.srcs));
  ck('a gallery keeps every caption ('+caps.length+' of 5)',caps.length===5,g.text.slice(0,160));
  ck('a gallery prints as many pictures as captions',shots.length===caps.length,shots.length+' pictures, '+caps.length+' captions');
+
+ /* A CREDIT UNDER A PICTURE THAT ALREADY HAS A CAPTION (David's recording, 1 Dec 2026: a Verge story where
+    "GIF: Disney" stood on its own in the prose, twice). Two faults in one: "GIF" was not among the words that
+    mark a credit line, and the pass that joins a credit to its picture only ever looked at pictures NOT
+    already in a figure - so a publisher who files caption and credit as two blocks left the second loose.
+    Run through `tidy(fromHTML(...))`, the path a story really takes. */
+ const vp = n => '<p>' + ('Paragraph ' + n + ' of the story runs on at an ordinary length so there is real text around the picture. ').repeat(3) + '</p>';
+ const verge = '<html><body><article><h1>Disney Plus finishes adding Hulu</h1>' + vp(1)
+   + '<figure><img src="https://cdn.vox-cdn.com/thumbor/x/hub.jpg" width="1200" height="800" alt="">'
+   + '<figcaption>Disney Plus is adding a hub for live TV.</figcaption></figure><p>GIF: Disney</p>' + vp(2)
+   /* and a paragraph that merely BEGINS with one of those words must stay in the story */
+   + '<p>Video: a paragraph that begins with a word on the list but runs on far too long to be a credit, carrying '
+   + 'several clauses and a good deal of ordinary prose so that it is plainly part of the story and not a line under a picture.</p>' + vp(3)
+   + '</article></body></html>';
+ const vg = await p0.evaluate(verge => { const w = document.createElement('div'); w.append(tidy(fromHTML(verge, 'https://www.theverge.com/x/')));
+   return { loose: [...w.querySelectorAll('p')].map(x => x.textContent.trim()).filter(t => /^(gif|screenshot|photo|image|credit)\s*:/i.test(t)),
+     caps: [...w.querySelectorAll('figcaption')].map(c => c.textContent.replace(/\s+/g, ' ').trim()),
+     longKept: [...w.querySelectorAll('p')].some(x => /plainly part of the story/.test(x.textContent)) } }, verge);
+ ck('a credit under a captioned picture is never left loose in the prose', !vg.loose.length, JSON.stringify(vg.loose));
+ ck('that credit joins the caption it belongs to', vg.caps.some(c => /GIF: Disney/.test(c)), JSON.stringify(vg.caps));
+ ck('a long paragraph that merely starts with "Video:" stays in the story', vg.longKept, JSON.stringify(vg));
  await ctx0.close();
  /* layout: figure + caption stay together and never overlap the text, phone and tablet, both reading modes */
  for(const [name,vw,vh,mode] of [['phone scroll',390,800,'vertical'],['tablet pages',820,1180,'pages'],['phone pages',390,800,'pages']]){
