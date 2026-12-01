@@ -5697,10 +5697,16 @@ html.lowp .we *,html.lowp .we *::before{animation:none!important;transition:none
    blowing one up full-bleed behind the masthead is the opposite of that - the stylebook's own worry. A drawn
    cover keeps the letterbox above, which is also the shape its artwork is composed for. */
 .we .we-cv.we-csp .we-csf{height:100%}
-/* the picture is left alone through its middle: the top carries the Contents link, the caption and the
-   edition line, the foot carries the masthead and the headlines, and each needs its own ground. */
-.we .we-cv.we-csp .we-csf::after{background:linear-gradient(180deg,rgba(6,12,28,.30),rgba(6,12,28,.08) 15%,rgba(6,12,28,0) 31%,rgba(6,12,28,0) calc(var(--cvt,58%) - 10%),rgba(6,12,28,.72) var(--cvt,58%),rgba(6,12,28,.88) 100%)}
-.we.we .we-cv.we-csp .we-csf::after{background:linear-gradient(180deg,rgba(5,18,12,.30),rgba(5,18,12,.08) 15%,rgba(5,18,12,0) 31%,rgba(7,26,17,0) calc(var(--cvt,58%) - 10%),rgba(7,26,17,.72) var(--cvt,58%),rgba(7,26,17,.88) 100%)}
+/* THE SHADE IS THERE TO CARRY THE TYPE AND FOR NOTHING ELSE (David, 1 Dec 2026: "It's just there to help
+   the person read the text. Currently it covers so much of the picture.").
+   Three things were covering picture that did not need to be: a 0.30 veil across the top (the Contents link
+   and the caption carry their own 0.82 panels, so it was buying nothing), a 0.88 deepening at the foot
+   (0.66 already clears WCAG over a pure white photograph), and a climb from clear to full dark compressed
+   into 10% of the page - which, landing on smooth sky right at the masthead, read as a drawn line across
+   the spread rather than as shade. It is now one eased climb over 24%, flattening into the type instead of
+   arriving at it, so there is no edge to find, and the picture is untouched above it. */
+.we .we-cv.we-csp .we-csf::after{background:linear-gradient(180deg,rgba(6,12,28,0) calc(var(--cvt,58%) - 24%),rgba(6,12,28,.03) calc(var(--cvt,58%) - 19%),rgba(6,12,28,.10) calc(var(--cvt,58%) - 15%),rgba(6,12,28,.20) calc(var(--cvt,58%) - 11%),rgba(6,12,28,.33) calc(var(--cvt,58%) - 7.5%),rgba(6,12,28,.46) calc(var(--cvt,58%) - 4.5%),rgba(6,12,28,.59) calc(var(--cvt,58%) - 2%),rgba(6,12,28,.68) var(--cvt,58%),rgba(6,12,28,.70) 100%)}
+.we.we .we-cv.we-csp .we-csf::after{background:linear-gradient(180deg,rgba(7,26,17,0) calc(var(--cvt,58%) - 24%),rgba(7,26,17,.03) calc(var(--cvt,58%) - 19%),rgba(7,26,17,.10) calc(var(--cvt,58%) - 15%),rgba(7,26,17,.20) calc(var(--cvt,58%) - 11%),rgba(7,26,17,.33) calc(var(--cvt,58%) - 7.5%),rgba(7,26,17,.46) calc(var(--cvt,58%) - 4.5%),rgba(7,26,17,.59) calc(var(--cvt,58%) - 2%),rgba(7,26,17,.68) var(--cvt,58%),rgba(7,26,17,.70) 100%)}
 .we .we-cv.we-csp .we-ci{justify-content:flex-end;padding:16cqw 8.8cqw 10cqw;min-height:100%}
 /* the caption belongs to the picture, so it sits at the top of the second page where the sky is, not across
    the rubble in the corner the eye reaches last */
