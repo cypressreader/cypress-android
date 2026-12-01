@@ -2891,3 +2891,9 @@ headline lying across it. Both the grid track and the row itself now have a cont
 ## 1.446 (Back keeps its level) — what to try on the phone
 - **The situation that caused it:** a fresh install (welcome panel) or the first open after an update (what's-new panel). Dismiss the panel, go into the magazine, open a story, then press Back twice. It must go story -> section page -> Contents, never straight out of the app.
 - **Also worth checking the old symptom is gone:** the magazine seeming to throw you back to the cover at random while reading.
+
+## 1.447 (the full-bleed cover) — what to try on the phone
+- **Unfold and open the magazine.** The cover should be one photograph across both pages, masthead and headlines set into its foot, no empty right-hand page and no step in the darkening down the middle of the spread.
+- **Folded, the cover must be exactly as it was** — the phone uses a different layout that this change never touches.
+- **On a night with no cleared photograph** the cover falls back to drawn artwork, which deliberately keeps the old letterbox. Worth seeing once that it still looks right.
+- Legibility over a bright picture is guarded offline (`tests/we_cover_legible.js`, in the build's gate), but a real photograph on a real screen is the only way to judge whether the scrim reads as part of the picture or as a stain on it.
