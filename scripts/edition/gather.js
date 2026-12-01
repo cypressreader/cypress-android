@@ -92,13 +92,28 @@ function candidates(){
       the publisher's own address. Nothing is judged here - that is the clearance pass. */
    /* `after` is how many paragraphs stood before a picture in the article, so the edition can put it back where
       the publisher had it instead of guessing. The reader clamps it; this only has to be the right order. */
+   /* THE CAPTION IS NOT ALWAYS IN A <figcaption> (1 Dec 2026, David on an 'In pictures' story that printed
+      every caption and not one photograph). A picture may only be placed inside a story if the publisher
+      captioned it - that caption is both the proof it is not furniture and the credit the app prints. The
+      test for it was `figure > figcaption`, and a great many publishers do not write that: this gallery puts
+      each shot in plain divs with the words in a paragraph beside it, so all 18 of its photographs counted as
+      uncaptioned and were thrown away. Measured on that story: 18 pictures, 0 with a caption the pass could
+      see. So the paragraph that FOLLOWS a picture is read as its caption too - but only when it carries the
+      photographer's credit a caption ends with ('(Photo by ...)', 'Picture: ...'), which is what separates a
+      caption from the next paragraph of the article. All 18 match it; across ten ordinary stories from the
+      same edition, not one body paragraph does. */
+   const CRED=/\((?:photo|picture|image|photograph)\b[^)]{0,90}\)\s*$|(?:^|[.\u2014\u2013-]\s*)(?:photo|picture|photograph|image|credit|pictures)\s*:\s*[^.]{2,80}$/i;
+   const capNear=im=>{const nx=im.nextElementSibling;if(!nx||nx.tagName!=='P')return '';
+    const t=nx.textContent.replace(/\s+/g,' ').trim();
+    return t.length>2&&t.length<=700&&CRED.test(t)?t:''};
    let seen=0;const pics=[...n.querySelectorAll('p,h2,h3,img')].map(im=>{
     if(im.tagName!=='IMG'){seen++;return null}
     const fig=im.closest('figure'),cap=fig&&fig.querySelector('figcaption');
+    const near=cap?'':capNear(im);
     return{after:seen,src:im.getAttribute('src')||im.getAttribute('data-src')||'',
       w:+im.getAttribute('width')||0,h:+im.getAttribute('height')||0,
       alt:(im.getAttribute('alt')||'').replace(/\s+/g,' ').trim().slice(0,160),
-      cap:cap?cap.textContent.replace(/\s+/g,' ').trim().slice(0,220):''};
+      cap:(cap?cap.textContent.replace(/\s+/g,' ').trim():near).slice(0,220)};
    }).filter(x=>x&&/^https:\/\//.test(x.src));
    /* THE PUBLISHER'S LEAD PHOTOGRAPH, which this never looked for (review of 2026-11-27). The pictures above
       come only from <img> inside the article text. A news site's main photograph is very often NOT there: it is
