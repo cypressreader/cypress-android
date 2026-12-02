@@ -17584,7 +17584,7 @@ function weSwipe(sc){
   return F};
  const nrun=async(F,goal)=>{F.commit=goal===1;await F.go;if(F.dead)return;
   if(F.fail){WE.curlWhy=F.fail;NCURL=null;F.dead=true;if(FL===F)FL=null;sc.classList.remove('we-fl');sc.scrollLeft=(F.commit?F.to:(F.dir>0?F.to-st():F.to+st()))*pw();lab();return}
-  let r=null;try{r=await NCURL.run({to:goal,ms:Math.max(170,Math.round((two()?620:500)*(F.p>0?Math.pow(Math.abs(goal-F.p),.7):1)))})}catch(e){}
+  let r=null;try{r=await NCURL.run({to:goal,ms:Math.max(220,Math.round((two()?840:680)*(F.p>0?Math.pow(Math.abs(goal-F.p),.7):1)))/* David on the test build, 2 Dec: 'A little fast' - a third slower than the first native builds (620 and 500 ms) */})}catch(e){}
   if(F.dead)return;F.dead=true;
   if(goal===0){sc.scrollLeft=(F.dir>0?F.to-st():F.to+st())*pw();lab();await raf2()}
   if(FL===F)FL=null;sc.classList.remove('we-fl');lab();WE.curlLast={how:F.how,begin:F.ms1,target:F.ms2,tries:F.tries,wait:Math.round(F.tr-F.t0)||0,frames:r&&r.frames,worst:r&&r.worst};
