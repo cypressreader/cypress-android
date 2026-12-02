@@ -48,6 +48,11 @@ public class MainActivity extends BridgeActivity {
         } catch (Throwable t) {
             Log.w(TAG, "summary plugin not registered: " + t);
         }
+        try {
+            registerPlugin(CyCurlPlugin.class);
+        } catch (Throwable t) {
+            Log.w(TAG, "page curl plugin not registered: " + t);
+        }
         super.onCreate(savedInstanceState);
 
         // Keep the app out from under the status bar, camera cut-out, navigation bar and keyboard.

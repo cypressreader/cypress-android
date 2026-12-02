@@ -17666,7 +17666,7 @@ function weSwipe(sc){
    return{book,key,T:{st:stp,N,sw,hx,dir}}}catch(e){return null}};
  /* once a page has settled, the leaf for the NEXT turn forward is made ready and left lying exactly over the page, all but invisible, so its strips are already
     drawn when the finger comes. Any change to the page makes it stale: the key is checked again when the turn starts and a stale one is thrown away */
- const prep=WE.prep=()=>{clearTimeout(prep.t);prep.t=setTimeout(()=>{try{if(FL||id||!sc.isConnected||S.sel!=='we')return;const t2=two(),i=WE.pg|0,P=sc.children,w=pw();
+ const prep=WE.prep=()=>{clearTimeout(prep.t);prep.t=setTimeout(()=>{try{if(FL||id||!sc.isConnected||S.sel!=='we')return;if(useN()){if(PRE){PRE.book.remove();PRE=null}return}const t2=two(),i=WE.pg|0,P=sc.children,w=pw();
    if(i+st()>top()){if(PRE){PRE.book.remove();PRE=null}return}
    const pgF=t2?P[i+1]:P[i],pgB=t2?P[i+2]:null,key=bowKey(1,i,pgF,pgB);if(PRE&&PRE.key===key)return;if(PRE){PRE.book.remove();PRE=null}
    const B=mkBow(1,t2,w,pgF,pgB,key);if(B){B.book.style.opacity='.01';curlPose(B.T,0);PRE=B}}catch(e){}},700)};
@@ -17710,6 +17710,33 @@ function weSwipe(sc){
      op(front,s*.9);op(back,s*.8);op(under,Math.max(0,Math.cos(a*rad))*.95+ (a<90?.05:0));op(stay,Math.max(0,-Math.cos(a*rad))*.85)}},
    end(ok){FL=null;if(bow)bow.book.remove();sh.forEach(s=>s.remove());els.forEach(e=>{e.classList.remove('we-flp');const st=e.style;st.transform=st.transformOrigin=st.zIndex=st.willChange=st.visibility=''});sc.classList.remove('we-fl');sc.style.perspective=sc.style.perspectiveOrigin='';if(ok)sc.scrollLeft=to*w;lab();prep()}};
   F.set(0);return FL=F};
+ /* THE NATIVE CURL (David, 2 Dec 2026, after asking how Play Books, Kindle and Apple Books are so smooth: 'Yes build the native curl'). In the Android app the turn
+    is drawn by Android (native/extras/CyCurlPlugin.java): it takes a picture of the magazine, lays it over the page, and bends THAT - one picture on the graphics
+    chip, nothing copied or laid out in the page. The page underneath jumps to where the turn is going as soon as the picture is up, so when the picture is taken
+    away the live page is already there. Where the turn has to SHOW the page it is going to (the back of a leaf on a spread, a page coming back on a phone) a second
+    picture is taken after the jump. If Android says no at any point, this turn simply lands and every later one is the web turn above. The web keeps the web turn. */
+ let NCURL=(()=>{try{if(!NATIVE)return null;const C=window.Capacitor;return (C.Plugins&&C.Plugins.CyCurl)||(C.registerPlugin?C.registerPlugin('CyCurl'):null)}catch(e){return null}})();
+ const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+ const nflip=dir=>{const t2=two(),i=WE.pg|0,to=i+dir*st();if(to<0||to>top())return null;const w=pw(),B=sc.getBoundingClientRect(),P=sc.children;
+  let bg='#f3ecdc';try{const m=getComputedStyle(P[t2&&dir>0?i+1:i]).backgroundColor.match(/\d+/g);if(m)bg='#'+m.slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join('')}catch(e){}
+  const F={dir,to,p:0,commit:true,native:true,ready:false,moved:false,fail:false,t0:performance.now(),
+   set(p){F.p=Math.max(0,Math.min(1,p));if(F.ready)NCURL.set({p:F.p}).catch(()=>{})},
+   /* finished at once (a new touch, a jump elsewhere): the page is put where the turn was going, or back, and the picture is taken down */
+   end(ok){if(FL===F)FL=null;F.dead=true;sc.classList.remove('we-fl');sc.scrollLeft=(ok?to:i)*w;lab();try{NCURL&&NCURL.end({}).catch(()=>{})}catch(e){}}};
+  sc.classList.add('we-fl');FL=F;
+  F.go=(async()=>{try{const r=await NCURL.begin({x:B.left,y:B.top,w:B.width,h:B.height,vw:innerWidth,two:t2,dir,bg});F.how=r&&r.how;F.ms1=r&&r.ms;if(F.dead)return;
+    sc.scrollLeft=to*w;lab();F.moved=true;
+    if(t2||dir<0){await raf2();if(F.dead)return;const r2=await NCURL.target({});F.ms2=r2&&r2.ms;if(F.dead)return}
+    F.ready=true;if(F.p>0)NCURL.set({p:F.p}).catch(()=>{})}catch(e){F.fail=String(e&&e.message||e)}})();
+  return F};
+ const nrun=async(F,goal)=>{F.commit=goal===1;await F.go;if(F.dead)return;
+  if(F.fail){WE.curlWhy=F.fail;NCURL=null;F.dead=true;if(FL===F)FL=null;sc.classList.remove('we-fl');sc.scrollLeft=(F.commit?F.to:(F.dir>0?F.to-st():F.to+st()))*pw();lab();return}
+  let r=null;try{r=await NCURL.run({to:goal,ms:Math.max(170,Math.round((two()?620:500)*(F.p>0?Math.pow(Math.abs(goal-F.p),.7):1)))})}catch(e){}
+  if(F.dead)return;F.dead=true;
+  if(goal===0){sc.scrollLeft=(F.dir>0?F.to-st():F.to+st())*pw();lab();await raf2()}
+  if(FL===F)FL=null;sc.classList.remove('we-fl');lab();WE.curlLast={how:F.how,begin:F.ms1,target:F.ms2,wait:Math.round(F.tr-F.t0)||0,frames:r&&r.frames,worst:r&&r.worst};
+  try{await NCURL.end({})}catch(e){}};
+ const useN=()=>!!NCURL&&!S.weFlat&&!rm.matches;
  /* settle a turn from where it is to done (1) or back down (0): the whole turn eases in and out; one let go of mid-way only eases out */
  const run=(F,goal)=>{cancelAnimationFrame(raf);clearTimeout(tm);F.commit=goal===1;const p0=F.p,span=Math.abs(goal-p0);if(span<.002){F.end(F.commit);return}
   const ms=Math.max(170,(two()?640:470)*(p0>0?Math.pow(span,.7):1)),t=performance.now(),ez=p0>0?k=>1-Math.pow(1-k,3):k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
@@ -17718,7 +17745,7 @@ function weSwipe(sc){
  WE.slide=to=>{land();to=Math.max(0,Math.min(top(),two()?to-(to%2):to));const from=sc.scrollLeft,end=to*pw(),i=WE.pg|0;
   if(rm.matches||Math.abs(end-from)<1){dest=to;return land()}
   /* one page (or one spread) on: the leaf. Further than that is a jump across the book, which slides as it always did */
-  if(Math.abs(to-i)===st()&&Math.abs(from-i*pw())<1){const F=flip(to>i?1:-1);if(F)return run(F,1)}
+  if(Math.abs(to-i)===st()&&Math.abs(from-i*pw())<1){const F=(useN()?nflip:flip)(to>i?1:-1);if(F)return F.native?nrun(F,1):run(F,1)}
   dest=to;sc.classList.add('we-mv');
   const ms=Math.min(260,110+Math.abs(end-from)/pw()*60),t=performance.now(),f=n=>{const k=Math.min(1,(n-t)/ms);sc.scrollLeft=from+(end-from)*(1-Math.pow(1-k,3));lab();if(k<1)raf=requestAnimationFrame(f);else land()};
   raf=requestAnimationFrame(f);tm=setTimeout(land,ms+120)};
@@ -17728,14 +17755,14 @@ function weSwipe(sc){
   if(!drag){if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*1.2)return;drag=1;try{host.setPointerCapture(ev.pointerId)}catch(e){}}
   ev.stopPropagation();if(rm.matches)return;const dir=dx<0?1:-1;
   if(FL&&FL.dir!==dir)FL.end(false);/* the finger crossed back over where it started: the other page is the one being turned now */
-  const F=FL||flip(dir);if(F)F.set(Math.abs(dx)/(pw()*(two()?1.7:.92)))};
+  const F=FL||(useN()?nflip:flip)(dir);if(F)F.set(Math.abs(dx)/(pw()*(two()?1.7:.92)))};
  host.onpointerup=ev=>{if(!id||(ev.pointerId||1)!==id)return;id=0;const dx=ev.clientX-x0,dy=ev.clientY-y0,dt=Math.max(1,ev.timeStamp-t0);
   try{host.releasePointerCapture(ev.pointerId)}catch(e){}
-  if(drag){drag=0;swallow=ev.timeStamp;const flick=Math.abs(dx)/dt>.35&&Math.abs(dx)>24;if(FL)run(FL,(FL.p>.3||flick)&&(dx<0?1:-1)===FL.dir?1:0);else if(rm.matches&&(Math.abs(dx)>pw()*.25||flick))WE.turn(dx<0?1:-1);return}
+  if(drag){drag=0;swallow=ev.timeStamp;const flick=Math.abs(dx)/dt>.35&&Math.abs(dx)>24;if(FL){const F=FL,goal=(F.p>.3||flick)&&(dx<0?1:-1)===F.dir?1:0;F.tr=performance.now();if(F.native)nrun(F,goal);else run(F,goal)}else if(rm.matches&&(Math.abs(dx)>pw()*.25||flick))WE.turn(dx<0?1:-1);return}
   if(Math.abs(dx)>28&&Math.abs(dx)>Math.abs(dy)*1.4){ev.stopPropagation();WE.turn(dx<0?1:-1)}};
  prep();
  host.ondragstart=ev=>ev.preventDefault();/* a mouse drag that starts on a headline link would be a link drag, and cancel the turn */
- host.onpointercancel=()=>{id=0;if(drag){drag=0;if(FL)run(FL,0)}};
+ host.onpointercancel=()=>{id=0;if(drag){drag=0;if(FL){if(FL.native)nrun(FL,0);else run(FL,0)}}};
 }
 /* Issue 32 rule 6: a story IS magazine pages inside the edition - no reader overlay. The pages are built from the cleaned story the preload already stored, and filled by measuring: paragraphs go on until the page is full, then the next page starts. */
 const WE_JUNK=/\b(sections?|menu|subscribe|sign ?in|log ?in|newsletter|share this|follow us|comments?|forum|advertisement|sponsored|related|read more|more from|theme|pin to story|skip to|privacy|cookies?|consent|accept all|manage (your )?(choices|settings)|dark mode|light mode|red alert|support us|donate|account|notifications?|most popular|trending|back to top|agree and close|learn more|welcome to|please select your experience|watch live|breaking news|just in|video player is loading|play video|skip (backward|forward)|advertising|current time|duration|remaining time|picture-in-picture|fullscreen|copy\/paste the script below|view more|mute|unmute|loaded|stream type|playback rate|reset done|weather)\b/i;
