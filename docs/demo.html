@@ -3675,7 +3675,7 @@ html.rdx .cols.rfok .kr{display:none}
 @media(prefers-reduced-motion:reduce){.star.flo,#st.flo{animation:none;outline:2px solid #f4c25a;outline-offset:2px}.sburst{display:none}}
 .rf-junk{display:block;margin:14px auto 0;padding:4px 10px;border:0;background:none;color:var(--mut);font:italic 400 13px var(--sans);text-decoration:underline;cursor:pointer;opacity:.75}
 /* cluster D: article templates */
-#rd .cols.tplb{--fs:calc(var(--fsu,18px)*1.16);--lh:1.58}
+#rd .cols.tplb{--fs:var(--fsu,18px);--lh:1.58}/* David 2026-12-02: a short story was set 16% larger than any other (21px, ~29 letters a line on a phone); it reads at the reader's own size now */
 #rd .cols.tplf{--fs:calc(var(--fsu,18px)*.98);--lh:1.74}
 html.rdx .cols.tplb .tt{font-size:clamp(28px,6.4vw,40px);line-height:1.08;letter-spacing:-.005em}
 html.rdx .cols.tplb img.hero{aspect-ratio:16/9;max-height:calc(var(--ih)*.42)}
@@ -5807,6 +5807,25 @@ html.lowp .we *,html.lowp .we *::before{animation:none!important;transition:none
 .we-v2 .we-bd .we-pq2{border-top:6px solid var(--wa);border-bottom:0;padding:.7em 0 0;font-size:clamp(26px,7.2cqw,38px);line-height:1.15;margin-top:0}
 .we-v2 .we-bd .we-dc::first-line{font-variant-caps:all-small-caps;letter-spacing:.06em}
 .we-fin{margin-top:auto;padding-top:6cqw;text-align:center}
+/* ---- ONE STORY PAGE FOR THE READER AND THE MAGAZINE (David, 2 Dec 2026: 'Do all six') ----
+   Measured on the same story at 412px: the reader's text was 21px against the magazine's 15, its summary line bigger than the text, grey and hyphenated, its
+   paragraphs indented like a novel while the magazine spaced them, the magazine's byline in bold typewriter capitals, and the reader's story sat in a bordered card.
+   (1) text: the magazine comes up to the reader's size; (2) the reader's summary is set like the magazine's; (3) the magazine's small print is the reader's quiet sans;
+   (4) one opening letter and spaced paragraphs in both; (5) the reader's page has no card round it and its tools lose their rings; (6) the magazine's story headline wears the app's display face. */
+.we-sp .we-bd.we-bd{font-size:calc(clamp(17px,4.5cqw,18px)*var(--wsz,1)*var(--wfs,1))}
+html body #rd#rd .cols .whyit:not(.ai) p{font-size:.94em!important;line-height:1.45;color:var(--ink);hyphens:none;-webkit-hyphens:none}
+.we.we .we-sp .we-by{font:400 12px/1.5 var(--sans)!important;letter-spacing:0;text-transform:none;color:var(--wm);border:0;padding:0;margin:.9em 0 0}
+.we.we .we-sp figcaption,.we.we .we-sp .we-cr{font-family:var(--sans)!important;letter-spacing:0;text-transform:none}
+html body #rd#rd .cols .body p:is(:not([class]),.dropcap){text-indent:0;margin-bottom:.85em}
+html body #rd#rd .cols .body p.dropcap .dcap{font-size:3.35em;line-height:.8;padding:.06em .08em 0 0;color:var(--logo)}
+html body #rd#rd .cols .body p.dropcap .dcl{font-variant-caps:all-small-caps;letter-spacing:.04em;font-weight:inherit;font-style:normal}
+.we.we .we-bd .we-dc::first-letter{color:var(--wa)}
+#rd#rd .book{margin:0 0 env(safe-area-inset-bottom,0px)}
+#rd#rd .view,#rd#rd .tf{border-color:transparent;border-radius:0}
+#rd#rd .bar{border-bottom:1px solid var(--ln)}
+#rd#rd .bar .ib{border-color:transparent}
+.we.we .we-sp .we-sh{font-family:var(--disp,"Instrument Serif",Georgia,serif);font-weight:400;letter-spacing:0;font-size:clamp(29px,8.4cqw,46px)}
+
 .we-bd>.we-fin{margin-top:6cqw}
 /* THE MARK CLOSES UP BEFORE IT COSTS A PAGE. It is furniture - a glyph, three words and the shelf button -
    and when the last page is nearly full it was the thing that pushed a new page into being, carrying one
@@ -17690,7 +17709,7 @@ function weDek(t){t=String(t||'').trim();if(!t)return '';const abbr=/(\b([A-Z]\.
 /* a headline is edited for rhythm: it breaks into stacked lines where the sense turns (after a colon, or at a dash) */
 function weStack(t){const x=String(t||'');const m=x.match(/^(.{8,}?(?::| \u2014 | \u2013 | - ))\s*(.{8,})$/);return m?esc(m[1].trim())+'<br>'+esc(m[2]):esc(x)}
 function weHead(a,n){const dt=a.date?new Date(a.date).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
- return `<div class="we-sk">${n?n+' &middot; ':''}${esc((a.wsec||'').toUpperCase())}</div><h2 class="we-sh">${weStack(a.title)}</h2>${weDek(a.wdek)?`<p class="we-ss">${esc(weDek(a.wdek))}</p>`:''}<p class="we-by">${a.wby?'By '+esc(a.wby)+' &middot; ':''}${esc(a.ft||'')}${dt?' &middot; '+esc(dt):''}${a.wpc&&WE.pic&&WE.pic.has(a.link)?' &middot; Photo: '+esc(weCred(a.wpc)):''}</p>`}/* the credit goes with the picture: never printed where no picture of ours was shown */
+ return `<div class="we-sk">${n?n+' &middot; ':''}${esc((a.wsec||'').toUpperCase())}</div><h2 class="we-sh">${weStack(a.title)}</h2>${weDek(a.wdek)?`<p class="we-ss">${esc(weDek(a.wdek))}</p>`:''}<p class="we-by">${a.wby?'By '+esc(a.wby)+' &middot; ':''}${esc(a.ft||'')}${dt?' &middot; '+esc(dt):''}${a.wpc&&WE.pic&&WE.pic.has(a.link)?'<span class="we-bc"> &middot; Photo: '+esc(weCred(a.wpc))+'</span>':''}</p>`}/* the credit goes with the picture: never printed where no picture of ours was shown */
 function wePage(a,first,scroll){const pg=document.createElement('section');
  pg.className='we-pg we-sp'+(scroll?' we-sx':'');pg.setAttribute('aria-label',a.title+(first?'':', continued'));
  pg.innerHTML=`<div class="we-in"><div class="we-sb"><button type="button" class="we-ex" data-werb><span aria-hidden="true">&#8249;</span> The World Edition</button>${first?`<span class="we-tls"><button type="button" data-wefs aria-label="Text size">Aa</button>${('speechSynthesis' in window)?'<button type="button" data-wels aria-label="Listen to this story">Listen</button>':''}<button type="button" data-wesh aria-label="Share this story">Share</button></span>`:`<small>${esc(a.ft||'')}${a.date?' &middot; '+esc(new Date(a.date).toLocaleDateString('en-US',{month:'short',day:'numeric'})):''}</small>`}</div>${first?weHead(a,a.wnum):''}<div class="we-bd"></div><p class="we-more" style="visibility:hidden">Turn for more <span aria-hidden="true">&#8250;</span></p></div><i class="we-fo" aria-hidden="true"></i>`;
@@ -17959,7 +17978,7 @@ let said=!!q,who='';
   }}
  /* issue 47 item 4: a story ends with a mark, and the next story is offered as a pause before the next section - never a hard cut */
  {const ix=WE.cur.indexOf(a),nx=ix>=0?WE.cur[ix+1]:null;let fin;
-  const mkFin=()=>{fin=document.createElement('div');fin.className='we-fin';
+  const mkFin=()=>{/* the photo credit is printed once: under the picture when the story page shows one, in the byline only when it does not */document.querySelectorAll('.we-sc .we-sp').forEach(pg=>{const bc=pg.querySelector('.we-bc');if(bc&&pg.querySelector('figcaption'))bc.remove()});fin=document.createElement('div');fin.className='we-fin';
   /* Keeping a story (David's choices sheet). It belongs at the end, where a reader has just decided what they
      think of it, and it is set as one more quiet line of furniture rather than a button competing with the
      next story. It is the shelf's own save, so a kept story behaves exactly like one kept anywhere else. */
