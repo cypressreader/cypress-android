@@ -363,11 +363,14 @@ public class CyCurlPlugin extends Plugin {
             c.drawBitmap(bmp, src, dst, bp);
         }
 
+        /** Shades the slice just drawn. Slices overlap their neighbours by a hair so no gap shows between them; the shade must NOT, or every seam is
+         *  shaded twice and the sheet is striped (the emulator's pictures of 2 Dec showed exactly that). */
         private void dim(Canvas c, int colour, float alpha) {
             if (alpha <= .004f) return;
             sp.setColor(colour);
             sp.setAlpha(Math.round(255 * Math.max(0f, Math.min(1f, alpha))));
-            c.drawRect(dst, sp);
+            if (dst.width() > 1.6f) c.drawRect(dst.left + .6f, dst.top, dst.right - .6f, dst.bottom, sp);
+            else c.drawRect(dst, sp);
         }
 
         /** A soft shadow from x0 (dense) to x1 (nothing), the height of the page. */
