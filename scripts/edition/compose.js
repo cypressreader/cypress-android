@@ -152,6 +152,26 @@ function build(src){
    if(st.spare&&stories.length>=want){spare.push(o);continue}
    stories.push(o);kept.push({...st,section:s.name,words:r.words});
   }
+  /* A STORY ALONE ON ITS PAGE NEEDS SOMETHING TO PRINT (2 Dec 2026). A section with one story gives that story a page of its own, and the page
+     prints the headline, the outlet, and then a photograph, a drawing or plate, or the summary line - whichever the story has. Granta's feed
+     gives 'title + outlet' as its summary, which is rightly stripped above, so 'Sea Never Dry' reached its Long read page with nothing: 39
+     characters on an empty page. The layout check refused the page, the workflow refused the ISSUE, twice in one day, and the unread issue
+     with no pictures went out in its place. The same thing happened on 28 Nov with 'Americans Seen', also Granta. So: a story with nothing to
+     show does not open a section alone. A stand-by that has something takes its place; if there is none the section runs empty for this
+     issue, which the app and the check already treat as an ordinary day. The story is not thrown away - it waits with the stand-bys, where
+     the editor can still give it a picture or a plate and print it. */
+  /* ONLY WHEN THE PAGE WOULD REALLY BE A VOID. The first cut of this held back every lone story without a summary, and replaying the
+     2 Dec inputs it also swapped out the Life and In pictures stories - pages the check had passed, and that the editor fills with pictures
+     an hour later - for stand-bys nobody had asked for. The check refuses a page with under 50 characters of text and no picture; this
+     counts the same text (the page's number, the section's name, the headline and the outlet) and steps in under 60. */
+  {const bare=x=>!x.dek&&!x.photo&&!x.art&&!x.plate&&(3+s.name.length+String(x.t||'').length+String(x.o||'').length)<60;
+   if(stories.length===1&&bare(stories[0])){
+    const held=stories.pop(),i=spare.findIndex(x=>!bare(x));
+    if(i>=0)stories.push(spare.splice(i,1)[0]);
+    spare.push(held);
+    for(let k=kept.length-1;k>=0;k--)if(kept[k].l===held.l&&kept[k].section===s.name){kept.splice(k,1);break}
+    console.log('  held back: "'+held.t.slice(0,60)+'" ('+held.o+') would have stood alone on the '+s.name+' page with no summary, picture or drawing'+(i>=0?'; "'+stories[0].t.slice(0,50)+'" takes its place':'; the section runs empty'));
+   }}
   /* The lead follows the picture. A section opens on a page of its own, and that page is a photograph when its
      lead has one, so among the stories that survived, one with a cleared picture leads and the counting order
      decides the rest. This is how magazines have always chosen what opens a section. */
