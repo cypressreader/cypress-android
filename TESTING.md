@@ -2910,3 +2910,8 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - Poster, quote and big-number openings on Cypress, Newsprint, Sepia Rosewood, Black & White (day and night): seen in the cloud browser at phone size only. On Cypress at night the poster block is nearly the page color.
 - Two taps to change theme or remove a site with the sites list showing (Fold, unfolded): fixed and guarded in the browser (tests/side_tap.js); David to confirm on the Fold.
 - Theme picker shows four, plus Your theme for a reader on Slate/Coast/Aurora/Velvet: seen in the browser.
+## 1.453 - picture drift that moves (2 Dec 2026)
+- Picture drift, second try: now a slightly zoomed window sliding over the picture (about 40 px of travel on a phone card) and no longer off under the plain-scrolling default. Seen moving in the cloud browser only. On the Fold: is it visible, is scrolling still smooth (measured about 10-15% more work per scroll on a slowed CPU, no extra slow frames), does it stop in battery saver and with Reduce motion.
+- Pictures are cropped about 8% tighter on each side on Medium/Large cards (the price of the room to move): watch for faces cut at the edge.
+- Magazine pull quote moved away from its own paragraph: checked by the layout grid; look at an interview on the phone.
+- Settings > "Copy the lines you hid": copies, or says there are none. Not tried on a device.
