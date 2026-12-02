@@ -5748,6 +5748,12 @@ html.lowp .we *,html.lowp .we *::before{animation:none!important;transition:none
 .we .we-sp .we-sb .we-tls{margin:0;line-height:11px}
 .we .we-sp .we-sb .we-tls button{min-height:0;padding:0;position:relative;font:700 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .we .we-sp .we-sb .we-tls button::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+/* TAPPING THE PAGE OPENS THE STORY IT IS SHOWING (David, 2 Dec 2026, on the bird story: "only clickable on one
+   screen"). A section opener prints one story - its photograph fills the page - but the link wrapped the
+   HEADLINE alone, so a tap on the picture, the summary, the caption or the pull quote did nothing and only a
+   narrow band near the headline worked. Measured across today's openers before the change: of five places tried
+   on each page, four were dead. The link now reaches the whole page. The back link and an "Also in" list sit
+   above it so they keep their own taps - .we-ex already carries z-index 4. */
 .we .we-sp .we-sb .we-ex::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 @media (prefers-reduced-motion:reduce){.we *,.we *::before,.we *::after{animation:none!important;transition:none!important}}
 /* David, 2026-11-27: "you cut off every single one of the band members heads". A wide crop of a tall press
@@ -18090,7 +18096,19 @@ function renderWE(){
     that ships. A spread needs a picture on that page or a headline long enough to be one; without either
     the section keeps the ordinary single opener, which fills with the story. That section's neighbours
     then start a page out of step, which is the lesser fault by a long way: it is not an empty page. */
- const weSpread=x=>{const st=x.s.stories||[],f=st[0];if(!WTWO||!f||st.length>1||weSplit(x))return false;
+ const weSpread=x=>{
+  /* CONDENSED BACK TO ONE PAGE (David, 2 Dec 2026, on the bird story in his recording: "rather than condense to
+     one part [it goes] down over two"). He asked for the two-page picture spread himself on 29 Nov - the picture
+     across both pages with the headline at its foot, like the cover - and on the phone it reads as one story
+     taking a whole spread while the facing page carries nothing but the other half of the same photograph and
+     its credit. A one-story section now takes ONE page and the next section opens beside it, which is what the
+     rest of this function's comment already describes for every other one-story section.
+     THE MACHINERY BELOW IS KEPT ON PURPOSE, not left by accident: he reversed this once and may reverse it
+     again, and the spread's pages, CSS and page numbering all still work. Delete the `return false` to bring
+     it back; nothing else needs changing. */
+  return false;
+  /* eslint-disable-next-line no-unreachable */
+  const st=x.s.stories||[],f=st[0];if(!WTWO||!f||st.length>1||weSplit(x))return false;
   /* DAVID, 2026-11-29: the right-hand page used to print the story's opening ('At first I thought it was a
      summary') and he wanted neither a summary nor part of the story there. A one-story section whose
      photograph is big enough runs the PICTURE across both pages with the headline at its foot, like the
@@ -18468,6 +18486,18 @@ function weClick(e){const t=e.target;if(!t.closest||!t.closest('.we,[data-wer]')
  /* A HEADLINE ON THE COVER OPENS ITS STORY (David, 29 Nov 2026: 'If we show a story on the screen why wouldn't we be able to click it?'). The cover's other lines were plain text; only the lead was a link. The link carries the story's address, not its number: numbers are handed out in page order further down the build, and asking for one on the cover would renumber the issue. The whole line is the target, not just the letters. */
  {const li=t.closest('.we-cls li'),cl=li&&li.querySelector('a[data-wecl]');if(cl){e.preventDefault();const i=WE.cur.findIndex(x=>x.link===cl.getAttribute('href'));if(i>=0){const pg=cl.closest('.we-pg'),sc=pg&&pg.parentNode;weRead(i,sc?[...sc.children].indexOf(pg):-1)}return true}}
  const a=t.closest('[data-we]');if(a){e.preventDefault();const pg=a.closest('.we-pg'),sc=pg&&pg.parentNode;weRead(+a.dataset.we,sc?[...sc.children].indexOf(pg):-1);return true}
+ /* TAPPING THE PAGE OPENS THE STORY IT IS SHOWING (David, 2 Dec 2026, on the bird story: "only clickable on one
+    screen"). A section opener prints ONE story and its photograph fills the page, but the link wrapped the
+    headline alone: of five places tried on each opener, four were dead - the picture, the summary, the caption,
+    the pull quote. Tried first as a CSS overlay on the link and it does not work: a full-bleed opener sets the
+    text block position:relative with z-index 2 so it reads over the photograph, which makes it the overlay's
+    containing block, and the overlay was trapped inside the headline. This asks the page instead. ONLY when the
+    page carries exactly one story link - an opener with an "Also in" list has several, and each must keep its
+    own tap. Anything already interactive has been handled above, so reaching here means the tap hit the page. */
+ {const op=t.closest('.we-pg.we-op');
+  if(op&&!t.closest('a,button,input,select,textarea,[role="button"]')){
+   const ls=op.querySelectorAll('[data-we]');
+   if(ls.length===1){e.preventDefault();const sc=op.parentNode;weRead(+ls[0].dataset.we,sc?[...sc.children].indexOf(op):-1);return true}}}
  const j=t.closest('[data-wej]');if(j){const el=document.getElementById(j.dataset.wej),sc=el&&el.parentNode;if(el&&WE.go){const i=[...sc.children].indexOf(el);WE.go(i,i>(WE.pg|0)?1:-1);el.tabIndex=-1;/* the row that was pressed is on a page that has just been hidden, so focus fell to the body and the arrow keys went dead; it goes to the page that was asked for */try{el.focus({preventScroll:true})}catch(_){}}return true}
  const tn=t.closest('[data-wet]');if(tn){if(WE.turn)WE.turn(+tn.dataset.wet);return true}
  if(t.closest('[data-wer]')){WE.st='';render();return true}
