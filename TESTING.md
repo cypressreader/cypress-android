@@ -2897,3 +2897,9 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - **Folded, the cover must be exactly as it was** — the phone uses a different layout that this change never touches.
 - **On a night with no cleared photograph** the cover falls back to drawn artwork, which deliberately keeps the old letterbox. Worth seeing once that it still looks right.
 - Legibility over a bright picture is guarded offline (`tests/we_cover_legible.js`, in the build's gate), but a real photograph on a real screen is the only way to judge whether the scrim reads as part of the picture or as a stain on it.
+
+## 1.451 - the magazine's page turn (2 Dec 2026)
+- Native page curl (Android draws the turn from a picture of the page): SEEN BY DAVID on his Fold, unfolded two-page view, test builds 751-764 - smooth, right direction, right speed after matching the reader. Emulator (phone and tablet images, Android 16): forward, back, by tap and by finger, correct pages throughout.
+- NOT SEEN on a real device: the folded single-page view going BACK (needs the second picture); a phone older than Android 8 (no fast screen copy - it falls back to drawing the web view); rotation or folding in the middle of a turn; a turn while a story is open and scrolled part-way.
+- If the curl ever refuses on a device, the magazine falls back to the flat leaf for the rest of that session (WE.curlWhy says why). Watch for a turn that lands with the old page still showing for a moment.
+- Tap the outer fifth of a magazine page to turn: seen at phone and fold sizes in the browser; on the device only through David's use of build 752 onward.
