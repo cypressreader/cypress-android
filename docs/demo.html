@@ -8006,7 +8006,11 @@ function themeTidy(){
 }
 try{themeTidy()}catch(e){}
 /* polish S-04 (David 2026-10-31: no Recent or Night rows; Aurora is a Color theme, and every card shows the day or night look the Light / Dark / Follow phone switch picks): the theme picker shows families (Paper, Color, Games). Each card is drawn in that theme's own page, ink and accent colors with a two-word headline in its headline font, read once from the theme's stylesheet rule. A theme with a dark twin is listed once; the Light / Dark / Follow phone switch picks the twin, and the cards follow that choice. */
-const THEME_FAM={Paper:['halcyon','press','eink','slate'],Color:['coast','rosewood','velvet','aurora'],Games:['spartan','covenant','cortana','rivals','midgar','ragnarok','protoss','nightcity']};
+/* THE THEMES ARE THE BRAND'S FOUR (David, 2 Dec 2026: 'Keep the ones you said you'd keep'): Cypress, Newsprint, Sepia Rosewood, Black & White - with High
+   Contrast kept as an accessibility switch under Black & White, not as a theme. Slate, Coast, Aurora and Velvet are no longer OFFERED. They are not removed:
+   a reader who is already on one keeps it, and sees it in the picker under 'Your theme' until they choose another. */
+const THEME_KEEP=['halcyon','press','rosewood','eink'];
+const THEME_FAM={Paper:['halcyon','press','rosewood','eink'],'Your theme':['slate','coast','velvet','aurora'],Games:['spartan','covenant','cortana','rivals','midgar','ragnarok','protoss','nightcity']};
 function thmRules(){if(thmRules.m)return thmRules.m;const m={};for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs){const x=r.selectorText&&r.selectorText.length<40&&r.selectorText.match(/^(?::root|html)\[data-theme="?(\w+)"?\]$/);if(x&&!m[x[1]]&&r.style.getPropertyValue('--bg'))m[x[1]]=r.style}}return thmRules.m=m}
 function thmPal(th){/* the palette a card shows: the twin when the Light/Dark switch asks for it */
  const R=thmRules(),want=schWant(),own=R[th]||R[RETIRED[th]];if(!own)return null;const g=(st,k)=>st.getPropertyValue(k).trim();
@@ -8021,7 +8025,7 @@ function thmPal(th){/* the palette a card shows: the twin when the Light/Dark sw
 function thmCard(th,nm){const p=thmPal(th);return '<button type="button" data-th="'+th+'" aria-pressed="false" style="--tb:'+p.bg+';--ti:'+p.ink+';--ta:'+p.a1+';--tf:'+p.fd.replace(/"/g,'&quot;')+'"><i class="thk" aria-hidden="true"><s'+(THKF[th]?' style="filter:'+THKF[th]+'"':'')+'></s><b>Today</b><u></u><em></em><em></em></i><span class="thn">'+esc(nm)+'</span></button>'}
 function thmBuild(){
  const root=$('#thm'),rail=root&&root.querySelector('.tgrid.rail');if(!rail||$('#thfam'))return;
- const all=[...rail.querySelectorAll('[data-th]')].map(b=>[b.dataset.th,b.textContent.trim()]).filter(([t])=>thmPal(t));
+ const all=[...rail.querySelectorAll('[data-th]')].map(b=>[b.dataset.th,b.textContent.trim()]).filter(([t])=>thmPal(t)&&(THEME_KEEP.includes(t)||t===S.theme));
  const famOf=t=>Object.keys(THEME_FAM).find(f=>THEME_FAM[f].includes(t))||'Paper';
  const fams={};Object.keys(THEME_FAM).forEach(f=>fams[f]=[]);all.forEach(x=>fams[famOf(x[0])].push(x));
  const wrap=document.createElement('div');wrap.id='thfam';
@@ -19547,11 +19551,11 @@ function introAnim(){
 
 
 const THEME_NAMES=[['','Same as everywhere'],['slate','Slate'],['mono','Mono'],['eink','Black & White'],['contrast','High Contrast'],['rosewood','Sepia Rosewood'],['rose','Rose'],['inkwash','Ink Wash'],['typewriter','Typewriter'],['modern','Modern'],['solar','Solar Flare'],['sage','Sage'],['coastal','Coastal'],['swissred','Swiss Red'],['cyber','Cyber Rain'],['cyberdawn','Cyber Dawn'],['terminal','Terminal'],['outrun','Outrun'],['y2k','Y2K Chrome'],['pixel','Pixel Quest'],['arcade','Arcade Cabinet'],['forest','Forest'],['golden','Golden Hour'],['crimson','Crimson'],['nocturne','Nocturne'],['thegoat','Paragon'],['halcyon','Cypress'],['coast','Coast'],['press','Newsprint'],['highstorm','Tempest'],['crimsondawn','Scarlet Dawn'],['thevoid','The Void'],['lavender','Lavender'],['alpenglow','Alpenglow'],['nebula','Nebula'],['deepsea','Deep Sea'],['aurora','Aurora'],['velvet','Velvet'],['spartan','Apex'],['covenant','Bastion'],['cortana','Synapse'],['rivals','Duel'],['midgar','Strata'],['ragnarok','Eclipse'],['protoss','Aether'],['nightcity','Neon']];
-const THEME_GENRES=[['',['']],['Themes',['halcyon','coast','press','rosewood','velvet','slate','eink','aurora']]];/* polish-2026-10: only the survivors are offered; the old groups were Paper & print, Modern & bright, Cyber & retro, Gaming, After dark */
+const THEME_GENRES=[['',['']],['Themes',THEME_KEEP]];/* polish-2026-10: only the survivors are offered; the old groups were Paper & print, Modern & bright, Cyber & retro, Gaming, After dark */
 function fthFill(){
  const el=$('#fthl');if(!el)return;const m=S.fth||{},nm=Object.fromEntries(THEME_NAMES);
  $('#fthh').hidden=!S.folders.length;
- const opts=cur=>THEME_GENRES.map(([g,l])=>{const o=l.map(k=>`<option value="${k}" ${cur===k||(!cur&&!k)?'selected':''}>${esc(nm[k])}</option>`).join('');return g?`<optgroup label="${esc(g)}">${o}</optgroup>`:o}).join('');
+ const opts=cur=>THEME_GENRES.map(([g,l])=>{/* a folder already on a theme that is no longer offered keeps it in its own list */const o=(g&&cur&&nm[cur]&&!l.includes(cur)?l.concat(cur):l).map(k=>`<option value="${k}" ${cur===k||(!cur&&!k)?'selected':''}>${esc(nm[k])}</option>`).join('');return g?`<optgroup label="${esc(g)}">${o}</optgroup>`:o}).join('');
  el.innerHTML=S.folders.map(f=>`<div class="line"><span class="lb">${esc(f.name)}</span><select data-fth="${esc(f.id)}">${opts(m[f.id])}</select></div>`).join('');
 }
 document.addEventListener('change',e=>{const t=e.target.closest&&e.target.closest('[data-fth]');if(!t)return;S.fth=S.fth||{};if(t.value)S.fth[t.dataset.fth]=t.value;else delete S.fth[t.dataset.fth];save();applyTheme(false)});
