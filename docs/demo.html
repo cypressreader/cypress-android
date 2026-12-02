@@ -8046,9 +8046,10 @@ if(FD){
   const us=groups[key];if(!us.length)continue;
   flush();if(dens==='col'&&B.length>2)B.push(dividerHtml(B.length));SH={i:B.length,n:us.length};B.push(`<h3 class="dsh wsec${key==='new'?' wnew':''}${WFOLD.has(key)?' wfold':''}" data-wk="${key}" aria-level="2" aria-label="${esc(wireLabel(key,an))}, ${plu(us.length,'story','stories')}"${secTint(us)}><span>${esc(wireLabel(key,an))}</span><small>${plu(us.length,'story','stories')}</small>${(SECR[key]=us.flatMap(u=>[u.head.link].concat((u.more||[]).map(m=>m.link))).filter(l=>!S.read[l])).length?`<button type="button" class="dsr" data-secread="${key}" aria-label="Mark ${esc(wireLabel(key,an))} as read">Mark read</button>`:''}<button type="button" class="wfb" data-wfold="${key}" aria-expanded="${!WFOLD.has(key)}" aria-label="${WFOLD.has(key)?'Show':'Fold'} ${esc(wireLabel(key,an))}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>`+(FD?`<p class="wsec-v">${esc(pe('fedgrp',{key,gn:us.length,feed:FD.title||host(FD.url),newest:ago(Math.max(...us.map(u=>u.head.date)))},'fg'+FD.id+key))}</p>`:''));
   if(FD&&dens!=='col'){fedMods(us,FD,{B,ix,card});continue}
-  let j=0;
+  let j=0;const inB=new Set();
   vf.length=0;
   for(const u of us){
+   if(inB.has(u))continue;
    vf.push(u.head.feedId);
    const kind=WIRE_PAT[j%WIRE_PAT.length];j++;k++;
    if(dens==='col'){
@@ -8064,6 +8065,9 @@ if(FD){
    }else if(kind==='row'||!u.head.img||imgWeak(u.head.img))rowBuf+=rowHtml(u.head);/* a story without a photo shares a line with its neighbors: alone at full width it left a tall, half-empty card */
    else{flush();B.push(card(u.head,ix(u.head),kind==='lead'?'lead':'mid'))}
    qgap++;if(mode!=='w'&&qgap>=5&&!u.more.length&&!S.read[u.head.link]){const q0=nrQuoteText(u.head);if(q0&&q0.real&&q0.q.length<=180){const pq=pullQuoteHtml(u.head);if(pq){flush();B.push(pq);qgap=0}}}
+   /* David 2026-12-01: the grouped card a single feed has. Every dozen stories, the short ones among the next few (3 minutes or less, then up to 5) gather into one block; fewer than three and the list carries on as it was */
+   if(dens!=='col'&&k%12===3){const sh=m=>us.slice(us.indexOf(u)+1,us.indexOf(u)+15).filter(x=>!inB.has(x)&&!x.more.length&&!ytId(x.head)&&minsOf(x.head)&&minsOf(x.head)<=m);let t=sh(3).slice(0,4);if(t.length<4)t=t.concat(sh(5).filter(x=>!t.includes(x))).slice(0,4);
+    if(t.length>2){flush();t.forEach(x=>{inB.add(x);WHY[x.head.link]='A short one from '+fof(x.head).title+', gathered with a few others.'});B.push(briefHtml(t,ix))}}
    if(k%7===6)addWild(us[j]?us[j].head.feedId:undefined);
   }
  }
@@ -16521,6 +16525,15 @@ function fedFactsToday(f){
  const reads=(S.hist||[]).filter(h=>ids.includes(h.fid)&&h.t>now-days*864e5).length;
  return Object.assign({},ft,{today:L.length,readn:L.filter(a=>S.read[a.link]).length,avg:Math.round(reads/days*10)/10});
 }
+const fdIni=a=>esc(([...(fof(a).title||host(fof(a).url)).trim().replace(/^the\s+(?=\S)/i,'')][0]||'?').toUpperCase());
+/* the grouped card: a few short stories as one block, their photos across the top, then a tidy list with each site's mark. One builder for a single feed and for All Stories.
+   Each story is numbered once and both its photo tile and its line carry that number, so the story count is not inflated */
+function briefHtml(t,ix){
+ const nm=a=>fof(a).title||host(fof(a).url),ph=a=>a.img?`<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(a.img)}" onerror="this.remove()">`:'';
+ const L=t.map(u=>[u.head,ix(u.head)]),link=(a,n,cl,inner,x)=>`<a class="cvlead ${cl}${S.read[a.link]?' read':''}" href="${esc(a.link)}" data-i="${n}"${x}>${inner}</a>`;
+ const sq=L.filter(([a])=>a.img);/* David 2026-10-31: the photo row shows only real photos, stretched to fill the row; a photo that fails to load takes its tile with it */
+ return `<div class="fd-brief${t.length<3?' fd-bq':''}"><h4>${t.length<3?'In brief':'<small>In brief</small>The short ones'}</h4>${sq.length?`<div class="fd-bs" aria-hidden="true">${sq.map(([a,n])=>link(a,n,'fd-bsq',ph(a).replace('this.remove()','this.parentNode.remove()'),' tabindex="-1"')).join('')}</div>`:''}${L.map(([a,n])=>link(a,n,'fd-bl',`<span class="fd-dot" aria-hidden="true">${fdIni(a)}${ph(a)}</span><time><i>${esc(nm(a))}</i> · ${esc(ago(a.date)?ago(a.date)+' ago':'')} · ${minsOf(a)} min</time><b>${esc(a.title)}</b>`,` style="--sc:${brand(fof(a))}"`)).join('')}</div>`;
+}
 function fedMods(us,FD,c){
  if(c.first)FED_SP[FD.id]=0;/* the picture-story count starts again on every draw, then runs on from section to section */
  const {B,ix}=c,ft=fedFactsToday(FD),cls=ft.rate>=8?0:ft.rate>=3?1:2;
@@ -16529,7 +16542,7 @@ function fedMods(us,FD,c){
  const dk=a=>dekOf(a,150);
  const when=a=>ago(a.date)?ago(a.date)+' ago':'';
  const why=(a,t)=>{WHY[a.link]=t||('From '+(FD.title||host(FD.url))+'.')};
- const ini=a=>esc(([...(fof(a).title||host(fof(a).url)).trim().replace(/^the\s+(?=\S)/i,'')][0]||'?').toUpperCase()),link=(a,cl,inner,x='')=>{const n=ix(a);return `<a class="cvlead ${cl}${S.read[a.link]?' read':''}" href="${esc(a.link)}" data-i="${n}"${x}>${inner}</a>`};
+ const ini=fdIni,link=(a,cl,inner,x='')=>{const n=ix(a);return `<a class="cvlead ${cl}${S.read[a.link]?' read':''}" href="${esc(a.link)}" data-i="${n}"${x}>${inner}</a>`};
  const thread=u=>{const id='t'+peHash(u.head.link);why(u.head,'A developing story: '+(u.more.length+1)+' updates, newest first.');return `<div class="wthr">${c.card(u.head,ix(u.head),'mid cu')}<button type="button" class="wthr-t" data-thr="${id}" aria-expanded="false">${u.more.length} earlier ${u.more.length===1?'update':'updates'} on this story</button><div class="wthr-b" id="${id}" hidden>${u.more.map(a=>c.card(a,ix(a),'nr nr-row nr-s')).join('')}</div></div>`};
  /* the very first story is the feature */
  if(c.first&&(c.lead||us.length)){
@@ -16563,9 +16576,7 @@ function fedMods(us,FD,c){
    const sh=m=>us.filter(u=>!u.more.length&&!ytId(u.head)&&minsOf(u.head)&&minsOf(u.head)<=m);let t=sh(3).slice(0,4);if(t.length<4)t=t.concat(sh(5).filter(u=>!t.includes(u))).slice(0,4);/* David 2026-10-31: the four-story In brief reads best: when fewer than four 3-minute stories are left, 4–5 minute ones fill it */
    if(!t.length){const u=us.shift();why(u.head);B.push(c.card(u.head,ix(u.head),'mid cu'));last='mid';continue}
    t.forEach(u=>{us.splice(us.indexOf(u),1);why(u.head)});
-   const nm=a=>fof(a).title||host(fof(a).url),ph=a=>a.img?`<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(a.img)}" onerror="this.remove()">`:'';
-   const sq=t.filter(u=>u.head.img);/* David 2026-10-31: the photo row shows only real photos, stretched to fill the row; a photo that fails to load takes its tile with it */
-   B.push(`<div class="fd-brief${t.length<3?' fd-bq':''}"><h4>${t.length<3?'In brief':'<small>In brief</small>The short ones'}</h4>${sq.length?`<div class="fd-bs" aria-hidden="true">${sq.map(u=>link(u.head,'fd-bsq',ph(u.head).replace('this.remove()','this.parentNode.remove()'),' tabindex="-1"')).join('')}</div>`:''}${t.map(u=>{const a=u.head;return link(a,'fd-bl',`<span class="fd-dot" aria-hidden="true">${ini(a)}${ph(a)}</span><time><i>${esc(nm(a))}</i> · ${esc(when(a))} · ${minsOf(a)} min</time><b>${esc(a.title)}</b>`,` style="--sc:${brand(fof(a))}"`)}).join('')}</div>`);
+   B.push(briefHtml(t,ix));
   }
   last=m;
  }
