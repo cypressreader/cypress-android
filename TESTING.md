@@ -2903,3 +2903,10 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - NOT SEEN on a real device: the folded single-page view going BACK (needs the second picture); a phone older than Android 8 (no fast screen copy - it falls back to drawing the web view); rotation or folding in the middle of a turn; a turn while a story is open and scrolled part-way.
 - If the curl ever refuses on a device, the magazine falls back to the flat leaf for the rest of that session (WE.curlWhy says why). Watch for a turn that lands with the old page still showing for a moment.
 - Tap the outer fifth of a magazine page to turn: seen at phone and fold sizes in the browser; on the device only through David's use of build 752 onward.
+
+## 1.452 - four themes, three openings, picture drift (2 Dec 2026)
+- Picture drift on big cards (All Stories and the Daily at Medium/Large, every theme): seen only in the cloud browser (the crop moves as the list scrolls). NOT SEEN on a real phone: whether it is smooth on the Fold, and whether it stays off with reduced motion, low power and the plain-scrolling switch.
+- The firmer press on a card (0.975): not seen on a device; watch for cards flinching at the start of a scroll.
+- Poster, quote and big-number openings on Cypress, Newsprint, Sepia Rosewood, Black & White (day and night): seen in the cloud browser at phone size only. On Cypress at night the poster block is nearly the page color.
+- Two taps to change theme or remove a site with the sites list showing (Fold, unfolded): fixed and guarded in the browser (tests/side_tap.js); David to confirm on the Fold.
+- Theme picker shows four, plus Your theme for a reader on Slate/Coast/Aurora/Velvet: seen in the browser.

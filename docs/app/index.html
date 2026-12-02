@@ -948,7 +948,7 @@ html.rmo .book>.rdedge>i,html.lowp .book>.rdedge>i{transition:none}
 .cr .prg{background:var(--ln)}.cr .prg>span{background:var(--b)}
 .card{touch-action:pan-y}
 /* instant pressed feedback on touch screens, so a tap feels answered before the page has finished changing */
-@media(hover:none){.nav:active,.fr:active,.fh:active{background:color-mix(in srgb,var(--ink) 9%,transparent)}.card:active{transform:scale(.985);transition-duration:var(--dur-1);transition-timing-function:var(--ease-out)}.tri:active,.cvl:active{opacity:.86}.ib:active,.tx2:active{opacity:.7}}
+@media(hover:none){.nav:active,.fr:active,.fh:active{background:color-mix(in srgb,var(--ink) 9%,transparent)}.card:active{transform:scale(.975);transition-duration:var(--dur-1);transition-timing-function:var(--ease-out)}.tri:active,.cvl:active{opacity:.86}.ib:active,.tx2:active{opacity:.7}}
 #swl{position:fixed;z-index:4;border-radius:20px;display:flex;align-items:center;padding:0 22px;font:700 14px var(--sans);color:#fff;pointer-events:none;transition:background var(--dur-2),opacity var(--dur-2)}
 #swl.sv{background:#c99a12;justify-content:flex-end}#swl.rdm{background:#2f7d57;justify-content:flex-start}
 #swl span{display:flex;align-items:center;gap:8px;opacity:.75;transform:scale(.92);transition:transform var(--dur-1),opacity var(--dur-1)}
@@ -2009,8 +2009,7 @@ html.dynx[data-theme=dynamic] #rd .cols[data-tl] .body .tlt{display:block;font:7
 /* Dynamic Daily: the section heading's rule takes the section's color (the same one the top glow and tab bar use) */
 html.dynx[data-theme=dynamic] #grid .dhd h3.dsh[style*="--sc"]{border-bottom-color:var(--sc);box-shadow:0 1px 0 var(--sc)}
 /* Dynamic spotlight: the story near the middle of the screen lifts a little and glows in its site color (transform and shadow only, so rows and sizes never change) */
-@media(prefers-reduced-motion:no-preference){html.dynx[data-theme=dynamic]:not(.lowp):not(.rmo):not(.smooth) #grid:not(.list):not([data-wdens=col]):is([data-cards=medium],[data-cards=large]) .card{transition:transform var(--dur-2),box-shadow var(--dur-3)}
-html.dynx[data-theme=dynamic]:not(.lowp):not(.rmo):not(.smooth) #grid:not(.list):not([data-wdens=col]):is([data-cards=medium],[data-cards=large]) .card.spot{transform:translateY(-4px);z-index:2;box-shadow:0 0 0 1px color-mix(in srgb,var(--b) 45%,transparent),0 12px 32px color-mix(in srgb,var(--b) 38%,transparent)}}
+/* David 2 Dec: the card in the middle no longer lifts and glows (it read as dated). On every theme the picture of a big card drifts a little inside its frame as the card crosses the screen: scroll-linked, no script, and it moves the crop (object-position) around the picture's own focus point (--ox/--oy from card()) because most card pictures have no frame of their own to be scaled inside; off with reduced motion, low power and the plain-scrolling switch */@keyframes cdrift{from{object-position:var(--ox,50%) clamp(0%,calc(var(--oy,30%) - 18%),100%)}to{object-position:var(--ox,50%) clamp(0%,calc(var(--oy,30%) + 18%),100%)}}@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){html:not(.lowp):not(.rmo):not(.smooth) #grid:not(.list):not([data-wdens=col]):is([data-cards=medium],[data-cards=large]) .card{view-timeline:--cd block}html:not(.lowp):not(.rmo):not(.smooth) #grid:not(.list):not([data-wdens=col]):is([data-cards=medium],[data-cards=large]) .card>img.ld{animation:cdrift linear both;animation-timeline:--cd}/* the card carries the timeline: its picture's nearest scroller is the card itself (overflow:hidden), which never scrolls */}}
 /* Dynamic fresh stories: the tile (or list row) is washed in the site color, up to 30% for a story that just arrived, fading to nothing within a day (--fr is set when the card is drawn) */
 html.dynx[data-theme=dynamic] #grid .card[style*="--fr"]{--tile:color-mix(in srgb,color-mix(in srgb,var(--b) calc(var(--fr)*30%),var(--pn)) 55%,transparent)}
 html.dynx[data-theme=dynamic] #grid.list .card.list-row[style*="--fr"]{background-color:color-mix(in srgb,var(--b) calc(var(--fr)*30%),var(--pn))}
@@ -8915,7 +8914,7 @@ function listRow(a,i,k,f){
 function card(a,i,k){if(k&&a&&a.title&&a.title.length>=80)k+=' hlong';/* a very long headline steps down a size in picture tiles */
   if(a&&!WHY[a.link]){const pw=priWhy(a);if(pw)WHY[a.link]=pw}
   if(S.view==='list'&&!/\bnr\b/.test(k||''))return listRow(a,i,k,fof(a));
-  const f=fof(a),seen=a.img&&IMGOK.has(a.img),q0=seen&&IIS[a.img],q1=a.img&&IIS[a.img],pc=q1&&q1.t?`--pc:${q1.t};`:'',op=q0&&q0.v>=5&&(Math.abs(q0.px-50)>6||Math.abs(q0.py-50)>6)?` style="${pc}object-position:${q0.px}% ${q0.py}%"`:pc?` style="${pc}"`:'';
+  const f=fof(a),seen=a.img&&IMGOK.has(a.img),q0=seen&&IIS[a.img],q1=a.img&&IIS[a.img],pc=q1&&q1.t?`--pc:${q1.t};`:'',op=q0&&q0.v>=5&&(Math.abs(q0.px-50)>6||Math.abs(q0.py-50)>6)?` style="${pc}object-position:${q0.px}% ${q0.py}%;--ox:${q0.px}%;--oy:${q0.py}%"`:pc?` style="${pc}"`:'';
   return `<div data-ed class="card ${k} ${a.img?'':'noimg'} ${acGet(a.link)?'rdp ':''}${patCls(f)} ${S.read[a.link]?'read':''} ${curA&&curA.link===a.link?'act':''}" data-href="${esc(a.link)}" data-ini="${esc([...String(f.title||'?').trim()][0]||'?')}" data-i="${i}" style="${pc}--b:${brand(f)}${a.th?`;--th:url(&quot;${esc(a.th)}&quot;)`:''}${frWash(a)}"${a.th?' data-th':''}>${a.img?`<img ${seen?'class="ld nofade" ':''}${op} loading="${i<2||!EIO&&i<6?'eager':'lazy'}"${i<2?' fetchpriority="high"':''/* the first two pictures are what the opening screen waits for */} decoding="async"${imgWH(a.img)} referrerpolicy="no-referrer" alt="" src="${esc(a.img)}" onload="IMGOK.add(this.getAttribute('src'));if(IMGOK.size>800)IMGOK.delete(IMGOK.values().next().value);lowres(this);cardLum(this);cardFocus(this,()=>this.classList.add('ld'))" onerror="this.parentNode.classList.add('noimg');this.remove()">`:''/* David 2026-10-31: no hills-and-trees drawing behind a photo-less card's text (hard to read) */}<div class="ov"></div>${a.img&&a.pcr&&isOn('mag3')?`<span class="pcr">Photo: ${esc(a.pcr)}</span>`:''}${ribHtml(a)}<button type="button" class="star" data-star="${i}" title="Save" aria-label="Save ${esc(a.title)}" aria-pressed="${isSaved(a)?'true':'false'}">${starSvg(isSaved(a))}</button>${WHY[a.link]?`<button type="button" class="why" data-why="${i}" title="Why am I seeing this?" aria-label="Why am I seeing ${esc(a.title)}?">i</button>`:''}${acGet(a.link)?RDY_MARK:''}${progOf(a.link)?`<span class="prg" style="--pg:${Math.round(progOf(a.link)*100)}%"><span style="width:${Math.round(progOf(a.link)*100)}%"></span></span>`:''}${a.img||!ytId(a)?mediaBadge(a):''}<div class="tx"><div class="src"><span class="sn" data-ini="${esc([...String(f.title||'?').trim()][0]||'?')}">${esc(f.title)}</span>${nwOn(a)?NWD:''}${weTag(a)}${a.sec?`<span class=" ssec">${esc(secT(a.sec))}</span>`:''}${dealItem(a)?'<span class="deal">Deal</span>':''}${isPay(a)?PAYB:''}${a.img&&a.pics&&a.pics.length>1&&!/dq-c/.test(k)?`<span class="pw">+${a.pics.length-1} ${a.pics.length===2?'photo':'photos'}</span>`:''}</div><h3><a class="cl" href="${esc(a.link)}" aria-label="${esc(a.title)}${a.date?', '+agoL(a.date):''}${nwOn(a)?', new':''}">${esc(a.title)}</a></h3>${/* no picture: the Play pill sits under the headline, not on the site name */!a.img&&ytId(a)?mediaBadge(a):''}${(()=>{const q=!a.img&&!/\b(nr-row|nr-late|list-row)\b/.test(k||'')?nrQuoteText(a):null;return q?`<p class="lq">${esc(q.q)}</p>`:`<p>${esc(sumOf(a.summary))}</p>`})()}<div class="cfoot">${a.by?`<span class="cby">By ${esc(a.by)}</span>`:''}<time datetime="${a.date?new Date(a.date).toISOString():''}" aria-hidden="true">${agoT(a.date)}</time>${readMin(a)?`<span class="rt">${readMin(a)}-min read</span>`:''}${a.more&&a.more.length?`<span class="pw tr" title="Also from ${esc(a.more.map(m=>fof({feedId:m.f}).title).join(', '))}">+${a.more.length} more ${a.more.length===1?'site':'sites'}</span>`:''}${pwBadge(a)}</div></div></div>`;/* R3/R8: one quiet line, "By … · 27 min · 2-min read · +3 sources"; the pill and the "Also from" line folded into it */
 }
 /*NEWSROOM*/
@@ -13532,12 +13531,10 @@ document.addEventListener('click',e=>{
  const ins=`inset(${b.top}px ${W-b.right}px ${H-b.bottom}px ${b.left}px round 12px)`;
  v.animate([{clipPath:ins},{clipPath:'inset(0 0 0 0 round 0)',offset:.75},{clipPath:'inset(0 0 0 0 round 0)',opacity:0}],{duration:520,easing:'cubic-bezier(.2,.7,.2,1)'}).finished.finally(()=>v.remove());
 },true);
-const spOb=c=>{if(!c.matches('.card:not(.list-row):not(.dq-c)'))return;dynLive.sp&&dynLive.sp.observe(c)};
+
 function dynLive(){
  const r=document.documentElement,on=isOn('dynx')&&r.dataset.theme==='dynamic';
  if(dynLive.io){dynLive.io.disconnect();dynLive.io=null}
- if(dynLive.sp){dynLive.sp.disconnect();dynLive.sp=null}
- if(dynLive.spot){dynLive.spot.classList.remove('spot');dynLive.spot=null}
  if(!on){dynBars('');const d=document.getElementById('dynbg');if(d)d.remove();dynSet.c=null;dynSet.tb=null;dynAccentOff();clearTimeout(dynSet.w);return}
  const g=$('#grid');if(!g)return;
  const cs=[...g.querySelectorAll(':scope>.card,:scope>.cover,:scope .card,:scope [data-href]')];/* text-only rows and boxes count too */
@@ -13555,20 +13552,8 @@ function dynLive(){
   if(u&&/^https?:/.test(u))imgInfo(u).then(o=>{const t=pc(o)||c;if(t&&dynLive.cur===el&&el.isConnected)dynSet(t)}).catch(()=>{if(c&&dynLive.cur===el)dynSet(c)});
   else if(c)dynSet(c)},{rootMargin:'-20% 0px -45% 0px'});
  cs.forEach(x=>io.observe(x));dynLive.io=io;
- /* the story nearest the middle of the screen gets a gentle lift and a glow in its site color: card views at Medium and Large size only (none in list or Columns view, with reduced motion, in low-power or data-saver mode). One observer, nothing runs while scrolling. */
- const fx=!reduced()&&!r.classList.contains('lowp')&&!isOn('dsave')&&!DEV.dataSaver&&!(navigator.connection&&navigator.connection.saveData)&&!g.classList.contains('list')&&g.dataset.wdens!=='col',sz=(S.sel==='today'&&!$('#q').value.trim()&&!nrMode())?'narrow':(S.cards||'medium')/* the card size render() is about to set on the grid */;
- if(fx&&/^(medium|large)$/.test(sz)){
-  const live=new Set();
-  dynLive.sp=new IntersectionObserver(es=>{
-   for(const e of es)e.isIntersecting?live.add(e.target):live.delete(e.target);
-   let best=null,bd=1e9;const my=innerHeight/2,mx=innerWidth/2;
-   for(const x of live){if(!x.isConnected){live.delete(x);continue}const b=x.getBoundingClientRect(),d=Math.abs((b.top+b.bottom)/2-my)+Math.abs((b.left+b.right)/2-mx)/4;if(d<bd){bd=d;best=x}}
-   if(best&&best!==dynLive.spot){if(dynLive.spot)dynLive.spot.classList.remove('spot');best.classList.add('spot');dynLive.spot=best}
-  },{rootMargin:'-42% 0px -42% 0px'});
- }
- cs.forEach(spOb);
  /* David 2026-10-31: stories drawn later (lower sections, more while scrolling) are watched too, so the color keeps moving all the way down */
- if(!dynLive.mo){dynLive.mo=new MutationObserver(ms=>{const o=dynLive.io;if(!o)return;for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches('.card,[data-href]')){o.observe(n);spOb(n)}else n.querySelectorAll('.card,[data-href]').forEach(c=>{o.observe(c);spOb(c)})}});dynLive.mo.observe(g,{childList:true,subtree:true})}
+ if(!dynLive.mo){dynLive.mo=new MutationObserver(ms=>{const o=dynLive.io;if(!o)return;for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches('.card,[data-href]'))o.observe(n);else n.querySelectorAll('.card,[data-href]').forEach(c=>o.observe(c))}});dynLive.mo.observe(g,{childList:true,subtree:true})}
 }
 function dynReader(){
  if(!isOn('dynx')||document.documentElement.dataset.theme!=='dynamic')return;
@@ -15506,8 +15491,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.02c';const APP_LABEL='1.451';
-const CHANGES=["In the magazine, a page now turns like a page. It is held at the spine, lifts, bends and comes down on the other side, and it follows your finger if you drag it. It takes the same time as a page turn in a story.","Tap the right or left edge of a magazine page to turn it. Before, only a swipe would.","On the website the magazine's pages turn over like a leaf of paper where they used to slide."];
+const APP_VERSION='2026.12.02d';const APP_LABEL='1.452';
+const CHANGES=["Themes are now the four that make CyPress look like CyPress: Cypress, Newsprint, Sepia Rosewood and Black & White, with High contrast as a switch. Dynamic is still there in its own row. If you were using Slate, Coast, Aurora or Velvet you keep it, shown as Your theme.","A story with no picture can now open three new ways on every theme: a short headline on a full page of color, a strong quote from someone in the story, or the figure the story turns on.","Pictures on the larger story cards drift gently inside their frames as you scroll, on every theme. The card in the middle no longer lifts and glows on Dynamic.","Cards give a little more under your finger when you press them.","Fixed: on a wide screen with the list of sites showing, choosing a theme or removing a site took two taps."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
