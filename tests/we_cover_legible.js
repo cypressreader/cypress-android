@@ -64,6 +64,17 @@ const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
        to, and the test then measured the plain cover colour and passed with no scrim at all. Painting the
        picture's own frame white cannot fail that way - it is the picture area, white, with the real
        gradient over it. */
+    /* THE DAY'S ISSUE DOES NOT ALWAYS HAVE THIS KIND OF COVER (2 Dec 2026: the issue that arrived that morning led on a drawing, this check threw 'proves
+       nothing', and a phone build that had not touched the cover was refused). The check is about the full-bleed photograph, so when the issue on screen has
+       none it is GIVEN one - the cover's own story, a stand-in photograph the app will print - and the real cover code lays it out. */
+    if (!(await p.evaluate(() => document.querySelectorAll('.we-cv.we-csp .we-csf').length))) {
+      await app.ctx.route('https://cover.test/**', r => r.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1920"><rect width="100%" height="100%" fill="#fff"/></svg>' }));
+      await p.evaluate(() => { const e = weEd(WE.d);
+        e.cover = Object.assign({}, e.cover, { photo: { url: 'https://cover.test/c.svg', credit: 'A stand-in for the check', w: 2400, h: 1920, clear: WE_CLEAR.slice(), people: false }, frame: 0, draw: null, art: null, mood: 'ordinary' });
+        WE.cvl = null; WE.sig = ''; render() });
+      await p.waitForSelector('.we-cv.we-csp .we-csf', { timeout: 15000, state: 'attached' }).catch(() => {});
+      await p.waitForTimeout(2500);
+    }
     const painted = await p.evaluate(() => {
       const f = [...document.querySelectorAll('.we-cv.we-csp .we-csf')];
       f.forEach(x => { x.style.background = '#fff'; const im = x.querySelector('img'); if (im) im.style.visibility = 'hidden' });

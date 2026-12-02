@@ -8,6 +8,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.LightingColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Rect;
@@ -305,13 +306,17 @@ public class CyCurlPlugin extends Plugin {
         int frames, worst;
         long last;
         private final Paint bp = new Paint(Paint.FILTER_BITMAP_FLAG);
-        private final Paint sp = new Paint();
         private final Paint gp = new Paint();
         private final Rect src = new Rect();
         private final RectF dst = new RectF();
         private static final int N = 72;
         private final float[] bx0 = new float[N], bx1 = new float[N], bsc = new float[N], bth = new float[N];
         private final int[] bi = new int[N];
+        /* THE SHADE IS PART OF THE SLICE, NOT A LAYER OVER IT. Each slice overlaps its neighbours by a hair so no gap shows; a shade drawn as its own
+           rectangle either overlapped too (every seam shaded twice: dark stripes) or stopped short (light stripes) - both seen on the emulator, 2 Dec 2026.
+           So the slice itself is drawn darker, through one of 65 ready-made filters; `wash` is the same for the back of a single page (paper showing through). */
+        private static final int SH = 64;
+        private final LightingColorFilter[] shade = new LightingColorFilter[SH + 1], wash = new LightingColorFilter[SH + 1];
         private final float[] bz = new float[N];
 
         CurlView(Context c) {
@@ -328,6 +333,13 @@ public class CyCurlPlugin extends Plugin {
             dir = d;
             paper = bg;
             p = 0;
+            for (int i = 0; i <= SH; i++) {
+                float k = 1f - .5f * i / SH;
+                int v = Math.round(255 * k);
+                shade[i] = new LightingColorFilter(Color.rgb(v, v, v), 0);
+                int m = Math.round(255 * .16f * k);
+                wash[i] = new LightingColorFilter(Color.rgb(m, m, m), Color.rgb(Math.round(Color.red(bg) * .84f * k), Math.round(Color.green(bg) * .84f * k), Math.round(Color.blue(bg) * .84f * k)));
+            }
         }
 
         void setB(Bitmap bmp) {
@@ -353,7 +365,16 @@ public class CyCurlPlugin extends Plugin {
 
         /** A band of a picture, columns sx0..sx1, drawn between dx0 and dx1 at the page's own height times k. */
         private void band(Canvas c, Bitmap bmp, float sx0, float sx1, float dx0, float dx1, float k) {
+            band(c, bmp, sx0, sx1, dx0, dx1, k, null);
+        }
+
+        private LightingColorFilter dark(LightingColorFilter[] t, float d) {
+            return t[Math.max(0, Math.min(SH, Math.round(Math.max(0f, Math.min(.5f, d)) / .5f * SH)))];
+        }
+
+        private void band(Canvas c, Bitmap bmp, float sx0, float sx1, float dx0, float dx1, float k, LightingColorFilter f) {
             if (bmp == null) return;
+            bp.setColorFilter(f);
             int w = bmp.getWidth();
             int l = Math.max(0, Math.min(w - 1, (int) Math.floor(Math.min(sx0, sx1))));
             int rr = Math.max(l + 1, Math.min(w, (int) Math.ceil(Math.max(sx0, sx1))));
@@ -361,16 +382,6 @@ public class CyCurlPlugin extends Plugin {
             float h = r.height(), cy = r.top + h * .5f;
             dst.set(Math.min(dx0, dx1), cy - h * .5f * k, Math.max(dx0, dx1), cy + h * .5f * k);
             c.drawBitmap(bmp, src, dst, bp);
-        }
-
-        /** Shades the slice just drawn. Slices overlap their neighbours by a hair so no gap shows between them; the shade must NOT, or every seam is
-         *  shaded twice and the sheet is striped (the emulator's pictures of 2 Dec showed exactly that). */
-        private void dim(Canvas c, int colour, float alpha) {
-            if (alpha <= .004f) return;
-            sp.setColor(colour);
-            sp.setAlpha(Math.round(255 * Math.max(0f, Math.min(1f, alpha))));
-            if (dst.width() > 1.6f) c.drawRect(dst.left + .6f, dst.top, dst.right - .6f, dst.bottom, sp);
-            else c.drawRect(dst, sp);
         }
 
         /** A soft shadow from x0 (dense) to x1 (nothing), the height of the page. */
@@ -473,18 +484,14 @@ public class CyCurlPlugin extends Plugin {
                 if (Math.cos(bth[i]) >= 0) {
                     /* face up: the page being turned */
                     float s0 = two ? (dir > 0 ? pw + u0 : pw - u0) : u0, s1 = two ? (dir > 0 ? pw + u1 : pw - u1) : u1;
-                    band(c, leaf, s0, s1, bx0[i] - .6f * sg, bx1[i] + .6f * sg, bsc[i]);
-                    dim(c, Color.BLACK, .30f * lit);
+                    band(c, leaf, s0, s1, bx0[i] - .6f * sg, bx1[i] + .6f * sg, bsc[i], dark(shade, .30f * lit));
                 } else if (two) {
                     /* gone over: the other side of the leaf is the page that comes next */
                     float s0 = dir > 0 ? pw - u0 : pw + u0, s1 = dir > 0 ? pw - u1 : pw + u1;
-                    band(c, b != null ? b : a, s0, s1, bx0[i] + .6f * sg, bx1[i] - .6f * sg, bsc[i]);
-                    dim(c, Color.BLACK, .26f * lit + .02f);
+                    band(c, b != null ? b : a, s0, s1, bx0[i] + .6f * sg, bx1[i] - .6f * sg, bsc[i], dark(shade, .26f * lit + .02f));
                 } else {
                     /* a single page has nothing printed for us on its back: the same page seen through the paper, faintly */
-                    band(c, leaf, u0, u1, bx0[i] + .6f * sg, bx1[i] - .6f * sg, bsc[i]);
-                    dim(c, paper, .84f);
-                    dim(c, Color.BLACK, .24f * lit + .02f);
+                    band(c, leaf, u0, u1, bx0[i] + .6f * sg, bx1[i] - .6f * sg, bsc[i], dark(wash, .24f * lit + .02f));
                 }
             }
             c.restore();
