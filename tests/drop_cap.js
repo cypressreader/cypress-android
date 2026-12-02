@@ -15,7 +15,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'
   ck(tag+'the first paragraph has a drop cap',r.n>=1,JSON.stringify(r));
   ck(tag+'its capitals became normal sentence case',/^A man has died after entering a tiger enclosure/.test(r.t[0]||''),r.t[0]);
   ck(tag+'a name keeps its capital',/^Trump says he will sign the order/.test(r.t[1]||'')||r.n<2,r.t[1]);
-  ck(tag+'the opening words are in normal letters',r.fl==='normal'||r.fl==='none',r.fl);
+  /* David 2026-12-02: the reader opens a story the way the magazine does - the first few words in small capitals after the big letter (he chose it from a mock-up and a preview). Before that they were normal letters (1.174). */ck(tag+'the opening words are in small capitals',r.fl==='all-small-caps',r.fl);
   ck(tag+'the cap spans two lines (initial-letter 2)',r.il===2||(r.lh>0&&r.ch>r.lh*1.4&&r.ch<=r.lh*2+2),r.ch+' vs line '+r.lh+' il '+r.il);
   ck(tag+'no page errors',!errs.length,errs[0]);await p.context().close();
  }
