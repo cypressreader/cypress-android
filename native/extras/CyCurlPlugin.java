@@ -201,23 +201,37 @@ public class CyCurlPlugin extends Plugin {
 
     @PluginMethod
     public void target(PluginCall call) {
-        ui.post(() -> {
-            try {
-                if (view == null) {
-                    call.reject("no turn has begun");
-                    return;
-                }
-                long t0 = SystemClock.uptimeMillis();
-                Bitmap b = drawn(getBridge().getWebView());
-                view.setB(b);
-                arm();
-                JSObject o = new JSObject();
-                o.put("ms", SystemClock.uptimeMillis() - t0);
-                call.resolve(o);
-            } catch (Throwable t) {
-                call.reject("target: " + t);
+        final long t0 = SystemClock.uptimeMillis();
+        ui.post(() -> targetTry(call, t0, 0));
+    }
+
+    /**
+     * The second picture: the page being turned TO, drawn from the web view after the page jumped. The web view can still be holding the page it showed
+     * before the jump (the emulator caught it, 2 Dec 2026: the back of the leaf carried the page being LEFT). So the picture is checked against the first
+     * one, and while it still looks like the same page it is taken again a moment later, six times at most.
+     */
+    private void targetTry(PluginCall call, long t0, int n) {
+        try {
+            if (view == null) {
+                call.reject("no turn has begun");
+                return;
             }
-        });
+            Bitmap b = drawn(getBridge().getWebView());
+            if (n < 6 && view.looksLikeA(b)) {
+                b.recycle();
+                arm();
+                ui.postDelayed(() -> targetTry(call, t0, n + 1), 40);
+                return;
+            }
+            view.setB(b);
+            arm();
+            JSObject o = new JSObject();
+            o.put("ms", SystemClock.uptimeMillis() - t0);
+            o.put("tries", n + 1);
+            call.resolve(o);
+        } catch (Throwable t) {
+            call.reject("target: " + t);
+        }
     }
 
     @PluginMethod
@@ -340,6 +354,21 @@ public class CyCurlPlugin extends Plugin {
                 int m = Math.round(255 * .16f * k);
                 wash[i] = new LightingColorFilter(Color.rgb(m, m, m), Color.rgb(Math.round(Color.red(bg) * .84f * k), Math.round(Color.green(bg) * .84f * k), Math.round(Color.blue(bg) * .84f * k)));
             }
+        }
+
+        /** Whether a picture shows the same page as the first one: twelve rows read every third pixel, and fewer than one pixel in fifty clearly different. */
+        boolean looksLikeA(Bitmap o) {
+            if (a == null || o == null || a.getWidth() != o.getWidth() || a.getHeight() != o.getHeight()) return false;
+            int w = a.getWidth(), h = a.getHeight(), diff = 0, tot = 0;
+            for (int row = 1; row <= 12; row++) {
+                int y = h * row / 13;
+                for (int x = 1; x < w; x += 3) {
+                    int p0 = a.getPixel(x, y), p1 = o.getPixel(x, y);
+                    tot++;
+                    if (Math.abs(Color.red(p0) - Color.red(p1)) + Math.abs(Color.green(p0) - Color.green(p1)) + Math.abs(Color.blue(p0) - Color.blue(p1)) > 90) diff++;
+                }
+            }
+            return tot > 0 && diff * 50 < tot;
         }
 
         void setB(Bitmap bmp) {

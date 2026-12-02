@@ -17699,7 +17699,7 @@ function weSwipe(sc){
   sc.classList.add('we-fl');FL=F;
   F.go=(async()=>{try{const r=await NCURL.begin({x:B.left,y:B.top,w:B.width,h:B.height,vw:innerWidth,two:t2,dir,bg});F.how=r&&r.how;F.ms1=r&&r.ms;if(F.dead)return;
     sc.scrollLeft=to*w;lab();F.moved=true;
-    if(t2||dir<0){await raf2();if(F.dead)return;const r2=await NCURL.target({});F.ms2=r2&&r2.ms;if(F.dead)return}
+    if(t2||dir<0){await raf2();await raf2();if(F.dead)return;const r2=await NCURL.target({});F.ms2=r2&&r2.ms;F.tries=r2&&r2.tries;if(F.dead)return}
     F.ready=true;if(F.p>0)NCURL.set({p:F.p}).catch(()=>{})}catch(e){F.fail=String(e&&e.message||e)}})();
   return F};
  const nrun=async(F,goal)=>{F.commit=goal===1;await F.go;if(F.dead)return;
@@ -17707,7 +17707,7 @@ function weSwipe(sc){
   let r=null;try{r=await NCURL.run({to:goal,ms:Math.max(170,Math.round((two()?620:500)*(F.p>0?Math.pow(Math.abs(goal-F.p),.7):1)))})}catch(e){}
   if(F.dead)return;F.dead=true;
   if(goal===0){sc.scrollLeft=(F.dir>0?F.to-st():F.to+st())*pw();lab();await raf2()}
-  if(FL===F)FL=null;sc.classList.remove('we-fl');lab();WE.curlLast={how:F.how,begin:F.ms1,target:F.ms2,wait:Math.round(F.tr-F.t0)||0,frames:r&&r.frames,worst:r&&r.worst};
+  if(FL===F)FL=null;sc.classList.remove('we-fl');lab();WE.curlLast={how:F.how,begin:F.ms1,target:F.ms2,tries:F.tries,wait:Math.round(F.tr-F.t0)||0,frames:r&&r.frames,worst:r&&r.worst};
   try{await NCURL.end({})}catch(e){}};
  const useN=()=>!!NCURL&&!S.weFlat&&!rm.matches;
  /* settle a turn from where it is to done (1) or back down (0): the whole turn eases in and out; one let go of mid-way only eases out */
