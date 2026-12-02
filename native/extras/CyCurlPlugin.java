@@ -216,7 +216,11 @@ public class CyCurlPlugin extends Plugin {
                 call.reject("no turn has begun");
                 return;
             }
-            Bitmap b = drawn(getBridge().getWebView());
+            final WebView wv = getBridge().getWebView();
+            Bitmap b = drawn(wv);
+            /* Drawing the web view into a picture takes the frame it had ready, and the SCREEN can then go on showing the page from before the jump until
+               something else makes it draw (the emulator, 2 Dec 2026: the turn landed and the old spread was still on the glass). It is told to draw again. */
+            wv.invalidate();
             if (n < 6 && view.looksLikeA(b)) {
                 b.recycle();
                 arm();
@@ -305,6 +309,20 @@ public class CyCurlPlugin extends Plugin {
     @PluginMethod
     public void end(PluginCall call) {
         ui.post(() -> {
+            try {
+                /* the page underneath is asked to draw itself once more, and the picture comes down two frames later, so what is uncovered is the page as it is now */
+                getBridge().getWebView().invalidate();
+                final CurlView v = view;
+                if (v != null) {
+                    v.post(() -> v.post(() -> {
+                        if (view == v) drop();
+                        call.resolve();
+                    }));
+                    return;
+                }
+            } catch (Throwable t) {
+                Log.w(TAG, "end: " + t);
+            }
             drop();
             call.resolve();
         });
