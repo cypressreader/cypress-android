@@ -24,12 +24,13 @@ on:
   push:
     branches: [main]
     paths: [".github/edition/RUN"]
-  schedule:
-    # A FALLBACK ONLY, twenty minutes behind the real start. It builds only when no edition has landed for
-    # nine hours (the `gate` job) - which means the push never came. On time or eight hours late, if the
-    # slot was already served it does nothing, so a late delivery can no longer replace a reviewed edition.
-    - cron: "58 11 * * *"
-    - cron: "58 0 * * *"
+  # THERE IS NO CLOCK AND NO UNREAD ISSUE ANY MORE (David, 2 Dec 2026: 'Yes build A,B,C' - this is C).
+  # A schedule used to stand here as a fallback: if nothing had been written for nine hours it built an issue and
+  # put it live UNREAD. An unread issue has no pictures, because the app only prints a picture someone has looked
+  # at - and that is what went out on 27 Nov, 28 Nov, 29 Nov, 1 Dec and 2 Dec. It also could not tell whether the
+  # editor was in the middle of its work, and twice published over it. Now a build is only ever STAGED; the one
+  # thing that puts an issue live is the editor finishing its review. If the editor does not finish, the last
+  # reviewed issue stays - a day old, with its pictures - which is what the top of this file always promised.
   workflow_dispatch:
     inputs:
       min:
@@ -39,6 +40,10 @@ on:
         description: "Commit and push the edition if the checks pass"
         type: boolean
         default: true
+      live:
+        description: "Put it LIVE UNREAD, with no pictures, instead of staging it for the editor. Leave this off."
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -108,8 +113,17 @@ jobs:
           sed 's/^/    /' "$RUNNER_TEMP/compose.txt" >> "$GITHUB_STEP_SUMMARY"
 
       # The robot that looks at the magazine. Both must pass; neither is allowed to be skipped.
+      # ONE REFUSED PAGE DROPS ITS SECTION, NOT THE WHOLE ISSUE (2 Dec 2026; scripts/edition/rescue.js says why).
+      # If the check fails, the sections whose pages it refused are emptied and the issue is checked ONCE more. A
+      # failure a section cannot answer for (cover, contents, a page turn, an error), more than two sections at
+      # fault, or a second failure, refuses the issue as before.
       - name: Check every page and spread
-        run: OUT="$RUNNER_TEMP/layout" node tests/layout/check.js
+        run: |
+          if OUT="$RUNNER_TEMP/layout" node tests/layout/check.js; then exit 0; fi
+          node scripts/edition/rescue.js --report "$RUNNER_TEMP/layout/report.json" > "$RUNNER_TEMP/rescue.txt" || { cat "$RUNNER_TEMP/rescue.txt"; exit 1; }
+          cat "$RUNNER_TEMP/rescue.txt"; cat "$RUNNER_TEMP/rescue.txt" >> "$RUNNER_TEMP/compose.txt"
+          { echo "### A section was left out"; sed 's/^/    /' "$RUNNER_TEMP/rescue.txt"; } >> "$GITHUB_STEP_SUMMARY"
+          OUT="$RUNNER_TEMP/layout" node tests/layout/check.js
       - name: Check that every page paints its own paper
         run: OUT="$RUNNER_TEMP/paint" node tests/layout/paint.js
 
@@ -134,7 +148,10 @@ jobs:
           # scheduled run stays as it was: it only fires when nothing has gone out for nine hours, which
           # means the reviewer is not running, and an unread issue then beats a stale one.
           FILES="www/world-edition.json docs/app/world-edition.json"
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+          # EVERY BUILD IS STAGED NOW (2 Dec 2026). A run started by hand used to go straight to the live files, and on
+          # 1 Dec one did, unasked: an unread issue replaced a reviewed one for 74 minutes. Only a run started by hand
+          # with the `live` box ticked may do that, and nothing ticks it by accident.
+          if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ] || [ "${{ inputs.live }}" != "true" ]; then
             cp docs/app/world-edition.json .github/edition/staged.json
             git checkout -- www/world-edition.json docs/app/world-edition.json
             git add -N .github/edition/staged.json
