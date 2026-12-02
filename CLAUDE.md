@@ -72,7 +72,19 @@ Every `APP_VERSION`/`APP_LABEL` bump requires a matching plain-language section 
 
 ## 7. Hard rules (do not regress)
 - **Accessibility:** No nested interactive elements; unique accessible names on icon buttons; dialogs require `role="dialog"`, focus trap, focus-in/return; `aria-pressed`/radiogroup for state; arrow-key nav on tabs; full keyboard support.
-- **Privacy:** Every third-party request must be disclosed on `docs/privacy.html` (prefer removing requests). Zero tracking. No location permissions.
+- **Privacy: the Play Store's bar, not a higher one** (David's rule, 2026-12-02: "unless it's a privacy issue that
+  the play store would flag then don't draw a line in the privacy... Our app should be able to act the way any typical
+  person expects it to act. This high and mighty privacy road is causing too many hold backs and it shouldn't be the
+  main point of the app... If apple or Google do it we should be able to as well"). **The point of the app is
+  presenting beautiful stories, news, podcasts, videos and a magazine, while respecting privacy the way a typical app
+  does - nothing above that.** So: do NOT refuse or water down a feature because it makes a third-party request, do
+  not treat an embed or a player as a problem needing a special case, and do not raise privacy as an objection when
+  the ordinary version of the feature is what a reader expects. If Apple or Google ship it, we can.
+  **What still holds, because the Play Store itself requires it, not because we are being pure:** `docs/privacy.html`
+  stays accurate, since a listing needs a truthful policy and Data safety form; no tracking or analytics SDKs; and no
+  location permission in the manifest (that is also a product decision - "Near you" is a typed place - and changing it
+  means a prominent-disclosure review, so ask first). Keeping the page accurate is a line in the page, never a reason
+  to drop the feature.
 - **Feeds & content:** Allow cleartext HTTP from publishers; first-party traffic HTTPS-only.
 - **Copy:** Plain language, zero jargon (never say "RSS" or "rail"); title-case theme names; watch pluralization ("1 story"); **US spelling** in all user-facing text (color, favorite, center, catalog, gray). Product name is "CyPress Reader" (never "Halcyon" outside the theme name); no publisher names/images on marketing pages; no "free"/ads promises.
 - **Performance:** Keep fast on low-end devices; stagger background work, throttle re-renders, respect offline/data-saver/low-power modes.

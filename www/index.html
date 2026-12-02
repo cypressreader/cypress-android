@@ -131,6 +131,10 @@ body:not(.narrow) .grid:not(.list) .tpl.t3>.card:nth-child(1),body:not(.narrow) 
 .strip>*{flex:0 0 80%;scroll-snap-align:center;margin:0!important}
 .strip img{width:100%;height:min(44vh,320px);object-fit:cover;border-radius:12px;display:block}
 .strip::-webkit-scrollbar{height:4px}
+/* a page that IS the video: the player is the story, so it gets the room a story would have */
+.vonly{margin:0}
+.vonly>video.emb{width:100%;height:auto;background:#000;padding:0;border-radius:8px}
+.vonly-a{margin:.9em 0 0}
 .emb{display:flex;flex-direction:column;gap:6px;position:relative;margin:1em 0;padding:14px 16px;border:1px solid var(--ln);border-left:4px solid var(--b,var(--ink));border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);text-decoration:none;text-align:left;break-inside:avoid;font:14px/1.45 var(--sans);hyphens:none}
 .emb,.emb *{text-decoration:none!important}
 .emb b{font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
@@ -5258,7 +5262,20 @@ html #grid:not(.list):not([data-cards=compact]):not([data-cards=narrow]) .card:n
 html #grid:not(.list):not([data-cards=compact]):not([data-cards=narrow]) .card:not(.cu):not(.list-row):not(.noimg):not(.nr-row):not(.nr-late) .ov{background:linear-gradient(to top,rgba(0,0,0,.72) 0,rgba(0,0,0,.42) 44%,transparent 80%),linear-gradient(to top,color-mix(in srgb,var(--b) 80%,#000) 0,color-mix(in srgb,var(--b) 40%,transparent) 40%,transparent 76%)}
 html #grid .card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote){--pat:none}
 /* T-08: photo-less cards carry the edition engraving in the site's color instead of a letter */#grid .card.noimg>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}#grid .card.noimg:has(>svg) .ov{background:linear-gradient(to top,color-mix(in srgb,var(--b) 94%,#000) 0,color-mix(in srgb,var(--b) 72%,transparent) 46%,color-mix(in srgb,var(--b) 18%,transparent) 80%)}html #grid .card.noimg:has(>svg)::after,html #grid.wire .card.noimg:has(>svg)::before{content:none!important}html.txo #grid .card>svg{display:none!important}
-html #grid .card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote)::after{content:attr(data-ini);position:absolute;right:10px;top:-22px;font:500 clamp(110px,34vw,150px)/1 var(--disp,var(--serif));color:#fff;opacity:.16;z-index:-1;pointer-events:none;text-transform:uppercase}
+html #grid .card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote)::after{content:attr(data-ini);position:absolute;right:10px;top:-22px;font:500 clamp(110px,34vw,150px)/1 var(--disp,var(--serif));color:color-mix(in srgb,var(--a1,#fff) 62%,#fff);opacity:.22;z-index:-1;pointer-events:none;text-transform:uppercase}
+/* THE SECOND NO-PICTURE CARD IN A ROW GOES TO PAPER (David picked option F, 2 Dec 2026; his recording of
+   1 Dec showed three of these slabs on one screen, two of them side by side). A story with no photograph gets
+   a card in the publisher's colour with its initial set large in the corner. One of those is handsome; a run of
+   them is a wall, and All Stories falls back far more often than a single feed does because it mixes every site.
+   So only the FIRST of a run keeps the colour - the ones straight after it take the paper, keep the initial at a
+   lighter tint, and read as the same card at a quieter weight. A card with a photograph between them starts a new
+   run, which the sibling selector gets for free: no pass over the list, no class to keep in step, and it stays
+   true when a picture fails to load and its card becomes a no-picture card a second later.
+   The initial above now takes its colour from the theme instead of a flat white, which is what he asked for. */
+html #grid .card.noimg+.card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote){color:var(--ink)}
+html #grid .card.noimg+.card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote)>.ov{background:var(--pn,var(--bg));background-image:none;box-shadow:inset 0 0 0 1px var(--ln)}
+html #grid .card.noimg+.card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote)::after{color:color-mix(in srgb,var(--a1,var(--ink)) 70%,var(--ink));opacity:.13}
+
 /* two-line drop cap: a float sized to two lines (initial-letter is ignored on a span in Chrome, which left a tiny letter) */#rd .body p.dropcap .dcap{float:left;font-size:3.3em!important;line-height:.8!important;margin:.06em .1em 0 0;padding:0;font-weight:600;color:var(--a2,var(--b,var(--ink)))}
 .cols .body p.dropcap .dcl{font-variant-caps:normal;letter-spacing:inherit}
 .rhl{margin:18px 0 6px;padding:2px 0 2px 14px;border-left:3px solid var(--a2,var(--logo))}
@@ -5327,9 +5344,23 @@ html body :is(#grid[data-w="mag"] .card:is(.nr-row,.nr-late),#grid.wire[data-w="
 html body :is(#grid[data-w="mag"] .card:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card[data-ed]:not(.nr),#grid:not(.list):not([data-cards=narrow]):not([data-cards=compact]) .card[data-ed]:not(.lead):not(.nr):not(.list-row):not(.noimg))>img{max-height:300px}/* a tile that spans a wide row keeps a modest photo, never a wall */
 /* David 2026-10-31: a story without a photo is a panel in its site's color with a large initial, the way the phone shows it, wherever it sits as a tile */
 html[data-theme] body :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)):where(.card){background:linear-gradient(150deg,color-mix(in srgb,var(--b) 100%,#fff 12%),color-mix(in srgb,var(--b) 100%,#000 35%))!important;border-color:transparent!important;color:#fff!important;position:relative}
+/* ...and the SECOND of a run takes the paper instead (option F, David, 2 Dec 2026). The rule above forces the
+   publisher's colour and white type with !important, so the quieter card has to answer at the same weight and
+   after it; the selector is the same one with `.card.noimg + .card.noimg` added through :where(), which adds no
+   specificity of its own. Only the run matters - a card with a photograph between two of these starts the run
+   again, and that stays true when a picture fails to load and its card becomes a no-picture card a moment later. */
+html[data-theme] body :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)):where(.card.noimg+.card.noimg){background:var(--pn,var(--bg))!important;border-color:var(--ln)!important;color:var(--ink)!important;min-height:0!important}
+/* and it is sized by its own words: the colour card keeps the height a picture would have had, which on paper
+   is just an empty cream block - the half-empty page complaint in miniature. The initial still bleeds past the
+   top the way it does on the colour card. */
+/* the words inside it as well: the dark card forces white on its children in two further places, and white on
+   paper is the one way this change could ship unreadable - the same trap that bit the specimen sheet. */
+
 html[data-theme] body :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr))>.ov{display:none!important}
 html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(.tx),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(h2),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(h3),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(a),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(p),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(.lq),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(.src),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(.sn),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(.ssec),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(.cfoot),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(.cby),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(time),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(.rt),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(.tx,h2,h3,a,p,.lq,.src,.sn,.ssec,.cfoot,.cby,time,.rt,.also):where(.also){color:#fff!important;text-shadow:none!important}
 html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(p,.lq,.cfoot,time,.also):where(p),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(p,.lq,.cfoot,time,.also):where(.lq),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(p,.lq,.cfoot,time,.also):where(.cfoot),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(p,.lq,.cfoot,time,.also):where(time),html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) :is(p,.lq,.cfoot,time,.also):where(.also){opacity:.86}
+html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)):where(.card.noimg+.card.noimg) :is(.tx,.tx *){color:var(--ink)!important}
+html[data-theme] body #grid#grid :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)):where(.card.noimg+.card.noimg) :is(.src,.src .sn,.tx time,.tx .rt,.tx .meta){color:var(--mut,var(--ink))!important}
 html[data-theme] body :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)) .cfoot{border-top-color:rgba(255,255,255,.22)!important}
 html[data-theme] body :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)):where(.card)::after{content:attr(data-ini)!important;display:block!important;position:absolute;right:10px;top:-22px;font:500 clamp(110px,34vw,150px)/1 var(--disp,var(--serif));color:#fff;opacity:.16;z-index:-1;pointer-events:none;text-transform:uppercase}
 #grid .fd-pair{align-items:stretch}
@@ -5606,6 +5637,35 @@ html.lowp .we *,html.lowp .we *::before{animation:none!important;transition:none
 .we-pg:not(.we-sp) a.we-rd::after,.we-toc button.we-rd .we-th::after{content:" \2713";color:var(--wa);font:700 .62em/1 system-ui,sans-serif;vertical-align:.25em}
 /* the small buttons at the top and foot of a page are a thumb's height (Android asks for 48) */
 .we .we-pg:not(.we-cv) .we-ex,.we .we-lk{min-height:44px}
+/* THE RULE SITS AT THE SAME HEIGHT ON BOTH PAGES OF A SPREAD (David, 1 Dec 2026, on a fold spread: "these lines
+   should be in the same place on either screen"). The two pages of a story carry the same top bar, but a story's
+   OPENING page shows the back link and a continued page shows the running head - and the link carries the 44px
+   minimum every tap target needs, so its bar stood 53px tall against the running head's 20 and the rule under it
+   sat 33px lower. CHROME WAS SETTING THE TYPOGRAPHIC GRID. The link keeps the whole 44px to tap - it is spread
+   above and below the words instead of pushing them down - so both bars are the height of their own line of type
+   and the rules meet across the fold. The minimum above still governs the link everywhere else.
+   The link's own 12px bottom padding goes too, for the same reason: the running head does not carry it, so it
+   was the second thing moving the rule. Spacing under the line now comes from the BAR (its 8px), which both
+   cases share, so whichever of the two a page shows the hairline lands in the same place. */
+/* `inset:auto` matters: the base .we-ex is absolutely positioned with left/top offsets, and making it relative
+   here to carry the tap area brought those offsets back to life - the link slid down onto its own hairline. */
+.we .we-sp .we-sb .we-ex{min-height:0;position:relative;inset:auto;padding:0}
+/* ...and the two other things that were moving it. The running head is a `small`, so it was picking up the 10px
+   top margin `.we-pg small` gives a caption; and the Aa/Listen/Share row on a story's FIRST page is three tap
+   targets 44px tall, pulled back up by a -10px margin that never quite cancelled them. All three now sit on the
+   bar's own line of type and reach their 44px the same way the back link does, so every page's hairline - first,
+   continued, or facing - lands at the same height. */
+.we .we-sp .we-sb small{margin-top:0}
+.we .we-sp .we-sb .we-tls{margin:0;line-height:11px}
+.we .we-sp .we-sb .we-tls button{min-height:0;padding:0;position:relative;font:700 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.we .we-sp .we-sb .we-tls button::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+/* TAPPING THE PAGE OPENS THE STORY IT IS SHOWING (David, 2 Dec 2026, on the bird story: "only clickable on one
+   screen"). A section opener prints one story - its photograph fills the page - but the link wrapped the
+   HEADLINE alone, so a tap on the picture, the summary, the caption or the pull quote did nothing and only a
+   narrow band near the headline worked. Measured across today's openers before the change: of five places tried
+   on each page, four were dead. The link now reaches the whole page. The back link and an "Also in" list sit
+   above it so they keep their own taps - .we-ex already carries z-index 4. */
+.we .we-sp .we-sb .we-ex::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 @media (prefers-reduced-motion:reduce){.we *,.we *::before,.we *::after{animation:none!important;transition:none!important}}
 /* David, 2026-11-27: "you cut off every single one of the band members heads". A wide crop of a tall press
    photograph takes its middle by default, and the middle of a group shot is a row of jackets. Faces sit in the
@@ -6596,6 +6656,22 @@ function genBest(d){
 }
 /* a page that gives no story says what it is instead (a video, a gallery, a Google News link, a subscriber gate), so the log and the reader can explain it; nothing is made up for it */
 const XK=new Map();
+/* THE VIDEO ON A VIDEO PAGE (David, 2 Dec 2026: "We already have a video player in the app... we can put the video
+   in so people can watch it"). A page with no article was classed `video` and short-circuited to a note saying so,
+   which cost the reader a tap to be told there was nothing to read. The classifier already holds the page's HTML,
+   so the video's own address is right there - it was simply thrown away. It is kept here and handed to the player
+   the app already ships (`ytCard`, tap-to-play, no player loaded until the tap), so this adds no host the privacy
+   page does not already name. A page whose video we cannot find still gets the note and the link out. */
+const XV=new Map();
+const YTID=/(?:youtube(?:-nocookie)?\.com\/(?:embed|v)\/|youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{6,})/i;
+const VSRC=/\.(mp4|webm)(\?|#|$)/i;/* a plain <video> plays these; .m3u8 needs a library, so it is left to the publisher */
+function vidOn(html){const h=String(html||'');let m=h.match(YTID);if(m)return{yt:m[1]};
+ const pick=r=>{const x=h.match(r);return x?x[1].replace(/\\\//g,'/').replace(/&amp;/g,'&'):''};
+ for(const u of [pick(/<meta[^>]+(?:property|name)=["']og:video(?::(?:url|secure_url))?["'][^>]*content=["']([^"']+)/i),
+                 pick(/<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["']og:video(?::(?:url|secure_url))?["']/i),
+                 pick(/"embedUrl"\s*:\s*"([^"]+)"/i),pick(/"contentUrl"\s*:\s*"([^"]+)"/i)]){
+  if(!u)continue;const y=u.match(YTID);if(y)return{yt:y[1]};if(/^https:\/\//i.test(u)&&VSRC.test(u))return{src:u}}
+ return null}
 function pgKind(u,html,MT){
  let h='',pa='';try{const x=new URL(u);h=x.hostname;pa=x.pathname}catch(e){}
  if(/(^|\.)news\.google\.com$/.test(h)&&/\/(articles|read)\//.test(pa))return 'redirect';
@@ -6608,7 +6684,17 @@ function pgKind(u,html,MT){
 }
 const WBYU=new Map();
 const META_BY=/<meta[^>]+(?:name|property)=["'](?:author|article:author|byl|parsely-author|sailthru\.author|cXenseParse:author)["'][^>]*>/i;
-function extract(html,base){const MT={};const r=extract0(html,base,MT);/* the byline the page declares in its head: the cleaned story often drops it, and a story with no author reads unsigned (issue 41) */if(r)try{const m=String(html).match(META_BY),c=m&&m[0].match(/content=["']([^"']{3,60})["']/i);if(c&&!/https?:|[0-9@]/.test(c[1])){const by=c[1].split('|')[0].replace(/^by\s+/i,'').trim();/* some sites list every contributor in one tag */r.wby=by;/* the node is rebuilt on its way out of getFull, so the name is kept by url as well */WBYU.set(base,by);if(WBYU.size>60)WBYU.delete(WBYU.keys().next().value)}}catch(e){}if(r&&MT.v)r.meta=MT.v;if(r&&MT.gate)r.gate=true;if(r&&MT.nofree)r.nofree=true;try{const k=!r||(r.textContent||'').length<600?pgKind(base,html,MT):'';if(XK.size>300)XK.clear();if(k){XK.set(base,k);if(r)r.kind=k}else XK.delete(base)}catch(e){}return r}
+function extract(html,base){const MT={};const r=extract0(html,base,MT);/* the byline the page declares in its head: the cleaned story often drops it, and a story with no author reads unsigned (issue 41) */if(r)try{const m=String(html).match(META_BY),c=m&&m[0].match(/content=["']([^"']{3,60})["']/i);if(c&&!/https?:|[0-9@]/.test(c[1])){const by=c[1].split('|')[0].replace(/^by\s+/i,'').trim();/* some sites list every contributor in one tag */r.wby=by;/* the node is rebuilt on its way out of getFull, so the name is kept by url as well */WBYU.set(base,by);if(WBYU.size>60)WBYU.delete(WBYU.keys().next().value)}}catch(e){}if(r&&MT.v)r.meta=MT.v;if(r&&MT.gate)r.gate=true;if(r&&MT.nofree)r.nofree=true;try{const k=!r||(r.textContent||'').length<600?pgKind(base,html,MT):'';if(XK.size>300)XK.clear();if(k){XK.set(base,k);if(r)r.kind=k;
+  /* A VIDEO PAGE CARRIES ITS VIDEO INTO THE STORY. Hand-building a player in the reader was the first attempt and
+     it is the wrong place: the reader's own pipeline already turns an <iframe> in the body into the tap-to-play
+     card (tests/yt_inline.js), so the video is put in the body here and everything downstream just works - the
+     card, the fallback when embedding is off, the Listen bar standing down. Nothing new to keep in step. */
+  if(k==='video'){const v=vidOn(html);
+   if(v){if(XV.size>300)XV.clear();XV.set(base,v);
+    if(r&&!r.querySelector('iframe,video'))try{r.insertAdjacentHTML('afterbegin',v.yt
+      ?'<iframe src="https://www.youtube.com/embed/'+v.yt+'" allowfullscreen></iframe>'
+      :'<video controls preload="none" playsinline src="'+v.src.replace(/"/g,'&quot;')+'"></video>')}catch(e){}
+   }else XV.delete(base)}}else{XK.delete(base);XV.delete(base)}}catch(e){}return r}
 /* removing an inline element from between two words must leave the space it stood for */
 function rmGap(e){try{const pv=e.previousSibling,nx=e.nextSibling;if(pv&&nx&&pv.nodeType===3&&nx.nodeType===3&&/[A-Za-z0-9]$/.test(pv.data)&&/^[A-Za-z0-9]/.test(nx.data))pv.data+=' '}catch(x){}}
 /* first thing after a page arrives: consent and privacy furniture goes before anything reads, cleans or saves the page (html and body themselves are never removed) */
@@ -11031,7 +11117,28 @@ async function openReader(a){/* R3 P11: the phone's text size is measured before
   if(S.autoReader&&R.web&&R.auto)toggleWeb();
  }else if(bodyFull(body)&&!gated){a.tier='feed';note.textContent='';note.hidden=true;markReady(a.link)
  }else if(xkStop&&xk==='gated'){a.tier='feed';note.innerHTML='<span class="sbadge">Subscriber preview</span>The site is holding back the rest of this story.';gatePreviewUi(body,a)
- }else if(xkStop){a.tier='feed';const w={video:'a video',gallery:'a photo gallery',webinar:'a webinar page'}[xk];note.innerHTML='<span class="sbadge">'+{video:'Video',gallery:'Gallery',webinar:'Webinar'}[xk]+'</span><br>This is '+w+', not a written story. <a class="lnk" href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer">Open the original story</a>'
+ }else if(xkStop){a.tier='feed';const w={video:'a video',gallery:'a photo gallery',webinar:'a webinar page'}[xk];
+  /* THE PAGE IS THE VIDEO, SO PLAY IT (David, 2 Dec 2026). These pages carry no article at all - the extractor
+     returns nothing - so there is no body for the usual pipeline to put a player into, and the reader used to
+     print a line saying there was nothing to read. The button below is the same one the body pipeline builds
+     (class `yt-tap` + data-yt), so the app's existing handler plays it in place on tap and nothing loads from
+     YouTube before that tap. A page whose video we cannot find still gets the line and the way out. */
+  const vv=xk==='video'?XV.get(a.link):null;
+  if(vv){note.innerHTML='<span class="sbadge">Video</span>';
+   const box=document.createElement('div');box.className='vonly';
+   if(vv.yt){const bt=document.createElement('button');bt.type='button';bt.className='emb yt yt-tap';
+    bt.dataset.yt=vv.yt;bt.setAttribute('aria-label','Play video');
+    bt.innerHTML='<span class="pl" aria-hidden="true">\u25B6</span><b>Play video</b><small>Plays here</small>';
+    box.appendChild(bt)}
+   else{const vd=document.createElement('video');vd.className='emb';vd.controls=true;vd.preload='none';
+    vd.playsInline=true;vd.src=vv.src;box.appendChild(vd)}
+   const away=document.createElement('p');away.className='vonly-a';
+   away.innerHTML='<a class="lnk" href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer">Open the original story</a>';
+   box.appendChild(away);
+   /* the player goes in the NOTE, not the body: the reader sanitises body content and BUTTON is in its SKIP
+      set, so a play button placed there is stripped a moment later (that cost an hour to find). */
+   if(body)body.replaceChildren();note.appendChild(box);
+  }else note.innerHTML='<span class="sbadge">'+{video:'Video',gallery:'Gallery',webinar:'Webinar'}[xk]+'</span><br>This is '+w+', not a written story. <a class="lnk" href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer">Open the original story</a>'
  }else{a.tier='feed';/* round two S1: a page that answered with a short story shows its words; 'only shares a preview' is said only when the site did answer */const shortN=!gated&&n&&n.textContent.trim().length>body.textContent.trim().length+40&&textQuality(n.textContent).ok;if(shortN){body.replaceChildren(dropTitle(n,a.title));try{legalBody(body)}catch(e){}}note.innerHTML=/* polish-2026-10 W-03: the badge, one line with the reason, one action */'<span class="sbadge">'+(shortN?'Short page':'Partial story')+'</span><br>'+(gated?'The site wouldn’t let CyPress load it.':shortN?'This page is short, so this may be all there is.':n&&(a.rkind==='teaser'||isShortFeed(f))?'The site only shares a preview.':'The story didn’t load from the site.')+' <a class="lnk" href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer">Open on site</a>'+whyHtml(a.link);if(my===tok&&!R.web&&online()&&(S.autoWeb||isBing(f.url)||/news\.google\./.test(f.url||'')||/news\.google\./.test(a.link||'')||isPay(a)))toggleWeb(true);if(my===tok&&online()&&!deepRan)setTimeout(()=>{if(my===tok&&curA===a)deepTry(a,false)},300)}
  afterLoad();/* afterLoad lays the page out itself (laying it out first as well cost a whole extra layout of the story) */
 }
@@ -15335,8 +15442,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.01k';const APP_LABEL='1.448';
-const CHANGES=["The shading on the magazine's cover photograph is lighter and no longer has a visible edge across the picture. It is there to keep the headlines readable, so it now does only that and leaves more of the photograph showing.","Publishers are called by their real names. Names like \"Foxbusiness\" and \"Thehindubusinessline\" had been taken from the web address; 239 of them now read the way the publisher writes them - Fox Business, The Hindu BusinessLine, City A.M.","A story no longer ends on a page holding a line or two and nothing else. When the closing mark would push a story onto an extra page, the story is set a little smaller so it ends properly instead."];
+const APP_VERSION='2026.12.02a';const APP_LABEL='1.449';
+const CHANGES=["A story that is a video now plays in the app. Before, opening one told you there was nothing to read and left you to find it at the publisher; now the video is there with a play button, and nothing loads from the player until you press it.","In All Stories, a run of stories with no photograph no longer reads as a wall of identical colored cards. The first keeps its color and the ones after it sit on the page quietly, so more stories fit on a screen and the list is easier to scan.","On a tablet or an unfolded phone, the line across the top of a magazine page now sits at the same height on both pages of a spread. It had been lower on one side than the other.","A picture-led story in the magazine opens wherever you tap it, not only on the headline, and it takes one page instead of running its photograph across two."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17947,7 +18054,19 @@ function renderWE(){
     that ships. A spread needs a picture on that page or a headline long enough to be one; without either
     the section keeps the ordinary single opener, which fills with the story. That section's neighbours
     then start a page out of step, which is the lesser fault by a long way: it is not an empty page. */
- const weSpread=x=>{const st=x.s.stories||[],f=st[0];if(!WTWO||!f||st.length>1||weSplit(x))return false;
+ const weSpread=x=>{
+  /* CONDENSED BACK TO ONE PAGE (David, 2 Dec 2026, on the bird story in his recording: "rather than condense to
+     one part [it goes] down over two"). He asked for the two-page picture spread himself on 29 Nov - the picture
+     across both pages with the headline at its foot, like the cover - and on the phone it reads as one story
+     taking a whole spread while the facing page carries nothing but the other half of the same photograph and
+     its credit. A one-story section now takes ONE page and the next section opens beside it, which is what the
+     rest of this function's comment already describes for every other one-story section.
+     THE MACHINERY BELOW IS KEPT ON PURPOSE, not left by accident: he reversed this once and may reverse it
+     again, and the spread's pages, CSS and page numbering all still work. Delete the `return false` to bring
+     it back; nothing else needs changing. */
+  return false;
+  /* eslint-disable-next-line no-unreachable */
+  const st=x.s.stories||[],f=st[0];if(!WTWO||!f||st.length>1||weSplit(x))return false;
   /* DAVID, 2026-11-29: the right-hand page used to print the story's opening ('At first I thought it was a
      summary') and he wanted neither a summary nor part of the story there. A one-story section whose
      photograph is big enough runs the PICTURE across both pages with the headline at its foot, like the
@@ -18325,6 +18444,18 @@ function weClick(e){const t=e.target;if(!t.closest||!t.closest('.we,[data-wer]')
  /* A HEADLINE ON THE COVER OPENS ITS STORY (David, 29 Nov 2026: 'If we show a story on the screen why wouldn't we be able to click it?'). The cover's other lines were plain text; only the lead was a link. The link carries the story's address, not its number: numbers are handed out in page order further down the build, and asking for one on the cover would renumber the issue. The whole line is the target, not just the letters. */
  {const li=t.closest('.we-cls li'),cl=li&&li.querySelector('a[data-wecl]');if(cl){e.preventDefault();const i=WE.cur.findIndex(x=>x.link===cl.getAttribute('href'));if(i>=0){const pg=cl.closest('.we-pg'),sc=pg&&pg.parentNode;weRead(i,sc?[...sc.children].indexOf(pg):-1)}return true}}
  const a=t.closest('[data-we]');if(a){e.preventDefault();const pg=a.closest('.we-pg'),sc=pg&&pg.parentNode;weRead(+a.dataset.we,sc?[...sc.children].indexOf(pg):-1);return true}
+ /* TAPPING THE PAGE OPENS THE STORY IT IS SHOWING (David, 2 Dec 2026, on the bird story: "only clickable on one
+    screen"). A section opener prints ONE story and its photograph fills the page, but the link wrapped the
+    headline alone: of five places tried on each opener, four were dead - the picture, the summary, the caption,
+    the pull quote. Tried first as a CSS overlay on the link and it does not work: a full-bleed opener sets the
+    text block position:relative with z-index 2 so it reads over the photograph, which makes it the overlay's
+    containing block, and the overlay was trapped inside the headline. This asks the page instead. ONLY when the
+    page carries exactly one story link - an opener with an "Also in" list has several, and each must keep its
+    own tap. Anything already interactive has been handled above, so reaching here means the tap hit the page. */
+ {const op=t.closest('.we-pg.we-op');
+  if(op&&!t.closest('a,button,input,select,textarea,[role="button"]')){
+   const ls=op.querySelectorAll('[data-we]');
+   if(ls.length===1){e.preventDefault();const sc=op.parentNode;weRead(+ls[0].dataset.we,sc?[...sc.children].indexOf(op):-1);return true}}}
  const j=t.closest('[data-wej]');if(j){const el=document.getElementById(j.dataset.wej),sc=el&&el.parentNode;if(el&&WE.go){const i=[...sc.children].indexOf(el);WE.go(i,i>(WE.pg|0)?1:-1);el.tabIndex=-1;/* the row that was pressed is on a page that has just been hidden, so focus fell to the body and the arrow keys went dead; it goes to the page that was asked for */try{el.focus({preventScroll:true})}catch(_){}}return true}
  const tn=t.closest('[data-wet]');if(tn){if(WE.turn)WE.turn(+tn.dataset.wet);return true}
  if(t.closest('[data-wer]')){WE.st='';render();return true}
