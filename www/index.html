@@ -17584,15 +17584,19 @@ function weSwipe(sc){
   return F};
  const nrun=async(F,goal)=>{F.commit=goal===1;await F.go;if(F.dead)return;
   if(F.fail){WE.curlWhy=F.fail;NCURL=null;F.dead=true;if(FL===F)FL=null;sc.classList.remove('we-fl');sc.scrollLeft=(F.commit?F.to:(F.dir>0?F.to-st():F.to+st()))*pw();lab();return}
-  let r=null;try{r=await NCURL.run({to:goal,ms:Math.max(220,Math.round((two()?840:680)*(F.p>0?Math.pow(Math.abs(goal-F.p),.7):1)))/* David on the test build, 2 Dec: 'A little fast' - a third slower than the first native builds (620 and 500 ms) */})}catch(e){}
+  let r=null;try{r=await NCURL.run({to:goal,ms:turnMs(F.p,goal)})}catch(e){}
   if(F.dead)return;F.dead=true;
   if(goal===0){sc.scrollLeft=(F.dir>0?F.to-st():F.to+st())*pw();lab();await raf2()}
   if(FL===F)FL=null;sc.classList.remove('we-fl');lab();WE.curlLast={how:F.how,begin:F.ms1,target:F.ms2,tries:F.tries,wait:Math.round(F.tr-F.t0)||0,frames:r&&r.frames,worst:r&&r.worst};
   try{await NCURL.end({})}catch(e){}};
  const useN=()=>!!NCURL&&!S.weFlat&&!rm.matches;
+ /* THE READER'S OWN SPEED (David, 2 Dec 2026: 'have it match the reader so they both have the same speed'). A turn from rest - a tap, a key - takes 1280 ms; one let
+    go of part-way takes 380 ms plus 820 ms for a whole page left to travel. Those are the reader's numbers (anim(...,1280,eBack) and dur=380+rem*820 in its turn).
+    This is the time of ANDROID'S curl, which is what the app shows; the web's flat leaf (run, below) is quicker and stays so. */
+ const turnMs=(p,goal)=>p>.002?Math.round(380+Math.abs(goal-p)*820):1280;
  /* settle a turn from where it is to done (1) or back down (0): the whole turn eases in and out; one let go of mid-way only eases out */
  const run=(F,goal)=>{cancelAnimationFrame(raf);clearTimeout(tm);F.commit=goal===1;const p0=F.p,span=Math.abs(goal-p0);if(span<.002){F.end(F.commit);return}
-  const ms=Math.max(170,(two()?640:470)*(p0>0?Math.pow(span,.7):1)),t=performance.now(),ez=p0>0?k=>1-Math.pow(1-k,3):k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  const ms=Math.max(170,(two()?640:470)*(p0>0?Math.pow(span,.7):1))/* the web's flat leaf keeps its own, quicker time: the layout gate looks one second after a turn and expects it to have landed, and at the reader's 1280 ms it had not (173 problems on one row, 2 Dec 2026) */,t=performance.now(),ez=p0>0?k=>1-Math.pow(1-k,3):k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
   const f=n=>{if(FL!==F)return;const k=Math.min(1,(n-t)/ms);F.set(p0+(goal-p0)*ez(k));if(k<1)raf=requestAnimationFrame(f);else F.end(F.commit)};
   raf=requestAnimationFrame(f);tm=setTimeout(()=>{if(FL===F)F.end(F.commit)},ms+200)};
  WE.slide=to=>{land();to=Math.max(0,Math.min(top(),two()?to-(to%2):to));const from=sc.scrollLeft,end=to*pw(),i=WE.pg|0;

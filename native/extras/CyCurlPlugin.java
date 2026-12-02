@@ -262,7 +262,7 @@ public class CyCurlPlugin extends Plugin {
     @PluginMethod
     public void run(PluginCall call) {
         final float to = (float) (double) call.getDouble("to", 1.0) >= .5f ? 1f : 0f;
-        final int ms = Math.max(60, Math.min(1500, call.getInt("ms", 520)));
+        final int ms = Math.max(60, Math.min(2000, call.getInt("ms", 1280)));
         ui.post(() -> {
             try {
                 if (view == null) {
