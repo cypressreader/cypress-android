@@ -104,6 +104,38 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
   }, true);
 
   await step('story', async s => storyTour(s, 3));
+  /* THE NATIVE PAGE CURL (2 Dec 2026). Android draws the magazine's page turn from a picture of the page (native/extras/CyCurlPlugin.java). A turn is held
+     part-way so the REAL screen can be photographed with the leaf in the air - the web page cannot see it, only a screenshot of the device can - then run to the
+     end, forward and back; then one turn through the app's own path and one by a real finger, with the timings Android reports. `CURL=1` in tests/device/RUN makes
+     this step run whatever STEPS says, so the tablet image (the two-page spread) runs it too. */
+  const CURL = /^CURL=1/m.test(fs.readFileSync(path.join(__dirname, 'RUN'), 'utf8'));
+  await step('curl', async s => {
+    await page.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.sel = 'we'; render() });
+    await page.waitForSelector('.we-sc .we-pg', { state: 'attached', timeout: 60000 }); await sleep(9000);
+    await page.evaluate(() => WE.go(4, 1)); await sleep(1500); await shot(s, 'before');
+    const info = { screen: await page.evaluate(() => ({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio, two: document.querySelector('.we-sc').clientWidth >= 600, pages: document.querySelector('.we-sc').children.length })) };
+    const K = `(window.Capacitor.Plugins && window.Capacitor.Plugins.CyCurl) || window.Capacitor.registerPlugin('CyCurl')`;
+    const held = async (dir, label) => {
+      const out = await page.evaluate(async ([dir, K]) => { const k = eval(K), sc = document.querySelector('.we-sc'), B = sc.getBoundingClientRect(), two = sc.clientWidth >= 600, st = two ? 2 : 1, w = sc.clientWidth / st, i = WE.pg | 0, o = { from: i };
+        try { o.begin = await k.begin({ x: B.left, y: B.top, w: B.width, h: B.height, vw: innerWidth, two, dir, bg: '#f3ecdc' }); sc.scrollLeft = (i + dir * st) * w; if (WE.lab) WE.lab(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          if (two || dir < 0) o.target = await k.target({}); await k.set({ p: .3 }) } catch (e) { o.err = String(e && e.message || e) } return o }, [dir, K]);
+      if (out.err) return out;
+      for (const p of [.3, .55, .8]) { await page.evaluate(([p, K]) => eval(K).set({ p }), [p, K]); await sleep(250); const f = String(++n).padStart(2, '0') + '-curl-' + label + '-' + Math.round(p * 100) + '.png'; await dev.screenshot({ path: path.join(OUT, f) }); s.shots.push(f) }
+      out.run = await page.evaluate(async K => { const k = eval(K); try { const r = await k.run({ to: 1, ms: 500 }); await k.end({}); return r } catch (e) { return { err: String(e && e.message || e) } } }, K);
+      await shot(s, label + '-landed'); out.at = await page.evaluate(() => WE.pg | 0); return out };
+    info.forward = await held(1, 'fwd');
+    info.back = await held(-1, 'back');
+    /* the app's own turn, as a tap on the edge or an arrow key makes it */
+    await page.evaluate(() => WE.turn(1)); await sleep(2500);
+    info.appTurn = await page.evaluate(() => ({ pg: WE.pg | 0, last: WE.curlLast || null, why: WE.curlWhy || null, left: document.querySelectorAll('.we-book').length }));
+    await page.evaluate(() => WE.turn(-1)); await sleep(2500);
+    info.appBack = await page.evaluate(() => ({ pg: WE.pg | 0, last: WE.curlLast || null, why: WE.curlWhy || null }));
+    /* a real finger, right to left across the page */
+    await swipe(.85, .5, .2, .5, 300); await sleep(2500);
+    info.finger = await page.evaluate(() => ({ pg: WE.pg | 0, last: WE.curlLast || null, why: WE.curlWhy || null })); await shot(s, 'after-finger');
+    return info;
+  }, CURL);
+
 
   await step('scroll', async s => { /* run 4 ended this step with a story open: record when that happens, then close it so later steps can go on */ const rd = () => page.evaluate(() => !!document.querySelector('#rd.on')), log = [(await page.evaluate(TRACE), await trace(), await rd())]; for (let i = 0; i < 3; i++) { await swipe(.5, .8, .5, .25, 160); log.push(await rd()) } await shot(s); const f = await facts(); f.readerAfterEachSwipe = log; f.trace = await trace(); if (f.reader) { s.ok = false; s.error = 'a story was open after scrolling the list: ' + JSON.stringify(log); await back().catch(() => {}) } return f });
 

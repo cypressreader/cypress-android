@@ -55,6 +55,11 @@ async function openApp({fixtures,viewport,wake=true}={}){
  const browser=await chromium.launch({args:['--disable-web-security','--disable-features=IsolateOrigins,site-per-process']});
  const ctx=await browser.newContext({viewport:viewport||{width:412,height:915}});
  if(fixtures)await useFixtures(ctx,fixtures);
+ /* THE ISSUE ON THE SITE IS KEPT OUT, so what a check sees is the issue in this checkout and nothing else. The app asks the site for a newer issue a few seconds
+    after it starts and swaps it in; a check that was half-way through then found another cover and another page order ('the cover story changed from ... to
+    ...', 'the magazine is not in its own order', 2 Dec 2026 - on code that had passed an hour earlier, before that day's issue was published). LIVE_ISSUE=1
+    lets it through for the rare run that wants it. */
+ if(!process.env.LIVE_ISSUE)await ctx.route(u=>u.hostname==='cypressreader.com'&&/\/world-edition\.json$/.test(u.pathname),r=>r.abort().catch(()=>{}));
  const page=await ctx.newPage();
  await page.addInitScript(()=>{window.CYDIRECT=1});
  await page.goto(url,{waitUntil:'domcontentloaded'});
