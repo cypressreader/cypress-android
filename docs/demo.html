@@ -5726,6 +5726,29 @@ html.lowp .we *,html.lowp .we *::before{animation:none!important;transition:none
 .we-pg:not(.we-sp) a.we-rd::after,.we-toc button.we-rd .we-th::after{content:" \2713";color:var(--wa);font:700 .62em/1 system-ui,sans-serif;vertical-align:.25em}
 /* the small buttons at the top and foot of a page are a thumb's height (Android asks for 48) */
 .we .we-pg:not(.we-cv) .we-ex,.we .we-lk{min-height:44px}
+/* THE RULE SITS AT THE SAME HEIGHT ON BOTH PAGES OF A SPREAD (David, 1 Dec 2026, on a fold spread: "these lines
+   should be in the same place on either screen"). The two pages of a story carry the same top bar, but a story's
+   OPENING page shows the back link and a continued page shows the running head - and the link carries the 44px
+   minimum every tap target needs, so its bar stood 53px tall against the running head's 20 and the rule under it
+   sat 33px lower. CHROME WAS SETTING THE TYPOGRAPHIC GRID. The link keeps the whole 44px to tap - it is spread
+   above and below the words instead of pushing them down - so both bars are the height of their own line of type
+   and the rules meet across the fold. The minimum above still governs the link everywhere else.
+   The link's own 12px bottom padding goes too, for the same reason: the running head does not carry it, so it
+   was the second thing moving the rule. Spacing under the line now comes from the BAR (its 8px), which both
+   cases share, so whichever of the two a page shows the hairline lands in the same place. */
+/* `inset:auto` matters: the base .we-ex is absolutely positioned with left/top offsets, and making it relative
+   here to carry the tap area brought those offsets back to life - the link slid down onto its own hairline. */
+.we .we-sp .we-sb .we-ex{min-height:0;position:relative;inset:auto;padding:0}
+/* ...and the two other things that were moving it. The running head is a `small`, so it was picking up the 10px
+   top margin `.we-pg small` gives a caption; and the Aa/Listen/Share row on a story's FIRST page is three tap
+   targets 44px tall, pulled back up by a -10px margin that never quite cancelled them. All three now sit on the
+   bar's own line of type and reach their 44px the same way the back link does, so every page's hairline - first,
+   continued, or facing - lands at the same height. */
+.we .we-sp .we-sb small{margin-top:0}
+.we .we-sp .we-sb .we-tls{margin:0;line-height:11px}
+.we .we-sp .we-sb .we-tls button{min-height:0;padding:0;position:relative;font:700 11px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.we .we-sp .we-sb .we-tls button::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+.we .we-sp .we-sb .we-ex::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
 @media (prefers-reduced-motion:reduce){.we *,.we *::before,.we *::after{animation:none!important;transition:none!important}}
 /* David, 2026-11-27: "you cut off every single one of the band members heads". A wide crop of a tall press
    photograph takes its middle by default, and the middle of a group shot is a row of jackets. Faces sit in the
