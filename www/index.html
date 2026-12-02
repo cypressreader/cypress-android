@@ -18598,6 +18598,9 @@ function weClick(e){const t=e.target;if(!t.closest||!t.closest('.we,[data-wer]')
     containing block, and the overlay was trapped inside the headline. This asks the page instead. ONLY when the
     page carries exactly one story link - an opener with an "Also in" list has several, and each must keep its
     own tap. Anything already interactive has been handled above, so reaching here means the tap hit the page. */
+ /* David, 2 Dec 2026, on the test build: tapping does not turn the page, 'only gliding the finger'. A tap in the outer fifth of the pages turns one, as it does in
+    the reader and in every book app - unless the tap is on something of its own (a headline, a link, a button), which still does what it always did */
+ {const sc=t.closest('.we-sc');if(sc&&WE.turn&&!t.closest('a,button,summary,input,select,textarea,label,[role=button],[data-we],[data-wej],[data-wet]')){const r=sc.getBoundingClientRect(),x=(e.clientX-r.left)/Math.max(1,r.width);if(x>.8||x<.2){e.preventDefault();WE.turn(x>.8?1:-1);return true}}}
  {const op=t.closest('.we-pg.we-op');
   if(op&&!t.closest('a,button,input,select,textarea,[role="button"]')){
    const ls=op.querySelectorAll('[data-we]');

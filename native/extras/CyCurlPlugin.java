@@ -47,9 +47,9 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  *   run     the leaf is carried the rest of the way, or laid back down;
  *   end     the picture is taken away and the live page is there, already in place.
  *
- * The bend is a sheet rolling over an upright cylinder that travels toward the spine: the part still flat,
- * the part on the roll, and the part that has gone over and lies face down. It is drawn as narrow upright
- * slices of the picture, each placed where the sheet has got to and grown a little where it lifts.
+ * The bend is the reader's: a sheet held at the spine that bows as it swings over. It is drawn as narrow
+ * upright slices of the picture, each placed where that part of the sheet has got to and grown a little
+ * where it lifts toward the reader.
  *
  * Every method catches everything; a failure rejects and the web page turns the page its own way. A picture
  * left up for six seconds with nothing asked of it takes itself down, so a turn that is never finished
@@ -312,6 +312,7 @@ public class CyCurlPlugin extends Plugin {
         private static final int N = 72;
         private final float[] bx0 = new float[N], bx1 = new float[N], bsc = new float[N], bth = new float[N];
         private final int[] bi = new int[N];
+        private final float[] bz = new float[N];
 
         CurlView(Context c) {
             super(c);
@@ -407,71 +408,93 @@ public class CyCurlPlugin extends Plugin {
             } else {
                 band(c, a, pw, W, r.left + pw, r.right, 1f);
             }
-            /* the leaf is hinged at the left edge on a phone and at the spine on a spread; sg is the side it lies on before it turns */
+            /* THE LEAF IS A SHEET HINGED AT THE SPINE THAT BOWS AS IT GOES OVER - the reader's own page turn (curlPose in the app), the same numbers.
+               David, 2 Dec 2026, on the first native build: 'The page turn is backwards from how a page would turn.' That build ROLLED the sheet up from its outer
+               edge, so the next page slid in face up across the page being left. A page is held at the spine: it lifts, arcs over, and comes down on the far
+               side spine first. Its heading along the sheet is th(u) = al + cos(al)*th0*cos(pi*u/L): al is how far the hinge has swung (0 flat, pi flat on the
+               other side), th0 the bow, which grows as the page lifts and fades as it lands. */
             final float hinge = two ? r.left + pw : r.left;
             final float sg = (two && dir < 0) ? -1f : 1f;
             final float L = pw;
-            final float rad = L * .115f * (float) Math.sin(Math.PI * q);
-            final float f = L * (1f - q);
-            final float arc = (float) Math.PI * rad;
-            final float cam = L * 4.6f;
-            /* the shadow the roll throws ahead of itself, on the page it is uncovering */
-            if (q > .001f && q < .999f) {
-                float edge = hinge + sg * (f + rad);
-                shadow(c, edge, edge + sg * (rad * 1.5f + L * .05f), .30f * (float) Math.sin(Math.PI * Math.min(1f, q * 1.4f)));
-            }
-            int nb = 0;
-            for (int i = 0; i < N; i++) {
-                float u0 = L * i / N, u1 = L * (i + 1) / N, um = (u0 + u1) * .5f;
-                float x0 = pos(u0, f, rad, arc), x1 = pos(u1, f, rad, arc);
-                float th = um <= f ? 0f : (rad < .5f ? (float) Math.PI : Math.min((float) Math.PI, (um - f) / rad));
-                float z = um <= f ? 0f : (rad < .5f ? 0f : (um - f < arc ? rad * (1f - (float) Math.cos(th)) : 2f * rad));
-                float k = 1f + z / cam;
-                float X0 = hinge + sg * x0, X1 = hinge + sg * x1;
-                if (th > Math.PI / 2) {
-                    /* this slice has gone over: it is drawn after everything still face up, so it lies on top */
-                    bi[nb] = i;
-                    bx0[nb] = X0;
-                    bx1[nb] = X1;
-                    bsc[nb] = k;
-                    bth[nb] = th;
-                    nb++;
-                    continue;
+            final double pe = q < .5f ? Math.pow(q, 1.2) : Math.min(1.0, .435 + (q - .5) * 2.05);
+            final double want = Math.cos(pe * Math.PI), ac = Math.min(1.0, Math.abs(want));
+            double th0 = 0;
+            if (ac < 1) {
+                double lo = 0, hi = 2.405;
+                for (int n = 0; n < 20; n++) {
+                    double m = (lo + hi) / 2;
+                    if (j0(m) > ac) lo = m;
+                    else hi = m;
                 }
-                float s0 = two ? (dir > 0 ? pw + u0 : pw - u0) : u0, s1 = two ? (dir > 0 ? pw + u1 : pw - u1) : u1;
-                band(c, leaf, s0, s1, X0 - .6f * sg, X1 + .6f * sg, k);
-                dim(c, Color.BLACK, .34f * (1f - (float) Math.cos(th)));
+                th0 = (lo + hi) / 2;
             }
-            /* the far edge of the part lying face down throws a shadow on what it lies over */
-            if (nb > 0 && L - f - arc > 1f) {
-                float edge = hinge + sg * (f - (L - f - arc));
-                shadow(c, edge, edge - sg * (L * .06f + rad), .26f * (float) Math.sin(Math.PI * q));
+            final double bow = 1.7;
+            th0 = Math.min(th0, want < 0 ? bow + (.95 - bow) * Math.min(1.0, -want / .8) : bow);
+            final double al = Math.acos(Math.max(-1.0, Math.min(1.0, want / j0(th0))));
+            final double cs = Math.cos(al) * th0;
+            /* the shadow the lifted leaf throws: on the page it is leaving while it rises, on the page it is coming down on once it is past upright */
+            if (q > .001f && q < .999f) {
+                float lift = (float) Math.sin(al);
+                if (al < Math.PI / 2) shadow(c, hinge, hinge + sg * L * .62f, .34f * lift);
+                else shadow(c, hinge, hinge - sg * L * .62f, .30f * lift);
             }
-            for (int j = 0; j < nb; j++) {
-                int i = bi[j];
+            final double cam = L * 3.4, kz = .8, sw = L / (double) N;
+            double px = 0, pz = 0;
+            for (int i = 0; i < N; i++) {
+                double t = al + cs * Math.cos(Math.PI * (i + .5) / N);
+                double x0 = px, z0 = pz;
+                px += sw * Math.cos(t);
+                pz += sw * Math.sin(t);
+                bx0[i] = hinge + sg * (float) (x0 * cam / (cam - z0 * kz));
+                bx1[i] = hinge + sg * (float) (px * cam / (cam - pz * kz));
+                double zm = (z0 + pz) * .5 * kz;
+                bsc[i] = (float) (cam / (cam - zm));
+                bth[i] = (float) t;
+                bz[i] = (float) zm;
+                bi[i] = i;
+            }
+            /* nearest the reader last: where the sheet doubles back over itself, the part on top is drawn on top */
+            for (int i = 1; i < N; i++) {
+                int v = bi[i];
+                int j = i - 1;
+                while (j >= 0 && bz[bi[j]] > bz[v]) {
+                    bi[j + 1] = bi[j];
+                    j--;
+                }
+                bi[j + 1] = v;
+            }
+            for (int n = 0; n < N; n++) {
+                int i = bi[n];
                 float u0 = L * i / N, u1 = L * (i + 1) / N;
-                if (two) {
-                    /* the other side of the leaf is the page that comes next: its near page going forward, its far page going back */
+                float lit = (float) Math.abs(Math.sin(bth[i]));
+                if (Math.cos(bth[i]) >= 0) {
+                    /* face up: the page being turned */
+                    float s0 = two ? (dir > 0 ? pw + u0 : pw - u0) : u0, s1 = two ? (dir > 0 ? pw + u1 : pw - u1) : u1;
+                    band(c, leaf, s0, s1, bx0[i] - .6f * sg, bx1[i] + .6f * sg, bsc[i]);
+                    dim(c, Color.BLACK, .30f * lit);
+                } else if (two) {
+                    /* gone over: the other side of the leaf is the page that comes next */
                     float s0 = dir > 0 ? pw - u0 : pw + u0, s1 = dir > 0 ? pw - u1 : pw + u1;
-                    band(c, b != null ? b : a, s0, s1, bx0[j] + .6f * sg, bx1[j] - .6f * sg, bsc[j]);
-                    dim(c, Color.BLACK, .30f * (1f + (float) Math.cos(bth[j])) + .04f);
+                    band(c, b != null ? b : a, s0, s1, bx0[i] + .6f * sg, bx1[i] - .6f * sg, bsc[i]);
+                    dim(c, Color.BLACK, .26f * lit + .02f);
                 } else {
                     /* a single page has nothing printed for us on its back: the same page seen through the paper, faintly */
-                    band(c, leaf, u0, u1, bx0[j] + .6f * sg, bx1[j] - .6f * sg, bsc[j]);
+                    band(c, leaf, u0, u1, bx0[i] + .6f * sg, bx1[i] - .6f * sg, bsc[i]);
                     dim(c, paper, .84f);
-                    dim(c, Color.BLACK, .26f * (1f + (float) Math.cos(bth[j])) + .03f);
+                    dim(c, Color.BLACK, .24f * lit + .02f);
                 }
             }
             c.restore();
         }
 
-        /** How far from the hinge a point u along the sheet has got to: flat, on the roll, or gone over. */
-        private static float pos(float u, float f, float rad, float arc) {
-            if (u <= f) return u;
-            float s = u - f;
-            if (rad < .5f) return f - s;
-            if (s < arc) return f + rad * (float) Math.sin(s / rad);
-            return f - (s - arc);
+        /** The Bessel function J0, by its series: the chord of a bowed sheet is L*cos(al)*J0(cos(al)*th0). */
+        private static double j0(double t) {
+            double q = 1, sum = 1;
+            for (int n = 1; n < 9; n++) {
+                q *= -(t * t / 4) / (n * n);
+                sum += q;
+            }
+            return sum;
         }
     }
 }
