@@ -251,6 +251,10 @@ body:not(.narrow) .grid:not(.list) .tpl.t3>.card:nth-child(1),body:not(.narrow) 
 .strip>*{flex:0 0 80%;scroll-snap-align:center;margin:0!important}
 .strip img{width:100%;height:min(44vh,320px);object-fit:cover;border-radius:12px;display:block}
 .strip::-webkit-scrollbar{height:4px}
+/* a page that IS the video: the player is the story, so it gets the room a story would have */
+.vonly{margin:0}
+.vonly>video.emb{width:100%;height:auto;background:#000;padding:0;border-radius:8px}
+.vonly-a{margin:.9em 0 0}
 .emb{display:flex;flex-direction:column;gap:6px;position:relative;margin:1em 0;padding:14px 16px;border:1px solid var(--ln);border-left:4px solid var(--b,var(--ink));border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);text-decoration:none;text-align:left;break-inside:avoid;font:14px/1.45 var(--sans);hyphens:none}
 .emb,.emb *{text-decoration:none!important}
 .emb b{font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
@@ -6745,6 +6749,22 @@ function genBest(d){
 }
 /* a page that gives no story says what it is instead (a video, a gallery, a Google News link, a subscriber gate), so the log and the reader can explain it; nothing is made up for it */
 const XK=new Map();
+/* THE VIDEO ON A VIDEO PAGE (David, 2 Dec 2026: "We already have a video player in the app... we can put the video
+   in so people can watch it"). A page with no article was classed `video` and short-circuited to a note saying so,
+   which cost the reader a tap to be told there was nothing to read. The classifier already holds the page's HTML,
+   so the video's own address is right there - it was simply thrown away. It is kept here and handed to the player
+   the app already ships (`ytCard`, tap-to-play, no player loaded until the tap), so this adds no host the privacy
+   page does not already name. A page whose video we cannot find still gets the note and the link out. */
+const XV=new Map();
+const YTID=/(?:youtube(?:-nocookie)?\.com\/(?:embed|v)\/|youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{6,})/i;
+const VSRC=/\.(mp4|webm)(\?|#|$)/i;/* a plain <video> plays these; .m3u8 needs a library, so it is left to the publisher */
+function vidOn(html){const h=String(html||'');let m=h.match(YTID);if(m)return{yt:m[1]};
+ const pick=r=>{const x=h.match(r);return x?x[1].replace(/\\\//g,'/').replace(/&amp;/g,'&'):''};
+ for(const u of [pick(/<meta[^>]+(?:property|name)=["']og:video(?::(?:url|secure_url))?["'][^>]*content=["']([^"']+)/i),
+                 pick(/<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["']og:video(?::(?:url|secure_url))?["']/i),
+                 pick(/"embedUrl"\s*:\s*"([^"]+)"/i),pick(/"contentUrl"\s*:\s*"([^"]+)"/i)]){
+  if(!u)continue;const y=u.match(YTID);if(y)return{yt:y[1]};if(/^https:\/\//i.test(u)&&VSRC.test(u))return{src:u}}
+ return null}
 function pgKind(u,html,MT){
  let h='',pa='';try{const x=new URL(u);h=x.hostname;pa=x.pathname}catch(e){}
  if(/(^|\.)news\.google\.com$/.test(h)&&/\/(articles|read)\//.test(pa))return 'redirect';
@@ -6757,7 +6777,17 @@ function pgKind(u,html,MT){
 }
 const WBYU=new Map();
 const META_BY=/<meta[^>]+(?:name|property)=["'](?:author|article:author|byl|parsely-author|sailthru\.author|cXenseParse:author)["'][^>]*>/i;
-function extract(html,base){const MT={};const r=extract0(html,base,MT);/* the byline the page declares in its head: the cleaned story often drops it, and a story with no author reads unsigned (issue 41) */if(r)try{const m=String(html).match(META_BY),c=m&&m[0].match(/content=["']([^"']{3,60})["']/i);if(c&&!/https?:|[0-9@]/.test(c[1])){const by=c[1].split('|')[0].replace(/^by\s+/i,'').trim();/* some sites list every contributor in one tag */r.wby=by;/* the node is rebuilt on its way out of getFull, so the name is kept by url as well */WBYU.set(base,by);if(WBYU.size>60)WBYU.delete(WBYU.keys().next().value)}}catch(e){}if(r&&MT.v)r.meta=MT.v;if(r&&MT.gate)r.gate=true;if(r&&MT.nofree)r.nofree=true;try{const k=!r||(r.textContent||'').length<600?pgKind(base,html,MT):'';if(XK.size>300)XK.clear();if(k){XK.set(base,k);if(r)r.kind=k}else XK.delete(base)}catch(e){}return r}
+function extract(html,base){const MT={};const r=extract0(html,base,MT);/* the byline the page declares in its head: the cleaned story often drops it, and a story with no author reads unsigned (issue 41) */if(r)try{const m=String(html).match(META_BY),c=m&&m[0].match(/content=["']([^"']{3,60})["']/i);if(c&&!/https?:|[0-9@]/.test(c[1])){const by=c[1].split('|')[0].replace(/^by\s+/i,'').trim();/* some sites list every contributor in one tag */r.wby=by;/* the node is rebuilt on its way out of getFull, so the name is kept by url as well */WBYU.set(base,by);if(WBYU.size>60)WBYU.delete(WBYU.keys().next().value)}}catch(e){}if(r&&MT.v)r.meta=MT.v;if(r&&MT.gate)r.gate=true;if(r&&MT.nofree)r.nofree=true;try{const k=!r||(r.textContent||'').length<600?pgKind(base,html,MT):'';if(XK.size>300)XK.clear();if(k){XK.set(base,k);if(r)r.kind=k;
+  /* A VIDEO PAGE CARRIES ITS VIDEO INTO THE STORY. Hand-building a player in the reader was the first attempt and
+     it is the wrong place: the reader's own pipeline already turns an <iframe> in the body into the tap-to-play
+     card (tests/yt_inline.js), so the video is put in the body here and everything downstream just works - the
+     card, the fallback when embedding is off, the Listen bar standing down. Nothing new to keep in step. */
+  if(k==='video'){const v=vidOn(html);
+   if(v){if(XV.size>300)XV.clear();XV.set(base,v);
+    if(r&&!r.querySelector('iframe,video'))try{r.insertAdjacentHTML('afterbegin',v.yt
+      ?'<iframe src="https://www.youtube.com/embed/'+v.yt+'" allowfullscreen></iframe>'
+      :'<video controls preload="none" playsinline src="'+v.src.replace(/"/g,'&quot;')+'"></video>')}catch(e){}
+   }else XV.delete(base)}}else{XK.delete(base);XV.delete(base)}}catch(e){}return r}
 /* removing an inline element from between two words must leave the space it stood for */
 function rmGap(e){try{const pv=e.previousSibling,nx=e.nextSibling;if(pv&&nx&&pv.nodeType===3&&nx.nodeType===3&&/[A-Za-z0-9]$/.test(pv.data)&&/^[A-Za-z0-9]/.test(nx.data))pv.data+=' '}catch(x){}}
 /* first thing after a page arrives: consent and privacy furniture goes before anything reads, cleans or saves the page (html and body themselves are never removed) */
@@ -11180,7 +11210,28 @@ async function openReader(a){/* R3 P11: the phone's text size is measured before
   if(S.autoReader&&R.web&&R.auto)toggleWeb();
  }else if(bodyFull(body)&&!gated){a.tier='feed';note.textContent='';note.hidden=true;markReady(a.link)
  }else if(xkStop&&xk==='gated'){a.tier='feed';note.innerHTML='<span class="sbadge">Subscriber preview</span>The site is holding back the rest of this story.';gatePreviewUi(body,a)
- }else if(xkStop){a.tier='feed';const w={video:'a video',gallery:'a photo gallery',webinar:'a webinar page'}[xk];note.innerHTML='<span class="sbadge">'+{video:'Video',gallery:'Gallery',webinar:'Webinar'}[xk]+'</span><br>This is '+w+', not a written story. <a class="lnk" href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer">Open the original story</a>'
+ }else if(xkStop){a.tier='feed';const w={video:'a video',gallery:'a photo gallery',webinar:'a webinar page'}[xk];
+  /* THE PAGE IS THE VIDEO, SO PLAY IT (David, 2 Dec 2026). These pages carry no article at all - the extractor
+     returns nothing - so there is no body for the usual pipeline to put a player into, and the reader used to
+     print a line saying there was nothing to read. The button below is the same one the body pipeline builds
+     (class `yt-tap` + data-yt), so the app's existing handler plays it in place on tap and nothing loads from
+     YouTube before that tap. A page whose video we cannot find still gets the line and the way out. */
+  const vv=xk==='video'?XV.get(a.link):null;
+  if(vv){note.innerHTML='<span class="sbadge">Video</span>';
+   const box=document.createElement('div');box.className='vonly';
+   if(vv.yt){const bt=document.createElement('button');bt.type='button';bt.className='emb yt yt-tap';
+    bt.dataset.yt=vv.yt;bt.setAttribute('aria-label','Play video');
+    bt.innerHTML='<span class="pl" aria-hidden="true">\u25B6</span><b>Play video</b><small>Plays here</small>';
+    box.appendChild(bt)}
+   else{const vd=document.createElement('video');vd.className='emb';vd.controls=true;vd.preload='none';
+    vd.playsInline=true;vd.src=vv.src;box.appendChild(vd)}
+   const away=document.createElement('p');away.className='vonly-a';
+   away.innerHTML='<a class="lnk" href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer">Open the original story</a>';
+   box.appendChild(away);
+   /* the player goes in the NOTE, not the body: the reader sanitises body content and BUTTON is in its SKIP
+      set, so a play button placed there is stripped a moment later (that cost an hour to find). */
+   if(body)body.replaceChildren();note.appendChild(box);
+  }else note.innerHTML='<span class="sbadge">'+{video:'Video',gallery:'Gallery',webinar:'Webinar'}[xk]+'</span><br>This is '+w+', not a written story. <a class="lnk" href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer">Open the original story</a>'
  }else{a.tier='feed';/* round two S1: a page that answered with a short story shows its words; 'only shares a preview' is said only when the site did answer */const shortN=!gated&&n&&n.textContent.trim().length>body.textContent.trim().length+40&&textQuality(n.textContent).ok;if(shortN){body.replaceChildren(dropTitle(n,a.title));try{legalBody(body)}catch(e){}}note.innerHTML=/* polish-2026-10 W-03: the badge, one line with the reason, one action */'<span class="sbadge">'+(shortN?'Short page':'Partial story')+'</span><br>'+(gated?'The site wouldn’t let CyPress load it.':shortN?'This page is short, so this may be all there is.':n&&(a.rkind==='teaser'||isShortFeed(f))?'The site only shares a preview.':'The story didn’t load from the site.')+' <a class="lnk" href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer">Open on site</a>'+whyHtml(a.link);if(my===tok&&!R.web&&online()&&(S.autoWeb||isBing(f.url)||/news\.google\./.test(f.url||'')||/news\.google\./.test(a.link||'')||isPay(a)))toggleWeb(true);if(my===tok&&online()&&!deepRan)setTimeout(()=>{if(my===tok&&curA===a)deepTry(a,false)},300)}
  afterLoad();/* afterLoad lays the page out itself (laying it out first as well cost a whole extra layout of the story) */
 }
