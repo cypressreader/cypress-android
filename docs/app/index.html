@@ -9850,7 +9850,7 @@ function preOf(pg,rh){
    while(i<ch.length){const r=[...ch[i].getClientRects()];if(r.length&&!r.every(q=>q.right<=e0+1))break;i++}
    if(i>=ch.length){K=null;break}K=ch[i];path.push(i);
    if(K.getClientRects()[0].left>=e0-1||!K.children.length||[...K.childNodes].some(n=>n.nodeType===3&&n.data.trim()))break;p=K}
-  if(K&&path.some(x=>x>0)){const r=K.getClientRects()[0];out={path,dc:Math.floor((r.left-cl+2)/(R.step/R.cpv)),h:Math.max(0,r.top-(cr.top+c.clientTop+parseFloat(getComputedStyle(c).paddingTop)))}}
+  if(K&&path.some(x=>x>0)){const r=K.getClientRects()[0];out={path,dc:Math.floor((r.left-cl+2)/(R.step/R.cpv)),h:Math.max(0,r.top-(cr.top+c.clientTop+parseFloat(getComputedStyle(c).paddingTop)))}; /* David's Fold, 2026-12-02 (a picture at the top of a page sat lower in the turning copy, then jumped up when the real page showed): the top space of what sits first inside this block (the picture in a figure) passes out through the block's top, where the real page has already counted or dropped it. mz is how many levels deep the copy must drop that space too */let z=0;for(let x=K;z<4;z++){const s=getComputedStyle(x),f=x.firstElementChild;if(!f||parseFloat(s.paddingTop)||parseFloat(s.borderTopWidth)||s.overflow!=='visible'||!/^(block|list-item)$/.test(s.display)||[...x.childNodes].some(n=>n.nodeType===3&&n.data.trim()))break;const t=getComputedStyle(f);if(!/^(block|list-item|table)$/.test(t.display)||t.float!=='none'||/absolute|fixed/.test(t.position))break;x=f}out.mz=z}
  }
  return CUT.m[ck]=out;
 }
@@ -9864,7 +9864,7 @@ function mkBox(pg,x0,pk,sd){
  v.removeAttribute('id');v.setAttribute('aria-hidden','true');v.inert=true;/* a copy is only a picture of the page: screen readers and the Tab key skip it */v.style.cssText=`position:absolute;inset:auto;top:0;left:${-x0}px;width:${bk.clientWidth}px;height:${bk.clientHeight}px`;
  const P=preOf(pg,sd==='R');let sh=0;
  if(P){let p=c;P.path.forEach((i,d)=>{const ch=[...p.children];for(let j=0;j<i;j++)ch[j].remove();const K=ch[i];if(!K)throw new Error('mkBox: path gone');const st=K.style;st.marginTop='0';st.breakBefore='auto';
-  if(d<P.path.length-1){st.paddingTop='0';st.borderTopWidth='0'}else{const pv=ch[i-1],sp=pv&&!/^(IMG|BR|HR|SVG|PICTURE|VIDEO|IFRAME|TABLE)$/i.test(pv.tagName)?pv.cloneNode(false):document.createElement('div');sp.removeAttribute('id');sp.style.cssText=`display:block;visibility:hidden;height:${P.h}px;margin:0;padding:0;border:0;min-height:0;float:none;position:static;break-before:auto;break-after:auto`;K.before(sp)}p=K});sh=P.dc*R.step/R.cpv}
+  if(d<P.path.length-1){st.paddingTop='0';st.borderTopWidth='0'}else{const pv=ch[i-1],sp=pv&&!/^(IMG|BR|HR|SVG|PICTURE|VIDEO|IFRAME|TABLE)$/i.test(pv.tagName)?pv.cloneNode(false):document.createElement('div');sp.removeAttribute('id');sp.style.cssText=`display:block;visibility:hidden;height:${P.h}px;margin:0;padding:0;border:0;min-height:0;float:none;position:static;break-before:auto;break-after:auto`;K.before(sp);for(let x=K,z=0;z<(P.mz|0)&&(x=x.firstElementChild);z++)x.style.marginTop='0'}p=K});sh=P.dc*R.step/R.cpv}
  c.style.transform=`translateX(${-pg*R.step+sh}px)`;
  return v;
 }
