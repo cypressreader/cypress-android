@@ -2915,3 +2915,4 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - Pictures are cropped about 8% tighter on each side on Medium/Large cards (the price of the room to move): watch for faces cut at the edge.
 - Magazine pull quote moved away from its own paragraph: checked by the layout grid; look at an interview on the phone.
 - Settings > "Copy the lines you hid": copies, or says there are none. Not tried on a device.
+- CONFIRMED ON THE FOLD (David, 3 Dec, build 778): 'Still smooth and picture drift looks great.' One tap on a theme also confirmed (2 Dec).
