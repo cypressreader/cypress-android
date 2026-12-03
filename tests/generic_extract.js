@@ -22,6 +22,10 @@ const pages={
  const pl=await ex(pages.plain,'auto'),plc=await ex(pages.plain,'cur');
  ck('ordinary page: the first finder is left alone (same text)',pl&&plc&&pl.t===plc.t&&!pl.gen,pl&&pl.t.length+' vs '+(plc&&plc.t.length));
  ck('ordinary page: no related box',pl&&!/Paragraph R1/.test(pl.t));
+ /* a real device, 2026-12-02 (Ars Technica): the story sat in three 'post-content' blocks, each inside its own wrapper, and the wrappers were named differently (my-2 / my-2 / mt-2), with ad boxes between. Only the last, largest block was kept, so the story opened two thirds of the way in */
+ {const blk=(wr,ks)=>'<div class="'+wr+' mx-auto"><div class="relative col"><div class="post-content double">'+ks.map(k=>'<p>'+para(k,300)+'</p>').join('')+'</div></div><div class="hidden rail"></div></div>',ad='<div class="ad-wrapper"><div class="ad-wrapper-inner"></div></div>';
+  const sp=await ex('<html><body><main><article><header><h1>Split</h1></header>'+blk('my-2',['T0','T1','T2'])+ad+blk('my-2',['T3','T4','T5'])+ad+blk('mt-2',['T6','T7','T8','T9'])+'</article></main></body></html>','auto');
+  ck('a story split over separately wrapped blocks is kept whole, in order',sp&&/Paragraph T0 /.test(sp.t)&&/Paragraph T4 /.test(sp.t)&&/Paragraph T9 /.test(sp.t)&&sp.t.indexOf('Paragraph T0 ')<sp.t.indexOf('Paragraph T6 '),sp&&sp.t.slice(0,60))}
  /* speed: a big page costs little */
  const big='<html><body>'+Array.from({length:600},(_,i)=>'<div class="blk'+(i%7)+'"><p>'+para('X'+i,260)+'</p><ul><li><a href="/'+i+'">link '+i+'</a></li></ul></div>').join('')+'</body></html>';
  const ms=await p.evaluate(h=>{const t=performance.now();EXMODE='gen';extract(h,'https://x.test/a');EXMODE='auto';return performance.now()-t},big);
