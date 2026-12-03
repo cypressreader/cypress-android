@@ -38,4 +38,13 @@ const BURST=[915,899,883,867,851,867,883,899,915,899,883,867];/* the bar sliding
  await p.setViewportSize({width:884,height:1104});await p.waitForTimeout(400);
  const un=await p.evaluate(()=>(document.querySelector('meta[name=viewport]')||{}).content||'');
  ck('and handed back when the screen changes again',/width=device-width/.test(un),un);
+ /* OPENING the Fold sends the same numbers the other way round (David, 3 Dec 2026, 1.454: 'stale 859>412' on every
+    unfold): the window is already wide while screen.width still says 412. A window that just grew is a real change -
+    it must be laid out, or the wide screen keeps its phone classes and the side bar stays pinned open. */
+ await p.evaluate(()=>{Object.defineProperty(window.screen,'width',{get:()=>412,configurable:true})});
+ await p.setViewportSize({width:412,height:900});await p.waitForTimeout(500);
+ await p.evaluate(()=>{SHPL.length=0});
+ await p.setViewportSize({width:859,height:847});await p.waitForTimeout(500);
+ const op=await p.evaluate(()=>({shape:SHPL.filter(x=>/ shape /.test(x)).length,stale:SHPL.filter(x=>/ stale /.test(x)).length,narrow:document.body.classList.contains('narrow'),vp:(document.querySelector('meta[name=viewport]')||{}).content||''}));
+ ck('unfolding (window grew, screen.width lagging) is laid out, not called stale',op.shape>=1&&op.stale===0&&!op.narrow&&/width=device-width/.test(op.vp),JSON.stringify(op));
  await b.close();console.log('shape_burst',bad?bad+' FAILED':'all passed');process.exit(bad?1:0)})();

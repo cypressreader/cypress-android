@@ -2939,3 +2939,10 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - [ ] Fold Headlines (cards, columns and list views) and Brief: pictures are large, not thumbnails or thin strips.
 - [ ] Daily cover, phone and Fold, day with three small story boxes and a no-picture cover: whole cover and Play Daily visible without scrolling.
 - [ ] All Stories (For you): opens with a large cover story and big picture cards like a folder page (Tech); section headings still read normally.
+
+## 2026-12-03 after 1.454 (preview)
+- [ ] Unfold with a list open: side bar stays hidden (as set), page takes the wide layout at once.
+- [ ] Set text size on the cover screen, unfold: the Fold keeps its own size; and the reverse.
+- [ ] Listen to a story on the Fold with the story open: the player bar spans the full width.
+- [ ] Fold, scrolled story: top picture runs edge to edge, text column unchanged.
+- [ ] Story covered by several sites, in pages: only 'The story so far' shows; nothing vanishes after a page turn.
