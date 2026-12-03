@@ -7370,7 +7370,10 @@ function cardInk(){const lum=c=>{const m=String(c).match(/[\d.]+/g);if(!m||m.len
  const hs=document.querySelectorAll('#grid .card h3,#grid .dcov h2'),sc=$('main');if(!('IntersectionObserver' in window)||!sc){hs.forEach(one);return}
  if(cardInk.io)cardInk.io.disconnect();const io=cardInk.io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){io.unobserve(x.target);one(x.target)}},{root:sc,rootMargin:'700px 300px'});hs.forEach(h=>io.observe(h))}
 /* David 2026-11-20 (Fold, 1.358 video): the Daily cover still ran past the screen on the phone. Last word, measured on the real page: while the cover's bottom is below the screen, the headline steps down (never under 22px) */
-function dcovGuard(cv,h){if(!cv.classList.contains('dcov')||cv.closest('.d2l'))return 0;const sc=cv.closest('main'),vh=Math.min(VH,innerHeight||VH,(window.visualViewport&&visualViewport.height)||VH),bot=()=>cv.getBoundingClientRect().bottom+(sc?sc.scrollTop:0)+scrollY;let f=parseFloat(h.style.fontSize)||parseFloat(getComputedStyle(h).fontSize)||0,n=0;while(f>22&&bot()>vh+2&&n++<14){f=Math.max(22,f*.92);h.style.setProperty('font-size',f.toFixed(1)+'px','important')}return n?f:0}
+/* David 2026-12-03 ('Daily cover on both fold and phone is much larger than the screen can show at once'): the fit only shrank the headline, so a cover carrying a quote, a note and three story boxes still ran past the screen. dcovVh = where the cover must end (the screen, less the phone's tab bar). dcovTrim drops the extras one at a time - the note, the quote, then the boxes from the last - until it does; n replays a remembered answer. */
+function dcovVh(){const tb=$('#tabs'),th=tb&&!tb.hidden?tb.offsetHeight:0;return Math.min(VH,innerHeight||VH,(window.visualViewport&&visualViewport.height)||VH)-(th?th-6:0)}
+function dcovTrim(cv,n){if(!cv.classList.contains('dcov')||cv.closest('.d2l'))return 0;const sc=cv.closest('main'),vh=dcovVh(),ls=cv.querySelector('.dcv-lines'),ex=[cv.querySelector('.dcv-note'),cv.querySelector('.dcv-q'),...[...cv.querySelectorAll('.dcv-lines .dcv-l')].reverse()].filter(Boolean);ex.forEach(e=>e.style.removeProperty('display'));ls&&ls.style.removeProperty('display');let k=0;while(k<ex.length&&(n!=null?k<n:cv.getBoundingClientRect().bottom+(sc?sc.scrollTop:0)+scrollY>vh+2))ex[k++].style.setProperty('display','none','important');if(ls&&![...ls.children].some(c=>c.style.display!=='none'))ls.style.setProperty('display','none','important');return k}
+function dcovGuard(cv,h){if(!cv.classList.contains('dcov')||cv.closest('.d2l'))return 0;const sc=cv.closest('main'),vh=dcovVh(),bot=()=>cv.getBoundingClientRect().bottom+(sc?sc.scrollTop:0)+scrollY;let f=parseFloat(h.style.fontSize)||parseFloat(getComputedStyle(h).fontSize)||0,n=0;while(f>22&&bot()>vh+2&&n++<14){f=Math.max(22,f*.92);h.style.setProperty('font-size',f.toFixed(1)+'px','important')}return n?f:0}
 function covFit(pv){/* round two P3: pv = only the small preview covers in Settings; opening Settings no longer re-fits and re-inks every card behind it */
  if(!pv)try{requestAnimationFrame(cardInk)}catch(e){}
  document.querySelectorAll(pv?'#cvg .cover,#lkr .cover':'#grid .cover,#grid .dcov,#cvg .cover,#lkr .cover').forEach(cv=>{
@@ -7386,7 +7389,7 @@ function covFit(pv){/* round two P3: pv = only the small preview covers in Setti
   /* the same cover headline at the same size and look fits the same way: coming back to the Daily reuses the answer instead of measuring again */
   const ck=key+'|'+(h.textContent||'').replace(/\s+/g,' ')+'|'+cv.querySelectorAll('.cvlines .cvl,.dcv-lines .dcv-l').length+'|'+S.theme+'|'+S.font+'|'+S.hfont+'|'+(document.body.className+' '+document.documentElement.className).replace(/\b(cvstill|rdserif|rdx|reading|open|sbdrag|exbusy|ttssm|nospeech|boot|svpick|lpd?)\b/g,'').replace(/\s+/g,' ').trim(),hit=COVFC.get(ck);/* spaces normalized: the no-orphan pass swaps in a no-break space after the first fit, which made every return to the Daily miss and measure again */
   const band=cv.querySelector('.dcv-band');
-  if(hit){h.classList.add('cfit');h.style.setProperty('font-size',hit.size+'px','important');if(band){if(hit.band)band.style.maxHeight=hit.band+'px';else band.style.removeProperty('max-height')}const ls=[...cv.querySelectorAll('.cvlines .cvl,.dcv-lines .dcv-l')];ls.forEach((l,i)=>{if(hit.hide.includes(i))l.style.setProperty('display','none','important');else l.style.removeProperty('display')});dcovGuard(cv,h);h.dataset.fk=key;return}
+  if(hit){h.classList.add('cfit');h.style.setProperty('font-size',hit.size+'px','important');if(band){if(hit.band)band.style.maxHeight=hit.band+'px';else band.style.removeProperty('max-height')}dcovTrim(cv,hit.trim||0);const ls=[...cv.querySelectorAll('.cvlines .cvl,.dcv-lines .dcv-l')];ls.forEach((l,i)=>{if(hit.hide.includes(i))l.style.setProperty('display','none','important');else l.style.removeProperty('display')});dcovGuard(cv,h);h.dataset.fk=key;return}
   h.classList.add('cfit');h.style.removeProperty('font-size');band&&band.style.removeProperty('max-height');
   const max=parseFloat(getComputedStyle(h).fontSize)||40,min=Math.max(cv.classList.contains('dcov')?Math.min(22,max):13,Math.round(max*.2));/* the Daily's lead headline never drops below 22px (it read smaller than the quote under it); a long one wraps onto more lines instead */
   const lim=Math.max(parseFloat(getComputedStyle(cv).minHeight)||0,0)+2;
@@ -7403,6 +7406,7 @@ function covFit(pv){/* round two P3: pv = only the small preview covers in Setti
   /* a layout with no spare room (a row of photo cards, a floating card) may grow a little for a bigger headline, never more than a fifth of the screen */
   h.style.setProperty('font-size',min+'px','important');
   const lines=[...cv.querySelectorAll('.cvlines .cvl,.dcv-lines .dcv-l')];lines.forEach(l=>l.style.removeProperty('display'));
+  h.style.setProperty('font-size',Math.max(min,Math.min(34,Math.round(max*.6)))+'px','important');const trim=dcovTrim(cv);h.style.setProperty('font-size',min+'px','important');
   cap=cv.classList.contains('dcov')?Math.max(lim,Math.min(cv.offsetHeight+24,Math.max(Math.round(VH*.86),cv.offsetHeight))):Math.max(lim,cv.offsetHeight+Math.round(VH*.2));
   let size=search();
   /* tablet Daily cover: the lead photo band gives up some height (never below about 220px) before the headline drops to a small size */
@@ -7410,7 +7414,7 @@ function covFit(pv){/* round two P3: pv = only the small preview covers in Setti
   /* too much text over the photo: drop the last story line, one at a time, while the headline would stay big */
   if(overlay&&!cv.classList.contains('dcov')){let k=lines.length;while(k>0&&(size<max*.6||used()>cv.offsetHeight*.62)){k--;lines[k].style.setProperty('display','none','important');size=search()}}
   h.style.setProperty('font-size',size+'px','important');{const g=dcovGuard(cv,h);if(g)size=Math.floor(g*10)/10}
-  if(!pend)COVFC.size>60&&COVFC.clear(),COVFC.set(ck,{size,band:band&&band.style.maxHeight?parseFloat(band.style.maxHeight):0,hide:lines.map((l,i)=>l.style.display==='none'?i:-1).filter(i=>i>=0)});
+  if(!pend)COVFC.size>60&&COVFC.clear(),COVFC.set(ck,{size,trim,band:band&&band.style.maxHeight?parseFloat(band.style.maxHeight):0,hide:lines.map((l,i)=>l.style.display==='none'?i:-1).filter(i=>i>=0)});
   h.style.setProperty('font-size',size+'px','important');h.dataset.fk=cv.clientWidth+'|'+VH+'|'+(h.textContent||'').length+'|'+cv.className+'|'+cv.style.minHeight;
  })
 }
