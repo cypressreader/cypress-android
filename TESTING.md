@@ -2938,3 +2938,4 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - [ ] Fold pages: paragraphs are indented with a clear gap; the Sites tab at the left edge does not cover text.
 - [ ] Fold Headlines (cards, columns and list views) and Brief: pictures are large, not thumbnails or thin strips.
 - [ ] Daily cover, phone and Fold, day with three small story boxes and a no-picture cover: whole cover and Play Daily visible without scrolling.
+- [ ] All Stories (For you): opens with a large cover story and big picture cards like a folder page (Tech); section headings still read normally.
