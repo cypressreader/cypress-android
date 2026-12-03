@@ -10,6 +10,7 @@
 CyPress Reader: privacy-first, magazine-style reader. No accounts, no ads, all data on-device. Web app + Capacitor Android wrapper (`com.cypress.reader`, sideloaded APK). Static hosting on GitHub Pages; no backend (only an optional user-run Cloudflare Worker).
 - **Workflow & Persona:** The user vibe-codes from the Claude mobile/web app in cloud sessions. **Do everything yourself inside the cloud environment.** Never ask the user to run local terminal/CLI commands, git commands, or `/plugin` commands unless strictly unavoidable. Explain in plain English first, then brief details.
 - **Plain English, always** (David's standing instruction, 2026-11-26): no jargon and no internal shorthand in a reply. Name a function or a file only when he needs it to find something, and say what it does in the same breath. Save the symbol names for the commit message.
+- **Times in Pacific time** (David, 2026-12-02: 'Can you tell me time in PST from now on?'): every clock time in a reply is given in Pacific time (`TZ=America/Los_Angeles date`), never UTC.
 
 ## 2. Codebase map (zero-search navigation)
 | What | Where |
