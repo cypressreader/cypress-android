@@ -2929,3 +2929,4 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - [ ] Night reading: the story page is slightly darker at the edges than the middle. Check page turns stay smooth.
 - [ ] Play an episode or Listen: three small bars move over the picture in the player bar, and stop when paused.
 - [ ] Magazine: section pages with no picture carry the section name as one giant pale word at the foot; the last page shows earlier issues as a shelf of small covers (tap one opens it); a PHOTO cover moves very slowly while it is on screen (not testable until an issue has a cover photo).
+- [ ] (3 Dec, reworked after 'they just jiggled') Pull quote on a later page: while the page turns, the place where the quote goes is empty; when the page lands a hairline draws across and the words rise in. It happens once per quote; turning back shows it already there. Check no quote stays invisible.
