@@ -2916,3 +2916,16 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - Magazine pull quote moved away from its own paragraph: checked by the layout grid; look at an interview on the phone.
 - Settings > "Copy the lines you hid": copies, or says there are none. Not tried on a device.
 - CONFIRMED ON THE FOLD (David, 3 Dec, build 778): 'Still smooth and picture drift looks great.' One tap on a theme also confirmed (2 Dec).
+
+## Idea-book picks on the preview (3 Dec 2026, not built yet) - check on the Fold
+- [ ] Tap a pictured card in a LONG feed: the picture should fly up into the story's lead photo and land exactly on it (before, this only happened in feeds of 40 cards or fewer). No stutter on open.
+- [ ] Hold a card: it gives a little under the finger, then the menu opens with a few lines of the story under the headline.
+- [ ] Switch between For you / Top stories / Quick reads: the first cards come in from the side you moved toward.
+- [ ] The line that says how many stories are new now has today's date above it and a double rule each side.
+- [ ] In a theme with solid color cards, a run of picture-less cards alternates bright and deep shades (Cypress already uses paper cards, so nothing changes there).
+- [ ] Tap a link inside a story: a small bar says "Opens example.com" with Open; Open, or a second tap on the link, goes there.
+- [ ] A story with a pull quote: the quote rises in (and its rules draw out, in themes that have rules) the first time it comes on screen.
+- [ ] Change theme or day/night in Settings: the new colors spread in a circle from the finger. Watch for any lag on the big library.
+- [ ] Night reading: the story page is slightly darker at the edges than the middle. Check page turns stay smooth.
+- [ ] Play an episode or Listen: three small bars move over the picture in the player bar, and stop when paused.
+- [ ] Magazine: section pages with no picture carry the section name as one giant pale word at the foot; the last page shows earlier issues as a shelf of small covers (tap one opens it); a PHOTO cover moves very slowly while it is on screen (not testable until an issue has a cover photo).
