@@ -2985,3 +2985,10 @@ Implemented, checked in a desktop browser at phone and Fold sizes; unverified on
 - The button should NOT appear on This week, the 10-minute version, Stats, Books, or an empty page.
 - Fresh install: the tip under the Daily cover should talk about two pages (Today, This week) and the 10-minute version, not four views.
 - Phone font size at its largest on a small phone: the top bar should read 'All Stories' in full in the Cypress and Velvet themes.
+
+## Cover photo and issue-first downloading (branch only, 4 Dec, not yet in a preview build)
+Implemented, checked in a desktop browser with stand-in sites; unverified on a real phone.
+- The Daily cover should always show a photo when any story in the issue has one. A blocked or slow cover photo should hand the cover to the next story within a few seconds, not leave a drawn cover.
+- On mobile data (Wi-Fi off), open The Daily, wait a minute, then switch to airplane mode: every story in the issue should open with its text and pictures.
+- With the phone's Data Saver or Battery Saver on, the issue should NOT download on mobile data.
+- Watch mobile data use for one issue (Android Settings, app data usage) so we know the real cost.
