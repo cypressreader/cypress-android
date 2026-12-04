@@ -230,6 +230,8 @@ const STANDIN = '<!doctype html><html lang="en"><head><meta charset="utf-8"><tit
 /* the page measures every page, on screen or not; pages that are off screen are not painted any more (issue 54), so they are shown for the measurement only */
 const shown = async (page, fn, opts) => { const h = await page.addStyleTag({ content: '.we-sc>.we-pg{visibility:visible!important}' }); const r = await page.evaluate(fn, opts); await h.evaluate(e => e.remove()); return r };
 const measure = (page, opts) => shown(page, inPage, opts);
+/* every picture address the issue being served names (its 'url' fields), so the stand-in below can tell a picture from an article */
+const PICS = new Set(); try { (function w(o, k) { if (typeof o === 'string') { if (k === 'url' && /^https?:/.test(o)) PICS.add(o.split('?')[0]) } else if (o && typeof o === 'object') for (const x in o) w(o[x], Array.isArray(o) ? k : x) })(JSON.parse(fs.readFileSync(EDITION || path.join(__dirname, '../../docs/app/world-edition.json'), 'utf8')), '') } catch (e) {}
 async function open(browser, url, w, h) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: false, hasTouch: false, ignoreHTTPSErrors: true, colorScheme: NIGHT ? 'dark' : 'light' }), page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(e.message));
@@ -240,7 +242,12 @@ async function open(browser, url, w, h) {
        its own - 29 Nov, an unreviewed issue with no pictures: the address did not exist, every stand-in failed to load and six
        rows reported 'no figure' on pages that were fine. It is answered here with a plain 1600x1000 picture, drawn, not stored. */
     q.url().includes('images.example.org') ? r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000"><rect width="1600" height="1000" fill="#7d8a7f"/><circle cx="560" cy="420" r="210" fill="#b9c4b4"/></svg>' })
-    : /^(document|fetch|xhr)$/.test(q.resourceType()) ? r.fulfill({ contentType: 'text/html', body: STANDIN }) : r.continue().catch(() => {}));
+    /* 4 Dec: the app now downloads an issue's pictures in the background with fetch(). That fetch was answered with the stand-in ARTICLE, the
+       browser kept the answer, and the page's own <img> for the same address then read a web page instead of a photograph: every figure in six
+       rows was dropped (preview build #831). A picture address asked for by fetch goes to the network like the <img> does, and the stand-in
+       article is never kept by the browser. */
+    : q.resourceType() === 'fetch' && PICS.has(q.url().split('?')[0]) ? r.continue().catch(() => {})
+    : /^(document|fetch|xhr)$/.test(q.resourceType()) ? r.fulfill({ contentType: 'text/html', headers: { 'cache-control': 'no-store' }, body: STANDIN }) : r.continue().catch(() => {}));
   await page.addInitScript(() => { try { localStorage.setItem('cy_tip_seen', '1') } catch (e) {} });
   await page.goto(url, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(1500);
   await page.click('text=Get started', { timeout: 1500 }).catch(() => {});

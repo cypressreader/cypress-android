@@ -1,6 +1,6 @@
 /* speed harness: realistic load (many sites, pictures), CPU slowed, times each flow and names the costliest functions.
    APP=path VW=phone|fold RATE=4 FLOWS=boot,scroll,tab,open,turn,close */
-const fs=require('fs'),path=require('path');const R='/home/user/cypress-android';const {PW}=require(R+'/tests/mock');const {chromium}=require(PW);
+const fs=require('fs'),path=require('path');const R=path.resolve(__dirname,'../..');const {PW}=require(R+'/tests/mock');const {chromium}=require(PW);
 const APP=process.env.APP||R+'/www/index.html',RATE=+(process.env.RATE||4),VW=process.env.VW||'phone',NF=+(process.env.NF||80),NI=+(process.env.NI||25);
 const APPVER=(fs.readFileSync(APP,'utf8').match(/const APP_VERSION='([^']+)'/)||[])[1]||'';
 const pics=['docs/shots/phone-daily-light.jpg','store/raw/phone-feed.jpg','docs/shots/player-now-playing.jpg'].map(f=>fs.readFileSync(R+'/'+f));

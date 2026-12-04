@@ -106,6 +106,7 @@ jobs:
         row: ${{ fromJSON(needs.rows.outputs.rows) }}
         include:
           - row: guards
+          - row: speed
     steps:
       - uses: actions/checkout@v4
         with:
@@ -132,11 +133,20 @@ jobs:
           done
           node scripts/edition/edit.js --selfcheck | tail -1
           exit $bad
+      # THE SPEED LIMIT (4 Dec). Times start-up, opening a story, closing it and turning pages on a slowed
+      # processor and compares them with the ceilings in tools/perf/limits.json. For now it REPORTS and does
+      # not stop a build: the ceilings were measured in a cloud session, and these runners have not been
+      # measured yet. Once two or three builds have printed their numbers, set the ceilings from them
+      # (node tools/perf/limit.js --set) and delete the continue-on-error line.
+      - name: The speed limit
+        if: ${{ matrix.row == 'speed' }}
+        continue-on-error: true
+        run: node tools/perf/limit.js
       - name: One row of the grid
-        if: ${{ matrix.row != 'guards' }}
+        if: ${{ matrix.row != 'guards' && matrix.row != 'speed' }}
         run: node tests/layout/grid.js --row "${{ matrix.row }}" --jobs 1
       - name: Keep the screenshots of a failed row
-        if: ${{ failure() && matrix.row != 'guards' }}
+        if: ${{ failure() && matrix.row != 'guards' && matrix.row != 'speed' }}
         uses: actions/upload-artifact@v4
         with:
           name: grid-${{ matrix.row }}
