@@ -83,12 +83,20 @@ if(cand)for(const s of cand.sections||[])for(const st of s.stories||[]){
  if(st.sibs&&st.sibs.length)sibs[st.l]=st.sibs;
 }
 
+/* A THUMBNAIL ADDRESS IS NOT A PHOTOGRAPH (4 Dec 2026, World Edition No. 10). A feed handed over
+   '...jpg?quality=85&strip=all&resize=320%2C180'. Measured from the machine that built the issue the server
+   answered with the original (5163x2977), so it was accepted and printed in the issue file with that size;
+   asked from anywhere else the same address gives the 320x180 it names, the app refuses a file that small,
+   and the story lost its picture on every phone (and six rows of the layout check went red). An address
+   that asks for a small size is rewritten to ask for 1600 wide BEFORE it is measured, so what is measured
+   is what a phone will be given. */
+const full=u=>{try{const x=new URL(u),q=x.searchParams,m=/^(\d+),(\d+)$/.exec(q.get('resize')||'');if(m&&+m[1]<1200){q.set('resize','1600,'+Math.round(m[2]*1600/m[1]));return x.href}return u}catch(e){return u}};
 (async()=>{
  const app=await openApp(),page=app.page;
 
  const stories=(got.kept||[]).map(k=>({link:k.link,title:k.title,outlet:k.outlet,section:k.section,
    sibs:sibs[k.link]||[],
-   pics:[...(feedPic[k.link]?[{src:feedPic[k.link],cap:'',alt:'',fromFeed:1}]:[]),...(k.pics||[])]}));
+   pics:[...(feedPic[k.link]?[{src:feedPic[k.link],cap:'',alt:'',fromFeed:1}]:[]),...(k.pics||[])].map(x=>Object.assign({},x,{src:full(x.src)}))}));
 
  /* THE OTHER OUTLETS WHO COVERED IT. A story whose own page gave nothing printable is not a story without a
     picture: two or three other newsrooms covered the same event, each with its own photographer. Their pages

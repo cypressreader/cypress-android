@@ -3004,3 +3004,13 @@ Implemented, checked in a desktop browser; unverified on a real phone.
 - Drag the picture or the 'Now playing' line down: the player should follow the finger and close.
 - On the small player: swipe left for the next story and right for the previous one (only when the listen has several stories); swipe down to stop and put it away. A plain tap should still open the full player.
 - Lock screen and notification shade while listening: note what shows (photo, headline, site, play / pause / skip) so we know what is missing.
+
+## Smoothness (branch only, 4 Dec)
+Implemented, checked in a desktop browser with simulated touches; unverified on a real phone.
+- Switch between The Daily, All Stories and Saved with the bottom bar: each should come back at once, exactly as you left it and at the same spot (also after scrolling down). After about ten minutes away, or when new stories arrive, it is built fresh.
+- Side menu: drag from just inside the left edge. The menu should slide WITH the finger; let go under about a third of the way and it slides back, past that it opens. Dragging an open menu left closes it the same way. Check that an ordinary scroll near the edge does not move it.
+- With 'Swipe down to close a story' on: pull a story down from its top. It should follow the finger with the page you came from showing above it; a short pull springs back, a long one closes. In Scroll mode it must only start when the story is at its top. Check it never fights page turns.
+- Photos that have not arrived wait as a block of the photo's own color (or the site's), never an empty gap: look at the big top story on All Stories in both Cards and List on a slow connection.
+- Buttons: every button should dim slightly the instant it is touched (cards and chips already pressed in).
+- Start the app cold with an issue on the phone: the cover should appear WITH its photo, no slow fade-in. Note what you actually see first.
+- Not built: Android's peek-behind back gesture inside the app. It needs changes in the Android part of the app and the Fold to test on.
