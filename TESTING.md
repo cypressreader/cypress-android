@@ -2946,3 +2946,8 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - [ ] Listen to a story on the Fold with the story open: the player bar spans the full width.
 - [ ] Fold, scrolled story: top picture runs edge to edge, text column unchanged.
 - [ ] Story covered by several sites, in pages: only 'The story so far' shows; nothing vanishes after a page turn.
+
+## 2026-12-04 - History honors the list / tiles switch (preview only, not in a release)
+- [ ] Fold inner screen, History, tiles: an even wall of picture cards (two across with the side bar pinned), day headings across the full width, no tile stretched full width.
+- [ ] Phone, History, tiles: one picture card per row; list view unchanged from 1.455.
+- [ ] The switch in the History header flips between the two and the choice carries to other pages as before.
