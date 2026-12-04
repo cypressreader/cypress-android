@@ -2960,3 +2960,4 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - [ ] Open an earlier issue: strip at the top of every page 'No. N - date' + 'Latest issue'; the button returns to the newest issue's cover. Check the strip under the status bar (no doubled gap, nothing hidden).
 - [ ] In an earlier issue, last page: row is 'Other issues' with the newest first, ringed, marked Latest.
 - [ ] Books page: Magazines row above the books (and above 'Your bookshelf is empty'); row slides sideways; tapping a cover opens that issue; tapping Latest opens the newest.
+- [ ] Player bar: jump-forward button (mirror of Back, same number of seconds; 30 for a podcast) on the Fold inner screen; on the cover screen Back and Forward both show when one story or an episode is playing, and give way to Previous / Next when several stories are queued.

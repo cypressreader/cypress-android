@@ -4799,7 +4799,7 @@ html.dkart .dcov.dct-min::after{border-color:color-mix(in srgb,var(--ink) 55%,tr
 #tmini .tmrw b{position:absolute;font:800 8.5px var(--sans);top:50%;left:50%;transform:translate(-50%,-38%)}
 #tmini .tmb{background:var(--ink)!important;color:var(--pn)!important;width:44px!important;height:44px!important;margin:0 2px}
 #tmini .tmx{width:36px;height:36px;opacity:.8}
-@media(max-width:430px){#tmini .tmc .tmrw{display:none}#tmini .tmth{width:40px;height:40px}}
+@media(max-width:430px){#tmini.tmm .tmc .tmrw{display:none}/* a narrow phone has room for the two jump buttons only when Previous / Next are not showing */#tmini .tmth{width:40px;height:40px}}
 @media(max-width:400px){#tmini .tmc .tmpv{display:none}#tmini .tmt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}/* R3 V12: on a narrow phone the bar drops Previous (it stays in the full player) and the title gets two lines */
 body.hasdock #rd.vert .view::after{content:"";display:block;height:var(--dockh,0px)}/* the scrolling reader ends above the player */
 body.hasdock main{padding-bottom:calc(var(--dockh,64px) + var(--tabh,0px) + 24px)}
@@ -11472,10 +11472,11 @@ const NPT=new Map();function npTint(u){npTint.u=u;const put=t=>{if(npTint.u!==u)
 document.addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.closest&&im.closest('.dth,.tdart'))im.style.display='none'},true);
 function tmini(){let e=$('#tmini');if(e)return e;
  e=document.createElement('div');e.id='tmini';e.hidden=true;e.setAttribute('role','region');e.setAttribute('aria-label','Now playing');
- e.innerHTML=`<button type="button" class="tmopen" aria-label="Open the player and story list"><span class="tmth"></span><span class="tmtx"><span class="tmt"></span><span class="tmpl"><span class="tmq" aria-hidden="true"><i></i><i></i><i></i></span><span class="tmp"></span></span></span></button><div class="tmc"><button type="button" class="tmrw" aria-label="Back 15 seconds">${dkI('<path d="M12 5a7 7 0 1 1-6.3 4"/><path d="M12 2 8.5 5 12 8"/>',22)}<b>15</b></button><button type="button" class="tmpv" aria-label="Previous story">${dkI('<path d="M7 5v14"/><path d="M19 5.5v13L9 12z" fill="currentColor"/>')}</button><button type="button" class="tmb" aria-label="Pause"></button><button type="button" class="tmnx" aria-label="Next story">${dkI('<path d="M17 5v14"/><path d="M5 5.5v13L15 12z" fill="currentColor"/>')}</button></div><button type="button" class="tmx" aria-label="Stop reading" title="Stop">${dkI('<path d="M7 7l10 10M17 7 7 17"/>',18)}</button>`;
+ e.innerHTML=`<button type="button" class="tmopen" aria-label="Open the player and story list"><span class="tmth"></span><span class="tmtx"><span class="tmt"></span><span class="tmpl"><span class="tmq" aria-hidden="true"><i></i><i></i><i></i></span><span class="tmp"></span></span></span></button><div class="tmc"><button type="button" class="tmrw" aria-label="Back 15 seconds">${dkI('<path d="M12 5a7 7 0 1 1-6.3 4"/><path d="M12 2 8.5 5 12 8"/>',22)}<b>15</b></button><button type="button" class="tmpv" aria-label="Previous story">${dkI('<path d="M7 5v14"/><path d="M19 5.5v13L9 12z" fill="currentColor"/>')}</button><button type="button" class="tmb" aria-label="Pause"></button><button type="button" class="tmnx" aria-label="Next story">${dkI('<path d="M17 5v14"/><path d="M5 5.5v13L15 12z" fill="currentColor"/>')}</button><button type="button" class="tmrw tmfw" aria-label="Forward 15 seconds">${dkI('<path d="M12 5a7 7 0 1 0 6.3 4"/><path d="M12 2l3.5 3L12 8"/>',22)}<b>15</b></button></div><button type="button" class="tmx" aria-label="Stop reading" title="Stop">${dkI('<path d="M7 7l10 10M17 7 7 17"/>',18)}</button>`;
  document.body.append(e);
  e.querySelector('.tmb').addEventListener('click',()=>epOn()?(EPS==='err'?epTry():EPA.paused?EPA.play().catch(()=>{}):EPA.pause()):tminiToggle());
  e.querySelector('.tmrw').addEventListener('click',()=>{if(epOn())EPA.currentTime=Math.max(0,EPA.currentTime-15);else digSeekBy(-skipS())});
+ e.querySelector('.tmfw').addEventListener('click',()=>digSeekBy(epOn()?30:skipS()));/* the same jump as the full player's forward button */
  e.querySelector('.tmpv').addEventListener('click',()=>digPrev());
  e.querySelector('.tmnx').addEventListener('click',()=>digNext());
  e.querySelector('.tmx').addEventListener('click',()=>{if(epOn()){epDockOff();return}digEnd(false);ttsStop();tminiSync()});
@@ -11501,8 +11502,8 @@ function tminiSync(){
   const er=EPS==='err';e.querySelector('.tmt').textContent=er?'Can’t play this episode':a.title||'Episode';e.querySelector('.tmp').textContent=er?'Tap play to try again':EPS==='load'&&!EPA.paused?'Loading…':a.feedId?fof(a).title:'';
   {const th=e.querySelector('.tmth'),u=npArt(a),k=EPL+'|'+u;if(th.dataset.k!==k){th.dataset.k=k;th.innerHTML=digThumb(a)}npTint(u);tmEq(th,!EPA.paused&&EPS!=='err'&&EPS!=='load')}
   const b=e.querySelector('.tmb');b.innerHTML=dkI(EPA.paused||er?DK_PLAY:DK_PAUSE,24);b.setAttribute('aria-label',er?'Try again':EPA.paused?'Play':'Pause');
-  e.querySelector('.tmpv').hidden=e.querySelector('.tmnx').hidden=true;
-  {const rw=e.querySelector('.tmrw');rw.setAttribute('aria-label','Back 15 seconds');rw.querySelector('b').textContent=15}
+  e.querySelector('.tmpv').hidden=e.querySelector('.tmnx').hidden=true;e.classList.remove('tmm');
+  {const rw=e.querySelector('.tmrw');rw.setAttribute('aria-label','Back 15 seconds');rw.querySelector('b').textContent=15;const fw=e.querySelector('.tmfw');fw.setAttribute('aria-label','Forward 30 seconds');fw.querySelector('b').textContent=30}
   e.querySelector('.tmopen').setAttribute('aria-label','Open the player');e.querySelector('.tmx').setAttribute('aria-label','Close player');
   tmRing(e,isFinite(d)&&d>0?Math.min(1,EPA.currentTime/d):0);
   tdrUpdate(digModel());return;
@@ -11519,8 +11520,8 @@ function tminiSync(){
  {const th=e.querySelector('.tmth'),u=npArt(c&&c.a),k=((c&&c.a.link)||'')+'|'+u;if(th.dataset.k!==k){th.dataset.k=k;th.innerHTML=digThumb(c&&c.a)}npTint(u);tmEq(th,run)}
  e.querySelector('.tmp').textContent=c?(fof(c.a).title+(multi?' · '+(m.i+1)+' of '+m.chap.length:'')):'';
  const b=e.querySelector('.tmb');b.innerHTML=dkI(run?DK_PAUSE:DK_PLAY,24);b.setAttribute('aria-label',run?'Pause':'Play');
- {const pv=e.querySelector('.tmpv'),nx=e.querySelector('.tmnx');pv.hidden=nx.hidden=!multi&&!bk;pv.setAttribute('aria-label',bk?'Start of this chapter':'Previous story');nx.setAttribute('aria-label',bk?'Next chapter':'Next story')}
- {const n=skipS(),rw=e.querySelector('.tmrw');rw.setAttribute('aria-label','Back '+(n<60?n+' seconds':'1 minute'));rw.querySelector('b').textContent=n}
+ {const pv=e.querySelector('.tmpv'),nx=e.querySelector('.tmnx');pv.hidden=nx.hidden=!multi&&!bk;e.classList.toggle('tmm',!pv.hidden);pv.setAttribute('aria-label',bk?'Start of this chapter':'Previous story');nx.setAttribute('aria-label',bk?'Next chapter':'Next story')}
+ {const n=skipS(),rw=e.querySelector('.tmrw'),fw=e.querySelector('.tmfw'),t=n<60?n+' seconds':'1 minute';rw.setAttribute('aria-label','Back '+t);fw.setAttribute('aria-label','Forward '+t);rw.querySelector('b').textContent=fw.querySelector('b').textContent=n}
  tmRing(e,m.tot?Math.min(1,m.pos/m.tot):0);
  tdrUpdate(m);
  try{if('mediaSession' in navigator&&navigator.mediaSession.setPositionState&&m.tot>0)navigator.mediaSession.setPositionState({duration:m.tot,position:Math.min(m.tot,Math.max(0,m.pos)),playbackRate:ttsRate()})}catch(x){}
