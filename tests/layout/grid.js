@@ -44,7 +44,7 @@ const run = r => new Promise(res => { const out = path.resolve('layout-out', r.n
 (async () => { const q = rows.slice(), done = []; console.log('the grid: ' + rows.length + ' row(s), ' + jobs + ' at a time\n');
   await Promise.all(Array.from({ length: jobs }, async () => { for (let r; (r = q.shift());) { const x = await run(r); done.push(x);
     console.log((x.ran && !x.probs.length ? 'ok   ' : 'FAIL ') + r.name.padEnd(22) + (x.ran ? x.probs.length + ' problem(s)' : 'DID NOT RUN (exit ' + x.code + ')') + '  ' + x.mins + ' min');
-    for (const l of x.probs.slice(0, 12)) console.log('       ' + l.slice(0, 230)); if (!x.ran) console.log('       see ' + x.log) } }));
+    for (const l of x.probs.slice(0, 12)) console.log('       ' + l.slice(0, 230)); if (x.probs.length) { const t = fs.readFileSync(x.log, 'utf8'), i = t.indexOf('PICTURE TRAFFIC'); if (i >= 0) console.log(t.slice(i, i + 9000)) } if (!x.ran) console.log('       see ' + x.log) } }));
   const bad = done.filter(x => !x.ran || x.probs.length);
   console.log('\n' + (bad.length ? bad.length + ' of ' + done.length + ' rows FAILED: ' + bad.map(x => x.r.name).join(', ') : 'all ' + done.length + ' rows clean'));
   process.exit(bad.length ? 1 : 0) })();
