@@ -18736,7 +18736,8 @@ function tabMast(tab,list){
   quick:['Quick reads',n===1?'One quick read':n+' quick reads','Each takes about 1 to 3 minutes. About '+hrs+' of reading in all.'],
   off:['Ready offline',n===1?'One story':n+' stories','Saved on this phone, so they open without a connection.'],
   deep:['Deep reads',n===1?'One long read':n+' long reads','About '+hrs+' of reading, from '+src+(src===1?' site':' sites')+'.']}[tab]||['','',''];
- return `<header class="sun-m ${tab}-m"><small>${T[0]}</small><h2>${T[1]}</h2><p class="sun-s">${esc(T[2])}</p></header>`+(tab==='top'&&n?'<div class="dg ed" style="grid-column:1/-1">'+edStats('',list,list.filter(a=>a.date>=Date.now()-864e5))+'</div>':'');
+ /* Top stories prints no big heading (David, 4 Dec 2026: the tab already says it): only the overnight numbers, in a box marked .top-m so the Latest strip finds the page */if(tab==='top')return n?'<div class="dg ed top-m" style="grid-column:1/-1;margin-bottom:10px">'+edStats('',list,list.filter(a=>a.date>=Date.now()-864e5))+'</div>':'';
+ return `<header class="sun-m ${tab}-m"><small>${T[0]}</small><h2>${T[1]}</h2><p class="sun-s">${esc(T[2])}</p></header>`;
 }
 function deepBlocks(list){
  const B=[],mins=list.reduce((n,a)=>n+(minsOf(a)||0),0),hrs=hrMin(mins);
