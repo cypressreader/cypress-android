@@ -2961,3 +2961,34 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - [ ] In an earlier issue, last page: row is 'Other issues' with the newest first, ringed, marked Latest.
 - [ ] Books page: Magazines row above the books (and above 'Your bookshelf is empty'); row slides sideways; tapping a cover opens that issue; tapping Latest opens the newest.
 - [ ] Player bar: jump-forward button (mirror of Back, same number of seconds; 30 for a podcast) on the Fold inner screen; on the cover screen Back and Forward both show when one story or an episode is playing, and give way to Previous / Next when several stories are queued.
+
+## 2026-12-04 - first-screen clean-up (branch preview only, not released)
+- [ ] Daily, fresh install: the "four views" tip is a card under the cover, not over the Play Daily button; Dismiss removes it and it does not come back.
+- [ ] All Stories on the phone / Fold cover screen: one slim line (date, count, Sections), "All Stories" shows in the top bar from the start; opened Fold still has the big heading.
+- [ ] A site's page: stories first, "Readers of this also follow" after the sixth story; with fewer than six stories it sits after the last one.
+
+## 2026-12-04 - one name-plate, option A (branch preview only, not released)
+- [ ] Daily cover: "CyPress" in the magazine's lettering with "The Daily" under it; nothing overlaps it at the largest text size or on the Fold cover screen; Play Daily still visible without scrolling.
+- [ ] Headlines, Brief, a site's page: name in the same lettering, one small line under, no double rules.
+- [ ] Try two other themes (one dark): the names still read well; Slate, Velvet and Newsprint keep their own Daily name.
+
+## 2026-12-04 - three front doors (branch preview only, not released)
+- [ ] The Daily shows two tabs: Today and This week. This week opens the old Weekly page.
+- [ ] Under the Daily cover, "10-minute version" opens Brief; Listen and Start reading work; tapping Today returns.
+- [ ] All Stories > Top stories shows the moving Latest strip and the overnight numbers; tapping a strip headline opens that story.
+- [ ] A phone that was last left on Headlines (before updating) opens on Top stories, not a blank page. The Settings link and any home-screen shortcut to Headlines land there too.
+
+## Layout button and tip text (branch preview only, 4 Dec)
+Implemented, checked in a desktop browser at phone and Fold sizes; unverified on a real phone.
+- Scroll well down All Stories (For you and Top stories), a site, Saved and History. Tap the Cards / Columns / List button (behind the three dots on a phone). The story you were looking at should stay in roughly the same spot each time, not jump elsewhere or to the top.
+- Tap it several times quickly: the look should step Cards, Columns, List in order on All Stories and sites, Cards and List on Saved and History, and the icon should always match the look you are in.
+- The button should NOT appear on This week, the 10-minute version, Stats, Books, or an empty page.
+- Fresh install: the tip under the Daily cover should talk about two pages (Today, This week) and the 10-minute version, not four views.
+- Phone font size at its largest on a small phone: the top bar should read 'All Stories' in full in the Cypress and Velvet themes.
+
+## Cover photo and issue-first downloading (branch only, 4 Dec, not yet in a preview build)
+Implemented, checked in a desktop browser with stand-in sites; unverified on a real phone.
+- The Daily cover should always show a photo when any story in the issue has one. A blocked or slow cover photo should hand the cover to the next story within a few seconds, not leave a drawn cover.
+- On mobile data (Wi-Fi off), open The Daily, wait a minute, then switch to airplane mode: every story in the issue should open with its text and pictures.
+- With the phone's Data Saver or Battery Saver on, the issue should NOT download on mobile data.
+- Watch mobile data use for one issue (Android Settings, app data usage) so we know the real cost.
