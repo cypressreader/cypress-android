@@ -2971,3 +2971,9 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - [ ] Daily cover: "CyPress" in the magazine's lettering with "The Daily" under it; nothing overlaps it at the largest text size or on the Fold cover screen; Play Daily still visible without scrolling.
 - [ ] Headlines, Brief, a site's page: name in the same lettering, one small line under, no double rules.
 - [ ] Try two other themes (one dark): the names still read well; Slate, Velvet and Newsprint keep their own Daily name.
+
+## 2026-12-04 - three front doors (branch preview only, not released)
+- [ ] The Daily shows two tabs: Today and This week. This week opens the old Weekly page.
+- [ ] Under the Daily cover, "10-minute version" opens Brief; Listen and Start reading work; tapping Today returns.
+- [ ] All Stories > Top stories shows the moving Latest strip and the overnight numbers; tapping a strip headline opens that story.
+- [ ] A phone that was last left on Headlines (before updating) opens on Top stories, not a blank page. The Settings link and any home-screen shortcut to Headlines land there too.

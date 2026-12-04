@@ -7625,6 +7625,7 @@ function render0(){
  if(S.sel==='bi'&&!q)return renderBack();
  if(S.sel==='we'&&!q)return renderWE();
  if(S.sel==='books'&&!q)return renderBooks();
+ if(S.sel==='digest'&&S.dgk!=='week'){S.sel='all';S.atab='top';saveSoon()}/* the old Headlines page: wherever it was remembered or linked from, it is Top stories now */
  if(S.sel==='digest'&&!q)return renderDigest();
  if(S.sel==='notes'&&!q)return renderNotes();
  if(S.sel==='hist'&&!q)return renderHist();
@@ -8763,8 +8764,7 @@ function genreApply(){
  g.classList.remove('gen-wire','gen-sun');
  g.querySelectorAll('.wtick').forEach(x=>x.remove());
  const k=dayTabKey();
- if(k==='edition'&&g.querySelector('.dg.ed')){
-  g.classList.add('gen-wire');
+ if(S.sel==='all'&&g.querySelector('.top-m')){
   const hs=cur.slice().sort((a,b)=>b.date-a.date).slice(0,4);/* short, and few: the moving strip is drawn as one layer, and a very wide one (all headlines twice over) can exceed a phone GPU's texture size and come out as scrambled glyphs */
   const sg1=g.querySelector('.bmseg'),put1=h=>sg1?sg1.insertAdjacentHTML('afterend',h):g.insertAdjacentHTML('afterbegin',h);
   if(hs.length>=3){const tk=t=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>46?t.slice(0,45).replace(/\s+\S*$/,'')+'…':t};const sp=(h)=>hs.map(a=>`<button type="button" data-wi="${cur.indexOf(a)}"${h?' tabindex="-1" aria-hidden="true"':''}>${'<i>'+esc(wireClock(a.date))+'</i>'} ${esc(tk(a.title))}</button>`).join('');put1(`<div class="wtick"><b>Latest</b><div class="wtick-vp"><div class="wtick-in">${sp(0)}${sp(1)}</div></div></div>`)}  g.querySelectorAll('.card[data-i] time').forEach(t=>{const a=cur[+t.closest('.card').dataset.i];if(a&&a.date)t.dataset.hm=wireClock(a.date)});
@@ -14417,7 +14417,7 @@ $('#cvpx').onclick=()=>$('#cvpk').close();
 $('#cvg').addEventListener('click',e=>{const b=e.target.closest?e.target.closest('[data-cvk]'):null;if(!b||b.getAttribute('aria-disabled')==='true')return;e.preventDefault();S.cvs=b.dataset.cvk;try{const cs=$('#cvs');if(cs)cs.value=S.cvs}catch(_){}save();cvSetBtn();$('#cvg').querySelectorAll('[data-cvk]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});try{render()}catch(er){elog('cvpick render',er)}try{$('#cvpk').close()}catch(_){}});
 $('#scrim').onchange=e=>{S.scrim=e.target.value;save();applyFx();render()};
 $('#dgwhen').onchange=e=>{S.dgwhen=e.target.value;save();syncSet();render();bgSync()};$('#dgwd').onchange=e=>{S.dgwd=+e.target.value;save();syncSet();bgSync()};
-$('#dgopen').onclick=()=>{S.sel='digest';S.dgk='';save();set.close();render()};
+$('#dgopen').onclick=()=>{S.sel='all';S.atab='top';save();set.close();render()};
 $('#tipsb').onclick=()=>{set.close();openTips()};
 $('#obagain').onclick=()=>{set.close();obOpen(true);/* R3 S12: Redo setup opens on the first real choice, and Cancel goes back to Settings */OB.fromSet=1;OB.step=1;obRender();obFocus()};
 $('#fresh').onclick=()=>startFresh();
@@ -15224,12 +15224,12 @@ function briefToday(force){
  if(!force&&old&&old.links.join()===out.join())return old;
  S.brief={day,links:out};return S.brief;
 }
-const DLTABS=[['front','Today'],['edition','Headlines'],['brief','Brief'],['week','Weekly']];
+/* 4 Dec 2026, three front doors (David): Headlines is All Stories > Top stories, Brief is the '10-minute version' button on the cover */const DLTABS=[['front','Today'],['week','This week']];
 const atab=()=>DTABS.some(x=>x[0]===S.atab)?S.atab:'latest';
 const allSeg=m=>`<div class="segs bmseg chips" role="tablist" aria-label="All Stories">${DTABS.map(([k,t],i)=>`<button type="button" role="tab" data-bm="${k}" aria-selected="${m===k}" aria-controls="grid" tabindex="${m===k||(!i&&!DTABS.some(x=>x[0]===m))?0:-1}" class="${m===k?'on':''}">${k==='latest'&&!smartOn()?'Latest':t}</button>`).join('')}</div>`;
 const bmSeg=m=>{if(m==='latest')m='front';return `<div class="segs bmseg dtabs" role="tablist" aria-label="The Daily">${DLTABS.map(([k,t],i)=>`<button type="button" role="tab" data-bm="${k}" aria-selected="${m===k}" aria-controls="grid" tabindex="${m===k||(!i&&!DLTABS.some(x=>x[0]===m))?0:-1}" class="${m===k?'on':''}">${t}</button>`).join('')}</div>`};
 let TABQ=0;
-document.addEventListener('click',e=>{const t=e.target.closest('[data-bm]');if(!t)return;const v=t.dataset.bm;if(t.closest('.bmseg')){const ks=[...t.parentNode.children],sb=t.parentNode.querySelector('[aria-selected=true]');feedHead.dir=sb?Math.sign(ks.indexOf(t)-ks.indexOf(sb)):0}/* a stray tap on the current tab must not redraw and fling you to the top */if(t.closest('.dtabs')&&t.getAttribute('aria-selected')==='true')return;if(v==='front'){S.sel='today';S.dgk=''}else if(DTABS.some(x=>x[0]===v)){S.sel='all';S.atab=v}else if(v==='brief'){S.sel='brief';S.dgk=''}else{S.sel='digest';S.dgk=v==='week'?'week':''}saveSoon();if(document.body.classList.contains('open'))drawer(false);/* R3 P3: the chosen tab lights at once and the page is drawn a frame later, so the tap answers before the heavy redraw; a second quick tap wins */{const tl=t.closest('[role=tablist]');if(tl)tl.querySelectorAll('[role=tab]').forEach(x=>{const o=x===t;x.classList.toggle('on',o);x.setAttribute('aria-selected',o)})/* tabindex follows with the redraw: changing it on the focused tab forced a full restyle inside the tap */}const q=++TABQ;/* B5: a tap, Enter or an arrow key all redraw the tab bar, so focus goes to the new copy of the chosen tab (once now, once after the render settles) instead of back to the top of the page */const kf=()=>{const n=[...document.querySelectorAll('[role=tab][data-bm="'+v+'"]')].find(x=>x.offsetParent);if(n&&document.activeElement!==n)n.focus({preventScroll:true})};requestAnimationFrame(()=>setTimeout(()=>{if(q!==TABQ)return;render();const m=$('main');if(m)m.scrollTop=0;kf()},0));setTimeout(kf,250)});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-bm]');if(!t)return;const v=t.dataset.bm;if(t.closest('.bmseg')){const ks=[...t.parentNode.children],sb=t.parentNode.querySelector('[aria-selected=true]');feedHead.dir=sb?Math.sign(ks.indexOf(t)-ks.indexOf(sb)):0}/* a stray tap on the current tab must not redraw and fling you to the top */if(t.closest('.dtabs')&&t.getAttribute('aria-selected')==='true')return;if(v==='front'){S.sel='today';S.dgk=''}else if(DTABS.some(x=>x[0]===v)){S.sel='all';S.atab=v}else if(v==='brief'){S.sel='brief';S.dgk=''}else if(v==='week'){S.sel='digest';S.dgk='week'}else{S.sel='all';S.atab='top'}saveSoon();if(document.body.classList.contains('open'))drawer(false);/* R3 P3: the chosen tab lights at once and the page is drawn a frame later, so the tap answers before the heavy redraw; a second quick tap wins */{const tl=t.closest('[role=tablist]');if(tl)tl.querySelectorAll('[role=tab]').forEach(x=>{const o=x===t;x.classList.toggle('on',o);x.setAttribute('aria-selected',o)})/* tabindex follows with the redraw: changing it on the focused tab forced a full restyle inside the tap */}const q=++TABQ;/* B5: a tap, Enter or an arrow key all redraw the tab bar, so focus goes to the new copy of the chosen tab (once now, once after the render settles) instead of back to the top of the page */const kf=()=>{const n=[...document.querySelectorAll('[role=tab][data-bm="'+v+'"]')].find(x=>x.offsetParent);if(n&&document.activeElement!==n)n.focus({preventScroll:true})};requestAnimationFrame(()=>setTimeout(()=>{if(q!==TABQ)return;render();const m=$('main');if(m)m.scrollTop=0;kf()},0));setTimeout(kf,250)});
 function renderBrief(){renderBrief0();const g=$('#grid');if(g){g.insertAdjacentHTML('afterbegin',bmSeg('brief'));/* the lead picture is placed on its subject (faces stay in frame) like the feed cards */g.querySelectorAll('.brf-lead .bi-th').forEach(i=>{try{cardFocus(i)}catch(e){}})}}
 function renderBrief0(){
  $('#ttl').textContent='The Daily';tip('catch','brief|brief');
@@ -18736,7 +18736,7 @@ function tabMast(tab,list){
   quick:['Quick reads',n===1?'One quick read':n+' quick reads','Each takes about 1 to 3 minutes. About '+hrs+' of reading in all.'],
   off:['Ready offline',n===1?'One story':n+' stories','Saved on this phone, so they open without a connection.'],
   deep:['Deep reads',n===1?'One long read':n+' long reads','About '+hrs+' of reading, from '+src+(src===1?' site':' sites')+'.']}[tab]||['','',''];
- return `<header class="sun-m ${tab}-m"><small>${T[0]}</small><h2>${T[1]}</h2><p class="sun-s">${esc(T[2])}</p></header>`;
+ return `<header class="sun-m ${tab}-m"><small>${T[0]}</small><h2>${T[1]}</h2><p class="sun-s">${esc(T[2])}</p></header>`+(tab==='top'&&n?'<div class="dg ed" style="grid-column:1/-1">'+edStats('',list,list.filter(a=>a.date>=Date.now()-864e5))+'</div>':'');
 }
 function deepBlocks(list){
  const B=[],mins=list.reduce((n,a)=>n+(minsOf(a)||0),0),hrs=hrMin(mins);
@@ -20374,7 +20374,7 @@ function openLink(i){
  if(!a){const fid=S.feeds.some(f=>f.id===i.feedId)?i.feedId:(S.feeds[0]&&S.feeds[0].id);a={title:i.title||i.link,link:i.link,summary:i.summary||'',img:i.img||'',date:i.date||Date.now(),feedId:fid};}
  openReader(a);
 }
-function handleOpen(u){if(!u)return;if(u==='cypress:pack')return openPack();if(u==='cypress:digest'){S.sel='digest';S.dgk='';save();render();return}
+function handleOpen(u){if(!u)return;if(u==='cypress:pack')return openPack();if(u==='cypress:digest'){S.sel='all';S.atab='top';save();render();return}
  /* D6: a home-screen shortcut (long-press the app icon): Play the Daily, Saved, Search */
  const sv=/^cypress:view:(listen|saved|search)$/.exec(u);if(sv)return shortcutView(sv[1]);
  /* voice and cypress:// links (native CyExtras.voiceMarker): next story, or play the Daily or a folder by name */
@@ -21138,9 +21138,10 @@ function exApply(){
  if(old)return;
  const b2=document.createElement('button');b2.type='button';b2.className='tx2 dexp';b2.dataset.edshare='1';b2.textContent='Share cover';b2.setAttribute('aria-label','Share this cover');
  const bs=[b2];
+ const br=document.createElement('button');br.type='button';br.className='tx2 dexp';br.dataset.bm='brief';br.textContent='10-minute version';br.setAttribute('aria-label','10-minute version: today in about ten stories, to read or listen to');
  const cu=document.createElement('button');cu.type='button';cu.className='tx2 dexp dcu';cu.dataset.catchup='1';cu.textContent='Catch me up';cu.setAttribute('aria-label','Catch me up: a five-minute mini-edition');
  const su=document.createElement('button');su.type='button';su.className='tx2 dexp';su.dataset.surprise='1';su.textContent='Surprise me';su.setAttribute('aria-label','Surprise me: open a random unread story');
- g.querySelector('.dwhy.dtd').after(cu,su,...bs);
+ g.querySelector('.dwhy.dtd').after(br,cu,su,...bs);
 }
 {const _r9=render;render=function(){_r9.apply(this,arguments);try{exApply()}catch(e){}try{if(S.sel==='today'){clearTimeout(biSave.t);biSave.t=setTimeout(biSave,25000)}}catch(e){}}}
 {const _fs=finShow;finShow=function(){_fs.apply(this,arguments);try{setTimeout(biSave,700)}catch(e){}}}
