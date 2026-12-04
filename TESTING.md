@@ -2966,3 +2966,8 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - [ ] Daily, fresh install: the "four views" tip is a card under the cover, not over the Play Daily button; Dismiss removes it and it does not come back.
 - [ ] All Stories on the phone / Fold cover screen: one slim line (date, count, Sections), "All Stories" shows in the top bar from the start; opened Fold still has the big heading.
 - [ ] A site's page: stories first, "Readers of this also follow" after the sixth story; with fewer than six stories it sits after the last one.
+
+## 2026-12-04 - one name-plate, option A (branch preview only, not released)
+- [ ] Daily cover: "CyPress" in the magazine's lettering with "The Daily" under it; nothing overlaps it at the largest text size or on the Fold cover screen; Play Daily still visible without scrolling.
+- [ ] Headlines, Brief, a site's page: name in the same lettering, one small line under, no double rules.
+- [ ] Try two other themes (one dark): the names still read well; Slate, Velvet and Newsprint keep their own Daily name.
