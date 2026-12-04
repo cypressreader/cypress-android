@@ -2992,3 +2992,8 @@ Implemented, checked in a desktop browser with stand-in sites; unverified on a r
 - On mobile data (Wi-Fi off), open The Daily, wait a minute, then switch to airplane mode: every story in the issue should open with its text and pictures.
 - With the phone's Data Saver or Battery Saver on, the issue should NOT download on mobile data.
 - Watch mobile data use for one issue (Android Settings, app data usage) so we know the real cost.
+- A small tick appears in the top-left corner of the Daily cover once the whole issue (stories and pictures) is on the phone; tapping it says 'Ready offline'. No tick means it is still arriving. Check it does not sit on the 'CyPress' name in any theme.
+- At 5 AM / 5 PM, with the app open or reopened just after: the previous issue should stay up for a short while (three minutes at most) and then be replaced by the complete new one, while you are at the top of The Daily. It should never change under your finger or while a story is open.
+- A story from a site that blocks downloads or sits behind a subscriber wall should not be in The Daily at all (it stays in All Stories). Check that the issue is not thinned out wrongly: on a bad connection (hotel sign-in page) nothing should be dropped.
+- Settings, Offline: the 'Today's issue' line should give the number of stories and pictures and the size in MB. Note the real size here.
+- While reading an issue story, turn to the next one: its pictures should already be showing, not fading in.

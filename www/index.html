@@ -3282,7 +3282,7 @@ html.rmo .tbi,html.lowp .tbi{transition:none}
 .dcov .dcv-why{position:absolute;top:12px;right:14px;z-index:4;background:rgba(0,0,0,.45);color:#fff;border:0}
 .dcov .dcv-why::after{content:'';position:absolute;inset:-11px}
 /* b7: one quiet mark once every story and picture of the issue is on the phone; no mark means it is still arriving */
-.dcov .dcv-rdy{position:absolute;top:12px;right:50px;z-index:4;background:rgba(0,0,0,.45);color:#fff;font:600 10px/24px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:0 10px;border-radius:99px;white-space:nowrap}/* R3 V6: the i gets a 44 px touch area */
+.dcov .dcv-rdy{position:absolute;top:12px;left:14px;z-index:4;width:24px;height:24px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;cursor:pointer}.dcov .dcv-rdy[hidden]{display:none}.dcov .dcv-rdy::after{content:'';position:absolute;inset:-11px}/* R3 V6: the i gets a 44 px touch area */
 .dcov{--rg:#7be0b0;margin-bottom:16px}
 @media(min-width:700px){.dcov{min-height:min(78vh,700px)}.dcv-main{padding:48px 44px 16px;max-width:880px}.dcv-prog{padding:0 28px 26px;max-width:560px}}
 /* experiment, cluster 3: the Daily's interior */
@@ -3358,7 +3358,7 @@ html.rmo .tbi,html.lowp .tbi{transition:none}
 .dcv-mast{font-size:clamp(30px,8.6vw,50px);text-shadow:0 2px 18px rgba(0,0,0,.55)}
 .dcv-main{padding:40px calc(var(--gp) + 12px) 12px}
 .dcv-prog{padding:0 calc(var(--gp) + 10px) 26px}
-.dcov .dcv-why{top:22px;right:calc(var(--gp) + 12px)}.dcov .dcv-rdy{top:22px;right:calc(var(--gp) + 48px)}
+.dcov .dcv-why{top:22px;right:calc(var(--gp) + 12px)}.dcov .dcv-rdy{top:22px;left:calc(var(--gp) + 12px)}
 @media(min-width:700px){.dcov{min-height:min(82svh,740px)}.dcv-main{padding:36px calc(var(--gp) + 22px) 14px}.dcv-prog{padding:0 calc(var(--gp) + 22px) 24px}}
 @media(min-width:900px){.dcov{width:100%;max-width:720px;margin-inline:auto}}/* tablets: the cover sits like a magazine page on a desk, not edge to edge */
 /* Instrument Serif (SIL Open Font License), latin subset, embedded so the app makes no font request */
@@ -19081,7 +19081,7 @@ dayCoverHtml.ran=0;function dayCoverHtml(lead,pool){covSeen();/* David 2026-10-3
   +`<header class="dcv-top">${sznHtml(1)}<span class="dcv-mast">CyPress</span>${(()=>{/* idea book N1: Newsprint nameplate ears, facts about this paper (shown by CSS in Newsprint only) */const ed=dayEdition(pool),m=ed.reduce((t,a)=>t+(readMin(a)||0),0),o=ed.filter(a=>acGet(a.link)).length;return `<span class="dcv-ear dcv-earl">${ed.length} ${ed.length===1?'story':'stories'}${m?'<br>'+m+(m===1?' minute':' minutes'):''}</span><span class="dcv-ear dcv-earr">${o?o+' ready offline<br>':''}No. ${issue}</span>`})()}<span class="dcv-motto">The Daily</span><span class="dcv-ed">${esc(edition(d))}<span class="dcv-eds"> · </span><span style="white-space:nowrap">${esc(d.toLocaleDateString([],{month:'long',day:'numeric'}))}</span></span></header>`
   +(lead.img&&tr!=='photo'?`<div class="dcv-band" aria-hidden="true"><img src="${esc(lead.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="if(this.naturalWidth<240||this.naturalHeight<160)this.parentNode.remove()" onerror="this.parentNode.remove()"></div>`:'')
   +`<div class="dcv-main"><a class="cvlead dcv-lead${lead.title.length>72?' long':''}" href="${esc(lead.link)}" data-i="0"><small>${esc(fof(lead).title)}</small>${(()=>{/* the headline rises in word by word, the first time the Daily is opened each day */const d=new Date().toDateString(),now=Date.now();if(S.wrd!==d){S.wrd=d;saveSoon();dayCoverHtml.wt=now}const el=(now-(dayCoverHtml.wt||0))/1e3;if(el>2.5)return `<h2>${esc(lead.title)}</h2>`;return `<h2 class="wrv">${lead.title.split(/\s+/).map((w,i)=>`<span><b style="--d:${(i*.09-el).toFixed(2)}s">${esc(w)}</b></span>`).join(' ')}</h2>`})()}</a>${(()=>{let q=null;try{q=nrQuoteText(lead)}catch(e){}const t=q&&q.q&&q.q.length>=40?q.q.replace(/[\s,;:–—-]+$/,'')+(/[.!?…]$/.test(q.q)?'':'…'):'';const dk=t?'':(()=>{try{return ledeOf(lead)||dekOf(lead,190)}catch(e){return ''}})();return t?`<blockquote class="dcv-q"><span aria-hidden="true">“</span>${esc(t)}<cite>${esc(fof(lead).title)}</cite></blockquote>`:dk?`<p class="dcv-q dcv-qd">${esc(dk)}</p>`:''})()}${note?`<p class="dcv-note">${esc(note)}</p>`:''}${li?`<div class="dcv-lines">${li}</div>`:''}</div>`
-  +`<div class="dcv-prog"><!--DGP--></div><span class="dcv-rdy" hidden>Ready offline</span>${WHY[lead.link]?'<button type="button" class="why cvwhy dcv-why" data-why="0" title="Why am I seeing this?" aria-label="Why am I seeing this?">i</button>':''}</div>`;
+  +`<div class="dcv-prog"><!--DGP--></div><button type="button" class="dcv-rdy" hidden title="Ready offline" aria-label="Ready offline" onclick="event.stopPropagation();toast(\'Ready offline: every story and picture of this issue is on your phone.\')"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${WHY[lead.link]?'<button type="button" class="why cvwhy dcv-why" data-why="0" title="Why am I seeing this?" aria-label="Why am I seeing this?">i</button>':''}</div>`;
 }
 function coverHtml(lead,pool){covSeen();
  const d=edDate(),issue=issueNo(d);
@@ -21530,10 +21530,12 @@ async function preloadNext(){
  const n=readerNext();if(!n||n.book||R.pre===n.link)return;R.pre=n.link;
  try{
   if(!(typeof pfMode==='function'&&pfMode()!=='off')||S.offline||isOn('dsave')||!online())return;
-  const L=R.ctx&&R.ctx.length?R.ctx:cur,i0=L.findIndex(x=>x.link===n.link),more=onWifi()&&!R.inBrief&&i0>=0?L.slice(i0+1).filter(x=>x&&x.link&&!x.book&&!S.read[x.link]&&x.feedId!=null).slice(0,2):[];
+  const L=R.ctx&&R.ctx.length?R.ctx:cur,i0=L.findIndex(x=>x.link===n.link),more=!R.inBrief&&i0>=0?L.slice(i0+1).filter(x=>x&&x.link&&!x.book&&!S.read[x.link]&&x.feedId!=null).slice(0,2):[];
   for(const x of [n,...more]){
    if(R.pre!==n.link)return;/* the reader moved on: the newer call takes over */
-   if(acHas(x.link)){if(x===n)try{aiAhead()}catch(e){}continue}
+   /* b6: a story already on the phone gets its pictures decoded ahead (the next one and the two after it), so turning to it shows them at once; fetching the two after the next one stays a Wi-Fi job */
+   if(acHas(x.link)){try{if(!(preloadNext.w=preloadNext.w||new Set()).has(x.link)){preloadNext.w.add(x.link);oiOf(x).slice(0,4).forEach(u=>{const im=new Image();im.referrerPolicy='no-referrer';im.decoding='async';im.src=u;WARM.push(im);if(WARM.length>60)WARM.shift();if(im.decode)im.decode().catch(()=>{})})}}catch(e){}if(x===n)try{aiAhead()}catch(e){}continue}
+   if(x!==n&&!onWifi())continue;
    if(x!==n)await new Promise(r=>setTimeout(r,1500));
    const r=await getFull(x.link,true);
    if(r&&!r.pw&&!acHas(x.link)){const d=document.createElement('div');d.append(dropTitle(r,x.title));if(d.textContent.length>=600){acPut(x.link,d.innerHTML);markReady(x.link);warmImgs(d,x);rtSet(x.link,d);if(x===n)try{aiAhead()}catch(e){}}}
