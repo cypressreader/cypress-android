@@ -398,3 +398,6 @@ the last-resort pass (fixed in 1.443) and not the gallery fix (the magazine's
 story pages are built from `p,h2,h3` only). Look at the `WE.awayT` watchdog
 calling `weRdClose()` with no `fromPop`, which drops a layer. Instrument, do not
 retune. Gates can be run on a branch for free with `[apk]` in the commit message.
+
+## BEFORE GOING PUBLIC - reminders David asked for (raise these when he says the app is going public / to the Play Store)
+- **Share page for people not on Android (David, 4 Dec 2026: 'Remind me to do that when we go public with the app').** `docs/s.html` shows everyone the 'Get CyPress Reader for Android' button and the 'How to install' steps; on an iPhone or a computer the button downloads a cypress.apk they cannot open. `isAndroid` is already computed in the page and never used. Fix: when not on Android, replace the button and install steps with a plain line ('CyPress Reader is an Android app'); the story card and 'Read the full story' stay. When the app is on the Play Store the button should point at the store listing instead of `/get`. The link service (`docs/worker/share-worker.js`) is deployed by hand from the Cloudflare dashboard.
