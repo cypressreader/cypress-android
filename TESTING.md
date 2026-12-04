@@ -2951,3 +2951,12 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - [ ] Fold inner screen, History, tiles: an even wall of picture cards (two across with the side bar pinned), day headings across the full width, no tile stretched full width.
 - [ ] Phone, History, tiles: one picture card per row; list view unchanged from 1.455.
 - [ ] The switch in the History header flips between the two and the choice carries to other pages as before.
+
+## 2026-12-04 - player bar, magazine covers, Magazines row (preview only, not in a release)
+- [ ] Player bar while a story is read aloud: the picture is clear (no dark overlay), small bars move beside the site name, a ring round the picture fills as it plays and glows softly; paused = bars flat, ring still.
+- [ ] Same for a podcast episode in the player bar.
+- [ ] Player ring on the Fold cover screen (thumb is 40px there) and inner screen; ring not clipped at the bar's left edge.
+- [ ] Magazine, last page: 'Earlier issues' shows small covers with dates; a cover whose picture fails to load shows the number on green.
+- [ ] Open an earlier issue: strip at the top of every page 'No. N - date' + 'Latest issue'; the button returns to the newest issue's cover. Check the strip under the status bar (no doubled gap, nothing hidden).
+- [ ] In an earlier issue, last page: row is 'Other issues' with the newest first, ringed, marked Latest.
+- [ ] Books page: Magazines row above the books (and above 'Your bookshelf is empty'); row slides sideways; tapping a cover opens that issue; tapping Latest opens the newest.
