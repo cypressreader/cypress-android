@@ -2997,3 +2997,10 @@ Implemented, checked in a desktop browser with stand-in sites; unverified on a r
 - A story from a site that blocks downloads or sits behind a subscriber wall should not be in The Daily at all (it stays in All Stories). Check that the issue is not thinned out wrongly: on a bad connection (hotel sign-in page) nothing should be dropped.
 - Settings, Offline: the 'Today's issue' line should give the number of stories and pictures and the size in MB. Note the real size here.
 - While reading an issue story, turn to the next one: its pictures should already be showing, not fading in.
+
+## The player (branch only, 4 Dec)
+Implemented, checked in a desktop browser; unverified on a real phone.
+- Start a listen, tap the small player: the full player should fill the screen, colored from the story's photo, and the small picture should travel up to its place as the sheet rises. Check it is smooth on the Fold's cover screen.
+- Drag the picture or the 'Now playing' line down: the player should follow the finger and close.
+- On the small player: swipe left for the next story and right for the previous one (only when the listen has several stories); swipe down to stop and put it away. A plain tap should still open the full player.
+- Lock screen and notification shade while listening: note what shows (photo, headline, site, play / pause / skip) so we know what is missing.
