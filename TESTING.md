@@ -2961,3 +2961,8 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - [ ] In an earlier issue, last page: row is 'Other issues' with the newest first, ringed, marked Latest.
 - [ ] Books page: Magazines row above the books (and above 'Your bookshelf is empty'); row slides sideways; tapping a cover opens that issue; tapping Latest opens the newest.
 - [ ] Player bar: jump-forward button (mirror of Back, same number of seconds; 30 for a podcast) on the Fold inner screen; on the cover screen Back and Forward both show when one story or an episode is playing, and give way to Previous / Next when several stories are queued.
+
+## 2026-12-04 - first-screen clean-up (branch preview only, not released)
+- [ ] Daily, fresh install: the "four views" tip is a card under the cover, not over the Play Daily button; Dismiss removes it and it does not come back.
+- [ ] All Stories on the phone / Fold cover screen: one slim line (date, count, Sections), "All Stories" shows in the top bar from the start; opened Fold still has the big heading.
+- [ ] A site's page: stories first, "Readers of this also follow" after the sixth story; with fewer than six stories it sits after the last one.
