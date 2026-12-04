@@ -2977,3 +2977,11 @@ headline lying across it. Both the grid track and the row itself now have a cont
 - [ ] Under the Daily cover, "10-minute version" opens Brief; Listen and Start reading work; tapping Today returns.
 - [ ] All Stories > Top stories shows the moving Latest strip and the overnight numbers; tapping a strip headline opens that story.
 - [ ] A phone that was last left on Headlines (before updating) opens on Top stories, not a blank page. The Settings link and any home-screen shortcut to Headlines land there too.
+
+## Layout button and tip text (branch preview only, 4 Dec)
+Implemented, checked in a desktop browser at phone and Fold sizes; unverified on a real phone.
+- Scroll well down All Stories (For you and Top stories), a site, Saved and History. Tap the Cards / Columns / List button (behind the three dots on a phone). The story you were looking at should stay in roughly the same spot each time, not jump elsewhere or to the top.
+- Tap it several times quickly: the look should step Cards, Columns, List in order on All Stories and sites, Cards and List on Saved and History, and the icon should always match the look you are in.
+- The button should NOT appear on This week, the 10-minute version, Stats, Books, or an empty page.
+- Fresh install: the tip under the Daily cover should talk about two pages (Today, This week) and the 10-minute version, not four views.
+- Phone font size at its largest on a small phone: the top bar should read 'All Stories' in full in the Cypress and Velvet themes.
