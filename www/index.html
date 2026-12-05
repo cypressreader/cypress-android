@@ -15621,8 +15621,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.05b';const APP_LABEL='1.458';
-const CHANGES=["Scrolling is smoother, most of all in The Daily on a folding phone.","The app opens faster and shows the first story sooner.","Opening and closing a story, and picking a folder in the menu, respond quicker.","Big pictures on cards still drift gently as you scroll; the slow endless zoom is gone.","A picture that is still loading shows a plain color until it arrives.","Fixed: a sideways drag past the last page could leave the page shifted and faded.","Fixed: the top and bottom bars could stay half hidden after jumping to the top.","Fixed: the screen behind Settings could fail to dim the second time it opened."];
+const APP_VERSION='2026.12.05c';const APP_LABEL='1.459';
+const CHANGES=["Smoother scrolling on The Daily: the cover no longer makes the page hitch as it comes into view.","Pictures on story cards drift gently as you scroll again, in The Daily, All Stories and on each site's page."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
