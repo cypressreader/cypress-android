@@ -44,7 +44,7 @@ for(const [n,w,h] of [['fold',884,1000],['phone',380,820]]){
  ck(n+' tts boiler filtered',await E(()=>{const b=document.querySelector('.cols .body');const old=b.innerHTML;b.insertAdjacentHTML('beforeend','<p>Sign up for our newsletter</p>');ttsCollect();const has=TTS.words.some(w=>/newsletter/i.test(w.t));b.innerHTML=old;return !has}));
  ck(n+' tts skip para',await E(()=>{ttsCollect();const a=TTS.words.length;return a>0&&typeof ttsSkipPara==='function'}));
  // digest colophon
- ck(n+' colophon',await E(()=>{closeRd();S.sel='digest';S.dgk='morning';render();return !!document.querySelector('.dg .colo')}));
+ ck(n+' colophon',await E(()=>{closeRd();S.sel='digest';S.dgk='week';render();return !!document.querySelector('.dg .colo')}));
  ck(n+' no page errors',errs.length===0);if(errs.length)console.log(errs);
  await ctx.close()}
 console.log('bad',bad);await b.close()})()
