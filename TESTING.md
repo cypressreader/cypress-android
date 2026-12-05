@@ -3025,3 +3025,4 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Press and hold a story: the menu now shows the story's picture at the top.
 - "The Morning/Evening Edition is ready" notice: should now carry the cover photo (large when expanded). NOT compiled or run anywhere but the build; with Data Saver on it should stay text only.
 - Not built, need the phone/Fold in hand: peek-behind on the back gesture (e8), drawing behind the system bars (f2), widgets redrawing live (f4).
+- LIST REDESIGN TRIAL (c3, in the preview only; David is judging it on the phone): All Stories in List view, and any one site's stories. No boxes, a thin line between stories, a number down the left, site name in small capitals above the headline, magazine headline type, square pictures, a thick rule on group headings. Check Halcyon day/night, another theme, large text. Cards and Columns views should look as before.
