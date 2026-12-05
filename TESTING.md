@@ -3061,3 +3061,4 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 ## Polish picks, round D so far (5 Dec 2026)
 - The Well with four pictures on an upright tablet / open Fold: an even two-by-two grid, no short-and-tall mix.
 - Two-page story openings on the Fold still look the same (the styles of the never-shown whole-screen cover were deleted; nothing visible should change).
+- Initials in story text (NASA, FBI): full-size capitals with a little space between the letters, no small capitals (David's pick, 5 Dec).
