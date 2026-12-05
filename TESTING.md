@@ -3057,3 +3057,7 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Opening a story: the photo's place holds its color, then the photo fades in. No jump of the headline or text.
 - Slow story: when the full text arrives it eases in; in a scrolled story the paragraph being read stays put.
 - NOT built: the sideways swipe to the next story on the last page still slides after the swipe (it does not follow the finger yet).
+
+## Polish picks, round D so far (5 Dec 2026)
+- The Well with four pictures on an upright tablet / open Fold: an even two-by-two grid, no short-and-tall mix.
+- Two-page story openings on the Fold still look the same (the styles of the never-shown whole-screen cover were deleted; nothing visible should change).
