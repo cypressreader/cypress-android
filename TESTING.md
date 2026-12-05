@@ -3071,3 +3071,15 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 ## Daily scroll stutter (5 Dec, after 1.457)
 - [ ] Fold inner screen, Daily, Today: fling down and back up - no stutter. (The picture drift on cards is removed; it re-laid-out every card picture on every scroll frame.)
 - [ ] Same on the cover screen and with larger text.
+
+## Smoothness sweep (5 Dec, after 1.457) - needs the phone
+- [ ] Daily and All Stories on the Fold inner screen and the cover screen: fling down and up, no stutter. Big card pictures still drift a little inside their frames and never show an edge.
+- [ ] Pictures still loading show a flat color tile (no blur), then the picture.
+- [ ] Side menu: pick a folder or a site - the menu closes at once, then the list appears.
+- [ ] Sideways drag past the last page of a story, then slide the finger down: the page returns to its place, not shifted or faded.
+- [ ] Pull up for the next story, then let a system gesture take over (swipe from the edge): the page settles back.
+- [ ] Open Settings, close, open again: the screen behind still dims.
+- [ ] Change a setting, save a story, mark read, then swipe the app away at once and reopen: the change is kept (saving now waits a quarter second and flushes when the app is hidden).
+- [ ] Launch with stored stories: no freeze about a second in; fresh stories appear from about three seconds.
+- [ ] Home screen widget still updates after leaving the app.
+- [ ] Long feature story in scroll mode: the small header under the bar appears after scrolling and the scroll is smooth.
