@@ -3030,3 +3030,5 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Lists: David said keep the look (5 Dec). The stray square on picture-less stories is gone.
 - Columns view (5 Dec, David picked it from the before/after page): shorter title block with one rule, section names as small capitals, square pictures, summaries stop at two lines, and on tablet/Fold the first story is a wide lead (picture left, big headline right). On the phone the lead is just a larger headline. Developing chips: "Jensen" + "Huang" + "Huang's" should now be one "Jensen Huang" chip; tap it and check the results make sense.
 - Reading-time labels now use your own measured pace once the app has learned it (was a fixed average).
+- Search inside one site (5 Dec): open a site from the side menu, tap search: the first choice is "In (site name)" and is selected; "All" searches everywhere. Starting a search from All Stories shows no such choice.
+- Up Next heading in the full player shows the count and total reading time ("3 stories · 6 min").
