@@ -3088,3 +3088,8 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - David's recording on 1.458 (Fold inner screen): frames dropped in the last ~200 ms of a fling back up, exactly as the cover came into view (frame gaps of 25-49 ms where 8 ms is normal).
 - Cause found in the test browser: the cover picture had a layer of its own, so its color treatment and the two blend sheets over it were six full-size layers re-mixed every frame. Now it is painted once into the page (0 extra layers). Looks identical in a before/after picture.
 - CHECK ON THE FOLD: fling the Daily down and back up to the cover several times - no hitch as the cover arrives; cover picture, gold frame and name-plate look the same as before; no ghost/duplicate text on the cover.
+
+## Picture movement on every card (5 Dec, after 1.458) - needs the phone
+- Every card picture now sits in its own window and slides a little inside it as the card crosses the screen (all card kinds except the list, Columns view and the Daily's small queue cards). Off with reduced motion / low power.
+- CHECK ON THE FOLD AND A PHONE: (1) scroll the Daily and All Stories slowly and with flings - pictures drift, scroll stays smooth, no hitch when many picture cards are on screen; (2) pictures keep their rounded corners and never spill over the headline; (3) a picture that fails to load still drops the card to its no-picture look; (4) opening a story from a card: the picture-to-story transition still lines up (the picture is 16% larger than its window now); (5) night, text 115%, tablet width: card pictures are the same size and place as before.
+- If it hitches: say which cards were on screen (headline on the picture, or picture above the headline).
