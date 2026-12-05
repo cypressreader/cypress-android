@@ -3014,3 +3014,14 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Buttons: every button should dim slightly the instant it is touched (cards and chips already pressed in).
 - Start the app cold with an issue on the phone: the cover should appear WITH its photo, no slow fade-in. Note what you actually see first.
 - Not built: Android's peek-behind back gesture inside the app. It needs changes in the Android part of the app and the Fold to test on.
+
+## One feel + extras (branch only, 4 Dec, rounds 4 and 5) — implemented, unverified on the phone
+- Opening a story from a card, a World Edition story, or the Daily cover: the picture should travel from where it was into the story. Closing: it should travel back to the card (or the cover).
+- In a story on the phone: the top bar fades away from page 2 on (and when scrolling down in scroll mode); a tap in the middle brings it back. Save is now under More on phones.
+- The end of every story shows the small CyPress mark.
+- Small buttons ("Mark read", "Go", section buttons) are all the same height and pill shape.
+- Halcyon day and night: the title in the top bar uses the magazine's headline type.
+- Bottom bar floats clear of the screen edges as one rounded piece. Start Play Daily or a podcast: the player should dock just above it in the same shape; scroll down and both slide away together, the player resting at the bottom. Check at the largest text size: labels wrap to two lines rather than cut off. Check with gesture navigation AND three-button navigation that nothing sits under the system bar.
+- Press and hold a story: the menu now shows the story's picture at the top.
+- "The Morning/Evening Edition is ready" notice: should now carry the cover photo (large when expanded). NOT compiled or run anywhere but the build; with Data Saver on it should stay text only.
+- Not built, need the phone/Fold in hand: peek-behind on the back gesture (e8), drawing behind the system bars (f2), widgets redrawing live (f4).

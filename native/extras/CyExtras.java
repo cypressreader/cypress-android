@@ -438,6 +438,11 @@ public final class CyExtras {
      * shows on the lock screen; otherwise the lock screen only gets a plain "your edition is ready" version.
      */
     static boolean postEdition(Context c, String channel, int id, String title, String headline, String big, String openUrl, boolean showOnLock) {
+        return postEdition(c, channel, id, title, headline, big, openUrl, showOnLock, null);
+    }
+
+    /** The same notice with the cover photograph: shown small when collapsed and as the big picture when pulled open (4 Dec 2026, f3). */
+    static boolean postEdition(Context c, String channel, int id, String title, String headline, String big, String openUrl, boolean showOnLock, android.graphics.Bitmap pic) {
         try {
             if (!notificationsEnabled(c)) return false;
             ensureChannels(c);
@@ -457,6 +462,11 @@ public final class CyExtras {
                 .setCategory(NotificationCompat.CATEGORY_RECOMMENDATION)
                 .setVisibility(showOnLock ? NotificationCompat.VISIBILITY_PUBLIC : NotificationCompat.VISIBILITY_PRIVATE)
                 .setContentIntent(openIntent(c, openUrl, id));
+            if (pic != null) {
+                b.setLargeIcon(pic);
+                b.setStyle(new NotificationCompat.BigPictureStyle().bigPicture(pic).bigLargeIcon((android.graphics.Bitmap) null)
+                    .setBigContentTitle(title).setSummaryText(headline));
+            }
             if (!showOnLock) b.setPublicVersion(pub.build());
             NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null) return false;

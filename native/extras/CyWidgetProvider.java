@@ -185,6 +185,15 @@ public class CyWidgetProvider extends AppWidgetProvider {
         return any;
     }
 
+    /** A picture for a notification: downloaded and scaled down (1000 px at most); null when it cannot be had. Never call on the main thread. */
+    static Bitmap picture(String url) {
+        try {
+            return url == null || url.length() == 0 ? null : download(url);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     private static Bitmap download(String url) throws Exception {
         if (!(url.startsWith("http://") || url.startsWith("https://"))) return null;
         HttpURLConnection con = (HttpURLConnection) new URL(url).openConnection();

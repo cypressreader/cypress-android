@@ -308,7 +308,7 @@ html.hli::highlight(mark-r),html:not(.hli) ::highlight(mark-r){background-color:
 .smu{margin:0 0 14px;padding:4px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--pn)}.smu .smh{margin:8px 0 2px;font:600 13px var(--sans);color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
 #lrn ul{list-style:none;margin:0 0 12px;padding:0}#lrn li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--ln)}#lrn h3{margin:14px 0 4px;font-size:15px}
 #qa .qap{margin:2px 12px 6px;font:14px/1.45 var(--serif);color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:276px}
-#qa small{display:block;padding:6px 12px 2px;color:var(--mut);font:600 12px var(--sans);max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qa .qai{display:block;width:100%;height:120px;object-fit:cover;border-radius:11px;margin-bottom:4px}#qa small{display:block;padding:6px 12px 2px;color:var(--mut);font:600 12px var(--sans);max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fset,#foset{width:min(520px,94vw)}#fset .sct{font:600 12px var(--sans);letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin:18px 6px 8px}#fset .sgw:first-of-type .sct{margin-top:6px}#fset .sgw>.sbox{margin:0}#fset .smore{margin:18px 0 0}#fset .smore>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:var(--bg);border-radius:16px;font:600 15px var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}#fset .smore>summary::-webkit-details-marker{display:none}#fset .smore>summary::after{content:"+";font:300 24px/1 var(--sans);color:var(--mut)}#fset .smore[open]>summary{margin-bottom:0}#fset .smore[open]>summary::after{content:"\2212";color:var(--a1)}#fset .smore .sgw:first-of-type .sct{margin-top:14px}#fset .sbox .line:last-child{border-bottom:0}/* keep each name and its choice on one line, like the main Settings pages do on wide screens, so there is no empty gap under the label */#fset .sbox .line:has(>select){flex-wrap:nowrap}#fset .sbox .line:has(>select) .lb{flex:1 1 auto;min-width:0}#fset .sbox .line:has(>select)>select{flex:none;width:auto;max-width:48%;min-width:0}#fset .fsr{flex-wrap:wrap}#fset .fsr .lb{flex:1 1 100%}#fset .fsr input,#fset .line.fsr input{max-width:100%;width:100%;flex:1 1 100%}#foset .line input{max-width:56%}
 #side-list .fr,#side-list .fh{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #fset .line select,#fset .line input{max-width:56%}
@@ -1295,6 +1295,8 @@ body.narrow>aside{z-index:27}
 #tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font:600 11px var(--sans);color:var(--mut);min-height:52px}
 #tabs button svg{width:22px;height:22px}#tabs button.on{color:var(--logo)}
 #tabs{transition:transform var(--dur-2) ease}body.tabtuck #tabs:not(:has(:focus-visible)){transform:translateY(100%)}@media(prefers-reduced-motion:reduce){#tabs{transition:none}}
+/* f1 (David: float): on phones the bottom bar floats clear of the edges as one rounded piece, and the player docks just above it in the same shape */
+body.narrow #tabs{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));padding:6px 2px;border:1px solid var(--ln);border-radius:22px;box-shadow:0 8px 26px rgba(0,0,0,.2)}body.narrow.tabtuck #tabs:not(:has(:focus-visible)){transform:translateY(calc(100% + 12px + env(safe-area-inset-bottom)))}body.narrow main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}body.narrow #toast{bottom:calc(86px + env(safe-area-inset-bottom))}body.narrow #tabs button{min-width:0}body.narrow #tabs button span{max-width:100%;text-align:center;line-height:1.12;white-space:normal;overflow:visible}body.narrow #tabs button.wn span::after{position:absolute;margin:0;top:7px;left:calc(50% + 11px)}#tmini.flt{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));border-radius:18px;padding-bottom:8px;box-shadow:0 8px 26px rgba(0,0,0,.24)}body.narrow.hasdock main{padding-bottom:calc(var(--dockh,64px) + var(--tabh,0px) + 40px + env(safe-area-inset-bottom))}
 /* 2026-11-23: a bar that was just tapped kept the focus and so never hid (tap a bottom tab: only the top hid; tap the menu: only the bottom hid). Only keyboard focus or typing holds a bar now */
 /* R6/F13: on phones (and phones on their side) the title bar tucks away with the bottom tabs on scroll down and comes back on scroll up; the docked Daily tabs move up into its place (tabtuck is never set near the top, while typing, or with reduced motion) */
 @media(max-width:699px),(max-height:500px) and (orientation:landscape){body .top{transition:transform var(--dur-2) ease}body.tabtuck .top:not(:has(:focus-visible)){transform:translateY(-100%)}body.tabtuck:not(:has(>main>.top :focus-visible)) .bmseg.dtabs{top:0}}
@@ -3617,7 +3619,9 @@ html.rdx .body p.dropcap .dcap{font-family:var(--disp);font-weight:400;font-synt
 html.rdx .pullq{font-family:var(--disp);font-weight:400;font-style:italic;font-size:1.7em;line-height:1.1;font-synthesis:none;border-left-width:3px}
 .rfoot{display:block;break-inside:avoid;margin:2.2em 0 .5em;padding-top:1.4em;border-top:1px solid var(--ln);text-align:center;font-family:var(--sans)}
 
-.rf-end{margin:0 0 6px;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}.rf-src{margin:0 0 20px;font:italic 400 14px var(--disp,Georgia);color:var(--mut)}
+.rf-end{margin:0 0 6px;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+/* c4 (4 Dec): every story ends with the same small mark the magazine's stories end with, then 'End of the story', then the next story */
+.rf-end::before{content:'';display:block;width:12px;height:12px;margin:0 auto 9px;background:var(--logo,var(--ink));-webkit-mask:var(--mkv) center/contain no-repeat;mask:var(--mkv) center/contain no-repeat}.rf-src{margin:0 0 20px;font:italic 400 14px var(--disp,Georgia);color:var(--mut)}
 .rf-next,.rf-rel button{display:block;width:100%;text-align:left;border:0;background:none;cursor:pointer;color:var(--ink)}
 .rf-next{padding:16px 18px;border:1px solid var(--ln);border-radius:14px;background:var(--pn)}
 .rf-next small,.rf-rel p{display:block;margin:0 0 6px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
@@ -5004,6 +5008,14 @@ html.lowp #tdr .tdaur{animation:none}
 @media(hover:none){:where(button,[role="tab"],[role="button"],summary):where(:not(.card,.dcov,.cover,:disabled)):active{opacity:.78}}
 /* e5: one way of moving - three speeds (--dur-1 quick, --dur-2 normal, --dur-3 slow) and one curve (--ease-out). New motion uses these and nothing else;
    the few longer times left in this file are slow fades of pictures and backgrounds, tuned on the phone. All of it stops under html.rmo / html.lowp. */
+/* c2: on a phone the story bar is Back, the site, Listen, Text and More; Save is the first line of More (and a double tap on the page) */
+body.narrow #rd .bar #st[data-lbl="Save"]{display:none}
+/* c5 (4 Dec): two button styles everywhere - the main one filled (.go, Play), the quiet one outlined (.tx2 and its cousins) - and one height for both.
+   They were already the same pill and the same type; what differed was the height (32, 34 or 36). The small 'version' chips inside a Daily card stay small. */
+.tx2:not(.dexp),.wsecb,button.go,.cvbtn{min-height:36px;border-radius:999px}
+/* c6 (4 Dec): one top bar. The main pages already share one bar (72 px, menu in the same place, the same title size). In the Cypress theme the
+   title now uses the name-plate's own face, so the bar and the cover read as one publication; every other theme keeps its own headline face. */
+html:is([data-theme=halcyon],[data-theme=halcyond]) .top h1{font-family:Newsreader,Georgia,serif;letter-spacing:-.015em}
 #tmini{touch-action:pan-y}#tmini.sw{transition:transform var(--dur-1) var(--ease-out),opacity var(--dur-1)}
 /* R3 M6: a phone on its side: no room for the artwork, so Speed / Sleep / Skip stay in view */@media(max-height:420px) and (orientation:landscape){#tdr .tdart{display:none}}
 @media(max-height:500px) and (orientation:landscape){#tdr .tdart{width:min(24vh,96px)}#tdr .tdcv{margin:4px 0 6px}}/* Car mode: full screen, just the headline, the time and big Previous / Play / Next buttons */
@@ -7692,7 +7704,7 @@ function openTx(c,a){
  /* the tapped picture grows into the story's lead photo (View Transitions), only when the browser has it, motion is welcome, the phone is not saving power,
     the picture is loaded and on screen, and the page is small (the page snapshot costs 230-550 ms with hundreds of cards, see the 1.111 return-to-feed notes).
     Closing is untouched: no transition there (rdFreeze / calm return). Otherwise the reader opens with its short fade, as before. */
- const im=c.querySelector(':scope>img,:scope>.cimg,img'),root=document.documentElement,
+ const im=c.querySelector(':scope>img,:scope>.cimg,img')||/* c1: the cover's lead story takes the cover photograph with it */(c.matches('.dcv-lead')&&c.closest('.dcov')?c.closest('.dcov').querySelector('.dcv-art>img.ok'):null),root=document.documentElement,
   ok=!!(im&&document.startViewTransition&&!reduced()&&!root.classList.contains('lowp')&&im.complete&&im.naturalWidth>40&&(()=>{const r=im.getBoundingClientRect();return r.width>60&&r.bottom>0&&r.top<innerHeight})()&&document.querySelectorAll('#grid .card').length<=40);
  /* idea book 1: on a long feed the page snapshot is too dear, so a copy of the picture flies from the card to the story's lead photo instead (one fixed element, nothing else is touched) */
  if(!ok&&im&&im.tagName==='IMG'&&!reduced()&&!root.classList.contains('lowp')&&im.complete&&im.naturalWidth>40){const r0=im.getBoundingClientRect();if(r0.width>60&&r0.bottom>0&&r0.top<innerHeight){
@@ -8905,7 +8917,7 @@ function genreApply(){
  }else if(k==='week'&&g.querySelector('.dg.wk'))g.classList.add('gen-sun');
 }
 {const _r5=render;render=function(){_r5.apply(this,arguments);try{genreApply()}catch(e){}}}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wi]');if(!b)return;e.preventDefault();const a=cur[+b.dataset.wi];if(a)openReader(a)},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wi]');if(!b)return;e.preventDefault();const a=cur[+b.dataset.wi];if(a)openTx(b,a)},true);
 /* cluster H: on tablets the Today edition becomes a two-pane spread: the cover stays put on the left while the story flow scrolls on the right. Phones are untouched. */
 function d2Apply(){const g=$('#grid');if(!g)return;
  const want=false; /* the cover leads the page at every width; the two-pane spread is retired */
@@ -10015,6 +10027,7 @@ function rdxEdge(){
 }
 function show(){
  const c=$('.cols');if(!c)return;setProg();
+ /* c2 (4 Dec): a quieter story page - past the first page the bar's buttons fade (the faded bar's own handle and a tap in the middle bring them back); page 1 always shows them */try{if(!isVert()&&curA&&!R.web)$('#rd').classList.toggle('fauto',R.pg>=1&&!!R.ready)}catch(e){}
  if(!isVert())c.style.transform=`translateX(${-R.pg*R.step}px)`;
  if(ccv()){if(R.pg===0)R.cpk=false;else if(R.pg>1)R.cpk=true;c.classList.toggle('cslid',R.pg>=1);c.classList.toggle('cpk',!!R.cpk)}else if(c.classList.contains('cslid')||c.classList.contains('cpk'))c.classList.remove('cslid','cpk');
  if(RP&&!R.T&&RP.T.key!==prepKey())prepSoon();
@@ -11668,7 +11681,7 @@ function tmRing(e,f){const r=e.querySelector('.tmrp');if(r)r.style.strokeDasharr
 function tminiSync(){
  if(epOn()){
   const e=tmini(),a=findStory(EPL)||{},d=EPA.duration,tb=$('#tabs'),tbh=(tb&&getComputedStyle(tb).display!=='none'&&tb.offsetHeight)||0,r=document.documentElement.style;
-  document.body.classList.add('hasdock');e.hidden=false;e.style.bottom=tbh+'px';r.setProperty('--dockh',e.offsetHeight+'px');r.setProperty('--tabh',tbh+'px');
+  document.body.classList.add('hasdock');e.hidden=false;const fb=tbh?tbh+(parseFloat(getComputedStyle(tb).bottom)||0)+8:0;e.classList.toggle('flt',!!tbh);e.style.bottom=fb+'px';r.setProperty('--dockh',e.offsetHeight+'px');r.setProperty('--tabh',(tbh?tbh+8:0)+'px');
   const er=EPS==='err';e.querySelector('.tmt').textContent=er?'Can’t play this episode':a.title||'Episode';e.querySelector('.tmp').textContent=er?'Tap play to try again':EPS==='load'&&!EPA.paused?'Loading…':a.feedId?fof(a).title:'';
   {const th=e.querySelector('.tmth'),u=npArt(a),k=EPL+'|'+u;if(th.dataset.k!==k){th.dataset.k=k;th.innerHTML=digThumb(a)}npTint(u);tmEq(th,!EPA.paused&&EPS!=='err'&&EPS!=='load')}
   const b=e.querySelector('.tmb');b.innerHTML=dkI(EPA.paused||er?DK_PLAY:DK_PAUSE,24);b.setAttribute('aria-label',er?'Try again':EPA.paused?'Play':'Pause');
@@ -11683,8 +11696,8 @@ function tminiSync(){
  document.body.classList.toggle('hasdock',show);if(!show){const r=document.documentElement.style;r.setProperty('--dockh','0px');r.setProperty('--tabh','0px')}
  let e=$('#tmini');if(!show&&!e)return;e=tmini();e.hidden=!show;
  if(!show){const d=$('#tdr');if(d&&d.open)d.close();return}
- const tb=$('#tabs'),tbh=(tb&&getComputedStyle(tb).display!=='none'&&tb.offsetHeight)||0;e.style.bottom=tbh+'px';
- {const r=document.documentElement.style;r.setProperty('--dockh',e.offsetHeight+'px');r.setProperty('--tabh',tbh+'px')}/* what the player takes up, so the page and the sidebar can leave room for it */
+ const tb=$('#tabs'),tbh=(tb&&getComputedStyle(tb).display!=='none'&&tb.offsetHeight)||0;e.classList.toggle('flt',!!tbh);e.style.bottom=(tbh?tbh+(parseFloat(getComputedStyle(tb).bottom)||0)+8:0)+'px';
+ {const r=document.documentElement.style;r.setProperty('--dockh',e.offsetHeight+'px');r.setProperty('--tabh',(tbh?tbh+8:0)+'px')}/* what the player takes up, so the page and the sidebar can leave room for it */
  const m=digModel(),c=m.chap[m.i],run=TTS.on&&!TTS.paused,multi=m.chap.length>1;
  const bk=!!(c&&c.a.book);e.querySelector('.tmt').textContent=c?(bk?bkCh(c.a.title):c.a.title):'Getting your Daily ready…';
  {const th=e.querySelector('.tmth'),u=npArt(c&&c.a),k=((c&&c.a.link)||'')+'|'+u;if(th.dataset.k!==k){th.dataset.k=k;th.innerHTML=digThumb(c&&c.a)}npTint(u);tmEq(th,run)}
@@ -11959,7 +11972,15 @@ let RDTRIG=null;
 /* while the story is open as a full-screen dialog, Tab must not escape to the side bar or the list behind it (side-by-side tablet view keeps both usable) */
 const rdInert=on=>{try{const rd=$('#rd');document.querySelectorAll('aside,main,#tabs,a.skip').forEach(e=>{if(e.contains(rd))return;e.inert=!!on&&!document.body.classList.contains('split')&&!rd.classList.contains('ghost')/* a Daily story read in the background is not on screen: the app stays usable */&&!(e.tagName==='ASIDE'&&document.body.classList.contains('sideshow'))})}catch(e){}};
 /* no cross-fade on close: it snapshots the whole page and stuttered while the feed was still repainting */
-let RDT=0;const closeRd=fromPop=>{if(RDT&&Date.now()-RDT<3000)ux('g','q');RDT=0;return closeRd0(fromPop)};
+/* c1 (4 Dec): closing plays the opening backward. When the story's lead photo is on screen as it closes and its card (or the cover) is on the page behind,
+   a copy of the photo travels back to it. One fixed element, the same as the opening on a long list; nothing happens with less motion, in the lighter look,
+   or when either end is out of sight. */
+function closeFly(){try{const root=document.documentElement;if(reduced()||root.classList.contains('lowp')||!curA||!$('#rd').classList.contains('on'))return null;const h=$('#sheet img.hero');if(!h||!h.complete||h.naturalWidth<40)return null;const r=h.getBoundingClientRect();if(r.width<60||r.bottom<60||r.top>innerHeight-60)return null;const l=curA.link,im0=curA.img,src=h.currentSrc||h.src;
+  return()=>{try{let t=null;for(const c of document.querySelectorAll('#grid .card[data-href]'))if(c.dataset.href===l){t=c.querySelector(':scope>img,:scope>.cimg,img');break}if(!t){const cv=document.querySelector('#grid .dcov .dcv-art>img.ok');if(cv&&cv.getAttribute('src')===im0)t=cv}
+   if(!t||!t.complete||!t.naturalWidth)return;const q=t.getBoundingClientRect();if(q.width<40||q.bottom<0||q.top>innerHeight)return;
+   const g=new Image();g.src=src;g.alt='';g.className='txg';g.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.append(g);t.style.visibility='hidden';
+   const an=g.animate([{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'},{left:q.left+'px',top:q.top+'px',width:q.width+'px',height:q.height+'px'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}),end=()=>{t.style.visibility='';g.remove()};an.onfinish=end;an.oncancel=end;setTimeout(end,700)}catch(e){}}}catch(e){return null}}
+let RDT=0;const closeRd=fromPop=>{if(RDT&&Date.now()-RDT<3000)ux('g','q');RDT=0;const fly=closeFly(),x=closeRd0(fromPop);if(fly)requestAnimationFrame(()=>requestAnimationFrame(fly));return x};
 const closeRd0=fromPop=>{prepDrop();try{raCancel()}catch(e){}try{if($('#rfind')&&!$('#rfind').hidden)closeFind()}catch(e){}try{closeHub()}catch(e){}if(AUTO.on)autoRd(false);/* R3 M2: a video playing on the story page goes on in the docked video bar, where it can be seen and closed */{const v=[...document.querySelectorAll('#rd .yt-live')].find(x=>!x.closest('.tl,.tl-leaf'));if(v){cytOff();v.classList.add('cyv');v.dataset.t=(curA&&curA.title)||'';v.dataset.c=curA?fof(curA).title||'':'';cyPB(v,v.dataset.ps||1);v.insertAdjacentHTML('beforeend','<button type="button" class="cyo" aria-label="Show the video larger" aria-pressed="false"></button><button type="button" class="cyn" aria-label="Make the video small again">\u25be</button><button type="button" class="cyx" aria-label="Close video">×</button>');const tb=$('#tabs');v.style.setProperty('--cyb',((tb&&getComputedStyle(tb).display!=='none'&&tb.offsetHeight)||0)+'px');cytOut(v)}}const was=curA,feedSel=/^(all|today|f:|s:|k:)/.test(S.sel||''),same=!!was&&RDSIG===rdSig(was)&&feedSel,soft=!same&&!!was&&feedSel&&rdBase(RDSIG)===rdBase(rdSig(was));$('#rd').classList.remove('focus');if(fromPop!==true){dropLayer('rdnav');dropLayer('reader')}else dropLayer('rdnav');const nv=$('#rdnav');if(nv){nv.classList.remove('on');nv.hidden=true}tok++;R.busy=false;/* read-aloud keeps going when you back out to the feed: the floating pill (#tmini) carries the controls */if(!(TTS.on&&('speechSynthesis' in window)))ttsStop();hlClear();$('#selbar').hidden=true;$('#rd').classList.remove('on','flex','vert');rdInert(false);try{/* a23 F4: if the list was redrawn while reading, focus the new card of the same story */let tg=RDTRIG&&RDTRIG.isConnected&&RDTRIG!==document.body?RDTRIG:null;const lk=was&&was.link,ref=()=>{const ae=document.activeElement;if(lk&&(!ae||ae===document.body)){const x=[...document.querySelectorAll('a.cl')].find(x=>x.getAttribute('href')===lk);if(x)x.focus({preventScroll:true})}};if(tg)tg.focus({preventScroll:true});else ref();setTimeout(ref,0);setTimeout(ref,500)}catch(e){};curA=null;try{tminiSync()}catch(e){}if(R.ttsPend){const p=R.ttsPend;R.ttsPend=null;if(!TTS.on&&TTS.art===p[0])setTimeout(()=>ttsEnd(p[1]),0)}applyFolderTheme();if(document.body.classList.contains('split'))splitEmpty();/* a theme change that waited while the story was open (renderSoon) gets its full redraw now */if((same||soft)&&!applyTheme.pend){try{side();dgProgUpdate();if(soft)patchProg(was)}catch(e){}}else render();applyTheme.pend=0;if(feedSel)rdAnchorRestore();/* A5: a brief ring marks the card you came back to */if(feedSel&&was)setTimeout(()=>{const c=[...document.querySelectorAll('#grid .card[data-href]')].find(x=>x.dataset.href===was.link);if(!c)return;const i=document.createElement('i');i.className='bk';i.setAttribute('aria-hidden','true');c.append(i);setTimeout(()=>i.remove(),950)},90)};
 /* going back to the feed: put the story that was at the top of the screen back at the same spot, even if the list moved while the story was open (pictures loading, a refresh) */
 /* while a story is open the feed is hidden behind it, but the sidebar column comes back and squeezes the feed to a sliver on mid-width windows; the whole list then re-wraps twice (open and close) and the scroll position jumps. Keep the feed at the width it had. */
@@ -15247,6 +15268,8 @@ $('#grid').addEventListener('click',e=>{if(SW.block&&Date.now()-SW.block<400){e.
   d.el.style.transform='translateY('+Math.round(Math.max(0,dy-24)*.7)+'px)'},{passive:true});
  $('#rd').addEventListener('touchcancel',()=>{if(d&&d.pull){d.el.style.transition=d.el.style.transform=''}d=null},{passive:true});
 }
+/* c2: in Scroll the bar fades as you read down and returns as soon as you scroll up */
+{let y0=0;document.addEventListener('scroll',e=>{try{const rd=$('#rd');if(!rd.classList.contains('on')||R.web||!isVert())return;const v=vView();if(!v||e.target!==v)return;const y=v.scrollTop,d=y-y0;if(Math.abs(d)<14)return;y0=y;rd.classList.toggle('fauto',d>0&&y>200)}catch(e){}},true)}
 let DTAP={c:null,t:0,h:0};
 let RD_CONT=false;/* set only by the Continue reading row: every other way into a story starts on page 1 */
 function cardTap(c){
@@ -15267,7 +15290,7 @@ function qaOpen(c,x,y){
   m.addEventListener('click',e=>{const b=e.target.closest('[data-qa]');if(!b||QA.dn)return;/* A2: the release of the hold that opened the menu is not a tap */const k=b.dataset.qa,idx=+m.dataset.i,lk=m.dataset.l;qaClose(true);qaDo(k,idx,lk)});}
  const f=S.feeds.find(x=>x.id===a.feedId),sv=isSaved(a);
  m.dataset.i=i;m.dataset.l=a.link;
- /* polish S-06: a compact menu (the swipes are shortcuts for the first two); collections and topic muting have no other home, so they stay below a rule */m.innerHTML=`<small>${esc(a.title)}</small>${(d=>d?`<p class="qad">${esc(d)}</p>`:'')((()=>{try{return dekOf(a,260)}catch(e){return ''}})())}`+[
+ /* polish S-06: a compact menu (the swipes are shortcuts for the first two); collections and topic muting have no other home, so they stay below a rule */m.innerHTML=`${a.img?`<img class="qai" src="${esc(a.img)}" alt="" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<small>${esc(a.title)}</small>${(d=>d?`<p class="qad">${esc(d)}</p>`:'')((()=>{try{return dekOf(a,260)}catch(e){return ''}})())}`+[
   ['save',sv?'Remove from saved':'Save'],['read',S.read[a.link]?'Mark as unread':'Mark as read'],['share','Share'],['upnext','Add to Up Next'],...(f?[['hide','Hide '+esc(f.title)+' for today']]:[]),['browser','Open in browser']
  ].map(([k,t])=>`<button role="menuitem" data-qa="${k}">${t}</button>`).join('')+`<hr><button role="menuitem" data-qa="coll">Add to a collection…</button>${S.stag&&(a.tags||[]).includes(S.stag)?`<button role="menuitem" data-qa="uncoll">Remove from “${esc(S.stag)}”</button>`:''}${(()=>{/* idea book F2: one tap hides the story's topic for 30 days, with Undo */const w=muteTopics(a)[0];return w&&!S.mute.includes(w)?`<button role="menuitem" data-qa="fewer">Fewer like this: “${esc(w)}”</button>`:''})()}<button role="menuitem" data-qa="mutet">Don’t show me stories about…</button>`;
  m.hidden=false;buzz('tick');/* A3 */
@@ -19444,7 +19467,7 @@ document.addEventListener('click',e=>{
  const ed=e.target.closest&&e.target.closest('[data-edin]');
  if(ed){e.preventDefault();const t=document.getElementById(ed.dataset.edin);if(t)jumpTop(t);return}
  const st=e.target.closest&&e.target.closest('[data-edstory]');
- if(st){e.preventDefault();const a=findStory(st.dataset.edstory);if(a)openReader(a);return}
+ if(st){e.preventDefault();const a=findStory(st.dataset.edstory);if(a)openTx(st,a);return}
  const go=e.target.closest&&e.target.closest('[data-edgo]');
  if(go){e.preventDefault();const k=go.dataset.edgo;
   if(k==='all'){S.sel='all'}else if(k==='saved'){S.sel='saved'}else if(k==='feeds'){drawer(true);return}
@@ -20535,7 +20558,7 @@ function bgSync(){
   x.bgConfigure({feeds:S.feeds.filter(f=>!paused(f)).map(f=>({id:f.id,url:f.url,title:f.title||host(f.url)})),
    alerts:{enabled:!!S.alerts&&nFeat('alerts'),keywords:[...new Set([...(S.alk||[]),...(S.follow||[])])],feedIds:al.length?al:null},dataSaver:isOn('dsave'),
    pack:{enabled:!!S.pack&&nFeat('pack'),hour:S.packh==null?7:+S.packh,count:10},
-   widget:{enabled:!!S.widget&&nFeat('widget')},big:{enabled:!!S.bigal&&nFeat('alerts')},digest:{enabled:isOn('dgon')&&isOn('dgnotif')&&nFeat('tts'),when:S.dgwhen||'morning',weekly:isOn('dgwk'),weekday:S.dgwd==null?0:+S.dgwd,morningHour:S.packh==null?7:+S.packh,eveningHour:18,lock:isOn('dglock'),cover:(()=>{try{const a=LEADK&&findStory(LEADK);return a?{t:String(a.title||'').slice(0,160),f:(fof(a).title||'').slice(0,60),n:(typeof DGL!=='undefined'?DGL.length:0),at:Date.now()}:null}catch(e){return null}})()},quiet:{enabled:!!(S.qh&&S.qh.on),from:S.qh?+S.qh.from:22,to:S.qh?+S.qh.to:7}}).catch(e=>elog('bgConfigure',e));
+   widget:{enabled:!!S.widget&&nFeat('widget')},big:{enabled:!!S.bigal&&nFeat('alerts')},digest:{enabled:isOn('dgon')&&isOn('dgnotif')&&nFeat('tts'),when:S.dgwhen||'morning',weekly:isOn('dgwk'),weekday:S.dgwd==null?0:+S.dgwd,morningHour:S.packh==null?7:+S.packh,eveningHour:18,lock:isOn('dglock'),cover:(()=>{try{const a=LEADK&&findStory(LEADK);return a?{t:String(a.title||'').slice(0,160),f:(fof(a).title||'').slice(0,60),n:(typeof DGL!=='undefined'?DGL.length:0),i:(!isOn('dsave')&&/^https:\/\//.test(a.img||''))?a.img:'',at:Date.now()}:null}catch(e){return null}})()},quiet:{enabled:!!(S.qh&&S.qh.on),from:S.qh?+S.qh.from:22,to:S.qh?+S.qh.to:7}}).catch(e=>elog('bgConfigure',e));
  }catch(e){elog('bgSync',e)}
 }
 function alertsSync(){bgSync()}

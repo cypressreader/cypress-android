@@ -479,7 +479,10 @@ public class CyBgWorker extends Worker {
             String src = cv.optString("f", "").trim();
             String big = head + (src.length() > 0 ? "\n" + src : "")
                 + "\n" + (ec > 0 ? ec + (ec == 1 ? " story" : " stories") + " in your edition." : n + " new " + (n == 1 ? "story" : "stories") + " to catch up on.");
-            ok = CyExtras.postEdition(ctx, CyExtras.CH_DIGEST, nid, edName + " is ready", head, big, CyExtras.DIGEST_URL, dg.optBoolean("lock", true));
+            // The cover photograph, when the app recorded one (it leaves it out in data saver). A picture that cannot be fetched just means the text notice.
+            String img = cv.optString("i", "").trim();
+            android.graphics.Bitmap pic = img.startsWith("https://") ? CyWidgetProvider.picture(img) : null;
+            ok = CyExtras.postEdition(ctx, CyExtras.CH_DIGEST, nid, edName + " is ready", head, big, CyExtras.DIGEST_URL, dg.optBoolean("lock", true), pic);
         } else {
             ok = CyExtras.post(ctx, CyExtras.CH_DIGEST, nid, title,
                 n + " new " + (n == 1 ? "story" : "stories") + " to catch up on", CyExtras.DIGEST_URL, null, false);
