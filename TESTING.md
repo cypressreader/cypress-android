@@ -3040,3 +3040,12 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Top Story widget: after opening the app and letting pictures arrive, do more than one of the five stories carry a photo? (Two fixes: the widget is told again once pictures are found; and a phone that refuses a big update now loses photos one page at a time from the end, not all but the first.)
 - Daily cover with no photo on a landscape tablet: the quote shows under the headline, no empty band.
 - Daily on the phone: the row under the cover is two lines (label + More, then the three buttons); More opens under the buttons.
+
+## Polish picks, round B part 1 (5 Dec 2026) - check on the phone and the Fold
+- Audio player: closing (X, back, tap outside, pull down) slides the sheet down, the picture shrinks back into the small bar and the dimming fades. Pulling down: the dimming lightens with the finger.
+- Fold open / tablet: the player now rises from the bottom with the picture travelling up from the small bar, and leaves the same way. Pulling its header down no longer makes it jump off-centre.
+- Going to another section: the new page fades up (150 ms).
+- Settings on the phone: a page slides in from the right, the list comes back from the left; closing Settings fades it out.
+- Fold: no strip of page color between the Today / This week tabs and the cover.
+- Daily cover: no slogan line under the headline any more. Saved in the side menu has no number.
+- Share page (cypressreader.com/s) opened on an iPhone or a computer: no install steps, button reads "See CyPress Reader".
