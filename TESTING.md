@@ -3083,3 +3083,8 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] Launch with stored stories: no freeze about a second in; fresh stories appear from about three seconds.
 - [ ] Home screen widget still updates after leaving the app.
 - [ ] Long feature story in scroll mode: the small header under the bar appears after scrolling and the scroll is smooth.
+
+## Daily cover stutter, second pass (5 Dec, after 1.458) - needs the phone
+- David's recording on 1.458 (Fold inner screen): frames dropped in the last ~200 ms of a fling back up, exactly as the cover came into view (frame gaps of 25-49 ms where 8 ms is normal).
+- Cause found in the test browser: the cover picture had a layer of its own, so its color treatment and the two blend sheets over it were six full-size layers re-mixed every frame. Now it is painted once into the page (0 extra layers). Looks identical in a before/after picture.
+- CHECK ON THE FOLD: fling the Daily down and back up to the cover several times - no hitch as the cover arrives; cover picture, gold frame and name-plate look the same as before; no ghost/duplicate text on the cover.

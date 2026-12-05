@@ -4354,7 +4354,8 @@ body.exbusy [data-exact]{cursor:progress}
 .cvlead h2,.dcv-lead h2,.card h3,.droy h3,.fd-feat b,.fd-deck b,.tt{text-wrap:balance}
 #grid .card.nr-row,#grid .card.nr-late,#grid .wcol{content-visibility:auto;contain-intrinsic-size:auto 110px}
 #grid .card.nr-lead,#grid .card.nr-hero,#grid .card.nr-tri,#grid .card.nr-colr{contain:layout paint}
-.dcov .dcv-art>img,.cover>img{will-change:transform;backface-visibility:hidden}
+/* the Daily cover picture has no layer of its own: with one, its color treatment and the two blend sheets over it became six full-size layers mixed again on every frame, and the scroll dropped frames whenever the cover came into view (David, Fold, 1.458) */
+.cover>img{will-change:transform;backface-visibility:hidden}
 .body hr+hr{display:none}
 .body blockquote:empty,.body figure:not([hz-1kxbweo]){display:none}
 .rprev-box{margin:12px 14px 4px;padding:16px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--ln);color:var(--ink);transition:all var(--dur-1) ease}
