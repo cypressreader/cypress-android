@@ -3032,3 +3032,11 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Reading-time labels now use your own measured pace once the app has learned it (was a fixed average).
 - Search inside one site (5 Dec): open a site from the side menu, tap search: the first choice is "In (site name)" and is selected; "All" searches everywhere. Starting a search from All Stories shows no such choice.
 - Up Next heading in the full player shows the count and total reading time ("3 stories · 6 min").
+
+## Polish picks, round A (5 Dec 2026) - check on the phone
+- Tapped page turn (paper) now takes about 0.6 s instead of 1.3 s, in a story and in The World Edition. Does it still look like paper, and does a slow drag still feel right when let go?
+- Battery saver or data saver on, page turn set to Slide or Fade: the page should change at once, no lurch.
+- A slow story shows just "Loading the full story…" with the thin line; "Read it on the site" still appears after ten seconds.
+- Top Story widget: after opening the app and letting pictures arrive, do more than one of the five stories carry a photo? (Two fixes: the widget is told again once pictures are found; and a phone that refuses a big update now loses photos one page at a time from the end, not all but the first.)
+- Daily cover with no photo on a landscape tablet: the quote shows under the headline, no empty band.
+- Daily on the phone: the row under the cover is two lines (label + More, then the three buttons); More opens under the buttons.

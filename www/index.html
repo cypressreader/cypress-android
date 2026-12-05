@@ -4060,6 +4060,8 @@ body.narrow .dcov{min-height:max(520px,calc(100svh - 215px - env(safe-area-inset
 .dmeta details[open]{flex:1 1 100%}.dmeta details:not([open])>:not(summary){display:none}
 .dmeta .dmb{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
 .dmeta .dmb>*{flex:0 0 auto}
+/* b4 (5 Dec 2026): on a phone the row took three lines (label, buttons, More). More now sits at the end of the label line and its panel opens under the buttons. */@media(max-width:699px){.dmeta{column-gap:8px}.dmeta .dml{flex:1 1 0;min-width:0;font-size:13px}.dmeta details{display:contents}.dmeta summary{order:1;padding-right:0}.dmeta .dma{order:2;flex:1 1 100%}.dmeta .dmb{order:3}}
+@media(max-width:699px){.dmeta details[open]::details-content{order:3;flex:1 1 100%}}
 .dmeta .dmb>.dwhy,.dmeta .dmb>nav,.dmeta .dmb>section,.dmeta .dmb>div:not(.dexp){flex:1 1 100%}
 .cols .body s,#rd .body s{text-decoration:line-through;text-decoration-thickness:1px;opacity:.78}
 .cols .body a,#rd .body a{color:inherit;text-decoration-line:underline;text-decoration-style:solid;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);text-underline-offset:.2em;text-decoration-skip-ink:auto}
@@ -5192,6 +5194,8 @@ html.rmo :is(.skr i,.skr b,.skc,.skp,.lhl i):where(i),html.rmo :is(.skr i,.skr b
  .dcov:is(.dct-type,.dct-min,.dct-fb){min-height:min(72svh,660px)}
  .dcov:is(.dct-type,.dct-min,.dct-fb) .dcv-num{font-size:clamp(110px,17vw,190px);margin-top:8px}
  .dcov:is(.dct-type,.dct-min,.dct-fb) .dcv-main{padding-top:20px;padding-bottom:18px}
+ /* b3 (5 Dec 2026): on a short, wide screen the outline issue number took its own 150 px band, which pushed the cover past the screen, so the quote was dropped and the band stayed empty. The number now sits behind the start of the lead, as it does on phones, and the quote fits. */
+ @media(max-height:900px){.dcov:is(.dct-type,.dct-min,.dct-fb) .dcv-num{margin-bottom:-112px}}
  .dcov:is(.dct-type,.dct-min,.dct-fb) .dcv-band{display:block;position:relative;z-index:0;margin:18px 18px 0;aspect-ratio:16/9;max-height:min(360px,38svh);overflow:hidden;border-radius:6px;background:color-mix(in srgb,var(--b,#1f6a48) 40%,#000)}
  .dcov.dct-min .dcv-band{background:color-mix(in srgb,var(--b,#1f6a48) 18%,#e8e2d4)}
  .dcv-band img{display:block;width:100%;height:100%;object-fit:cover}
@@ -7183,7 +7187,7 @@ async function enrich(id){
  if(!ogNet()){dropGeneric(items[id]||[]);return}
  /* P1: photos are looked up for the 5 newest photo-less stories per site (20 meant ~600 page downloads at launch with 30 sites); the rest keep the designed no-photo card */
  const q=(items[id]||[]).filter(a=>!a.img).sort((x,y)=>(y.date||0)-(x.date||0)).slice(0,5);let n=0;
- await Promise.all([0,1,2,3].map(async()=>{while(n<q.length&&online()){const a=q[n++],u=await og(a);if(u){a.img=u;a.imgs=''}}}));/* one redraw per site when its photos are in, not one per photo: the list blinked every few seconds after launch */
+ await Promise.all([0,1,2,3].map(async()=>{while(n<q.length&&online()){const a=q[n++],u=await og(a);if(u){a.img=u;a.imgs='';/* b1 (David, 4 Dec 2026: only one widget story in five had a picture): the widget was told its stories before their pictures had been found and not again until the app was left. It is told again, once, a few seconds after pictures come in. */try{if(S.widget&&typeof widgetPush==='function'){clearTimeout(og.w);og.w=setTimeout(()=>{try{widgetPush()}catch(e){}},5000)}}catch(e){}}}}));/* one redraw per site when its photos are in, not one per photo: the list blinked every few seconds after launch */
  dropGeneric(items[id]||[]);schedule();
 }
 function lowres(im){
@@ -9507,7 +9511,7 @@ function dividerHtml(n){
 /* Dynamic: each section of The Daily has its own color for the top glow, the tab bar and its heading rule */
 const SECCOL={front:'#d64541',brief:'#1a97b0',deep:'#5b5bd6',quiet:'#2e9e6b',more:'#d9822b'},SECSET=new Set(Object.values(SECCOL));
 const DAYDEK={
- front:['The stories that matter most since you last looked.','The biggest stories right now, reported by several of your sites.'],
+ front:['The stories that matter most since you last looked.','The biggest stories right now, reported by several sites.'],
  brief:['Short stories you can finish in a few minutes.','Quick reads for when you only have a moment.'],
  deep:['Longer stories for when you have time to settle in.','In-depth reads that are worth setting time aside for.'],
  more:['Everything else from today, in case you want more.','The rest of today\u2019s stories.']
@@ -10195,7 +10199,7 @@ function paperSound(){if(!isOn('tsound'))return;try{ACX=ACX||new (window.AudioCo
 /* G3 (polish-2026-10): a tiny tick when a page lands, only with Settings > Page-turn tick on (off by default) and the app's vibration allowed; needs a real phone to feel */
 function turnTick(){if(!isOn('thaptic')||!isOn('haptic'))return;try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
 /* G1 (polish-2026-10): page-turn styles beside Paper. Paper keeps its own untouched path (startTurn/anim/turnRelease); Slide, Fade and None are separate branches. Reduced motion always means None. Restore by deleting rdxPturn and its uses. */
-function rdxPturn(){const m=S.pturn||'paper';return reduced()&&m!=='paper'?'none':(['paper','slide','fade','none'].includes(m)?m:'paper')}
+function rdxPturn(){const m=S.pturn||'paper';return (reduced()||document.documentElement.classList.contains('lowp'))&&m!=='paper'?'none':(['paper','slide','fade','none'].includes(m)?m:'paper')}
 function rdxTurn(to){
  const m=rdxPturn(),c=$('.cols'),v=$('.view');
  if(m==='none'||!c||!v){R.pg=to;show();turnTick();return}
@@ -10248,7 +10252,7 @@ hurry();R.navAt=Date.now();
  if(rdxPturn()!=='paper'){rdxTurn(to);return}
  /* the turn built ahead is not finished yet (a late photo or font threw the copies away): the missing copies go in one per frame and the turn starts when the last is in, so a tap never freezes the screen while they are all made at once */if(d>0&&RP&&RP.T.part&&RP.T.key===prepKey()){const P=RP.T,my=tok,f=()=>{if(my!==tok){R.busy=false;return}if(RP&&RP.T===P&&P.q.length){try{P.q.shift()()}catch(e){elog('prepFill',e);prepDrop()}if(RP&&P.q.length){requestAnimationFrame(f);return}}if(RP&&RP.T===P)P.part=false;R.busy=false;go(d)};R.busy=true;requestAnimationFrame(f);return}
  let T;try{T=startTurn(d)}catch(e){turnFail(e,to);return}T.ok=true;paperSound();
- anim(T.ang,d>0?180:0,1280,eBack,()=>endTurn(true));
+ anim(T.ang,d>0?180:0,640,eBack,()=>endTurn(true));
 }
 /* Tab onto a link on a later page: the browser slid the page strip sideways to show it (both pages cut mid-word, page number unchanged). The strip is put back and the book turns to the page that holds the link */
 document.addEventListener('focusin',e=>{const v=$('#rd.on .view'),c=v&&v.querySelector('.cols'),t=e.target;if(!c||!c.contains(t)||R.web||isVert()||!R.step)return;const fix=()=>{if(!t.isConnected)return;v.scrollLeft=0;v.scrollTop=0;const pg=Math.max(0,Math.min(R.np-1,Math.floor((t.getBoundingClientRect().left-c.getBoundingClientRect().left+2)/R.step)));if(pg!==R.pg&&!R.busy){R.pg=pg;show()}};fix();requestAnimationFrame(fix)});
@@ -10262,7 +10266,7 @@ function turnRelease(cancel,ts,far){
  /* far: the finger lifted more than half a page from where it touched down, so a slow drag across the page turns it even though the curl (1.35x the finger) has not passed upright yet */
  let ok=prog>90||!!far;if(flick>.4)ok=true;else if(flick<-.4)ok=false;
  const tgt=ok?(T.dir>0?180:0):(T.dir>0?0:180),rem=Math.abs(tgt-T.ang)/180;
- let dur=380+rem*820;if(ok&&flick>.4)dur*=Math.max(.75,1-flick*.1);
+ let dur=260+rem*380;if(ok&&flick>.4)dur*=Math.max(.75,1-flick*.1);
  T.ok=ok;R.noClick=true;setTimeout(()=>{R.noClick=false},350);
  anim(T.ang,tgt,dur,eRel,()=>endTurn(ok));
 }
@@ -10753,13 +10757,13 @@ async function getFull0(url,ctx){
 }
 /* real progress while a story loads: how long, and which route is being tried, instead of a static line */
 function rdProg(url,i,n,nm){
- try{if(!curA||(curA.link!==url&&!R.lpUrls.has(url)))return;if(R.lpK!==R.t0){R.lpK=R.t0;R.lpI=0}if(i&&i<R.lpI)return;/* two routes report at once: the line only ever moves forward */if(i)R.lpI=i;R.lp=i?('Loading the full article… trying option '+i+' of '+n+(nm?' ('+nm+')':'')):('Loading the full article… trying '+(nm||'another route'));rdTick()}catch(e){}
+ try{if(!curA||(curA.link!==url&&!R.lpUrls.has(url)))return;if(R.lpK!==R.t0){R.lpK=R.t0;R.lpI=0}if(i&&i<R.lpI)return;/* two routes report at once: the line only ever moves forward */if(i)R.lpI=i;R.lp=i?('Loading the full story… trying option '+i+' of '+n+(nm?' ('+nm+')':'')):('Loading the full story… trying '+(nm||'another route'));rdTick()}catch(e){}
 }
 function rdTick(){
- const n=document.querySelector('.cols .note');if(!n||!/^Loading the full article/.test(n.textContent))return;
+ const n=document.querySelector('.cols .note');if(!n||!/^Loading the full story/.test(n.textContent))return;
  if(R.ready&&document.querySelector('.cols .body')&&document.querySelector('.cols .body').textContent.length>400){n.remove();return}/* the article is on screen: the loading note and its timer go away */
  const sec=Math.max(0,Math.round((Date.now()-(R.t0||Date.now()))/1000));let t=n.querySelector('.nt');if(!t){n.textContent='';t=document.createElement('span');t.className='nt';n.append(t)}
- t.textContent=(R.lp||'Loading the full article…')+(sec>=2?' · '+sec+'s':'');{const h=$('#rd .lhl');if(h)h.title=t.textContent}
+ t.textContent='Loading the full story…';/* l3 (David, 5 Dec 2026): a plain line; which route and how long stay on the hairline's tooltip */{const h=$('#rd .lhl');if(h)h.title=(R.lp||t.textContent)+(sec>=2?' · '+sec+'s':'')}
  /* a slow site: after 10 seconds the way out is offered, so a long wait does not end with only the short version */
  if(sec>=10&&!R.web&&!n.querySelector('[data-wait]')){const b=document.createElement('button');b.type='button';b.className='tx2';b.dataset.wait='web';b.textContent='Read it on the site';b.style.marginLeft='10px';n.append(b)}
 }
@@ -11216,7 +11220,7 @@ function raCancel(){
 /* it starts once the story on screen has its text, so the two never compete for the connection or the main thread */
 function raWhenReady(a,n){
  if(!curA||curA.link!==a.link)return;
- const note=document.querySelector('.cols .note'),loading=!R.ready||(note&&/^Loading the full article/.test(note.textContent));
+ const note=document.querySelector('.cols .note'),loading=!R.ready||(note&&/^Loading the full story/.test(note.textContent));
  if(loading&&(n||0)<20){setTimeout(()=>raWhenReady(a,(n||0)+1),1000);return}
  readAhead(a);
 }
@@ -11309,13 +11313,13 @@ async function openReader(a){/* R3 P11: the phone's text size is measured before
  const dt=rdWhen(a.date);
  {/* idea book N3: Newsprint opens the story with a newspaper dateline ("NOV. 19 —") */const d=a.date?new Date(a.date):null,m=d&&!isNaN(d)?d.toLocaleDateString('en-US',{month:'short'}):'';$('#rd').style.setProperty('--dl',m?'"'+(m+(m.length>3||m==='May'?' ':'. ')+d.getDate()).toUpperCase()+' — "':'""')}
  const cov=covOf(a).length?hubTeaser(a):'';
- sh.innerHTML=`<div class="bar"><button class="ib" id="cl" data-lbl="Back" aria-label="Back" title="Back">${svg('<path d="m14.5 5-7 7 7 7"/>')}</button><button class="ib" id="fdn" aria-label="Back to all feeds" title="Back to all feeds" tabindex="-1" aria-hidden="true" hidden>${svg('<path d="M4 6h16M4 12h10M4 18h13"/>')}</button><button type="button" class="bs" aria-label="${a.book?'Contents of ':'Go to '}${esc(f.title)}" title="${a.book?'Contents':'Go to '+esc(f.title)}"${a.book?' aria-haspopup="dialog"':f.id?'':' disabled'}>${esc(f.title)}</button><span id="pc"></span>${a.book?`<button class="ib" id="st" data-lbl="Bookmark" aria-label="Bookmark this page" title="Bookmark" aria-pressed="false">${svg(BKBM)}</button>`:`<button class="ib" id="st" data-lbl="Save" aria-label="Save story" aria-pressed="${isSaved(a)}" title="Save">${starSvg(isSaved(a))}</button>`}${'speechSynthesis' in window?`<button class="ib" id="ra" data-lbl="Listen" aria-label="Listen to story" title="Read aloud">${svg(SPK)}</button>`:''}${'speechSynthesis' in window?`<button class="ib" id="rp" aria-label="Playback settings" title="Playback settings" hidden>${svg(TUNE)}</button>`:''}<button class="ib" id="aab" aria-label="Text and appearance" aria-haspopup="dialog" title="Text and appearance">${svg(RDX_AA)}</button><button class="ib" id="fau" data-lbl="Hands-free" aria-label="Hands-free reading" aria-pressed="false" title="Hands-free reading: the story moves on at your reading speed">${svg('<path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M8 5v14M16 5v14"/>')}</button><button class="ib" id="fcs" data-lbl="Focus" aria-label="Focus mode" aria-pressed="false" title="Focus: hide the controls and highlight the paragraph you are reading">${svg(FOCUSI)}</button><button class="ib" id="wb" aria-label="View the site in the app" title="View the site in the app" hidden>${svg(GLOBE)}</button><button class="ib" id="pv" aria-label="Previous page" title="Previous page" hidden>${svg('<path d="m14.5 6-6 6 6 6"/>')}</button><button class="ib" id="nx" aria-label="Next page" title="Next page" hidden>${svg('<path d="m9.5 6 6 6-6 6"/>')}</button><button class="ib" id="mo" data-lbl="More" aria-label="More" title="More">${svg('<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>')}</button></div>${'speechSynthesis' in window?pbMarkup():''}${mnMarkup()}<div class="book"><div class="view"><div class="cols"><div class="kick">${weIn(a)?`<b class="wek">${esc(weIn(a).sec)}</b> · `:''}${esc(f.title)}${a.sec&&a.sec.toLowerCase()!==(f.title||'').toLowerCase()?' · '+esc(secT(a.sec)):''}</div><h2 class="tt${String(a.title||'').length>170?' ttl':''}">${esc(a.title)}</h2><div class="dt">${dtHtml(a,dt)}</div>${a.img&&!ytId(a)/* a video story: the player already shows the picture, no second copy above it */?`<img class="hero" decoding="sync" referrerpolicy="no-referrer" alt="" src="${esc(a.img)}"${heroAR(a)} onerror="const c=this.parentNode.querySelector('.hcap');c&&c.remove();this.remove()">${(a.pcp&&a.pcp!==a.title)||a.pcr||(a.pics&&a.pics.length>1)?`<p class="hcap">${a.pcp&&a.pcp!==a.title?esc(a.pcp)+(a.pcr?' · ':''):''}${a.pcr?`<span class="crd">${esc(a.pcr)}</span>`:''}${a.pics&&a.pics.length>1?`<button type="button" class="lnk" data-gal>See all ${a.pics.length} photos</button>`:''}</p>`:''}`:''}${mediaBlock(a)}<div class="note" data-loading>Loading the full article…</div><div class="body"></div>${cov}<a class="orig" target="_blank" rel="noopener noreferrer" href="${esc(a.link)}">Read original on ${esc(host(a.link))} ↗</a></div></div><div class="web" hidden><div class="webbar"><span>Site view. Pages look simpler here.</span><span class="wr"><button type="button" class="lnk" id="wsw" hidden>Reader view</button><a class="wo" target="_blank" rel="noopener" href="${esc(a.link)}">Open in browser</a></span></div><div class="wld">Loading site…</div><iframe title="Site view" referrerpolicy="no-referrer"></iframe><div class="wmsg" hidden><p class="wmp">This site can’t be shown inside the app. It may block automated access.</p><div><button type="button" class="lnk" id="wtry">Try again</button> <a class="lnk" target="_blank" rel="noopener" href="${esc(a.link)}">Open in browser</a><button type="button" class="lnk" id="wrl">Set up your own service</button></div><details class="why" hidden><summary>Why?</summary><div class="wl"></div></details></div></div></div>`;
+ sh.innerHTML=`<div class="bar"><button class="ib" id="cl" data-lbl="Back" aria-label="Back" title="Back">${svg('<path d="m14.5 5-7 7 7 7"/>')}</button><button class="ib" id="fdn" aria-label="Back to all feeds" title="Back to all feeds" tabindex="-1" aria-hidden="true" hidden>${svg('<path d="M4 6h16M4 12h10M4 18h13"/>')}</button><button type="button" class="bs" aria-label="${a.book?'Contents of ':'Go to '}${esc(f.title)}" title="${a.book?'Contents':'Go to '+esc(f.title)}"${a.book?' aria-haspopup="dialog"':f.id?'':' disabled'}>${esc(f.title)}</button><span id="pc"></span>${a.book?`<button class="ib" id="st" data-lbl="Bookmark" aria-label="Bookmark this page" title="Bookmark" aria-pressed="false">${svg(BKBM)}</button>`:`<button class="ib" id="st" data-lbl="Save" aria-label="Save story" aria-pressed="${isSaved(a)}" title="Save">${starSvg(isSaved(a))}</button>`}${'speechSynthesis' in window?`<button class="ib" id="ra" data-lbl="Listen" aria-label="Listen to story" title="Read aloud">${svg(SPK)}</button>`:''}${'speechSynthesis' in window?`<button class="ib" id="rp" aria-label="Playback settings" title="Playback settings" hidden>${svg(TUNE)}</button>`:''}<button class="ib" id="aab" aria-label="Text and appearance" aria-haspopup="dialog" title="Text and appearance">${svg(RDX_AA)}</button><button class="ib" id="fau" data-lbl="Hands-free" aria-label="Hands-free reading" aria-pressed="false" title="Hands-free reading: the story moves on at your reading speed">${svg('<path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M8 5v14M16 5v14"/>')}</button><button class="ib" id="fcs" data-lbl="Focus" aria-label="Focus mode" aria-pressed="false" title="Focus: hide the controls and highlight the paragraph you are reading">${svg(FOCUSI)}</button><button class="ib" id="wb" aria-label="View the site in the app" title="View the site in the app" hidden>${svg(GLOBE)}</button><button class="ib" id="pv" aria-label="Previous page" title="Previous page" hidden>${svg('<path d="m14.5 6-6 6 6 6"/>')}</button><button class="ib" id="nx" aria-label="Next page" title="Next page" hidden>${svg('<path d="m9.5 6 6 6-6 6"/>')}</button><button class="ib" id="mo" data-lbl="More" aria-label="More" title="More">${svg('<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>')}</button></div>${'speechSynthesis' in window?pbMarkup():''}${mnMarkup()}<div class="book"><div class="view"><div class="cols"><div class="kick">${weIn(a)?`<b class="wek">${esc(weIn(a).sec)}</b> · `:''}${esc(f.title)}${a.sec&&a.sec.toLowerCase()!==(f.title||'').toLowerCase()?' · '+esc(secT(a.sec)):''}</div><h2 class="tt${String(a.title||'').length>170?' ttl':''}">${esc(a.title)}</h2><div class="dt">${dtHtml(a,dt)}</div>${a.img&&!ytId(a)/* a video story: the player already shows the picture, no second copy above it */?`<img class="hero" decoding="sync" referrerpolicy="no-referrer" alt="" src="${esc(a.img)}"${heroAR(a)} onerror="const c=this.parentNode.querySelector('.hcap');c&&c.remove();this.remove()">${(a.pcp&&a.pcp!==a.title)||a.pcr||(a.pics&&a.pics.length>1)?`<p class="hcap">${a.pcp&&a.pcp!==a.title?esc(a.pcp)+(a.pcr?' · ':''):''}${a.pcr?`<span class="crd">${esc(a.pcr)}</span>`:''}${a.pics&&a.pics.length>1?`<button type="button" class="lnk" data-gal>See all ${a.pics.length} photos</button>`:''}</p>`:''}`:''}${mediaBlock(a)}<div class="note" data-loading>Loading the full story…</div><div class="body"></div>${cov}<a class="orig" target="_blank" rel="noopener noreferrer" href="${esc(a.link)}">Read original on ${esc(host(a.link))} ↗</a></div></div><div class="web" hidden><div class="webbar"><span>Site view. Pages look simpler here.</span><span class="wr"><button type="button" class="lnk" id="wsw" hidden>Reader view</button><a class="wo" target="_blank" rel="noopener" href="${esc(a.link)}">Open in browser</a></span></div><div class="wld">Loading site…</div><iframe title="Site view" referrerpolicy="no-referrer"></iframe><div class="wmsg" hidden><p class="wmp">This site can’t be shown inside the app. It may block automated access.</p><div><button type="button" class="lnk" id="wtry">Try again</button> <a class="lnk" target="_blank" rel="noopener" href="${esc(a.link)}">Open in browser</a><button type="button" class="lnk" id="wrl">Set up your own service</button></div><details class="why" hidden><summary>Why?</summary><div class="wl"></div></details></div></div></div>`;
  try{syncUpNext()}catch(e){}/* R3 M5: the Listen panel's Up Next is filled as the page is built */
  /* the text stays hidden for the moment the page columns are being worked out, so the open never shows half-wrapped lines */
  {const rd=$('#rd');rd.classList.add('rdb');clearTimeout(rdbDone.t);rdbDone.t=setTimeout(rdbDone,420)}
  for(const lb of sh.querySelectorAll('.bar .ib[data-lbl]')){const sp=document.createElement('span');sp.className='bl';sp.setAttribute('aria-hidden','true');sp.textContent=lb.dataset.lbl;lb.append(sp)}
  if(R.T){cancelAnimationFrame(R.T.raf);R.T.dead=true;R.T=null}
- R.pg=0;R.busy=false;R.rq=0;R.qd=0;R.web=false;R.auto=false;RDY=null;R.endArmed=false;R.botAt=0;if(!R.keepCtx)R.ctx=cur.filter((x,i,l)=>x&&x.link&&l.findIndex(y=>y.link===x.link)===i);R.keepCtx=false;clearTimeout(R.wd);clearInterval(R.tk);R.t0=Date.now();MZ.t0=R.t0;MZ.a=null;MZ.hid=0;MZ.h0=document.hidden?Date.now():0;R.lp='Loading the full article…';R.lpUrls=new Set([a.link]);R.tk=setInterval(()=>{const n=document.querySelector('.cols .note');if(!n||!/^Loading the full article/.test(n.textContent)||!curA||curA.link!==a.link){clearInterval(R.tk);return}rdTick()},1000);R.wd=setTimeout(()=>{const n=document.querySelector('.cols .note');if(n&&/^Loading the full article/.test(n.textContent)&&curA){clearInterval(R.tk);const bl=(LG[curA.link]||[]).some(x=>/HTTP (401|403|429|451|202)\b/.test(String(x)));n.dataset.wd='1';n.hidden=false;n.innerHTML='<span>'+(bl?'This site is checking for bots, so the app is still trying other routes.':'This site is slow to answer, so the app is still trying other routes.')+'</span><button type="button" class="lnk" data-pv="1">Read the preview</button> <button type="button" class="lnk" data-web="1">View the site in the app</button> <a class="lnk" href="'+esc(curA.link)+'" target="_blank" rel="noopener">Open the original story</a>'}},8000);_vm=isVert();R.inBrief=S.sel==='brief'&&!!(S.brief&&S.brief.links.includes(a.link));if(R.inBrief&&!S.brief.pinned){S.brief.pinned=1;save()}
+ R.pg=0;R.busy=false;R.rq=0;R.qd=0;R.web=false;R.auto=false;RDY=null;R.endArmed=false;R.botAt=0;if(!R.keepCtx)R.ctx=cur.filter((x,i,l)=>x&&x.link&&l.findIndex(y=>y.link===x.link)===i);R.keepCtx=false;clearTimeout(R.wd);clearInterval(R.tk);R.t0=Date.now();MZ.t0=R.t0;MZ.a=null;MZ.hid=0;MZ.h0=document.hidden?Date.now():0;R.lp='Loading the full story…';R.lpUrls=new Set([a.link]);R.tk=setInterval(()=>{const n=document.querySelector('.cols .note');if(!n||!/^Loading the full story/.test(n.textContent)||!curA||curA.link!==a.link){clearInterval(R.tk);return}rdTick()},1000);R.wd=setTimeout(()=>{const n=document.querySelector('.cols .note');if(n&&/^Loading the full story/.test(n.textContent)&&curA){clearInterval(R.tk);const bl=(LG[curA.link]||[]).some(x=>/HTTP (401|403|429|451|202)\b/.test(String(x)));n.dataset.wd='1';n.hidden=false;n.innerHTML='<span>'+(bl?'This site is checking for bots, so the app is still trying other routes.':'This site is slow to answer, so the app is still trying other routes.')+'</span><button type="button" class="lnk" data-pv="1">Read the preview</button> <button type="button" class="lnk" data-web="1">View the site in the app</button> <a class="lnk" href="'+esc(curA.link)+'" target="_blank" rel="noopener">Open the original story</a>'}},8000);_vm=isVert();R.inBrief=S.sel==='brief'&&!!(S.brief&&S.brief.links.includes(a.link));if(R.inBrief&&!S.brief.pinned){S.brief.pinned=1;save()}
  RDTRIG=document.activeElement;$('#rd').classList.add('on');/* body's 'reading' class is set here too, not only by the watcher on #rd: set a moment later, it restyled the whole page a second time on every open */document.body.classList.toggle('reading',!$('#rd').classList.contains('ghost'));rdInert(true);try{$('#rd').tabIndex=-1;$('#rd').focus({preventScroll:true})}catch(e){}applyFs(false);applyFolderTheme();
  /* B61: the panel is on screen (title, bar, empty page) before the heavy work of filling and laying out the text starts, so the tap answers at once instead of freezing until everything is ready */
  if(!reduced()){await new Promise(r=>{let d=false;const go=()=>{if(!d){d=true;r()}};requestAnimationFrame(()=>setTimeout(go,0));setTimeout(go,120)});if(my!==tok)return}
@@ -11367,7 +11371,7 @@ async function openReader(a){/* R3 P11: the phone's text size is measured before
   if(n.gated_preview&&src===a.link)gatePreviewUi(body,a);
   /* an honest fallback: a result that is suspiciously short, or a page that was mostly promotions, says so and offers the real page */
   if(!n.pw&&!(n.gated_preview&&src===a.link)){const wc=body.textContent.trim().split(/\s+/).filter(Boolean).length,adh=!!(typeof JK!=='undefined'&&JK.last&&JK.last[0]&&JK.last[0].r==='undone')||legalLeft(body)>=2;if(wc<140||adh){if(!note.isConnected&&body.parentNode)body.parentNode.insertBefore(note,body);note.hidden=false;note.innerHTML='<span class="sbadge">'+(adh?'Cluttered page':'Very short')+'</span>'+(adh?'This page was mostly promotions, so the text may be incomplete. ':'This may not be the whole story. ')+'<button type="button" class="lnk" data-web="1">View the site in the app</button>'}}
-  if(/^Loading the full article/.test(note.textContent)||note.dataset.wd){note.textContent='';note.hidden=true;delete note.dataset.wd}
+  if(/^Loading the full story/.test(note.textContent)||note.dataset.wd){note.textContent='';note.hidden=true;delete note.dataset.wd}
   if(S.autoReader&&R.web&&R.auto)toggleWeb();
  }else if(bodyFull(body)&&!gated){a.tier='feed';note.textContent='';note.hidden=true;markReady(a.link)
  }else if(xkStop&&xk==='gated'){a.tier='feed';note.innerHTML='<span class="sbadge">Subscriber preview</span>The site is holding back the rest of this story.';gatePreviewUi(body,a)
@@ -14037,7 +14041,7 @@ document.addEventListener('click',e=>{
 function trfAuto(){
  const a=curA;if(!a||!CyTR()||!trfOn(a))return;let n=0;
  const go=()=>{if(curA!==a||TR.on||TR.busy||n++>8)return;
-  const note=document.querySelector('.cols .note'),loading=!R.ready||(note&&/^Loading the full article/.test(note.textContent));
+  const note=document.querySelector('.cols .note'),loading=!R.ready||(note&&/^Loading the full story/.test(note.textContent));
   if(!loading&&trEls().length>3)translateStory(a,true);else setTimeout(go,1500)};
  setTimeout(go,1400);
 }
@@ -17831,7 +17835,7 @@ function weSwipe(sc){
  /* THE READER'S OWN SPEED (David, 2 Dec 2026: 'have it match the reader so they both have the same speed'). A turn from rest - a tap, a key - takes 1280 ms; one let
     go of part-way takes 380 ms plus 820 ms for a whole page left to travel. Those are the reader's numbers (anim(...,1280,eBack) and dur=380+rem*820 in its turn).
     This is the time of ANDROID'S curl, which is what the app shows; the web's flat leaf (run, below) is quicker and stays so. */
- const turnMs=(p,goal)=>p>.002?Math.round(380+Math.abs(goal-p)*820):1280;
+ const turnMs=(p,goal)=>p>.002?Math.round(260+Math.abs(goal-p)*380):640;/* David, 5 Dec 2026: a tapped turn takes about 0.6 s (was 1280, and 380+820) */
  /* settle a turn from where it is to done (1) or back down (0): the whole turn eases in and out; one let go of mid-way only eases out */
  const run=(F,goal)=>{cancelAnimationFrame(raf);clearTimeout(tm);F.commit=goal===1;const p0=F.p,span=Math.abs(goal-p0);if(span<.002){F.end(F.commit);return}
   const ms=Math.max(170,(two()?640:470)*(p0>0?Math.pow(span,.7):1))/* the web's flat leaf keeps its own, quicker time: the layout gate looks one second after a turn and expects it to have landed, and at the reader's 1280 ms it had not (173 problems on one row, 2 Dec 2026) */,t=performance.now(),ez=p0>0?k=>1-Math.pow(1-k,3):k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
@@ -20021,7 +20025,7 @@ async function bingFeed0(f,why,s){
  const lg=FLG[f.id]=FLG[f.id]||[];
  const sc=fallbackScope(f);if(!sc.ok){lg.push('Headline search not used: this feed is one section of '+s);throw new Error('no safe fallback')}
  const x=await fetchText(bingFor(s),t=>/<item[\s>]/i.test(t),{push:m=>lg.push('Bing headlines via '+m)});
- const p=parseBing(x,f),n0=p.list.length;p.list=p.list.filter(a=>onSite(host(a.link),s)&&inSection(a.link,sc.sec));p.list.forEach(a=>{a.os=1});if(n0>p.list.length)lg.push('Bing: left out '+(n0-p.list.length)+' stories from other sites');
+ const p=parseBing(x,f),n0=p.list.length;p.list=p.list.filter(a=>onSite(host(a.link),s)&&inSection(a.link,sc.sec));p.list.forEach(a=>{a.os=1});if(n0>p.list.length)lg.push('Bing: left out '+plu(n0-p.list.length,'story','stories')+' from other sites');
  if(!p.list.length){lg.push('Bing headlines: nothing found for '+s);throw new Error('empty')}
  f.via='bing';f.viaWhy=why;return p.list;
 }
@@ -21067,7 +21071,7 @@ function exGuard(){if(EXBUSY){toast('Still working on the last one…');return f
 async function exPdf(list){
  if(!exGuard())return;
  const solo=list.length===1;
- exBusy(1,solo?'Making your PDF…':'Typesetting '+list.length+' stories…');
+ exBusy(1,solo?'Making your PDF…':'Typesetting '+plu(list.length,'story','stories')+'…');
  try{
   const stories=[];for(const a of list){stories.push(await exStory(a,true))}
   /* fetch the pictures inside the stories (best effort, a few at a time, at most four a story) */

@@ -22,7 +22,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    return o},[t]);
   const tag='['+W+' '+t+'] ';
   ck(tag+'cover is full-bleed and leads',r.cover&&r.bleed&&r.tall&&r.noPane&&r.cls,JSON.stringify(r));
-  ck(tag+'admin chrome is one quiet line',r.meta&&r.metaH<200&&r.loose===0&&r.btns===2,JSON.stringify(r));/* polish pick 10: two actions on the line, the rest under More */
+  ck(tag+'admin chrome is one quiet line',r.meta&&r.metaH<200&&r.loose===0&&r.btns===3,JSON.stringify(r));/* three actions on the line (Surprise me joined them), the rest under More */
   ck(tag+'Share cover is still under More',await p.evaluate(()=>!!document.querySelector('.dmeta details [data-edshare]')));
   ck(tag+'actions visible without opening anything: '+r.names,/Catch me up/.test(r.names)&&/Surprise me/.test(r.names));ck(tag+'rest folds away',r.openOk);ck(tag+'cover story appears once',r.once);ck(tag+'no page errors',errs.length===0,errs.join('|'));
   await p.close();

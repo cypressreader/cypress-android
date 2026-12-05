@@ -575,21 +575,29 @@ final class CyWidgets {
     }
 
     static RemoteViews buildTop(Context c, int appWidgetId, int wDp, int hDp) {
-        return buildTop(c, appWidgetId, wDp, hDp, true);
+        return buildTop(c, appWidgetId, wDp, hDp, TOP_N);
     }
 
-    /** Sends the Top Story with a photo on every page; if this phone refuses an update that large, again with the first photo only. */
+    /**
+     * Sends the Top Story with a photo on every page. If this phone refuses an update that large, the photos are
+     * dropped from the last page backwards, one at a time, until it is accepted (it used to go straight to
+     * "first photo only", which left four stories in five bare).
+     */
     static void pushTop(Context c, AppWidgetManager m, int id) {
         int w = widthDp(m, id), h = heightDp(m, id);
-        try {
-            m.updateAppWidget(id, buildTop(c, id, w, h, true));
-        } catch (Throwable t) {
-            Log.w(TAG, "top with all photos refused, first photo only: " + t);
-            m.updateAppWidget(id, buildTop(c, id, w, h, false));
+        for (int pics = TOP_N; pics >= 1; pics--) {
+            try {
+                m.updateAppWidget(id, buildTop(c, id, w, h, pics));
+                return;
+            } catch (Throwable t) {
+                Log.w(TAG, "top with " + pics + " photos refused: " + t);
+            }
         }
+        m.updateAppWidget(id, buildTop(c, id, w, h, 0));
     }
 
-    static RemoteViews buildTop(Context c, int appWidgetId, int wDp, int hDp, boolean allPics) {
+    /** pics = how many pages, counted from the first, keep their photo. */
+    static RemoteViews buildTop(Context c, int appWidgetId, int wDp, int hDp, int pics) {
         try {
             RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.cy_widget_top);
             JSONArray h = CyExtras.readHeadlines(c);
@@ -627,11 +635,11 @@ final class CyWidgets {
                 rv.setInt(R.id.cy_wt_empty_t, "setTextColor", th[T_MUT]);
             }
             // Simple ViewFlipper: pages are added directly. Every page carries its photo (later pages a little smaller);
-            // allPics=false is the fallback for a phone that refuses the larger update.
+            // a lower pics is the fallback for a phone that refuses the larger update.
             rv.removeAllViews(R.id.cy_flipper);
             for (int i = 0; i < pages; i++) {
                 JSONObject o = valid.get(i);
-                if (!allPics && i > 0 && o.has("img")) {
+                if (i >= pics && o.has("img")) {
                     o = new JSONObject(o.toString());
                     o.remove("img");
                 }
@@ -1166,7 +1174,7 @@ final class CyWidgets {
         for (int i = 0; i < names.length; i++) {
             try {
                 int w = sz[i][0], h = sz[i][1];
-                RemoteViews rv = i < 3 ? buildTop(c, 0, w, h, true) : (i < 6 ? buildList(c, w, h) : (i < 7 ? buildTicker(c) : (i == 8 ? CyListenWidget.build(c, w) : buildDaily(c, w, h))));
+                RemoteViews rv = i < 3 ? buildTop(c, 0, w, h, TOP_N) : (i < 6 ? buildList(c, w, h) : (i < 7 ? buildTicker(c) : (i == 8 ? CyListenWidget.build(c, w) : buildDaily(c, w, h))));
                 View v = rv.apply(c, new android.widget.FrameLayout(c));
                 android.widget.ViewFlipper f = v.findViewById(R.id.cy_flipper);
                 if (f != null && sz[i][2] > 0 && f.getChildCount() > sz[i][2]) {
