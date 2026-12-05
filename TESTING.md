@@ -3062,3 +3062,8 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - The Well with four pictures on an upright tablet / open Fold: an even two-by-two grid, no short-and-tall mix.
 - Two-page story openings on the Fold still look the same (the styles of the never-shown whole-screen cover were deleted; nothing visible should change).
 - Initials in story text (NASA, FBI): full-size capitals with a little space between the letters, no small capitals (David's pick, 5 Dec).
+
+## Polish picks, last batch (5 Dec 2026) - check on the phone and the Fold
+- Last page of a story, swipe sideways: the page follows the finger and thins; a full swipe opens the next story, a short one springs back. Same on the first page going back.
+- This week tab still shows The Weekly as before (the retired Headlines edition was deleted from the code it shared).
+- Fold, two-page stories: page turns, the first turn of a story with a big picture, and tapping the picture all behave as before (the script of the never-shown whole-screen cover was removed from the page-turn code).
