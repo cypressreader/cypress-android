@@ -3049,3 +3049,11 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Fold: no strip of page color between the Today / This week tabs and the cover.
 - Daily cover: no slogan line under the headline any more. Saved in the side menu has no number.
 - Share page (cypressreader.com/s) opened on an iPhone or a computer: no install steps, button reads "See CyPress Reader".
+
+## Polish picks, round B part 2 + C (5 Dec 2026) - check on the phone and the Fold
+- Scrolling a list on the phone: the bottom tabs (and the title bar where it hides) move with the finger like a browser's address bar, and finish the way the finger was last going. A small scroll back up brings them in.
+- Scrolled story, pulling past the end: the page rides up with the finger and thins; letting go early springs back, pulling far enough opens the next story.
+- Fold side by side: tapping another story fades the whole right-hand pane up together; the picture flies to the photo in the right pane.
+- Opening a story: the photo's place holds its color, then the photo fades in. No jump of the headline or text.
+- Slow story: when the full text arrives it eases in; in a scrolled story the paragraph being read stays put.
+- NOT built: the sideways swipe to the next story on the last page still slides after the swipe (it does not follow the finger yet).

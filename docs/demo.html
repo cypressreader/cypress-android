@@ -7749,15 +7749,18 @@ const imgWH=u=>{const d=IMGDIM.get(u);return d&&d[0]>0&&d[1]>0?` width="${Math.r
 document.addEventListener('load',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.naturalWidth>40&&im.naturalHeight>40&&/^https?:/.test(im.currentSrc||im.src||'')){const u=im.currentSrc||im.src;IMGDIM.set(u,[im.naturalWidth,im.naturalHeight]);if(IMGDIM.size>400)IMGDIM.delete(IMGDIM.keys().next().value);clearTimeout(dimT);dimT=setTimeout(()=>{try{localStorage.setItem('folio-dim',JSON.stringify([...IMGDIM].map(x=>[x[0],x[1][0],x[1][1]])))}catch(e){}},4000)}},true);
 function heroAR(a){
  try{const d=IMGDIM.get(a.img)||(()=>{const i=[...document.querySelectorAll('#grid img')].find(x=>x.complete&&x.naturalWidth>40&&(x.currentSrc===a.img||x.getAttribute('src')===a.img));return i?[i.naturalWidth,i.naturalHeight]:null})();
-  const r=d?Math.max(.6,Math.min(2.4,d[0]/d[1])):1.5;return ' style="aspect-ratio:'+r.toFixed(3)+'"'}catch(e){return ' style="aspect-ratio:1.5"'}
+  const r=d?Math.max(.6,Math.min(2.4,d[0]/d[1])):1.5,t=IIS[a.img]&&IIS[a.img].t;/* l1 (5 Dec 2026): until the photo is in, its place holds the photo's own color (or a faint tint), and the photo fades in over it (hIn) */return ' style="aspect-ratio:'+r.toFixed(3)+';background-color:'+(/^[#a-z0-9(),.% ]+$/i.test(t||'')?t:'color-mix(in srgb,currentColor 9%,transparent)')+'" onload="hIn(this)"'}catch(e){return ' style="aspect-ratio:1.5"'}
 }
-function openTx(c,a){
+function hIn(im){try{const end=()=>{im.style.backgroundColor=''};if(im.animate&&!reduced()&&!document.documentElement.classList.contains('lowp')&&!im.closest('.tl-leaf,.tl')){const an=im.animate([{opacity:.45},{opacity:1}],{duration:300,easing:'ease-out'});an.onfinish=end;setTimeout(end,400)}else end()}catch(e){}}
+/* m5 (David, 5 Dec 2026): side by side, changing story used to swap the title and bar at once and fade the text in after. The whole right-hand pane now fades up together, and the picture always flies to where the photo really lands (the whole-page snapshot is skipped here: it aimed at the full screen). */
+function openTx(c,a){const sw=openTx.sw=document.body.classList.contains('split')&&$('#rd').classList.contains('on');try{return openTx0(c,a)}finally{openTx.sw=false;if(sw&&a&&!reduced()&&!document.documentElement.classList.contains('lowp'))try{const sh=$('#sheet');sh&&sh.animate&&sh.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'})}catch(e){}}}
+function openTx0(c,a){
  if(!a)return;
  /* the tapped picture grows into the story's lead photo (View Transitions), only when the browser has it, motion is welcome, the phone is not saving power,
     the picture is loaded and on screen, and the page is small (the page snapshot costs 230-550 ms with hundreds of cards, see the 1.111 return-to-feed notes).
     Closing is untouched: no transition there (rdFreeze / calm return). Otherwise the reader opens with its short fade, as before. */
  const im=c.querySelector(':scope>img,:scope>.cimg,img')||/* c1: the cover's lead story takes the cover photograph with it */(c.matches('.dcv-lead')&&c.closest('.dcov')?c.closest('.dcov').querySelector('.dcv-art>img.ok'):null),root=document.documentElement,
-  ok=!!(im&&document.startViewTransition&&!reduced()&&!root.classList.contains('lowp')&&im.complete&&im.naturalWidth>40&&(()=>{const r=im.getBoundingClientRect();return r.width>60&&r.bottom>0&&r.top<innerHeight})()&&document.querySelectorAll('#grid .card').length<=40);
+  ok=!!(im&&!openTx.sw&&document.startViewTransition&&!reduced()&&!root.classList.contains('lowp')&&im.complete&&im.naturalWidth>40&&(()=>{const r=im.getBoundingClientRect();return r.width>60&&r.bottom>0&&r.top<innerHeight})()&&document.querySelectorAll('#grid .card').length<=40);
  /* idea book 1: on a long feed the page snapshot is too dear, so a copy of the picture flies from the card to the story's lead photo instead (one fixed element, nothing else is touched) */
  if(!ok&&im&&im.tagName==='IMG'&&!reduced()&&!root.classList.contains('lowp')&&im.complete&&im.naturalWidth>40){const r0=im.getBoundingClientRect();if(r0.width>60&&r0.bottom>0&&r0.top<innerHeight){
   const g=new Image();g.src=im.currentSrc||im.src;g.alt='';g.className='txg';g.style.cssText=`left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px;object-position:${getComputedStyle(im).objectPosition}`;
@@ -7801,7 +7804,16 @@ function feedHead(){
 {let ft=0;document.addEventListener('scroll',e=>{if(e.target&&e.target.tagName==='MAIN'&&!ft)ft=setTimeout(()=>{ft=0;fpBar()},400)},true)}
 let LSPD=0;
 /* B6: the bottom tabs tuck away while the list scrolls down and come back on the first scroll up; never near the top, while typing, or with reduced motion */
-{let y0=0,raf=0,ly=0,lt=0;const RM=matchMedia('(prefers-reduced-motion: reduce)');document.addEventListener('scroll',e=>{const m=e.target;if(!m||m.tagName!=='MAIN'||raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=m.scrollTop,d=y-y0,t=performance.now();/* B5: list scroll speed in px/ms; Read as you scroll skips cards that leave the top during a fling */LSPD=t-lt<200?Math.abs(y-ly)/Math.max(1,t-lt):0;ly=y;lt=t;if(Math.abs(d)<14)return;y0=y;const ae=document.activeElement,typing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);{const tk=d>0&&y>160&&!typing&&!RM.matches,tp=tk&&m.querySelector('.top');if(tp)tp.classList.toggle('keep',!!m.querySelector('.bmseg.dtabs'));document.body.classList.toggle('tabtuck',tk)}})},{capture:true,passive:true})}
+/* m8 (David, 5 Dec 2026: 'Nothing is instant'): on a phone the bottom tabs and the title bar move WITH the scroll, like a browser's address bar, instead of gliding away after it. TP = how far out they are (0 in, 1 out). When the scrolling stops they finish to the nearer end on the glide David picked (0.65 s). Only two elements are touched per frame, and only their transform and opacity. */
+let TP=0;
+{let st=0;const RMo=matchMedia('(prefers-reduced-motion: reduce)'),put=(e,v,o)=>{if(!e)return;e.style.transition='none';e.style.transform=v;if(o!=null)e.style.opacity=o},clr=e=>{if(e){e.style.transition='';e.style.transform='';e.style.opacity=''}};
+ window.trk=(m,y,dy)=>{const tb=$('#tabs'),ae=document.activeElement;if(!tb||tb.hidden||!document.body.classList.contains('narrow')||RMo.matches||S.rmo||!dy||Math.abs(dy)>400||(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))||tb.matches(':has(:focus-visible)')){if(TP>0&&TP<1){TP=TP>.5?1:0}return}
+  const H=tb.offsetHeight+24,was=TP;TP=y<=160&&dy>0?TP:Math.max(0,Math.min(1,TP+dy/H));if(TP===was)return;
+  const tp=m.querySelector('.top'),mv=tp&&!tp.classList.contains('stay')&&!m.querySelector('.bmseg.dtabs')&&!tp.matches(':has(:focus-visible)');
+  if(TP<=0||TP>=1){clr(tb);clr(tp);document.body.classList.toggle('tabtuck',TP>=1)}
+  else{put(tb,'translateY('+(TP*H).toFixed(1)+'px)',(1-TP).toFixed(2));if(mv)put(tp,'translateY('+(-TP*tp.offsetHeight).toFixed(1)+'px)')}
+  clearTimeout(st);st=setTimeout(()=>{if(TP>0&&TP<1){TP=dy>0?1:0;/* they finish the way the finger was last going: a small scroll back up brings them in */if(tp)tp.classList.toggle('keep',!!m.querySelector('.bmseg.dtabs'));clr(tb);clr(tp);document.body.classList.toggle('tabtuck',TP>=1)}},140)}}
+{let y0=0,raf=0,ly=0,lt=0;const RM=matchMedia('(prefers-reduced-motion: reduce)');document.addEventListener('scroll',e=>{const m=e.target;if(!m||m.tagName!=='MAIN'||raf)return;raf=requestAnimationFrame(()=>{raf=0;const y=m.scrollTop,d=y-y0,t=performance.now();/* B5: list scroll speed in px/ms; Read as you scroll skips cards that leave the top during a fling */LSPD=t-lt<200?Math.abs(y-ly)/Math.max(1,t-lt):0;trk(m,y,y-ly);ly=y;lt=t;if(TP>0&&TP<1){y0=y;return}/* while the bars are part-way they follow the scroll; the class below takes over once they are fully in or out */if(Math.abs(d)<14)return;y0=y;const ae=document.activeElement,typing=ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);{const tk=d>0&&y>160&&!typing&&!RM.matches,tp=tk&&m.querySelector('.top');if(tp)tp.classList.toggle('keep',!!m.querySelector('.bmseg.dtabs'));document.body.classList.toggle('tabtuck',tk);TP=tk?1:0}})},{capture:true,passive:true})}
 {const r0=render0;render0=function(){const x=r0.apply(this,arguments);try{feedHead()}catch(e){}try{nnSync()}catch(e){}return x}}
 function render0(){
  NRS=nrMode();$('#grid').classList.remove('nr','nrp','wire','wtopic','fed','paper','wc','gen-wire','gen-sun');$('#grid').style.removeProperty('--fb');try{updVw()}catch(e){}
@@ -11485,7 +11497,10 @@ async function openReader(a){/* R3 P11: the phone's text size is measured before
   a.tier=n.tier||(src!==a.link?'mirror':'direct');
   if(!ttsAway())ttsStop();
   if(!isVert()&&R.navAt&&R.pg>0){const lp=[...body.querySelectorAll('p')].filter(x=>!x.closest('.skp,.rfoot')&&x.textContent.trim().length>=60).pop();if(lp)cont=cz(lp.textContent).slice(-48)}
+  /* l2 (5 Dec 2026): the full text eases in instead of snapping in, and in a scrolled story the paragraph you were on stays where it was (found again in the full text by how it begins) */
+  let hold=null;try{const v=isVert()&&vView();if(v&&v.scrollTop>40){const vt=v.getBoundingClientRect().top,p0=[...body.querySelectorAll('p')].find(x=>!x.closest('.skp,.rfoot')&&x.getBoundingClientRect().bottom>vt+8&&x.textContent.trim().length>=40);if(p0)hold={v,k:cz(p0.textContent).slice(0,36),y:p0.getBoundingClientRect().top}}}catch(e){}
   body.replaceChildren(dropTitle(n,a.title));try{heroOnce()}catch(e){}try{focusLine()}catch(e){}
+  try{if(hold){const p1=[...body.querySelectorAll('p')].find(x=>cz(x.textContent).startsWith(hold.k));if(p1)hold.v.scrollTop+=p1.getBoundingClientRect().top-hold.y}if(body.animate&&!reduced()&&!document.documentElement.classList.contains('lowp'))body.animate([{opacity:.35},{opacity:1}],{duration:260,easing:'ease-out'})}catch(e){}
   if(n.pw&&src===a.link){a.pw=1;note.innerHTML='This looks like a preview, and the site may want a subscription for the rest. <button type="button" class="lnk" data-web="1">View the site in the app</button>';if(my===tok&&!R.web&&(S.autoWeb||isBing(f.url)||/news\.google\./.test(f.url||'')||/news\.google\./.test(a.link||'')))toggleWeb(true)}else if(n.gated_preview&&src===a.link)note.innerHTML='<span class="sbadge">Subscriber preview</span>The site is holding back the rest of this story.';else if(n.tier==='morss')note.textContent='Full story loaded through Morss.';else if(src!==a.link)note.textContent='Full story loaded from '+host(src)+'.';else if(n.incomplete&&looksIncomplete(n.textContent,src)&&/* a short story from its own page is only called partial when it visibly stops */(t=>t.split(' ').length<120||!/[.!?…”"')]$/.test(t)||/(\.\.\.|…)$/.test(t)||/(read more|continue reading|subscribe)\W*$/i.test(t))(body.textContent.replace(/\s+/g,' ').trim()))note.innerHTML='<span class="sbadge">Partial story</span>This may be only the start of the story. <a class="lnk" href="'+esc(a.link)+'" target="_blank" rel="noopener">Open the original story</a>';else note.remove();
   legalBody(body);try{markRestricted(a,body.textContent,true)}catch(e){}if(!((n.incomplete&&looksIncomplete(n.textContent,src))||(n.gated_preview&&src===a.link)))acPut(a.link,body.innerHTML);markReady(a.link);
   rtSet(a.link,body);saveSoon();
@@ -21817,10 +21832,10 @@ function rnHint(t,n){
  /* C3: past the last page, the next story's headline peeks in before the second turn opens it */
  h.classList.toggle('pk',!!n);if(n)h.innerHTML='<small>Up next · '+esc(fof(n).title||'')+'</small><b>'+esc(n.title)+'</b><small>'+esc(t)+'</small>';else h.textContent=t;h.classList.add('on');clearTimeout(h._t);h._t=setTimeout(()=>h.classList.remove('on'),2200);
 }
-function advanceNext(){
+function advanceNext(at){
  const n=readerNext();if(!n||R.adv)return;R.adv=true;
  const bk=$('#rd .book'),fast=reduced();
- if(bk&&!fast){bk.style.transition='transform .2s ease,opacity .2s';bk.style.transform='translateY(-26px)';bk.style.opacity='0'}
+ if(bk&&!fast){bk.style.transition='transform .2s ease,opacity .2s';bk.style.transform='translateY('+(-26-(+at||0))+'px)';bk.style.opacity='0'}
  setTimeout(()=>{
   R.keepCtx=true;R.adv=false;R.nxt={to:n.link,from:curA};/* R3 R11: remembers where you came from, so going back returns there */
   try{openReader(n)}catch(e){elog('advanceNext',e)}
@@ -21871,8 +21886,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  const atBottom=()=>{const v=vView();return !!v&&v.scrollHeight>v.clientHeight+20&&v.scrollTop+v.clientHeight>=v.scrollHeight-3};
  const live=()=>isOn('cont')&&$('#rd')&&$('#rd').classList.contains('on')&&isVert()&&!R.web&&readerNext();
  document.addEventListener('touchstart',e=>{ov.can=!!(live()&&atBottom());ov.y=e.touches[0].clientY;ov.acc=0;if(ov.can&&!R.botAt)R.botAt=Date.now()},{passive:true,capture:true});
- document.addEventListener('touchmove',e=>{if(!ov.can)return;ov.acc=Math.max(0,ov.y-e.touches[0].clientY);if(ov.acc>36)rnHint(ov.acc>=110?'Release for the next story':'Keep pulling for the next story')},{passive:true,capture:true});
- document.addEventListener('touchend',()=>{if(ov.can&&ov.acc>=110&&atBottom())advanceNext();ov.can=false;ov.acc=0},{passive:true,capture:true});
+ document.addEventListener('touchmove',e=>{if(!ov.can)return;ov.acc=Math.max(0,ov.y-e.touches[0].clientY);/* m6: the page rides up with the pull (a third of the finger's travel) and thins out, so the next story feels pulled in */{const bk=$('#rd .book');if(bk&&!reduced()){ov.bk=bk;bk.style.transition='none';bk.style.transform=ov.acc?'translateY('+(-ov.acc*.33).toFixed(1)+'px)':'';bk.style.opacity=ov.acc?Math.max(.35,1-ov.acc/260).toFixed(2):''}}if(ov.acc>36)rnHint(ov.acc>=110?'Release for the next story':'Keep pulling for the next story')},{passive:true,capture:true});
+ document.addEventListener('touchend',()=>{const go=ov.can&&ov.acc>=110&&atBottom();if(go)advanceNext(ov.acc*.33);else if(ov.bk&&ov.acc){const bk=ov.bk;bk.style.transition='transform .3s var(--ease-out),opacity .3s';bk.style.transform='';bk.style.opacity='';setTimeout(()=>{if(!R.adv)bk.style.transition=''},320)}ov.bk=null;ov.can=false;ov.acc=0},{passive:true,capture:true});
  document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('view')){if(atBottom()){if(!R.botAt)R.botAt=Date.now()}else R.botAt=0}},{capture:true,passive:true});
  document.addEventListener('wheel',e=>{if(!live()||e.deltaY<=0||!atBottom()){wh.acc=0;if(!atBottom())R.botAt=0;return}
   if(!R.botAt)R.botAt=Date.now();if(Date.now()-R.botAt<700)return;
