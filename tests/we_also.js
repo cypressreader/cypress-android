@@ -77,7 +77,10 @@ const WIDTHS = [{ name: 'phone', width: 412, height: 915 }, { name: 'fold', widt
            beside it ('couldn't we just put another story next to it'). */
         const fold = w.name === 'fold', rt = fold && got.idx % 2 === 1;
         const shouldSplit = s.left > 2 || (s.left > 0 && (s.big || (fold && !rt)));
-        const shouldSpread = fold && s.left === 0 && s.carries;
+        /* the two-page picture spread is switched off in the app (David, 2 Dec: weSpread returns false), so a
+           one-story section takes ONE page whatever its photograph. Put `fold && s.left === 0 && s.carries` back
+           here if the spread ever returns. */
+        const shouldSpread = false;
         if (shouldSplit) {
           kept++;
           if (!got.cont) bad(w.name + ': ' + s.name + ' has ' + s.left + ' leftover stories and lost its continued page');
@@ -92,7 +95,7 @@ const WIDTHS = [{ name: 'phone', width: 412, height: 915 }, { name: 'fold', widt
         } else if (shouldSpread) {
           if (!got.cont) bad(w.name + ': ' + s.name + ' has one story and a big photograph, and did not run it across both pages');
         } else if (fold && s.left === 0) {
-          if (got.cont) bad(w.name + ': ' + s.name + ' has one story and no photograph to spread, and still took a second page');
+          if (got.cont) bad(w.name + ': ' + s.name + ' has one story and still took a second page');
         } else if (got.als) bad(w.name + ': ' + s.name + ' prints "Also in" with nothing to put in it');
       });
       if (merged) ok(w.name + ': ' + merged + ' sections print their leftovers on the opener (' + merged + ' pages saved)');
