@@ -3067,3 +3067,7 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Last page of a story, swipe sideways: the page follows the finger and thins; a full swipe opens the next story, a short one springs back. Same on the first page going back.
 - This week tab still shows The Weekly as before (the retired Headlines edition was deleted from the code it shared).
 - Fold, two-page stories: page turns, the first turn of a story with a big picture, and tapping the picture all behave as before (the script of the never-shown whole-screen cover was removed from the page-turn code).
+
+## Daily scroll stutter (5 Dec, after 1.457)
+- [ ] Fold inner screen, Daily, Today: fling down and back up - no stutter. (The picture drift on cards is removed; it re-laid-out every card picture on every scroll frame.)
+- [ ] Same on the cover screen and with larger text.
