@@ -51,7 +51,7 @@ it already fetches in the background).
    pair and rejects failures; the theme appears in the picker. Cents. Keep a one-tap "retire this theme".
 
 ### ORDER OF EVERYTHING BELOW, settled by David 6 Dec 2026 ('Add them in the order you recommend')
-1. Fewer background redraws  2. All Stories holds still  3. Faster cold start (all 2c, app work)
+1. Fewer background redraws + nothing on screen changes unless asked + Daily scrolling on the Fold (David, 6 Dec: "Slot it in with job 1")  2. All Stories holds still  3. Faster cold start (all 2c, app work)
 4. The app checks itself every night (step 2 item 2)  5. Reading rules that repair themselves (step 2 item 1)
 6. Desk jobs, in this order: One Good Thing / The Number; sponsored and filler filter; cover suitability check; headline breaks; picture quality scoring; running order; art-directed sections.
 
