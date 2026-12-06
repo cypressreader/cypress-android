@@ -14158,6 +14158,10 @@ const empNoStories=()=>{const st=S.feeds.map(f=>state[f.id]),bad=st.filter(x=>x=
  return emp('No stories yet',bad?'A few sites didn’t answer, and the rest haven’t sent new stories.':'Your sites have not sent any stories. This is usually a slow or missing connection.',EA('rf','hl'))};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ea]');if(!b)return;const k=b.dataset.ea;if(k==='rf')$('#ref').click();else if(k==='hl')$('#mgb').click();else if(k==='ad')$('#add').click();else if(k==='sp')obOpen(true);else if(k==='td'){S.sel='today';save();render()}else if(k==='cl')openSearch(false);else if(k==='sv'){S.sel='saved';save();render()}else if(k==='st')$('#gear').click();else if(k==='pf'){S.pfm='custom';S.pfn=+S.pfn||100;save();toast('Getting stories ready in advance is on');render()}});
 
+/* a tap outside a pop-up closes it, exactly as Escape would (David, 6 Dec 2026). The press must START outside too, so dragging a text selection out of a box does not close it */
+{let dn=null;const out=(d,e)=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom};
+document.addEventListener('pointerdown',e=>{const d=e.target;dn=d.matches&&d.matches('dialog:modal')&&out(d,e)?d:null},true);
+document.addEventListener('click',e=>{const d=e.target;if(d!==dn||!d.open||!out(d,e))return;dn=null;if(d.dispatchEvent(new Event('cancel',{cancelable:true})))d.close()})}
 /* list keyboard shortcuts */
 let KBL='';const kbCur=()=>KBL?kbItems().find(x=>chref(x)===KBL):null;function kbReapply(){const o=kbCur();if(o)o.classList.add('kbf')}{const _r=render;render=function(){_r.apply(this,arguments);kbReapply()}}
 const kbItems=()=>[...document.querySelectorAll('#grid a[data-i],#grid .card[data-i]')].filter(a=>a.offsetParent);

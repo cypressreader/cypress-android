@@ -3094,3 +3094,8 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - CHECK ON THE FOLD AND A PHONE: (1) scroll the Daily and All Stories slowly and with flings - pictures drift, scroll stays smooth, no hitch when many picture cards are on screen; (2) pictures keep their rounded corners and never spill over the headline; (3) a picture that fails to load still drops the card to its no-picture look; (4) opening a story from a card: the picture-to-story transition still lines up (the picture is 16% larger than its window now); (5) night, text 115%, tablet width: card pictures are the same size and place as before.
 - If it hitches: say which cards were on screen (headline on the picture, or picture above the headline).
 - Columns view (5 Dec): each section's top story picture now drifts too; the small square thumbnails do not (too small to show it). On a wide screen the very first story's picture holds still on purpose. CHECK: Columns on the Fold and a phone - top pictures drift, same size and place as before, first story looks unchanged.
+
+## 6 Dec 2026 - review leftovers (not yet in a build)
+- Tap outside a pop-up (a confirmation box, Add a site on the Fold) closes it; a tap inside does not; dragging a text selection out of a box does not.
+- Fold, two panes, Android font size 115% and 130%: the title reads "The Daily" in full; the Play Daily bar shows "N left · N min" in full with the arrow and the button.
+- Brief page: Today is marked, and tapping Today returns to the cover.
