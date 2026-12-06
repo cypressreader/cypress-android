@@ -122,7 +122,8 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       if (out.err) return out;
       for (const p of [.3, .55, .8]) { await page.evaluate(([p, K]) => eval(K).set({ p }), [p, K]); await sleep(250); const f = String(++n).padStart(2, '0') + '-curl-' + label + '-' + Math.round(p * 100) + '.png'; await dev.screenshot({ path: path.join(OUT, f) }); s.shots.push(f) }
       out.run = await page.evaluate(async K => { const k = eval(K); try { const r = await k.run({ to: 1, ms: 500 }); await k.end({}); return r } catch (e) { return { err: String(e && e.message || e) } } }, K);
-      await shot(s, label + '-landed'); out.at = await page.evaluate(() => WE.pg | 0); return out };
+      await shot(s, label + '-landed'); out.at = await page.evaluate(() => WE.pg | 0); out.scroll = await page.evaluate(() => { const sc = document.querySelector('.we-sc'); return [Math.round(sc.scrollLeft), sc.clientWidth, [...sc.children].findIndex(x => x.classList.contains('we-cur'))] });
+      if (/^cover/.test(label)) { await sleep(1200); await shot(s, label + '-later'); out.scrollLater = await page.evaluate(() => Math.round(document.querySelector('.we-sc').scrollLeft)) } return out };
     info.forward = await held(1, 'fwd');
     info.back = await held(-1, 'back');
     /* FROM THE COVER (David's Fold, 6 Dec 2026, a recording): turning the cover on a spread, the back of the leaf carried the cover again instead of the

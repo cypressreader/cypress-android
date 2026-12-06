@@ -477,8 +477,13 @@ public class CyCurlPlugin extends Plugin {
                 if (rev) band(c, a, 0, W, r.left, r.right, 1f);
             } else if (dir > 0) {
                 band(c, a, 0, pw, r.left, r.left + pw, 1f);
+                /* THE PAGE THE LEAF UNCOVERS IS PRINTED FROM THE SECOND PICTURE, not looked at through a hole (run 80, the tablet image, 6 Dec 2026: the web view
+                   had drawn the new spread into the picture while its own screen went on showing the cover, so the leaf lifted off the cover and found the
+                   cover's right half under it). Until that picture is in, the hole stays. */
+                if (b != null) band(c, b, pw, W, r.left + pw, r.right, 1f);
             } else {
                 band(c, a, pw, W, r.left + pw, r.right, 1f);
+                if (b != null) band(c, b, 0, pw, r.left, r.left + pw, 1f);
             }
             /* THE LEAF IS A SHEET HINGED AT THE SPINE THAT BOWS AS IT GOES OVER - the reader's own page turn (curlPose in the app), the same numbers.
                David, 2 Dec 2026, on the first native build: 'The page turn is backwards from how a page would turn.' That build ROLLED the sheet up from its outer
