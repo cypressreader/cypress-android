@@ -115,10 +115,10 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     await page.evaluate(() => WE.go(4, 1)); await sleep(1500); await shot(s, 'before');
     const info = { screen: await page.evaluate(() => ({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio, two: document.querySelector('.we-sc').clientWidth >= 600, pages: document.querySelector('.we-sc').children.length })) };
     const K = `(window.Capacitor.Plugins && window.Capacitor.Plugins.CyCurl) || window.Capacitor.registerPlugin('CyCurl')`;
-    const held = async (dir, label) => {
-      const out = await page.evaluate(async ([dir, K]) => { const k = eval(K), sc = document.querySelector('.we-sc'), B = sc.getBoundingClientRect(), two = sc.clientWidth >= 600, st = two ? 2 : 1, w = sc.clientWidth / st, i = WE.pg | 0, o = { from: i };
-        try { o.begin = await k.begin({ x: B.left, y: B.top, w: B.width, h: B.height, vw: innerWidth, two, dir, bg: '#f3ecdc' }); sc.scrollLeft = (i + dir * st) * w; if (WE.lab) WE.lab(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-          if (two || dir < 0) o.target = await k.target({}); await k.set({ p: .3 }) } catch (e) { o.err = String(e && e.message || e) } return o }, [dir, K]);
+    const held = async (dir, label, wait) => {
+      const out = await page.evaluate(async ([dir, K, wait]) => { const k = eval(K), sc = document.querySelector('.we-sc'), B = sc.getBoundingClientRect(), two = sc.clientWidth >= 600, st = two ? 2 : 1, w = sc.clientWidth / st, i = WE.pg | 0, o = { from: i };
+        try { o.begin = await k.begin({ x: B.left, y: B.top, w: B.width, h: B.height, vw: innerWidth, two, dir, bg: '#f3ecdc' }); sc.scrollLeft = (i + dir * st) * w; if (WE.lab) WE.lab(); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); if (wait) await new Promise(r => setTimeout(r, wait));
+          if (two || dir < 0) o.target = await k.target({}); await k.set({ p: .3 }) } catch (e) { o.err = String(e && e.message || e) } return o }, [dir, K, wait || 0]);
       if (out.err) return out;
       for (const p of [.3, .55, .8]) { await page.evaluate(([p, K]) => eval(K).set({ p }), [p, K]); await sleep(250); const f = String(++n).padStart(2, '0') + '-curl-' + label + '-' + Math.round(p * 100) + '.png'; await dev.screenshot({ path: path.join(OUT, f) }); s.shots.push(f) }
       out.run = await page.evaluate(async K => { const k = eval(K); try { const r = await k.run({ to: 1, ms: 500 }); await k.end({}); return r } catch (e) { return { err: String(e && e.message || e) } } }, K);
@@ -129,6 +129,13 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
        first Contents page, and the cover stayed on the left until the turn was over. The cover is the one page with a picture that never stops moving. */
     await page.evaluate(() => WE.go(0, 1)); await sleep(5000); await shot(s, 'cover-before');
     info.cover = await held(1, 'cover');
+    /* run 79: WHY. (a) the same turn with the second picture taken 600 ms later - does time alone cure it? (b) the same turn with the cover's picture held still
+       (its 26-second drift switched off) - is the moving picture what the web view keeps on the glass? */
+    await page.evaluate(() => WE.go(0, 1)); await sleep(5000);
+    info.coverLate = await held(1, 'cover-late', 600);
+    await page.evaluate(() => { WE.go(0, 1); const st = document.createElement('style'); st.id = 'dt-still'; st.textContent = '.we-cv img.we-ph{animation:none!important}'; document.head.appendChild(st) }); await sleep(5000);
+    info.coverStill = await held(1, 'cover-still');
+    await page.evaluate(() => { const st = document.getElementById('dt-still'); if (st) st.remove() });
     /* the app's own turn, as a tap on the edge or an arrow key makes it */
     await page.evaluate(() => WE.turn(1)); await sleep(2500);
     info.appTurn = await page.evaluate(() => ({ pg: WE.pg | 0, last: WE.curlLast || null, why: WE.curlWhy || null, left: document.querySelectorAll('.we-book').length }));
