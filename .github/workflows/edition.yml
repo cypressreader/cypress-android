@@ -254,6 +254,8 @@ jobs:
             "$kick" "${{ steps.publish.outputs.published || 'no' }}" "${{ job.status }}" "$line" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > "$d/status.json"
           cat "$d/status.json"
+          # what the editing desk said (lines written, joins, refusals, what the call cost), for whoever is waiting
+          cp "$RUNNER_TEMP/desk.txt" "$d/desk.txt" 2>/dev/null || true
           cd "$d" && git init -q -b edition-status . && git add -A
           git -c user.name=edition -c user.email=edition@users.noreply.github.com commit -qm "Edition build of ${GITHUB_SHA}"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" edition-status
