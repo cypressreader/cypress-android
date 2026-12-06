@@ -51,7 +51,7 @@ run 2026-11-25 world d: run 61's RenderThread segfaulted just after the cover. T
 run 2026-11-25 world e: issue 41 round eight - the phone's story page scrolls as a whole page (no sliced line), a turn shows one page and one back label, a story's pages count themselves, and the author the publisher declares is printed. Run 62 never reached the emulator (Maven Central 429); the build is now tried up to three times.
 run 2026-11-25 world f: issue 42 round nine - a story that cannot be prepared leaves the edition (the ready line should now go green), MJ's 16 photo picks in the data and printed inside story views, no half-printed line at a page's bottom, the return remembers the page itself. Run 63's live log named the one failure: the CBS storms link is a VIDEO page, so nothing can come back.
 run 2026-11-25 world g: WELITE off - the phone pass draws the real edition again (cover art and MJ's photographs), so the run can finally see the pictures. Run 63 showed the emulator survives the cover, so the lite pass has done its job.
-STEPS=world,we-widths,magazine,magazine-large-night,magazine-xlarge
+STEPS=we-widths
 magazine walks at three text sizes - 2026-11-28T19:54:14Z
 native page curl, first run: held part-way and photographed, phone and tablet - 2026-12-02
 native page curl, second run: the first never compiled anything (the build could not download a Kotlin library) - 2026-12-02
@@ -62,3 +62,4 @@ native page curl, sixth run: the second picture is checked against the first and
 native page curl, seventh run: the web view is told to redraw after its picture is taken, and the picture comes down two frames after the end - 2026-12-02
 CURL=1
 native page curl, eighth run: the turn FROM THE COVER on the spread (back of the leaf showed the cover, David 6 Dec) - 2026-12-06
+native page curl, ninth run: the tablet image really runs this time (it was skipped when a phone step failed) - 2026-12-06

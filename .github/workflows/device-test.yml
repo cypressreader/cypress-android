@@ -113,7 +113,8 @@ jobs:
       # the spread only exists from 600px, so the World Edition's two-page look needs a tablet screen.
       # It never fails the run: a missing device profile must not throw away the phone's results.
       - name: Run the app on a tablet image (the two-page spread)
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.tablet }}
+        # always(): a failed step on the phone image used to skip this one, and the spread was never looked at (run 77, 6 Dec 2026)
+        if: ${{ always() && (github.event_name != 'workflow_dispatch' || inputs.tablet) }}
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
