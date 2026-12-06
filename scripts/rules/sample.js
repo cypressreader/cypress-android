@@ -1,0 +1,62 @@
+/* READING RULES THAT REPAIR THEMSELVES, STEP 1: WHICH SITES DOES THE APP READ BADLY? (AI-PLAN step 2 item 1)
+ *
+ * Before a rule can be repaired somebody has to notice it broke. This takes a rotating sample of the sites in the
+ * app's own lists (CAT, CATY), opens two fresh stories from each with the APP'S OWN reader (getFull, in a headless
+ * copy of the app, exactly as the edition pipeline does) and says how each came out:
+ *
+ *   NOT READ   nothing usable came back
+ *   THIN       fewer than 150 words and the site does not say the story is paid
+ *   LEFTOVERS  the story came with the page's furniture still in it (sign-up boxes, share rows, "read more"...)
+ *   PAID       the site holds the story back (not ours to fix; listed so it is not mistaken for a fault)
+ *   OK
+ *
+ * IT KEEPS NO STORY TEXT: only counts, the kind of leftover, and the app's own short log lines.
+ * It changes nothing. Step 2 (not built) writes a per-site rule for the sites that stay bad.
+ *
+ *   node scripts/rules/sample.js [--sites 40] [--day N] [--only "The Verge"] [--json out.json] [--md out.md]
+ * A cloud session's own network refuses many publishers ("Blocked by egress policy" shows as NO LIST / NOT READ),
+ * so the numbers that count come from GitHub: .github/workflows/reading-check.yml -> branch `reading-status`.
+ */
+const fs=require('fs'),path=require('path');
+const {openApp}=require('../edition/app');
+const src=fs.readFileSync(path.resolve(__dirname,'../../www/index.html'),'utf8');
+const list=(name,end)=>{const a=src.indexOf('\nconst '+name+'=['),b=src.indexOf(end,a);if(a<0||b<0)return[];try{return eval(src.slice(a+('\nconst '+name+'=').length,b+end.length-1))}catch(e){return[]}};
+const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
+const N=+(arg('--sites')||40),DAY=arg('--day')!==null?+arg('--day'):Math.floor(Date.now()/864e5),ONLY=arg('--only'),DEADLINE=45000,LANES=4;
+const all=[...list('CAT','\n];').flatMap(g=>g.f.map(f=>[f[0],f[1]])),...list('CATY',']];').map(r=>[r[1],r[2]])];
+const seen=new Set(),SITES=all.filter(([n,u])=>{let h='';try{h=new URL(u).hostname.replace(/^(www|feeds|rss)\./,'')}catch(e){return false}if(seen.has(h))return false;seen.add(h);return true});
+const pick=ONLY?SITES.filter(s=>s[0]===ONLY):Array.from({length:Math.min(N,SITES.length)},(_,i)=>SITES[(DAY*N+i)%SITES.length]);
+const UA='Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36';
+const feedLinks=async u=>{for(const ua of [UA,'CyPressReadingCheck/1.0 (feed reader)']){try{const r=await fetch(u,{headers:{'user-agent':ua,accept:'application/rss+xml, application/atom+xml, application/xml, text/xml, */*'},signal:AbortSignal.timeout(20000)});if(!r.ok)continue;const t=(await r.text()).slice(0,600000);
+  const out=[];for(const m of t.matchAll(/<(item|entry)[\s>][\s\S]*?<\/\1>/g)){const b=m[0],l=(b.match(/<link[^>]*>\s*(?:<!\[CDATA\[)?\s*(https?:[^<\]\s]+)/)||b.match(/<link[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)/)||b.match(/<link[^>]*href=["']([^"']+)/)||[])[1];if(l&&/^https?:/.test(l))out.push(l.replace(/&amp;/g,'&'));if(out.length>=2)break}
+  if(out.length)return out}catch(e){}}return[]};
+
+/* runs inside the app: read one story and measure it; no text leaves the page */
+const measure=async u=>{
+ let n=null;try{n=await getFull(u,false)}catch(e){return{v:'NOT READ',why:String(e&&e.message||e).slice(0,120),log:(LG[u]||[]).slice(-2)}}
+ if(!n)return{v:'NOT READ',log:(LG[u]||[]).slice(-2)};
+ const tx=(n.textContent||'').replace(/\s+/g,' ').trim(),words=tx?tx.split(' ').length:0;
+ const KINDS=[['a sign-up or newsletter box',/\b(sign up|subscribe|newsletter|get the latest|join (our|the)|create (an|a free) account)\b/i],['an advert label',/^\s*(advertisement|sponsored|ad)\s*$/i],['a share or follow row',/\b(share (this|on)|follow us|tweet this|copy link)\b/i],['a "read more" or related list',/^\s*(read (more|next|also)|related( stories| articles)?|more (from|on)|you (may|might) also like|recommended)\b/i],['a cookie or rights notice',/\b(cookies?( policy)?|all rights reserved|terms of (use|service)|privacy policy)\b/i],['an app or comment prompt',/\b(download (the|our) app|leave a comment|join the conversation|comments? \(\d*\))\b/i]];
+ const hit={};n.querySelectorAll('p,li,h2,h3,h4,figcaption,div,span,a').forEach(e=>{if(e.children.length>2)return;const t=(e.textContent||'').replace(/\s+/g,' ').trim();if(t.length<2||t.length>160)return;for(const[k,re]of KINDS)if(re.test(t)){hit[k]=(hit[k]||0)+1;break}});
+ const kinds=Object.keys(hit),blocks=Object.values(hit).reduce((a,b)=>a+b,0),paid=!!(n.pw||n.gate||n.nofree||n.gated_preview);
+ return{v:paid?'PAID':words<150?'THIN':(kinds.length>=2||blocks>=3)?'LEFTOVERS':'OK',words,tier:n.tier||'',left:hit,incomplete:!!n.incomplete,log:(LG[u]||[]).slice(-2)}};
+
+(async()=>{
+ const app=await openApp(),pages=[app.page];for(let i=1;i<LANES;i++){const p=await app.ctx.newPage();await p.addInitScript(()=>{window.CYDIRECT=1});await p.goto(app.url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(1200);await p.evaluate(()=>{setInterval(()=>dispatchEvent(new Event('wheel')),800)});pages.push(p)}
+ const rows=[];let k=0;
+ const lane=async p=>{for(;;){const s=pick[k++];if(!s)return;const [name,feed]=s,links=await feedLinks(feed),row={site:name,stories:[]};
+   if(!links.length)row.v='NO LIST';/* the catalog check's business, not this one's */
+   for(const u of links){const r=await Promise.race([new Promise(res=>setTimeout(()=>res({v:'NOT READ',why:'gave up after '+DEADLINE/1000+' s'}),DEADLINE)),p.evaluate(measure,u).catch(e=>({v:'NOT READ',why:String(e.message).slice(0,120)}))]);
+    if(r.why&&/gave up/.test(r.why)){try{await p.goto(app.url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(1200)}catch(e){}}
+    row.stories.push({host:new URL(u).hostname,...r})}
+   /* a site is called by its worse story only when both agree; one bad story of two is "MIXED" */
+   if(!row.v){const vs=row.stories.map(x=>x.v);row.v=vs.every(v=>v===vs[0])?vs[0]:vs.includes('OK')?'MIXED':vs[0]}
+   rows.push(row);console.log(row.v.padEnd(10)+name+row.stories.map(x=>'  ['+x.v+(x.words!==undefined?' '+x.words+'w':'')+(x.tier&&x.tier!=='direct'?' via '+x.tier:'')+(Object.keys(x.left||{}).length?' +'+Object.keys(x.left).join(', '):'')+(x.why?' '+x.why:'')+(x.v==='NOT READ'&&x.log&&x.log.length?' - '+String(x.log[x.log.length-1]).slice(0,90):'')+']').join(''))}};
+ await Promise.all(pages.map(lane));await app.close();
+ const count={};rows.forEach(r=>count[r.v]=(count[r.v]||0)+1);
+ console.log('\nreading check: '+rows.length+' sites - '+Object.entries(count).sort((a,b)=>b[1]-a[1]).map(([k,v])=>v+' '+k).join(', '));
+ const out=arg('--json');if(out)fs.writeFileSync(out,JSON.stringify({at:new Date().toISOString(),day:DAY,sites:SITES.length,count,rows},null,1));
+ /* --md: the same, as a page a person can read (worst first) */
+ const md=arg('--md');if(md){const ORD=['NOT READ','THIN','LEFTOVERS','MIXED','PAID','NO LIST','OK'],what=x=>x.v+(x.words!==undefined?', '+x.words+' words':'')+(x.tier&&x.tier!=='direct'?', by the "'+x.tier+'" route':'')+(Object.keys(x.left||{}).length?', with '+Object.keys(x.left).join(' and '):'')+(x.why?', '+x.why:'')+(x.v==='NOT READ'&&x.log&&x.log.length?' ('+String(x.log[x.log.length-1]).slice(0,110)+')':'');
+  fs.writeFileSync(md,'# How well the app reads the sites in its own lists\n\nTwo fresh stories from each of '+rows.length+' sites (of '+SITES.length+'; the sample moves on every run), read by the app\'s own reader. No story text is kept.\n\n**'+Object.entries(count).sort((a,b)=>b[1]-a[1]).map(([k,v])=>v+' '+k).join(', ')+'**\n\n| Site | Verdict | Story 1 | Story 2 |\n|---|---|---|---|\n'+rows.sort((a,b)=>ORD.indexOf(a.v)-ORD.indexOf(b.v)).filter(r=>r.v!=='OK').map(r=>'| '+r.site+' | '+r.v+' | '+(r.stories[0]?what(r.stories[0]):'')+' | '+(r.stories[1]?what(r.stories[1]):'')+' |').join('\n')+'\n\nRead cleanly: '+rows.filter(r=>r.v==='OK').map(r=>r.site).join(', ')+'.\n')}
+})();

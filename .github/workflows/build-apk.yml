@@ -39,6 +39,7 @@ on:
       - "scripts/make-demo-art.js"
       # The nightly check-up and the speed tools only look at the app; they never ship in it.
       - "scripts/selfcheck/**"
+      - "scripts/rules/**"
       - "tools/**"
       - ".gitignore"
   workflow_dispatch:

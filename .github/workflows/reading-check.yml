@@ -1,0 +1,54 @@
+# CyPress: how well does the app read the sites in its own lists? (AI-PLAN step 2 item 1, step 1 of it)
+# Two fresh stories from a moving sample of the listed sites, read by the app's own reader in a headless copy of
+# the app. A plain script: no model, no cost. It changes nothing in the app and keeps no story text.
+# The report goes to the "reading-status" branch (replaced on every run).
+# Start it by hand, or by pushing a change under scripts/rules/ on a claude/ branch. Not on a timer yet.
+name: Reading check
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "scripts/rules/**"
+      - ".github/workflows/reading-check.yml"
+  workflow_dispatch:
+    inputs:
+      sites:
+        description: "How many sites to sample"
+        type: string
+        default: "120"
+
+permissions:
+  contents: write
+
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          for i in 1 2; do
+            npm install -g --no-audit --no-fund playwright@1.63.0 && npx -y playwright@1.63.0 install --with-deps chromium && break
+            [ "$i" = 2 ] && exit 1; sleep 20
+          done
+      - name: Read two stories from each sampled site
+        run: |
+          mkdir -p reading-out
+          node scripts/rules/sample.js --sites "${{ inputs.sites || '120' }}" --json reading-out/report.json --md reading-out/README.md
+      - name: Publish the report
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f reading-out/README.md ] || { echo "No report was written."; exit 0; }
+          sed -n '1,60p' reading-out/README.md >> "$GITHUB_STEP_SUMMARY"
+          cd reading-out
+          git init -q -b reading-status .
+          git add -A
+          git -c user.name=reading-check -c user.email=reading-check@users.noreply.github.com commit -qm "Reading check of ${GITHUB_SHA} (${GITHUB_REF_NAME})"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" reading-status
