@@ -15635,8 +15635,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.06b';const APP_LABEL='1.461';
-const CHANGES=["Changing the theme is quicker when you go back to one you have already used.","In the World Edition on narrow screens, the Contents title and the editor's page no longer start on top of the line under Close.","Small speed fixes when a story opens and on the cover."];
+const APP_VERSION='2026.12.06c';const APP_LABEL='1.462';
+const CHANGES=["In the World Edition, when several outlets report the same story, a one-line summary is written by a machine from what they reported. It is always marked \"Written by a machine\" with the number of outlets, and the publisher's own words are one tap away in the story.","You can turn these summaries off in Settings, under Magazine and digest."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
