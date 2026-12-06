@@ -50,6 +50,13 @@ it already fetches in the background).
 4. **A new theme every month.** A model proposes colors and fonts; a script measures every text/background
    pair and rejects failures; the theme appears in the picker. Cents. Keep a one-tap "retire this theme".
 
+### 2b. ADDED BY DAVID, 6 Dec 2026 ('Add 1-4') - after step 2 items 2 then 1, which he ordered first
+All four are built ahead with the edition (desk.js / set.js style: choose, never write; a checker drops bad answers; nothing changes on failure).
+1. **The desk picks "One Good Thing" and "The Number".** Today the app matches keywords (`GOODRE`, `NUMRE`); the desk chooses from the printed stories, or answers "none today". The phone keeps its keyword pick as the fallback.
+2. **A cover suitability check.** Before an issue goes out, the cover picture and headline are looked at together: nothing graphic, no cheerful picture over a grim headline, no unreadable crop. A failing cover falls back to the next-best story.
+3. **Running order.** The desk orders stories within a section for rhythm: heavy stories spaced, a section ends lighter. Order only; no story added or removed.
+4. **A sponsored and filler filter.** Advertorials, deals posts and "10 best" lists from built-in sites are flagged so they never make the Daily or the World Edition; they stay in All Stories.
+
 ### 3. LATER (not agreed yet; raise again once step 2 is running, or when there are subscribers)
 From the 23-idea verdict, "Phase 2, opt-in helpers" - these make live calls, so cost grows with readers:
 - Welcome helper: type your interests, get a starting set of sites from the vetted catalog (about $2.40 per
