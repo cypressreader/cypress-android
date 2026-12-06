@@ -28,6 +28,8 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+**5 Dec 8:37 PM Pacific: DAVID SAID `Build`. 1.460 (web 2026.12.06a) PUSHED TO MAIN** = every review fix listed below (from branch `claude/handoff-continuation-ybrpgu`). Before the push: the build's 17 guards (syntax, pdf x2, privacy_hosts, 13 magazine guards) 0 fails, edit selfcheck ok; the layout grid was NOT run locally (magazine layout untouched apart from the arrow-key listener) - the build's own gate runs it. NEXT 3: (1) the main build's verdict -> David; (2) his findings on 1.460 (Fold title + Play Daily bar at larger text, tap outside a pop-up); (3) speed session for 7 + S14, then magazine Contents at 130%, then AI-PLAN.md step 1.
+
 **6 Dec evening, DAVID'S PICKS (fix all of these; work in small commits, tick off here as each lands):**
 Findings 1 2 3 4 5 6 7 8 9 10 11 12 14 15 16 17 19 20 21 22; small S1-S16 (all); ideas I1 I2 I3 I5 I6.
 NOT picked: 13 as a finding (but I5 = show all finished themes in the picker covers it), 18 / I4 (drawer), T1
