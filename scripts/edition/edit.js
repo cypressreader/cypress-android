@@ -53,7 +53,7 @@ function lay(f,got){
  for(const e of f.editions||[])(e.sections||[]).forEach(s=>[...(s.stories||[]),...(s.spare||[])].forEach((st,i)=>{
   let c=seen.get(st.l);
   if(!c){const g=text.get(st.l)||byTitle.get(String(st.t||'').toLowerCase().slice(0,60))||null;
-   c={no:cards.length+1,link:st.l,title:st.h||st.t||'',outlet:st.o||'',dek:st.dek||'',words:g?g.words||0:0,
+   c={no:cards.length+1,link:st.l,title:st.h||st.t||'',outlet:st.o||'',dek:st.dek||'',sum:st.sum||'',sumN:st.sumN||0,sofar:st.sofar||[],words:g?g.words||0:0,
       opening:g?String(g.text||'').replace(/\s*\n\s*/g,' ¶ ').slice(0,900):'',where:[]};
    seen.set(st.l,c);cards.push(c)}
   c.where.push((e.name||e.id)+' / '+s.name+(i>=(s.stories||[]).length?' (STAND-BY: printed only if a story on this page is refused - judge it like any other)':i===0?' (opens the section)':''))}));
@@ -73,6 +73,9 @@ function sheet(cards,f){
   L.push('- **where**: '+c.where.join('; '));
   L.push('- **outlet**: '+c.outlet+'   **length**: '+(c.words?c.words+' words':'NOT READ - the text is missing'));
   L.push('- **summary line**: '+(c.dek?c.dek:'(none)'));
+  /* the editing desk's own words (desk.js): not the publisher's, so they are read against the opening below (STYLEBOOK.md 2.6) */
+  if(c.sum)L.push('- **the desk\u2019s line** (written by the editing desk from '+c.sumN+' outlets\u2019 headlines, NOT by the publisher - check it against the opening; `"sum": false` drops it): '+c.sum);
+  if(c.sofar.length)L.push('- **the story so far** (written by the editing desk from earlier issues; `"sofar": false` drops it): '+c.sofar.join(' | '));
   L.push('- **opening**: '+(c.opening||'(no text was read for this story: refuse it under 2.1)'));
   L.push('')}
  return L.join('\n')}
@@ -81,16 +84,21 @@ function applyVerdicts(f,cards,vs){
  const nos=new Set(cards.map(c=>String(c.no)));
  const stray=Object.keys(vs).filter(k=>!nos.has(String(k)));
  if(stray.length)return{err:'verdicts for stories that are not on the sheet: '+stray.join(', ')+' - nothing written'};
- const out={kept:0,refused:[],dekless:[],partial:[],byRule:{}},drop=new Set(),nodek=new Set(),part=new Map();
+ const out={kept:0,refused:[],dekless:[],sumless:[],partial:[],byRule:{}},drop=new Set(),nodek=new Set(),nosum=new Set(),nosofar=new Set(),part=new Map();
  for(const c of cards){const v=vs[c.no]||vs[String(c.no)];
   if(!v||v.keep!==true){drop.add(c.link);const rule=(v&&v.rule)||'unread';out.byRule[rule]=(out.byRule[rule]||0)+1;
    out.refused.push({no:c.no,title:c.title,where:c.where[0],rule,why:(v&&v.why)||'no verdict - a story nobody read is not printed'});continue}
   out.kept++;if(v.dek===false&&c.dek){nodek.add(c.link);out.dekless.push({no:c.no,title:c.title,why:v.why||''})}
+  if(v.sum===false&&c.sum){nosum.add(c.link);out.sumless.push({no:c.no,title:c.title,what:'the desk\u2019s line',why:v.why||''})}
+  if(v.sofar===false&&c.sofar.length){nosofar.add(c.link);out.sumless.push({no:c.no,title:c.title,what:'the story so far',why:v.why||''})}
   if(Array.isArray(v.except)&&v.except.length){part.set(c.link,v.except.map(String));out.partial.push({no:c.no,title:c.title,except:v.except,rule:v.rule||'2.3',why:v.why||''});out.byRule[v.rule||'2.3']=(out.byRule[v.rule||'2.3']||0)+1}}
  const gone=(e,st)=>drop.has(st.l)||((part.get(st.l)||[]).some(x=>x===(e.name||'')||x===e.id));
  const counts=(f.editions||[]).map(e=>({name:e.name||e.id,left:(e.sections||[]).reduce((n,s)=>n+(s.stories||[]).filter(st=>!gone(e,st)).length,0)}));
  const thin=counts.filter(c=>c.left<MIN);
  if(thin.length)return{...out,err:'these verdicts would leave '+thin.map(c=>c.name+' with '+c.left+' stories').join(' and ')+' (the minimum is '+MIN+'). Nothing written: re-read STYLEBOOK.md section 2.4, "these are not reasons to refuse".',counts};
+ /* the editing desk's words the editor would not print come off the story wherever it sits, stand-bys included */
+ for(const e of f.editions||[])for(const sc of e.sections||[])for(const st of [...(sc.stories||[]),...(sc.spare||[])]){
+  if(nosum.has(st.l)){delete st.sum;delete st.sumN}if(nosofar.has(st.l)){delete st.sofar;delete st.sofarFrom}}
  for(const e of f.editions||[]){
   /* THE DESK'S SIZE, NOT THE COUNT THIS ISSUE HAPPENED TO CARRY (30 Nov 2026). `want` was the number of
      stories already in the section, so a refusal could only ever be made back up to the thin number the
@@ -121,6 +129,9 @@ if(process.argv.includes('--selfcheck')){
  {const f=mk(),c=lay(f,got);t('lays each story out once, with its text',c.length===14&&c[0].words===500&&/¶/.test(c[0].opening)&&c[1].words===0)}
  {const f=mk(),c=lay(f,got),all=Object.fromEntries(c.map(x=>[x.no,{keep:true}]));all[1]={keep:false,rule:'2.2',why:'a column'};all[2]={keep:true,dek:false};
   const r=applyVerdicts(f,c,all);t('a refused story is removed and a bad summary dropped',!r.err&&r.refused.length===1&&f.editions[0].sections[0].stories.length===7&&!f.editions[0].sections[0].stories[0].dek&&r.byRule['2.2']===1)}
+ {const f=mk();Object.assign(f.editions[0].sections[0].stories[2],{sum:'A line.',sumN:3,sofar:['Before.'],sofarFrom:['2026-01-01']});Object.assign(f.editions[0].sections[0].stories[3],{sum:'Kept line.',sumN:2});
+  const c=lay(f,got),all=Object.fromEntries(c.map(x=>[x.no,{keep:true}]));all[3]={keep:true,sum:false,sofar:false,why:'says more than the story'};
+  const r=applyVerdicts(f,c,all),h=f.editions[0].sections[0].stories;t('the desk\u2019s line and so-far are shown, and dropped only when refused',/the desk\u2019s line/.test(sheet(c,f))&&!r.err&&r.sumless.length===2&&!h[2].sum&&!h[2].sofar&&h[3].sum==='Kept line.')}
  {const f=mk(),c=lay(f,got),some=Object.fromEntries(c.slice(0,12).map(x=>[x.no,{keep:true}]));
   const r=applyVerdicts(f,c,some);t('a story with no verdict is removed',!r.err&&r.refused.length===2&&r.refused[0].rule==='unread')}
  {const f=mk(),c=lay(f,got);const r=applyVerdicts(f,c,{'99':{keep:true}});t('a verdict for a story not on the sheet stops everything',!!r.err&&f.editions[0].sections[0].stories.length===8)}
@@ -187,8 +198,9 @@ const r=applyVerdicts(f,sh.cards,JSON.parse(fs.readFileSync(VERD,'utf8')));
 for(const x of r.refused||[])console.log('  --  #'+x.no+' ['+x.rule+'] '+String(x.title).slice(0,58)+'  -  '+x.why);
 for(const x of r.partial||[])console.log('  -/  #'+x.no+' ['+x.rule+'] taken out of '+x.except.join(', ')+': '+String(x.title).slice(0,46)+(x.why?'  -  '+x.why:''));
 for(const x of r.dekless||[])console.log('  ~~  #'+x.no+' summary dropped: '+String(x.title).slice(0,50)+(x.why?'  -  '+x.why:''));
+for(const x of r.sumless||[])console.log('  ~~  #'+x.no+' '+x.what+' dropped: '+String(x.title).slice(0,50)+(x.why?'  -  '+x.why:''));
 if(r.err){console.error('\n'+r.err);process.exit(2)}
-console.log('\nread '+sh.cards.length+', kept '+r.kept+', refused '+r.refused.length+(Object.keys(r.byRule).length?' ('+Object.entries(r.byRule).map(([k,n])=>n+' under '+k).join(', ')+')':'')+', summaries dropped '+r.dekless.length);
+console.log('\nread '+sh.cards.length+', kept '+r.kept+', refused '+r.refused.length+(Object.keys(r.byRule).length?' ('+Object.entries(r.byRule).map(([k,n])=>n+' under '+k).join(', ')+')':'')+', summaries dropped '+r.dekless.length+', desk lines dropped '+(r.sumless||[]).length);
 if(r.topped)console.log('  '+r.topped+' more kept stand-by stor'+(r.topped===1?'y':'ies')+' added to editions under '+TOPUP+' stories');
 if(r.promoted)console.log('  '+r.promoted+' stand-by stor'+(r.promoted===1?'y':'ies')+' took a refused story\u2019s place');
 for(const c of r.counts)console.log('  '+c.name+': '+c.left+' stories'+(r.promoted?' before the stand-bys':''));

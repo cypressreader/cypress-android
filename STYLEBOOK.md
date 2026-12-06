@@ -125,6 +125,24 @@ The line under the headline is the publisher's own, from its feed. **Drop the li
 - is cut off mid-sentence, or is feed furniture ("Read more", "The post … appeared first on…");
 - is an advertisement for the article rather than a summary of it.
 
+### 2.6 Is the desk's line true to the story?
+
+Some stories also carry **the desk's line**: one sentence written by the editing desk (a Claude call in the
+build, `scripts/edition/desk.js`) from the headlines and feed summaries of several outlets. It is the only
+sentence in the magazine that no publisher wrote, so it is held to the hardest test, and you are the only one
+who has read the story's opening beside it. **Drop the line** (`"sum": false`, the story stays) if it:
+
+- says anything the opening and the summary do not support - a number, a name, a cause, a claim of who did what;
+- states as fact what the story only attributes ("police say", "according to state media");
+- is about a different event from the one this story reports (a join that went wrong);
+- takes a side, or is louder than the story;
+- reads badly - a sentence you would not put under a headline.
+
+A running story may also carry **the story so far**, up to three lines from earlier issues. Drop it
+(`"sofar": false`) if a line is about a different story, or says something you can see is wrong.
+
+When unsure, drop it: the story loses nothing, because the publisher's own summary line is still there.
+
 ---
 
 ## 3. The back half is held to a higher bar
@@ -200,6 +218,7 @@ One line of JSON per story number on the reading sheet:
 - `rule` is the section of this stylebook the story fails, so a refusal can be checked afterwards.
 - `why` is one plain sentence a reader could understand.
 - `dek: false` drops the summary line and keeps the story.
+- `sum: false` drops the desk's line (2.6) and keeps the story; `sofar: false` drops the story so far.
 
 Say in your note how many stories you read, how many you refused and under which rule, and name any you
 were unsure about. David would rather hear about a story you nearly printed than find it on his phone.
