@@ -3099,3 +3099,8 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Tap outside a pop-up (a confirmation box, Add a site on the Fold) closes it; a tap inside does not; dragging a text selection out of a box does not.
 - Fold, two panes, Android font size 115% and 130%: the title reads "The Daily" in full; the Play Daily bar shows "N left · N min" in full with the arrow and the button.
 - Brief page: Today is marked, and tapping Today returns to the cover.
+
+## Preview build #887 (6 Dec 2026) - on the Fold, inner screen
+- [ ] World Edition: turn the cover forward 5+ times (tap the edge and by finger). The back of the lifting page shows Contents, never the cover again; the page under it is the new right-hand page; after landing the new spread is on screen without a touch.
+- [ ] All Stories: scroll in the first minute after opening while sites are still arriving - fewer freezes than 1.462? (redraws are now spaced 3.5 s / 6 s apart)
+- [ ] World Edition section lead of a running story: 'The story so far - written by a machine' block reads well, label readable on a picture page.
