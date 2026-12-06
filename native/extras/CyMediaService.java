@@ -751,7 +751,7 @@ public class CyMediaService extends Service {
             PlaybackState ps = new PlaybackState.Builder()
                 .setActions(actions)
                 .addCustomAction(CA_REW, "Skip back", R.drawable.cy_ic_rew)
-                .addCustomAction(CA_FWD, "Forward 30 seconds", R.drawable.cy_ic_fwd)
+                .addCustomAction(CA_FWD, "Skip forward", R.drawable.cy_ic_fwd)
                 .setState(playing ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED,
                     pos, playing ? rate : 0f)
                 .build();
@@ -833,7 +833,7 @@ public class CyMediaService extends Service {
         b.addAction(action(R.drawable.cy_ic_rew, "Skip back", ACT_REW, 85)); compact[ci++] = n++;
         b.addAction(action(playing ? R.drawable.cy_ic_pause : R.drawable.cy_ic_play, playing ? "Pause" : "Play", ACT_TOGGLE, 82));
         compact[ci++] = n++;
-        b.addAction(action(R.drawable.cy_ic_fwd, "Forward 30 seconds", ACT_FWD, 86)); compact[ci++] = n++;
+        b.addAction(action(R.drawable.cy_ic_fwd, "Skip forward", ACT_FWD, 86)); compact[ci++] = n++;
         if (canNext) { b.addAction(action(R.drawable.cy_ic_next, "Next", ACT_NEXT, 83)); n++; }
         b.addAction(action(R.drawable.cy_ic_stop, "Stop", ACT_STOP, 84));
         Notification.MediaStyle style = new Notification.MediaStyle().setShowActionsInCompactView(java.util.Arrays.copyOf(compact, ci));

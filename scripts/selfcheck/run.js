@@ -82,9 +82,8 @@ function measure(){
   await p.goto(url);await p.waitForTimeout(2500);await p.click('text=Get started',{timeout:800}).catch(()=>{});
   if(names.length)await p.waitForFunction(n=>typeof items!=='undefined'&&Object.keys(items).length>=n,names.length,{timeout:60000}).catch(()=>errs.push('The sites did not all load within a minute.'));
   await p.waitForTimeout(3500);
-  const shot=async(key,what)=>{await p.waitForTimeout(1200);const f=String(s.n).padStart(2,'0')+'-'+key+'.jpg';await p.screenshot({path:path.join(OUT,f),type:'jpeg',quality:72});
+  const shot=async(key,what)=>{await p.waitForTimeout(1200);const f=String(s.n).padStart(2,'0')+'-'+key+'.jpg';if(process.env.PROBE){console.log(f+': '+JSON.stringify(await p.evaluate(process.env.PROBE).catch(e=>String(e.message))));await p.waitForTimeout(300)}await p.screenshot({path:path.join(OUT,f),type:'jpeg',quality:72});
    let found=[];try{found=await p.evaluate(measure)}catch(e){found=['The screen could not be measured: '+String(e.message).slice(0,120)]}
-   if(process.env.PROBE)console.log(f+': '+JSON.stringify(await p.evaluate(process.env.PROBE).catch(e=>String(e.message))));
    shots.push({file:f,situation:s.n,screen:what,found});};
   const step=async(fn,...a)=>{try{await p.evaluate(fn,...a)}catch(e){errs.push('A step of the walk failed: '+String(e.message).slice(0,160))}};
   await step(()=>{S.sel='today';render();scrollTo(0,0)});await shot('daily','The Daily, at the top');

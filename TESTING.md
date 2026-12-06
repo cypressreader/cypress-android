@@ -3125,3 +3125,8 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Unfolded, open a story, then tap Search in the list column: the search box and its close button stay inside the bar.
 - Daily cover, text size normal and one step larger: the headline's last line shows whole letters (g, p, y).
 - (1.467) Small or folded screen: open a story whose text starts with a tall (portrait) picture - page 1 shows the picture under the headline, not an empty page.
+
+## 1.468 (prepared 6 Dec 2026) - the player's skip times, on the Fold
+- Play a podcast, open the player: the third button under the controls shows two times ('15 s · 30 s') and a back-and-forward icon. Tap it: a Back row and a Forward row. Pick Back 10 s and Forward 1 min, tap Done: the two round skip buttons show 10 and 60 and jump that far.
+- The mini player's skip buttons and the lock-screen / notification skip buttons jump the same distances (the notification's icons are fixed drawings; only the distance changes).
+- The same with read-aloud (Play Daily). Note: read-aloud's forward jump is now 30 s by default (it was 15).
