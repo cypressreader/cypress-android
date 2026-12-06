@@ -37,6 +37,10 @@ on:
       - "scripts/demo-content.js"
       - "scripts/demo-shim.js"
       - "scripts/make-demo-art.js"
+      # The nightly check-up and the speed tools only look at the app; they never ship in it.
+      - "scripts/selfcheck/**"
+      - "tools/**"
+      - ".gitignore"
   workflow_dispatch:
     inputs:
       allow_degraded:
