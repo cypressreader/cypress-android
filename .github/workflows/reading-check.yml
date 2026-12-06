@@ -2,10 +2,12 @@
 # Two fresh stories from a moving sample of the listed sites, read by the app's own reader in a headless copy of
 # the app. A plain script: no model, no cost. It changes nothing in the app and keeps no story text.
 # The report goes to the "reading-status" branch (replaced on every run).
-# Start it by hand, or by pushing a change under scripts/rules/ on a claude/ branch. Not on a timer yet.
+# Start it by hand, or by pushing a change under scripts/rules/ on a claude/ branch. Every Monday morning by itself (the alarm: a site that stops reading well shows up here).
 name: Reading check
 
 on:
+  schedule:
+    - cron: "41 11 * * 1" # Mondays, 3:41 AM Pacific in winter, 4:41 AM in summer
   push:
     branches: ["claude/**"]
     paths:

@@ -3130,3 +3130,9 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Play a podcast, open the player: the third button under the controls shows two times ('15 s · 30 s') and a back-and-forward icon. Tap it: a Back row and a Forward row. Pick Back 10 s and Forward 1 min, tap Done: the two round skip buttons show 10 and 60 and jump that far.
 - The mini player's skip buttons and the lock-screen / notification skip buttons jump the same distances (the notification's icons are fixed drawings; only the distance changes).
 - The same with read-aloud (Play Daily). Note: read-aloud's forward jump is now 30 s by default (it was 15).
+
+## 1.469 (6 Dec 2026) - comics, podcasts and cleaner stories
+- [ ] Open a comic (xkcd or any comic site you follow): the strip and its caption show with NO "Partial story" note.
+- [ ] Open a podcast episode: its notes show with no "Partial story" note; play still works.
+- [ ] An ordinary news story that really fails to load still says "Partial story" with "Open on site".
+- [ ] A story on The Onion or MacRumors: no "Get The Onion Newsletter" heading, no "By subscribing..." line, no stray "Privacy Policy" link in the text.
