@@ -28,7 +28,9 @@ until then. David, 5 Dec: "let's wait till the review is done and fixes implemen
 3. A nightly check of the built-in site catalog (`CAT`): dead and moved addresses are a plain script; the model
    only refreshes the one-line descriptions.
 Inputs are headlines and the snippets publishers put in their own feeds, never full article text.
-Rough cost: $2-25/month, fixed whatever the number of readers. Cannot slow the phone (a few KB more in a file
+Rough cost: $2-25/month, fixed whatever the number of readers. MEASURED, first real build, 6 Dec 2026 4 AM Pacific
+(claude-opus-5-5, both editions): read 58,080 tokens, wrote 20,941, about $0.65 a build - two builds a day is about
+$39/month, above the estimate. The model is one setting (`DESK_MODEL`); a cheaper one would bring it under the estimate. Cannot slow the phone (a few KB more in a file
 it already fetches in the background).
 
 ### 2. NEXT (after phase 1 works unattended) - David's four picks, in this order
