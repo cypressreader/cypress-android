@@ -57,6 +57,16 @@ All four are built ahead with the edition (desk.js / set.js style: choose, never
 3. **Running order.** The desk orders stories within a section for rhythm: heavy stories spaced, a section ends lighter. Order only; no story added or removed.
 4. **A sponsored and filler filter.** Advertorials, deals posts and "10 best" lists from built-in sites are flagged so they never make the Daily or the World Edition; they stay in All Stories.
 
+### 2c. ALSO ADDED BY DAVID, 6 Dec 2026 ('Add 10-12, 1-3' from a second list)
+APP WORK, NO AI (do these first of the six - they finish what he reported on 6 Dec; tracked in FIXES.md too):
+- **Fewer background redraws.** The app still rebuilds and compares the list each time a site answers (1.465 only stopped the page changing). Batch arrivals into one update every few seconds.
+- **All Stories holds still too.** First fix the bug found on 6 Dec: with the same stories it draws differently twice running (a `.card` one draw, a `.fd-deck` the next). Then give it the Daily's keep-what-has-not-changed redraw (`setBlocks`, `SBSRC`), with `tests/keep_redraw.js` extended to hold it.
+- **Faster cold start.** Draw the saved Daily from last time at once and bring the rest of the app up behind it.
+EDITING DESK (built ahead, choose-never-write, checker, nothing changes on failure):
+- **Picture quality scoring.** Each World Edition picture rated (sharp, well lit, a real photo and not a logo or chart): the best gets the big slot, weak ones run small or not at all. Sits naturally with the picture desk (step 2 item 3).
+- **Art-directed sections.** A mood per section per day (calm, urgent, celebratory) from a fixed set; the page takes its accent color and headline weight from that set.
+- **Smarter headline breaks.** For cover and section-lead headlines the desk marks where a line may break, so no stranded word and no split name. Marks only; the words are the publisher's.
+
 ### 3. LATER (not agreed yet; raise again once step 2 is running, or when there are subscribers)
 From the 23-idea verdict, "Phase 2, opt-in helpers" - these make live calls, so cost grows with readers:
 - Welcome helper: type your interests, get a starting set of sites from the vetted catalog (about $2.40 per
