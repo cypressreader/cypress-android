@@ -3116,3 +3116,6 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Put the app away while the top is stale and come back: it is up to date on return, with no visible redraw.
 - A held card (old headline still showing) opens its own story when tapped.
 - When a new edition arrives while the old cover is on screen: note how odd old-cover-over-new-sections looks before scrolling.
+- All Stories (same branch): open at the top while sites answer - nothing on screen may change; scroll away, pause, come back - it is up to date. Cards must not re-deal into different shapes on a refresh any more.
+- Far down the Daily or All Stories, cause a redraw (mark a section read, change text size): the story you were looking at stays where it was.
+- Find-in-story highlight, saved highlights, read-aloud highlight and text selection still show their colors (their fallback rules moved).
