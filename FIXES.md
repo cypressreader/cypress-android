@@ -406,3 +406,6 @@ retune. Gates can be run on a branch for free with `[apk]` in the commit message
 - Fewer background redraws: batch site arrivals into one update every few seconds (1.465 only stopped the page changing).
 - All Stories draws differently twice running with the same stories (.card then .fd-deck); fix, then give it the Daily's keep-in-place redraw and extend tests/keep_redraw.js.
 - Faster cold start: draw the saved Daily at once, bring the rest up behind it.
+
+- (6 Dec 2026, nightly check-up) SMALL PHONE, TALL FIRST PICTURE: on a 360x640 screen a story whose text starts with a subheading + a tall (portrait) picture leaves page 1 empty below the date; the pair does not fit under the headline block and moves whole to page 2. Reproduce: `ONLY=2 PICS=docs/shots/phone-daily-light.jpg node scripts/selfcheck/run.js`, look at 02-story.jpg. `fitPage1` territory; rare (small screen + tall lead picture that is not the hero). Not fixed.
+- (6 Dec 2026) `tests/feed_search.js` 2 FAILs unrelated to layout: 'personal development' does not list James Clear in the first 5; topics name 'Breaking Muscle' and 'Wait But Why', which are not in the list.

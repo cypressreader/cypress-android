@@ -716,7 +716,7 @@ u.nd{width:8px;height:8px;padding:0;border-radius:50%;background:var(--logo,var(
 #q{width:0;opacity:0;padding:9px 0;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:inherit;outline:0;-webkit-appearance:none;appearance:none;transition:width var(--dur-2),opacity var(--dur-2)}
 #q::-webkit-search-cancel-button{display:none}
 .srch:not(.open) #q{visibility:hidden}/* a23 F5: the collapsed box is not a hidden keyboard stop */
-.srch.open #q{width:min(240px,40vw);opacity:1;padding:9px 4px}
+.srch.open #q{width:min(240px,40vw);opacity:1;padding:9px 4px}/* in a narrow column on a wide screen (the Fold's list beside a story) the box gives way instead of running out of the bar */.srch.open,.srch.open #q{min-width:0}
 /* F6: on a phone the search field takes the title's place instead of squeezing it to "T…" */
 body.narrow .top:has(>#srch.open) #ttl{display:none}
 body.narrow .srch.open #q{width:min(240px,52vw)}
@@ -5201,6 +5201,8 @@ html.rmo :is(.skr i,.skr b,.skc,.skp,.lhl i):where(i),html.rmo :is(.skr i,.skr b
 .fd-brief h4{display:flex;align-items:baseline;gap:8px;margin:0 0 8px -18px;font:italic 500 22px var(--disp,var(--serif));letter-spacing:0;text-transform:none;color:var(--ink)}
 .fd-brief h4 small{font:600 11px var(--sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--fa,var(--logo))}
 a.fd-bl.cvlead{overflow:visible;contain:layout}
+/* the Daily cover's headline is set tighter than its letters are tall, so the tails of g, p, y on its last line hang below the link's box and were cut off by it: the box reaches 10px lower and takes the same 10px back, so nothing under it moves (nightly check-up, 6 Dec 2026) */
+.dcov a.dcv-lead{padding-bottom:10px;margin-bottom:-10px}
 .fd-bl{position:relative;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;padding:6px 0 12px;border:0}
 .fd-bl::before{content:"";position:absolute;left:-18px;top:11px;width:10px;height:10px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:2px solid var(--fa,var(--logo))}
 .fd-bl.read::before{border-color:var(--ln)}
@@ -5356,6 +5358,8 @@ html body #grid .card.noimg:is(.nr-lead,.nr-hero,.lead):not(.list-row) .src :is(
 html body :is(#grid[data-w="mag"] .card:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card[data-ed]:not(.nr),#grid:not(.list):not([data-cards=narrow]):not([data-cards=compact]) .card[data-ed]:not(.lead):not(.nr):not(.list-row):not(.noimg)):where(.card){height:auto!important;align-self:stretch!important}
 html body :is(#grid[data-w="mag"] .card:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card[data-ed]:not(.nr),#grid:not(.list):not([data-cards=narrow]):not([data-cards=compact]) .card[data-ed]:not(.lead):not(.nr):not(.list-row):not(.noimg))>.tx{flex:1 1 auto;display:flex!important;flex-direction:column}
 html body :is(#grid[data-w="mag"] .card:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card[data-ed]:not(.nr),#grid:not(.list):not([data-cards=narrow]):not([data-cards=compact]) .card[data-ed]:not(.lead):not(.nr):not(.list-row):not(.noimg))>.tx>:last-child{margin-top:auto}
+/* a card with no summary and no room to spare: the footer, pushed to the foot of the card, landed its line on the headline (seen in Search by the nightly check-up, 6 Dec 2026) */
+#grid[data-w="card"]:not(.nr):not(.wire)>.card[data-ed]:not(.nr)>.tx>:is(h2,h3):where(h2):has(+.cfoot,+.lq+.cfoot),#grid[data-w="card"]:not(.nr):not(.wire)>.card[data-ed]:not(.nr)>.tx>:is(h2,h3):where(h3):has(+.cfoot,+.lq+.cfoot){margin-bottom:8px}
 html body :is(#grid[data-w="mag"] .card:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card[data-ed]:not(.nr),#grid:not(.list):not([data-cards=narrow]):not([data-cards=compact]) .card[data-ed]:not(.lead):not(.nr):not(.list-row):not(.noimg))>img,html body :is(#grid[data-w="mag"] .card:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card[data-ed]:not(.nr),#grid:not(.list):not([data-cards=narrow]):not([data-cards=compact]) .card[data-ed]:not(.lead):not(.nr):not(.list-row):not(.noimg))>pf-i{max-height:300px}/* a tile that spans a wide row keeps a modest photo, never a wall */
 /* David 2026-10-31: a story without a photo is a panel in its site's color with a large initial, the way the phone shows it, wherever it sits as a tile */
 html[data-theme] body :is(#grid[data-w="mag"] .card.noimg:is(.nr-row,.nr-late),#grid.wire[data-w="mag"] .card.noimg[data-ed]:not(.lead):not(.nr),#grid[data-w="card"]:not(.nr)>.card.noimg[data-ed]:not(.nr),#grid[data-w="mag"]:not(.nr):not(.wire)>.card.noimg[data-ed]:not(.nr)):where(.card){background:linear-gradient(150deg,color-mix(in srgb,var(--b) 100%,#fff 12%),color-mix(in srgb,var(--b) 100%,#000 35%))!important;border-color:transparent!important;color:#fff!important;position:relative}
@@ -15710,8 +15714,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.06g';const APP_LABEL='1.466';
-const CHANGES=["What you are looking at no longer changes under your eyes. When new stories arrive, the Daily and All Stories bring the parts that are out of view up to date right away and leave what is on screen alone; that part catches up once you have scrolled past it or put the app away.","All Stories holds still. A refresh used to deal the whole page again into different shapes; now a story keeps its place and its look.","When a page updates while you are far down the Daily or All Stories, the story you were reading stays exactly where it was.","The app opens on the CyPress masthead and lifts to a finished Daily, instead of showing the page while it fills in.","Scrolling does a little less work, most of all on large and folding screens."];
+const APP_VERSION='2026.12.06h';const APP_LABEL='1.467';
+const CHANGES=["In Search, the thin line at the foot of a result no longer sits on top of its headline.","On a folding screen with a story open beside the list, the search box stays inside its bar instead of running off the edge.","The last line of the Daily cover's headline is no longer cut off at the bottom: letters like g, p and y keep their tails."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */

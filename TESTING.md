@@ -3119,3 +3119,8 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - All Stories (same branch): open at the top while sites answer - nothing on screen may change; scroll away, pause, come back - it is up to date. Cards must not re-deal into different shapes on a refresh any more.
 - Far down the Daily or All Stories, cause a redraw (mark a section read, change text size): the story you were looking at stays where it was.
 - Find-in-story highlight, saved highlights, read-aloud highlight and text selection still show their colors (their fallback rules moved).
+
+## 1.467 (prepared 6 Dec 2026, from the nightly check-up's first findings) - on the Fold
+- Search for a word: in each result card the thin line above '1 min - 2-min read' has a gap between it and the headline.
+- Unfolded, open a story, then tap Search in the list column: the search box and its close button stay inside the bar.
+- Daily cover, text size normal and one step larger: the headline's last line shows whole letters (g, p, y).

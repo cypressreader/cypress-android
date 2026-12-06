@@ -11,6 +11,8 @@
  *   node scripts/selfcheck/run.js            tonight's eight situations -> selfcheck-out/
  *   DAY=3 node scripts/selfcheck/run.js      the situations of another night (they rotate by the day)
  *   ONLY=2 node scripts/selfcheck/run.js     one situation
+ *   PICS=a.jpg,b.jpg ...                    other test pictures (a tall one found the empty first page of 6 Dec 2026)
+ *   PROBE='js' ...                           also prints that expression's value on every screen (for chasing a finding)
  */
 const fs=require('fs'),path=require('path'),http=require('http');
 const {bigText,ROOT}=require('../edition/app');
@@ -37,7 +39,7 @@ const NAMES='Harbor Ledger Signal Courier Beacon Dispatch Tribune Herald Gazette
 const HEADS=['Council approves the harbor plan after a night of debate','Rain','A very long headline about a regional transport authority that reconsidered its timetable for the third time this year, and what riders in four counties said about it afterwards',
  'Museum reopens its east wing','Why the price of bread moved twice in one month','Q&A: the engineer who rebuilt the bridge','Schools to close early on Friday','Internationalization-heavy Bundesverfassungsgericht ruling surprises observers',
  'Team wins','The quiet return of the night train','Markets steady as talks continue into a second week','“We did not expect this many people,” organizers say'];
-const pics=['docs/shots/laptop.jpg','docs/shots/tablet-daily.jpg','docs/shots/laptop.jpg']/* wide pictures, the shape news photographs come in */.map(f=>fs.readFileSync(R+'/'+f));
+const pics=(process.env.PICS?process.env.PICS.split(','):['docs/shots/laptop.jpg','docs/shots/tablet-daily.jpg','docs/shots/laptop.jpg'])/* wide pictures, the shape news photographs come in */.map(f=>fs.readFileSync(R+'/'+f));
 const para=j=>`<p>Officials said the plan would move ahead despite questions about cost and timing, and several people close to the talks described paragraph ${j} of the agreement as the hardest to settle.</p>`;
 const feedXml=(nm,k)=>`<?xml version="1.0"?><rss xmlns:media="http://search.yahoo.com/mrss/"><channel><title>${nm}</title>${Array.from({length:14},(_,i)=>{const h=HEADS[(i+k*5)%HEADS.length];
  return `<item><title>${h}${i>=HEADS.length?' ('+nm+')':''}</title><link>https://${nm.toLowerCase()}.test/story-${i}</link><pubDate>${new Date(Date.now()-(i*47+k*13)*6e4).toUTCString()}</pubDate><description>${h}. A short summary the site wrote for its own list of stories.</description>${(i+k)%4===3?'':`<media:content url="https://${nm.toLowerCase()}.test/img-${(i+k)%3}.jpg" medium="image" width="1600" height="900"/>`}</item>`}).join('')}</channel></rss>`;
@@ -82,6 +84,7 @@ function measure(){
   await p.waitForTimeout(3500);
   const shot=async(key,what)=>{await p.waitForTimeout(1200);const f=String(s.n).padStart(2,'0')+'-'+key+'.jpg';await p.screenshot({path:path.join(OUT,f),type:'jpeg',quality:72});
    let found=[];try{found=await p.evaluate(measure)}catch(e){found=['The screen could not be measured: '+String(e.message).slice(0,120)]}
+   if(process.env.PROBE)console.log(f+': '+JSON.stringify(await p.evaluate(process.env.PROBE).catch(e=>String(e.message))));
    shots.push({file:f,situation:s.n,screen:what,found});};
   const step=async(fn,...a)=>{try{await p.evaluate(fn,...a)}catch(e){errs.push('A step of the walk failed: '+String(e.message).slice(0,160))}};
   await step(()=>{S.sel='today';render();scrollTo(0,0)});await shot('daily','The Daily, at the top');
