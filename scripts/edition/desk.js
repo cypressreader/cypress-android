@@ -62,8 +62,8 @@ const STOP=new Set(('about after again against also amid among and are back been
  'two under until was week were what when where which while who why will with would year years you your').split(' '));
 const low=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'');
 const words=x=>low(x).replace(/[’']s\b/g,'').split(/[^a-z0-9]+/).filter(Boolean);
-/* the words of a headline that say what it is about: four letters or more, not grammar */
-const keys=x=>new Set(words(x).filter(w=>w.length>=4&&!STOP.has(w)));
+/* the words of a headline that say what it is about: four letters or more and not grammar, or a number (F-16, 737) */
+const keys=x=>new Set(words(x).filter(w=>(w.length>=4&&!STOP.has(w))||/^\d{2,}$/.test(w)));
 const nums=x=>(String(x||'').match(/\d[\d,.]*\d|\d/g)||[]).map(n=>n.replace(/,/g,''));
 /* capitalised words that are not simply the start of the sentence */
 const names=x=>{const out=[],t=String(x||'').split(/\s+/);
@@ -93,8 +93,12 @@ function gate(S,P,M,reply){
   for(const b of Array.isArray(r.same)?r.same:[]){
    const other=S[b]||P[b];
    if(!other||b===r.id){no(r.id,'join','names '+b+', which is not on the list');continue}
-   const ka=keys(a.t),shared=[...keys(other.t)].some(w=>ka.has(w)||[...ka].some(x=>x.length>=5&&w.length>=5&&x.slice(0,5)===w.slice(0,5)));
-   if(!shared){no(r.id,'join','"'+a.t.slice(0,50)+'" and "'+other.t.slice(0,50)+'" share no word');continue}
+   /* one real word shared by the two headlines, or two shared across everything given for them (headline,
+      summary, the other outlets' words): 'US military investigating if friendly fire downed F-16 near Iran' and
+      'Trump says pilot rescued after US F-16 crashes in Strait of Hormuz' share only 'F-16' as headlines */
+   const hit=(A,B)=>[...B].filter(w=>A.has(w)||[...A].some(x=>x.length>=5&&w.length>=5&&x.slice(0,5)===w.slice(0,5))).length;
+   const all=x=>keys([x.t,x.dek||''].concat((x.sibs||[]).map(z=>(z.t||'')+' '+(z.d||''))).join(' '));
+   if(!hit(keys(a.t),keys(other.t))&&hit(all(a),all(other))<2){no(r.id,'join','"'+a.t.slice(0,50)+'" and "'+other.t.slice(0,50)+'" share no word');continue}
    if(S[b])joins.push([r.id,b]);else pools.push([r.id,b]);
   }}
  const folded={};for(const [a,b] of joins){(folded[a]=folded[a]||[]).push(b);(folded[b]=folded[b]||[]).push(a)}
@@ -118,7 +122,7 @@ function gate(S,P,M,reply){
   const tags=[];
   for(const t0 of Array.isArray(r.tags)?r.tags:[]){const t=String(t0||'').replace(/\s+/g,' ').trim();
    if(!t)continue;
-   if(t.length>28||t.split(' ').length>3||!/^[\p{L}\p{N} &'’.-]+$/u.test(t)){no(r.id,'tag','"'+t.slice(0,40)+'" is not a short plain tag');continue}
+   if(t.length>30||t.split(' ').length>4||!/^[\p{L}\p{N} &'’.-]+$/u.test(t)){no(r.id,'tag','"'+t.slice(0,40)+'" is not a short plain tag');continue}
    if(tags.length<3&&!tags.some(x=>low(x)===low(t)))tags.push(t)}
   if(tags.length)o.tags=tags;
   const past=(Array.isArray(r.past)?r.past:[]).filter(id=>M[id]),sf=(Array.isArray(r.sofar)?r.sofar:[]).map(x=>String(x||'').replace(/\s+/g,' ').trim()).filter(Boolean);
@@ -180,15 +184,15 @@ That is everything you know about these events. Use nothing from your own memory
 
 For every story, answer:
 
-"same": the ids of other entries in "stories" or "pool" that report the SAME EVENT - the same thing happening, not merely the same subject, person or running saga. Two reports of one court ruling are the same event; the ruling and a reaction to it the next day are not. Two match reports of one game are; two games are not. When in doubt, leave it out: a wrong join deletes a real story from the magazine.
+"same": the ids of other entries in "stories" or "pool" that report the SAME EVENT - the same incident in the same news cycle, not merely the same subject, person or running saga. Reports of one incident are the same event even when their headlines lead on different details of it: the crash and the inquiry opened into it that day, the attack and its death toll, the appointment and the profile of the person appointed. A separate development on a later day is not the same event (the ruling, then the appeal; the shooting, then the victim being named days later), and neither are two different subjects raised in one speech or interview. Two match reports of one game are the same; two games are not. Never put an "earlier" id here. When in doubt, leave it out: a wrong join deletes a real story from the magazine.
 
-"line": one sentence, 12 to 30 words, plain and calm, saying what happened, written from what the outlets reported between them. Only write one when at least two outlets' words are given for the story (its own plus "also", or entries you joined in "same"); otherwise return "". State only what the given text states. Prefer the facts several outlets agree on; where they differ on a figure, leave the figure out. No opinion, no adjectives the outlets did not earn, no question, no quotation marks, no "reportedly" stacked on an allegation the outlets attribute - keep the attribution instead ("prosecutors say"). Do not repeat the headline. Present tense or simple past, whichever reads naturally. US spelling.
+"line": one sentence, 12 to 30 words, plain and calm, saying what happened, written from what the outlets reported between them. Only write one when at least two outlets' words are given for the story (its own plus "also", or entries you joined in "same"); otherwise return "". Feed summaries are sometimes junk - a dateline alone, a photo caption, the headline again, text about something else entirely; ignore those, and an outlet that gave nothing usable does not count toward the two. If all you could do is say the headline again in other words, return "". State only what the given text states. Prefer the facts several outlets agree on; where they differ on a figure, leave the figure out. No opinion, no adjectives the outlets did not earn, no question, no quotation marks, no "reportedly" stacked on an allegation the outlets attribute - keep the attribution instead ("prosecutors say"). Do not repeat the headline. Present tense or simple past, whichever reads naturally. US spelling.
 
 "fmt": what kind of piece the headline and summary show it to be, one of: news, analysis, interview, explainer, feature, profile, review, obituary, opinion, pictures, live. Use "news" when unsure.
 
-"tags": up to three topic tags of one to three words each, the sort a reader would use to find more on the subject ("Ukraine war", "Interest rates", "Formula 1"). Names and places are good tags. No tag that only repeats the section.
+"tags": up to three topic tags of one to four words each, the sort a reader would use to find more on the subject ("Ukraine war", "Interest rates", "Formula 1"). Names and places are good tags. No tag that only repeats the section.
 
-"past" and "sofar": only for a story that clearly continues something in "earlier". "past" lists the ids of those earlier entries; "sofar" is up to three short lines (each one sentence, 6 to 20 words, oldest first) saying what the magazine printed before, using only those earlier entries. Start a line with its day when it helps ("Tuesday: ..."), working the day out from "d". Most stories have neither: return empty lists.
+"past" and "sofar": only for a story that is a NEW DEVELOPMENT in something "earlier" already reported. An earlier entry that is simply the same event as today's story (the magazine prints twice a day, so the last issue often carries it) is not a reason: leave both empty. "past" lists the ids of those earlier entries; "sofar" is up to three short lines (each one sentence, 6 to 20 words, oldest first) saying what the magazine printed before, using only those earlier entries. Start a line with its day when it helps ("Tuesday: ..."), working the day out from "d". Most stories have neither: return empty lists.
 
 Return every story id exactly once, in the order given.`;
 const SCHEMA={type:'object',additionalProperties:false,required:['stories'],properties:{stories:{type:'array',items:{type:'object',additionalProperties:false,
