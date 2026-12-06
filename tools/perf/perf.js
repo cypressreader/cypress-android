@@ -1,5 +1,5 @@
 /* speed harness: realistic load (many sites, pictures), CPU slowed, times each flow and names the costliest functions.
-   APP=path VW=phone|fold RATE=4 FLOWS=boot,scroll,tab,open,turn,close */
+   APP=path VW=phone|fold RATE=4 FLOWS=boot,scroll,tab,open,turn,close; PROFILE_OUT=file keeps the last flow's CPU profile */
 const fs=require('fs'),path=require('path');const R=path.resolve(__dirname,'../..');const {PW}=require(R+'/tests/mock');const {chromium}=require(PW);
 const APP=process.env.APP||R+'/www/index.html',RATE=+(process.env.RATE||4),VW=process.env.VW||'phone',NF=+(process.env.NF||80),NI=+(process.env.NI||25);
 const APPVER=(fs.readFileSync(APP,'utf8').match(/const APP_VERSION='([^']+)'/)||[])[1]||'';
@@ -47,7 +47,7 @@ const artHtml=t=>`<html><head><title>${t}</title></head><body><article><h1>${t}<
    fs.writeFileSync(process.env.SEL,JSON.stringify(L.map(([k,v])=>[k,Math.round(v.el/100)/10,v.at,v.m,v.fr])));console.log(L.slice(0,45).map(([k,v])=>'      '+(v.el/1000).toFixed(1)+'ms tries '+v.at+' hits '+v.m+'  '+k.slice(0,170)).join('\n'))}
   if(process.env.TRACE_OUT)fs.writeFileSync(process.env.TRACE_OUT,JSON.stringify(ev))};
  const flow=async(nm,fn0,settle=1500)=>{let fn=fn0;if(TR&&nm.includes(TR)){fn=async()=>{let x;await trace(nm,async()=>{x=await fn0();await p.waitForTimeout(Math.min(settle,2500))});return x}}await p.evaluate(()=>{window.__laf.length=0});await cdp.send('Profiler.enable');await cdp.send('Profiler.setSamplingInterval',{interval:500});await cdp.send('Profiler.start');const m0=await met(),t0=Date.now();
-  const extra=await fn();await p.waitForTimeout(settle);const m1=await met();const {profile}=await cdp.send('Profiler.stop');
+  const extra=await fn();await p.waitForTimeout(settle);const m1=await met();const {profile}=await cdp.send('Profiler.stop');if(process.env.PROFILE_OUT)fs.writeFileSync(process.env.PROFILE_OUT,JSON.stringify(profile));
   const self={};const dt=profile.timeDeltas,ids=profile.samples,byId=new Map(profile.nodes.map(n=>[n.id,n]));ids.forEach((id,i)=>{const n=byId.get(id),k=(n.callFrame.functionName||'(anon)')+':'+(n.callFrame.lineNumber+1);self[k]=(self[k]||0)+dt[i]/1000});
   const top=Object.entries(self).filter(([k])=>!/^\((idle|program|garbage)/.test(k)).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>k+' '+Math.round(v));
   const laf=await p.evaluate(()=>window.__laf.slice());const worst=laf.sort((a,b)=>b.d-a.d).slice(0,4);
