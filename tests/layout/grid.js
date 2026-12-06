@@ -27,6 +27,7 @@ const ROWS = [
   { name: 'single-standard-day',issue: 'single',   zoom: 1,    night: 0, widths: 'phone,fold,foldshort' },
   { name: 'full-large-day',     issue: 'full',     zoom: 1.15, night: 0, widths: 'small,phone,fold,foldshort' },
   { name: 'carried-large-day',  issue: 'carried',  zoom: 1.15, night: 0, widths: 'small,phone,fold,foldshort' },
+  { name: 'lines-large-day',    issue: 'lines',    zoom: 1.15, night: 0, widths: 'small,phone,fold,foldshort' },
 ];
 const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null };
 if (process.argv.includes('--list')) { console.log(JSON.stringify(ROWS.map(r => r.name))); process.exit(0) }

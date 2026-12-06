@@ -36,6 +36,11 @@ const SHAPES = {
   /* headlines and summary lines as long as publishers really write them */
   long(f) { const more = ' as ministers, regulators and the companies involved argue over who should pay for it and how soon'; return each(f, e => { for (const s of e.sections) for (const t of s.stories) {
     t.t = String(t.t || '') + more; t.dek = (t.dek ? t.dek + ' ' : '') + 'A second sentence follows the first, and a third after that, because some desks file a whole paragraph where one line was asked for.' } }) },
+  /* THE EDITING DESK'S LINES (6 Dec 2026): every story carries a 40-word line written by the desk and its label, the
+     longest the checker lets through, where many feed summaries are half that; a few carry 'the story so far' */
+  lines(f) { let k = 0; return each(f, e => { for (const s of e.sections) for (const t of s.stories) {
+    t.sum = 'Ministers from fourteen countries agreed in Geneva on Saturday to share the cost of rebuilding the flooded rail line, after two days of talks that regulators, unions and the three companies involved had each warned could still fail.';
+    t.sumN = 2 + k++ % 50; if (k % 4 === 0) t.sofar = ['The line closed after the floods.', 'Talks opened in Geneva.'] } }) },
   /* every section exactly one story, pictured and not, in turn: the one-opener-across-both-pages form on every spread */
   single(f) { const ph = photoOf(f); let k = 0; return each(f, e => { for (const s of e.sections) { s.stories = s.stories.slice(0, 1); bare(s.stories[0]); if (k++ % 2 === 0) s.stories[0].photo = Object.assign({}, ph) } fixLead(e) }) },
   /* A STORY THAT CARRIES ITS OWN PICTURES (1 Dec 2026). Nothing here ever set `inline`, so the pages that

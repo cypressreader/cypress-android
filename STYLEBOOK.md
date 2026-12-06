@@ -21,7 +21,8 @@ Three promises, printed on its method page, that every rule below serves:
    The editor's job is to **refuse** what should not be printed — never to choose, promote, reorder for
    taste, or rewrite.
 2. **Everything is the publisher's own.** The headline, the summary line and the photograph are the
-   publisher's. Three things are made by a machine and each is labelled where it appears: the obituary
+   publisher's. Four things are made by a machine and each is labelled where it appears: the desk's
+   one-line summary (2.6; the reader can switch it off and the publisher's line is in the opened story), the obituary
    note, a drawing, and a figure or line from the story set large.
 3. **Nothing is printed unread and nothing is pictured unseen.** Every story is opened and read; every
    picture is looked at.

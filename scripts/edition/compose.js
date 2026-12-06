@@ -296,6 +296,8 @@ const shape=e=>({
 const weH=l=>{let h=5381;for(const c of String(l))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
 const slowN=new Set((cand.editions||[]).flatMap(e=>e.sections.filter(s=>s.slow).map(s=>s.name)));
 const seen=[...new Set([...built.flatMap(e=>e.sections.filter(s=>slowN.has(s.name)).flatMap(s=>s.stories.map(st=>weH(st.l)))),...(()=>{try{return JSON.parse(fs.readFileSync(DOCS,'utf8')).seen||[]}catch(e){return []}})()])].slice(0,300);
+/* the method page names the desk's line only in an issue that carries one (the app labels it and has a switch for it) */
+const hasSum=built.some(e=>e.sections.some(s=>s.stories.some(st=>st.sum)));
 const file={
  seen,format:1,date:DATE,issue,rev:new Date().toISOString(),sampled:cand.sampled||0,
  method:[
@@ -305,7 +307,7 @@ const file={
      whether to trust the thing, so the section list is now taken from the edition actually built. */
   'Every edition has the same sections in the same order: '+(built[0]?built[0].sections.filter(x=>x.stories.length).map(x=>x.name).join(', '):'')+'. Each has a fixed number of places and a rule for what belongs in it. A section runs short on a quiet day, and its places may then go to a section with more to say. No outlet is printed more than twice in an edition.',
   'Every story was opened and read before it was printed. A story that could not be read, that is behind a paywall or a sign-in, or that has fewer than three paragraphs or 120 words was dropped and its place left empty rather than filled with a hollow page.',
-  'Every headline is the publisher’s own and opens the publisher’s story; only a label or the outlet’s name hung on the end is taken off. A summary line is the publisher’s own from its feed. A photograph is the publisher’s, and each one is looked at before it is printed. Three things are made by a machine and each is labelled where it appears: the short note on the Obituary page saying who the person was, put together from that publisher’s obituary and Wikipedia’s summary; a drawing on a page with no photograph; and a figure or a line from the story set large, which is checked word for word against the story.',
+  'Every headline is the publisher’s own and opens the publisher’s story; only a label or the outlet’s name hung on the end is taken off. A summary line is the publisher’s own from its feed'+(hasSum?', unless it is marked as written by a machine':'')+'. A photograph is the publisher’s, and each one is looked at before it is printed. '+(hasSum?'Four':'Three')+' things are made by a machine and each is labelled where it appears: '+(hasSum?'a one-line summary of a story several outlets reported, written only from their headlines and feed summaries, with every name and number checked against them, which Settings can switch off; ':'')+'the short note on the Obituary page saying who the person was, put together from that publisher’s obituary and Wikipedia’s summary; a drawing on a page with no photograph; and a figure or a line from the story set large, which is checked word for word against the story.',
   'One link per story, to an outlet that lets you read it. The app never goes past a paywall or meter and never keeps a publisher’s story on a server.',
   'Two editions a day, morning and evening. An edition is not changed after it is published except to add pictures once they have been looked at, or to correct it. No opinion columns, no games, no weather.'
  ],
