@@ -3104,3 +3104,8 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] World Edition: turn the cover forward 5+ times (tap the edge and by finger). The back of the lifting page shows Contents, never the cover again; the page under it is the new right-hand page; after landing the new spread is on screen without a touch.
 - [ ] All Stories: scroll in the first minute after opening while sites are still arriving - fewer freezes than 1.462? (redraws are now spaced 3.5 s / 6 s apart)
 - [ ] World Edition section lead of a running story: 'The story so far - written by a machine' block reads well, label readable on a picture page.
+
+## 1.465 (build #899) - check on the Fold
+- Open the Daily on a cold start and leave it for a minute while sites arrive: the cover, pictures and text should not flash, blink or move.
+- "Translated" under a headline should stay put, not appear and disappear.
+- Short English headlines (for example from a cooking site) should not be marked translated.
