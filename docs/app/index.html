@@ -9208,10 +9208,7 @@ function sbFree(){clearTimeout(SBT);SBT=0;const H=SBHOLD;if(!H)return;const mn=$
   if(!wait){const mr=mn.getBoundingClientRect();wait=H.some(l=>{if(!l.isConnected)return false;const r=l.getBoundingClientRect();return r.height&&r.bottom>mr.top&&r.top<mr.bottom&&getComputedStyle(l).position!=='sticky'/* the row of tabs rides along at the top of the screen */})}
   if(wait){SBT=setTimeout(sbFree,1500);return}}
  else if(S.sel!=='today'||!H.some(l=>l.isConnected)){SBT=setTimeout(sbFree,1500);return}
- /* the piece in the middle of the screen is the same element afterwards: if the redraw's own place-keeping moved it (it lines the page up by a story's link, and found another card of the same story 157 px away in the guard), it is put back exactly */
- let el=null,y=0;if(!document.hidden)try{const mr=mn.getBoundingClientRect();el=document.elementFromPoint(mr.left+mr.width/2,mr.top+mr.height/2);el=el&&el.closest('#grid>*');if(el)y=el.getBoundingClientRect().top}catch(e){el=null}
- SBHOLD=null;BGR=Date.now();SBGO=SBQ=1;try{render()}finally{SBGO=SBQ=0}
- if(el&&el.isConnected){const d=el.getBoundingClientRect().top-y;if(Math.abs(d)>1)mn.scrollTop+=d}}
+ SBHOLD=null;BGR=Date.now();SBGO=SBQ=1;try{render()}finally{SBGO=SBQ=0}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SBHOLD)sbFree()});
 let NRS=null;
 addEventListener('resize',()=>{clearTimeout(addEventListener._nt);addEventListener._nt=setTimeout(()=>{const v=nrMode();if(NRS!==null&&v!==NRS)shapeRender()},200)});
@@ -22038,7 +22035,15 @@ function metaApply(){
  if(dl)dl.remove();
  cv.after(m);{let last=m;keep.forEach(x=>{last.after(x);last=x})}
 }
-{const _rm=render;render=function(){_rm.apply(this,arguments);try{metaApply()}catch(e){elog('metaApply',e)}}}
+{const _rm=render;render=function(){
+ /* A PAGE REDRAWN FAR DOWN STAYS WHERE IT WAS. render() puts it back itself, but it measures BEFORE the pieces under the cover are folded into the edition line
+    below, so the Daily then moved by their height (157 px at 412 wide, 139 at 859, in tests/keep_redraw.js). What is in the middle of the screen is noted before the
+    redraw - the piece, and the story card if there is one - and put back after the fold: the same piece if it was kept, else the nearest card of the same story. */
+ let el=null,y=0,h='',hy=0;const mn=$('main');try{if(mn&&mn.scrollTop>40&&S.sel==='today'&&_lastSel==='today'){const mr=mn.getBoundingClientRect(),e0=document.elementFromPoint(mr.left+mr.width/2,mr.top+mr.height/2);el=e0&&e0.closest('#grid>*');if(el)y=el.getBoundingClientRect().top;/* a story card somewhere on screen (the middle can be a section heading) */let c=null;for(const fy of [.5,.3,.7])for(const fx of [.5,.25,.75])if(!c){const e=document.elementFromPoint(mr.left+mr.width*fx,mr.top+mr.height*fy);c=e&&e.closest('#grid .card[data-href]')}if(c){h=c.dataset.href;hy=c.getBoundingClientRect().top}}}catch(e){el=null}
+ _rm.apply(this,arguments);
+ try{metaApply()}catch(e){elog('metaApply',e)}
+ if(!el&&!h)return;const t0=Date.now(),fix=()=>{try{if(PKU>t0||S.sel!=='today')return;let d=null;if(el&&el.isConnected)d=el.getBoundingClientRect().top-y;else if(h)for(const x of mn.querySelectorAll('#grid .card[data-href]'))if(x.dataset.href===h){const r=x.getBoundingClientRect();if(r.width&&(d===null||Math.abs(r.top-hy)<Math.abs(d)))d=r.top-hy}if(d!==null&&Math.abs(d)>1)mn.scrollTop+=d}catch(e){}};
+ fix();/* a page written whole settles a moment later (the new cover takes its height, 217 px at 859 wide): lined up again before the next frame and once after, unless the reader has touched the page */if(!(el&&el.isConnected)){requestAnimationFrame(fix);setTimeout(fix,90)}}}
 
 /* ---------- feed blank spot: a Columns-view group never opens a column it cannot fill ---------- */
 function wcolsFix(){
