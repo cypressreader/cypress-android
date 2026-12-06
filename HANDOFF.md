@@ -28,6 +28,8 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+**5 Dec 10:19 PM Pacific: S13 MEASURED (small text / tap targets), NOTHING TO FIX FOUND.** At 412 wide, the visible screenful of Daily (top and scrolled), All Stories, the side menu, Settings and a story page: no tap target under 44px (smallest: 44x44 'Why am I seeing this?', 46x46 'Ready offline', 65x44 'Go to <site>'), no text under 11px except one 10.3px 'The Daily' label on the cover. NOT covered: Settings below the first screenful, pop-ups, the magazine, larger text. The measuring flow was a scratch copy of `tools/perf/perf.js` (lost with the scratchpad; rebuild from: every button/link/input whose centre is hit-testable, box incl. absolute ::before/::after, min side < 48).
+
 **5 Dec 10:06 PM Pacific: DAVID SAID `Build, then continue`. 1.461 (web 2026.12.06b) PUSHED TO MAIN** = the speed + Contents work in the entry below. Before the push: layout grid all 10 rows clean, the build's 13 magazine guards + syntax/pdf x2/privacy_hosts 0 fails, speed gate ok, css-has/keys/pf clean. NEXT 3: (1) the main build's verdict -> David; (2) his findings on 1.460/1.461; (3) AI-PLAN.md step 1 (next in the queue after the build).
 
 **5 Dec 9:49 PM Pacific, SPEED SESSION + MAGAZINE CONTENTS (David: 'Carry on with the speed work and the magazine contents'). ALL ON `claude/handoff-continuation-zhua37`, NOT ON MAIN, no version bump, no preview yet.**
