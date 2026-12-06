@@ -267,7 +267,7 @@ body:not(.narrow) .grid:not(.list) .tpl.t3>.card:nth-child(1),body:not(.narrow) 
 .emb b{font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .emb q{quotes:none;font:italic 16px/1.4 var(--serif);display:block}
 .emb small{color:var(--mut)}
-.rvl{margin:0 0 18px}.rvl>*{margin:0}#rd.tpg .cols>.rvl{height:calc(var(--ch,60vh) - 2px);display:flex;flex-direction:column;justify-content:center;margin:0;break-after:column;break-inside:avoid}.emb.yt-tap{display:block;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;position:relative}/* the picture with its play button says it all: no 'Play video / Plays here' caption under it */.emb.yt-tap b,.emb.yt-tap small{display:none}.emb.yt-tap:focus-visible{outline:2px solid var(--logo,#1f6a48);outline-offset:3px;border-radius:10px}
+.rvl{margin:0 0 18px}.rvl>*{margin:0}#rd.tpg .cols>.rvl{height:calc(var(--ch,60vh) - 2px);display:flex;flex-direction:column;justify-content:center;margin:0;break-after:column;break-inside:avoid}.emb.yt-tap{display:block;width:100%;padding:0;border:0;background:#14181a;aspect-ratio:16/9;border-radius:10px;/* 2026-12-06 review #19: with no preview picture the box collapsed and the play button landed on the link under it */font:inherit;color:inherit;text-align:left;position:relative}/* the picture with its play button says it all: no 'Play video / Plays here' caption under it */.emb.yt-tap b,.emb.yt-tap small{display:none}.emb.yt-tap:focus-visible{outline:2px solid var(--logo,#1f6a48);outline-offset:3px;border-radius:10px}
 .emb.yt img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;cursor:pointer}
 /* R3 M13: a picture that will not load leaves a plain dark poster */.emb.yt img{background:#1c1c1c}
 .emb.yt .pl{position:absolute;left:50%;top:calc(14px + 28%);transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center;color:#fff;font-size:22px;padding-left:4px}
@@ -810,6 +810,7 @@ body.offl .card:not(:has(.rdy)) img{opacity:.55}
 .dlib .nav.dlt{min-height:52px!important;padding:6px 2px;align-items:center;justify-content:center;gap:3px;border:0;border-radius:10px;font:500 11px var(--sans);text-align:center}
 .dlib .nav.dlt svg{width:20px;height:20px}
 .dlib .dlg{container-type:inline-size}.dlib .dlg:has(>:nth-child(6)){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+/* 2026-12-06 review #21: at the largest display size the menu is about 160px wide; five icons in one row ran off its edge and the row was squeezed under Add a site */@container side (max-width:230px){.dlib .dlg{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}}.dlib{flex:none}
 @container (max-width:280px){.dlib .nav.dlt{font-size:10px;letter-spacing:-.01em;padding-inline:0}}/* five Library icons in a narrow side panel: Highlights must fit */
 .dlib .nav.dlt>u{top:3px;right:6px;font-size:10px}
 .gear .gv{margin-left:auto;font:600 11px var(--sans);font-variant-caps:all-small-caps;letter-spacing:.1em;opacity:.7}
@@ -3622,7 +3623,7 @@ html.rdx .cols.rfok .kr{display:none}
 #rd.focus.vert .cols .body > p.fl{opacity:1;background:color-mix(in srgb,var(--b,var(--ink)) 9%,transparent);border-radius:10px;box-shadow:-12px 0 0 color-mix(in srgb,var(--b,var(--ink)) 9%,transparent),12px 0 0 color-mix(in srgb,var(--b,var(--ink)) 9%,transparent)}
 /* R-10: after the first page turn (two screens in Scroll) the bar and folio fade out; a tap in the middle brings them back for 3 s (.fpeek); the Focus button still toggles the permanent mode. The layout does not move */
 #rd.fauto .bar>*:not(#fcs):not(#fau),#rd.fauto:not(.vert) .book[data-folio]::after{transition:opacity var(--dur-2) ease}
-#rd.fauto:not(.fpeek) .bar>*:not(#fcs):not(#fau),#rd.fauto:not(.fpeek):not(.vert) .book[data-folio]::after{opacity:0;pointer-events:none}
+#rd.fauto:not(.fpeek) .bar>*:not(#fcs):not(#fau),#rd.fauto:not(.fpeek):not(.vert) .book[data-folio]::after{opacity:0;pointer-events:none}/* 2026-12-06 review #8: Back stays, dimmed, and works on the first tap; it used to take one tap to bring the bar back and a second to go back */#rd#rd.fauto:not(.fpeek) .bar>#cl#cl{opacity:.5;pointer-events:auto}
 #rd.focus:not(.vert) .book[data-foliol]::before,#rd.fauto:not(.fpeek):not(.vert) .book[data-foliol]::before{opacity:0}#rd.fauto:not(.vert) .book[data-foliol]::before{transition:opacity var(--dur-2) ease}/* G9: the left folio fades with the right one */
 @media(prefers-reduced-motion:reduce){#rd .bar,#rd .bar>*,#rd .book[data-folio]::after,#rd #dial,#rd.focus .cols .body > p{transition:none}}
 /* experiment, cluster 16: ceremonies */
@@ -4090,6 +4091,7 @@ html.txo #grid img,html.txo #rd img,html.txo #hub img,html.txo .dcv-art>img{disp
 
 /* Today cover follow-up: the cover leads at every width, and the page's admin chrome whispers in one line beneath it */
 .dcov{min-height:min(92svh,860px)}
+/* 2026-12-06 review #20: small labels over the cover picture were 3.4:1 on a bright sky (1.3:1 in Slate, whose accent blue was used); white, with a tight dark edge */.dcov.dcov.dct-photo :is(.dcv-top span:not(.dcv-mast),.dcv-lead small,.dcv-lines small){text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.5)}.dcov.dcov.dct-photo :is(.dcv-top span,.dcv-lead small){color:#fff}
 body.narrow .dcov{min-height:max(400px,calc(100svh - 215px - env(safe-area-inset-bottom)))}/* 2026-12-06 review #5: the floor was 520px, taller than a short phone has, so Play Daily sat under the tab bar *//* bug hunt 2026-11-03: on phones the cover fits between the masthead and the tab bar, so Play Daily shows without scrolling */
 @media(min-width:900px){.dcov{min-height:max(560px,calc(100svh - 190px))}}
 /* R4 2026-11-19: on a wide screen The Daily's cover runs the full width right of the side list (it was a 720px poster with blank page on both sides) and is laid out as a landscape page: the picture fills it, kept to its upper part so faces stay in, a bigger headline, the three story lines in a row and the play bar under them. Phones are unchanged. */
@@ -6272,6 +6274,8 @@ addEventListener('storage',e=>{if(FROZEN||e.storageArea!==localStorage||e.key!==
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSave()});addEventListener('pagehide',()=>flushSave());
 /* review R4: work that can wait runs a moment after the app comes back, spread out, so the first frame after waking is not held up by ~30 handlers at once */
 function onShow(fn,ms){document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{if(!document.hidden)try{fn()}catch(e){elog('onShow',e)}},ms)})}addEventListener('pagehide',flushSave);
+/* 2026-12-06 review #10: the front page left open overnight kept yesterday's date and edition name until a tab was switched; coming back on a new day (or a new edition) draws it again */
+{const k=()=>{try{const d=edDate();return edition(d)+shortDate(d)}catch(e){return ''}};let dk='';addEventListener('load',()=>{dk=k()});onShow(()=>{const n=k();if(n===dk)return;dk=n;if(S.sel==='today'&&!$('#rd').classList.contains('on'))render()},500)}
 /* favorites (David 2026-11-20): a folder or site marked Keep at the top comes first in every order */
 const pinCmp=(a,b)=>(b.pin?1:0)-(a.pin?1:0),pinSort=()=>{S.folders.sort(pinCmp);S.feeds.sort(pinCmp)};
 function applyFsort(){
@@ -13330,7 +13334,7 @@ $('#sb').onclick=()=>openSearch(!srch.classList.contains('open'));
  $('main').addEventListener('scroll',shut,{passive:true});
  const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(gone&&S.sel!==selAt)shut()}catch(e){}return r}}
 $('#q').onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();openSearch(false)}};
-/* David 2026-11-22: a tap anywhere outside the open side bar closes it, also on the story half when list and story sit side by side (only taps on the list were heard). The bottom tabs keep their own close-and-go */{const d=document.createElement('div');d.id='sscrim';d.setAttribute('aria-hidden','true');document.body.append(d)}document.addEventListener('click',e=>{if(document.body.classList.contains('open')&&!e.target.closest('body>aside,#menu,#tabs,dialog')){e.preventDefault();e.stopPropagation();drawer(false)}},true);
+/* David 2026-11-22: a tap anywhere outside the open side bar closes it, also on the story half when list and story sit side by side (only taps on the list were heard). The bottom tabs keep their own close-and-go */{const d=document.createElement('div');d.id='sscrim';d.setAttribute('aria-hidden','true');document.body.append(d)}document.addEventListener('click',e=>{if(document.body.classList.contains('open')&&!e.target.closest('body>aside,#menu,#tabs,dialog,#toast')){e.preventDefault();e.stopPropagation();drawer(false)}},true);
 /* What CyPress learned: the site and headline-word leanings from More/Less like this (S.lk), each one forgettable */
 $('#lrnsee').onclick=()=>{
  let d=$('#lrn');if(d)d.remove();d=document.createElement('dialog');d.id='lrn';d.setAttribute('aria-labelledby','lrn-h');document.body.append(d);let changed=false;
