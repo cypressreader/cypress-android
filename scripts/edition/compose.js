@@ -22,6 +22,9 @@ const fs=require('fs'),path=require('path'),{ROOT}=require('./app');
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const CAND=arg('--candidates'),GOT=arg('--gathered'),WRITE=process.argv.includes('--write');
 const CLEARED=arg('--photos'),DROP=arg('--drop');
+/* what the editing desk (desk.js) wrote for each story, by address: its one line from several outlets, the kind of
+   piece, topic tags and the story so far. No file, or a story it said nothing about, changes nothing. */
+const DESK=(()=>{try{return JSON.parse(fs.readFileSync(arg('--desk'),'utf8')).byLink||{}}catch(e){return {}}})();
 const OUT=arg('--out')||path.join(ROOT,'world-edition.json');
 const DOCS=path.resolve(__dirname,'../../docs/app/world-edition.json');
 if(!CAND){console.log('need --candidates <file from pick.js> (and --gathered <file from gather.js>)');process.exit(1)}
@@ -112,6 +115,7 @@ function build(src){
    /* The publisher's summary, with the feed's own furniture off the end: "Read more", "Continue reading",
       "The post ... appeared first on ...". Seen on the page: "Linux Mint 27 Beta is here with a set of new
       features, and you can download it right now. See what's new: Read more..." */
+   {const dk=DESK[st.l];if(dk)for(const k of ['sum','sumN','fmt','tags','sofar','sofarFrom'])if(dk[k]!=null)o[k]=dk[k]}
    {const was=carried.get(o.l);if(was){for(const k of ['photo','art','plate','inline','note','noteBy'])if(was[k]&&!o[k])o[k]=was[k]}}
    /* EVERY STORY GETS ITS SUMMARY LINE, not only the one that opens the section (STYLEBOOK.md 2.5). The
       publisher's feed supplies one for nearly all of them and only the first was ever printed, which is why

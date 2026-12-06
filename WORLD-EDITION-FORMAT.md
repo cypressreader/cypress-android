@@ -83,6 +83,11 @@ Section: `{ "name": "Home", "stories": [Story] }`. The first story is the sectio
 | `dek` | string | Optional. The publisher's own summary line **from its feed**, not a sentence taken from the article and never written by us. Shown under a section's lead. |
 | `photo` | Photo | Optional. Same object and same checklist as the cover photo. Used when the story is its section's lead: the section then opens with the photo. No photo, or one that fails, gives a type opener. |
 | `region` | string | Optional. A label above the headline, used by "Around the world". |
+| `sum` | string | Optional. **Written by the editing desk** (`scripts/edition/desk.js`, a Claude call in the build), not by a publisher: one calm sentence saying what happened, from what several outlets reported in their headlines and feed summaries. Only present when two or more outlets' words were available, and only if a plain script found every number and name of it in those words. The publisher's own `dek` is kept beside it. **The app does not show this yet.** |
+| `sumN` | number | With `sum`: how many outlets' words it was written from. |
+| `fmt` | string | Optional, from the desk. The kind of piece: `news analysis interview explainer feature profile review obituary opinion pictures live`. Not shown yet. |
+| `tags` | string[] | Optional, from the desk. Up to three topic tags of one to three words. Not shown yet. |
+| `sofar` | string[] | Optional, from the desk. Up to three lines of what earlier issues printed about a running story, written only from those issues' headlines. `sofarFrom` lists the issue dates used. Not shown yet. |
 | `kind` | string | `article`, `clip` (a broadcast segment), `meter` (needs a subscription), `short` (cut short), `lang` (another language). Everything opens in the reader. Only `article` will ever be read aloud by play mode. The app does not use this field yet. |
 
 ## Not in the file

@@ -433,13 +433,16 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   for(const g of ok.slice(i,i+BATCH))g.xml='';/* and let Node drop it too */
  }
  const groups=await page.evaluate(()=>{
+  /* each story's own feed summary, by address: group() keeps only the headline of the outlets it folds in, and the
+     editing desk (desk.js) writes its one line from what SEVERAL outlets said, so their summaries travel too */
+  const S={};for(const a of window.__we)if(a.link&&a.summary)S[a.link]=String(a.summary).replace(/\s+/g,' ').trim().slice(0,300);
   const g=group(window.__we);window.__we=[];
   /* THE ADDRESS LOSES ITS TRACKING. A feed stamps its links so the publisher can tell a reader came from the
      feed (`?at_medium=RSS&at_campaign=rss`, `?source=feed_all_articles`, `utm_*`). The magazine promises no
      tracking and was printing those in every "open the original" link. */
   const cleanLink=u=>{try{const x=new URL(u);for(const k of [...x.searchParams.keys()])if(/^(utm_|at_|ns_|mc_|fb|gclid|cmpid|ref$|ref_|source$|src$|smid|partner|ito|cid$|xtor)/i.test(k))x.searchParams.delete(k);return x.href}catch(e){return u}};
   return g.map(x=>({title:x.title,link:cleanLink(x.link),feedId:x.feedId,date:x.date,img:x.img||'',
-   summary:x.summary||'',more:(x.more||[]).map(m=>({f:m.f,l:m.l,t:m.t,img:m.img||''}))}));
+   summary:x.summary||'',more:(x.more||[]).map(m=>({f:m.f,l:m.l,t:m.t,img:m.img||'',s:S[m.l]||''}))}));
  });
 
  const outletOf={},siteFor={};for(const f of feeds){outletOf[f.id]=f.outlet;siteFor[f.id]=f.site}
@@ -558,7 +561,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
    }
    got.set(d.name,mine.map(g=>({t:ownWords(g.title,g.outlet),o:g.outlet,l:g.link,n:g.n,
     dek:g.summary||'',img:g.img||'',date:g.date,outlets:g.outlets,
-    sibs:(g.more||[]).filter(m=>m.l&&!/news\.google\.com/.test(m.l)).map(m=>({o:outletOf[m.f]||'',l:m.l,t:ownWords(m.t||'',outletOf[m.f]||''),img:m.img||''})).slice(0,4)})));
+    sibs:(g.more||[]).filter(m=>m.l&&!/news\.google\.com/.test(m.l)).map(m=>({o:outletOf[m.f]||'',l:m.l,t:ownWords(m.t||'',outletOf[m.f]||''),img:m.img||'',...(m.s?{d:m.s}:{})})).slice(0,4)})));
   }
   /* A SECTION THAT RUNS SHORT HANDS ITS PLACES TO ONE THAT HAS MORE TO SAY (David, 2026-11-27, told that the
      new refusals would thin some sections: "If a section runs short that's ok just add more to other
@@ -592,7 +595,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     used.add(g.link);for(const m of g.more)if(m.l)used.add(m.l);
     mine.push({t:ownWords(g.title,g.outlet),o:g.outlet,l:g.link,n:g.n,
      dek:g.summary||'',img:g.img||'',date:g.date,outlets:g.outlets,
-     sibs:(g.more||[]).filter(m=>m.l&&!/news\.google\.com/.test(m.l)).map(m=>({o:outletOf[m.f]||'',l:m.l,t:ownWords(m.t||'',outletOf[m.f]||''),img:m.img||''})).slice(0,4),...flag});
+     sibs:(g.more||[]).filter(m=>m.l&&!/news\.google\.com/.test(m.l)).map(m=>({o:outletOf[m.f]||'',l:m.l,t:ownWords(m.t||'',outletOf[m.f]||''),img:m.img||'',...(m.s?{d:m.s}:{})})).slice(0,4),...flag});
     extra++;
    }
    got.set(d.name,mine);return extra};
@@ -635,8 +638,12 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   const n=e.sections.reduce((m,x)=>m+x.stories.length,0);
   console.log('\n'+e.name+': '+n+' stories, '+e.sections.filter(x=>x.stories.length).length+' sections with something in them');
  }
+ /* THE REST OF THE DAY, for the editing desk (desk.js): every story two or more newsrooms told, whether or not a
+    desk took it. group() only joins headlines that are nearly the same words, so one event can sit here as two
+    or three groups; the desk reads this list to find them and add their newsrooms to the story's count. */
+ const rest=groups.filter(g=>g.n>=2).sort((a,b)=>b.n-a.n).slice(0,250).map(g=>({t:ownWords(g.title,g.outlet),l:g.link,n:g.n,outlets:g.outlets}));
  if(OUT){fs.writeFileSync(OUT,JSON.stringify({picked:new Date().toISOString(),hours:HOURS,sampled,
-   lead:lead?[lead.si,lead.ti]:null,sections,editions},null,1));console.log('written to '+OUT)}
+   lead:lead?[lead.si,lead.ti]:null,sections,editions,pool:rest},null,1));console.log('written to '+OUT)}
  await app.close();
  process.exit(total<10?2:0);
 })();

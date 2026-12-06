@@ -100,6 +100,21 @@ jobs:
         # is reading the stories the desks chose, which their fixed sizes cap - so this costs about 30 seconds.
         run: node scripts/edition/pick.js --wide --json "$RUNNER_TEMP/cand.json"
 
+      # THE EDITING DESK (AI-PLAN.md step 1). One call to Claude: it finds the same event told under different
+      # headlines, and writes one calm line per story from what several outlets reported. Headlines and feed
+      # summaries only, never article text. A plain script checks every answer and drops the ones it cannot verify.
+      # WITHOUT THE KEY, OR IF ANYTHING AT ALL GOES WRONG, IT CHANGES NOTHING and the build goes on as it always has:
+      # this step cannot fail an edition (desk.js always exits 0, and `|| true` is the belt to its braces).
+      - name: The editing desk
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DESK_MODEL: ${{ vars.DESK_MODEL }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then npm install -g --no-audit --no-fund @anthropic-ai/sdk@1.17.0 >/dev/null 2>&1 || true; fi
+          [ -n "$DESK_MODEL" ] || unset DESK_MODEL
+          node scripts/edition/desk.js --candidates "$RUNNER_TEMP/cand.json" --out "$RUNNER_TEMP/desk.json" --write | tee "$RUNNER_TEMP/desk.txt" || true
+          { echo "### The editing desk"; sed 's/^/    /' "$RUNNER_TEMP/desk.txt"; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Read every one of them
         run: node scripts/edition/gather.js --candidates "$RUNNER_TEMP/cand.json" --deadline 30 --json "$RUNNER_TEMP/got.json"
 
@@ -108,6 +123,7 @@ jobs:
         run: |
           node scripts/edition/compose.js \
             --candidates "$RUNNER_TEMP/cand.json" --gathered "$RUNNER_TEMP/got.json" \
+            --desk "$RUNNER_TEMP/desk.json" \
             --min "${{ inputs.min || '10' }}" --write | tee "$RUNNER_TEMP/compose.txt"
           echo "### The edition" >> "$GITHUB_STEP_SUMMARY"
           sed 's/^/    /' "$RUNNER_TEMP/compose.txt" >> "$GITHUB_STEP_SUMMARY"
@@ -157,6 +173,8 @@ jobs:
             git add -N .github/edition/staged.json
             FILES=".github/edition/staged.json"
           fi
+          # the editing desk's memory of the last week's printed headlines travels with the issue (desk.js)
+          if [ -f .github/edition/memory.json ]; then git add -N .github/edition/memory.json; FILES="$FILES .github/edition/memory.json"; fi
           if git diff --quiet -- $FILES; then
             echo "No change to publish." >> "$GITHUB_STEP_SUMMARY"; echo "published=unchanged" >> "$GITHUB_OUTPUT"; exit 0
           fi
@@ -191,6 +209,8 @@ jobs:
             ${{ runner.temp }}/layout
             ${{ runner.temp }}/paint
             ${{ runner.temp }}/cand.json
+            ${{ runner.temp }}/desk.json
+            ${{ runner.temp }}/desk.txt
             ${{ runner.temp }}/got.json
           retention-days: 14
 
