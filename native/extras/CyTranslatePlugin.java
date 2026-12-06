@@ -8,6 +8,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.google.mlkit.common.model.DownloadConditions;
 import com.google.mlkit.nl.languageid.LanguageIdentification;
+import com.google.mlkit.nl.languageid.LanguageIdentificationOptions;
 import com.google.mlkit.nl.translate.TranslateLanguage;
 import com.google.mlkit.nl.translate.Translation;
 import com.google.mlkit.nl.translate.Translator;
@@ -34,7 +35,8 @@ public class CyTranslatePlugin extends Plugin {
     public void detect(final PluginCall call) {
         try {
             String text = call.getString("text", "");
-            LanguageIdentification.getClient().identifyLanguage(text)
+            /* sure, or not at all (6 Dec 2026): at the default 0.5 a short English headline from a cooking site was called another language and 'translated' */
+            LanguageIdentification.getClient(new LanguageIdentificationOptions.Builder().setConfidenceThreshold(0.8f).build()).identifyLanguage(text)
                 .addOnSuccessListener(tag -> {
                     JSObject r = new JSObject();
                     r.put("lang", tag == null ? "und" : tag);

@@ -13989,23 +13989,24 @@ async function translateStory(a,quiet){
 /* ===== Translated headlines: feeds set to "Translate" (or every feed, if you choose that) show their headlines and short descriptions in your language on the phone itself (Google ML Kit). Only what is on screen is translated, a few at a time; results are remembered. The story still opens with its original headline. ===== */
 const TRF={q:[],run:false,seen:new Set(),fail:new Set(),t:0,sv:0};
 let TRC=null;
-function trfC(){if(!TRC){try{TRC=JSON.parse(localStorage.getItem('folio-trc')||'{}')}catch(e){TRC={}}}return TRC}
-function trfSave(){clearTimeout(TRF.sv);TRF.sv=setTimeout(()=>{try{const C=trfC(),k=Object.keys(C);if(k.length>600)k.slice(0,k.length-600).forEach(x=>delete C[x]);localStorage.setItem('folio-trc',JSON.stringify(C))}catch(e){}},3000)}
+function trfC(){if(!TRC){try{TRC=JSON.parse(localStorage.getItem('folio-trc2')||'{}')/* a new shelf, 6 Dec 2026: the old one held English headlines 'translated' on a wrong guess of their language */;localStorage.removeItem('folio-trc')}catch(e){TRC={}}}return TRC}
+function trfSave(){clearTimeout(TRF.sv);TRF.sv=setTimeout(()=>{try{const C=trfC(),k=Object.keys(C);if(k.length>600)k.slice(0,k.length-600).forEach(x=>delete C[x]);localStorage.setItem('folio-trc2',JSON.stringify(C))}catch(e){}},3000)}
 const trfLang=()=>(navigator.language||'en').split('-')[0].toLowerCase();
 const trfOn=a=>{const f=fof(a);return !!f&&(f.tr==='on'||(f.tr!=='off'&&S.trg==='all'))};
 const trfPlain=h=>String(h||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 function trfSoon(){clearTimeout(TRF.t);TRF.t=setTimeout(trfPass,250)}
-function trfPass(){
+function trfPass(now){/* now===true: straight after a redraw, with no measuring and nothing new asked for - only headlines whose translation is already known are put back (David's recording, 6 Dec 2026, 1.464: 'Text on daily moving around and "translated" keeps appearing and disappearing'. Every redraw printed the original again and this pass swapped it a quarter of a second later, so the lines changed length and the mark blinked.) */
+ now=now===true;
  try{
   const nt=CyTR(),g=$('#grid');if(!nt||!g||!(S.trg==='all'||S.feeds.some(f=>f.tr==='on')))return;
   const links=new Set();g.querySelectorAll('[data-href]').forEach(e=>links.add(e.getAttribute('data-href')));g.querySelectorAll('a[href]').forEach(a=>links.add(a.getAttribute('href')));
   if(!links.size)return;
   const by=new Map();for(const f of S.feeds)for(const a of (items[f.id]||[]))if(links.has(a.link))by.set(a.link,a);
   const C=trfC(),tm=new Map(),dm=new Map();
-  by.forEach(a=>{if(!trfOn(a))return;const c=C[a.link];if(c&&c.n)return;tm.set(trfPlain(a.title),a);const d=trfPlain(dekOf(a,170));if(d.length>30)dm.set(d.slice(0,40),a)});
+  by.forEach(a=>{if(!trfOn(a))return;const c=C[a.link];if(c&&c.n)return;if(now&&!(c&&c.t))return;tm.set(trfPlain(a.title),a);const d=trfPlain(dekOf(a,170));if(d.length>30)dm.set(d.slice(0,40),a)});
   if(!tm.size)return;
   /* only cards near the screen are looked at, measured once per card: measuring a headline inside an offscreen (skipped) card forced that card to be laid out, up to 344 ms per scroll pause */
-  const H=innerHeight,want=new Set(),wr=[],nb=new Map(),near=e=>{const cd=e.closest('[data-href]')||e;let v=nb.get(cd);if(v===undefined){const r=cd.getBoundingClientRect();v=r.bottom>-H*.5&&r.top<H*2;nb.set(cd,v)}return v};
+  const H=innerHeight,want=new Set(),wr=[],nb=new Map(),near=e=>{if(now)return true;const cd=e.closest('[data-href]')||e;let v=nb.get(cd);if(v===undefined){const r=cd.getBoundingClientRect();v=r.bottom>-H*.5&&r.top<H*2;nb.set(cd,v)}return v};
   g.querySelectorAll('h2,h3,h4,a,b,span,p,div,strong,em').forEach(e=>{
    if(e.firstElementChild||e.dataset.tr||!near(e))return;const t=(e.textContent||'').trim();if(t.length<8)return;
    let a=tm.get(t),role='t';
@@ -14017,7 +14018,7 @@ function trfPass(){
     if(role==='t'){const cd=e.closest('[data-href]'),sr=cd&&cd.querySelector('.src');
      if(sr){if(!sr.querySelector('.trb')){const b=document.createElement('button');b.type='button';b.className='trb';b.dataset.l=a.link;b.setAttribute('aria-pressed','true');b.setAttribute('aria-label','Translated from '+c.l.toUpperCase()+'. Show the original');b.title='Translated from '+c.l.toUpperCase()+'. Tap to show the original';b.innerHTML='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>'+c.l.toUpperCase()+'</span>';sr.append(b)}}
      else{e.classList.add('trd');e.title='Translated from '+c.l.toUpperCase()+'. Original: '+t}}});return}
-   want.add(a)});
+   if(!now)want.add(a)});
   wr.forEach(f=>f());
   want.forEach(a=>{if(!TRF.seen.has(a.link)&&!TRF.fail.has(a.link)){TRF.seen.add(a.link);TRF.q.push(a)}});
   if(TRF.q.length)trfRun();
@@ -14029,7 +14030,7 @@ async function trfRun(){
   const a=TRF.q.shift();
   try{
    const t=trfPlain(a.title),d=trfPlain(dekOf(a,170)),C=trfC();
-   const det=await nt.detect({text:(t+'. '+d).slice(0,400)}),src=String((det&&det.lang)||'').split('-')[0].toLowerCase();
+   const det=(t+d).length<40?null/* too little to tell a language from: left as it is */:await nt.detect({text:(t+'. '+d).slice(0,400)}),src=String((det&&det.lang)||'').split('-')[0].toLowerCase();
    if(!src||src==='und'||src===lang)C[a.link]={l:src||'und',n:1};
    else{const r=await nt.translate({src,tgt:lang,texts:d?[t,d]:[t]}),o=(r&&r.texts)||[];C[a.link]=o[0]?{l:src,t:o[0],d:o[1]||''}:{l:src,n:1}}
    trfSave();
@@ -14040,7 +14041,7 @@ async function trfRun(){
  }
  TRF.run=false;
 }
-{const _rt=render;render=function(){const r=_rt.apply(this,arguments);try{trfSoon()}catch(e){}return r}}
+{const _rt=render;render=function(){const r=_rt.apply(this,arguments);try{trfPass(true);trfSoon()}catch(e){}return r}}
 /* the small globe on a translated card: tap it to flip that card between the translation and the original */
 document.addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('.trb');if(!b)return;e.preventDefault();e.stopPropagation();
