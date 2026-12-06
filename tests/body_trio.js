@@ -10,6 +10,7 @@ const pairs=[
  ['other folder, other crop (Verge)','https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25/Foo_Bar_0004.jpg?quality=90&strip=all&crop=0,10.46,100,79.08','https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/Foo_Bar_0004.jpg?quality=90&strip=all&crop=0,0,100,100&w=2400',true],
  ['webp copy (BBC)','https://ichef.bbci.co.uk/news/240/cpsprodpb/AB12/produ/_123456_img.jpg','https://ichef.bbci.co.uk/news/976/cpsprodpb/AB12/produ/_123456_img.jpg.webp',true],
  ['short real name','https://cdn.vox-cdn.com/thumbor/abc/1200x800/cdn.vox-cdn.com/uploads/chorus_asset/file/25/stage.jpg','https://cdn.vox-cdn.com/thumbor/xyz/2400x1600/cdn.vox-cdn.com/uploads/chorus_asset/file/25/stage.jpg',true],
+ ['size letter in front (Engadget, 6 Dec 2026)','https://www.engadget.com/img/gallery/heres-where/l-intro-1796099386.jpg','https://www.engadget.com/img/gallery/heres-where/intro-1796099386.jpg',true],
  ['different pictures stay different','https://cdn.x/a/harbour-view.jpg','https://cdn.x/a/council-vote.jpg',false],
  ['generic names are not treated as the same picture','https://a.test/x/photo.jpg','https://b.test/y/photo.jpg',false]
 ];
