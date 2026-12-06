@@ -9257,7 +9257,8 @@ const nrR=x=>typeof x==='function'?x():x;
    as before. */
 const SBSRC=new WeakMap();let SBQ=0,SBN=0;
 /* a card carries its place in the list (data-i, data-star), which moves whenever a newer story arrives anywhere: that number is left out of the comparison and copied across to the piece that stays */
-const sbNorm=h=>h.replace(/ data-(i|star)="\d+"/g,' data-$1');
+/* and the cover's two opening flourishes (its headline rising in word by word, the issue number counting up) are written into its markup only for the first seconds: they are not a change to the cover (David, 6 Dec 2026: 'Why would the cover change more than once?... things being redrawn more than once looks buggy') */
+const sbNorm=h=>h.replace(/ data-(i|star)="\d+"/g,' data-$1').replace(/<h2 class="wrv">(.*?)<\/h2>/,(m,x)=>'<h2>'+x.replace(/<[^>]+>/g,'')+'</h2>').replace('"dcv-num cnt"','"dcv-num"').replace(' class="ok" decoding="sync" alt="" referrerpolicy="no-referrer" onload="cvJudge(this)"',' alt="" referrerpolicy="no-referrer" onload="cvJudge(this)"')/* the cover picture, once judged good, is written as already shown: the one on the page already is */;
 const sbMark=L=>{for(const e of L)SBSRC.set(e,sbNorm(e.outerHTML))};
 const sbIdx=(n,l)=>{for(const k of ['i','star']){const a=n.querySelectorAll('[data-'+k+']'),b=l.querySelectorAll('[data-'+k+']');if(a.length!==b.length)return false;a.forEach((x,i)=>{if(b[i].dataset[k]!==x.dataset[k])b[i].dataset[k]=x.dataset[k]});if(n.dataset[k]!==undefined)l.dataset[k]=n.dataset[k]}return true};
 /* the pieces between the cover and the first section that metaApply folds into the edition line, and what they add up to (only the ones the page itself drew: the buttons other code adds there have no remembered markup, and that code leaves them be when they are already there) */

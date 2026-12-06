@@ -13,8 +13,8 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
   S.feeds.slice(0,S.feeds.length-1).forEach((f,fi)=>{items[f.id]=Array.from({length:14},(_,i)=>({feedId:f.id,title:'Story '+fi+' '+i+' about a number of things',link:'https://w.test/'+fi+'/'+i,date:now-(i*5+fi)*3600e3,summary:'text '.repeat(40),img:i%2?PIC:''}));state[f.id]='ok'});
   S.edn=null;S.sel='today';render();await new Promise(r=>setTimeout(r,700));
   const g=document.querySelector('#grid'),kids=()=>[...g.children],quiet=()=>{SBQ=1;try{render()}finally{SBQ=0}};
-  const strip=h=>h.replace(/ class="([^"]*)"/g,(m,c)=>' class="'+c.split(/\s+/).filter(x=>x&&!/^(ok|lo|fresh|in|seen|hz-\w+)$/.test(x)).sort().join(' ')+'"').replace(/ style="[^"]*"/g,'').replace(/<i class="tbi"[^>]*><\/i>/g,'').replace(/ data-(tr|o|pq|fit|hz\w*)="[^"]*"/g,'');
-  const wait=()=>new Promise(r=>setTimeout(r,400));await new Promise(r=>setTimeout(r,2600));quiet();await wait();/* the first redraw after opening swaps the cover once (its count-up and its headline's entrance are over) */
+  const strip=h=>h.replace(/ class="([^"]*)"/g,(m,c)=>' class="'+c.split(/\s+/).filter(x=>x&&!/^(ok|lo|fresh|in|seen|hz-\w+)$/.test(x)).sort().join(' ')+'"').replace(/ style="[^"]*"/g,'').replace(/<i class="tbi"[^>]*><\/i>/g,'').replace(/<h2 class="cfit( wrv)?"([^>]*)>(.*?)<\/h2>/,(m,w,at,x)=>'<h2'+at+'>'+x.replace(/<[^>]+>/g,'')+'</h2>').replace(/dcv-num cnt/,'dcv-num').replace(/ data-(tr|o|pq|fit|hz\w*)="[^"]*"/g,'');
+  const wait=()=>new Promise(r=>setTimeout(r,400));const cv0=g.querySelector('.dcov');quiet();await wait();const cvA=g.querySelector('.dcov')===cv0;await new Promise(r=>setTimeout(r,2400));quiet();await wait();const cvB=g.querySelector('.dcov')===cv0;/* the cover is drawn ONCE: a redraw in its opening seconds (headline still rising in, issue number counting up) and one after they are over both leave it be */
   const d0=DGL.length,before=kids(),n0=before.length,inB=L=>L.filter(e=>before.includes(e)).length;
   /* 1: nothing changed */
   quiet();await wait();const a1=kids(),same1=inB(a1);
@@ -29,8 +29,9 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
   const patched=strip(g.innerHTML);render();await wait();const full=strip(g.innerHTML);let at=-1;if(patched!==full)for(let i=0;i<Math.min(patched.length,full.length);i++)if(patched[i]!==full[i]){at=i;break}
   /* 5: only the Daily keeps its pieces. All Stories does not come out the same twice running even when written whole (its layouts differ from one draw to the next), so there is nothing to hold it to yet */
   const other={};for(const v of ['all',S.feeds[0].id]){S.sel=v;render();await wait();quiet();await wait();const k0=kids();quiet();await wait();const st=kids().filter(e=>k0.includes(e)).length,pa=strip(g.innerHTML);render();await wait();const fu=strip(g.innerHTML);let at=-1;if(pa!==fu)for(let i=0;i<Math.min(pa.length,fu.length);i++)if(pa[i]!==fu[i]){at=i;break}other[v==='all'?'all':'site']={n:k0.length,st,eq:pa===fu,diff:at<0?(pa===fu?'':'length '+pa.length+' vs '+fu.length):pa.slice(Math.max(0,at-90),at+110).replace(/data:image[^"]*/g,'PIC')+'  ||  '+fu.slice(Math.max(0,at-90),at+110).replace(/data:image[^"]*/g,'PIC')}}
-  return {other,d0,d2,n0,same1,n1:a1.length,same2,cover2,swapped,shows,same3,equal:patched===full,diff:at<0?'':patched.slice(Math.max(0,at-80),at+120)+'  ||  '+full.slice(Math.max(0,at-80),at+120),kept:SBKEPT}});
+  return {cvA,cvB,other,d0,d2,n0,same1,n1:a1.length,same2,cover2,swapped,shows,same3,equal:patched===full,diff:at<0?'':patched.slice(Math.max(0,at-80),at+120)+'  ||  '+full.slice(Math.max(0,at-80),at+120),kept:SBKEPT}});
  ck(W+' a redraw with nothing new leaves every piece of the page in place',r.n0>5&&r.same1===r.n0&&r.n1===r.n0,JSON.stringify({n0:r.n0,same1:r.same1,n1:r.n1}));
+ ck(W+' the cover is drawn once: redraws during and after its opening seconds leave it be',r.cvA&&r.cvB,JSON.stringify({during:r.cvA,after:r.cvB}));
  ck(W+' stories arriving for another site leave the cover in place',r.cover2&&r.same2>=r.n0-3,JSON.stringify({same2:r.same2,n0:r.n0,cover2:r.cover2,issue:[r.d0,r.d2]}));
  ck(W+' a changed headline is swapped in',r.swapped&&r.shows&&r.same3>=1,JSON.stringify({swapped:r.swapped,shows:r.shows,same3:r.same3}));
  ck(W+' the page ends up exactly what a full redraw makes',r.equal,r.diff);
