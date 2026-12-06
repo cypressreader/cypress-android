@@ -3109,3 +3109,10 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Open the Daily on a cold start and leave it for a minute while sites arrive: the cover, pictures and text should not flash, blink or move.
 - "Translated" under a headline should stay put, not appear and disappear.
 - Short English headlines (for example from a cooking site) should not be marked translated.
+
+## On-screen hold (branch claude/handoff-continuation-acfcym, 6 Dec 2026, not shipped)
+- Daily open at the top while sites are still answering: the cover, the line under it and whatever else is on screen must not change at all. Sections further down may.
+- Scroll down a few screens, stop for ~5 seconds, scroll back up: the top is now up to date, and the page did not jump when it caught up.
+- Put the app away while the top is stale and come back: it is up to date on return, with no visible redraw.
+- A held card (old headline still showing) opens its own story when tapped.
+- When a new edition arrives while the old cover is on screen: note how odd old-cover-over-new-sections looks before scrolling.
