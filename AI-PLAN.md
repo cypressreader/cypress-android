@@ -44,6 +44,8 @@ it already fetches in the background).
    data, a model looking at the screenshots, findings written in plain English into a weekly page for David.
    Must run with "Smoother scrolling" both on and off (see HANDOFF, the Play Daily tap bug). About $20/month.
    It reports; it does not ship code.
+   (BUILT 6 Dec 2026 on a branch: `scripts/selfcheck/`, `.github/workflows/self-check.yml`, page on the `self-check`
+   branch. Measured $0.22-0.24 a night on claude-sonnet-5-5. Nightly once it is merged to main.)
 3. **A picture desk** for World Edition pictures: where the subject is (crop), baked-in text or logos, a
    description for screen readers, and the main colors so a card shows a color wash while the photo loads.
    $2-25/month. The edition file already carries focal points and photo clearance.
