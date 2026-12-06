@@ -94,7 +94,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           d="$RUNNER_TEMP/catalog"; mkdir -p "$d"
-          timeout 480 node scripts/catalog-check.js --json "$d/catalog.json" > "$d/catalog.txt" 2>&1 || true
+          timeout 480 node scripts/edition/catalog-check.js --json "$d/catalog.json" > "$d/catalog.txt" 2>&1 || true
           cat "$d/catalog.txt" | tee -a "$GITHUB_STEP_SUMMARY"
           cd "$d" && git init -q -b catalog-status . && git add -A
           git -c user.name=edition -c user.email=edition@users.noreply.github.com commit -qm "Catalog check of ${GITHUB_SHA}"

@@ -3,9 +3,9 @@
    which are DEAD (no answer, gone, or an answer that is not a list of stories), MOVED (answered from somewhere else for good:
    a 301/308), or STALE (newest story older than 60 days). A plain script - no model. It changes nothing: it prints a report and,
    with --json <file>, writes one. A site is only called dead when two tries a few seconds apart both fail.
-     node scripts/catalog-check.js [--json out.json] [--only Tech] */
+     node scripts/edition/catalog-check.js [--json out.json] [--only Tech] */
 const fs = require('fs'), path = require('path');
-const src = fs.readFileSync(path.resolve(__dirname, '../www/index.html'), 'utf8');
+const src = fs.readFileSync(path.resolve(__dirname, '../../www/index.html'), 'utf8');
 const a = src.indexOf('\nconst CAT=['), b = src.indexOf('\n];', a);
 if (a < 0 || b < 0) { console.error('CAT not found in www/index.html'); process.exit(2) }
 const CAT = eval(src.slice(a + '\nconst CAT='.length, b + 2));
