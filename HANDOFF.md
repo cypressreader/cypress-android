@@ -33,7 +33,7 @@ Findings 1 2 3 4 5 6 7 8 9 10 11 12 14 15 16 17 19 20 21 22; small S1-S16 (all);
 NOT picked: 13 as a finding (but I5 = show all finished themes in the picker covers it), 18 / I4 (drawer), T1
 (failing tests). He also ticked items in the phone-only list meaning "look into these" - those ticks are stored on
 his device only; the report page now includes them in "Copy my picks", ask him to tap it again.
-DONE so far: (none yet)
+DONE so far: 1 (Play Daily tap), 2 (Finished mark is now a solid pill, leaves on page turn), 3 (`origAlone` drops related reads on one-page screens too), 12a (closing quote in coverage box). 12b (dark shapes above Up next) still open.
 
 
 **6 Dec, review report PUBLISHED - waiting on David's picks.** https://claude.ai/artifact/XTeJjdcFwoJF4rQma1sxww
