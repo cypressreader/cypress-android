@@ -25,6 +25,8 @@ until then. David, 5 Dec: "let's wait till the review is done and fixes implemen
    approval..."), and write one calm line per story from what several outlets reported.
 2. In the same pass: a three-line "so far" for running stories, a format tag per story, three-word topic tags,
    and a choice among the layouts and pull quotes the edition already has.
+   (BUILT 6 Dec 2026 as `scripts/edition/set.js`, a second small call after the stories are read. David loosened the
+   rule below for it: this one step is shown the QUOTED SENTENCES of each printed story, nothing else from the text.)
 3. A nightly check of the built-in site catalog (`CAT`): dead and moved addresses are a plain script; the model
    only refreshes the one-line descriptions.
 Inputs are headlines and the snippets publishers put in their own feeds, never full article text.

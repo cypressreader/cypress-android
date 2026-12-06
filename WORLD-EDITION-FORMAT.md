@@ -85,6 +85,8 @@ Section: `{ "name": "Home", "stories": [Story] }`. The first story is the sectio
 | `region` | string | Optional. A label above the headline, used by "Around the world". |
 | `sum` | string | Optional. **Written by the editing desk** (`scripts/edition/desk.js`, a Claude call in the build), not by a publisher: one calm sentence saying what happened, from what several outlets reported in their headlines and feed summaries. Only present when two or more outlets' words were available, and only if a plain script found every number and name of it in those words. The publisher's own `dek` is kept beside it. The app prints it in place of `dek`, labelled 'Written by a machine from N outlets', unless the reader turns off 'One-line summaries in The World Edition'; the opened story always shows `dek`. |
 | `sumN` | number | With `sum`: how many outlets' words it was written from. |
+| `pq` | string | Optional. **Chosen by the editing desk, not written** (`scripts/edition/set.js`): one sentence somebody is quoted saying in the story, word for word, picked from the quoted sentences in the story's own text. The phone prints it as the pull quote only if the story it stored itself has that sentence inside quotation marks; otherwise it pulls the first one it finds, as before. The only sentence from a story's text the file may carry (David, 6 Dec 2026). |
+| `lv` | 0, 1 or 2 | Optional. The desk's choice of page shape for the opened story: 0 quotation after the opening, 1 big picture and the quotation mid-story (only with a picture), 2 quotation high on the opening page. Absent: the phone picks by the story's address, as before. |
 | `fmt` | string | Optional, from the desk. The kind of piece: `news analysis interview explainer feature profile review obituary opinion pictures live`. Not shown yet. |
 | `tags` | string[] | Optional, from the desk. Up to three topic tags of one to three words. Not shown yet. |
 | `sofar` | string[] | Optional, from the desk. Up to three lines of what earlier issues printed about a running story, written only from those issues' headlines. `sofarFrom` lists the issue dates used. Not shown yet. |
@@ -103,8 +105,9 @@ everyone who reads that edition.
   A story behind a paywall or meter is never stored past the gate. A story that fails to store
   loads when it is opened.
 - **Pull quote.** For a section's lead, once its story is stored, the phone shows the first
-  complete quoted sentence of 10 to 36 words, word for word. If none qualifies there is no pull
-  quote. Nothing is ever written for it, and the file never carries a sentence from a story.
+  complete quoted sentence of 10 to 36 words, word for word - or, when the issue names one (`pq`),
+  that one, if the stored story has it. If none qualifies there is no pull quote. Nothing is ever
+  written for it; `pq` is the one sentence from a story the file may carry.
 
 ## Who decides what (issue 29)
 
