@@ -10008,6 +10008,7 @@ function layout(){prepDrop();try{$('#rd').classList.toggle('scp',isVert()&&inner
  try{fitHero(c,cw,gap)}catch(e){elog('fitHero',e)}
  try{fillVoids(c,cw,gap)}catch(e){elog('fillVoids',e)}
  try{fitPage1(c,cw,gap)}catch(e){elog('fitPage1',e)}
+ try{leadFit(c,cw,gap)}catch(e){elog('leadFit',e)}
  try{fitWide(c,cw,gap)}catch(e){elog('fitWide',e)}try{ftpFit(c.querySelector(':scope>.hsf'))}catch(e){}
  try{if(fitWhy(c,cw,gap))fillVoids(c,cw,gap)}catch(e){elog('fitWhy',e)}
  try{origAlone(c)}catch(e){elog('origAlone',e)}
@@ -15835,7 +15836,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.12.06h';const APP_LABEL='1.467';
-const CHANGES=["In Search, the thin line at the foot of a result no longer sits on top of its headline.","On a folding screen with a story open beside the list, the search box stays inside its bar instead of running off the edge.","The last line of the Daily cover's headline is no longer cut off at the bottom: letters like g, p and y keep their tails."];
+const CHANGES=["In Search, the thin line at the foot of a result no longer sits on top of its headline.","On a folding screen with a story open beside the list, the search box stays inside its bar instead of running off the edge.","The last line of the Daily cover's headline is no longer cut off at the bottom: letters like g, p and y keep their tails.","On a small phone, a story that opens with a tall picture no longer leaves its first page empty under the headline: the picture is trimmed to fit there."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -22317,6 +22318,18 @@ function fitWide(c,cw,gap){
  /* Dynamic cover banner: the story starts on the left page under the picture; the first block that reaches the right page is moved there whole and pushed down below the picture (CSS .wbrk) */
  if(im.closest('.hs-wcov')){const bd=c.querySelector(':scope>.body');if(bd){bd.querySelectorAll(':scope>.wbrk').forEach(x=>x.classList.remove('wbrk'));if(!c.classList.contains('wfx')&&!fit2)for(const k of bd.children){const q=[...k.getClientRects()].pop();if(q&&q.height&&(q.left-L+2)/pitch>=1){k.classList.add('wbrk');break}}}}
 }
+/* A short screen, and a story that opens with a picture (or a subheading and a picture) too tall for what is left of page 1 under the headline: the picture cannot be split, so it moved to page 2 and page 1 stayed empty below the date (nightly check-up, 6 Dec 2026: 360x640, a portrait picture). The picture is trimmed to the room there is, when that still leaves it 120px. */
+function leadFit(c,cw,gap){const bd=c.querySelector(':scope>.body');if(!bd)return;
+ bd.querySelectorAll('img[data-lf]').forEach(i=>{i.style.removeProperty('max-height');i.removeAttribute('data-lf')});
+ if(R.web||isVert()||(curA&&curA.book))return;
+ const k0=bd.firstElementChild,pv=bd.previousElementSibling;if(!k0||!pv)return;
+ const pk=k=>k&&(k.matches('img')?k:k.matches('figure')?k.querySelector('img'):null),k1=pk(k0)?k0:(/^H[2-4]$/.test(k0.tagName)?k0.nextElementSibling:null),im=pk(k1);if(!im)return;
+ const L=c.getBoundingClientRect(),far=e=>{const q=e.getClientRects()[0];return !q||q.left-L.left>=cw+gap-4};
+ if(!far(k0)||far(pv))return;/* only when the story's first block has left page 1 and the headline block has not */
+ const room=L.top+c.clientHeight-pv.getBoundingClientRect().bottom,need=k1.getBoundingClientRect().bottom-k0.getBoundingClientRect().top+parseFloat(getComputedStyle(k0).marginTop),h=im.getBoundingClientRect().height,nh=Math.floor(h-(need-room)-6);
+ if(nh<120||nh>=h)return;
+ im.style.maxHeight=nh+'px';im.dataset.lf=1;
+ if(far(k0)){im.style.removeProperty('max-height');im.removeAttribute('data-lf')}}
 function fitPage1(c,cw,gap){if(curA&&curA.book)return;
  const m=c.querySelector(':scope>.mnotes'),hs=c.querySelector(':scope>.hsf'),im=hs&&hs.querySelector('img.hero');
  const undo=()=>{if(im){im.style.removeProperty('height');im.style.removeProperty('max-height');im.style.removeProperty('object-fit');im.style.removeProperty('aspect-ratio')}};

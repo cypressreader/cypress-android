@@ -3124,3 +3124,4 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Search for a word: in each result card the thin line above '1 min - 2-min read' has a gap between it and the headline.
 - Unfolded, open a story, then tap Search in the list column: the search box and its close button stay inside the bar.
 - Daily cover, text size normal and one step larger: the headline's last line shows whole letters (g, p, y).
+- (1.467) Small or folded screen: open a story whose text starts with a tall (portrait) picture - page 1 shows the picture under the headline, not an empty page.
