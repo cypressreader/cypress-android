@@ -15634,8 +15634,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.06a';const APP_LABEL='1.460';
-const CHANGES=["Fixed: tapping a headline on the front-page cover could start Play Daily instead of opening the story.","The last page of a story is tidier: the Finished mark no longer sits on the text, and the near-empty extra page is gone.","Folding phones and tablets: the right side now shows today's edition instead of an empty page, and the title and Play Daily bar fit when your text size is larger.","Short phones: the cover fits, so Play Daily no longer hides under the bottom bar.","The Offline label is one clear pill that is never half hidden.","The Back arrow works on the first tap after the top bar fades.","The front page left open overnight shows the new day when you come back.","Tapping outside a pop-up closes it."];
+const APP_VERSION='2026.12.06b';const APP_LABEL='1.461';
+const CHANGES=["Changing the theme is quicker when you go back to one you have already used.","In the World Edition on narrow screens, the Contents title and the editor's page no longer start on top of the line under Close.","Small speed fixes when a story opens and on the cover."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
