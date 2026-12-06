@@ -552,12 +552,12 @@ kbd{font:600 12px var(--sans);padding:3px 8px;border-radius:6px;border:1px solid
 .cover.cv-magazine .cvl span{font:600 14px/1.25 var(--sans)}
 @media(min-width:700px){.cover.cv-magazine{min-height:min(78vh,720px)}.cover.cv-magazine .cvm{font-size:clamp(50px,9.5vw,130px)}.cover.cv-magazine .cvlead h2{font-size:clamp(26px,3.3vw,46px);max-width:22ch;line-height:1.02}.cover.cv-magazine .cvbot{grid-template-columns:1.7fr 1fr;align-items:end;gap:26px}.cover.cv-magazine .cvsh{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 56%,rgba(0,0,0,.85))}}
 /* magazine furniture for the quieter cover styles: numbered secondary stories, chip kicker, bottom scrim */
-.cover:not([class*="cv-"]) .cvlines,.cover.cv-clean .cvlines,.cover.cv-block .cvlines{counter-reset:ml;display:grid;gap:8px}
-.cover:not([class*="cv-"]) .cvl,.cover.cv-clean .cvl,.cover.cv-block .cvl{counter-increment:ml;display:grid;grid-template-columns:30px 1fr;gap:0 8px;align-items:baseline}
-.cover:not([class*="cv-"]) .cvl::before,.cover.cv-clean .cvl::before,.cover.cv-block .cvl::before{content:counter(ml,decimal-leading-zero);font:800 13px var(--sans);color:#fff;opacity:.85}
+.cover.cv0 .cvlines,.cover.cv-clean .cvlines,.cover.cv-block .cvlines{counter-reset:ml;display:grid;gap:8px}
+.cover.cv0 .cvl,.cover.cv-clean .cvl,.cover.cv-block .cvl{counter-increment:ml;display:grid;grid-template-columns:30px 1fr;gap:0 8px;align-items:baseline}
+.cover.cv0 .cvl::before,.cover.cv-clean .cvl::before,.cover.cv-block .cvl::before{content:counter(ml,decimal-leading-zero);font:800 13px var(--sans);color:#fff;opacity:.85}
 /* polish-2026-10 N3: the number sits in its own column and everything else stacks in the wide column, so a cover line never squeezes into the 30px number column (one word per line) */
-/* the children are named (not *): with * after a [class*=] test, every class change anywhere restyled the whole page (0.35 s per change with 600 cards, seconds on the Fold) */.cover:not([class*="cv-"]) .cvl>:is(i,small,span,em):where(i),.cover:not([class*="cv-"]) .cvl>:is(i,small,span,em):where(small),.cover:not([class*="cv-"]) .cvl>:is(i,small,span,em):where(span),.cover:not([class*="cv-"]) .cvl>:is(i,small,span,em):where(em),.cover.cv-clean .cvl>*,.cover.cv-block .cvl>*{grid-column:2;min-width:0}.cover:not([class*="cv-"]) .cvl::before,.cover.cv-clean .cvl::before,.cover.cv-block .cvl::before{grid-column:1;grid-row:1/span 3}
-.cover:not([class*="cv-"]) .cvlead small,.cover.cv-clean .cvlead small,.cover.cv-block .cvlead small{display:inline-block;background:var(--b);color:#fff;padding:4px 10px;border-radius:3px;text-shadow:none;opacity:1}
+/* the plain cover carries its own class, cv0 (coverStyle): a [class*=] test here made every class change anywhere re-check each span, small, i and em under it - most of a story page */.cover.cv0 .cvl>:is(i,small,span,em):where(i),.cover.cv0 .cvl>:is(i,small,span,em):where(small),.cover.cv0 .cvl>:is(i,small,span,em):where(span),.cover.cv0 .cvl>:is(i,small,span,em):where(em),.cover.cv-clean .cvl>*,.cover.cv-block .cvl>*{grid-column:2;min-width:0}.cover.cv0 .cvl::before,.cover.cv-clean .cvl::before,.cover.cv-block .cvl::before{grid-column:1;grid-row:1/span 3}
+.cover.cv0 .cvlead small,.cover.cv-clean .cvlead small,.cover.cv-block .cvlead small{display:inline-block;background:var(--b);color:#fff;padding:4px 10px;border-radius:3px;text-shadow:none;opacity:1}
 /* 5 Broadcast: lower third and ticker */
 .cover.cv-broadcast .cvsh{background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%)}
 .cover.cv-broadcast .cvtop{text-align:left;padding:14px 0 0;display:flex;align-items:stretch}
@@ -7547,7 +7547,7 @@ function coverStyle(lines){
  if(m==='clean')return ' cv-clean';
  if(m==='auto'){const d=Math.floor(Date.now()/864e5);m=['magazine','poster','broadcast','plays'][d%4]}
  if(m==='triptych'&&(lines.filter(a=>a.img).length<2||document.body.classList.contains('split')))m='block';
- return m==='photo'?'':' cv-'+(m==='triptych'?'tri':m);
+ return m==='photo'?' cv0':' cv-'+(m==='triptych'?'tri':m);
 }
 const cvThumb=a=>a.img?`<i class="cvth" style="background-image:url(&quot;${esc(a.img)}&quot;)"></i>`:'';
 const SERIOUS=/\b(war|kill(ed|s|ing)?|dead|dies|died|death|attack(s|ed)?|crash|court|trial|shoot(ing)?|strike|missile|bomb(ing)?|earthquake|flood|wildfire|invasion|election|police|hostage|ceasefire)\b/i;
@@ -14406,7 +14406,7 @@ function cvMini(k){
  const ph=`<img src="${CVPH}" alt="">`;
  const lines='<div class="cvlines"><span class="cvl"><i class="cvth" style="background-image:url(&quot;'+CVPH+'&quot;)"></i><small>Wired</small><span>A second story from another site</span></span><span class="cvl"><i class="cvth" style="background-image:url(&quot;'+CVPH+'&quot;)"></i><small>BBC</small><span>And a third story to read</span></span></div>';
  if(k==='triptych'){const p=`<span class="cvp"><i style="background-image:url(&quot;${CVPH}&quot;)"></i><span><small>Site</small><h3>Story headline here</h3></span></span>`;return `<div class="cover cv-tri" style="--b:#2a5db0"><div class="cvtop"><span class="cvm">CyPress</span><span class="cvd">Thursday Morning Edition</span></div><div class="cvtri">${p}${p}${p}</div></div>`}
- const cls=k==='photo'?'':' cv-'+k;
+ const cls=k==='photo'?' cv0':' cv-'+k;
  return `<div class="cover${cls}" style="--b:#2a5db0;--ph:url(&quot;${CVPH}&quot;)">${ph}<div class="cvsh"></div><div class="cvtop"><span class="cvm">CyPress</span><span class="cvd">Thursday Morning Edition<i class="cvv">Vol. 1, No. 274</i></span></div><div class="cvbot"><span class="cvlead"><small>Top story</small><h2>${k==='italic'?cvMix('Your top story, set in this look'):'Your top story, set in this look'}</h2></span>${lines}</div></div>`;
 }
 function cvName(k){return (CVNAMES.find(x=>x[0]===k)||CVNAMES[0])[1]}
