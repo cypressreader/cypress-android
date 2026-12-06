@@ -1,0 +1,68 @@
+# CyPress: the app checks itself every night (AI-PLAN.md, step 2 item 2).
+# Opens the app in eight awkward situations (small screens, larger text, night, different themes, "Smoother
+# scrolling" on and off, one site, no sites, no connection), photographs every main screen, has a model look the
+# photographs over, and writes a plain-English page of the last seven nights to the "self-check" branch:
+#   https://github.com/cypressreader/cypress-android/tree/self-check
+# IT ONLY REPORTS. It never changes the app, never builds, never publishes.
+# Start one by hand, or by pushing a change to scripts/selfcheck/RUN on a claude/ branch.
+# The model is the repository variable CHECK_MODEL (unset = claude-sonnet-5-5); with no ANTHROPIC_API_KEY the
+# photographs are still taken and measured, and the page says nobody looked at them.
+name: Self-check
+
+on:
+  schedule:
+    - cron: "23 10 * * *" # 2:23 AM Pacific in winter, 3:23 AM in summer
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "scripts/selfcheck/**"
+      - ".github/workflows/self-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: self-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          for i in 1 2; do
+            npm install -g --no-audit --no-fund playwright@1.63.0 && npx -y playwright@1.63.0 install --with-deps chromium && break
+            [ "$i" = 2 ] && exit 1; sleep 20
+          done
+      - name: Photograph the app in tonight's situations
+        run: node scripts/selfcheck/run.js
+      - name: Look the photographs over
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CHECK_MODEL: ${{ vars.CHECK_MODEL }}
+        run: |
+          [ -n "$CHECK_MODEL" ] || unset CHECK_MODEL
+          if [ -n "$ANTHROPIC_API_KEY" ]; then npm install -g --no-audit --no-fund @anthropic-ai/sdk@1.17.0 >/dev/null 2>&1 || true; fi
+          node scripts/selfcheck/look.js
+      - name: Write the page and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # the nights already kept, if the branch exists yet
+          git clone -q --depth 1 --branch self-check "$REPO" self-check-page 2>/dev/null || mkdir self-check-page
+          KEEP=self-check-page node scripts/selfcheck/page.js
+          cd self-check-page
+          [ -d .git ] || git init -q -b self-check .
+          git add -A
+          git -c user.name=self-check -c user.email=self-check@users.noreply.github.com commit -qm "Self-check of ${GITHUB_SHA} (${GITHUB_REF_NAME})"
+          git push -q "$REPO" HEAD:self-check
+          echo "The page: https://github.com/${GITHUB_REPOSITORY}/tree/self-check" >> "$GITHUB_STEP_SUMMARY"
+          sed -n '1,40p' README.md >> "$GITHUB_STEP_SUMMARY"
