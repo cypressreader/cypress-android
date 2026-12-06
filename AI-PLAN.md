@@ -50,6 +50,11 @@ it already fetches in the background).
 4. **A new theme every month.** A model proposes colors and fonts; a script measures every text/background
    pair and rejects failures; the theme appears in the picker. Cents. Keep a one-tap "retire this theme".
 
+### ORDER OF EVERYTHING BELOW, settled by David 6 Dec 2026 ('Add them in the order you recommend')
+1. Fewer background redraws  2. All Stories holds still  3. Faster cold start (all 2c, app work)
+4. The app checks itself every night (step 2 item 2)  5. Reading rules that repair themselves (step 2 item 1)
+6. Desk jobs, in this order: One Good Thing / The Number; sponsored and filler filter; cover suitability check; headline breaks; picture quality scoring; running order; art-directed sections.
+
 ### 2b. ADDED BY DAVID, 6 Dec 2026 ('Add 1-4') - after step 2 items 2 then 1, which he ordered first
 All four are built ahead with the edition (desk.js / set.js style: choose, never write; a checker drops bad answers; nothing changes on failure).
 1. **The desk picks "One Good Thing" and "The Number".** Today the app matches keywords (`GOODRE`, `NUMRE`); the desk chooses from the printed stories, or answers "none today". The phone keeps its keyword pick as the fallback.
