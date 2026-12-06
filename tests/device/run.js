@@ -129,13 +129,10 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
        first Contents page, and the cover stayed on the left until the turn was over. The cover is the one page with a picture that never stops moving. */
     await page.evaluate(() => WE.go(0, 1)); await sleep(5000); await shot(s, 'cover-before');
     info.cover = await held(1, 'cover');
-    /* run 79: WHY. (a) the same turn with the second picture taken 600 ms later - does time alone cure it? (b) the same turn with the cover's picture held still
-       (its 26-second drift switched off) - is the moving picture what the web view keeps on the glass? */
-    await page.evaluate(() => WE.go(0, 1)); await sleep(5000);
-    info.coverLate = await held(1, 'cover-late', 600);
-    await page.evaluate(() => { WE.go(0, 1); const st = document.createElement('style'); st.id = 'dt-still'; st.textContent = '.we-cv img.we-ph{animation:none!important}'; document.head.appendChild(st) }); await sleep(5000);
-    info.coverStill = await held(1, 'cover-still');
-    await page.evaluate(() => { const st = document.getElementById('dt-still'); if (st) st.remove() });
+    /* runs 78-79: the fault comes and goes (which half is stale differs from run to run), so the cover is turned four more times; `tries` says how often the
+       second picture had to be taken again */
+    info.coverAgain = [];
+    for (let k = 2; k <= 5; k++) { await page.evaluate(() => WE.go(0, 1)); await sleep(3500); info.coverAgain.push(await held(1, 'cover' + k)) }
     /* the app's own turn, as a tap on the edge or an arrow key makes it */
     await page.evaluate(() => WE.turn(1)); await sleep(2500);
     info.appTurn = await page.evaluate(() => ({ pg: WE.pg | 0, last: WE.curlLast || null, why: WE.curlWhy || null, left: document.querySelectorAll('.we-book').length }));
