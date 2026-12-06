@@ -9207,10 +9207,11 @@ function setBlocks(head,B,first,step){
 let SBKEPT=0,SBHOLD=null,SBSEL='',SBT=0,SBGO=0;
 /* the held stretch of the Daily is brought up to date the moment nobody is looking at it: scrolled out of view and the page at rest, or the app put away */
 function sbFree(){clearTimeout(SBT);SBT=0;const H=SBHOLD;if(!H)return;const mn=$('main'),rd=$('#rd');
- if(!document.hidden){let wait=S.sel!==SBSEL||userRest()||(rd&&rd.classList.contains('on'))||!H.some(l=>l.isConnected);
+ if(!document.hidden){/* on another page, or the held page is parked: look again less often */if(S.sel!==SBSEL||!H.some(l=>l.isConnected)){SBT=setTimeout(sbFree,5000);return}
+  let wait=userRest()||(rd&&rd.classList.contains('on'));
   if(!wait){const mr=mn.getBoundingClientRect();wait=H.some(l=>{if(!l.isConnected)return false;const r=l.getBoundingClientRect();return r.height&&r.bottom>mr.top&&r.top<mr.bottom&&getComputedStyle(l).position!=='sticky'/* the row of tabs rides along at the top of the screen */})}
   if(wait){SBT=setTimeout(sbFree,1500);return}}
- else if(S.sel!==SBSEL||!H.some(l=>l.isConnected)){SBT=setTimeout(sbFree,1500);return}
+ else if(S.sel!==SBSEL||!H.some(l=>l.isConnected)){SBT=setTimeout(sbFree,5000);return}
  SBHOLD=null;BGR=Date.now();SBGO=SBQ=1;try{render()}finally{SBGO=SBQ=0}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SBHOLD)sbFree()});
 let NRS=null;
