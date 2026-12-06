@@ -9159,7 +9159,7 @@ const sbKey=(r,live)=>(live?r.filter(n=>SBSRC.has(n)):r).map(n=>SBSRC.get(n)||sb
 function setBlocks(head,B,first,step){
  const g=$('#grid'),lazy=!(B.length<=first+2||!('IntersectionObserver' in window));let k=lazy?first:B.length,kept=false;
  /* the Daily only: it is the page with a cover, pictures and a set order, and the one checked to come out the same (tests/keep_redraw.js). Every other page is written whole. */
- if(SBQ&&SBN&&S.sel==='today'&&g.firstElementChild&&SBSRC.has(g.firstElementChild)){try{
+ if(SBQ&&SBN&&(S.sel==='today'||S.sel==='all')&&g.firstElementChild&&SBSRC.has(g.firstElementChild)){try{
   const k1=Math.min(B.length,Math.max(SBN,k)),t=document.createElement('template');t.innerHTML=head+B.slice(0,k1).map(nrR).join('');
   if(t.content.childNodes.length===t.content.children.length){
    const s0=g.querySelector(':scope>.nr-more');if(s0)s0.remove();
@@ -9182,11 +9182,11 @@ function setBlocks(head,B,first,step){
       let j1=a-1,j2=z+1;while(j1>=0&&!keepSet.has(O[j1]))j1--;while(j2<O.length&&!keepSet.has(O[j2]))j2++;
       const f1=j1<0?-1:F.indexOf(O[j1]),f2=j2<O.length?F.indexOf(O[j2]):F.length;
       if(f1<f2){const H=O.slice(j1+1,j2),hs=new Set(H);F=[...F.slice(0,f1+1).filter(e=>!hs.has(e)),...H,...F.slice(f2).filter(e=>!hs.has(e))]}else F=O;
-      keepSet=new Set(F);SBHOLD=F===O?O:O.slice(j1+1,j2);{const lost=ch.length;for(let i=ch.length;i--;)if(!keepSet.has(ch[i]))ch.splice(i,1);SBHELDN=lost-ch.length}
+      keepSet=new Set(F);/* the catch-up redraw itself never asks for another: what it leaves alone on screen (a clock line that ticked over meanwhile) waits for the next redraw that has news */const HL=F===O?O:O.slice(j1+1,j2);if(!SBGO){SBHOLD=HL;SBSEL=S.sel}for(let i=ch.length;i--;)if(!keepSet.has(ch[i]))ch.splice(i,1);
       /* a held card still opens its own story: its place in the list is taken from the same story's card in the new page */
       {const at=new Map();for(const n of N)if(n.querySelectorAll)for(const c of n.matches('[data-i]')?[n,...n.querySelectorAll('[data-i]')]:n.querySelectorAll('[data-i]')){const h=chref(c);if(h)at.set(h,c.dataset.i)}
-       for(const l of SBHOLD)for(const c of l.matches('[data-i]')?[l,...l.querySelectorAll('[data-i]')]:l.querySelectorAll('[data-i]')){const ix=at.get(chref(c));if(ix!==undefined&&c.dataset.i!==ix)c.dataset.i=ix}}
-      if(!SBT)SBT=setTimeout(sbFree,1500)}}}
+       for(const l of HL)for(const c of l.matches('[data-i]')?[l,...l.querySelectorAll('[data-i]')]:l.querySelectorAll('[data-i]')){const ix=at.get(chref(c));if(ix!==undefined&&c.dataset.i!==ix)c.dataset.i=ix}}
+      if(SBHOLD&&!SBT)SBT=setTimeout(sbFree,1500)}}}
    /* a tip on show stays where it is, beside the piece it sat under */
    {const tp=g.querySelector(':scope>[data-tip]'),pv=tp&&tp.previousElementSibling;if(pv&&keepSet.has(pv)&&!keepSet.has(tp)){F.splice(F.indexOf(pv)+1,0,tp);keepSet.add(tp)}}
    for(const l of [...g.children])if(!keepSet.has(l))l.remove();
@@ -9204,13 +9204,13 @@ function setBlocks(head,B,first,step){
  NRIO=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;if(next()&&NRIO){NRIO.unobserve(s);NRIO.observe(s)}},{root:$('main'),rootMargin:'1600px 0px'});
  NRIO.observe(s);
 }
-let SBKEPT=0,SBHOLD=null,SBHELDN=0,SBT=0,SBGO=0;
+let SBKEPT=0,SBHOLD=null,SBSEL='',SBT=0,SBGO=0;
 /* the held stretch of the Daily is brought up to date the moment nobody is looking at it: scrolled out of view and the page at rest, or the app put away */
 function sbFree(){clearTimeout(SBT);SBT=0;const H=SBHOLD;if(!H)return;const mn=$('main'),rd=$('#rd');
- if(!document.hidden){let wait=S.sel!=='today'||userRest()||(rd&&rd.classList.contains('on'))||!H.some(l=>l.isConnected);
+ if(!document.hidden){let wait=S.sel!==SBSEL||userRest()||(rd&&rd.classList.contains('on'))||!H.some(l=>l.isConnected);
   if(!wait){const mr=mn.getBoundingClientRect();wait=H.some(l=>{if(!l.isConnected)return false;const r=l.getBoundingClientRect();return r.height&&r.bottom>mr.top&&r.top<mr.bottom&&getComputedStyle(l).position!=='sticky'/* the row of tabs rides along at the top of the screen */})}
   if(wait){SBT=setTimeout(sbFree,1500);return}}
- else if(S.sel!=='today'||!H.some(l=>l.isConnected)){SBT=setTimeout(sbFree,1500);return}
+ else if(S.sel!==SBSEL||!H.some(l=>l.isConnected)){SBT=setTimeout(sbFree,1500);return}
  SBHOLD=null;BGR=Date.now();SBGO=SBQ=1;try{render()}finally{SBGO=SBQ=0}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SBHOLD)sbFree()});
 let NRS=null;
@@ -22042,10 +22042,10 @@ function metaApply(){
  /* A PAGE REDRAWN FAR DOWN STAYS WHERE IT WAS. render() puts it back itself, but it measures BEFORE the pieces under the cover are folded into the edition line
     below, so the Daily then moved by their height (157 px at 412 wide, 139 at 859, in tests/keep_redraw.js). What is in the middle of the screen is noted before the
     redraw - the piece, and the story card if there is one - and put back after the fold: the same piece if it was kept, else the nearest card of the same story. */
- let el=null,y=0,h='',hy=0;const mn=$('main');try{if(mn&&mn.scrollTop>40&&S.sel==='today'&&_lastSel==='today'){const mr=mn.getBoundingClientRect(),e0=document.elementFromPoint(mr.left+mr.width/2,mr.top+mr.height/2);el=e0&&e0.closest('#grid>*');if(el)y=el.getBoundingClientRect().top;/* a story card somewhere on screen (the middle can be a section heading) */let c=null;for(const fy of [.5,.3,.7])for(const fx of [.5,.25,.75])if(!c){const e=document.elementFromPoint(mr.left+mr.width*fx,mr.top+mr.height*fy);c=e&&e.closest('#grid .card[data-href]')}if(c){h=c.dataset.href;hy=c.getBoundingClientRect().top}}}catch(e){el=null}
+ let el=null,y=0,h='',hy=0;const mn=$('main');const sel0=S.sel;try{if(mn&&mn.scrollTop>40&&(sel0==='today'||sel0==='all')&&_lastSel===sel0){const mr=mn.getBoundingClientRect(),e0=document.elementFromPoint(mr.left+mr.width/2,mr.top+mr.height/2);el=e0&&e0.closest('#grid>*');if(el)y=el.getBoundingClientRect().top;/* a story card somewhere on screen (the middle can be a section heading) */let c=null;for(const fy of [.5,.3,.7])for(const fx of [.5,.25,.75])if(!c){const e=document.elementFromPoint(mr.left+mr.width*fx,mr.top+mr.height*fy);c=e&&e.closest('#grid .card[data-href]')}if(c){h=c.dataset.href;hy=c.getBoundingClientRect().top}}}catch(e){el=null}
  _rm.apply(this,arguments);
  try{metaApply()}catch(e){elog('metaApply',e)}
- if(!el&&!h)return;const t0=Date.now(),fix=()=>{try{if(PKU>t0||S.sel!=='today')return;let d=null;if(el&&el.isConnected)d=el.getBoundingClientRect().top-y;else if(h)for(const x of mn.querySelectorAll('#grid .card[data-href]'))if(x.dataset.href===h){const r=x.getBoundingClientRect();if(r.width&&(d===null||Math.abs(r.top-hy)<Math.abs(d)))d=r.top-hy}if(d!==null&&Math.abs(d)>1)mn.scrollTop+=d}catch(e){}};
+ if(!el&&!h)return;const t0=Date.now(),fix=()=>{try{if(PKU>t0||S.sel!==sel0)return;let d=null;if(el&&el.isConnected)d=el.getBoundingClientRect().top-y;else if(h)for(const x of mn.querySelectorAll('#grid .card[data-href]'))if(x.dataset.href===h){const r=x.getBoundingClientRect();if(r.width&&(d===null||Math.abs(r.top-hy)<Math.abs(d)))d=r.top-hy}if(d!==null&&Math.abs(d)>1)mn.scrollTop+=d}catch(e){}};
  fix();/* a page written whole settles a moment later (the new cover takes its height, 217 px at 859 wide): lined up again before the next frame and once after, unless the reader has touched the page */if(!(el&&el.isConnected)){requestAnimationFrame(fix);setTimeout(fix,90)}}}
 
 /* ---------- feed blank spot: a Columns-view group never opens a column it cannot fill ---------- */
