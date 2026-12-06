@@ -134,6 +134,12 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
        second picture had to be taken again */
     info.coverAgain = [];
     for (let k = 2; k <= 5; k++) { await page.evaluate(() => WE.go(0, 1)); await sleep(3500); info.coverAgain.push(await held(1, 'cover' + k)) }
+    /* run 81: held open by this test, two of five cover turns LANDED with the cover still on the glass (the page had moved: scrollLeft and .we-cur said so).
+       This test moves the page itself and changes nothing else; the app also takes a class off at landing. So the cover is turned five more times THE APP'S
+       WAY, photographed 2.5 s after the tap (the turn takes 0.64 s). */
+    info.coverApp = [];
+    for (let k = 1; k <= 5; k++) { await page.evaluate(() => WE.go(0, 1)); await sleep(3500); await page.evaluate(() => { WE.turn(1) }); await sleep(1700); await shot(s, 'coverapp' + k + '-landed');
+      info.coverApp.push(await page.evaluate(() => { const sc = document.querySelector('.we-sc'); return { pg: WE.pg | 0, last: WE.curlLast || null, why: WE.curlWhy || null, scroll: Math.round(sc.scrollLeft), cur: [...sc.children].findIndex(x => x.classList.contains('we-cur')) } })) }
     /* the app's own turn, as a tap on the edge or an arrow key makes it */
     await page.evaluate(() => WE.turn(1)); await sleep(2500);
     info.appTurn = await page.evaluate(() => ({ pg: WE.pg | 0, last: WE.curlLast || null, why: WE.curlWhy || null, left: document.querySelectorAll('.we-book').length }));
