@@ -9,6 +9,9 @@ const src = fs.readFileSync(path.resolve(__dirname, '../../www/index.html'), 'ut
 const a = src.indexOf('\nconst CAT=['), b = src.indexOf('\n];', a);
 if (a < 0 || b < 0) { console.error('CAT not found in www/index.html'); process.exit(2) }
 const CAT = eval(src.slice(a + '\nconst CAT='.length, b + 2));
+/* THE LARGER LIST TOO (David, 6 Dec 2026: 'Yes'): the app has two built-in lists - CAT, the short starter one, and CATY, [group, name, address, ...],
+   the big one the search and the weekly task use. Until now only CAT was read here, so a dead address in CATY could wait a week. */
+let CATY = []; { const y = src.indexOf('\nconst CATY=['), e = src.indexOf(']];', y); if (y >= 0 && e > y) try { CATY = eval(src.slice(y + '\nconst CATY='.length, e + 2)) } catch (err) { console.error('CATY could not be read: ' + err.message) } }
 const arg = n => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null }, only = arg('--only');
 const UA = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -49,10 +52,11 @@ async function check(name, url) {
 }
 (async () => {
   const todo = []; for (const c of CAT) if (!only || c.n === only) for (const [name, url] of c.f) todo.push({ cat: c.n, name, url });
+  { const have = new Set(todo.map(t => t.url)); for (const y of CATY) if (Array.isArray(y) && /^https?:/.test(y[2] || '') && (!only || y[0] === only) && !have.has(y[2])) { have.add(y[2]); todo.push({ cat: y[0], name: y[1], url: y[2] }) } }
   const seen = new Map(), out = []; let i = 0;
   await Promise.all(Array.from({ length: 8 }, async () => { while (i < todo.length) { const t = todo[i++]; if (!seen.has(t.url)) seen.set(t.url, check(t.name, t.url)); out.push(Object.assign({ cat: t.cat }, await seen.get(t.url), { name: t.name })) } }));
   const by = s => out.filter(x => x.state === s);
-  console.log('catalog: ' + out.length + ' sites in ' + CAT.length + ' groups - ' + by('ok').length + ' fine, ' + by('dead').length + ' dead, ' + by('moved').length + ' moved, ' + by('stale').length + ' stale, ' + by('refused').length + ' turned this machine away (not judged)\n');
+  console.log('catalog: ' + out.length + ' sites (both built-in lists) - ' + by('ok').length + ' fine, ' + by('dead').length + ' dead, ' + by('moved').length + ' moved, ' + by('stale').length + ' stale, ' + by('refused').length + ' turned this machine away (not judged)\n');
   for (const x of by('dead')) console.log('DEAD   ' + x.cat + ' / ' + x.name + '  ' + x.url + '  (' + x.why + ')');
   for (const x of by('moved')) console.log('MOVED  ' + x.cat + ' / ' + x.name + '  ' + x.url + '  ->  ' + x.to);
   for (const x of by('stale')) console.log('STALE  ' + x.cat + ' / ' + x.name + '  ' + x.url + '  (newest story ' + x.days + ' days old)');
