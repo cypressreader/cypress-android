@@ -90,7 +90,7 @@ function applyVerdicts(f,cards,vs){
    out.refused.push({no:c.no,title:c.title,where:c.where[0],rule,why:(v&&v.why)||'no verdict - a story nobody read is not printed'});continue}
   out.kept++;if(v.dek===false&&c.dek){nodek.add(c.link);out.dekless.push({no:c.no,title:c.title,why:v.why||''})}
   if(v.sum===false&&c.sum){nosum.add(c.link);out.sumless.push({no:c.no,title:c.title,what:'the desk\u2019s line',why:v.why||''})}
-  if(v.sofar===false&&c.sofar.length){nosofar.add(c.link);out.sumless.push({no:c.no,title:c.title,what:'the story so far',why:v.why||''})}
+  if(v.sofar===false&&c.sofar&&c.sofar.length){nosofar.add(c.link);out.sumless.push({no:c.no,title:c.title,what:'the story so far',why:v.why||''})}
   if(Array.isArray(v.except)&&v.except.length){part.set(c.link,v.except.map(String));out.partial.push({no:c.no,title:c.title,except:v.except,rule:v.rule||'2.3',why:v.why||''});out.byRule[v.rule||'2.3']=(out.byRule[v.rule||'2.3']||0)+1}}
  const gone=(e,st)=>drop.has(st.l)||((part.get(st.l)||[]).some(x=>x===(e.name||'')||x===e.id));
  const counts=(f.editions||[]).map(e=>({name:e.name||e.id,left:(e.sections||[]).reduce((n,s)=>n+(s.stories||[]).filter(st=>!gone(e,st)).length,0)}));
@@ -187,7 +187,7 @@ if(GOT&&OUT){
  const cards=lay(f,JSON.parse(fs.readFileSync(GOT,'utf8')));
  fs.mkdirSync(OUT,{recursive:true});
  fs.writeFileSync(path.join(OUT,'sheet.md'),sheet(cards,f));
- fs.writeFileSync(path.join(OUT,'sheet.json'),JSON.stringify({date:f.date,issue:f.issue,cards:cards.map(c=>({no:c.no,link:c.link,title:c.title,where:c.where,dek:c.dek}))},null,1));
+ fs.writeFileSync(path.join(OUT,'sheet.json'),JSON.stringify({date:f.date,issue:f.issue,cards:cards.map(c=>({no:c.no,link:c.link,title:c.title,where:c.where,dek:c.dek,sum:c.sum,sumN:c.sumN,sofar:c.sofar}))/* sum and sofar were left out until 6 Dec 2026: the first real issue with the desk's lines found `sum:false` ignored and `sofar:false` crashing, because the verdicts are applied to THIS file */},null,1));
  const unread=cards.filter(c=>!c.words).length;
  console.log(cards.length+' stories laid out for reading in '+path.join(OUT,'sheet.md')+(unread?' ('+unread+' have no text and cannot be kept)':''));
  process.exit(0)}
