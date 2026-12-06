@@ -125,6 +125,10 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       await shot(s, label + '-landed'); out.at = await page.evaluate(() => WE.pg | 0); return out };
     info.forward = await held(1, 'fwd');
     info.back = await held(-1, 'back');
+    /* FROM THE COVER (David's Fold, 6 Dec 2026, a recording): turning the cover on a spread, the back of the leaf carried the cover again instead of the
+       first Contents page, and the cover stayed on the left until the turn was over. The cover is the one page with a picture that never stops moving. */
+    await page.evaluate(() => WE.go(0, 1)); await sleep(5000); await shot(s, 'cover-before');
+    info.cover = await held(1, 'cover');
     /* the app's own turn, as a tap on the edge or an arrow key makes it */
     await page.evaluate(() => WE.turn(1)); await sleep(2500);
     info.appTurn = await page.evaluate(() => ({ pg: WE.pg | 0, last: WE.curlLast || null, why: WE.curlWhy || null, left: document.querySelectorAll('.we-book').length }));
