@@ -75,6 +75,31 @@ jobs:
           fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
 
+  # THE CATALOG CHECK (AI-PLAN step 1, item 3; 6 Dec 2026). It rides on the edition build because that is the one
+  # thing here that reliably runs twice a day (GitHub's own clock does not, see the top of this file). A job of its
+  # own, so it can never slow or fail an edition. It reads every site the app offers to add and says which are dead,
+  # moved or stale; it changes nothing. The report goes to a one-file branch, the way the edition's own does:
+  #   git fetch origin catalog-status && git show FETCH_HEAD:catalog.txt
+  catalog:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Read every site in the catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          d="$RUNNER_TEMP/catalog"; mkdir -p "$d"
+          timeout 480 node scripts/edition/catalog-check.js --json "$d/catalog.json" > "$d/catalog.txt" 2>&1 || true
+          cat "$d/catalog.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          cd "$d" && git init -q -b catalog-status . && git add -A
+          git -c user.name=edition -c user.email=edition@users.noreply.github.com commit -qm "Catalog check of ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" catalog-status
+
   edition:
     needs: gate
     if: needs.gate.outputs.go == 'true'
