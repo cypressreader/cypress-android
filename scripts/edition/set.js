@@ -22,7 +22,7 @@
  */
 const fs=require('fs'),path=require('path'),ED=require('./twin');
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
-const WRITE=process.argv.includes('--write'),MODEL=process.env.DESK_MODEL||'claude-opus-5-5';
+const WRITE=process.argv.includes('--write'),MODEL=process.env.DESK_MODEL||'claude-sonnet-5-5';
 const EDITION=arg('--edition')||ED.live();
 const PRICE={'claude-opus-5-5':[4,20],'claude-sonnet-5-5':[2,10],'claude-haiku-5-5':[.1,.5]};
 

@@ -44,12 +44,12 @@
  * The app does not read the new fields until it is taught to (that waits for David's `build`).
  *
  * THE KEY is ANTHROPIC_API_KEY, a GitHub repository secret. It is never in the app and never in this repository.
- * THE MODEL is DESK_MODEL, or claude-opus-5-5.
+ * THE MODEL is DESK_MODEL, or claude-sonnet-5-5 (David, 6 Dec 2026: 'Go cheaper, if it was opus go sonnet'; the first real build on Opus cost $0.65).
  */
 const fs=require('fs'),path=require('path');
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const WRITE=process.argv.includes('--write');
-const MODEL=process.env.DESK_MODEL||'claude-opus-5-5';
+const MODEL=process.env.DESK_MODEL||'claude-sonnet-5-5';
 const MEMORY=arg('--memory')||path.resolve(__dirname,'../../.github/edition/memory.json');
 const LIVE=arg('--live')||path.resolve(__dirname,'../../docs/app/world-edition.json');
 const DAYS=7;
