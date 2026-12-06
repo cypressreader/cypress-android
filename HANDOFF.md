@@ -28,6 +28,8 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+**6 Dec ~7:50 AM Pacific: DAVID ON 1.463 (recording): 'Daily flashing the background sun every few seconds briefly'. FOUND AND FIXED ON THE BRANCH, NOT ON MAIN - waits for his `build` (= 1.464 + whats-new).** Cause: every redraw of the Daily (`dayCoverHtml`) built the cover `<img>` new at opacity 0; `cvJudge` adds `.ok` on load and after the first 8 s that is a .7 s fade - over the drawn sunrise (`edArtSvg`) underneath. The redraw spacing in 1.463 makes background redraws regular, so it showed as a pulse. Fix: `cvJudge.ok` remembers the judged picture; `dayCoverHtml` emits `class="ok" decoding="sync"` when the lead picture is that one. Guard `tests/cover_redraw.js` (fails without the fix, passes with; added to the build's guards list). syntax, daily_real 0 FAILs. Web preview published.
+
 **6 Dec: DAVID: 'Go cheaper, if it was opus go sonnet. I think the stutter is better on preview. Build.' -> 1.463 (web 2026.12.06d) PUSHED TO MAIN: cover-turn fix, redraw spacing, story so far, catalog fixes, pq/lv, set.js + edition.yml step, desk + set default model now claude-sonnet-5-5. Local: syntax, body_trio, layout, daily_real 0 FAILs; the grid is the build's own gate - BUILD #891 = GREEN, EVERY GATE, released as v891 (7:33 AM Pacific); told David. Next edition build (4:38 PM) is the first with Sonnet and the first real run of set.js: read `desk.txt` on `edition-status` for cost and choices.**
 
 **6 Dec (after David woke): 'For number 7 loosen the rule. Fix the catalog and forget description' - BOTH DONE ON THE BRANCH, NEITHER ON MAIN.**
