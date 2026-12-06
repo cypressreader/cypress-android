@@ -34,7 +34,7 @@ const artHtml=t=>`<html><head><title>${t}</title></head><body><article><h1>${t}<
   await run();const done=new Promise(r=>cdp.once('Tracing.tracingComplete',r));await cdp.send('Tracing.end');await done;cdp.off('Tracing.dataCollected',h);
   const dur={},cnt={};for(const e of ev){if(e.ph==='X'&&e.dur){dur[e.name]=(dur[e.name]||0)+e.dur/1000;cnt[e.name]=(cnt[e.name]||0)+1}}
   console.log('\n-- trace '+nm+': '+Object.entries(dur).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,v])=>k+' '+Math.round(v)+'ms x'+cnt[k]).join(' | '));
-  const ult=ev.filter(e=>e.name==='UpdateLayoutTree'&&e.ph==='X').sort((a,b)=>b.dur-a.dur).slice(0,8);console.log('   biggest restyles: '+ult.map(e=>Math.round(e.dur/1000)+'ms/'+((e.args.elementCount)||'?')+'el').join(', '));
+  const ult=ev.filter(e=>e.name==='UpdateLayoutTree'&&e.ph==='X').sort((a,b)=>b.dur-a.dur).slice(0,8);{const all=ev.filter(e=>e.name==='UpdateLayoutTree'&&e.ph==='X');console.log('   restyled '+all.reduce((n,e)=>n+(+e.args.elementCount||0),0)+' elements in '+all.length+' passes; laid out '+ev.filter(e=>e.name==='Layout'&&e.ph==='X').length+' times')}console.log('   biggest restyles: '+ult.map(e=>Math.round(e.dur/1000)+'ms/'+((e.args.elementCount)||'?')+'el').join(', '));
   const stk=e=>{const st=(e.args.data&&e.args.data.stackTrace)||e.args.stackTrace||[];return st.slice(0,3).map(f=>(f.functionName||'anon')+':'+(f.lineNumber+1)).join('<')};
   const sched={};for(const e of ev)if(e.name==='ScheduleStyleRecalculation'||e.name==='InvalidateLayout'){const k=e.name+' '+stk(e);sched[k]=(sched[k]||0)+1}
   console.log('   who dirties: '+Object.entries(sched).sort((a,b)=>b[1]-a[1]).slice(0,14).map(([k,v])=>k+' x'+v).join(' | '));
