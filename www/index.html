@@ -7167,7 +7167,10 @@ const STAR='<path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.7 6.9 19.5l1-5.7-4.
 const starSvg=on=>svg(STAR,on);
 const STOP=new Set('with from that this have will after over into about their they been were what when your more than them says said just also could would news'.split(' '));
 const TKC=new WeakMap();
+/* THE SAME STORY UNDER DIFFERENT HEADLINES: the World Edition file lists, for each story it prints, the other outlets' headlines for it (`also`, joined by counting and by the editing desk). Two of the reader's stories that are both on one of those lists are one story, however differently they are worded */
+let DSC=null,DSD=null;function deskSame(){try{const d=WE.d||DSD||(DSD=weKept());if(!d)return null;if(DSC&&DSC.d===d)return DSC.m;const m=new Map();let g=0;for(const e of d.editions||[])for(const s of e.sections||[])for(const st of s.stories||[])if(st.also&&st.also.length){g++;if(!m.has(st.l)){m.set(st.l,g);m.set(st.t,g);for(const t of st.also)m.set(t,g)}}DSC={d,m};return m}catch(e){return null}}
 function group(list){
+ const DM=deskSame(),dgi=new Map();
  const tk=a=>{let t=TKC.get(a);if(!t||t.ti!==a.title){t=new Set((a.title||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)));t.ti=a.title;TKC.set(a,t)}return t};/* each story's words are worked out once */
  /* same grouping as comparing every story with every earlier group, but only groups that share a word with the story are looked at (the Daily groups every story you have, so the full comparison got slow) */
  const out=[],seen=new Set(),idx=new Map();
@@ -7179,8 +7182,10 @@ function group(list){
   if(t.size>=3){const ws=[...t].map(w=>[w,(idx.get(w)||[]).length]).sort((x,y)=>x[1]-y[1]).slice(0,t.size-2),cand=new Set();
    for(const[w]of ws){const l=idx.get(w);if(l)for(const gi of l)cand.add(gi)}
    for(const gi of cand){if(best>=0&&gi>best)continue;const o=out[gi];if(o.fs.has(a.feedId))continue;let inter=0;for(const w of t)if(o.t.has(w))inter++;if(inter>=3&&inter/(t.size+o.t.size-inter)>=.45)best=gi}}
+  const dg=DM&&DM.size?(DM.get(a.link)||DM.get(a.title)):0;if(dg){const gi=dgi.get(dg);if(gi!=null&&!out[gi].fs.has(a.feedId))best=gi}
   if(best>=0){const g=out[best];g.all.push(a);g.fs.add(a.feedId)}
   else{const gi=out.length;out.push({t,all:[a],fs:new Set([a.feedId])});for(const w of t){let l=idx.get(w);if(!l)idx.set(w,l=[]);l.push(gi)}}
+  if(dg&&!dgi.has(dg))dgi.set(dg,best>=0?best:out.length-1);
  });
  return out.map(o=>{const lead=o.all.find(x=>x.img)||o.all[0];return{...lead,more:o.all.filter(x=>x!==lead).map(m=>({t:m.title,l:m.link,f:m.feedId}))}});
 }

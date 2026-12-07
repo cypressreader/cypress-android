@@ -116,6 +116,8 @@ function build(src){
       "The post ... appeared first on ...". Seen on the page: "Linux Mint 27 Beta is here with a set of new
       features, and you can download it right now. See what's new: Read more..." */
    {const dk=DESK[st.l];if(dk)for(const k of ['sum','sumN','fmt','tags','sofar','sofarFrom'])if(dk[k]!=null)o[k]=dk[k]}
+   /* the other outlets' headlines for the SAME story (joined by the counting, and by the desk): the phone uses them to put a reader's own copies of this story together in All Stories and the Daily, where it only had shared words to go on. Headlines only, at most eight */
+   {const al=[...new Set((st.sibs||[]).map(x=>String(x.t||'').replace(/\s+/g,' ').trim()).filter(t=>t&&t!==o.t))].slice(0,8);if(al.length)o.also=al}
    {const was=carried.get(o.l);if(was){for(const k of ['photo','art','plate','inline','note','noteBy'])if(was[k]&&!o[k])o[k]=was[k]}}
    /* EVERY STORY GETS ITS SUMMARY LINE, not only the one that opens the section (STYLEBOOK.md 2.5). The
       publisher's feed supplies one for nearly all of them and only the first was ever printed, which is why
