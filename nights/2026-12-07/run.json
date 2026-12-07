@@ -1,7 +1,7 @@
 {
- "at": "2026-12-07T22:44:23.588Z",
- "app": "1.473",
- "web": "2026.12.07c",
+ "at": "2026-12-07T23:58:31.085Z",
+ "app": "1.474",
+ "web": "2026.12.07d",
  "day": 20794,
  "situations": [
   {
@@ -51,12 +51,7 @@
    "situation": 1,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The 'This week' tab label is faint against the pale tab bar, so it is harder to read than the 'Today' tab."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-daily-lower.jpg",
@@ -77,19 +72,19 @@
    "situation": 1,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The large headline runs almost to the right edge of the screen. Its right margin is much tighter than the left, so the title looks nearly clipped."
+    }
+   ]
   },
   {
    "file": "01-search.jpg",
    "situation": 1,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The filter chips (All, Unread, Saved) at the top of the results are cut off by the header bar, so their upper edges are hidden."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-comic.jpg",
@@ -124,7 +119,12 @@
    "situation": 2,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The big headline 'Markets steady as talks continue into a second week' breaks into three short lines with a lot of unused space to the right, so it looks oddly wrapped."
+    }
+   ]
   },
   {
    "file": "02-all.jpg",
@@ -133,8 +133,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "In the left column, the cover story picture is cropped on the right and left, so the screenshot's edges are cut off and its text is partly lost. The picture is not squashed, so this is a minor detail."
+     "how_bad": "ugly",
+     "what": "The cover story picture in the left column is cropped, so the right side of the screenshot and the sidebar edge are cut off. It looks cropped instead of fitted to the card."
     }
    ]
   },
@@ -146,7 +146,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "On the left list, the 'Harbor' label and 'Developing' tag on the highlighted card are spaced unevenly, with a stray dot before 'Developing' and a gap after 'Harbor'."
+     "what": "The top bar title 'All Stories' wraps onto two lines and is squeezed next to the icons, while other screens keep one line."
     }
    ]
   },
@@ -158,7 +158,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The '2 stories · 2 unread' text wraps onto two lines beside the 'Follow this topic' button, which also wraps. The row looks cramped and uneven."
+     "what": "The '2 stories · 2 unread' text wraps onto two lines because the 'Follow this topic' button is crowded beside it, and that button text wraps as well."
     }
    ]
   },
@@ -167,7 +167,12 @@
    "situation": 2,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "The cover story picture in the left column is cropped on the right side, cutting off part of the image so the Daily screenshot runs past the card."
+    }
+   ]
   },
   {
    "file": "02-saved.jpg",
@@ -191,7 +196,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The big CyPress masthead sits close to the moon graphic. The moon's circles run under the 'NO. 341' stats box and the edge of the card, and a stray dot sits just outside the card's left border."
+     "what": "The moon graphic at the top right runs over the right-hand stat box (\"23 READY OFFLINE / NO. 341\"), and its edge touches the box's border line."
     }
    ]
   },
@@ -210,7 +215,7 @@
    "seen": [
     {
      "how_bad": "ugly",
-     "what": "The cover story's picture is a screenshot cropped at the top, so the 'The Daily' title is cut in half. It also looks tiny and washed out against the card."
+     "what": "The cover story's picture is cropped at the top, so the top of the image is cut off and the screenshot inside it is hard to read."
     }
    ]
   },
@@ -233,12 +238,7 @@
    "situation": 3,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The comic caption line is set in small capitals, so it looks different from the other body text. It is small but still readable."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "03-saved.jpg",
@@ -276,7 +276,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The small square icon before \"DEVELOPING\" sits on a slightly lighter dark box that looks like a leftover placeholder and is not lined up with the text beside it."
+     "what": "The 'Developing' row of chips is cut off at the right edge ('Rain 17' is clipped), which is fine for a sideways-sliding row, so this is not a real fault. The one visible issue is that the cover story picture is a low-contrast, tiny-text screenshot that is dim, but that is a content matter."
     }
    ]
   },
@@ -285,12 +285,7 @@
    "situation": 4,
    "screen": "A story, first page",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The footer line \"HARBOR · COUNCIL APPROVES THE…\" is squeezed against the page-count text, and the letter spacing looks uneven (\"T HE\")."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "04-search.jpg",
@@ -335,7 +330,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "In the left column, the big italic headline scrolls up under the Today / This week tabs, and its top line is cut off by the tab bar's underline. The sticky header slices through the text."
+     "what": "In the small card at the bottom of the left column, the line \"+13 more sites\" drops below the time line and starts with a stray dot, so it looks misaligned."
     }
    ]
   },
@@ -354,7 +349,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The page header at the bottom of the right column (\"HARBOR · COUNCIL APPROVES THE HARBOR PLAN AFTE…\") is cut off and sits tight against the thick rule below it."
+     "what": "At the bottom of the reading pane, the title line is cut off at the edge (\"HARBOR · COUNCIL APPROVES THE HARBOR PLAN AFTE…\") and sits right on top of the heavy rule line."
     }
    ]
   },
@@ -366,7 +361,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The search field in the left column is crowded against the menu icon and the magnifier icon. The field looks cramped, and its double outline looks heavy."
+     "what": "In the first search result, the \"+13 more sites\" line wraps onto its own row with a stray dot in front of it, so it looks misaligned."
     }
    ]
   },
@@ -399,7 +394,7 @@
    "seen": [
     {
      "how_bad": "ugly",
-     "what": "On the dark cover, large faint background text (a screenshot's \"The slow return of the long read\" and small captions) runs behind the story list and headlines. This makes the cover look cluttered, and the \"Headlines\" label peeks out behind the \"CyPress\" logo."
+     "what": "The big faded headline and sample text drawn behind the cover story sit right under the real headlines and the edition date. They make the lines 'Mondays' and the story list harder to read and look messy."
     }
    ]
   },
@@ -415,7 +410,12 @@
    "situation": 6,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The cover story's picture is cut off at the top, so the window title and the top of the logo are sliced through. It looks cropped rather than framed."
+    }
+   ]
   },
   {
    "file": "06-story.jpg",
@@ -467,7 +467,7 @@
    "seen": [
     {
      "how_bad": "ugly",
-     "what": "The 'Harbor' site banner in the middle of the list is bright purple with white stripes. It does not match the dark green and gold Cypress night theme around it."
+     "what": "The 'Harbor' banner for the story with no picture is bright violet/purple, which clashes with the green and gold Cypress night theme and looks like it belongs to a different color theme."
     }
    ]
   },
@@ -528,7 +528,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The first card's summary line reads \"No sites·No stories read this week\" and its dot separators are squeezed against the words with no spacing. The same crowding shows in other rows such as \"Newsprint·follows phone·Clean cover\"."
+     "what": "In the left settings list, the 'Everything stays on this phone' row sits tight against the bottom of its card, and the gold text wraps to two lines. The spacing looks cramped."
     }
    ]
   }
@@ -537,7 +537,7 @@
   "model": "claude-sonnet-5-5",
   "screens": 58,
   "read": 109845,
-  "wrote": 1406,
+  "wrote": 1375,
   "cost": 0.23
  }
 }

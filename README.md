@@ -2,41 +2,41 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**The week so far:** 2 nights checked, 116 screens photographed. **0 broken, 9 that look wrong, 26 small details**. Looking at the photographs has cost about $0.47 this week.
+**The week so far:** 2 nights checked, 116 screens photographed. **0 broken, 11 that look wrong, 24 small details**. Looking at the photographs has cost about $0.47 this week.
 
-## Monday, December 7 - app 1.473
+## Monday, December 7 - app 1.474
 
-- **Looks wrong** - All Stories. The cover story's picture is a screenshot cropped at the top, so the 'The Daily' title is cut in half. It also looks tiny and washed out against the card.  
-  Seen on a phone, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-07/03-all.jpg)
-- **Looks wrong** - The Daily, at the top. On the dark cover, large faint background text (a screenshot's "The slow return of the long read" and small captions) runs behind the story list and headlines. This makes the cover look cluttered, and the "Headlines" label peeks out behind the "CyPress" logo.  
-  Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-07/06-daily.jpg)
-- **Looks wrong** - All Stories. The 'Harbor' site banner in the middle of the list is bright purple with white stripes. It does not match the dark green and gold Cypress night theme around it.  
-  Seen on a small phone, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-07/07-all.jpg)
-- **Small detail** - The Daily, at the top. The 'This week' tab label is faint against the pale tab bar, so it is harder to read than the 'Today' tab.  
-  Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-07/01-daily.jpg)
-- **Small detail** - Search, looking for "council". The filter chips (All, Unread, Saved) at the top of the results are cut off by the header bar, so their upper edges are hidden.  
-  Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-07/01-search.jpg)
-- **Small detail** - All Stories. In the left column, the cover story picture is cropped on the right and left, so the screenshot's edges are cut off and its text is partly lost. The picture is not squashed, so this is a minor detail.  
+- **Looks wrong** - All Stories. The cover story picture in the left column is cropped, so the right side of the screenshot and the sidebar edge are cut off. It looks cropped instead of fitted to the card.  
   Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-07/02-all.jpg)
-- **Small detail** - A story, first page. On the left list, the 'Harbor' label and 'Developing' tag on the highlighted card are spaced unevenly, with a stray dot before 'Developing' and a gap after 'Harbor'.  
+- **Looks wrong** - A comic strip opened (one picture and a caption; there is no article). The cover story picture in the left column is cropped on the right side, cutting off part of the image so the Daily screenshot runs past the card.  
+  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-07/02-comic.jpg)
+- **Looks wrong** - All Stories. The cover story's picture is cropped at the top, so the top of the image is cut off and the screenshot inside it is hard to read.  
+  Seen on a phone, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-07/03-all.jpg)
+- **Looks wrong** - The Daily, at the top. The big faded headline and sample text drawn behind the cover story sit right under the real headlines and the edition date. They make the lines 'Mondays' and the story list harder to read and look messy.  
+  Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-07/06-daily.jpg)
+- **Looks wrong** - All Stories. The 'Harbor' banner for the story with no picture is bright violet/purple, which clashes with the green and gold Cypress night theme and looks like it belongs to a different color theme.  
+  Seen on a small phone, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-07/07-all.jpg)
+- **Small detail** - A story, first page. The large headline runs almost to the right edge of the screen. Its right margin is much tighter than the left, so the title looks nearly clipped.  
+  Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-07/01-story.jpg)
+- **Small detail** - The Daily, a screen or two down. The big headline 'Markets steady as talks continue into a second week' breaks into three short lines with a lot of unused space to the right, so it looks oddly wrapped.  
+  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-07/02-daily-lower.jpg)
+- **Small detail** - A story, first page. The top bar title 'All Stories' wraps onto two lines and is squeezed next to the icons, while other screens keep one line.  
   Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-07/02-story.jpg)
-- **Small detail** - Search, looking for "council". The '2 stories · 2 unread' text wraps onto two lines beside the 'Follow this topic' button, which also wraps. The row looks cramped and uneven.  
+- **Small detail** - Search, looking for "council". The '2 stories · 2 unread' text wraps onto two lines because the 'Follow this topic' button is crowded beside it, and that button text wraps as well.  
   Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-07/02-search.jpg)
-- **Small detail** - The Daily, at the top. The big CyPress masthead sits close to the moon graphic. The moon's circles run under the 'NO. 341' stats box and the edge of the card, and a stray dot sits just outside the card's left border.  
+- **Small detail** - The Daily, at the top. The moon graphic at the top right runs over the right-hand stat box ("23 READY OFFLINE / NO. 341"), and its edge touches the box's border line.  
   Seen on a phone, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-07/03-daily.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic caption line is set in small capitals, so it looks different from the other body text. It is small but still readable.  
-  Seen on a phone, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-07/03-comic.jpg)
-- **Small detail** - All Stories. The small square icon before "DEVELOPING" sits on a slightly lighter dark box that looks like a leftover placeholder and is not lined up with the text beside it.  
+- **Small detail** - All Stories. The 'Developing' row of chips is cut off at the right edge ('Rain 17' is clipped), which is fine for a sideways-sliding row, so this is not a real fault. The one visible issue is that the cover story picture is a low-contrast, tiny-text screenshot that is dim, but that is a content matter.  
   Seen on a small phone, text at 130%, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-07/04-all.jpg)
-- **Small detail** - A story, first page. The footer line "HARBOR · COUNCIL APPROVES THE…" is squeezed against the page-count text, and the letter spacing looks uneven ("T HE").  
-  Seen on a small phone, text at 130%, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-07/04-story.jpg)
-- **Small detail** - The Daily, a screen or two down. In the left column, the big italic headline scrolls up under the Today / This week tabs, and its top line is cut off by the tab bar's underline. The sticky header slices through the text.  
+- **Small detail** - The Daily, a screen or two down. In the small card at the bottom of the left column, the line "+13 more sites" drops below the time line and starts with a stray dot, so it looks misaligned.  
   Seen on the unfolded Fold, text at 115%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-07/05-daily-lower.jpg)
-- **Small detail** - A story, first page. The page header at the bottom of the right column ("HARBOR · COUNCIL APPROVES THE HARBOR PLAN AFTE…") is cut off and sits tight against the thick rule below it.  
+- **Small detail** - A story, first page. At the bottom of the reading pane, the title line is cut off at the edge ("HARBOR · COUNCIL APPROVES THE HARBOR PLAN AFTE…") and sits right on top of the heavy rule line.  
   Seen on the unfolded Fold, text at 115%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-07/05-story.jpg)
-- **Small detail** - Search, looking for "council". The search field in the left column is crowded against the menu icon and the magnifier icon. The field looks cramped, and its double outline looks heavy.  
+- **Small detail** - Search, looking for "council". In the first search result, the "+13 more sites" line wraps onto its own row with a stray dot in front of it, so it looks misaligned.  
   Seen on the unfolded Fold, text at 115%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-07/05-search.jpg)
-- **Small detail** - Settings. The first card's summary line reads "No sites·No stories read this week" and its dot separators are squeezed against the words with no spacing. The same crowding shows in other rows such as "Newsprint·follows phone·Clean cover".  
+- **Small detail** - All Stories. The cover story's picture is cut off at the top, so the window title and the top of the logo are sliced through. It looks cropped rather than framed.  
+  Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-07/06-all.jpg)
+- **Small detail** - Settings. In the left settings list, the 'Everything stays on this phone' row sits tight against the bottom of its card, and the gold text wraps to two lines. The spacing looks cramped.  
   Seen on the unfolded Fold, text at 130%, night, Newsprint theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-07/08-settings.jpg)
 
 ## Sunday, December 6 - app 1.471
