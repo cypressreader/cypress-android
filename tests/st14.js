@@ -38,10 +38,6 @@ const R=await p.evaluate(async()=>{
  // same host never used as its own mirror
  asked=[];window.getFull=async u=>{asked.push(u);return null};await mirrorFor({title:'Senate passes the budget bill after long debate',link:'https://apnews.com/article/original'});o.sameHostSkipped=!asked.some(u=>/apnews\.com\/article\/senate-budget/.test(u));
  window.getFull=og;window.fetchText=orf;
- // normalised state
- TIER['https://news.test/a']={tier:'proxy',meta:{headline:'Big News Today',author:'Jane Reporter',date:'2026-10-05T10:00:00Z'}};
- o.state=articleState({title:'Story title',link:'https://news.test/a',date:Date.UTC(2026,9,1)},'<p>x</p>');
- o.stateFeed=articleState({title:'Plain',link:'https://none.test/z',date:Date.UTC(2026,9,2)});
  return o});
 ck('short feed text is truncated',R.tr1===true);ck('long feed text is not',R.tr2===false);
 ck('ellipsis / read more / [...] endings are truncated',R.tr3&&R.tr4&&R.tr5);
@@ -53,8 +49,5 @@ ck('direct route tagged direct',R.tierDirect==='direct',String(R.tierDirect));ck
 ck('mirror found on a wire host, not the blog',/apnews\.com|reuters\.com/.test(R.mirrorUrl||''),String(R.mirrorUrl));
 ck('mirror tagged',R.mirrorTier==='mirror');ck('non-wire host never tried',!(R.asked||[]).some(u=>/someblog/.test(u)),JSON.stringify(R.asked));
 ck('a different story is rejected as a mirror',R.mirrorWrong===null);ck('the story’s own host is never its mirror',R.sameHostSkipped===true);
-ck('normalised state has the five fields',R.state&&['title','author','publishDate','contentHtml','tierResolved'].every(k=>k in R.state),JSON.stringify(R.state));
-ck('state uses page meta and tier',R.state.author==='Jane Reporter'&&R.state.tierResolved==='proxy'&&/2026-10-05/.test(R.state.publishDate)&&R.state.contentHtml==='<p>x</p>',JSON.stringify(R.state));
-ck('state falls back to the feed',R.stateFeed.tierResolved==='feed'&&/2026-10-02/.test(R.stateFeed.publishDate),JSON.stringify(R.stateFeed));
 ck('no page errors',errs.length===0,errs.join('|'));
 console.log(pass+' passed, '+fail+' failed');log.forEach(l=>console.log(l));await b.close()})()

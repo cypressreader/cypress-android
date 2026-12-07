@@ -44,7 +44,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060],['desk',1280,900]]){
  // horizontal swipe does not start a page turn
  await p.touchDrag(bb.x+bb.width*.8,bb.y+200,bb.x+bb.width*.2,bb.y+205,10);await W(500);ck(vp,'no page turn in vertical',await E(()=>!R.T&&!document.querySelector('.tl-leaf')));
  // progress saved + resume
- await E(()=>{const v=$('#rd .view');vReadFrac();R.vt-=6e5;/* B5: simulate ten minutes of reading so the pace limit allows the jump *//* progress counts to the end of the article text, so aim for the middle of that, not of the whole page (which now also holds the end-of-article footer) */let lo=0,hi=v.scrollHeight;for(let i=0;i<22;i++){const mid=(lo+hi)/2;v.scrollTop=mid;if(vEndFrac()<.55)lo=mid;else hi=mid}v.dispatchEvent(new Event('scroll'))});await W(300);
+ await E(()=>{const v=$('#rd .view');v.scrollTop=0;R.vm=R.vc=0;/* the earlier scrolling in this test already counted as read (the furthest point reached is kept), so forget it: a short story on a big screen would otherwise store 100% */vReadFrac();R.vt-=6e5;/* B5: simulate ten minutes of reading so the pace limit allows the jump *//* progress counts to the end of the article text, so aim for the middle of that, not of the whole page (which now also holds the end-of-article footer) */let lo=0,hi=v.scrollHeight;for(let i=0;i<22;i++){const mid=(lo+hi)/2;v.scrollTop=mid;if(vEndFrac()<.55)lo=mid;else hi=mid}v.dispatchEvent(new Event('scroll'))});await W(300);
  const pr=await E(()=>S.prog[curA.link]&&S.prog[curA.link].p);ck(vp,'vertical progress stored',pr>.4&&pr<.8,String(pr));
  const link=await E(()=>curA.link);await p.evaluate(()=>{const r=document.querySelector('#rd');r&&r.classList.add('fpeek')}).then(()=>p.tap('#cl'))/* R-10 peek */;await W(300);await E(l=>openReader(findStory(l)),link);await W(900);
  ck(vp,'vertical resumes position',await E(()=>vEndFrac())>.4);
@@ -57,7 +57,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060],['desk',1280,900]]){
  await p.evaluate(()=>{const r=document.querySelector('#rd');r&&r.classList.add('fpeek')}).then(()=>p.tap('#cl'))/* R-10 peek */;await W(200);
  // table story via md + feed html
  await E(()=>{const a={feedId:'f0',title:'Table test',link:'https://alpha.test/table',date:Date.now(),img:'',summary:'',html:'<p>'+'Intro words for the table story. '.repeat(20)+'</p><table><tr><th>Phone</th><th>Price</th><th>Battery</th><th>Weight</th><th>Screen</th><th>Chip</th><th>Camera</th></tr><tr><td>Fold 8 Ultra</td><td>$1,999</td><td>5,000 mAh</td><td>239 g</td><td>8.2 in</td><td>Snapdragon</td><td>200 MP</td></tr><tr><td colspan="2">Merged</td><td>x</td><td>y</td><td>z</td><td>w</td><td>v</td></tr></table><p>'+'After the table. '.repeat(40)+'</p>'};openReader(a)});await W(1200);
- const tb=await E(()=>{const t=$('.cols .body table');if(!t)return null;const wr=t.parentElement,c=$('.cols'),cw=(c.clientWidth-(R.cpv-1)*56)/R.cpv;return{wrap:wr.classList.contains('tbl'),fits:wr.getBoundingClientRect().width<=cw+2,cells:t.querySelectorAll('td,th').length,cs:t.querySelector('[colspan]')?.getAttribute('colspan')}});
+ const tb=await E(()=>{const t=$('.cols .body table');if(!t)return null;const wr=t.parentElement,c=$('.cols'),cw=(c.clientWidth-(R.cpv-1)*(parseFloat(c.style.getPropertyValue('--cg'))||56))/R.cpv;return{wrap:wr.classList.contains('tbl'),fits:wr.getBoundingClientRect().width<=cw+2,cells:t.querySelectorAll('td,th').length,cs:t.querySelector('[colspan]')?.getAttribute('colspan')}});
  ck(vp,'table kept and wrapped',tb&&tb.wrap&&tb.cells===20&&tb.cs==='2',JSON.stringify(tb));ck(vp,'table fits column (scrolls inside)',tb&&tb.fits);
  await p.screenshot({path:`/tmp/t/v3-${vp}-table.png`});
  await p.evaluate(()=>{const r=document.querySelector('#rd');r&&r.classList.add('fpeek')}).then(()=>p.tap('#cl'))/* R-10 peek */;await W(200);
@@ -117,7 +117,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  const H={};/* a phone shows one card across at any size: judge Large against Medium, not a fixed height */
  for(const c of ['large','compact','medium']){await E(c=>{S.cards=c;S.sel='all';render()},c);await W(150);
   const r=await E(()=>{const cs=[...document.querySelectorAll('#grid .card')];/* the feed now opens with a mix of card shapes: judge the tallest of the first six */const a=cs.slice(0,6).map(x=>x.getBoundingClientRect()).sort((p,q)=>q.height-p.height)[0];return{w:a.width,h:a.height,cols:new Set(cs.slice(0,6).filter(x=>!x.classList.contains('nr-row')).map(x=>Math.round(x.getBoundingClientRect().left))).size,hs:document.documentElement.scrollWidth<=innerWidth+1}});
-  H[c]=r.h;if(c==='large')ck(vp,'large cards one or two across',w<500?r.cols===1:r.cols<=2,JSON.stringify(r));
+  H[c]=r.h;if(c==='large')ck(vp,'large cards one or two across',w<500?r.w>=w-40:r.cols<=2,JSON.stringify(r));
   if(c==='medium')ck(vp,'large cards bigger than medium',H.large>r.h,JSON.stringify(H));
   if(c==='compact')ck(vp,'compact cards short',r.h<140,JSON.stringify(r));
   ck(vp,c+' no h-scroll',r.hs);
@@ -227,7 +227,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
 /* 48 narrow cover screen */
 {const p=await mk(b,{w:390,h:844,mob:true,seedData:seed(SITES,{sel:'all'})});const E=p.E;
  ck('narrow','narrow layout auto on',await E(()=>document.body.classList.contains('narrow')&&!$('#tabs').hidden));
- const r=await E(()=>{const c=document.querySelector('#grid .card');const b=c.getBoundingClientRect();return{h:b.height,w:b.width,img:c.querySelector('img')&&getComputedStyle(c.querySelector('img')).position}});
+ const r=await E(()=>{const c=document.querySelector('#grid .card:not(.noimg)');/* text-only cards (no picture) are short on purpose */const b=c.getBoundingClientRect();return{h:b.height,w:b.width,img:c.querySelector('img')&&getComputedStyle(c.querySelector('img')).position}});
  ck('narrow','phone tiles are photo cards',r.h>=150&&r.w>150&&r.w<400,JSON.stringify(r));
  await p.screenshot({path:'/tmp/t/v3-narrow.png'});
  await p.tap('#tabs [data-tab="all"]');await W(200);ck('narrow','tab bar navigates',await E(()=>S.sel==='all'));
@@ -249,7 +249,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  await p.screenshot({path:'/tmp/t/v3-flex.png'});
  const pg0=await E(()=>R.pg);await p.click('#fpad [data-fp="next"]');await W(1800);ck('flex','pad next turns page',await E(()=>R.pg)===pg0+1);
  ck('flex','pad shows page info',await E(()=>/\d+ min|last page|done/.test($('#fpc').textContent)));/* polish-2026-10 R-01 */
- await p.click('#fpad [data-fp="bigger"]');await W(300);ck('flex','pad text size',await E(()=>S.fs===19));
+ await p.click('#fpad [data-fp="bigger"]');await W(300);ck('flex','pad text size',await E(()=>rfs()===19));
  await E(()=>{delete window.viewport;dispatchEvent(new Event('resize'))});await W(500);ck('flex','flat again = normal',await E(()=>!$('#rd').classList.contains('flex')));
  await p.evaluate(()=>{const r=document.querySelector('#rd');r&&r.classList.add('fpeek')});await p.click('#cl');ck('flex','no errors',p.errs.length===0,p.errs.join('|'));await p.ctx.close()}
 
@@ -259,7 +259,7 @@ for(const [vp,w,h] of [['fold',884,1060],['desk',1280,900]]){
  ck(vp,'split active',await E(()=>document.body.classList.contains('split')));
  ck(vp,'placeholder when empty',await E(()=>!!$('#sheet .spe')));
  await p.screenshot({path:`/tmp/t/v3-${vp}-split0.png`});
- await p.click('#grid .card:nth-child(3) h3');await W(1800);
+ await p.click('#grid .card h3 >> nth=2');await W(1800);
  const r=await E(()=>{const m=$('main').getBoundingClientRect(),rd=$('#rd').getBoundingClientRect();return{on:$('#rd').classList.contains('on'),ml:m.left,mr:m.right,rl:rd.left,rw:rd.width,act:!!$('.card.act'),np:R.np}});
  ck(vp,'story opens beside list',r.on&&r.rl>=r.mr-1&&r.rw>300&&r.act,JSON.stringify(r));
  {const lc=await E(()=>{/* the feed mixes card shapes and rows now: take the fourth card, not the fourth child */const c=[...document.querySelectorAll('#grid .card')].filter(x=>!x.classList.contains('act'))[3];c.scrollIntoView({block:'center'});const b=c.getBoundingClientRect();const e=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return {ok:c.contains(e),top:e?(e.id||e.className||e.tagName).toString().slice(0,60):'none',b:[Math.round(b.left),Math.round(b.top),Math.round(b.width),Math.round(b.height)]}});ck(vp,'list still clickable',lc.ok,JSON.stringify(lc))}

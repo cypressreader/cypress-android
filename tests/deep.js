@@ -7,7 +7,7 @@ const ck=(vp,name,cond,extra='')=>{if(cond)passes++;else{fails++;log.push(`FAIL 
 const b=await chromium.launch();
 for(const [vp,w,h,touch] of VPS){
  const ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:touch,isMobile:touch&&w<500,acceptDownloads:true});
- const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/net::|Failed to load|ERR_|Blocked script execution in 'about:srcdoc'/.test(m.text()))errs.push('console: '+m.text())});
+ const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Fetch API cannot load file:|net::|Failed to load|ERR_|Blocked script execution in 'about:srcdoc'/.test(m.text()))errs.push('console: '+m.text())});
  await mock(p);
  await p.addInitScript(s=>{try{if(!localStorage.getItem('folio'))localStorage.setItem('folio',JSON.stringify(s))}catch(e){}},seed(['Alpha','Beta','Gamma']));
  await p.goto(('file://'+APP));await p.waitForTimeout(1500);
@@ -29,7 +29,7 @@ for(const [vp,w,h,touch] of VPS){
  // 3 list view, search
  await tap('[data-sel="all"]').catch(async()=>{await openSide();await tap('[data-sel="all"]')});await p.waitForTimeout(200);
  await E(()=>{S.sel='all';render()});
- ck(vp,'all stories count',await E(()=>{for(let i=0;i<40;i++){NRMORE&&NRMORE()}return document.querySelectorAll('#grid .card').length===18}));
+ ck(vp,'all stories count',await E(()=>{for(let i=0;i<40;i++){NRMORE&&NRMORE()}return new Set([...document.querySelectorAll('#grid [data-i]')].map(x=>chref(x))).size===18}));
  /* pick 5: #vw cycles Cards, Columns (wire only), List */for(let i=0;i<3&&!(await E(()=>$('#grid').classList.contains('list')));i++){await tap('#vw');await p.waitForTimeout(200)}ck(vp,'list view',await E(()=>$('#grid').classList.contains('list')));await noHScroll('list');
  await tap('#vw');await p.waitForTimeout(150);ck(vp,'view button leaves list',await E(()=>!$('#grid').classList.contains('list')&&S.wdens!=='col'));
  await tap('#sb');await p.fill('#q','Gamma story 3');await p.waitForTimeout(300);
@@ -40,15 +40,15 @@ for(const [vp,w,h,touch] of VPS){
  await E(()=>{S.sel='all';render()});
  /* cards carry no save button any more: save is a swipe or press-and-hold */
  ck(vp,'no star button on cards',await E(()=>[...document.querySelectorAll('#grid .card [data-star]')].every(b=>getComputedStyle(b).display==='none')));
- await E(()=>{const c=document.querySelector('#grid .card');toggleSave(items[S.feeds.find(f=>items[f.id]&&items[f.id].length).id].find(a=>a.link===c.dataset.href))});await p.waitForTimeout(200);
+ await E(()=>{const c=document.querySelector('#grid .card');toggleSave(findStory(c.dataset.href))});await p.waitForTimeout(200);
  ck(vp,'saving still works',await E(()=>S.saved.length===1));
  // 5 open reader
  await tap('#grid .card:nth-child(2) h3');await p.waitForTimeout(2500);
  ck(vp,'reader open',await E(()=>$('#rd').classList.contains('on')));
  const rinfo=await E(()=>({len:$('.cols .body').textContent.length,np:R.np,cpv:R.cpv,note:($('.cols .note')||{}).textContent||'',
   junk:/Posts from this author|^Code$/m.test($('.cols .body').innerText),dupTitle:[...$('.cols .body').querySelectorAll('h1,h2')].some(h=>h.textContent.toLowerCase().replace(/[^a-z0-9]/g,'')===curA.title.toLowerCase().replace(/[^a-z0-9]/g,'')),
-  pre:(()=>{const pr=$('.cols .body pre');if(!pr)return 'none';const c=$('.cols'),cw=(c.clientWidth-(R.cpv-1)*56)/R.cpv;return (pr.scrollWidth<=pr.clientWidth+1||(getComputedStyle(pr).overflowX==='auto'&&pr.getBoundingClientRect().width<=cw+2))?'fits':'overflow '+pr.scrollWidth+'>'+pr.clientWidth})(),
-  wide:[...document.querySelectorAll('.cols .body *')].filter(e=>{if(e.closest('pre,.strip,.emb'))return false;const c=$('.cols');const cw=(c.clientWidth-(R.cpv-1)*56)/R.cpv;return [...e.getClientRects()].some(r=>r.width>cw+2)}).map(e=>e.tagName).slice(0,5)}));
+  pre:(()=>{const pr=$('.cols .body pre');if(!pr)return 'none';const c=$('.cols'),cw=(c.clientWidth-(R.cpv-1)*(parseFloat(c.style.getPropertyValue('--cg'))||56))/R.cpv;return (pr.scrollWidth<=pr.clientWidth+1||(getComputedStyle(pr).overflowX==='auto'&&pr.getBoundingClientRect().width<=cw+2))?'fits':'overflow '+pr.scrollWidth+'>'+pr.clientWidth})(),
+  wide:[...document.querySelectorAll('.cols .body *')].filter(e=>{if(e.closest('pre,.strip,.emb'))return false;const c=$('.cols');const cw=(c.clientWidth-(R.cpv-1)*(parseFloat(c.style.getPropertyValue('--cg'))||56))/R.cpv;return [...e.getClientRects()].some(r=>r.width>cw+2)}).map(e=>e.tagName).slice(0,5)}));
  ck(vp,'full article loaded',rinfo.len>1500,JSON.stringify(rinfo).slice(0,200));
  ck(vp,'junk removed',!rinfo.junk);ck(vp,'no duplicate title',!rinfo.dupTitle);
  ck(vp,'code block fits column',rinfo.pre==='fits',rinfo.pre);
@@ -75,12 +75,12 @@ if(touch){
   await t('touchEnd');await p.waitForTimeout(1700);ck(vp,'drag completes turn',await E(()=>R.pg)===1);
   ck(vp,'no leftover turn layers',await E(()=>[...document.querySelectorAll('.tl-leaf,.tl-under,.tl-cast')].every(e=>[RP,RB].some(q=>q&&q.T.els.some(x=>x===e||x.contains(e))))/* the pre-built next and previous turns (prepTurn, prepBack) are allowed */&&!R.busy));
   // small drag cancels
-  await t('touchStart',bb.x+bb.width*.8,bb.y+200);for(let i=1;i<=3;i++){await t('touchMove',bb.x+bb.width*.8-i*20,bb.y+201);await p.waitForTimeout(30)}await p.waitForTimeout(150);
-  await t('touchEnd');await p.waitForTimeout(1700);ck(vp,'short slow drag cancels',await E(()=>R.pg)===1);
+  await t('touchStart',bb.x+bb.width*.8,bb.y+200);for(let i=1;i<=3;i++){await t('touchMove',bb.x+bb.width*.8-i*10,bb.y+201);await p.waitForTimeout(30)}await p.waitForTimeout(150);
+  await t('touchEnd');await p.waitForTimeout(1700);ck(vp,'short slow drag cancels',await E(()=>R.pg)===1,'pg '+await E(()=>R.pg+'/'+R.np));
   // vertical swipe ignored
   await E(()=>{S.sdown=false});
   await t('touchStart',bb.x+bb.width*.5,bb.y+100);for(let i=1;i<=8;i++){await t('touchMove',bb.x+bb.width*.5+3,bb.y+100+i*30);await p.waitForTimeout(16)}await t('touchEnd');await p.waitForTimeout(600);
-  ck(vp,'vertical swipe no turn',await E(()=>R.pg)===1);
+  ck(vp,'vertical swipe no turn',await E(()=>R.pg)===1,'pg '+await E(()=>R.pg+'/'+R.np));
   await E(()=>{delete S.sdown});
  }
  // settings from inside reader
@@ -120,7 +120,7 @@ ck(vp,'read-state sane after open',await E(()=>typeof S.read==='object'));
  for(const m of ['light','dark']){await tap(`[data-sch="${m}"]`);await p.waitForTimeout(150);ck(vp,'theme '+m,await E(m=>S.sch===m&&document.documentElement.dataset.theme===S.theme+(m==='dark'?'d':''),m))}
  await E(()=>{S.sch='theme';save();applyTheme(false);syncSet()});await p.waitForTimeout(100);
  await tap('[data-fn="literata"]');ck(vp,'font tile',await E(()=>S.font==='literata'));
- await tap('[data-fs="1"]');ck(vp,'text size +',await E(()=>S.fs===19));await tap('[data-fs="-1"]');
+ await tap('[data-fs="1"]');ck(vp,'text size +',await E(()=>sfs()===19));await tap('[data-fs="-1"]');
  for(const k of ['just','group','hideRead','autoWeb','autoReader','queue']){const before=await E(k=>$(`.tg[data-tg="${k}"]`).classList.contains('on'),k);await tap(`.tg[data-tg="${k}"]`);await p.waitForTimeout(60);const after=await E(k=>$(`.tg[data-tg="${k}"]`).classList.contains('on'),k);ck(vp,'toggle '+k,before!==after);await tap(`.tg[data-tg="${k}"]`);await p.waitForTimeout(60)}
  for(const [id,v] of [['#lhs','1.9'],['#mgn','0.6'],['#srt','source'],['#arf','15'],['#pfm','50']]){/* Settings pages: these selects can sit on a page not shown, so set them as the page's own change would */if(await p.isVisible(id))await p.selectOption(id,v);else await E(([id,v])=>{const e=document.querySelector(id);e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))},[id,v]);ck(vp,'select '+id,true)}
  ck(vp,'select values stored',await E(()=>S.lh===1.9&&S.mg===0.6&&S.sort==='source'&&S.auto===15&&S.pfm==='custom'&&S.pfn===50));
@@ -137,7 +137,7 @@ ck(vp,'read-state sane after open',await E(()=>typeof S.read==='object'));
  // preload with checkmarks (keep 50 ready, set above)
  await E(()=>{S.sel='all';PF.done.clear();PF.n=0;render()});await p.waitForTimeout(9000);
  const pre=await E(()=>({marks:document.querySelectorAll('#grid .rdy').length,ok:PF.ok,cached:Object.keys(AC).length}));
- ck(vp,'preload caches stories',pre.cached>=10,JSON.stringify(pre));ck(vp,'check marks appear',pre.marks>=10,JSON.stringify(pre));
+ ck(vp,'preload caches stories',pre.cached>=10,JSON.stringify(pre));ck(vp,'check marks appear',await E(()=>{const cs=[...document.querySelectorAll('#grid .card')].filter(c=>acGet(chref(c)));return cs.length>=5&&cs.every(c=>c.querySelector('.rdy'))}),JSON.stringify(pre));
  // logo toggle
  /* (the logo is one brand since 1.106: there is no logo toggle any more) */
  if(w<=720)await E(()=>document.body.classList.remove('open'));

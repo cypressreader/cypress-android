@@ -4393,7 +4393,7 @@ html body #rd#rd.cpv2 .cols .body>p+p:not([class]){text-indent:1.5em}html body #
 #rd.scp:not(.cine) .cols>img.hero{width:calc(100% + 2*var(--bleed))!important;max-width:none!important;margin-left:calc(-1*var(--bleed))!important;margin-right:calc(-1*var(--bleed))!important;border-radius:0}
 #rd.scp.vert .cols>.hsf.hs-cov{height:calc(100svh - 96px)}/* P10 */
 #rd .cols>.hsf.hs-cov img.hero,#rd .cols>.hsf.hs-hero img.hero{object-position:50% 30%}/* P15: a wide photo cut to a tall shape keeps the upper middle, where faces usually are */
-#rd.cpv2 .body figure.fim img.tallp{max-height:calc(var(--ch) - 5em)}/* F16 */
+#rd.cpv2 .body figure.fim img.tallp{max-height:min(var(--ih,9999px),calc(var(--ch) - 5em))}/* F16 */
 #rd.cpv2 .body>figure.fsd{display:flex;align-items:flex-end;gap:12px}#rd.cpv2 .body>figure.fsd img{flex:0 1 auto;width:auto;max-width:calc(100% - 140px);margin:0}#rd.cpv2 .body>figure.fsd figcaption{flex:1 1 0;min-width:0;margin:0}/* F14: the caption stands beside a picture that leaves room */
 #rd:not(.vert) .body>figure.fwr{float:left;width:44%;margin:.35em 1.2em .6em 0}#rd:not(.vert) .body>figure.fwr img{margin:0 0 .4em}/* F12: on a wide page the text flows around a small picture */
 .cols .csh{break-before:column;break-inside:avoid;height:var(--ch);display:flex;flex-direction:column;gap:10px}.cols .csh>b{font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}.cols .csh>div{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:6px}.cols .csh button{padding:0;border:0;background:none;min-height:0;min-width:0;cursor:pointer}#rd .cols .body .csh img{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;display:block;border-radius:2px;margin:0;outline:0;border:0;box-shadow:none}
@@ -5799,7 +5799,7 @@ html body #rd#rd .cols .body p:is(:not([class]),.dropcap){text-indent:0;margin-b
 html body #rd#rd .cols .body p.dropcap .dcap{font-size:3.35em;line-height:.8;padding:.06em .08em 0 0;color:var(--logo)}
 html body #rd#rd .cols .body p.dropcap .dcl{font-variant-caps:all-small-caps;letter-spacing:.04em;font-weight:inherit;font-style:normal}
 .we.we .we-bd .we-dc::first-letter{color:var(--wa)}
-#rd#rd .book{margin:0 0 env(safe-area-inset-bottom,0px)}
+#rd#rd .book{margin:0 0 env(safe-area-inset-bottom,0px)}/* the running line under the page (site, title, 3 OF 13) hangs below the page box, so the box has to stop short of the screen's edge to leave it room: the rule above had been winning and the line was drawn off the bottom of the screen */#rd#rd:not(.vert) .book[data-folio]{margin-bottom:calc(clamp(14px,2.5vw,22px) + 16px + env(safe-area-inset-bottom,0px))}@media(max-width:759px){#rd#rd:not(.vert) .book[data-folio]{margin-bottom:calc(30px + env(safe-area-inset-bottom,0px))}}
 #rd#rd .view,#rd#rd .tf{border-color:transparent;border-radius:0}
 #rd#rd .bar{border-bottom:1px solid var(--ln)}
 #rd#rd .bar .ib{border-color:transparent}
@@ -16448,7 +16448,7 @@ function cineLongform(b){
  try{if(cineIO){cineIO.disconnect();cineIO=null}}catch(e){}
  const words=(b.textContent.match(/\S+/g)||[]).length,on=isOn('cine')&&isVert()&&words>=800;
  rd.classList.remove('cine','cine-t','cine-1','cine-ch');
- const hero=rd.querySelector('.cols>img.hero');if(hero)hero.style.objectPosition='';
+ const hero=rd.querySelector('.cols>img.hero,.cols>.hsf>img.hero');if(hero)hero.style.objectPosition='';
  if(!on)return;
  const imgs=[...b.querySelectorAll('img:not(.tiny)')].filter(i=>!i.closest('.emb,.tbl,.tex,.pullq,.rfoot,.mnotes')),n=imgs.length+(hero?1:0);
  rd.classList.add('cine');

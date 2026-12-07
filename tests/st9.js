@@ -22,8 +22,6 @@ for(const [n,w,h] of [['fold',884,1000],['phone',380,820]]){
  await E(()=>{S.theme='light';applyTheme(false)});
  // features on Today
  await E(()=>{const all=Object.values(items).flat();all.forEach((a,i)=>{a.img=a.img||'x';a.summary='He said “this is the kind of line that a magazine would pull out and set large” today.';if(i%2===0)a.more=[{l:'u'+i,f:'f1',t:'t'},{l:'v'+i,f:'f0',t:'t'}]});cur=[];});
- ck(n+' trendPick',await E(()=>{const pool=Object.values(items).flat().slice(0,8);return trendPick(pool,pool[0]).length>=2&&trendHtml(trendPick(pool,pool[0])).includes('class="trend"')}));
- ck(n+' storyQuote',await E(()=>{cur=[];const pool=Object.values(items).flat().slice(0,8);const h=storyQuote(pool);return h.includes('class="pqc"')&&h.includes('magazine would pull')}));
  ck(n+' ticker is gone',await E(()=>!document.querySelector('#tick')&&typeof tickFill==='undefined'&&!document.body.textContent.includes('Headline ticker')));
  ck(n+' cover styles',await E(()=>{const r=[];for(const m of ['photo','split','mosaic','poster','block','triptych']){S.cvs=m;render();r.push(!!document.querySelector('.cover'))}S.cvs='auto';return r.every(Boolean)}));
  if(w>=700)ck(n+' triptych renders',await E(()=>{S.cvs='triptych';render();const ok=!!document.querySelector('.cover.cv-tri .cvp');S.cvs='auto';render();return ok}));

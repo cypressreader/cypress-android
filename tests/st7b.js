@@ -7,8 +7,8 @@ const sd=seed(['A','B']);sd.dgon=true;sd.dgwk=true;sd.dgwd=new Date().getDay();s
 await p.evaluate(()=>{S.sk.push({id:'k1',name:'Story',words:['story'],t:1});render()});await p.waitForTimeout(300);ck(n+' opener',await p.evaluate(()=>!!document.querySelector('.bmseg [data-bm=week]')));ck(n+' pqs-safe',true);
 
 await p.screenshot({path:`d7_${n}_today.png`});
-await p.evaluate(()=>document.querySelector('.bmseg [data-bm=edition]').click());await p.waitForTimeout(600);
-ck(n+' digest',await p.evaluate(()=>!!document.querySelector('.dg .edbox')&&!!document.querySelector('.dg .back')));
+await p.evaluate(()=>document.querySelector('.bmseg [data-bm=week]').click());await p.waitForTimeout(600);
+ck(n+' digest',await p.evaluate(()=>!!document.querySelector('.dg.wk')&&!!document.querySelector('.dg .back')));
 await p.screenshot({path:`d7_${n}_digest.png`,fullPage:false});
 ck(n+' chip gone',await p.evaluate(()=>{S.sel='today';render();return true}));
 await p.evaluate(()=>{S.st=S.st||{};S.st.d=S.st.d||{};S.st.d[dayKey()]={m:5,n:2,f:1};/* a first week with no reading shows a note instead of the bars */S.dgk='week';S.sel='digest';render()});await p.waitForTimeout(300);

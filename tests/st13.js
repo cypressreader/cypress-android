@@ -35,10 +35,10 @@ ck('report lists fine sites by name',/== FINE \(2\)\nOK site, Old site/.test(R.r
 await p.evaluate(()=>{window.siteProbe=async c=>({name:c[1],url:c[2],feed:'ok',art:'ok',notes:[]})});
 await p.evaluate(()=>siteCheckOpen());await p.waitForSelector('#schk [data-k]');
 const btns=await p.evaluate(()=>[...document.querySelectorAll('#schk [data-k]')].map(x=>x.textContent));
-ck('three scopes offered',btns.length===3&&/My feeds/.test(btns[2]),JSON.stringify(btns));
+ck('three scopes offered',btns.length===3&&/My sites/.test(btns[2]),JSON.stringify(btns));
 await p.click('#schk [data-k="2"]');await p.waitForSelector('#schk textarea',{timeout:15000});
 const rep2=await p.evaluate(()=>document.querySelector('#schk textarea').value);
-ck('UI produces a report for my feeds',/scope: My feeds · 3 sites/.test(rep2)&&/RESULT: 3 fine/.test(rep2),rep2.slice(0,300));
+ck('UI produces a report for my feeds',/scope: My sites · 3 sites/.test(rep2)&&/RESULT: 3 fine/.test(rep2),rep2.slice(0,300));
 ck('copy and close buttons exist',await p.evaluate(()=>!!document.querySelector('#schk-cp')&&!!document.querySelector('#schk-x2')));
 const hasLine=await p.evaluate(()=>!!document.getElementById('schkb'));ck('settings line exists',hasLine);
 const sc=await p.evaluate(()=>{const names=new Set(CAT.flatMap(c=>c.f.map(x=>x[0])));return SITE_RETEST.filter(n=>names.has(n)).length});

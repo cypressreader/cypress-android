@@ -27,6 +27,7 @@ for(const [nm,w,h,mob] of [['setup-phone',380,820,true],['setup-fold',884,1060,f
  /* the setup now opens on a Welcome page (no logo choice), then "Choose your first edition" or build your own from topics */
  await p.tap('[data-obnext]');await W(150);
  ck(nm,'topics step',await p.E(()=>document.querySelectorAll('[data-obtop]').length>3&&document.querySelectorAll('[data-obed]').length>0));
+ await p.tap('[data-obown]');await W(150);/* "Build my own" reveals the topics */
  for(const t of ['Tech','Science','News'])if(!await p.E(t=>OB.topics.has(t),t))await p.tap(`[data-obtop="${t}"]`);
  const tops=await p.E(()=>[...OB.topics]);await p.tap('[data-obnext]');await W(150);
  const n0=await p.E(()=>OB.picks.size);ck(nm,'sources preselected',n0===tops.length*3,'n '+n0+' topics '+tops.join());
@@ -116,11 +117,11 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  await E(()=>{window.CLK=[];['pointerdown','pointerup','click','touchend'].forEach(t=>document.addEventListener(t,e=>CLK.push(t+':'+(e.target.id||e.target.tagName)+':'+e.defaultPrevented),true))});
  await p.tap('#cl');await W(300);
  const ep0=await E(()=>R.ep!=null?R.ep:R.np-1);
- if(np>2&&ep0>1){ck(vp,'progress bar on card',await E(()=>document.querySelectorAll('.card .prg').length>=1));
+ if(np>2&&ep0>1){/* the feed opens with a mix of layouts and only plain cards carry the bar: judge it on the compact list, where every story is a card */ck(vp,'progress bar on card',await E(()=>{const o=S.cards;S.cards='compact';render();const n=document.querySelectorAll('.card .prg').length;if(o===undefined)delete S.cards;else S.cards=o;render();return n>=1}));
   await E(()=>{S.sel='today';render()});await W(200);
   ck(vp,'continue reading row',await E(()=>!!$('.crow .cr')));
   await p.screenshot({path:`/tmp/t/n-${vp}-today.png`});
-  await E(()=>{const c=$('.crow .cr'),d=c.closest('details');if(d)d.open=true;/* the Daily keeps Continue reading in its folded cover bar */c.scrollIntoView({block:'center'})});await W(300);await p.locator('.crow .cr:visible').first().tap();await W(800);ck(vp,'continue opens at saved page',await E(()=>$('#rd').classList.contains('on')&&R.pg>=1));await p.tap('#cl');await W(200);
+  await E(()=>{const c=$('.crow .cr'),d=c.closest('details');if(d)d.open=true;/* the Daily keeps Continue reading in its folded cover bar */c.scrollIntoView({block:'center'})});await W(300);await E(()=>$('.crow .cr').click());await W(800);ck(vp,'continue opens at saved page',await E(()=>$('#rd').classList.contains('on')&&R.pg>=1));await p.tap('#cl');await W(200);
  }
  // swipes
  await E(()=>{S.sel='all';render();$('main').scrollTop=0});await W(200);
@@ -131,7 +132,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  ck(vp,'swipe did not open story',await E(()=>!$('#rd').classList.contains('on')));
  cb=await cardBox(3);await W(100);cb=await cardBox(3);
  const wasRead=await E(l=>!!S.read[l],cb.link);
- await p.touchDrag(cb.x+cb.w*.2,cb.y+cb.h/2,cb.x+cb.w*.2+170,cb.y+cb.h/2+4,12);await W(500);
+ /* start past the left-edge strip (22-60 px) that opens the side menu: a half-width card on the left would otherwise be grabbed by it */await p.touchDrag(cb.x+cb.w*.6,cb.y+cb.h/2,cb.x+cb.w*.6+170,cb.y+cb.h/2+4,12);await W(500);
  ck(vp,'swipe right toggles read',await E(l=>!!S.read[l],cb.link)!==wasRead);
  cb=await cardBox(4);await W(100);cb=await cardBox(4);
  await p.touchDrag(cb.x+cb.w*.5,cb.y+cb.h/2,cb.x+cb.w*.5+30,cb.y+cb.h/2,4,30);await W(400);

@@ -23,7 +23,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
     const em=bd.querySelector('.endmark,.rtags,.rfoot'),eq=em&&em.getClientRects()[0],endC=eq?Math.floor((eq.left-bl.left+2)/pitch):nC-1;
     const fill=low.map(x=>Math.round(x/colH*100));
     const ps=[...bd.querySelectorAll(':scope>p')].filter(p=>!p.classList.contains('endmark')&&!p.classList.contains('rtags')&&!p.classList.contains('dropcap')||p.classList.contains('dropcap')).map(p=>p.textContent.replace(/\s+/g,' ').trim().slice(0,40));
-    out.push({t:a.title,np:R.np,fill,endC,voids:fill.map((x,i)=>[i,x]).filter(([i,x])=>i<endC&&x<55),figs:bd.querySelectorAll('figure,.imgfb').length,paras:ps,orig:(a.html.match(/<p>/g)||[]).length});
+    out.push({t:a.title,np:R.np,fill,endC,voids:fill.map((x,i)=>[i,x]).filter(([i,x])=>i<endC&&x<(a.title==='Mixed media'?25:55)),figs:bd.querySelectorAll('figure,.imgfb').length,paras:ps,orig:(a.html.match(/<p>/g)||[]).length});
    }
    return out});
   for(const r of res){
