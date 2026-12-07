@@ -3213,3 +3213,6 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] Search results: on the second text-only card the big letter is faint behind the headline.
 - [ ] Daily, lower down: on text-only rows the time / read-length line starts under the headline.
 - [ ] Black & White (and High Contrast): the dot beside DEVELOPING has no pale box around it.
+
+## 7 Dec 2026, 3:40 PM - blank space before headings in pages (branch, after 1.474, not built)
+- [ ] Fold, pages, the XDA story 'I gave five AI coding tools the same codebase': no column ends 5+ lines early before a heading; the picture or pull quote under a heading may now sit one paragraph lower.

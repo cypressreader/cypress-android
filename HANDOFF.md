@@ -28,6 +28,11 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+- **7 Dec 2026, 3:40 PM Pacific - 1.474 pushed to main 3:14 PM (66275cf), phone build running. DAVID's Fold video (XDA story,
+  pages): columns end early before a heading. Cause: heading + subheading + picture/pull quote kept together, jump whole to
+  the next column; `fillVoids` only moved a picture that itself opened a column. FIX on the branch (not on main): a heading
+  run opening a column with a picture/quote under it -> the picture trades places with the next paragraph (once).
+  Guard: 'Headings over pictures' in tests/column_voids.js (failed before at 1100x820, 54% column). Goes in the next build.**
 - **7 Dec 2026, 2:40 PM Pacific - DAVID: 'Build'. 1.474 (web 2026.12.07d) = the check-up fixes below; bumped + whats-new on
   the branch. Second look: nothing wrong. Screen check-up: 0 broken; it showed the Developing-dot fix missed Black & White
   at night (`einkd`), now `^=eink`. Waiting for the branch's Layout check on the last commit, then merge to main.**

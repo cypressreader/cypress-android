@@ -22579,6 +22579,16 @@ function fillVoids(c,cw,gap){
   const em=bd.querySelector('.endmark,.rtags,.rfoot'),eq=em&&em.getClientRects()[0],endC=eq?Math.floor((eq.left-bl.left+2)/pitch):nC-1;
   let moved=false;
   for(const k of bd.children){
+   /* 7 Dec 2026 (David's Fold video): a heading kept with the picture or pull quote under it opens the next column and leaves the one before half empty. The picture trades places with the paragraph after it (once), so the heading's own text fills the room */
+   if(/^H[234]$/.test(k.tagName)){
+    const q=k.getClientRects()[0];if(!q||q.top-bl.top>14)continue;const ci=Math.floor((q.left-bl.left+2)/pitch);if(ci<1||ci>=endC)continue;
+    let f=k,hb=q.bottom;while(f.nextElementSibling&&/^H[2-6]$/.test(f.nextElementSibling.tagName)){f=f.nextElementSibling;const r=f.getClientRects()[0];if(r)hb=r.bottom}f=f.nextElementSibling;
+    if(!f||f.dataset.mv||!(/^(FIGURE|IMG|BLOCKQUOTE|TABLE)$/.test(f.tagName)||f.classList.contains('pullq')))continue;
+    if(H-low[ci-1]<hb-q.top+3*lh)continue;/* the heading and two lines of its text must fit the room */
+    const nx=f.nextElementSibling;if(!nx||nx.tagName!=='P'||nx.classList.contains('endmark')||nx.classList.contains('rtags')||(nx.textContent||'').length>1900)continue;
+    const after=nx.nextElementSibling;if(!after||after.classList.contains('endmark')||after.classList.contains('rtags')||after.classList.contains('rfoot'))continue;
+    nx.after(f);f.dataset.mv='1';moved=true;break;
+   }
    if(!/^(FIGURE|TABLE|PRE|BLOCKQUOTE|UL|OL|IMG|DIV)$/.test(k.tagName)||k.classList.contains('rfoot')||k.classList.contains('rbrk'))continue;
    const q=k.getClientRects()[0];if(!q)continue;
    const ci=Math.floor((q.left-bl.left+2)/pitch);if(ci<1||ci>=endC)continue;
