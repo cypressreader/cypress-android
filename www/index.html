@@ -18716,7 +18716,7 @@ function weSay(){weMins();const el=document.querySelector('.we-rdy');if(!el)retu
     A story that cannot be prepared leaves the edition (weSettle) instead of offering the publisher's site. */
  const n=WE.cur.length,got=WE.cur.filter(a=>acHas(a.link)).length,done=n>0&&got===n;
  el.classList.toggle('we-all',done);el.title='';
- el.textContent=done?`${n===1?'1 story':n+' stories'} \u00b7 all ready to read`:`${n===1?'1 story':n+' stories'} \u00b7 ${got} ready so far`}
+ el.textContent=done?`${n===1?'1 story':n+' stories'} \u00b7 all ready to read`:`${n===1?'1 story':n+' stories'} \u00b7 ${got} ready${!WE.on&&!dpOk(1)?', the rest load as you open them':' so far'}`}
 /* A story that could not be prepared after its three goes leaves the edition: the shelf runs shorter, and the
    edition never carries a story that opens on the publisher's site. If NOTHING could be prepared (no network),
    nothing is dropped - an empty magazine is worse than an unprepared one. */
@@ -18739,7 +18739,12 @@ function weSettle(){if(S.sel!=='we'||!WE.d||WE.on)return;
  const gone=WE.gone=WE.gone||new Set();
  /* worked out BEFORE anything is dropped, because this can now decide to wait: adding to `gone` first and
     then deferring left nothing new to report on the second visit, and the page never settled at all. */
- const miss=WE.cur.filter(a=>!acHas(a.link)&&!gone.has(a.link));
+ /* ONLY A STORY THAT WAS ACTUALLY TRIED IS DROPPED (7 Dec 2026, a friend's phone, on video: 34 stories became 6
+    in seven seconds). With Battery Saver, Data Saver or a low battery the pass is not allowed to fetch (dpOk),
+    so it ended having tried nothing - and everything not already stored was thrown out as if it had failed
+    three times. The same happened when the app went to the background mid-pass. An untried story stays in
+    the edition and loads when it is opened. */
+ const miss=WE.cur.filter(a=>!acHas(a.link)&&!gone.has(a.link)&&(isPay(a)||((WE.try||{})[a.link]||0)>=3));
  if(!miss.length)return;
  if(WE.sp!=null){WE.resettle=1;return}/* the reader is inside a story: the pages are not pulled from under them */
  /* NEVER REBUILD UNDER A MOVING FINGER. A rebuild puts the scroller back to the page the reader is on, which

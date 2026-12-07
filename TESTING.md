@@ -3161,3 +3161,8 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Open a story from a card with a picture: the picture should glide into place without freezing; say if it looks stretched or jumps at the end.
 - Opening screen: clears after about half a second when ready (was at least one second).
 - With Reduce motion on: a tap on a story shows the reader at once.
+
+## Magazine with Battery Saver on (fix after 1.470, not built yet)
+- Turn on Battery Saver (or Data Saver), open World Edition: the Contents keeps its full story count and says "N ready, the rest load as you open them". Nothing disappears after a few seconds.
+- Open a story that was not ready: it loads and reads normally.
+- Turn Battery Saver off, reopen the magazine: the count climbs to "all ready to read".
