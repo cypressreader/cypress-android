@@ -3184,3 +3184,8 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - 'Choose your sites': ticks are all one color; tapping a row adds and removes it; the count changes.
 - Last screen: three tips; the reading tip says scroll on a phone and swipe on a full tablet.
 - Large text (130%): the two buttons beside Back on the topics step still wrap onto two lines (older, not fixed).
+
+## Scroll stutter on the Fold (branch preview, 7 Dec 2026, 7:39 AM Pacific) - check on the Fold
+- David's two recordings of 1.471 (Daily and All Stories, night Cypress): many 25-50 ms freezes during fast swipes, with empty picture boxes on cards coming in.
+- Change: the first forty card pictures are fetched with the page. Try: open the app on Wi-Fi, wait about five seconds on the cover, then swipe fast down the Daily and back. Fewer hitches and no empty picture boxes in the first screens?
+- All Stories past the first forty cards is unchanged; say if the stutter is mostly there.
