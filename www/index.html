@@ -851,7 +851,8 @@ html.pdark .grid:not(.list):not([data-cards=compact]):not([data-cards=narrow]) .
 .empty.emp h3{font:600 25px/1.2 var(--serif);color:var(--ink);margin:0 0 8px}
 .empty.emp p{margin:0;max-width:28em;color:var(--mut)}
 .empty.emp .eact{margin-top:20px}
-.emp>.go{margin-top:16px}/* David 2026-11-19: a button straight under the text gets the same room the heading has */.empty.emp .eact button{min-height:48px;padding:0 24px}
+.emp>.go{margin-top:16px}/* David 2026-11-19: a button straight under the text gets the same room the heading has */.empty.emp .eact button{min-height:48px;padding:6px 24px}
+/* 6 Dec 2026, the nightly check-up: a heading that wrapped (larger text) sat left of a centered page, because every #grid heading is start-aligned for right-to-left titles */#grid .empty.emp h3{text-align:center}
 #rd{position:fixed;inset:0;display:none;background:rgba(8,10,14,.55);backdrop-filter:blur(8px);z-index:30}
 #rd.on{display:block}
 #afx{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:4px;padding:4px;border-radius:99px;background:var(--pn);color:var(--ink);border:1px solid var(--ln);box-shadow:0 6px 20px rgba(0,0,0,.25)}#afx[hidden]{display:none}#rd[hz-1bakuk]~#toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}#afx button{min-width:44px;height:44px;border:0;border-radius:99px;background:none;color:inherit;font-size:1.3rem}#afx span{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
