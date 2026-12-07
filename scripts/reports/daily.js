@@ -21,12 +21,12 @@
  * anywhere else set INSIGHTS_KEY. Without either this says so and stops.
  *
  *   (in a cloud session Node's own fetch needs NODE_USE_ENV_PROXY=1 to go through that connection)
- *   node scripts/reports/daily.js [--out report-out] [--seen .github/reports/seen.json] [--no-read] [--days 60]
+ *   node scripts/reports/daily.js [--out report-out] [--seen .github/reports/seen.json] [--no-read] [--days 60] [--new-hours 26]
  */
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const R=path.resolve(__dirname,'../..'),OUT=path.resolve(arg('--out')||R+'/report-out'),SEEN=path.resolve(arg('--seen')||R+'/.github/reports/seen.json');
-const DAYS=+(arg('--days')||60),BOX=process.env.INSIGHTS_URL||'https://cypressreader.com/api/insights';
+const DAYS=+(arg('--days')||60),HOURS=+(arg('--new-hours')||0),/* --new-hours 26: 'new' means sent in the last 26 hours, and nothing is kept between runs */BOX=process.env.INSIGHTS_URL||'https://cypressreader.com/api/insights';
 const one=x=>String(x||'').replace(/\s+/g,' ').trim();
 const urlsOf=t=>[...new Set((String(t||'').match(/https?:\/\/[^\s"'<>)]+/g)||[]).map(u=>u.replace(/[.,;]+$/,'')))].filter(u=>!/cypressreader\.(com|github\.io)/.test(u));
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return'?'}};
@@ -40,7 +40,7 @@ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){retu
   const kind=r.kind==='messy'?'looks odd':r.kind==='email'?'email':'problem',msg=one(r.msg).replace(/^Messy story:\s*/,'').replace(/^Email:\s*/,'');
   /* the story the report is about: a messy report names it in the message; a problem report carries "Story: <address>" in its details */
   const us=r.kind==='email'?[]:urlsOf(r.kind==='messy'?r.msg:(String(r.info||'').match(/Story:\s*(\S+)/)||[])[0]||'');
-  return{t:r.t,isNew:!was.has(r.t),kind,v:r.v||'',st:r.st||'new',said:one(msg.replace(/https?:\/\/\S+/g,'')).slice(0,300)||'(no note)',url:us[0]||''}});
+  return{t:r.t,isNew:HOURS?r.t>Date.now()-HOURS*36e5:!was.has(r.t),kind,v:r.v||'',st:r.st||'new',said:one(msg.replace(/https?:\/\/\S+/g,'')).slice(0,300)||'(no note)',url:us[0]||''}});
  const withUrl=open.filter(r=>r.url);
  /* read each reported story again with today's reader */
  const now=new Map();
@@ -60,6 +60,6 @@ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){retu
   md+='\n## '+h+' - '+n(rs.length,'report')+'\n\n';
   for(const r of rs)md+='- '+(r.isNew?'**NEW** ':'')+day(r.t)+', app '+(r.v||'?')+', '+r.kind+': "'+r.said+'"'+(r.url?'  \n  '+r.url+'  \n  Today: '+(now.get(r.url)||'not read again'):'')+'\n'}
  fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,'today.md'),md);
- fs.mkdirSync(path.dirname(SEEN),{recursive:true});fs.writeFileSync(SEEN,JSON.stringify([...new Set([...seen,...open.map(r=>r.t)])].sort().slice(-2000)));
+ if(!HOURS){fs.mkdirSync(path.dirname(SEEN),{recursive:true});fs.writeFileSync(SEEN,JSON.stringify([...new Set([...seen,...open.map(r=>r.t)])].sort().slice(-2000)))}
  console.log('reports: '+open.length+' not fixed, '+fresh+' new, '+Object.keys(bySite).length+' sites -> '+path.join(OUT,'today.md'));
 })();
