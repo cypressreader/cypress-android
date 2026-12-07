@@ -28,6 +28,27 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+- **7 Dec 2026, 2:00 PM Pacific - DAVID: 'When you're done with the build etc. Let's do a hand off.' 1.473 BUILT OK.**
+  main = 1.473 = commit 8c6f06f, phone build green (all gate rows, guards, speed) at about 1:57 PM PT; web app live.
+  This branch = main + HANDOFF-only commits. Nothing in flight, no check running. Both pre-build looks were read and
+  told to David (review: four false alarms; screen check-up: 0 broken).
+  **NEXT 3 TASKS (these replace every older list below):**
+  (1) David's phone findings on 1.473 - list at the end of TESTING.md: the line under the page in page-turn mode (pages
+  are ~30px shorter to make room), tall pictures on the Fold, Pages > Scroll, no three-in-a-row in All Stories, page
+  turns no longer readjusting (his morning video).
+  (2) The queue at the end of FIXES.md ('Queued for the build after 1.473'): six screen check-up items (Daily player
+  line wrapping at 115%, faint letter behind Search headlines, squeezed Search box on the Fold, Play Daily button over
+  its panel edge, list-card time line not lined up, High Contrast DEVELOPING icon box) + remove the two Coast leftovers.
+  (3) Still open from 1.472: his Fold findings on fast scrolling in All Stories (suspects: night picture filter, fade-in,
+  unpacking within 2500px), welcome steps, Settings cards. Offered, not asked for: custom chooser sheet, shorter
+  Settings explanations.
+  **Loose end:** David said 'Delete it' for `claude/fix-checkup-20261207`; this session is not allowed to delete
+  branches on GitHub (both tries refused), so it still exists there. Everything on it is in 1.473. He can delete it in
+  GitHub's branch list; do not retry from a session.
+  **Learned today:** any push to a `claude/` branch restarts the 30-minute Layout check, notes-only pushes included -
+  finish the notes before the last push ahead of a build. Whole test collection: 203 files, all pass; keep it that way
+  (CLAUDE.md §3: a failing test gets fixed, whoever broke it). Themes a reader can pick: four.
+
 ### 7 Dec 2026, afternoon - 1.473 ready: every test file passes (203 of 203)
 David: 'Package it, fix remaining failures even if they were there before' and 'Build when done'.
 - **Whole collection run to the end: 203 files, 0 failing** (33 were failing at the start). Run it with
