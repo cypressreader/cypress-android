@@ -2839,3 +2839,7 @@ Fixes for cover flicker, Back button, tablet and fold covers, and pull to refres
 - Teach CyPress now says how it works: three short steps the first time you use it, and under "How this works" afterwards. When Add a site can't find stories at an address, it points you to Teach CyPress.
 - Smoother scrolling: The Daily keeps its cards drawn so they no longer catch as they come back into view, saving your library waits until you stop scrolling, and pictures further down load as you get near them instead of all at once when the app opens.
 - Opening a story: the picture glides from its card into the story without pausing, and the opening screen clears sooner once everything is ready.
+
+1.471
+- World Edition no longer shrinks by itself: with the phone's Battery Saver or Data Saver on, the magazine used to drop every story it had not fetched yet, so a 34-story issue could become 6. Now every story stays, and the ones not ready load as you open them.
+- The app follows your phone, not its own guess: it used to fetch fewer stories whenever the battery was under half, and none under 20%, without saying so. Now only your phone's Battery Saver or Data Saver, or the switches in Settings, hold it back.
