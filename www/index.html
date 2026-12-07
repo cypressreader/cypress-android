@@ -15865,8 +15865,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.07a';const APP_LABEL='1.471';
-const CHANGES=["World Edition no longer shrinks by itself: with the phone's Battery Saver or Data Saver on, the magazine used to drop every story it had not fetched yet, so a 34-story issue could become 6. Now every story stays, and the ones not ready load as you open them.","The app follows your phone, not its own guess: it used to fetch fewer stories whenever the battery was under half, and none under 20%, without saying so. Now only your phone's Battery Saver or Data Saver, or the switches in Settings, hold it back."];
+const APP_VERSION='2026.12.07b';const APP_LABEL='1.472';
+const CHANGES=["Settings, tidied: each page is now a set of cards with one job each, the less-used switches sit behind a single \"More options\" row, and a choice shows its current value beside it.","A friendlier welcome: pick a starter set with one tap or build your own, and the closing tips tell you how to read on your device: scroll on a phone, swipe to turn the page on a tablet.","Smoother fast scrolling: pictures for the next forty stories are fetched before you reach them, so cards no longer fill in mid-swipe. This pauses while your phone's Data Saver is on."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
