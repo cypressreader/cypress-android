@@ -29,7 +29,8 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 ## 4. Active state
 
 - **7 Dec 2026, 2:40 PM Pacific - DAVID: 'Build'. 1.474 (web 2026.12.07d) = the check-up fixes below; bumped + whats-new on
-  the branch. Second look: nothing wrong. Waiting for the screen check-up and the branch's Layout check, then merge to main.**
+  the branch. Second look: nothing wrong. Screen check-up: 0 broken; it showed the Developing-dot fix missed Black & White
+  at night (`einkd`), now `^=eink`. Waiting for the branch's Layout check on the last commit, then merge to main.**
 - **7 Dec 2026, 2:19 PM Pacific - new session; branch is now `claude/handoff-continuation-rvakdu` (= hbuvxo + this work).**
   Task (2) DONE on the branch, not built: the six screen check-up items + Coast leftovers (details at the end of FIXES.md,
   phone checks at the end of TESTING.md). Each re-photographed with `ONLY=n node scripts/selfcheck/run.js`; related tests

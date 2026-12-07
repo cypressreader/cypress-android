@@ -4470,7 +4470,7 @@ body.exbusy [data-exact]{cursor:progress}
 .wtrend button i{color:color-mix(in srgb,var(--a2,var(--mut)) 72%,var(--ink));font-weight:700}
 .wtrend{padding:8px 2px 8px 6px}.wtrend .wtr-dot{flex:none;width:8px;height:8px;min-width:0;padding:0;margin:0;border-radius:50%;background:#c62828;box-shadow:none;position:relative;animation:none;text-decoration:none}
 html.micro .wtrend .wtr-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#c62828;animation:wping 1.8s ease-out 3}/* 2026-12-06 review #22: three pulses, then still; the endless one kept the screen redrawing 60 times a second with nobody touching it */
-html[data-theme=eink] .wtrend .wtr-dot::after{content:none}/* 7 Dec check-up: in Black & White the ripple turns gray and square, a pale box around the dot */
+html[data-theme^=eink] .wtrend .wtr-dot::after{content:none}/* 7 Dec check-up: in Black & White the ripple turns gray and square, a pale box around the dot */
 @keyframes wping{to{transform:scale(2.2);opacity:0}}
 /* ===== flagship pass: four feed rhythms, editorial reader, quiet callouts ===== */
 /* 1a. List: one continuous index between 1px ink hairlines, small-caps tracked source, muted time */
