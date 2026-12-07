@@ -27,6 +27,30 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 - Dead ends with full notes in the archive (grep "Dead ends moved"): the perf set (fixOrph in rAF, sticky `nv`, `cutOf` cache key, cheapening `endTurn`, read-ahead timers, preloading Inter, close-from-Daily), forced hero card in list view, feed photos under 1600px, nested `<form>` in Add, ABC News feed, L6 timeline. Cards/Columns "gone" = Compact size/list view.
 
 ## 4. Active state
+
+### 7 Dec 2026, afternoon - 1.473 ready: every test file passes (203 of 203)
+David: 'Package it, fix remaining failures even if they were there before' and 'Build when done'.
+- **Whole collection run to the end: 203 files, 0 failing** (33 were failing at the start). Run it with
+  `ls tests/*.js | grep -v "/env.js\|/mock.js\|mock2"`, three at a time, counting `^FAIL` and the exit code; about 45 minutes.
+  Afterwards `git checkout -- d7_*.png sp/` (tests overwrite those pictures; never commit them).
+- **Real app bugs found by the old tests and fixed:**
+  1. All Stories could show three in a row from one site. `fedMods` (picture story, pair, decks, In brief) and the Top
+     tab's In brief block in `wireRender` lifted stories out of the mixed order; wild cards did not know what came before.
+     `note`/`bad` in `fedMods`, `run3` in `wireRender`. `tests/mixing.js` now counts deck and In brief stories too.
+  2. The running line under a page (`.book[data-folio]::after`) was drawn off the bottom of the screen: `#rd#rd .book`'s
+     margin out-ranked the folio rule. Pages are ~30px shorter now. NEEDS A LOOK ON THE PHONE (TESTING.md).
+  3. A tall picture on two pages ignored `fillVoids`' shrink (`img.tallp` max-height beat `--ih`).
+  4. `cineLongform` missed a phone cover (`.hsf>img.hero`) and styled a story with a lead photo as text-only.
+  5. Pages > Scroll left Keep reading (`.rfoot`) a screen to the right: `origAlone`'s `break-before:column` was never
+     cleared for a scrolled story. `layout()` clears it now. Old bug, exposed by 2.
+- **About 30 stale tests corrected** (they checked removed or redesigned things); `tests/fixtures/` restored (deleted by
+  accident 26 Nov). Dead ends: a helper's first diagnosis of `mixing` blamed only `fedMods`; the Top tab takes the other
+  path (`wireRender` with `T`), and the test was also double-counting In brief's picture tiles (`.fd-bsq`).
+- **Side branch `claude/fix-checkup-20261207`** (David asked, from main, commit a905569, pushed, NOT merged): Look preview
+  cover height for `.spcv`, and the Daily cover headline's `line-height:max(.9em,23px)`. This branch fixes the first
+  with `#sprev .cvi .cover`; the headline line-height is NOT on this branch. Ask David whether to merge it.
+- Two leftover rules for the retired Coast theme are still in the CSS (harmless, legacy readers only).
+
 - **7 Dec 2026, 10:21 AM Pacific - new session on branch `claude/handoff-continuation-hbuvxo` (= ot8xi0 + two commits). ON THE BRANCH, PREVIEW PUBLISHED, NOT built, no version bump or whats-new yet. main is still 1.472.**
   - **(A) The self-check's four 'looks wrong' items, done (commit 341bbf6):** back-to-top `#totop` fades out with the bottom tabs (`body.tabtuck`, opacity 0 + no pointer events; back on the first scroll up or on keyboard focus) so it no longer sits on a card's last line; Coast: the big letter on a text-only story's dark box is white (coral on teal was muddy) and the cover headline has line-height 1.12; Settings > Look: the mini cover drops the real cover's min-height (`#sprev .cvi .cover`), headline no longer cut. Re-photographed with `ONLY=1/3/5 node scripts/selfcheck/run.js`. **Found on the way: Coast's headline face 'Libre Franklin' is NOT packaged (no @font-face), so Coast headlines are drawn in the phone's own sans. David's call: package it, or point Coast at Instrument Sans (already packaged).**
   - **(B) David's Fold recording 9:50 AM 7 Dec ('the story keeps readjusting', a Vox story, two-page reader): FIXED on the branch.** Every page turn showed one arrangement of the text, then jumped to another ~200 ms after landing, with 'See More:' at the foot of each column. Cause: the story ended in loose words directly inside `.body`, outside any paragraph ('See More:', the label of a dropped tag list). `preOf` cannot step into a block holding bare text, so it stopped at `.body` (path [2]); the page-turn copy then held the whole body after a one-column spacer instead of under the wide cover (`.hsf.hs-wide`), so its pages broke in different places, and `cutOf` (elements only) left the loose text at each copy's end. Two changes: `looseP(n)` (called in `dropTitle` and where the feed's own text is first shown) drops a short loose label ending in ':' and wraps any other loose text in a `<p>`; `preOf` no longer steps INTO a paragraph whose children are all inline (it re-broke the lines: copy one line off). Reproduced with the real Vox page (scratchpad script, gone with the session: playwright 768x853, route the story URL to a saved copy, `openReader` a hand-made item, tap right edge, screenshot every 40 ms) - before: wrong arrangement for 3-4 frames; after: text identical from the first landed frame, 6 turns. Guard `tests/turn_copy_loose.js` (5 FAIL on the old app, 0 now), added to the build's guards row. Reader tests 0 FAIL: drop_cap body_trio swipe_pages page_turn_mode fold_story hero_once end_card tap_identity yt_inline last_page_label video_page. (hero_gap and st3, failing before this change, are fixed in (C).) UNVERIFIED on the Fold.

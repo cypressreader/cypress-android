@@ -3199,3 +3199,9 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Daily, scroll down: the round back-to-top button leaves with the bottom tabs and comes back with them on the first scroll up.
 - Coast theme: cover headline's two lines no longer touch; Search with a text-only first result shows a white big letter on the teal box.
 - Settings > Look on the Fold at larger text: the small cover in the preview shows its headline whole.
+
+## 7 Dec 2026 - 1.473, on the phone
+- [ ] Page-turn reader, phone and Fold: the small line under the page (site, title, "3 OF 13") is visible and not cut off; the page above it does not look cramped.
+- [ ] Page-turn reader, Fold open: a tall portrait picture stays in its column; no column with only two lines of text.
+- [ ] Open a story in pages, switch to scrolling (reader settings): "Keep reading" sits under the story, nothing off to the right.
+- [ ] All Stories, Latest and Top: scroll a long way; never three stories in a row from one site.
