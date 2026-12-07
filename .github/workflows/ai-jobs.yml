@@ -2,6 +2,8 @@
 # scripts/ai/RUN on a claude/ branch. Each writes a file to the "ai-results" branch and changes nothing in the app.
 #   topics   search words for every site the app offers (one time, about 55 cents)
 #   packs    starter packs by interest from the hand-checked sites (one time, about a dime)
+#   notes    a draft of the next "what's new" from the branch's changes, in the app's plain voice (cents) -> notes.md
+#   store    a draft Play Store listing: short and full description, 8 screenshot captions, what's new (cents) -> store.md
 #   review   a second look at what a branch changed in the app (a few cents) - also runs by itself whenever a claude/ branch
 #            changes www/index.html; read it before saying build: git fetch origin ai-results, review.md
 name: AI jobs
@@ -46,11 +48,13 @@ jobs:
           if [ -z "$JOB" ]; then
             if git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null | grep -qx "scripts/ai/RUN"; then JOB="$(tail -1 scripts/ai/RUN | awk '{print $1}')"; else JOB=review; fi
           fi
-          case "$JOB" in topics|packs|review) ;; *) echo "no job called $JOB"; exit 1;; esac
+          case "$JOB" in topics|packs|review|notes|store) ;; *) echo "no job called $JOB"; exit 1;; esac
           [ -n "$ANTHROPIC_API_KEY" ] && npm install -g --no-audit --no-fund @anthropic-ai/sdk@1.17.0 >/dev/null 2>&1 || true
           REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git clone -q --depth 1 --branch ai-results "$REPO" ai-out 2>/dev/null || mkdir ai-out
           if [ "$JOB" = review ]; then node scripts/ai/review.js --base origin/main --md ai-out/review.md | tee "ai-out/$JOB.txt"
+          elif [ "$JOB" = notes ]; then node scripts/ai/notes.js --base origin/main --md ai-out/notes.md | tee "ai-out/$JOB.txt"
+          elif [ "$JOB" = store ]; then node scripts/ai/store.js --md ai-out/store.md | tee "ai-out/$JOB.txt"
           else node "scripts/ai/$JOB.js" --out "ai-out/$JOB.json" | tee "ai-out/$JOB.txt"; fi
           cat "ai-out/$JOB.txt" >> "$GITHUB_STEP_SUMMARY"
           cd ai-out

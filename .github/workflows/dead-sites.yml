@@ -1,0 +1,44 @@
+# CyPress: the monthly sweep for sites in the app's lists that went quiet, broke, moved or turned into something else
+# (scripts/rules/dead.js). It only reports: the page goes to the "dead-sites" branch. A few cents when the Claude key is set
+# (it asks whether a site still matches its description); without it the sweep still runs.
+# Start one by hand, or by pushing a change to scripts/rules/dead.js on a claude/ branch.
+name: Dead site sweep
+
+on:
+  schedule:
+    - cron: "49 13 3 * *" # the 3rd of each month, 5:49 AM Pacific in winter
+  push:
+    branches: ["claude/**"]
+    paths: ["scripts/rules/dead.js", ".github/workflows/dead-sites.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dead-sites
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Sweep, and publish the page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then npm install -g --no-audit --no-fund @anthropic-ai/sdk@1.17.0 >/dev/null 2>&1 || true; fi
+          mkdir dead-page
+          node scripts/rules/dead.js --md dead-page/README.md --json dead-page/report.json | tee dead.txt
+          [ -f dead-page/README.md ] || { echo "the sweep wrote no page"; exit 0; }
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          cd dead-page && git init -q -b dead-sites . && git add -A
+          git -c user.name=dead-sites -c user.email=dead-sites@users.noreply.github.com commit -qm "Sweep of ${GITHUB_SHA} (${GITHUB_REF_NAME})"
+          git push -q -f "$REPO" HEAD:dead-sites
+          { echo "The page: https://github.com/${GITHUB_REPOSITORY}/tree/dead-sites"; sed -n '1,30p' README.md; } >> "$GITHUB_STEP_SUMMARY"

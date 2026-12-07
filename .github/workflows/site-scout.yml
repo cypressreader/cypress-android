@@ -13,6 +13,7 @@ on:
     branches: ["claude/**"]
     paths:
       - "scripts/rules/scout.js"
+      - "scripts/ai/rank.js"
       - ".github/workflows/site-scout.yml"
   workflow_dispatch:
 
@@ -41,12 +42,16 @@ jobs:
       - name: Scout, and publish the page
         env:
           GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # the running count from earlier weeks, if the branch exists yet
           git clone -q --depth 1 --branch site-scout "$REPO" scout-page 2>/dev/null || mkdir scout-page
           node scripts/rules/scout.js --top 30 --tally scout-page/tally.json --md scout-page/README.md --json scout-page/report.json | tee scout.txt
           [ -f scout-page/README.md ] || { echo "the scout wrote no page"; exit 0; }
+          # the list, ranked (scripts/ai/rank.js): a model orders what the scout found and says why in a line; a cent or two; it can never fail the scout
+          if [ -n "$ANTHROPIC_API_KEY" ]; then npm install -g --no-audit --no-fund @anthropic-ai/sdk@1.17.0 >/dev/null 2>&1 || true; fi
+          node scripts/ai/rank.js --json scout-page/report.json --md scout-page/README.md || true
           cd scout-page
           [ -d .git ] || git init -q -b site-scout .
           git add -A

@@ -64,6 +64,7 @@ Check which model this session is running (`get_session` / attribution reminder)
 
 ## 5. Workflow rules
 - Work on feature branches (named in HANDOFF). **Nothing ships to `main` until the user says `build` or `merge`.** Publish a preview (`scripts/publish-preview.sh <branch>`) when asked or when a change needs a look first. If the user explicitly says `build` or `merge`, ship straight to `main` without waiting for a preview.
+- **Before a `build`: two looks** (David, 6 Dec 2026). (1) Read the second look at the change: `git fetch origin ai-results`, `review.md` (it runs by itself when a `claude/` branch changes the app). (2) Have the screens looked over: push a change to `scripts/selfcheck/RUN` on the branch, wait for the Self-check run, read `git fetch origin self-check`, `README.md`. Tell David anything either one found before merging. A draft of the release notes: push `notes` as the last line of `scripts/ai/RUN`, read `notes.md` on `ai-results`.
 - Commit trailers: `Co-Authored-By: <actual session model> <noreply@anthropic.com>` and `Claude-Session: <session url>`. Never commit `cypress-gemini-audit/`. Never run `pkill -f`.
 - Local test server: start in the same command that uses it (`(setsid nohup python3 -m http.server 8766 &)` in `docs/`).
 - Verification honesty: Anything requiring a real phone (TTS, widgets, APK install, rotation, background refresh) is "implemented, unverified" and gets appended to `TESTING.md`.
