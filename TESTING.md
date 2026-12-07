@@ -3166,3 +3166,4 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Turn on Battery Saver (or Data Saver), open World Edition: the Contents keeps its full story count and says "N ready, the rest load as you open them". Nothing disappears after a few seconds.
 - Open a story that was not ready: it loads and reads normally.
 - Turn Battery Saver off, reopen the magazine: the count climbs to "all ready to read".
+- Battery under 20%, unplugged, Battery Saver OFF: the magazine and the Daily prepare all their stories as normal. With the phone's Battery Saver ON they hold back, and the magazine says so.

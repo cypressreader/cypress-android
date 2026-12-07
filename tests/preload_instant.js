@@ -22,7 +22,7 @@ async function boot(b,n,ua){
    return o});
   ck('nothing is fetched ahead on mobile data (cap 0, no story queued)',g.cell===0&&g.cellDp===0&&g.cellPrefetched===0,JSON.stringify(g));
   ck('a slow (3G) connection counts as mobile data',g.slow===0,JSON.stringify(g));
-  ck('Wi-Fi takes the whole edition (40) on charge and on a fair battery; on a low battery only a few (6)',g.wifiCharging===40&&g.wifiLow===6&&g.wifiOk===40,JSON.stringify(g));
+  ck('Wi-Fi takes the whole edition (40) whatever the battery level: only the phone\'s own Battery Saver holds it back',g.wifiCharging===40&&g.wifiLow===40&&g.wifiOk===40,JSON.stringify(g));
   ck('on Wi-Fi stories are queued',g.wifiPrefetched>0,JSON.stringify(g));
   ck('no page errors (gating)',!p.errs.length,p.errs[0]);await ctx.close()}
  {const {ctx,p}=await boot(b,6,'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/124 Mobile Safari/537.36');
