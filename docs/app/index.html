@@ -496,7 +496,7 @@ kbd{font:600 12px var(--sans);padding:3px 8px;border-radius:6px;border:1px solid
 .cvg button.on .cvt{border-color:var(--logo,var(--ink));box-shadow:0 0 0 2px color-mix(in srgb,var(--logo,var(--ink)) 35%,transparent)}
 .cvg button.on>span>b::after{content:' \2713'}
 .cvi{position:absolute;left:0;top:0;transform-origin:0 0}
-.cvi .cover{width:100%;border-radius:0;margin:0!important;animation:none!important}.lkv .cvi .cover,#sprev .cvi .cover{min-height:0!important;height:100%}
+.cvi .cover{width:100%;border-radius:0;margin:0!important;animation:none!important}.lkv .cvi .cover,#sprev .cvi .cover,.spcv .cvi .cover{min-height:0!important;height:100%}
 .cvi .cover *,.cvi .cover{animation:none!important;transition:none!important}
 .cvtm{position:relative;height:100%;overflow:hidden;background:radial-gradient(120% 80% at 50% 0,#17503a 0,#0b2119 55%,#06130e 100%);color:#f3ead6;text-align:center;padding:26px 24px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
 .cvtm::after{content:'';position:absolute;inset:9px;border:1px solid rgba(255,255,255,.28);pointer-events:none}
@@ -4116,7 +4116,7 @@ body.narrow .dcov{min-height:max(400px,calc(100svh - 215px - env(safe-area-inset
 .dcv-q cite{display:block;margin-top:8px;font:600 10.5px var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
 .dcv-q.dcv-qd{border-left-color:#d1ad55}
 .dcov.dct-type .dcv-main,.dcov.dct-min .dcv-main,.dcov.dct-fb .dcv-main{margin-top:auto;margin-bottom:auto;padding-top:24px;padding-bottom:24px}
-.dcov.dct-type .dcv-lead h2,.dcov.dct-fb .dcv-lead h2{font-size:clamp(46px,14.5vw,118px);line-height:.9}
+.dcov.dct-type .dcv-lead h2,.dcov.dct-fb .dcv-lead h2{font-size:clamp(46px,14.5vw,118px);line-height:max(.9em,23px)}
 .dcov.dct-type .dcv-lead.long h2,.dcov.dct-fb .dcv-lead.long h2{font-size:clamp(38px,11.2vw,88px)}
 .dcov.dct-min .dcv-lead h2{font-size:clamp(40px,12vw,96px)}
 .dcov.dct-type .dcv-num,.dcov.dct-fb .dcv-num,.dcov.dct-min .dcv-num{display:block;align-self:flex-end;position:relative;margin:14px calc(var(--gp,24px) + 14px) 0 0;z-index:0;font:400 clamp(110px,32vw,260px)/.8 var(--disp,Georgia,serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);pointer-events:none;user-select:none}

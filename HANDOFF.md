@@ -46,9 +46,9 @@ David: 'Package it, fix remaining failures even if they were there before' and '
 - **About 30 stale tests corrected** (they checked removed or redesigned things); `tests/fixtures/` restored (deleted by
   accident 26 Nov). Dead ends: a helper's first diagnosis of `mixing` blamed only `fedMods`; the Top tab takes the other
   path (`wireRender` with `T`), and the test was also double-counting In brief's picture tiles (`.fd-bsq`).
-- **Side branch `claude/fix-checkup-20261207`** (David asked, from main, commit a905569, pushed, NOT merged): Look preview
-  cover height for `.spcv`, and the Daily cover headline's `line-height:max(.9em,23px)`. This branch fixes the first
-  with `#sprev .cvi .cover`; the headline line-height is NOT on this branch. Ask David whether to merge it.
+- **Side branch `claude/fix-checkup-20261207`**: David said 'Include it' (7 Dec). Both its changes are now on this branch
+  (`.spcv .cvi .cover` joined to the `#sprev` rule; Daily cover headline `line-height:max(.9em,23px)`). The side branch has
+  nothing left that 1.473 lacks.
 - Two leftover rules for the retired Coast theme are still in the CSS (harmless, legacy readers only).
 
 - **7 Dec 2026, 10:21 AM Pacific - new session on branch `claude/handoff-continuation-hbuvxo` (= ot8xi0 + two commits). ON THE BRANCH, PREVIEW PUBLISHED, NOT built, no version bump or whats-new yet. main is still 1.472.**
