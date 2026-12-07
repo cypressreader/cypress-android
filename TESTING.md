@@ -3146,3 +3146,9 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - World Edition pictures: a subject at the edge of a photo (a speaker at the far left) should no longer be cut off - only if the picture reviewer gave a crop point.
 - 1.470 World Edition contents page: "Listen to the briefing" (only when the issue carries one). Says "Welcome to CyPress Reader", then each top story and its outlet, then a sign-off. Tap again: stops at once. Needs a real phone for the voice.
 - 1.470 Add a site > Starter packs: 43 packs now; add one of the new ones (e.g. Space) and confirm every site in it loads.
+
+## 1.470 additions (6 Dec 2026, evening) - check on a phone
+- World Edition story: "Explain" appears in the top bar only when the issue carries key numbers/terms for that story (first issue made after this build); the box opens, reads well, Done closes it. On a narrow phone the back label wraps to two lines with four buttons - is that acceptable?
+- Add a site > "Teach CyPress...": first tap shows the three steps (Start / Not now); later taps go straight to the address box with "How this works" folded under it.
+- Add a site with an address that has no stories: the message now mentions Teach CyPress.
+- Info boxes with only one answer (for example "Found the page, but no stories") no longer show a Cancel button beside OK.
