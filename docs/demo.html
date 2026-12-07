@@ -8309,7 +8309,7 @@ if(FM){
  for(const key of ['new','hour','morning','today','earlier']){
   const us=groups[key];if(!us.length)continue;
   flush();if(dens==='col'&&B.length>2)B.push(dividerHtml(B.length));SH={i:B.length,n:us.length};B.push(`<h3 class="dsh wsec${key==='new'?' wnew':''}${WFOLD.has(key)?' wfold':''}" data-wk="${key}" aria-level="2" aria-label="${esc(wireLabel(key,an))}, ${plu(us.length,'story','stories')}"${secTint(us)}><span>${esc(wireLabel(key,an))}</span><small>${plu(us.length,'story','stories')}</small>${(SECR[key]=us.flatMap(u=>[u.head.link].concat((u.more||[]).map(m=>m.link))).filter(l=>!S.read[l])).length?`<button type="button" class="dsr" data-secread="${key}" aria-label="Mark ${esc(wireLabel(key,an))} as read">Mark read</button>`:''}<button type="button" class="wfb" data-wfold="${key}" aria-expanded="${!WFOLD.has(key)}" aria-label="${WFOLD.has(key)?'Show':'Fold'} ${esc(wireLabel(key,an))}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>`+(FD?`<p class="wsec-v">${esc(pe('fedgrp',{key,gn:us.length,feed:FD.title||host(FD.url),newest:ago(Math.max(...us.map(u=>u.head.date)))},'fg'+FD.id+key))}</p>`:''));
-  if(FM&&dens!=='col'){fedMods(us,FM,{B,ix,card});continue}
+  if(FM&&dens!=='col'){vf.length=0;fedMods(us,FM,{B,ix,card,vf});continue}
   let j=0;const inB=new Set();
   vf.length=0;
   for(const u of us){
@@ -8331,8 +8331,9 @@ if(FM){
    qgap++;if(mode!=='w'&&qgap>=5&&!u.more.length&&!S.read[u.head.link]){const q0=nrQuoteText(u.head);if(q0&&q0.real&&q0.q.length<=180){const pq=pullQuoteHtml(u.head);if(pq){flush();B.push(pq);qgap=0}}}
    /* David 2026-12-01: the grouped card a single feed has. Every dozen stories, the short ones among the next few (3 minutes or less, then up to 5) gather into one block; fewer than three and the list carries on as it was */
    if(dens!=='col'&&k%12===3){const sh=m=>us.slice(us.indexOf(u)+1,us.indexOf(u)+15).filter(x=>!inB.has(x)&&!x.more.length&&!ytId(x.head)&&minsOf(x.head)&&minsOf(x.head)<=m);let t=sh(3).slice(0,4);if(t.length<4)t=t.concat(sh(5).filter(x=>!t.includes(x))).slice(0,4);
-    if(t.length>2){flush();t.forEach(x=>{inB.add(x);WHY[x.head.link]='A short one from '+fof(x.head).title+', gathered with a few others.'});B.push(briefHtml(t,ix))}}
-   if(k%7===6)addWild(us[j]?us[j].head.feedId:undefined);
+    /* never three in a row from one source: the block lifts stories out of the mixed order, which can leave three from one site side by side, in the block or in the gap it leaves. It gives up its last story until the order holds */{const at=us.indexOf(u),run3=t=>{const f=vf.slice(-2).concat(t.map(x=>x.head.feedId),us.slice(at+1,at+24).filter(x=>!inB.has(x)&&!t.includes(x)).map(x=>x.head.feedId));return f.some((x,i)=>i>1&&x===f[i-1]&&x===f[i-2])};while(t.length>2&&run3(t))t.pop()}
+    if(t.length>2){flush();t.forEach(x=>{inB.add(x);vf.push(x.head.feedId);WHY[x.head.link]='A short one from '+fof(x.head).title+', gathered with a few others.'});B.push(briefHtml(t,ix))}}
+   if(k%7===6){const nx=us.slice(j).find(x=>!inB.has(x));addWild(nx?nx.head.feedId:undefined)}
   }
  }
  flush();{let guard=wild.length+1;while(wi<wild.length&&guard-->0)addWild();
@@ -16949,7 +16950,8 @@ function fedMods(us,FD,c){
  const rot=peHash(FD.id)%3;let mi=FED_I[FD.id]||0,i=0;
  const dk=a=>dekOf(a,150);
  const when=a=>ago(a.date)?ago(a.date)+' ago':'';
- const why=(a,t)=>{WHY[a.link]=t||('From '+(FD.title||host(FD.url))+'.')};
+ /* never three in a row from one source: the looks below pull stories forward out of the mixed order, so each one placed is noted here and a third from the same source waits a turn */let f1='',f2='';const note=a=>{f2=f1;f1=a.feedId;c.vf&&c.vf.push(f1)},bad=u=>f1===f2&&f1===u.head.feedId;
+ const why=(a,t)=>{note(a);WHY[a.link]=t||('From '+(FD.title||host(FD.url))+'.')};
  const ini=fdIni,link=(a,cl,inner,x='')=>{const n=ix(a);return `<a class="cvlead ${cl}${S.read[a.link]?' read':''}" href="${esc(a.link)}" data-i="${n}"${x}>${inner}</a>`};
  const thread=u=>{const id='t'+peHash(u.head.link);why(u.head,'A developing story: '+(u.more.length+1)+' updates, newest first.');return `<div class="wthr">${c.card(u.head,ix(u.head),'mid cu')}<button type="button" class="wthr-t" data-thr="${id}" aria-expanded="false">${u.more.length} earlier ${u.more.length===1?'update':'updates'} on this story</button><div class="wthr-b" id="${id}" hidden>${u.more.map(a=>c.card(a,ix(a),'nr nr-row nr-s')).join('')}</div></div>`};
  /* the very first story is the feature */
@@ -16961,8 +16963,9 @@ function fedMods(us,FD,c){
  if(c.leadOnly)return;
  let last='feat',spl=FED_SP[FD.id]||0;
  while(us.length){
+  if(bad(us[0])){const k=us.findIndex(u=>!bad(u));if(k>0)us.unshift(us.splice(k,1)[0])}
   /* David 2026-11-21: every video plays in the list, so a video always takes a card (the text-only looks have no Play button) */if(!us[0].more.length&&ytId(us[0].head)){const u=us.shift();why(u.head);B.push(c.card(u.head,ix(u.head),'mid cu'));last='mid';continue}
-  if(isOn('mag3')&&++spl>=4&&us.length>=3){const t=us.find(u=>!u.more.length&&nrHas(u.head)&&!ytId(u.head));if(t){us.splice(us.indexOf(t),1);B.push(momentHtml(t.head,ix(t.head)).replace('class="cvlead wmom"','class="cvlead wmom fd-spl"'));spl=0;last='splash';continue}}
+  if(isOn('mag3')&&++spl>=4&&us.length>=3){const t=us.find(u=>!u.more.length&&nrHas(u.head)&&!ytId(u.head)&&!bad(u));if(t){us.splice(us.indexOf(t),1);note(t.head);B.push(momentHtml(t.head,ix(t.head)).replace('class="cvlead wmom"','class="cvlead wmom fd-spl"'));spl=0;last='splash';continue}}
   let m=SEQ[(mi+rot)%SEQ.length];mi++;
   if(m==='voice'){
    const t=pe('fedvoice',ft,'fv'+FD.id+mi);if(t&&t!==PE_NEUTRAL.fedvoice&&last!=='voice'){B.push(`<p class="fd-voice">${B.fdv?'':(B.fdv=1,`<small>${esc(new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}</small>`)}${esc(t)}</p>`);last='voice'}
@@ -16972,16 +16975,16 @@ function fedMods(us,FD,c){
   if(m===last)m=m==='mid'?'deck':'mid';
   if(m==='mid'){const u=us.shift();why(u.head);B.push(c.card(u.head,ix(u.head),'mid cu'))}
   else if(m==='pair'){
-   /* David 2026-10-31: a pair is two of a kind (both with a photo, or both text only), taken from the next few stories so the order barely moves */const pl=us.filter(u=>!u.more.length).slice(0,5),mate=pl[0]&&pl.slice(1).find(u=>!u.head.img===!pl[0].head.img),t=mate?[pl[0],mate]:[];if(t.length<2){const u=us.shift();why(u.head);B.push(c.card(u.head,ix(u.head),'mid cu'));last='mid';continue}
+   /* David 2026-10-31: a pair is two of a kind (both with a photo, or both text only), taken from the next few stories so the order barely moves */const pl=us.filter(u=>!u.more.length).slice(0,5),mate=pl[0]&&pl.slice(1).find(u=>!u.head.img===!pl[0].head.img&&!(u.head.feedId===pl[0].head.feedId&&f1===u.head.feedId)),t=mate?[pl[0],mate]:[];if(t.length<2){const u=us.shift();why(u.head);B.push(c.card(u.head,ix(u.head),'mid cu'));last='mid';continue}
    t.forEach(u=>us.splice(us.indexOf(u),1));t.forEach(u=>why(u.head));
    B.push(`<div class="fd-pair">${t.map(u=>c.card(u.head,ix(u.head),'mid cu')).join('')}</div>`);
   }else if(m==='deck'){
-   const t=[];while(us.length&&t.length<3&&!us[0].more.length&&!ytId(us[0].head))t.push(us.shift());
-   t.forEach(u=>why(u.head));
+   const t=[];while(us.length&&t.length<3&&!us[0].more.length&&!ytId(us[0].head)&&!(t.length&&bad(us[0]))){why(us[0].head);t.push(us.shift())}
    B.push(`<div class="fd-decks" style="--n:${t.length}">${t.map(u=>link(u.head,'fd-deck',`<small><time>${esc(when(u.head))}${minsOf(u.head)?' · '+minsOf(u.head)+'-min read':''}</time></small><b>${esc(u.head.title)}</b>${dk(u.head)?`<span>${esc(dk(u.head))}</span>`:''}`,` data-ini="${ini(u.head)}" style="--b:${brand(fof(u.head))}"`)).join('')}</div>`);
   }else{
    /* only stories known to take 3 minutes or less go in brief; none at all and a normal card takes the slot */
    const sh=m=>us.filter(u=>!u.more.length&&!ytId(u.head)&&minsOf(u.head)&&minsOf(u.head)<=m);let t=sh(3).slice(0,4);if(t.length<4)t=t.concat(sh(5).filter(u=>!t.includes(u))).slice(0,4);/* David 2026-10-31: the four-story In brief reads best: when fewer than four 3-minute stories are left, 4–5 minute ones fill it */
+   {const s1=f1,s2=f2;t=t.filter(u=>bad(u)?0:(note(u.head),1));f1=s1;f2=s2}
    if(!t.length){const u=us.shift();why(u.head);B.push(c.card(u.head,ix(u.head),'mid cu'));last='mid';continue}
    t.forEach(u=>{us.splice(us.indexOf(u),1);why(u.head)});
    B.push(briefHtml(t,ix));
