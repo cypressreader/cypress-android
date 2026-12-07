@@ -56,8 +56,9 @@ const measure=async([u,show])=>{
  const rows=[];let k=0;
  const lane=async p=>{for(;;){const s=pick[k++];if(!s)return;const [name,feed]=s,links=feed===null?[name]:await feedLinks(feed),row={site:name,stories:[]};
    if(!links.length)row.v='NO LIST';/* the catalog check's business, not this one's */
-   for(const u of links){if(u.kind){row.stories.push({host:new URL(u).hostname,v:'NOT AN ARTICLE',why:u.kind});continue}const r=await Promise.race([new Promise(res=>setTimeout(()=>res({v:'NOT READ',why:'gave up after '+DEADLINE/1000+' s'}),DEADLINE)),p.evaluate(measure,[String(u),SHOW||!!LINES]).catch(e=>({v:'NOT READ',why:String(e.message).slice(0,120)}))]);
+   for(const u of links){/* a podcast or a video is known from the list; a 'picture post' is only a guess (Engadget, Drudge Report and Dicebreaker give a picture and one line for a full story), so that one is read, and called a picture post only if the page has little to read either */if(u.kind&&!/^a picture/.test(u.kind)){row.stories.push({host:new URL(u).hostname,v:'NOT AN ARTICLE',why:u.kind});continue}const r=await Promise.race([new Promise(res=>setTimeout(()=>res({v:'NOT READ',why:'gave up after '+DEADLINE/1000+' s'}),DEADLINE)),p.evaluate(measure,[String(u),SHOW||!!LINES]).catch(e=>({v:'NOT READ',why:String(e.message).slice(0,120)}))]);
     if(r.why&&/gave up/.test(r.why)){try{await p.goto(app.url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(1200)}catch(e){}}
+    if(u.kind&&(r.v==='THIN'||(r.words!==undefined&&r.words<140))){row.stories.push({host:new URL(u).hostname,v:'NOT AN ARTICLE',why:u.kind});continue}
     if(SHOW&&r.ex)r.ex.forEach(x=>console.log('    '+x));if(LINES&&r.ex)for(const x of r.ex)LEFT.push({host:new URL(u).hostname.replace(/^www\./,''),line:x.replace(/^[^:]*: /,'')});delete r.ex;row.stories.push({host:new URL(u).hostname,...r})}
    /* a site is called by its worse story only when both agree; one bad story of two is "MIXED" */
    if(!row.v){const vs=row.stories.map(x=>x.v);row.v=vs.every(v=>v===vs[0])?vs[0]:vs.includes('OK')?'MIXED':vs[0]}

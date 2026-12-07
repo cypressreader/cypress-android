@@ -130,3 +130,5 @@ Top level `desk3`: `{ good:[{l,t}], num:[{l,t,n}], filler:[{l,t}] }` - the print
 A `photo` may carry `q` (1 to 5, the reviewer's score of how good a picture it is; absent = 3) and `cover:false` (cleared to print, but not as the cover). `scripts/edition/cover.js` reads both: the best-scored picture opens its section and is preferred for the cover; a 1 or 2 is never the cover and never moves a story to the top of its section. The phone does not read them.
 
 A story may carry `also`: up to eight other outlets' headlines for the same story (from the counting and the desk's joins). Not printed; the phone uses it to group a reader's own copies of that story.
+
+Top level `week` (scripts/edition/week.js, 7 Dec 2026): `{ from, to, stories:[{d,t,o,l,th}] }` - up to ten stories the desk printed in the last seven days that a reader should not have missed, most important first: date, headline and outlet exactly as printed, the story's address, and `th` (a number shared by entries that are the same running story; absent for a story on its own). Chosen, never written. The app may draw it as a "week in review" page; an issue without it draws nothing.

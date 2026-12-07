@@ -138,6 +138,7 @@ jobs:
           done
           node scripts/edition/edit.js --selfcheck | tail -1
           node scripts/edition/extras.js --selfcheck | tail -1 || bad=1
+          node scripts/edition/week.js --selfcheck | tail -1 || bad=1
           node scripts/copy-check.js || bad=1
           node scripts/edition/desk.js --selfcheck > "$RUNNER_TEMP/desk.log" 2>&1 || bad=1; tail -3 "$RUNNER_TEMP/desk.log"
           exit $bad

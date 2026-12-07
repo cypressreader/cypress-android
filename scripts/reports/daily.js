@@ -44,7 +44,7 @@ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){retu
  /* A REPORT IS WRITTEN BY A STRANGER, SO ITS ADDRESS IS NOT TRUSTED: a story is only opened again when it is on a site the app's
     own lists already offer (or a Google News link, which is how several of those sites are followed). Anything else is listed, not opened. */
  const src=fs.readFileSync(R+'/www/index.html','utf8'),known=new Set(['news.google.com']);
- for(const nm of ['CAT','EXT','CATY','CATW']){const a=src.indexOf('\nconst '+nm+'='),b=src.indexOf('\nconst ',a+10);if(a<0)continue;
+ for(const nm of ['CAT','CATX','EXT','CATY','CATW']){const a=src.indexOf('\nconst '+nm+'='),b=src.indexOf('\nconst ',a+10);if(a<0)continue;
   for(const m of src.slice(a,b>a?b:a+900000).matchAll(/https?:\/\/[^\s"'|,\]]+/g)){const h=host(m[0]).replace(/^(feeds|rss)\./,'');known.add(h);known.add(h.split('.').slice(-2).join('.'));const q=(m[0].match(/site(?:%3A|:)([a-z0-9.-]+)/i)||[])[1];if(q)known.add(q.replace(/^www\./,''))}}
  const trusted=u=>{const h=host(u);return known.has(h)||known.has(h.split('.').slice(-2).join('.'))};
  const withUrl=open.filter(r=>r.url&&trusted(r.url));

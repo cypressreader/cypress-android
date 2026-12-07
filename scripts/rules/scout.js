@@ -28,7 +28,7 @@ const TOPICS={'Top stories':'','World':'WORLD','US':'NATION','Business':'BUSINES
 const base=h=>String(h||'').toLowerCase().replace(/^(www|feeds|rss|m|amp|news|edition)\./,'');
 const hostOf=u=>{try{return base(new URL(u).hostname)}catch(e){return''}};
 /* every host the app already knows, from the three lists (addresses are pulled out by pattern: CATW is a block of text, not a table) */
-const have=new Set();{for(const nm of ['CAT','EXT','CATY','CATW']){const a=src.indexOf('\nconst '+nm+'=');if(a<0)continue;const b=src.indexOf('\nconst ',a+10);
+const have=new Set();{for(const nm of ['CAT','CATX','EXT','CATY','CATW']){const a=src.indexOf('\nconst '+nm+'=');if(a<0)continue;const b=src.indexOf('\nconst ',a+10);
  for(const m of src.slice(a,b>a?b:a+900000).matchAll(/https?:\/\/[^\s"'|,\]]+/g)){const h=hostOf(m[0]);if(h){have.add(h);have.add(h.split('.').slice(-2).join('.'))}
   /* a site followed through a search of the news lists (AP: ...q=site%3Aapnews.com...) */const q=(m[0].match(/site(?:%3A|:)([a-z0-9.-]+)/i)||[])[1];if(q)have.add(base(q))}
   /* and by name, for a site followed at an address that is not its own */

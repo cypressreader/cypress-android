@@ -71,6 +71,13 @@
  * with its caption. It still prints inside. Example: {"4":{"ok":true,"people":false,"q":5},"6":{"ok":true,"q":2},
  * "8":{"ok":true,"q":4,"cover":false,"why":"a smiling portrait; the story is about his arrest"}}
  *
+ * WHERE TO CROP (David, 7 Dec 2026: smart cropping). The app cuts every picture to the shape of its page - wide to tall, tall
+ * to wide - and without a word from you it keeps the upper middle, which beheads a speaker standing at the left and loses a
+ * boat at the bottom. For every picture you CLEAR whose subject is NOT in the upper middle, add `"focus": [x, y]`: where the
+ * subject's face (or the thing the story is about) is, in percent from the left edge and from the top. A face at the far left
+ * a third of the way down is [15, 33]. Two people: the point between them. Leave it out when the upper middle is right.
+ * Example: {"4":{"ok":true,"q":4,"focus":[78,40]}}
+ *
  * THE BIAS IS DELIBERATE AND IT IS NOT SYMMETRIC. Wrongly clearing a picture publishes a mugshot or a grieving
  * face. Wrongly refusing one costs a bare page, which this magazine already treats as the correct outcome when
  * in doubt. So the eye does not need to be perfect, it needs to be CAUTIOUS: anything you are unsure about

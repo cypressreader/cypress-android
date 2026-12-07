@@ -178,6 +178,17 @@ jobs:
           cat "$RUNNER_TEMP/extras.txt" >> "$RUNNER_TEMP/desk.txt" 2>/dev/null || true
           { echo "### Finishing choices"; sed 's/^/    /' "$RUNNER_TEMP/extras.txt"; } >> "$GITHUB_STEP_SUMMARY"
 
+      # THE WEEK IN REVIEW (David, 7 Dec 2026; scripts/edition/week.js): which of the last seven days' printed stories a reader should not
+      # have missed. It only chooses from headlines the desk already printed; about 3 cents; it can never fail an edition.
+      - name: The week in review
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DESK_MODEL: ${{ vars.DESK_MODEL }}
+        run: |
+          [ -n "$DESK_MODEL" ] || unset DESK_MODEL
+          node scripts/edition/week.js --write | tee "$RUNNER_TEMP/week.txt" || true
+          { echo "### The week in review"; sed 's/^/    /' "$RUNNER_TEMP/week.txt"; } >> "$GITHUB_STEP_SUMMARY"
+
       # The robot that looks at the magazine. Both must pass; neither is allowed to be skipped.
       # ONE REFUSED PAGE DROPS ITS SECTION, NOT THE WHOLE ISSUE (2 Dec 2026; scripts/edition/rescue.js says why).
       # If the check fails, the sections whose pages it refused are emptied and the issue is checked ONCE more. A

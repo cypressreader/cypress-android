@@ -117,6 +117,8 @@ for (const [no, c] of cands) {
   /* the eye's score and its word on the cover (photos.js, 'THE SCORE AND THE COVER'); cover.js reads both */
   if (Number.isInteger(v.q) && v.q >= 1 && v.q <= 5) photo.q = v.q;
   if (v.cover === false) photo.cover = false;
+  /* where the subject is, in percent from the left and the top (photos.js, 'WHERE TO CROP'): the app crops around it; left out, it keeps the upper middle */
+  if (Array.isArray(v.focus) && v.focus.length === 2 && v.focus.every(n => typeof n === 'number' && n >= 0 && n <= 100)) photo.focus = v.focus.map(Math.round);
   if (c.kind === 'inline') {
     photo.after = +c.after || 0;
     if (!inside.has(c.link)) inside.set(c.link, []);
