@@ -3167,3 +3167,12 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Open a story that was not ready: it loads and reads normally.
 - Turn Battery Saver off, reopen the magazine: the count climbs to "all ready to read".
 - Battery under 20%, unplugged, Battery Saver OFF: the magazine and the Daily prepare all their stories as normal. With the phone's Battery Saver ON they hold back, and the magazine says so.
+
+## Settings pages in cards (branch preview, 7 Dec 2026, 12:31 AM Pacific) - check on a phone
+- Open Settings, then each page: settings sit in soft cards, group names are plain words, no row of page buttons under the title.
+- A switch that is off shows an outlined track (it should not look grayed out); on is solid.
+- A list choice (Order of stories, Refresh automatically...) shows its value on the row; tapping opens the phone's own list. Check the list opens and the new value shows.
+- Tap More options: it opens as its own page titled 'More options'; the phone's Back button and the arrow both return to the page you were on, at the same scroll place.
+- Search settings for something that lives in More options (for example 'limit per site'): it should open that page and flash the row.
+- On the unfolded Fold: More options unfolds in place under the page (no separate page).
+- Large text (Android font size 130%): pill rows wrap instead of running off the card.
