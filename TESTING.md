@@ -3139,3 +3139,8 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] (1.469, after the first World Edition built with the desk's finishing choices) The Daily still shows One Good Thing and The Number as before; nothing missing or doubled. In the World Edition, sections read in a sensible order and the lead of each section is unchanged.
 - [ ] (1.469) A podcast episode whose notes list times (many interview shows do): a "Chapters" list appears under the player; tapping one jumps there.
 - [ ] (1.469) All Stories: a big story you get from two sites shows once, with "1 other site covers this", even when the headlines differ (needs a World Edition built after this version).
+
+## 1.470 (7 Dec 2026)
+- Add a site: type "gpu" - TechSpot should appear (first try may need a second keystroke while the word list loads). Offline: search still works with the old words.
+- World Edition (first issue made after 6 Dec evening): "The week in review" page before "How this edition was picked". Tap a story from an earlier day: it opens in the edition's reader; its end leaf leads on to the next one.
+- World Edition pictures: a subject at the edge of a photo (a speaker at the far left) should no longer be cut off - only if the picture reviewer gave a crop point.
