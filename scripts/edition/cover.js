@@ -42,10 +42,14 @@ const BIG=1600,FRAMED=1000;
 
 const usable=(st,min)=>{const p=st&&st.photo;
  return !!(p&&/^https:\/\//.test(p.url||'')&&String(p.credit||'').trim()&&(+p.w||0)>=min&&(+p.w||0)>=(+p.h||0)
-  &&MARKS.every(k=>(p.clear||[]).includes(k))&&!(p.people!==false&&ACCUSE.test(String(st.h||st.t||''))))};
+  &&MARKS.every(k=>(p.clear||[]).includes(k))&&!(p.people!==false&&ACCUSE.test(String(st.h||st.t||'')))
+  /* THE EYE'S SCORE (photos.js, 'THE SCORE AND THE COVER', 6 Dec 2026): a weak picture (q 1-2) is never the cover, nor one the eye said must not be (`cover:false`:
+     a cheerful picture over a grim headline, a subject the cover crop would cut). No score = 3, so issues cleared before this behave as they did */
+  &&p.cover!==false&&(p.q==null||+p.q>=3))};
+const Q=x=>+((x.st||x).photo||{}).q||3;
 /* widest first, and a proper landscape ahead of a near-square one: the same preference compose.js states */
-const best=l=>l.slice().sort((a,b)=>(b.n-a.n)||((b.st.photo.w*(b.st.photo.w/b.st.photo.h>=1.3?1.15:1))-(a.st.photo.w*(a.st.photo.w/a.st.photo.h>=1.3?1.15:1))));
-const widest=l=>l.slice().sort((a,b)=>(b.st.photo.w*(b.st.photo.w/b.st.photo.h>=1.3?1.15:1))-(a.st.photo.w*(a.st.photo.w/a.st.photo.h>=1.3?1.15:1)));
+const best=l=>l.slice().sort((a,b)=>(b.n-a.n)||(Q(b)-Q(a))||((b.st.photo.w*(b.st.photo.w/b.st.photo.h>=1.3?1.15:1))-(a.st.photo.w*(a.st.photo.w/a.st.photo.h>=1.3?1.15:1))));
+const widest=l=>l.slice().sort((a,b)=>(Q(b)-Q(a))||(b.st.photo.w*(b.st.photo.w/b.st.photo.h>=1.3?1.15:1))-(a.st.photo.w*(a.st.photo.w/a.st.photo.h>=1.3?1.15:1)));
 
 /* A SECTION OPENS ON ITS PICTURE (David, 2026-11-28: "And more pictures in the magazine? The ones there look
    good but they are rare"). They were rare because they were hidden, not because they were missing: issue
@@ -58,7 +62,8 @@ const pictured=st=>{const p=st&&st.photo;return !!(p&&/^https:\/\//.test(p.url||
   &&MARKS.every(k=>(p.clear||[]).includes(k))&&!(p.people!==false&&ACCUSE.test(String(st.h||st.t||''))))||!!(st&&st.art&&st.art.url)};
 function openOnPicture(e){let moved=0;
  for(const s of e.sections||[]){const st=s.stories||[];if(st.length<2||s.name==='Obituary'||pictured(st[0]))continue;
-  const i=st.findIndex(pictured);if(i<1)continue;
+  /* the best-scored picture opens the section; a weak one (q 1-2) stays where it is, small */
+  const strong=x=>pictured(x)&&(!x.photo||x.photo.q==null||+x.photo.q>=3),top=Math.max(0,...st.filter(strong).map(Q)),i=st.findIndex(x=>strong(x)&&Q(x)===top);if(i<1)continue;
   const[x]=st.splice(i,1);st.unshift(x);moved++;
   /* the summary line was written for the story that used to open; it does not travel to another story */
  }
@@ -123,6 +128,8 @@ if(process.argv.includes('--selfcheck')){
  const cases=[
   ['the lead has a cover-size photograph',iss([{t:'Lead',n:12,photo:ph(2400,1350)},{t:'Other',n:10}]),'near-big',[0,0],false],
   ['a story within three of the lead has one',iss([{t:'Lead',n:12},{t:'Close',n:9,photo:ph(1920,1080)}]),'near-big',[0,0],false],
+  ['a weak picture on the lead is passed over for a good one close by',iss([{t:'Lead',n:12,photo:ph(2400,1350,{q:2})},{t:'Close',n:10,photo:ph(1920,1080,{q:4})}]),'near-big',[0,1],false],
+  ['a picture the eye kept off the cover is passed over',iss([{t:'Lead',n:12,photo:ph(2400,1350,{cover:false})},{t:'Close',n:10,photo:ph(1920,1080)}]),'near-big',[0,1],false],
   ['the lead has only a smaller photograph',iss([{t:'Lead',n:12,photo:ph(1200,675)},{t:'Other',n:2,photo:ph(3000,1500)}]),'near-framed',[0,0],true],
   ['nothing near, a strong story has one (issue No. 4)',iss([{t:'Lead',n:12},{t:'Second',n:10},{t:'Hack',n:8,photo:ph(1500,999)},{t:'Kitchen',n:1,photo:ph(2560,1440)}]),'strong',[0,0],true],
   ['nothing strong, a drawing was kept',iss([{t:'Lead',n:12},{t:'Kitchen',n:1,photo:ph(2560,1440)}],true),'drawn',[0,1],undefined],

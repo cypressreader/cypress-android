@@ -61,6 +61,16 @@
  * THE ONE LINE: a sexually explicit picture gets NO MARKS AT ALL and so never prints. It is not a mark to
  * withhold, it is a picture this magazine does not carry.
  *
+ * THE SCORE AND THE COVER (AI-PLAN 2b/2c, David 6 Dec 2026: picture quality scoring, and a cover suitability check).
+ * For every picture you CLEAR, also say how good a picture it is, `"q"`: 5 a picture a magazine would lead with (sharp, well
+ * lit, a clear subject, something happening); 4 good; 3 ordinary but honest; 2 weak (soft, dark, cluttered, a dull room, a
+ * podium); 1 poor. The best-scored picture opens its section and is preferred for the cover; a 1 or a 2 still prints inside
+ * the story but never opens a section and is never the cover. Leave `q` out and the picture counts as a 3.
+ * And if a cleared picture must not be the COVER, add `"cover": false` with a `why`: a cheerful or glamorous picture for a
+ * grim story, a picture whose subject sits at the edge where the cover's crop would cut it, a picture that only makes sense
+ * with its caption. It still prints inside. Example: {"4":{"ok":true,"people":false,"q":5},"6":{"ok":true,"q":2},
+ * "8":{"ok":true,"q":4,"cover":false,"why":"a smiling portrait; the story is about his arrest"}}
+ *
  * THE BIAS IS DELIBERATE AND IT IS NOT SYMMETRIC. Wrongly clearing a picture publishes a mugshot or a grieving
  * face. Wrongly refusing one costs a bare page, which this magazine already treats as the correct outcome when
  * in doubt. So the eye does not need to be perfect, it needs to be CAUTIOUS: anything you are unsure about

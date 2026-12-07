@@ -114,6 +114,9 @@ for (const [no, c] of cands) {
   if (!sts || !sts.length) { skipped++; console.log('  ??  ' + name + ': its story is not in the edition any more'); continue }
   const photo = { url: c.url, credit: String(c.credit).trim(), w: +c.w, h: +c.h, clear: MARKS.slice(), by: BY };
   if (v.people === false) photo.people = false;
+  /* the eye's score and its word on the cover (photos.js, 'THE SCORE AND THE COVER'); cover.js reads both */
+  if (Number.isInteger(v.q) && v.q >= 1 && v.q <= 5) photo.q = v.q;
+  if (v.cover === false) photo.cover = false;
   if (c.kind === 'inline') {
     photo.after = +c.after || 0;
     if (!inside.has(c.link)) inside.set(c.link, []);
