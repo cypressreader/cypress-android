@@ -19,7 +19,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    m.scrollTop=0;await w(500);const off=st.getBoundingClientRect().top>=tb-2;
    return {kind:edKind(),n1,n2,on,btns,off,sec:!!sec,snap:DIFFSNAP&&DIFFSNAP.items.length,pool:DAYPOOL.length,diffNow:(editionDiff(DAYPOOL)||[]).length,old:old.length}});
   ck(W+' evening edition',r.kind==='e',JSON.stringify(r));ck(W+' since-this-morning section has stories',r.n1>=1,JSON.stringify(r));
-  ck(W+' frozen after reading',r.n2===r.n1,JSON.stringify(r));ck(W+' mini tabs appear on scroll',r.on&&r.btns===4,JSON.stringify(r));ck(W+' mini tabs hide at top',r.off);
+  ck(W+' frozen after reading',r.n2===r.n1,JSON.stringify(r));ck(W+' mini tabs appear on scroll',r.on&&r.btns===2/* Today and This week */,JSON.stringify(r));ck(W+' mini tabs hide at top',r.off);
   ck(W+' no page errors',!errs.length,errs[0]);await b.close();
  }
  console.log('today_since',bad?bad+' FAILED':'all passed');process.exit(bad?1:0);

@@ -24,7 +24,7 @@ const { openApp } = require('../scripts/edition/app');
       await p.waitForSelector('.we-sc .we-pg', { timeout: 30000 }); await p.waitForTimeout(2500);
       /* weSettle rebuilds WE.gone in the background; hold it still so the drop below is the only thing moving */
       await p.evaluate(() => { window.__settle = weSettle; weSettle = () => {} });
-      const lead = () => p.evaluate(() => { const c = document.querySelector('.we-cv');
+      const lead = () => p.evaluate(() => { /* on a two-page cover the headline is on the second page */ const c = [...document.querySelectorAll('.we-cv')].find(x => x.querySelector('.we-h'));
         return c ? ((c.querySelector('.we-h') || {}).textContent || '').trim() : '' });
       const L0 = await p.evaluate(() => { const e = weEd(WE.d), c0 = e.cover || {}, L = c0.lead || [0, 0];
         const st = ((e.sections[L[0]] || {}).stories || [])[L[1]]; return st ? st.l : null });

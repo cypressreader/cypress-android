@@ -51,7 +51,7 @@ const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null}
 const WRITE=process.argv.includes('--write');
 const MODEL=process.env.DESK_MODEL||'claude-sonnet-5-5';
 const MEMORY=arg('--memory')||path.resolve(__dirname,'../../.github/edition/memory.json');
-const LIVE=arg('--live')||path.resolve(__dirname,'../../docs/app/world-edition.json');
+const LIVE=arg('--live')||require('./twin').live();/* the deployed copy (twin.js) */
 const DAYS=7;
 const FMT=['news','analysis','interview','explainer','feature','profile','review','obituary','opinion','pictures','live'];
 

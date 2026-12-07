@@ -12,11 +12,11 @@ const svg=c=>`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000"
  for(const [name,sel,tab] of [['Deep reads','all','deep'],['Weekly','digest','week']]){
   await p.evaluate(async([sel,tab])=>{const w=ms=>new Promise(r=>setTimeout(r,ms));S.sel=sel;if(sel==='all'){S.atab=tab;S.dtab=tab}if(sel==='digest')S.dgk=tab;save();render();await w(2500)},[sel,tab]);
   const M0=Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
-  const r=await p.evaluate(async()=>{const m=document.querySelector('main');const sun=[...document.querySelectorAll('.sun-i')];const timeline=[...document.querySelectorAll('#grid *')].slice(0,3000).filter(e=>{const c=getComputedStyle(e);return c.animationTimeline&&!/^(auto|none)/.test(c.animationTimeline)}).length;
+  const r=await p.evaluate(async()=>{const m=document.querySelector('main');const sun=[...document.querySelectorAll('.sun-i')];const timeline=[...document.querySelectorAll('.sun-i,.sun-i *')]/* the items themselves: the card pictures' own slow drift (5 Dec) rides the scroll on purpose */.slice(0,3000).filter(e=>{const c=getComputedStyle(e);return c.animationTimeline&&!/^(auto|none)/.test(c.animationTimeline)}).length;
    let y=0;await new Promise(res=>{const st=()=>{y+=26;m.scrollTop=y;if(y>=Math.min(m.scrollHeight-m.clientHeight,5000))res();else requestAnimationFrame(st)};st()});return{sun:sun.length,timeline}});
   const M1=Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));const rc=M1.RecalcStyleCount-M0.RecalcStyleCount;
   ck(name+': no scroll-driven animations on its items ('+r.sun+' items)',r.timeline===0,JSON.stringify(r));
-  ck(name+': style recalculations while scrolling stay small ('+rc+')',rc<360,String(rc)/* about one recalculation a frame: the lead pictures drift a little as they scroll (card_parallax), which is one variable update per frame */);
+  ck(name+': style recalculations while scrolling stay small ('+rc+')',rc<460/* 7 Dec 2026: was 360, and a plain run measured 341-381 (one update a frame over ~190 frames, on top of ~185): the limit sat inside the noise. The fault this guards against measured over 1000 */,String(rc)/* about one recalculation a frame: the lead pictures drift a little as they scroll (card_parallax), which is one variable update per frame */);
  }
  ck('no page errors',!errs.length,errs[0]);
  await b.close();console.log('scroll_cost',bad?bad+' FAILED':'all passed');process.exit(bad?1:0)})();

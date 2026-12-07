@@ -17,7 +17,7 @@
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const arg=k=>{const i=process.argv.indexOf(k);return i>0?process.argv[i+1]:''};
 const REPORT=arg('--report'),GIVEN=arg('--edition'),ROOT=path.resolve(__dirname,'../..');
-const EDITION=GIVEN||path.join(ROOT,'www','world-edition.json');
+const EDITION=GIVEN||require('./twin').live();/* the deployed copy, the one a review edits (twin.js) */
 let rep,ed;
 try{rep=JSON.parse(fs.readFileSync(REPORT,'utf8'));ed=JSON.parse(fs.readFileSync(EDITION,'utf8'))}
 catch(e){console.log('RESCUE: cannot read the check\'s report or the issue ('+e.message+'). The issue is refused.');process.exit(1)}

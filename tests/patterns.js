@@ -6,7 +6,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
  await mock(p,{n:10});await p.goto('file://'+APP);await p.waitForTimeout(1200);await p.click('text=Get started').catch(()=>{});
  const r=await p.evaluate(async()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());const w=ms=>new Promise(r=>setTimeout(r,ms));const now=Date.now();
   S.feeds.slice(0,4).forEach((f,fi)=>{items[f.id]=Array.from({length:6},(_,i)=>({feedId:f.id,title:'Story '+fi+i+' about unique '+['a','b','c','d','e','f'][i],link:'https://w.test/'+fi+'/'+i,date:now-(i+fi)*36e5,summary:'x',img:i%2?'':'https://x.invalid/missing'+fi+i+'.jpg'}));state[f.id]='ok'});
-  S.sel='all';S.atab='latest';render();await w(2500);for(let i=0;i<20;i++)NRMORE&&NRMORE();await w(500);
+  S.sel='today';/* All Stories draws a photo-less story as a plain card with no drawing (David, 31 Oct); the Daily's rows are where the pattern art lives */render();await w(2500);for(let i=0;i<20;i++)NRMORE&&NRMORE();await w(500);
   const cards=[...document.querySelectorAll('#grid .card')],noimg=cards.filter(c=>c.classList.contains('noimg'));
   const pn=noimg.filter(c=>c.matches('.list-row,.nr-row,.nr-late,.nr-quote'));const pats=pn.map(c=>getComputedStyle(c.querySelector('.ov')).backgroundImage);
   const kinds=new Set(S.feeds.slice(0,4).map(f=>patSvg(f)));

@@ -56,7 +56,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'
  await open();                       /* this open fetches it in the background */
  await p.waitForTimeout(3500);
  ck('the site was asked for a newer edition',asked>0,asked+' request(s)');
- ck('but the issue on screen did not change under the reader',await date()===BUILT.date,await date());
+ ck('and it is drawn in place on the open magazine (a story being read would hold it back until closed)',await date()==='2099-01-02',await date());
  await open();                       /* and the next open uses it */
  ck('the next open uses the newer edition',await date()==='2099-01-02',await date());
  ck('with its own lead story',(await lead())==='A newer edition arrived on its own',await lead());

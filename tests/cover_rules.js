@@ -16,7 +16,7 @@ const MAGENTA=`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000
  for(const [W,H] of SIZES){
   const p=await (await b.newContext({viewport:{width:W,height:H}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await mock(p,{n:10});
   const LIME=MAGENTA.replace('#ff00ff','#40ff40');await p.route('https://img.test/**',r=>r.fulfill({status:200,contentType:'image/svg+xml',body:/\/y\d/.test(r.request().url())?LIME:MAGENTA}));
-  await p.goto('file://'+APP);await p.waitForTimeout(1200);await p.click('text=Get started').catch(()=>{});await p.waitForTimeout(400);
+  await p.goto('file://'+APP);await p.waitForTimeout(1200);await p.click('text=Get started').catch(()=>{});await p.waitForTimeout(2500);/* the first-run tip card arrives on a 1.5 s timer and sat over the cover (it read as 28% of a photo) */await p.evaluate(()=>{document.querySelectorAll('[data-tipx]').forEach(b=>b.click());TIPQ.shown=1});
   await p.evaluate(([TT,SHORT])=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());const now=Date.now();
    S.feeds.slice(0,4).forEach((f,fi)=>{items[f.id]=Array.from({length:16},(_,i)=>({feedId:f.id,title:SHORT.length&&i%4===3?SHORT[fi*2+((i>>2)&1)]:TT[(i+fi)%TT.length],link:'https://w.test/'+fi+'/'+i,date:now-(i*55+fi*9+5)*6e4,summary:'A standfirst long enough to serve as a deck for the story in a couple of lines.',img:i<8?'https://img.test/x'+i+'.svg':'',html:''}));state[f.id]='ok'})},[TITLES,SHORT]);
   for(const st of STYLES){

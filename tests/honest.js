@@ -8,7 +8,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
   const f=S.feeds[0];const mk=(i,age)=>({feedId:f.id,title:'Story '+i+' unique'+i,link:'https://w.test/p'+i,date:now-age*36e5,summary:'x',img:'https://i.test/'+i+'.jpg'});
   items[f.id]=Array.from({length:8},(_,i)=>mk(i,30+i));S.feeds.slice(1).forEach(x=>items[x.id]=[]);state[f.id]='ok';
   DGL=items[f.id].map(a=>a.link);o.quiet=quietDay();
-  items[f.id]=Array.from({length:8},(_,i)=>mk(i,1+i));o.busy=quietDay();
+  await w(5);/* the app's story lookup is kept until the task ends: let it go before swapping the stories */items[f.id]=Array.from({length:8},(_,i)=>mk(i,1+i));o.busy=quietDay();
   /* pick-ups */
   S.read={};S.prog={};S.dw={};S.thm={};S.pug={};S.pu=null;S.st=S.st||{d:{},src:{},tp:{},hr:[],fin:{}};S.st.fin={};
   const L=i=>'https://w.test/p'+i,t=now-36e5;
