@@ -1,6 +1,7 @@
 # CyPress: small built-ahead jobs that use the Claude key (scripts/ai/). Each is run by hand, or by pushing its name into
 # scripts/ai/RUN on a claude/ branch. Each writes a file to the "ai-results" branch and changes nothing in the app.
-#   topics   search words for every site the app offers (one time, about 35 cents)
+#   topics   search words for every site the app offers (one time, about 55 cents)
+#   packs    starter packs by interest from the hand-checked sites (one time, about a dime)
 #   review   a second look at what a branch changed in the app (a few cents) - also runs by itself whenever a claude/ branch
 #            changes www/index.html; read it before saying build: git fetch origin ai-results, review.md
 name: AI jobs
@@ -45,7 +46,7 @@ jobs:
           if [ -z "$JOB" ]; then
             if git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null | grep -qx "scripts/ai/RUN"; then JOB="$(tail -1 scripts/ai/RUN | awk '{print $1}')"; else JOB=review; fi
           fi
-          case "$JOB" in topics|review) ;; *) echo "no job called $JOB"; exit 1;; esac
+          case "$JOB" in topics|packs|review) ;; *) echo "no job called $JOB"; exit 1;; esac
           [ -n "$ANTHROPIC_API_KEY" ] && npm install -g --no-audit --no-fund @anthropic-ai/sdk@1.17.0 >/dev/null 2>&1 || true
           REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git clone -q --depth 1 --branch ai-results "$REPO" ai-out 2>/dev/null || mkdir ai-out
