@@ -3137,3 +3137,5 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] An ordinary news story that really fails to load still says "Partial story" with "Open on site".
 - [ ] A story on The Onion or MacRumors: no "Get The Onion Newsletter" heading, no "By subscribing..." line, no stray "Privacy Policy" link in the text.
 - [ ] (1.469, after the first World Edition built with the desk's finishing choices) The Daily still shows One Good Thing and The Number as before; nothing missing or doubled. In the World Edition, sections read in a sensible order and the lead of each section is unchanged.
+- [ ] (1.469) A podcast episode whose notes list times (many interview shows do): a "Chapters" list appears under the player; tapping one jumps there.
+- [ ] (1.469) All Stories: a big story you get from two sites shows once, with "1 other site covers this", even when the headlines differ (needs a World Edition built after this version).
