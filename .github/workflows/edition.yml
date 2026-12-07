@@ -166,6 +166,18 @@ jobs:
           cat "$RUNNER_TEMP/set.txt" >> "$RUNNER_TEMP/desk.txt" 2>/dev/null || true
           { echo "### Quotations and page shapes"; sed 's/^/    /' "$RUNNER_TEMP/set.txt"; } >> "$GITHUB_STEP_SUMMARY"
 
+      # THE DESK'S THIRD LOOK (AI-PLAN.md 2b/2c; David, 6 Dec 2026): One Good Thing, The Number, filler, reading order inside a section,
+      # where lead headlines may break, a mood per section. Choices, marks and order only (scripts/edition/extras.js); it can never fail an edition.
+      - name: The desk's finishing choices
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DESK_MODEL: ${{ vars.DESK_MODEL }}
+        run: |
+          [ -n "$DESK_MODEL" ] || unset DESK_MODEL
+          node scripts/edition/extras.js --write | tee "$RUNNER_TEMP/extras.txt" || true
+          cat "$RUNNER_TEMP/extras.txt" >> "$RUNNER_TEMP/desk.txt" 2>/dev/null || true
+          { echo "### Finishing choices"; sed 's/^/    /' "$RUNNER_TEMP/extras.txt"; } >> "$GITHUB_STEP_SUMMARY"
+
       # The robot that looks at the magazine. Both must pass; neither is allowed to be skipped.
       # ONE REFUSED PAGE DROPS ITS SECTION, NOT THE WHOLE ISSUE (2 Dec 2026; scripts/edition/rescue.js says why).
       # If the check fails, the sections whose pages it refused are emptied and the issue is checked ONCE more. A

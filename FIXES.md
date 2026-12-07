@@ -410,3 +410,8 @@ retune. Gates can be run on a branch for free with `[apk]` in the commit message
 - (6 Dec 2026, nightly check-up) SMALL PHONE, TALL FIRST PICTURE: on a 360x640 screen a story whose text starts with a subheading + a tall (portrait) picture leaves page 1 empty below the date; the pair does not fit under the headline block and moves whole to page 2. Reproduce: `ONLY=2 PICS=docs/shots/phone-daily-light.jpg node scripts/selfcheck/run.js`, look at 02-story.jpg. `fitPage1` territory; rare (small screen + tall lead picture that is not the hero). Not fixed.
 - (6 Dec 2026) `tests/feed_search.js` 2 FAILs unrelated to layout: 'personal development' does not list James Clear in the first 5; topics name 'Breaking Muscle' and 'Wait But Why', which are not in the list.
 - (6 Dec 2026) FIXED in 1.467: the small-phone tall-first-picture empty page 1 above - `leadFit()` (after `fitPage1` in the layout step) trims the first picture to the room left on page 1 when that leaves 120px or more.
+
+## Self-check, 6 Dec 2026 (checked on screens, not fixed)
+- Fold inner screen, list column: the "All Stories" title wraps to two lines (three icons beside it leave too little room). Cosmetic. "The Daily" fits.
+- Fold at 130% text: the Daily cover's two small headlines end "rebuil…" mid-word (the 3-line clamp in a narrow column); Play Daily drops to its own line inside the pill. Both readable.
+- Small phone "40 left ·" with the time on a second line: NOT reproduced (one line on 360x640).

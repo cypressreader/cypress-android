@@ -9453,12 +9453,16 @@ function pullQuoteHtml(a){
  const q=nrQuoteText(a);if(!q||!q.q)return '';
  const i=cur.indexOf(a);return `<blockquote class="dpq"><p>${q.real?'“':''}${esc(q.q)}${q.real?'”':''}</p><cite>${i<0?esc(fof(a).title):`<a class="cvlead dpq-a" href="${esc(a.link)}" data-i="${i}" aria-label="${esc(fof(a).title)} · Read the story: ${esc(a.title)}"><b class="dpq-t" aria-hidden="true">${esc(a.title)}</b>${esc(fof(a).title)}<span aria-hidden="true"> · Read the story</span></a>`}</cite></blockquote>`;
 }
+/* THE DESK'S OWN PICKS (scripts/edition/extras.js, in the World Edition file as desk3): which printed story is the day's good news, which headline carries the number worth setting large, and which stories are advertising or lists. They apply when this phone holds that story; the keyword picks below stay as the fallback */
+let D3C=null;const desk3=()=>{try{return (WE.d&&WE.d.desk3)||D3C||(D3C=(weKept()||{}).desk3||{})}catch(e){return {}}},d3Is=(x,a)=>!!x&&(x.l===a.link||(!!x.t&&x.t===a.title)),deskFill=a=>(desk3().filler||[]).some(x=>d3Is(x,a));
 function pickGood(pool,skip){
  const lim=Date.now()-48*36e5;
+ for(const x of desk3().good||[]){const a=pool.find(a=>d3Is(x,a)&&a.date>lim&&!S.read[a.link]&&!skip.has(a.link));if(a)return a}
  return pool.filter(a=>a.date>lim&&!S.read[a.link]&&!skip.has(a.link)&&!noCover(a)&&GOODRE.test(a.title)&&!BADRE.test(a.title+' '+(a.summary||'').slice(0,160))).sort((x,y)=>(y.more||[]).length-(x.more||[]).length||y.date-x.date)[0]||null;
 }
 function pickNumber(pool,skip){
  const lim=Date.now()-36*36e5;let best=null,bs=-1;
+ for(const x of desk3().num||[]){const a=pool.find(a=>d3Is(x,a)&&a.date>lim&&!S.read[a.link]&&!skip.has(a.link)&&a.title.includes(x.n));if(a)return{a,n:x.n}}
  for(const a of pool){
   if(a.date<lim||S.read[a.link]||skip.has(a.link)||noCover(a))continue;
   const m=a.title.match(NUMRE);if(!m)continue;
@@ -9756,7 +9760,7 @@ const DEEPMIN=6;
 const minsOf=a=>{if(a.rmin)return a.rmin;const m=S.rt[a.link];if(m)return m;const w=+a.wc||0;return w>=120?Math.max(1,Math.round(w/(S.wpm||230))/* your own measured pace once the app has learned it */):0};/* polish-2026-10 R-13: one reading time: the body's word count once the story is open (a.rmin), else the count saved from an earlier read, else the feed's */
 function renderToday(tab0,pool0,seg0,ttl0){
  const g=$('#grid');const tab=tab0||'latest';g.classList.toggle('paper',tab==='latest');$('#ttl').textContent=ttl0||'The Daily',SEG=seg0||bmSeg('front');if(!seg0)tip('catch','today|front');
- const pool1=pool0||(tab==='latest'?topOf(S.feeds,400,new Set(),null,true):topOf(S.feeds,200,new Set())),edx=tab==='latest'&&!ttl0&&S.edn&&S.edn.k===edKey()&&S.edn.x&&S.edn.x.length?new Set(S.edn.x):null,pool2=edx?pool1.filter(a=>!edx.has(a.link)):pool1,pool=pool2.length?pool2:pool1;/* stories that gave up their place in this issue (b4) stay off the whole Daily page; they are still in All Stories */
+ const pool1=pool0||(tab==='latest'?topOf(S.feeds,400,new Set(),null,true):topOf(S.feeds,200,new Set())),edx=tab==='latest'&&!ttl0&&S.edn&&S.edn.k===edKey()&&S.edn.x&&S.edn.x.length?new Set(S.edn.x):null,pool2a=edx?pool1.filter(a=>!edx.has(a.link)):pool1,pool2=tab==='latest'&&!pool0?pool2a.filter(a=>!deskFill(a)):pool2a,pool=pool2.length?pool2:pool1;/* stories that gave up their place in this issue (b4) stay off the whole Daily page; they are still in All Stories */
  if(!pool.length){
   const busy=S.feeds.some(f=>state[f.id]==='load'||!state[f.id]);
   cur=[];g.innerHTML=SEG+(busy?skel(6):(S.feeds.length?empNoStories():emp('No sites yet','Add a few sites you like and their latest stories show up here.',EA('ad','sp'))));return;
@@ -15724,7 +15728,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.12.06j';const APP_LABEL='1.469';
-const CHANGES=["A comic strip or a photo post now opens as what it is. It used to carry a \"Partial story\" note saying the site couldn't be reached, when the picture and its caption were the whole thing. Podcast episodes no longer get that note either.","Stories come out cleaner: newsletter sign-up headings, the small print under them, stray \"Privacy Policy\" and \"Terms of Use\" links, and \"Related roundup\" lines are removed from the text."];
+const CHANGES=["A comic strip or a photo post now opens as what it is. It used to carry a \"Partial story\" note saying the site couldn't be reached, when the picture and its caption were the whole thing. Podcast episodes no longer get that note either.","Stories come out cleaner: newsletter sign-up headings, the small print under them, stray \"Privacy Policy\" and \"Terms of Use\" links, and \"Related roundup\" lines are removed from the text.","The Daily's \"One Good Thing\" and \"The Number\" can now be chosen by the World Edition's editing desk when you follow the site that ran the story; advertising, deals and \"10 best\" lists it spots stay out of the Daily (they are still in All Stories)."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */

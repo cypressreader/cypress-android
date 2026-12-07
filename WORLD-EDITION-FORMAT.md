@@ -90,6 +90,7 @@ Section: `{ "name": "Home", "stories": [Story] }`. The first story is the sectio
 | `fmt` | string | Optional, from the desk. The kind of piece: `news analysis interview explainer feature profile review obituary opinion pictures live`. Not shown yet. |
 | `tags` | string[] | Optional, from the desk. Up to three topic tags of one to three words. Not shown yet. |
 | `sofar` | string[] | Optional, from the desk. Up to three lines of what earlier issues printed about a running story, written only from those issues' headlines. `sofarFrom` lists the issue dates used. Not shown yet. |
+| `br` | string | Optional, on a section's lead. **Marked by the desk, not written** (`scripts/edition/extras.js`): the headline again with ` | ` where a line may end. With the marks taken out it is `t`, character for character. Not used by the phone yet. |
 | `kind` | string | `article`, `clip` (a broadcast segment), `meter` (needs a subscription), `short` (cut short), `lang` (another language). Everything opens in the reader. Only `article` will ever be read aloud by play mode. The app does not use this field yet. |
 
 ## Not in the file
@@ -121,3 +122,7 @@ weekday.
 The edition is paged, not scrolled: cover, contents, one opener page per section, a second
 page for a section's other stories, then the method page. One page shows at a time on a
 phone; two side by side from 600 px of width. The order of pages follows the file.
+
+## The desk's finishing choices (`scripts/edition/extras.js`, 6 Dec 2026)
+
+Top level `desk3`: `{ good:[{l,t}], num:[{l,t,n}], filler:[{l,t}] }` - the printed stories the desk chose as the day's good news (best first), the headlines carrying a figure worth setting large (`n` is copied from the headline), and stories that are advertising, deals or lists. The phone's Daily uses them when it holds that story (same address or same headline) and keeps its keyword picks as the fallback; filler stays in All Stories. A section may carry `mood`: `calm`, `urgent`, `celebratory`, `somber` or `plain` (not used by the phone yet). The stories after a section's lead may have been put in the desk's reading order; the lead never moves.
