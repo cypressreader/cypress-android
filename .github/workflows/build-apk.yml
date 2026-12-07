@@ -130,7 +130,7 @@ jobs:
         if: ${{ matrix.row == 'guards' }}
         run: |
           bad=0
-          for t in we_also we_square we_back fold_story we_fold_nav we_dropped we_story_kick we_open_fail we_story_away we_contrast we_last_route we_back_levels we_cover_legible cover_redraw tr_redraw keep_redraw; do
+          for t in we_also we_square we_back fold_story we_fold_nav we_dropped we_story_kick we_open_fail we_story_away we_contrast we_last_route we_back_levels we_cover_legible cover_redraw tr_redraw keep_redraw turn_copy_loose; do
             node tests/$t.js > "$RUNNER_TEMP/$t.log" 2>&1 || true
             n=$(grep -c '^FAIL' "$RUNNER_TEMP/$t.log" || true)
             echo "$t: $n failing"; [ "$n" = 0 ] || { bad=1; grep '^FAIL' "$RUNNER_TEMP/$t.log"; }

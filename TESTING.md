@@ -3193,3 +3193,9 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 ## Pictures fetched forty ahead (7 Dec 2026, preview 94cf37c) - needs the Fold
 - [ ] All Stories and one section, fast swipes deep into a long list: pictures are already there, no empty boxes arriving mid-swipe.
 - [ ] Same with the phone's Data Saver on: nothing extra is fetched (pictures arrive as before).
+
+## 7 Dec 2026 - on the preview (branch claude/handoff-continuation-hbuvxo), not built
+- Fold, two-page reader, the Vox story 'Should you avoid investing in AI' (or any story): turn pages forward and back - the page should land already in its final arrangement, no jump a moment later, no 'See More:' at the foot of a column.
+- Daily, scroll down: the round back-to-top button leaves with the bottom tabs and comes back with them on the first scroll up.
+- Coast theme: cover headline's two lines no longer touch; Search with a text-only first result shows a white big letter on the teal box.
+- Settings > Look on the Fold at larger text: the small cover in the preview shows its headline whole.
