@@ -33,6 +33,9 @@ const have=new Set();{for(const nm of ['CAT','EXT','CATY','CATW']){const a=src.i
   /* a site followed through a search of the news lists (AP: ...q=site%3Aapnews.com...) */const q=(m[0].match(/site(?:%3A|:)([a-z0-9.-]+)/i)||[])[1];if(q)have.add(base(q))}
   /* and by name, for a site followed at an address that is not its own */
   for(const m of src.slice(a,b>a?b:a+900000).matchAll(/["\n]([^"|\n]{2,40})(?:",\s*"|\|)https?:/g))have.add('name:'+m[1].toLowerCase())}}
+/* is a site of this name already offered? 'BBC' is 'BBC News', 'WSJ' is 'The Wall Street Journal' */
+const NAMES=[...have].filter(k=>k.startsWith('name:')).map(k=>k.slice(5).replace(/^the /,'')),AKA={wsj:'wall street journal',ft:'financial times',nyt:'new york times'};
+const named=n=>{let c=String(n).toLowerCase().replace(/^the /,'').replace(/\.com$/,'');c=AKA[c]||c;return NAMES.some(h=>h===c||h.startsWith(c+' ')||c.startsWith(h+' '))};
 /* never proposed: sites that only pass other people's stories on, shops, video and social hosts, and places that are not publications */
 const NEVER=/(^|\.)(google|youtube|youtu|facebook|x|twitter|instagram|tiktok|reddit|linkedin|msn|yahoo|aol|apple|amazon|microsoft|wikipedia|substack|medium|prnewswire|businesswire|globenewswire|newswire|einpresswire|accesswire|marketscreener|investing|benzinga|seekingalpha|fool|tipranks|stocktwits)\.(com|org|net|be|co|ca)$|\.gov$|\.edu$|\.mil$/;
 const get=async(u,ms)=>{const r=await fetch(u,{headers:{'user-agent':UA,accept:'text/html,application/rss+xml,application/atom+xml,application/xml;q=0.9,*/*;q=0.8'},signal:AbortSignal.timeout(ms||20000)});if(!r.ok)throw new Error('HTTP '+r.status);return{text:(await r.text()).slice(0,600000),url:r.url}};
@@ -58,7 +61,7 @@ async function findList(site){const tries=[];
  if(!seen.size){console.log('scout: no list could be read; nothing to say.');return}
  /* 2. drop what we have, and what is never a candidate; add this week's count to the running count */
  let tally={sites:{},runs:0};if(TALLY)try{tally=JSON.parse(fs.readFileSync(TALLY,'utf8'))}catch(e){}
- const fresh=[...seen.values()].filter(x=>!have.has(x.host)&&!have.has(x.host.split('.').slice(-2).join('.'))&&!NEVER.test(x.host)&&!have.has('name:'+x.name.toLowerCase())&&!have.has('name:'+x.name.toLowerCase().replace(/^the /,'')));
+ const fresh=[...seen.values()].filter(x=>!have.has(x.host)&&!have.has(x.host.split('.').slice(-2).join('.'))&&!NEVER.test(x.host)&&!named(x.name));
  tally.runs=(tally.runs||0)+1;
  for(const x of fresh){const t=tally.sites[x.host]=tally.sites[x.host]||{name:x.name,site:x.site,n:0,weeks:0,topics:{}};t.n+=x.n;t.weeks++;for(const k in x.topics)t.topics[k]=(t.topics[k]||0)+x.topics[k]}
  const ranked=Object.entries(tally.sites).map(([host,t])=>({host,...t})).filter(t=>!t.no).sort((a,b)=>b.weeks-a.weeks||b.n-a.n).slice(0,TOP);
