@@ -9,7 +9,9 @@ const r=await p.evaluate(async()=>{document.querySelectorAll('dialog[open]').for
  const opts=[...document.querySelectorAll('#rlay option')].map(o=>o.value);
  for(const sc of ['paged','vertical'])for(const rl of opts){S.scroll=sc;S.rl=rl;const a={feedId:f.id,title:'Hero margin '+rl,link:'https://w.test/hm'+sc+rl,date:Date.now(),summary:'x',img:'https://img.test/hero.jpg',html:para(10)+para(10)};items[f.id]=[a];S.sel='all';render();await w(200);openReader(a);await w(1400);
   const im=document.querySelector('#rd img.hero');if(!im){out.push({sc,rl,none:true});document.querySelector('#cl')&&document.querySelector('#cl').click();await w(200);continue}
-  const R=im.getBoundingClientRect();let nx=null,gap=null;
+  const R0=im.getBoundingClientRect();let nx=null,gap=null;
+  /* a whole-screen cover in the scrolling reader has the story slide over its last 20px as a sheet with rounded corners: the picture ENDS, for the eye, where that sheet begins (7 Dec 2026: this measured to the hidden edge and called a 20px gap 0) */
+  const sh=im.closest('.hsf')&&im.closest('.hsf').nextElementSibling,st=sh&&sh.getBoundingClientRect().top,R={left:R0.left,right:R0.right,height:R0.height,bottom:st!=null&&st<R0.bottom&&st>R0.top?st:R0.bottom};
   /* the first visible element drawn below the picture's bottom edge (overlapping horizontally) */
   const cands=[...document.querySelectorAll('#rd .cols *')].filter(e=>!e.closest('.tl,.tl-leaf')&&e!==im&&!e.contains(im)&&!im.contains(e)&&e.children.length===0&&(e.textContent||'').trim()&&e.getClientRects().length);
   let best=1e9;for(const e of cands){for(const q of e.getClientRects()){if(q.top>=R.bottom-1&&q.left<R.right&&q.right>R.left){const d=q.top-R.bottom;if(d<best){best=d;nx=e.className||e.tagName}}}}

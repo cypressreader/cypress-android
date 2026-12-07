@@ -19,7 +19,7 @@ for(const [vp,w,h,touch] of VPS){
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await mock(p,{n:8});
  const face=await p.evaluate(()=>{const mk=(fn)=>{const c=document.createElement('canvas');c.width=200;c.height=200;const x=c.getContext('2d');x.fillStyle='#3a5a8c';x.fillRect(0,0,200,200);fn(x);return c.toDataURL('image/png').split(',')[1]};return{bottom:mk(x=>{x.fillStyle='rgb(224,172,105)';x.fillRect(40,110,120,90)}),top:mk(x=>{x.fillStyle='rgb(224,172,105)';x.fillRect(40,0,120,80)})}});
- await p.route('https://img.test/**',r=>{const u=r.request().url();const k=/face-top/.test(u)?'top':/face/.test(u)?'bottom':null;if(!k)return r.fulfill({status:200,contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==','base64')});
+ await p.route('https://img.test/**',r=>{const u=r.request().url();const k=/face-top/.test(u)?'top':/face/.test(u)?'bottom':null;/* 7 Dec 2026: the card-tap step needs a card WITH a picture, and the app drops a 1px picture (the card becomes a text-only one), so that step gets a real photograph */if(/z\.jpg/.test(u))return r.fulfill({status:200,contentType:'image/jpeg',body:require('fs').readFileSync(require('path').resolve(__dirname,'../docs/shots/laptop.jpg'))});if(!k)return r.fulfill({status:200,contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==','base64')});
   r.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:Buffer.from(face[k],'base64')})});
  await p.addInitScript(s=>{try{if(!localStorage.getItem('folio'))localStorage.setItem('folio',JSON.stringify(s))}catch(e){}},seed(['Alpha','Beta','Gamma']));
  await p.goto(('file://'+APP));await p.waitForTimeout(1800);
@@ -27,7 +27,7 @@ for(const [vp,w,h,touch] of VPS){
  // --- editions + templates
  await E(()=>{S.sel='today';render()});
  ck(vp,'edition helper',await E(()=>/(Morning|Afternoon|Evening|Late-Night) Edition/.test(edition())));
- ck(vp,'today has tabs, cards and quick links',await E(()=>document.querySelectorAll('.bmseg [data-bm]').length===4&&document.querySelectorAll('#grid .card').length>=1&&!!document.querySelector('.dgp .qp-bar [data-play]')&&!document.querySelector('.dlinks')));
+ ck(vp,'today has tabs, cards and quick links',await E(()=>document.querySelectorAll('.bmseg [data-bm]').length===2/* Today and This week (it was four tabs before the Daily was simplified) */&&document.querySelectorAll('#grid .card').length>=1&&!!document.querySelector('.dgp .qp-bar [data-play]')&&!document.querySelector('.dlinks')));
  ck(vp,'dateline shows edition',await E(()=>/Edition/.test(document.querySelector('#grid').textContent)));
  // --- cover face-aware flip + tint
  await E(()=>{for(const f of S.feeds)for(const a of items[f.id])a.img='';items[S.feeds[0].id][0].img='https://img.test/face.png';S.read={};S.sel='today';S.cover=true;render()});

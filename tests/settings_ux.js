@@ -15,11 +15,12 @@ const P=k=>'<p>'+('Paragraph '+k+' of the story with enough ordinary words to ma
   await openAa();await p.waitForTimeout(300);
   let pop=await q('#aapop');ck(t+'tapping Aa opens the popover (a dialog, on screen)',pop&&!pop.hidden&&pop.w>200&&pop.role==='dialog',JSON.stringify(pop));
   
-  const fs0=await p.evaluate(()=>S.fs);await p.click('#aapop [data-fs="1"]');await p.waitForTimeout(400);
-  const r1=await p.evaluate(()=>({fs:S.fs,ro:document.getElementById('aafsv').textContent,css:document.getElementById('rd').style.getPropertyValue('--fs'),open:document.getElementById('rd').classList.contains('on'),pop:!document.getElementById('aapop').hidden}));
+  /* a wide screen keeps its own text size (S.wfs), apart from the phone's (S.fs): `sfs()` is the size of the screen being looked at (7 Dec 2026: this read S.fs and failed at 1100px, where the app was right) */
+  const fs0=await p.evaluate(()=>sfs());await p.click('#aapop [data-fs="1"]');await p.waitForTimeout(400);
+  const r1=await p.evaluate(()=>({fs:sfs(),ro:document.getElementById('aafsv').textContent,css:document.getElementById('rd').style.getPropertyValue('--fs'),open:document.getElementById('rd').classList.contains('on'),pop:!document.getElementById('aapop').hidden}));
   ck(t+'A+ makes the text bigger, shows the size, reflows the story and keeps the reader and popover open',r1.fs===fs0+1&&new RegExp('\\b'+(fs0+1)+'\\b').test(r1.ro)/* the readout names the size too: 'Medium · 19' */&&parseFloat(r1.css)>=fs0+1&&r1.open&&r1.pop,JSON.stringify(r1));
   await p.click('#aapop [data-fs="-1"]');await p.click('#aapop [data-fs="-1"]');await p.waitForTimeout(300);
-  ck(t+'A− makes it smaller',(await p.evaluate(()=>S.fs))===fs0-1);
+  ck(t+'A− makes it smaller',(await p.evaluate(()=>sfs()))===fs0-1);
   await p.click('#aapop [data-lh="1.9"]');await p.waitForTimeout(300);
   const lh=await p.evaluate(()=>({lh:S.lh,css:document.getElementById('rd').style.getPropertyValue('--lh'),on:document.querySelector('#aapop [data-lh="1.9"]').getAttribute('aria-pressed')}));
   ck(t+'Roomy sets the line spacing live and marks itself pressed',lh.lh===1.9&&lh.on==='true'&&parseFloat(lh.css)>=1.5,JSON.stringify(lh));
