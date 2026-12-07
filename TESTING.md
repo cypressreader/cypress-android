@@ -3189,3 +3189,7 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - David's two recordings of 1.471 (Daily and All Stories, night Cypress): many 25-50 ms freezes during fast swipes, with empty picture boxes on cards coming in.
 - Change: the first forty card pictures are fetched with the page. Try: open the app on Wi-Fi, wait about five seconds on the cover, then swipe fast down the Daily and back. Fewer hitches and no empty picture boxes in the first screens?
 - All Stories past the first forty cards is unchanged; say if the stutter is mostly there.
+
+## Pictures fetched forty ahead (7 Dec 2026, preview 94cf37c) - needs the Fold
+- [ ] All Stories and one section, fast swipes deep into a long list: pictures are already there, no empty boxes arriving mid-swipe.
+- [ ] Same with the phone's Data Saver on: nothing extra is fetched (pictures arrive as before).
