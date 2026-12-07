@@ -3152,3 +3152,12 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Add a site > "Teach CyPress...": first tap shows the three steps (Start / Not now); later taps go straight to the address box with "How this works" folded under it.
 - Add a site with an address that has no stories: the message now mentions Teach CyPress.
 - Info boxes with only one answer (for example "Found the page, but no stories") no longer show a Cancel button beside OK.
+
+## 1.470 smoothness sweep (6 Dec 2026, night) - Fold and phone
+- Scroll The Daily down and back up after the first pause: do cards still catch as they come back? (lab, slowed Fold: 29-31 slow frames in 150 -> 3-5)
+- The very first swipe in the first 2-3 seconds after opening: expected about as before; say if it is worse.
+- Fling to the bottom of the Daily and of All Stories fast: any card with an empty picture? (pictures now load as you approach, they used to all load at launch)
+- Daily cover: its top line should still fade as it scrolls away (now done by the browser itself on the phone).
+- Open a story from a card with a picture: the picture should glide into place without freezing; say if it looks stretched or jumps at the end.
+- Opening screen: clears after about half a second when ready (was at least one second).
+- With Reduce motion on: a tap on a story shows the reader at once.
