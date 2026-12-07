@@ -3144,3 +3144,5 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Add a site: type "gpu" - TechSpot should appear (first try may need a second keystroke while the word list loads). Offline: search still works with the old words.
 - World Edition (first issue made after 6 Dec evening): "The week in review" page before "How this edition was picked". Tap a story from an earlier day: it opens in the edition's reader; its end leaf leads on to the next one.
 - World Edition pictures: a subject at the edge of a photo (a speaker at the far left) should no longer be cut off - only if the picture reviewer gave a crop point.
+- 1.470 World Edition contents page: "Listen to the briefing" (only when the issue carries one). Says "Welcome to CyPress Reader", then each top story and its outlet, then a sign-off. Tap again: stops at once. Needs a real phone for the voice.
+- 1.470 Add a site > Starter packs: 43 packs now; add one of the new ones (e.g. Space) and confirm every site in it loads.

@@ -132,3 +132,7 @@ A `photo` may carry `q` (1 to 5, the reviewer's score of how good a picture it i
 A story may carry `also`: up to eight other outlets' headlines for the same story (from the counting and the desk's joins). Not printed; the phone uses it to group a reader's own copies of that story.
 
 Top level `week` (scripts/edition/week.js, 7 Dec 2026): `{ from, to, stories:[{d,t,o,l,th}] }` - up to ten stories the desk printed in the last seven days that a reader should not have missed, most important first: date, headline and outlet exactly as printed, the story's address, and `th` (a number shared by entries that are the same running story; absent for a story on its own). Chosen, never written. The app may draw it as a "week in review" page; an issue without it draws nothing.
+
+Top level `brief` (scripts/edition/brief.js): `[{l, o, say}]` - four to seven lead stories as a newsreader would say them, each one or two sentences; every figure and name in `say` is in that story's printed headline or summary. The app speaks a welcome, each `say` followed by "From <o>", and a sign-off.
+
+Story `tools` (scripts/edition/tools.js): `{ nums:[{n, what}], terms:[{w, means}] }` - up to three figures and three terms that appear in the story's printed text, each with a short plain explanation. NOT DRAWN by the app yet (a block at the story's end did not fit the fixed pages, 7 Dec 2026).
