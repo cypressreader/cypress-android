@@ -415,3 +415,13 @@ retune. Gates can be run on a branch for free with `[apk]` in the commit message
 - Fold inner screen, list column: the "All Stories" title wraps to two lines (three icons beside it leave too little room). Cosmetic. "The Daily" fits.
 - Fold at 130% text: the Daily cover's two small headlines end "rebuil…" mid-word (the 3-line clamp in a narrow column); Play Daily drops to its own line inside the pill. Both readable.
 - Small phone "40 left ·" with the time on a second line: NOT reproduced (one line on 360x640).
+
+## Queued for the build after 1.473 (David, 7 Dec 2026: 'Que for next build') - from the 7 Dec screen check-up
+- [ ] Daily cover, small phone, text at 115%: the "40 left · 1 hr 37 min" line in the player bar wraps to two lines with the dot dangling at the end of the first. (Sepia Rosewood; photo `nights/2026-12-07/01-daily.jpg` on `self-check`)
+- [ ] Search results: on a card with no picture, the big faint initial letter runs behind the end of the headline. (`04-search.jpg`, `06-search.jpg`)
+- [ ] Search on the unfolded Fold: the search box is squeezed between the header icons; its underline stops short of the magnifier. (`02-search.jpg`, `05-search.jpg`)
+- [ ] Daily cover: the Play Daily button sits over the bottom edge of its panel on the Fold (`02-daily.jpg`) and tight against the gold frame on a small phone with one site (`07-daily.jpg`).
+- [ ] Daily, lower down: the time / read-length / "+13 more sites" line on list cards does not line up with the headline above it. (`03-daily-lower.jpg`)
+- [ ] High Contrast, Fold: the small icon beside the DEVELOPING label sits in a pale box that looks mismatched. (`05-all.jpg`)
+- [ ] Remove the two leftover CSS rules for the retired Coast theme.
+- Not bugs, do not chase: the check's stand-in pictures are screenshots (reported as "badly cropped"), and a headline passing under the docked tabs mid-scroll.

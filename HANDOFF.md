@@ -49,6 +49,7 @@ David: 'Package it, fix remaining failures even if they were there before' and '
 - **Side branch `claude/fix-checkup-20261207`**: David said 'Include it' (7 Dec). Both its changes are now on this branch
   (`.spcv .cvi .cover` joined to the `#sprev` rule; Daily cover headline `line-height:max(.9em,23px)`). The side branch has
   nothing left that 1.473 lacks.
+- **Queued for the build after 1.473** (David: 'Que for next build'): six screen check-up items + the Coast leftovers, at the end of `FIXES.md`.
 - Two leftover rules for the retired Coast theme are still in the CSS (harmless, legacy readers only).
 
 - **7 Dec 2026, 10:21 AM Pacific - new session on branch `claude/handoff-continuation-hbuvxo` (= ot8xi0 + two commits). ON THE BRANCH, PREVIEW PUBLISHED, NOT built, no version bump or whats-new yet. main is still 1.472.**
