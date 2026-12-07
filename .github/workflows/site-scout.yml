@@ -1,0 +1,55 @@
+# CyPress: the scout. Which good sites are not in the app's lists yet? (AI-PLAN "later" list; David, 6 Dec 2026)
+# Once a week: counts which sites the day's news lists name most, drops the ones the app already offers, checks the app
+# could follow and read each newcomer, and writes a page of proposals to the "site-scout" branch:
+#   https://github.com/cypressreader/cypress-android/tree/site-scout
+# A plain script: no model, no cost. IT ADDS NOTHING TO THE APP. A site goes in only when David says so, with the next build.
+# Start one by hand, or by pushing a change to scripts/rules/scout.js on a claude/ branch.
+name: Site scout
+
+on:
+  schedule:
+    - cron: "17 12 * * 1" # Mondays, 4:17 AM Pacific in winter, 5:17 AM in summer
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "scripts/rules/scout.js"
+      - ".github/workflows/site-scout.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-scout
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          for i in 1 2; do
+            npm install -g --no-audit --no-fund playwright@1.63.0 && npx -y playwright@1.63.0 install --with-deps chromium && break
+            [ "$i" = 2 ] && exit 1; sleep 20
+          done
+      - name: Scout, and publish the page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # the running count from earlier weeks, if the branch exists yet
+          git clone -q --depth 1 --branch site-scout "$REPO" scout-page 2>/dev/null || mkdir scout-page
+          node scripts/rules/scout.js --top 30 --tally scout-page/tally.json --md scout-page/README.md --json scout-page/report.json | tee scout.txt
+          [ -f scout-page/README.md ] || { echo "the scout wrote no page"; exit 0; }
+          cd scout-page
+          [ -d .git ] || git init -q -b site-scout .
+          git add -A
+          git -c user.name=site-scout -c user.email=site-scout@users.noreply.github.com commit -qm "Scout of ${GITHUB_SHA} (${GITHUB_REF_NAME})" || exit 0
+          git push -q "$REPO" HEAD:site-scout
+          { echo "The page: https://github.com/${GITHUB_REPOSITORY}/tree/site-scout"; sed -n '1,40p' README.md; } >> "$GITHUB_STEP_SUMMARY"
