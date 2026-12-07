@@ -23,7 +23,11 @@ const APP=fs.readFileSync(ROOT+'/index.html','utf8');
 const VER=(APP.match(/const APP_VERSION='([^']+)'/)||[])[1]||'',LABEL=(APP.match(/APP_LABEL='([^']+)'/)||[])[1]||'';
 /* only the themes a reader can still pick: a retired name quietly becomes another theme */
 const GONE=new Set([...APP.matchAll(/RETIRED=\{([^}]*)\}/g)].flatMap(m=>[...m[1].matchAll(/(\w+):/g)].map(x=>x[1])));
-const THEMES=eval((APP.match(/THEME_NAMES=(\[\[.*?\]\]);/)||[])[1]||'[]').filter(t=>t[0]&&!GONE.has(t[0]));
+/* ...and of those, only the ones the PICKER still offers (THEME_KEEP: Cypress, Newsprint, Sepia Rosewood, Black & White) plus High Contrast, the switch under
+   Black & White. Slate, Coast, Aurora and Velvet are kept for readers already on them but nobody can choose them any more: until 7 Dec 2026 half of each
+   night's situations were photographed in those four, and their findings (a Coast headline, a Coast letter) were chased as if readers saw them. */
+const KEEP=eval((APP.match(/THEME_KEEP=(\[[^\]]*\]);/)||[])[1]||'[]');
+const THEMES=eval((APP.match(/THEME_NAMES=(\[\[.*?\]\]);/)||[])[1]||'[]').filter(t=>t[0]&&!GONE.has(t[0])&&(!KEEP.length||KEEP.includes(t[0])||t[0]==='contrast'));
 const DAY=process.env.DAY!==undefined?+process.env.DAY:Math.floor(Date.now()/864e5);
 
 /* ---- tonight's situations: every night has Smoother scrolling on four times and off four times ---- */
