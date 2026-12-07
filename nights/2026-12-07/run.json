@@ -1,47 +1,47 @@
 {
- "at": "2026-12-07T16:05:26.947Z",
+ "at": "2026-12-07T18:46:14.090Z",
  "app": "1.472",
  "web": "2026.12.07b",
  "day": 20794,
  "situations": [
   {
    "n": 1,
-   "says": "a small phone, text at 115%, day, Coast theme, Smoother scrolling on",
+   "says": "a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 2,
-   "says": "the unfolded Fold, normal text, day, Newsprint theme, Smoother scrolling off",
+   "says": "the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling off",
    "errors": []
   },
   {
    "n": 3,
-   "says": "a phone, normal text, night, Aurora theme, Smoother scrolling on",
+   "says": "a phone, normal text, night, Newsprint theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 4,
-   "says": "a small phone, text at 130%, night, Velvet theme, Smoother scrolling off",
+   "says": "a small phone, text at 130%, night, Black & White theme, Smoother scrolling off",
    "errors": []
   },
   {
    "n": 5,
-   "says": "the unfolded Fold, text at 115%, day, Slate theme, Smoother scrolling on",
+   "says": "the unfolded Fold, text at 115%, day, High Contrast theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 6,
-   "says": "a phone, normal text, day, Black & White theme, Smoother scrolling off, then the connection is lost",
+   "says": "a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost",
    "errors": []
   },
   {
    "n": 7,
-   "says": "a small phone, normal text, night, High Contrast theme, Smoother scrolling on, only one site",
+   "says": "a small phone, normal text, night, Cypress theme, Smoother scrolling on, only one site",
    "errors": []
   },
   {
    "n": 8,
-   "says": "the unfolded Fold, text at 130%, night, Sepia Rosewood theme, Smoother scrolling off, no sites yet",
+   "says": "the unfolded Fold, text at 130%, night, Newsprint theme, Smoother scrolling off, no sites yet",
    "errors": []
   }
  ],
@@ -53,8 +53,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "ugly",
-     "what": "The two lines of the cover headline sit so close together that the descenders of the top line touch the tops of the letters in the line below, so the headline looks cramped."
+     "how_bad": "small",
+     "what": "In the grey player strip at the bottom of the cover, the text \"40 left ·\" is followed by a stray dot and breaks onto a second line (\"1 hr 37 min\"), which looks awkward and cramped beside the Play Daily button."
     }
    ]
   },
@@ -84,12 +84,7 @@
    "situation": 1,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "On the dark first result card, the big letter H behind the title is drawn in a muddy brownish-gray that looks out of place against the teal card, and it pokes past the top edge of the card."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-comic.jpg",
@@ -117,7 +112,12 @@
    "situation": 2,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The 'Play Daily' button sits right on the bottom edge of the listening card, so it overlaps the card's rounded border and gold frame at the lower right."
+    }
+   ]
   },
   {
    "file": "02-daily-lower.jpg",
@@ -127,7 +127,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "In the left column, the small story card under 'Schools to close early on Friday' has its footer line (1 hr, 2-min read, +13 more sites) pushed to the right, while the card above has it at the left edge. The footers don't line up."
+     "what": "In the story rows, the small line with time, read length and '+13 more sites' is right-aligned and crowded against the download button, so it does not line up with the left-aligned text above it."
     }
    ]
   },
@@ -136,7 +136,12 @@
    "situation": 2,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "The cover-story picture in the left column is cropped and shows only part of the screenshot. Its left and right edges are cut off, so it looks misframed."
+    }
+   ]
   },
   {
    "file": "02-story.jpg",
@@ -146,7 +151,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The story picture on the right page is covered with a visible grid or dither pattern that makes it look rough. The picture is also shown at a different shape than its source."
+     "what": "The 'All Stories' title in the left header wraps onto two lines and sits tight against the icons, unlike the one-line titles on other screens."
     }
    ]
   },
@@ -193,11 +198,11 @@
    "seen": [
     {
      "how_bad": "ugly",
-     "what": "In the fourth card (the long transport headline), the round back-to-top button sits on top of the end of the footer line, so the \"+13 more sites\" text is cut off at \"site\" and the download icon is hidden."
+     "what": "The meta line under each story (time, read length, '+13 more sites', download button) is pushed to the right and does not line up with the left edge of the headline and summary above it."
     },
     {
      "how_bad": "small",
-     "what": "The first two cards (Ledger and Signal) have no visible card outline or background, while the cards below them do, so the list looks inconsistent. The top card's footer line also starts at the far left edge, out of line with the other cards' footers."
+     "what": "The top of the story list slides under the Today/This week tabs, so a headline line is cut through by the gold tab underline and is hard to read."
     }
    ]
   },
@@ -220,12 +225,7 @@
    "situation": 3,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the second result card, the footer divider line runs through the bottom of the large faint \"H\" and sits tight against the headline. The card is cramped compared with the first one."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "03-comic.jpg",
@@ -270,7 +270,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The cover story picture is a screenshot that looks cropped at the top and its edges are cut off, but this is mostly content. The story headline 'Coffee' sits right under the bottom bar, which is by design."
+     "what": "The small dark square beside \"DEVELOPING\" is a nearly invisible, blocky marker that looks like a missing icon, and it sits tight against the label."
     }
    ]
   },
@@ -288,8 +288,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "ugly",
-     "what": "In the second result card, the headline runs over the large faint letter 'H', and the word 'the' and the '(Harbor)' ending sit on top of it, which makes them slightly harder to read."
+     "how_bad": "small",
+     "what": "The second result card's headline runs into the big faint \"H\" letter behind it, so the word \"plan\" and the end of the title sit on top of the letter's outline and look slightly cluttered."
     }
    ]
   },
@@ -319,19 +319,19 @@
    "situation": 5,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The two-column \"After dinner / Late word\" items on the cover are uneven. The left headline wraps to three lines and the right to two, so the source names sit at different heights."
+    }
+   ]
   },
   {
    "file": "05-daily-lower.jpg",
    "situation": 5,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "In the left column, the \"Markets steady as talks continue int…\" headline is set in a much bigger, heavier type than the other cards, and it breaks into one or two words per line. It looks out of scale next to the neighbouring text."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "05-all.jpg",
@@ -340,8 +340,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "ugly",
-     "what": "The cover story picture in the left list is cropped hard. The left edge of the screenshot is cut off, so the sidebar text reads as stray fragments such as \"24\" and \"5 min\"."
+     "how_bad": "small",
+     "what": "The date label \"MONDAY, DECEMBER 7\" wraps onto two lines and crowds the \"59 stories · 59 unread\" text beside it, so the header row looks cramped."
     }
    ]
   },
@@ -350,7 +350,12 @@
    "situation": 5,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The \"HARBOR · DEVELOPING\" label has a stray dot with a gap before it, so it looks misaligned. In the Last hour card, the metadata line with the \"+13 more sites\" is crammed together."
+    }
+   ]
   },
   {
    "file": "05-search.jpg",
@@ -360,7 +365,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The \"Follow this topic\" button is greyed out and its text is faint against its background. It is hard to read."
+     "what": "The search box in the top bar has a very thick outline and sits tight beside the other icons. The text is also close to the bottom edge of the box."
     }
    ]
   },
@@ -383,12 +388,7 @@
    "situation": 5,
    "screen": "Settings",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the Look preview, the cover image's \"TOP STORY\" tag is cut off at the bottom of the card, and the headline beneath it is clipped."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-daily.jpg",
@@ -402,23 +402,19 @@
    "situation": 6,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "In the story card with the very long headline, the summary text runs underneath the round back-to-top button, so the ends of its lines are hidden. The headline above it also stops short of the right edge, so the card's text widths do not line up."
-    },
-    {
-     "how_bad": "small",
-     "what": "The story at the top of the screen has a different left margin from the cards below it. Its text starts further left, so the list looks misaligned."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-all.jpg",
    "situation": 6,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The cover story card is titled only \"Coffee\", and its picture is a cropped screenshot with the top of the image cut off. The picture looks cramped inside its frame."
+    }
+   ]
   },
   {
    "file": "06-story.jpg",
@@ -432,7 +428,12 @@
    "situation": 6,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "On the second result card, the large faint \"H\" letter runs behind the headline and the headline text overlaps it, which makes the words \"harbor plan\" and \"Harbor)\" slightly harder to read."
+    }
+   ]
   },
   {
    "file": "06-saved.jpg",
@@ -456,7 +457,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The Play Daily row at the bottom of the cover card is cut short: its bottom border is squeezed against the card edge and the button has almost no space below it."
+     "what": "The 'Play Daily' bar at the bottom of the cover card is crowded against the card's lower gold border. The rounded outline of the bar is cut off and touches the frame, so the spacing looks cramped."
     }
    ]
   },
@@ -472,19 +473,19 @@
    "situation": 7,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The small square next to DEVELOPING is a dark gray box that barely shows against the black background, so it looks like a leftover or missing icon."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "07-story.jpg",
    "situation": 7,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "The picture in the story is a tiny screenshot with unreadably small text and a light-gray-looking frame. It does not match the green night theme, and it is very hard to make out."
+    }
+   ]
   },
   {
    "file": "07-search.jpg",
@@ -536,7 +537,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "In the Look preview, the small cover picture is cropped at the bottom, so the 'Your top story,' line is cut off at the card's lower edge."
+     "what": "The word \"Settings\" in the top-left title looks clipped at the bottom, so the descender of the \"g\" is cut off."
     }
    ]
   }
@@ -544,8 +545,8 @@
  "looked": {
   "model": "claude-sonnet-5-5",
   "screens": 58,
-  "read": 109837,
-  "wrote": 1585,
+  "read": 109845,
+  "wrote": 1553,
   "cost": 0.24
  }
 }
