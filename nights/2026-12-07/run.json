@@ -1,7 +1,7 @@
 {
- "at": "2026-12-07T18:46:14.090Z",
- "app": "1.472",
- "web": "2026.12.07b",
+ "at": "2026-12-07T20:54:11.626Z",
+ "app": "1.473",
+ "web": "2026.12.07c",
  "day": 20794,
  "situations": [
   {
@@ -53,8 +53,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "In the grey player strip at the bottom of the cover, the text \"40 left ·\" is followed by a stray dot and breaks onto a second line (\"1 hr 37 min\"), which looks awkward and cramped beside the Play Daily button."
+     "how_bad": "ugly",
+     "what": "In the player bar on the Daily cover, the time text \"40 left · 1 hr 37 min\" wraps awkwardly onto two lines, with the dot dangling at the end of the first line, even though there is empty space before the arrow. It looks cramped and unbalanced."
     }
    ]
   },
@@ -115,7 +115,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The 'Play Daily' button sits right on the bottom edge of the listening card, so it overlaps the card's rounded border and gold frame at the lower right."
+     "what": "In the Daily cover, the white Play Daily button runs over the bottom edge of the rounded progress panel and sits partly outside it."
     }
    ]
   },
@@ -124,24 +124,14 @@
    "situation": 2,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the story rows, the small line with time, read length and '+13 more sites' is right-aligned and crowded against the download button, so it does not line up with the left-aligned text above it."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "02-all.jpg",
    "situation": 2,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "The cover-story picture in the left column is cropped and shows only part of the screenshot. Its left and right edges are cut off, so it looks misframed."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "02-story.jpg",
@@ -151,7 +141,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The 'All Stories' title in the left header wraps onto two lines and sits tight against the icons, unlike the one-line titles on other screens."
+     "what": "The article's first paragraph starts with a large drop cap \"O\" followed by small caps. The cap sits low and its spacing is awkward, so the first line reads oddly."
     }
    ]
   },
@@ -160,7 +150,16 @@
    "situation": 2,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "In the search bar at the top left, the search field is squeezed between the icons. Its underline stops short of the magnifier, and there is an odd gap before the field."
+    },
+    {
+     "how_bad": "small",
+     "what": "The cover story picture on the right is cropped so the top of the screenshot is cut off. It shows a different crop from the other screens."
+    }
+   ]
   },
   {
    "file": "02-comic.jpg",
@@ -197,12 +196,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "ugly",
-     "what": "The meta line under each story (time, read length, '+13 more sites', download button) is pushed to the right and does not line up with the left edge of the headline and summary above it."
-    },
-    {
      "how_bad": "small",
-     "what": "The top of the story list slides under the Today/This week tabs, so a headline line is cut through by the gold tab underline and is hard to read."
+     "what": "In the list cards, the footer line (time, read length, \"+13 more sites\") is pushed to the right and does not line up with the left edge of the headline and summary above it. This differs from the first card at the top, where the footer starts at the left."
     }
    ]
   },
@@ -211,7 +206,12 @@
    "situation": 3,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The cover story's picture is a screenshot cropped at the top, so its top edge cuts through the app's title text. It looks clipped rather than deliberately framed."
+    }
+   ]
   },
   {
    "file": "03-story.jpg",
@@ -270,7 +270,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The small dark square beside \"DEVELOPING\" is a nearly invisible, blocky marker that looks like a missing icon, and it sits tight against the label."
+     "what": "The cover story picture is a small, dark screenshot with tiny, hard-to-read text, and it appears cropped at the top, where the title and sidebar are cut off."
     }
    ]
   },
@@ -288,8 +288,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "The second result card's headline runs into the big faint \"H\" letter behind it, so the word \"plan\" and the end of the title sit on top of the letter's outline and look slightly cluttered."
+     "how_bad": "ugly",
+     "what": "On the second result card, the large faint letter H sits over the end of the headline, so it runs behind the words \"plan\" and \"(Harbor)\" and makes them harder to read."
     }
    ]
   },
@@ -319,19 +319,19 @@
    "situation": 5,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The two-column \"After dinner / Late word\" items on the cover are uneven. The left headline wraps to three lines and the right to two, so the source names sit at different heights."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "05-daily-lower.jpg",
    "situation": 5,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "In the left column, the big italic headline at the top is cut off by the Today / This week tab bar, so its first line is chopped in half."
+    }
+   ]
   },
   {
    "file": "05-all.jpg",
@@ -341,7 +341,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The date label \"MONDAY, DECEMBER 7\" wraps onto two lines and crowds the \"59 stories · 59 unread\" text beside it, so the header row looks cramped."
+     "what": "In the left column, the small square icon beside the DEVELOPING label sits in a pale box that looks mismatched and not lined up with the text."
     }
    ]
   },
@@ -353,7 +353,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The \"HARBOR · DEVELOPING\" label has a stray dot with a gap before it, so it looks misaligned. In the Last hour card, the metadata line with the \"+13 more sites\" is crammed together."
+     "what": "The story picture is a dark screenshot, and the story headline above it reads 'harbor story-0', which is small next to the headline. The left column's story header 'All Stories' wraps onto two lines and looks cramped."
     }
    ]
   },
@@ -364,8 +364,12 @@
    "found": [],
    "seen": [
     {
+     "how_bad": "ugly",
+     "what": "The search box is squeezed between the icons at the top left, and the header icons are crowded and unevenly spaced around it. The 'council' text sits tight against the box's edges."
+    },
+    {
      "how_bad": "small",
-     "what": "The search box in the top bar has a very thick outline and sits tight beside the other icons. The text is also close to the bottom edge of the box."
+     "what": "In the first result card, the 'H' placeholder picture is a pale gray block with a download icon that is hard to see against it. The stray dot before '+13 more sites' is out of line with the row above."
     }
    ]
   },
@@ -411,8 +415,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "The cover story card is titled only \"Coffee\", and its picture is a cropped screenshot with the top of the image cut off. The picture looks cramped inside its frame."
+     "how_bad": "ugly",
+     "what": "The cover story's picture is cropped so the top of the image is cut off and the title bar text 'The Daily' is half hidden at the top edge, so the picture looks badly framed."
     }
    ]
   },
@@ -431,7 +435,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "On the second result card, the large faint \"H\" letter runs behind the headline and the headline text overlaps it, which makes the words \"harbor plan\" and \"Harbor)\" slightly harder to read."
+     "what": "On the second result card the large faint 'H' letter sits behind the headline and runs through the words 'harbor plan' and 'Harbor', making that line slightly harder to read."
     }
    ]
   },
@@ -457,7 +461,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The 'Play Daily' bar at the bottom of the cover card is crowded against the card's lower gold border. The rounded outline of the bar is cut off and touches the frame, so the spacing looks cramped."
+     "what": "The Play Daily bar at the bottom of the cover card is partly clipped by the card's gold frame and sits tight against the bottom edge, so it looks cramped."
     }
    ]
   },
@@ -473,19 +477,19 @@
    "situation": 7,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The first card of updates ('6 earlier updates on this story') is mostly hidden under the bottom bar. This is only a mild crowding issue because the bar is part of the design."
+    }
+   ]
   },
   {
    "file": "07-story.jpg",
    "situation": 7,
    "screen": "A story, first page",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "The picture in the story is a tiny screenshot with unreadably small text and a light-gray-looking frame. It does not match the green night theme, and it is very hard to make out."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "07-search.jpg",
@@ -534,19 +538,14 @@
    "situation": 8,
    "screen": "Settings",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The word \"Settings\" in the top-left title looks clipped at the bottom, so the descender of the \"g\" is cut off."
-    }
-   ]
+   "seen": []
   }
  ],
  "looked": {
   "model": "claude-sonnet-5-5",
   "screens": 58,
   "read": 109845,
-  "wrote": 1553,
+  "wrote": 1548,
   "cost": 0.24
  }
 }
