@@ -16,6 +16,7 @@
  * (--show prints the leftover lines themselves to the screen, for mending the cleaner; they are never written to a file.)
  * It changes nothing. Step 2 (not built) writes a per-site rule for the sites that stay bad.
  *
+ *   node scripts/rules/sample.js --urls file.txt --json out.json     # read exactly these stories
  *   node scripts/rules/sample.js [--sites 40] [--day N] [--only "The Verge"] [--json out.json] [--md out.md]
  * A cloud session's own network refuses many publishers ("Blocked by egress policy" shows as NO LIST / NOT READ),
  * so the numbers that count come from GitHub: .github/workflows/reading-check.yml -> branch `reading-status`.
@@ -28,7 +29,9 @@ const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null}
 const N=+(arg('--sites')||40),DAY=arg('--day')!==null?+arg('--day'):Math.floor(Date.now()/864e5),ONLY=arg('--only'),SHOW=process.argv.includes('--show'),DEADLINE=45000,LANES=4;
 const all=[...list('CAT','\n];').flatMap(g=>g.f.map(f=>[f[0],f[1]])),...list('CATY',']];').map(r=>[r[1],r[2]])];
 const seen=new Set(),SITES=all.filter(([n,u])=>{let h='';try{h=new URL(u).hostname.replace(/^(www|feeds|rss)\./,'')}catch(e){return false}if(seen.has(h))return false;seen.add(h);return true});
-const pick=ONLY?SITES.filter(s=>s[0]===ONLY):Array.from({length:Math.min(N,SITES.length)},(_,i)=>SITES[(DAY*N+i)%SITES.length]);
+/* --urls file: read these story addresses (one a line) instead of sampling the lists; used by the daily read of problem reports */
+const URLS=arg('--urls')?fs.readFileSync(arg('--urls'),'utf8').split(/\s+/).filter(u=>/^https?:/.test(u)):null;
+const pick=URLS?URLS.map(u=>[u,null]):ONLY?SITES.filter(s=>s[0]===ONLY):Array.from({length:Math.min(N,SITES.length)},(_,i)=>SITES[(DAY*N+i)%SITES.length]);
 const UA='Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36';
 /* what the list itself says is not a written story: the app shows these whole from the list, so reading the page for an article would only report a fault that is not one */
 const notArticle=(b,l)=>{if(/<enclosure[^>]*type=["']audio|<itunes:duration/i.test(b))return'a podcast episode';if(/youtu\.?be|vimeo\.com/i.test(l)||/<yt:videoId/i.test(b))return'a video';
@@ -51,7 +54,7 @@ const measure=async([u,show])=>{
 (async()=>{
  const app=await openApp(),pages=[app.page];for(let i=1;i<LANES;i++){const p=await app.ctx.newPage();await p.addInitScript(()=>{window.CYDIRECT=1});await p.goto(app.url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(1200);await p.evaluate(()=>{setInterval(()=>dispatchEvent(new Event('wheel')),800)});pages.push(p)}
  const rows=[];let k=0;
- const lane=async p=>{for(;;){const s=pick[k++];if(!s)return;const [name,feed]=s,links=await feedLinks(feed),row={site:name,stories:[]};
+ const lane=async p=>{for(;;){const s=pick[k++];if(!s)return;const [name,feed]=s,links=feed===null?[name]:await feedLinks(feed),row={site:name,stories:[]};
    if(!links.length)row.v='NO LIST';/* the catalog check's business, not this one's */
    for(const u of links){if(u.kind){row.stories.push({host:new URL(u).hostname,v:'NOT AN ARTICLE',why:u.kind});continue}const r=await Promise.race([new Promise(res=>setTimeout(()=>res({v:'NOT READ',why:'gave up after '+DEADLINE/1000+' s'}),DEADLINE)),p.evaluate(measure,[String(u),SHOW]).catch(e=>({v:'NOT READ',why:String(e.message).slice(0,120)}))]);
     if(r.why&&/gave up/.test(r.why)){try{await p.goto(app.url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(1200)}catch(e){}}
