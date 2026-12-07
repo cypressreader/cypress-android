@@ -26,7 +26,7 @@ const {openApp}=require('../edition/app');
 const src=fs.readFileSync(path.resolve(__dirname,'../../www/index.html'),'utf8');
 const list=(name,end)=>{const a=src.indexOf('\nconst '+name+'=['),b=src.indexOf(end,a);if(a<0||b<0)return[];try{return eval(src.slice(a+('\nconst '+name+'=').length,b+end.length-1))}catch(e){return[]}};
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
-const N=+(arg('--sites')||40),DAY=arg('--day')!==null?+arg('--day'):Math.floor(Date.now()/864e5),ONLY=arg('--only'),SHOW=process.argv.includes('--show'),DEADLINE=45000,LANES=4;
+const N=+(arg('--sites')||40),DAY=arg('--day')!==null?+arg('--day'):Math.floor(Date.now()/864e5),ONLY=arg('--only'),SHOW=process.argv.includes('--show'),LINES=arg('--lines'),LEFT=[],/* --lines f: the leftover lines themselves (page furniture, never story text), for scripts/ai/mend.js; a file for that run only, never published */DEADLINE=45000,LANES=4;
 const all=[...list('CAT','\n];').flatMap(g=>g.f.map(f=>[f[0],f[1]])),...list('CATY',']];').map(r=>[r[1],r[2]])];
 const seen=new Set(),SITES=all.filter(([n,u])=>{let h='';try{h=new URL(u).hostname.replace(/^(www|feeds|rss)\./,'')}catch(e){return false}if(seen.has(h))return false;seen.add(h);return true});
 /* --urls file: read these story addresses (one a line) instead of sampling the lists; used by the daily read of problem reports */
@@ -56,15 +56,16 @@ const measure=async([u,show])=>{
  const rows=[];let k=0;
  const lane=async p=>{for(;;){const s=pick[k++];if(!s)return;const [name,feed]=s,links=feed===null?[name]:await feedLinks(feed),row={site:name,stories:[]};
    if(!links.length)row.v='NO LIST';/* the catalog check's business, not this one's */
-   for(const u of links){if(u.kind){row.stories.push({host:new URL(u).hostname,v:'NOT AN ARTICLE',why:u.kind});continue}const r=await Promise.race([new Promise(res=>setTimeout(()=>res({v:'NOT READ',why:'gave up after '+DEADLINE/1000+' s'}),DEADLINE)),p.evaluate(measure,[String(u),SHOW]).catch(e=>({v:'NOT READ',why:String(e.message).slice(0,120)}))]);
+   for(const u of links){if(u.kind){row.stories.push({host:new URL(u).hostname,v:'NOT AN ARTICLE',why:u.kind});continue}const r=await Promise.race([new Promise(res=>setTimeout(()=>res({v:'NOT READ',why:'gave up after '+DEADLINE/1000+' s'}),DEADLINE)),p.evaluate(measure,[String(u),SHOW||!!LINES]).catch(e=>({v:'NOT READ',why:String(e.message).slice(0,120)}))]);
     if(r.why&&/gave up/.test(r.why)){try{await p.goto(app.url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(1200)}catch(e){}}
-    if(SHOW&&r.ex)r.ex.forEach(x=>console.log('    '+x));delete r.ex;row.stories.push({host:new URL(u).hostname,...r})}
+    if(SHOW&&r.ex)r.ex.forEach(x=>console.log('    '+x));if(LINES&&r.ex)for(const x of r.ex)LEFT.push({host:new URL(u).hostname.replace(/^www\./,''),line:x.replace(/^[^:]*: /,'')});delete r.ex;row.stories.push({host:new URL(u).hostname,...r})}
    /* a site is called by its worse story only when both agree; one bad story of two is "MIXED" */
    if(!row.v){const vs=row.stories.map(x=>x.v);row.v=vs.every(v=>v===vs[0])?vs[0]:vs.includes('OK')?'MIXED':vs[0]}
    rows.push(row);console.log(row.v.padEnd(16)+name+row.stories.map(x=>'  ['+x.v+(x.words!==undefined?' '+x.words+'w':'')+(x.tier&&x.tier!=='direct'?' via '+x.tier:'')+(Object.keys(x.left||{}).length?' +'+Object.keys(x.left).join(', '):'')+(x.why?' '+x.why:'')+(x.v==='NOT READ'&&x.log&&x.log.length?' - '+String(x.log[x.log.length-1]).slice(0,90):'')+']').join(''))}};
  await Promise.all(pages.map(lane));await app.close();
  const count={};rows.forEach(r=>count[r.v]=(count[r.v]||0)+1);
  console.log('\nreading check: '+rows.length+' sites - '+Object.entries(count).sort((a,b)=>b[1]-a[1]).map(([k,v])=>v+' '+k).join(', '));
+ if(LINES)fs.writeFileSync(LINES,JSON.stringify(LEFT));
  const out=arg('--json');if(out)fs.writeFileSync(out,JSON.stringify({at:new Date().toISOString(),day:DAY,sites:SITES.length,count,rows},null,1));
  /* --md: the same, as a page a person can read (worst first) */
  const md=arg('--md');if(md){const ORD=['NOT READ','THIN','LEFTOVERS','MIXED','PAID','NO LIST','NOT AN ARTICLE','OK'],what=x=>x.v+(x.words!==undefined?', '+x.words+' words':'')+(x.tier&&x.tier!=='direct'?', by the "'+x.tier+'" route':'')+(Object.keys(x.left||{}).length?', with '+Object.keys(x.left).join(' and '):'')+(x.why?', '+x.why:'')+(x.v==='NOT READ'&&x.log&&x.log.length?' ('+String(x.log[x.log.length-1]).slice(0,110)+')':'');

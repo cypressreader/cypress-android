@@ -12,6 +12,7 @@ on:
     branches: ["claude/**"]
     paths:
       - "scripts/rules/**"
+      - "scripts/ai/mend.js"
       - ".github/workflows/reading-check.yml"
   workflow_dispatch:
     inputs:
@@ -41,7 +42,15 @@ jobs:
       - name: Read two stories from each sampled site
         run: |
           mkdir -p reading-out
-          node scripts/rules/sample.js --sites "${{ inputs.sites || '120' }}" --json reading-out/report.json --md reading-out/README.md
+          node scripts/rules/sample.js --sites "${{ inputs.sites || '120' }}" --json reading-out/report.json --md reading-out/README.md --lines "$RUNNER_TEMP/left.json"
+      # THE CLEANER LEARNS (scripts/ai/mend.js): a model proposes clean-up phrases from the week's leftover lines, a script keeps the safe ones, and
+      # they are added to the page as PROPOSALS. A few cents; with no key the page simply has no such section. It can never fail the check.
+      - name: Propose phrases for the cleaner
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then npm install -g --no-audit --no-fund @anthropic-ai/sdk@1.17.0 >/dev/null 2>&1 || true; fi
+          node scripts/ai/mend.js --lines "$RUNNER_TEMP/left.json" --md reading-out/README.md || true
       - name: Publish the report
         if: always()
         env:
