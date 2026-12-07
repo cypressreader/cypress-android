@@ -5553,6 +5553,7 @@ html.dynx[data-theme=dynamic] #rd .rf-next[hz-cgoj3z]::after{content:"";position
 .we-toc .we-rdy,.we-toc .we-rdy.we-all{font:400 max(9px,2cqw)/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:none;color:var(--wm);margin:2cqw 0 0}
 .we-how .we-in>em{display:block;font:700 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--wat);border-bottom:2px solid var(--wat);padding-bottom:.7em;margin-bottom:4cqw}
 .we-how p:first-of-type{font-style:italic;font-size:clamp(18px,4.8cqw,22px);line-height:1.4}
+.we-wk ol{list-style:none;margin:0;padding:0}.we-wk li{padding:3.2cqw 0;border-top:1px solid color-mix(in srgb,currentColor 16%,transparent)}.we-wk li>a{display:block;font:400 clamp(17px,4.7cqw,23px)/1.2 var(--wd);letter-spacing:-.01em;color:inherit;text-decoration:none}.we-wk li>small{display:block;margin-top:.55em;font:700 11px/1.3 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--wm)}
 .we-how .we-sig{font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--wm);margin-top:5cqw}
 .we-h,.we-k,.we-o{animation:we-up var(--m2) ease-out both}
 @keyframes we-up{from{opacity:0}}
@@ -12824,9 +12825,12 @@ const lev=(a,b)=>{if(a===b)return 0;const la=a.length,lb=b.length;if(!la)return 
 const stemQ=w=>w.length>3?w.replace(/ies$/,'y').replace(/(es|s)$/,''):w;
 const QSTOP=new Set(['the','a','an','of','and','for','to','in','on','at','my','me','feeds','feed','sites','site','about','blog','blogs']);
 /* one record per feed with the words people might type for it, built once */
-let FIDX=null,TOPN=null;
+let FIDX=null,TOPN=null,SWL=0;
 function fidx(){
  if(FIDX)return FIDX;
+ /* more words to find a site by ("gpu" finds TechSpot): site-words.json, written once by scripts/ai/topics.js and checked by a script. Fetched on the
+    first search, never at start-up; when it lands the index is rebuilt on the next keystroke. Offline, search works as before. */
+ if(!SWL){SWL=1;fetch('site-words.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;for(const n in j)for(const k of j[n])if(typeof k==='string'){const l=TOPICS[k]=TOPICS[k]||[];if(!l.includes(n))l.push(n)}FIDX=null}).catch(()=>{})}
  const tOf=new Map();
  for(const [k,vs] of Object.entries(TOPICS)){const kn=foldQ(k);vs.forEach(n=>{const f=foldQ(n);let st=tOf.get(f);if(!st)tOf.set(f,st=new Set());st.add(kn)})}
  FIDX=[];
@@ -18515,6 +18519,10 @@ function renderWE(){
       the magazine printed 22 stories out of 48. That is fixed in compose.js and edit.js. A page with no
       photograph now carries a real drawn plate if it has one, and otherwise carries the writing. */;return `<article class="we-st${r.length>2?' we-li':''}${tp&&r.length>2?' we-wp':''}" data-wel="${I(st)}">${tp}${st.region?`<em>${esc(st.region)}</em>`:''}<h3>${A(st)}</h3>${weLn(st,'we-sd')}<small><b>${esc(st.o)}</b></small></article>`}).join('')}</div>${FO}</section>`)});
 
+ /* THE WEEK IN REVIEW (David, 7 Dec 2026): up to ten stories the desk printed in the last seven days, chosen by scripts/edition/week.js, in the outlets' own
+    headlines. A running story's entries sit together. An issue without `week` draws nothing. A scrolling type page, like the editor's note after it. */
+ {const wk=((d.week||{}).stories||[]).filter(x=>x&&x.t&&x.l),th=x=>x.th?wk.findIndex(y=>y.th===x.th):wk.indexOf(x);
+  if(wk.length>=5)P.push(`<section class="we-pg we-how we-wk" aria-label="The week in review"><div class="we-in">${EC}<em>The week in review</em><h2>${wk.length} stories from the last seven days</h2><ol>${[...wk].sort((x,y)=>th(x)-th(y)).map(x=>{/* a story that is also in today's issue is THAT story (its page, its picture); any other joins the book after the last one, under its own name */const i0=cur.findIndex(c=>c.link===x.l);if(i0<0){const i=I(x);cur[i].wsec='The week in review';cur[i].wnum=0}return `<li>${i0<0?A(x):`<a href="${esc(x.l)}" data-we="${i0}">${weStack(x.t)}</a>`}<small><b>${esc(x.o||'')}</b> &middot; ${esc(new Date(x.d+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))}</small></li>`}).join('')}</ol></div>${FO}</section>`)}
  P.push(`<section class="we-pg we-how" id="we-how" aria-label="How this edition was picked"><div class="we-in">${EC}<em>From the editor</em><h2>How this edition was picked</h2>${(d.method||[]).map(p=>`<p>${esc(p)}</p>`).join('')}<p class="we-sig">&mdash; The editors</p></div>${FO}</section>`);
  /* THE LAST WORD (David, 2026-11-26: "The last page of the edition should also end with a famous quote.
     People love quotes."). The final page of the book, set like the cover - the one other page that is all

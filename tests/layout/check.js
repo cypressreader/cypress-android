@@ -330,7 +330,7 @@ const INJECT = () => {
   /* (the NEXT SECTION leaf this used to break was removed in issue 49; a Contents row that names the wrong section is the same kind of fault) */
   const z = document.querySelector('.we-toc .we-tl button[aria-label]'); if (z) z.setAttribute('aria-label', z.getAttribute('aria-label').replace(/^.*?: /, 'Nowhere in particular: '));
   /* c: a blank page */
-  const b = pgs.find(x => x.classList.contains('we-how')); if (b) b.querySelector('.we-in').innerHTML = '';
+  const b = pgs.find(x => x.id === 'we-how'); if (b) b.querySelector('.we-in').innerHTML = '';
   /* d: a truncated cover line */
   const c = document.querySelector('.we-cls li span'); if (c) { c.style.cssText += ';display:block;width:6em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis' }
   /* e: a headline broken mid-word */
