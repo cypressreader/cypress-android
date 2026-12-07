@@ -28,7 +28,7 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
-- **7 Dec 2026, 3:40 PM Pacific - 1.474 pushed to main 3:14 PM (66275cf), phone build running. DAVID's Fold video (XDA story,
+- **7 Dec 2026, 3:40 PM Pacific - 1.474 BUILT OK (main 66275cf, phone build green at 3:32 PM, every gate passed). DAVID's Fold video (XDA story,
   pages): columns end early before a heading. Cause: heading + subheading + picture/pull quote kept together, jump whole to
   the next column; `fillVoids` only moved a picture that itself opened a column. FIX on the branch (not on main): a heading
   run opening a column with a picture/quote under it -> the picture trades places with the next paragraph (once).
