@@ -3176,3 +3176,11 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Search settings for something that lives in More options (for example 'limit per site'): it should open that page and flash the row.
 - On the unfolded Fold: More options unfolds in place under the page (no separate page).
 - Large text (Android font size 130%): pill rows wrap instead of running off the card.
+
+## Welcome steps, calmer (branch preview, 7 Dec 2026, 7:02 AM Pacific) - check on a phone
+- See them again: Settings > About CyPress > Redo setup (or a fresh install for the very first screen).
+- First screen: one wide Get started button; 'Skip and start with popular sites' under it still gives a working front page; 'Have a backup? Restore it' still opens the file picker.
+- 'Pick a place to start': tapping a set goes straight to its sites. 'Build my own' shows the topics; picking one brings back Start reading / Choose sites.
+- 'Choose your sites': ticks are all one color; tapping a row adds and removes it; the count changes.
+- Last screen: three tips; the reading tip says scroll on a phone and swipe on a full tablet.
+- Large text (130%): the two buttons beside Back on the topics step still wrap onto two lines (older, not fixed).
