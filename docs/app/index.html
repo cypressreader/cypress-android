@@ -7175,8 +7175,12 @@ const STOP=new Set('with from that this have will after over into about their th
 const TKC=new WeakMap();
 /* THE SAME STORY UNDER DIFFERENT HEADLINES: the World Edition file lists, for each story it prints, the other outlets' headlines for it (`also`, joined by counting and by the editing desk). Two of the reader's stories that are both on one of those lists are one story, however differently they are worded */
 let DSC=null,DSD=null;function deskSame(){try{const d=WE.d||DSD||(DSD=weKept());if(!d)return null;if(DSC&&DSC.d===d)return DSC.m;const m=new Map();let g=0;for(const e of d.editions||[])for(const s of e.sections||[])for(const st of s.stories||[])if(st.also&&st.also.length){g++;if(!m.has(st.l)){m.set(st.l,g);m.set(st.t,g);for(const t of st.also)m.set(t,g)}}DSC={d,m};return m}catch(e){return null}}
-/* 6 Dec 2026: a redraw with the same stories reuses the last grouping (352 ms of a 600-1150 ms frame on an All Stories fling was regrouping an unchanged list) */
-function group(list){const n=list.length,d=deskSame(),k=itemsSig()+'|'+n+(n?'|'+list[0].link+'|'+list[n>>1].link+'|'+list[n-1].link:'');if(group.k===k&&group.d===d)return group.v.slice();const v=group0(list);group.k=k;group.d=d;group.v=v;return v.slice()}
+/* 6 Dec 2026: a redraw with the same stories reuses the last grouping (352 ms of a 600-1150 ms frame on an All Stories fling was regrouping an unchanged list). Only WHICH stories go together is remembered, keyed on every address, headline, site and date; the cards are built from the stories as they are now, so a picture or summary that arrived since still shows */
+function group(list){let h=list.length;for(const a of list){const t=(a.link||'')+'\n'+(a.title||'')+'\n'+a.feedId+a.date;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0}
+ const d=deskSame();let G=group.G;
+ if(!G||group.k!==h||group.d!==d){const ix=new Map(list.map((a,i)=>[a,i]));G=group0(list).map(o=>o.all.map(a=>ix.get(a)));group.G=G.some(g=>g.some(i=>i===undefined))?null:G;group.k=h;group.d=d;if(!group.G)return group0(list).map(GRP1)}
+ return G.map(g=>GRP1({all:g.map(i=>list[i])}))}
+const GRP1=o=>{const lead=o.all.find(x=>x.img)||o.all[0];return{...lead,more:o.all.filter(x=>x!==lead).map(m=>({t:m.title,l:m.link,f:m.feedId}))}};
 function group0(list){
  const DM=deskSame(),dgi=new Map();
  const tk=a=>{let t=TKC.get(a);if(!t||t.ti!==a.title){t=new Set((a.title||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)));t.ti=a.title;TKC.set(a,t)}return t};/* each story's words are worked out once */
@@ -7195,7 +7199,7 @@ function group0(list){
   else{const gi=out.length;out.push({t,all:[a],fs:new Set([a.feedId])});for(const w of t){let l=idx.get(w);if(!l)idx.set(w,l=[]);l.push(gi)}}
   if(dg&&!dgi.has(dg))dgi.set(dg,best>=0?best:out.length-1);
  });
- return out.map(o=>{const lead=o.all.find(x=>x.img)||o.all[0];return{...lead,more:o.all.filter(x=>x!==lead).map(m=>({t:m.title,l:m.link,f:m.feedId}))}});
+ return out;
 }
 /* feed by id in one step (fof runs for every card drawn): the map is rebuilt when the list is replaced or a site is added or removed */
 let FM,FMV,FML;const fmap=()=>{if(FMV!==S.feeds||FML!==S.feeds.length){FMV=S.feeds;FML=S.feeds.length;FM=new Map(S.feeds.map(f=>[f.id,f]))}return FM};
@@ -21911,7 +21915,7 @@ function catchUp(){
 }
 /* draw cards up to ~3 screens ahead and behind; farther ones go back to being skipped, so long lists stay light (also run when setBlocks adds more cards) */
 function cvAhead(more){
- const g0=$('#grid');if(!more){g0.classList.remove('cvd');if(S.sel==='today')(window.requestIdleCallback||setTimeout)(()=>{if(S.sel==='today')g0.classList.add('cvd')},{timeout:2000})}
+ const g0=$('#grid');/* the first Daily draw gets the class a moment later, at idle; a redraw while the Daily stays up gets it at once, or every card would fall back to a guessed height for a moment and the page would jump (tests/keep_redraw.js) */if(!more){if(S.sel!=='today'){cvAhead.d=0;g0.classList.remove('cvd')}else if(cvAhead.d)g0.classList.add('cvd');else(window.requestIdleCallback||setTimeout)(()=>{if(S.sel==='today'){cvAhead.d=1;g0.classList.add('cvd')}},{timeout:2000})}
  const io=cvAhead.io=cvAhead.io||new IntersectionObserver(es=>es.forEach(e=>{/* on the Daily everything is drawn (cvd), so the mark that switches a card on and off is not flipped mid-scroll */if(!g0.classList.contains('cvd')||e.isIntersecting)e.target.classList.toggle('nv',e.isIntersecting);/* fetch the photo now, not ~1250px out, so fast flings don't reach empty cards */if(e.isIntersecting)e.target.querySelectorAll('img').forEach(i=>{if(i.loading==='lazy')i.loading='eager';/* and unpack it ahead, once, off the main thread: a photo's first unpacking was the first-pass stutter on the Fold (1.199) */if(!i._dc&&i.decode&&!document.documentElement.classList.contains('lowp')){i._dc=1;i.decode().catch(()=>{})}})}),{root:$('main'),rootMargin:'2500px 0px'});
  /* a full redraw starts afresh; cards added while scrolling are only added, so the hundreds already watched aren't all re-measured at once */if(!more)io.disconnect();$('#grid').querySelectorAll('.card,.wcol').forEach(c=>{if(more&&c._cv===io)return;c._cv=io;io.observe(c)});
 }
