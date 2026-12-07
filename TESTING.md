@@ -3205,3 +3205,11 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] Page-turn reader, Fold open: a tall portrait picture stays in its column; no column with only two lines of text.
 - [ ] Open a story in pages, switch to scrolling (reader settings): "Keep reading" sits under the story, nothing off to the right.
 - [ ] All Stories, Latest and Top: scroll a long way; never three stories in a row from one site.
+
+## 7 Dec 2026, evening - check-up fixes (branch claude/handoff-continuation-rvakdu), not built
+- [ ] Daily cover at larger text on a small phone: "40 left" and the time on two lines with no dot hanging at the end of the first; at normal text the dot is there between them.
+- [ ] Daily cover on the Fold and on a small phone: the player bar and Play Daily sit inside the gold frame with a little room below.
+- [ ] Search on the unfolded Fold: while searching, only the menu, the box and the magnifier show; the box is wide.
+- [ ] Search results: on the second text-only card the big letter is faint behind the headline.
+- [ ] Daily, lower down: on text-only rows the time / read-length line starts under the headline.
+- [ ] Black & White (and High Contrast): the dot beside DEVELOPING has no pale box around it.

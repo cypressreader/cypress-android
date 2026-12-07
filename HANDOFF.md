@@ -28,6 +28,13 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+- **7 Dec 2026, ~2:45 PM Pacific - new session; branch is now `claude/handoff-continuation-rvakdu` (= hbuvxo + this work).**
+  Task (2) DONE on the branch, not built: the six screen check-up items + Coast leftovers (details at the end of FIXES.md,
+  phone checks at the end of TESTING.md). Each re-photographed with `ONLY=n node scripts/selfcheck/run.js`; related tests
+  pass (st3 flaked under 13 parallel suites, passes alone). Layout grid not run (no magazine change); the build gate runs it.
+  **Next:** (1) David's phone findings on 1.473 (TESTING.md '1.473, on the phone'). (2) Offer `build` for these fixes
+  (two looks first). (3) Still open from 1.472: Fold fast scrolling in All Stories, welcome steps, Settings cards.
+
 - **7 Dec 2026, 2:00 PM Pacific - DAVID: 'When you're done with the build etc. Let's do a hand off.' 1.473 BUILT OK.**
   main = 1.473 = commit 8c6f06f, phone build green (all gate rows, guards, speed) at about 1:57 PM PT; web app live.
   This branch = main + HANDOFF-only commits. Nothing in flight, no check running. Both pre-build looks were read and
