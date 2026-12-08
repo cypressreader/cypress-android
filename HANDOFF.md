@@ -35,6 +35,13 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   COPYRIGHT LOOK (David asked): link back to publisher on every story = done; teaser-only feeds still fetch the full page
   (David's call); wire/agency photos can still be used full-size (proposed: a credit naming Getty/AP/Reuters -> drawing on
   the cover); NO publisher opt-out (proposed: a line on the website + a list the edition skips). Offered, not yet asked for.
+  COVER STYLE SAMPLES (8 Dec ~8 AM PT, artifact https://claude.ai/artifact/3emSyKMYuJTYmRcwqQ7PHk): Recraft `recraftv4_1`
+  (35 credits ~= $0.035, 1024x1024 ONLY - every portrait size refused) drew the Roman Telescope + troops stories in
+  painted / bold / woodcut / riso. My pick: woodcut house style for covers, public-domain photo first (NASA images API
+  images-api.nasa.gov works from here; its event search returns PRESS-EVENT photos, use the subject: launch photo
+  NHQ20260830_admin_0002, NASA/John Kraus). Tonight's real cover drawing (we-art/xl9xei-c.jpg) is an unreadable abstract.
+  Copyright mockups: https://claude.ai/artifact/SuUK1eF2DdbpMGYpS3VXPa (teaser preview + in-app sheet, opt-out footer).
+  Waiting on David's pick; nothing in the app changed.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
