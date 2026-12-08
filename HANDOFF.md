@@ -126,6 +126,8 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   (fsweb Site view clears rv; weTint accent-lighter assumption); screen check-up 0 broken (same spacing details);
   reader + magazine tests 0 FAIL after fixing tests/we_open_fail.js (card, not the old wording) and tests/we_inline.js
   (today's Long read is empty); layout grid restarted 10:16 AM PT on the final code (grid2.log in scratchpad).
+  DAVID: 'Build it once the checks pass'. Grid: all 11 rows clean. Merged main (edition data only) -> pushed main e49aedd2
+  ~11:15 AM PT; phone build run 48139564963 started. NEXT: confirm build green; nightly edition paints + tints from tonight.
   OPT-OUT: docs/index.html footer 'For publishers' paragraph (email, gone within a week); scripts/edition/left-out.json
   (sites:[{host,name}]) read by pick.js `leftOut()`: drops the outlet's feeds and any story whose link is on that host
   (lead replaced by the next outlet). Empty list today.
