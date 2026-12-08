@@ -76,6 +76,13 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   PHONE MATCHED TOO (David: 'Phone should also match the tablet style of color matching'): the one-page cover gets
   `we-tn` + the tint when it has a picture (ok||cvf); page = --cvg; a photo cover (`we-on`) fades into --cvg from ~26%
   down to solid at 60% and its cover-lines box loses the black gradient. Cover tests 0 FAILs. Artifact v3 shows it.
+  PAINTED INSIDE PAGES (David: 'painting is the way to go since we color match'): 6 inside stories painted with the
+  SAME prompt in both Recraft models at 1280x832 (`recraftv4_1` DOES accept 1280x832 - only portrait/odd sizes are
+  refused; flash 7 credits, full 35). https://claude.ai/artifact/BLgjLXxE5MCGBXnuF8uMeB . Verdict shown: both beat the flat
+  plates; flash has mood but gets objects wrong (astrolabe -> wheel, clouds in a PC panel); full gets objects right.
+  My pick offered: full model for cover + section leads (~14/night), flash for the rest = ~$16/month vs $7 / $35.
+  Prompt used: scratchpad paint/gen.js (gouache style + 'main subject in the upper half; lower third calm'). Moving the
+  pipeline means draw.js STYLE swap + housePalette OFF for paintings. Waiting on David's pick.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
