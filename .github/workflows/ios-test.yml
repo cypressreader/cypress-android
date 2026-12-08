@@ -50,6 +50,8 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" "$P" || true
           /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" "$P" || true
           npx cap sync ios 2>&1 | tee -a "$OUT/cap-add.log"
+          # TEST: keep the page clear of the iPhone's clock and camera cutout (the Android build is not affected by this file)
+          python3 -c "import json;p='ios/App/App/capacitor.config.json';c=json.load(open(p));c.setdefault('ios',{})['contentInset']='always';json.dump(c,open(p,'w'),indent=1)" || true
           # TEST COPY ONLY: the script that taps through the app (ios-test/drive.js) goes into the copied page, never into www/
           PUB=ios/App/App/public
           cp ios-test/drive.js "$PUB/drive.js"
@@ -80,7 +82,8 @@ jobs:
             # a first boot keeps setting itself up for minutes: wait for that, then launch and wait for the launch to return
             sleep 30
             T0=$(date +%s)
-            xcrun simctl launch --terminate-running-process --stdout="$PWD/$OUT/$2-app.log" --stderr="$PWD/$OUT/$2-app.log" "$UDID" com.cypress.reader
+            # write the app's log as it goes (a file is otherwise filled in batches and its end is lost)
+            SIMCTL_CHILD_NSUnbufferedIO=YES xcrun simctl launch --terminate-running-process --stdout="$PWD/$OUT/$2-app.log" --stderr="$PWD/$OUT/$2-app.log" "$UDID" com.cypress.reader
             echo "$2 launch took $(( $(date +%s) - T0 ))s" >> "$OUT/report.txt"
             # the times of drive.js's steps: welcome, loading, front page, story, next page, back, All Stories, scrolled
             prev=0
