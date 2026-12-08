@@ -113,7 +113,15 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   italic large + 'Continue at <site>' card (brand color, opens via openTab = in-app Custom Tab) + Reader view button
   (`[data-tzrv]` -> TZF, this story) + 'Always for this site' checkbox (`[data-tzal]` -> f.rv=1, toast). Site settings
   'Open stories in' gains 'Preview, with a link to the site' (value p, shown only for short feeds). linkPeek skips .tzc.
-  The MAGAZINE's own story pages are not affected (edition feeds are not the reader's feeds) - open question.
+  DAVID'S ANSWERS (AskUserQuestion): YOUR SITES = full story stays the default; the preview is OPT-IN - Settings switch
+  `tzpv` ('Preview summary-only sites', after 'Use reader view on websites') or 'Preview' in one site's settings (f.tz=1;
+  f.rv=1 = Reader view; value p shows for every site). WHY: isShortFeed = feed summaries average <45 words, which is MOST
+  news sites (NPR...), so the preview as first built replaced full articles almost everywhere (preload_instant / flagship /
+  deep caught it; yesterday's app passes them). MAGAZINE = 'held-back only': gather.js ALREADY drops paywall / sign-in /
+  preview stories at build and swaps in a sibling outlet's free version, so whole-story sites already win. On the phone,
+  `weHand(a,open)` (a.whand) for a story getFull returns pw/gated_preview or a publisher refuses: weFill prints the
+  opening the site sent (<=2 paragraphs, else the dek) and an `a.we-cont` 'Continue at <outlet>' card in the section color
+  (opens via openTab). The old 'did not come through in full' note (<60 words) is now the same card.
   OPT-OUT: docs/index.html footer 'For publishers' paragraph (email, gone within a week); scripts/edition/left-out.json
   (sites:[{host,name}]) read by pick.js `leftOut()`: drops the outlet's feeds and any story whose link is on that host
   (lead replaced by the next outlet). Empty list today.
