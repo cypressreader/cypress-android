@@ -30,7 +30,8 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 - **8 Dec 2026, 12:45 AM Pacific - DAVID: 'Build.' 1.477 (web 2026.12.08c) bumped + whats-new on `claude/handoff-continuation-w7ukjv`
   (Short opens big, Search starts at top, social front door). All checks green (review: 2 false alarms; screen check 0 broken,
-  same spacing details as before). MERGED to main 4311f45 at 1:2x AM PT; phone build running.**
+  same spacing details as before). MERGED to main 4311f45; PHONE BUILD GREEN 1:47 AM PT (every gate row, guards, speed), web live.**
+  NEXT: David's phone checks (TESTING.md end: Shorts, Search at top, Mastodon/Bluesky/r/news); copyright fixes if he says go.
   COPYRIGHT LOOK (David asked): link back to publisher on every story = done; teaser-only feeds still fetch the full page
   (David's call); wire/agency photos can still be used full-size (proposed: a credit naming Getty/AP/Reuters -> drawing on
   the cover); NO publisher opt-out (proposed: a line on the website + a list the edition skips). Offered, not yet asked for.
