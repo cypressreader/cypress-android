@@ -172,11 +172,17 @@ const LIGHT=['misty dawn','pale overcast morning','bright winter noon','late-aft
    padlock at dusk - a clever symbol, which is exactly what a grave story must not get. So a story about death,
    killing, disaster or war is briefed as a quiet memorial: soft light, muted colour, an object of mourning or of
    ordinary life left behind. Never the event, a weapon, damage, or a symbol that comments. The eye that reviews
-   every picture rejects anything still wrong in tone. */
+   every picture rejects anything still wrong in tone. AND IT STAYS ABOUT THE STORY (David, same day, of the
+   empty rocking chair that came next: 'there should still be some relevance to the story itself or else it just
+   looks completely out of place'): the memorial is set in the story's own place - the shop where it happened,
+   the courthouse where it is being tried - so a reader can tell which story the picture belongs to. */
 const GRAVE=/\b(kill(s|ed|ing)?|dead|death|deaths|died|dies|murder\w*|shoot(ing|ings)?|shot|massacre|gunman|victims?|funeral|mourn\w*|war|bomb\w*|attack(s|ed)?|crash(ed)?|disaster|earthquake|flood(s|ing)?|wildfire)\b/i;
-const GRAVE_NOTE='This is a grave story about loss of life. The painting must be quiet and respectful: soft, gentle light '
- +'(a still overcast morning or a calm dusk), muted colour, and a subject of remembrance or of ordinary life left '
- +'behind - candles, flowers laid on a step, an empty bench, a porch light left on. Never the event, a weapon, '
+const GRAVE_NOTE='This is a grave story about loss of life. The painting must be quiet and respectful AND plainly about '
+ +'THIS story: set it in the story\'s own place - where it happened (the kind of shop, street, school, shore or '
+ +'town) or where the news is today (courthouse steps for a trial, a hospital entrance, a harbour for a rescue) - '
+ +'and show remembrance there: flowers and candles laid at that entrance, a wreath on those steps. A reader '
+ +'must be able to tell from the picture which story it belongs to. Soft, gentle light (a still overcast '
+ +'morning or a calm dusk), muted colour. No sign or lettering on the building. Never the event, a weapon, '
  +'damage, police tape, a lock or chain, or any symbol that makes a point about it.';
 async function askIdea(st){
  const r=await post(WORDS_URL,{model:WORDS,max_tokens:90,temperature:.6,

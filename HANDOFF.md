@@ -99,6 +99,9 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   soft light, muted colour, candles/flowers/empty bench; never the event, a weapon, tape, a lock or chain. The mass
   shooting went from a chained padlock to an empty rocking chair on a porch. `finish()` now trims bare white paper
   borders (up to 15% a side) and always writes 1200x720.
+  RELEVANCE (David: the rocking chair 'just looks completely out of place'): GRAVE_NOTE now sets the memorial in the
+  story's own place (where it happened, or where the news is today: courthouse steps for a trial) and says a reader
+  must tell which story it belongs to; no lettering on the building. Shooting -> white lilies at a grocery window.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
