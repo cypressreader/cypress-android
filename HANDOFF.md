@@ -31,8 +31,12 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 - **7 Dec 2026, 4:30 PM Pacific - iPhone TEST build works (David asked; ideas only, nothing decided).** `.github/workflows/ios-test.yml`
   builds the same `www` with Capacitor 7 iOS on a GitHub Mac (simulator, no signing, no Apple account), opens it on an
   iPhone 16 and an iPad Air, screenshots + logs to the `ios-results` branch. Start: push a change to `ios-test/RUN`.
-  Result: builds first try, no app changes; welcome screen right on both, dark mode follows the device. Not yet: tapping
-  through (feeds loading, reader, audio), the CyPress icon (stand-in icon now), Android-only parts (widgets, read-aloud,
+  Result: builds first try, no app changes; welcome screen right on both, dark mode follows the device. TAP-THROUGH
+  (`ios-test/drive.js`, injected into the test copy only): 6/6 sites, 160 stories, pictures, story opens, page turns on
+  iPad, back, All Stories, scroll - no errors. iPhone top bars ran under the clock: `contentInset:'always'` did NOT fix
+  it (added a bottom strip); `ios-test/ios.css` (`.top` and `#rd .bar` padding + `env(safe-area-inset-top)`) DOES -
+  move it into www scoped to iPhone if David goes ahead. Tree icon from docs/app/icon-512.png via sips: works. Not yet:
+  audio (read-aloud, Play Daily), sharing, Android-only parts (widgets, read-aloud,
   background refresh). Advice given: iPhone app via Capacitor beats a web-only subscription; skip iPhone widgets at
   first; keep the five Android widgets but add no more. Subscriber web sign-in idea: Google sign-in + sync via the
   reader's own Google Drive (no CyPress server holding feeds) - not started.
