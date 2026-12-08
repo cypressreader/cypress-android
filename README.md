@@ -2,7 +2,44 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**The week so far:** 2 nights checked, 116 screens photographed. **0 broken, 14 that look wrong, 27 small details**. Looking at the photographs has cost about $0.49 this week.
+**The week so far:** 3 nights checked, 174 screens photographed. **0 broken, 19 that look wrong, 39 small details**. Looking at the photographs has cost about $0.74 this week.
+
+## Tuesday, December 8 - app 1.477
+
+- **Looks wrong** - The Daily, a screen or two down. In the left column, the line "MOST SINCE YOU LAST LOOKED." sits tight under the tab bar and is partly clipped by it, so it looks jammed against the tabs.  
+  Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-08/01-daily-lower.jpg)
+- **Looks wrong** - The Daily, at the top. On the Daily cover in the left column, the small headline text of the 'Over breakfast' and 'Meanwhile' items overlaps with the large faint background headline and the cover image. This makes the area look busy, though the text is still readable.  
+  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-08/04-daily.jpg)
+- **Looks wrong** - The Daily, at the top. On the dark cover, the red 'TUESDAY MORNING EDITION' line runs over the faint background text and the large 'CYPRESS' ghost lettering, so some letters are harder to read.  
+  Seen on a phone, text at 130%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-08/05-daily.jpg)
+- **Looks wrong** - All Stories. The cover story picture is a dark app screenshot cropped at the top, so the 'The Daily' heading is cut off along the picture's upper edge.  
+  Seen on a phone, text at 130%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-08/05-all.jpg)
+- **Looks wrong** - A story, first page. In the left list, the card meta lines wrap awkwardly: the "· DEVELOPING" label and the "· 2-min read" line start with a stray dot at the beginning of a new line, so they look misaligned.  
+  Seen on the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-08/07-story.jpg)
+- **Small detail** - All Stories. The "TUESDAY, DECEMBER 8" date line sits almost on top of the large "All Stories" title, with almost no gap between them.  
+  Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-08/01-all.jpg)
+- **Small detail** - A story, first page. In the "Last hour" card the small dot next to "+13 more sites" sits alone on its own line, left of the text, so the meta row wraps awkwardly.  
+  Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-08/01-story.jpg)
+- **Small detail** - Search, looking for "council". The "2 stories · 2 unread" text breaks across two lines in a narrow space, with "unread" dropping onto its own line beside the "Follow this topic" button.  
+  Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-08/01-search.jpg)
+- **Small detail** - The Daily, a screen or two down. In the second and third story cards, the summary text runs right up to the card's right border ("stories." and "organizers"), leaving none of the side padding the headline above has.  
+  Seen on a phone, text at 115%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-08/02-daily-lower.jpg)
+- **Small detail** - All Stories. The first story card (the Daily screenshot) is picture-only with a dark picture and the headline "Deadline" is placed below it, which is fine, but the "Last hour" row's Mark read text and the chevron box are not aligned to the same baseline as the heading.  
+  Seen on a phone, text at 115%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-08/02-all.jpg)
+- **Small detail** - The Daily, a screen or two down. The yellow tab underline under 'Today' is drawn over the top of the scrolled content, sitting on top of the first line of the summary text and partly hiding it.  
+  Seen on a small phone, normal text, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-08/03-daily-lower.jpg)
+- **Small detail** - Search, looking for "council". The 'Follow this topic' button is squeezed next to the '2 stories · 2 unread' label, so both wrap onto two lines and look cramped.  
+  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-08/04-search.jpg)
+- **Small detail** - The Daily, at the top. The 'DECEMBER 8' date sits almost touching the line above it, which makes the cover's date block look cramped.  
+  Seen on a phone, text at 130%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-08/05-daily.jpg)
+- **Small detail** - A story opened with no connection. The italic summary under the headline runs to the very right edge of the screen, with almost no margin on the right. The headline and the rule below keep a wider margin, so the text looks misaligned.  
+  Seen on a small phone, text at 115%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-08/06-story.jpg)
+- **Small detail** - All Stories. The Daily cover is not an issue here, but the "Developing" chip row has a large empty gap beneath it before the cover story, so the spacing looks uneven.  
+  Seen on the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-08/07-all.jpg)
+- **Small detail** - A story, first page. The left-hand title bar is cramped: "All Stories" wraps onto two lines with "Last hour" squeezed below it, and the section heading "2 STORIES" is cut off underneath the header.  
+  Seen on the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-08/07-story.jpg)
+- **Small detail** - Search, looking for "council". The "Follow this topic" button text wraps onto two lines in a tight box, and the "2 stories · 2 unread" text also wraps awkwardly beside it.  
+  Seen on the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-08/07-search.jpg)
 
 ## Monday, December 7 - app 1.476
 
@@ -93,4 +130,4 @@ Every night the app is opened in eight awkward situations (small screens, larger
   Seen on the unfolded Fold, text at 130%, night, Sepia Rosewood theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-06/08-settings.jpg)
 
 ---
-Tonight's photographs, all of them: [nights/2026-12-07](nights/2026-12-07). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
+Tonight's photographs, all of them: [nights/2026-12-08](nights/2026-12-08). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
