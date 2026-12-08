@@ -176,19 +176,29 @@ async function readTint(tab,bytes){
    const ac=cols.filter(o=>o.n>.004).sort((a,b)=>b.h[1]*b.h[2]-a.h[1]*a.h[2])[0]||base;
    let[h2,s2,v2]=ac.h;s2=Math.min(s2,.6);let a=rgb(h2,s2,v2);
    while(cr(a,g)<5&&s2>.1){v2=Math.min(.97,v2+.03);if(v2>=.97)s2-=.02;a=rgb(h2,s2,v2)}
-   res({g:hx(g),a:hx(a)})};
+   /* the inside pages' accent (section.tint): the same vivid colour, at the lightest shade that reads at 4.5:1 on the cream
+      day page and the darkest that reads at 4.5:1 on the green night story page, so it stays a colour, never near-black; a picture with no real colour in it gives none */
+   let in2=null;if(ac.h[1]>.15){const[h3]=ac.h,s3=Math.min(Math.max(ac.h[1],.35),.6);let vd=.9,vn=.45,dd=rgb(h3,s3,vd),nn=rgb(h3,s3,vn);
+    while(cr(dd,CR)<4.6&&vd>.05){vd-=.01;dd=rgb(h3,s3,vd)}const NB=[18,53,36];while(cr(nn,NB)<4.6&&vn<1){vn=Math.min(1,vn+.01);nn=rgb(h3,Math.max(.2,s3-(vn>=1?.1:0)),vn)}
+    if(cr(dd,CR)>=4.5&&cr(nn,NB)>=4.5)in2={d:hx(dd),n:hx(nn)}}
+   res({g:hx(g),a:hx(a),in:in2})};
   im.onerror=()=>res(null);im.src='data:image/jpeg;base64,'+b64}),bytes.toString('base64'));
 }
 const fetchBytes=u=>new Promise(res=>{const c=require('child_process').spawn('curl',['-s','--max-time','60','-L',u]),ch=[];
  c.stdout.on('data',d=>ch.push(d));c.on('error',()=>res(null));c.on('close',()=>{const b=Buffer.concat(ch);res(b.length>1000?b:null)})});
 async function tintAll(f){let br=null,tab=null;
- for(const e of f.editions||[]){const c=e.cover||{},u=(c.photo&&c.photo.url)||(c.draw&&c.draw.url)||'';delete c.tint;if(!u)continue;
-  const b=/^https:\/\//.test(u)?await fetchBytes(u):(()=>{try{return fs.readFileSync(path.resolve(__dirname,'../../docs/app',u))}catch(x){return null}})();
-  if(!b){console.log((e.name||e.id)+': the cover picture could not be read, so it keeps the house green');continue}
-  if(!tab){br=await require('playwright').chromium.launch();tab=await br.newPage()}
-  const t=await readTint(tab,b).catch(()=>null);
-  if(t){c.tint=t;console.log((e.name||e.id)+': page '+t.g+', accent '+t.a+' (from the picture)')}
-  else console.log((e.name||e.id)+': the picture has no colour to match, so it keeps the house green')}
+ const bytesOf=u=>/^https:\/\//.test(u)?fetchBytes(u):(()=>{try{return fs.readFileSync(path.resolve(__dirname,'../../docs/app',u))}catch(x){return null}})(),
+  read=async b=>{if(!tab){br=await require('playwright').chromium.launch();tab=await br.newPage()}return readTint(tab,b).catch(()=>null)};
+ for(const e of f.editions||[]){const c=e.cover||{},u=(c.photo&&c.photo.url)||(c.draw&&c.draw.url)||'';delete c.tint;
+  if(u){const b=await bytesOf(u);
+   if(!b)console.log((e.name||e.id)+': the cover picture could not be read, so it keeps the house green');
+   else{const t=await read(b);delete (t||{}).in;
+    if(t){c.tint=t;console.log((e.name||e.id)+': page '+t.g+', accent '+t.a+' (from the picture)')}
+    else console.log((e.name||e.id)+': the picture has no colour to match, so it keeps the house green')}}
+  /* each section's accent comes from its first picture - a painting first, since that is what was made for the page */
+  let n=0;for(const sec of e.sections||[]){delete sec.tint;const st=(sec.stories||[]).find(x=>(x.art&&x.art.url)||(x.photo&&x.photo.url));if(!st)continue;
+   const b=await bytesOf((st.art&&st.art.url)||st.photo.url);if(!b)continue;const t=await read(b);if(t&&t.in){sec.tint=t.in;n++;if(process.env.TINTS)console.log('   '+sec.name+': '+t.in.d+' / '+t.in.n)}}
+  console.log((e.name||e.id)+': '+n+' section'+(n===1?'':'s')+' take their accent from a picture')}
  if(br)await br.close()}
 
 const f=JSON.parse(fs.readFileSync(EDITION,'utf8'));
