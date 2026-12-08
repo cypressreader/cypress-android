@@ -28,6 +28,8 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+- **8 Dec 2026, 5:45 PM Pacific - new session; branch is now `claude/handoff-continuation-1tuhb8` (= rvakdu + main's 8 Dec edition commits). Nothing changed in the app; waiting for David's bug fixes (task 1 below).**
+
 - **7 Dec 2026, 5:44 PM Pacific - HANDOFF. DAVID: 'Let's handoff because I have some bug fixes to do.'**
   main = 1.474 (66275cf), phone build green, web live. Branch `claude/handoff-continuation-rvakdu` = main + one app fix
   not yet built (blank space before headings in page mode, `fillVoids`, guard in tests/column_voids.js) + the iPhone test
