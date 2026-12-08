@@ -28,7 +28,7 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
-- **7 Dec 2026, ~9:30 PM Pacific - branch `claude/handoff-continuation-ysslyl` (= hbuvxo + one fix commit). NOT built; main is still 1.473.**
+- **7 Dec 2026, 8:30 PM Pacific - branch `claude/handoff-continuation-ysslyl` (= hbuvxo + one fix commit). NOT built; main is still 1.473.**
   Task (2) DONE: all seven items queued at the end of FIXES.md (six screen check-up items + the two Coast leftover rules),
   each checked by re-taking that night's photos (`DAY=20794 node scripts/selfcheck/run.js`, OUT= in the scratchpad).
   Tests touching those parts: cover_art, trend_strip 0 FAIL. No version bump / whats-new yet (do it on `build`).
