@@ -28,6 +28,9 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+- **8 Dec 2026, 12:45 AM Pacific - DAVID: 'Build.' 1.477 (web 2026.12.08c) bumped + whats-new on `claude/handoff-continuation-w7ukjv`
+  (Short opens big, Search starts at top, social front door). Two looks + Layout/Tests checks running; merge to main when green.**
+
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
   the top, upright, like Up next (David: 'Yes it should'). `[data-cyt]` click handler matches `.vdn` (was
