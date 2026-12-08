@@ -9,7 +9,8 @@ async function mk(b,{w=884,h=1060,touch=true,seedData=null,opt={},mob=false,init
  const p=await ctx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
  p.on('dialog',d=>{const v=p.nextPrompt;p.nextPrompt=undefined;if(d.type()==='prompt')d.accept(v||'');else d.accept()});
  await mock(p,opt);if(init)await p.addInitScript(init);
- if(seedData)await p.addInitScript(s=>{try{if(!localStorage.getItem('folio'))localStorage.setItem('folio',JSON.stringify(s))}catch(e){}},seedData);
+ /* the starting library is planted on the first load only: a reload can briefly see empty storage in the test browser (1 run in ~24), and re-planting the old version brought What's New back */
+ if(seedData)await p.addInitScript(s=>{try{if(!localStorage.getItem('folio')&&(performance.getEntriesByType('navigation')[0]||{}).type!=='reload')localStorage.setItem('folio',JSON.stringify(s))}catch(e){}},seedData);
  await p.goto(url);await W(1400);
  p.E=(f,a)=>p.evaluate(f,a);p.ctx=ctx;
  p.touchDrag=async(x0,y0,x1,y1,steps=12,hold=16)=>{const cdp=p.cdp||(p.cdp=await ctx.newCDPSession(p));const t=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});await t('touchStart',x0,y0);for(let i=1;i<=steps;i++){await t('touchMove',x0+(x1-x0)*i/steps,y0+(y1-y0)*i/steps);await W(hold)}await t('touchEnd')};

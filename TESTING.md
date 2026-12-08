@@ -3229,3 +3229,4 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] Tap that bar: the Short pops up as an upright floating player; ▾ tucks it back, × closes it.
 - [ ] Scroll back to the Short: it returns to its tile and keeps playing.
 - [ ] (after 1.476, branch) Tap a Short in the Shorts row: it opens in the big screen at the top, standing upright and nearly screen-tall; its title sits under it. Tap an Up next video afterwards: the big screen goes back to widescreen.
+- [ ] (after 1.476, branch) Scroll down All Stories, tap Search, type a word: the results start at the top with All / Unread / Saved fully visible under the search box (Fold and phone).

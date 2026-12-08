@@ -33,6 +33,12 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   the top, upright, like Up next (David: 'Yes it should'). `[data-cyt]` click handler matches `.vdn` (was
   `.vdn:not(.vdsh)`) and gives the lead `vdsh`; `.vdl.vdsh` sizes it width min(min(72vh,640px)*9/16,100%).
   tests/short_dock.js covers it (Fold 343x610, phone 360x640) + the 1.476 docked-bar fix; yt_inline 0 FAIL.
+  ALSO on the branch, not built (8 Dec 12:30 AM PT, session branch `claude/handoff-continuation-w7ukjv` = ysslyl + this): a new
+  search starts the list at the top (`srchTop()` in openSearch + #q oninput) - fixes the check-up's 'chips under the header'
+  on the Fold. On `build` add whats-new: 'Search results always start at the top'.
+  tests/deep3.js 'update: only once' flaked (~1 in 24): the test browser can start a reload with empty storage and the
+  seed script re-planted the old version. Seed now skips reloads. deep/deep2/instant_open/preload_instant share the old
+  seed line - same fix if one of them ever flakes after a reload.
   On `build`: 1.477 + whats-new line ("Tap a Short and it opens big at the top, standing upright").
   1.476 itself = 1.475 + docked Shorts bar (`.vd.vdsh>.cyv.cyd{aspect-ratio:auto}`; was a 36px sliver, a stray x).
   **Lesson:** this session began from an old handoff branch while another session had built 1.474/1.475 on main, and

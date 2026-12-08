@@ -13426,7 +13426,7 @@ function mrOlder(){const mr=$('#mr'),d=document.createElement('dialog');d.setAtt
 {const mr=$('#mr');let t=0,held=false;mr.onclick=async()=>{if(held){held=false;return}/* E1: ask first when it touches more than one story (Undo still follows) */const k=cur.filter(a=>!S.read[a.link]).length;if(k>1){const ok=await askBox({title:'Mark '+k+' stories as read?',text:'Press and hold this button to mark only older stories.',ok:'Mark as read'});mr.focus();if(!ok)return}markList(cur)};
  mr.addEventListener('pointerdown',()=>{held=false;t=setTimeout(()=>{held=true;mrOlder()},550)});['pointerup','pointerleave','pointercancel'].forEach(k=>mr.addEventListener(k,()=>clearTimeout(t)));
  mr.addEventListener('contextmenu',e=>{e.preventDefault();clearTimeout(t);if(!held)mrOlder();held=false})}
-$('#q').oninput=()=>{clearTimeout(render.qt);render.qt=setTimeout(render,150)};/* deep dive 3: one redraw after a pause in typing, not one per key */
+$('#q').oninput=()=>{clearTimeout(render.qt);render.qt=setTimeout(()=>{srchTop();render()},150)};/* deep dive 3: one redraw after a pause in typing, not one per key */
 const srch=$('#srch');
 /* search remembers your last 8 searches (offered as you type) and can be narrowed to Unread or Saved */
 var QSC='all';
@@ -13435,7 +13435,9 @@ function qrecSync(){const d=$('#qrecent');if(d)d.innerHTML=(S.qr||[]).map(x=>`<o
 $('#q').addEventListener('change',()=>{const v=$('#q').value.trim();if(v.length<2)return;use1('find');S.qr=[v,...(S.qr||[]).filter(x=>x.toLowerCase()!==v.toLowerCase())].slice(0,8);save();qrecSync()});qrecSync();
 {const _rq=render;render=function(){const r=_rq.apply(this,arguments);try{const q=$('#q').value.trim();const g=$('#grid');if(q&&g&&!g.querySelector('#qsc'))g.insertAdjacentHTML('afterbegin',`<div id="qsc" class="segs chips" role="radiogroup" aria-label="Search in">${[...(f=>f?[['here','In '+esc(f.title||'this site')]]:[])(S.sel.startsWith('s:')&&S.feeds.find(f=>'s:'+f.id===S.sel)),['all','All'],['unread','Unread'],['saved','Saved']].map(([k,t])=>`<button type="button" role="radio" data-qsc="${k}" aria-checked="${QSC===k}" class="${QSC===k?'on':''}">${t}</button>`).join('')}</div>`)}catch(e){}return r}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-qsc]');if(!b)return;QSC=b.dataset.qsc;render()});
-function openSearch(o){srch.classList.toggle('open',o);TOPIC=null;if(o){/* F6: say what is searched */const q=$('#q'),l=S.sel==='saved'?'Search saved stories':'Search stories';q.placeholder=l;q.setAttribute('aria-label',l);/* a search started on one site's page looks in that site first; All is one tap away */QSC=S.sel.startsWith('s:')?'here':'all';screenMode();q.focus();render()}else{$('#q').value='';QSC='all';render()}}
+/* a new search starts its results at the top: the list kept the old scroll, and two results left the filter chips under the header (Fold check-up, 7 Dec 2026) */
+function srchTop(){const m=$('main');if(m)m.scrollTop=0}
+function openSearch(o){srch.classList.toggle('open',o);TOPIC=null;if(o){/* F6: say what is searched */const q=$('#q'),l=S.sel==='saved'?'Search saved stories':'Search stories';q.placeholder=l;q.setAttribute('aria-label',l);/* a search started on one site's page looks in that site first; All is one tap away */QSC=S.sel.startsWith('s:')?'here':'all';screenMode();q.focus();srchTop();render()}else{$('#q').value='';QSC='all';render()}}
 $('#sb').onclick=()=>openSearch(!srch.classList.contains('open'));
 /* an open but empty search box closes by itself once the keyboard is gone and you scroll, or move to another page (it used to stay stuck on screen) */
 {const q=$('#q'),vv=window.visualViewport;let gone=true,hmin=0,selAt='';

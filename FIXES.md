@@ -434,3 +434,4 @@ retune. Gates can be run on a branch for free with `[apk]` in the commit message
 - Daily cover player (Fold, Cypress night, Smoother scrolling off): Play Daily still pushes the bar's right edge.
 - Fold story with one site, High Contrast: left header wraps 'All Stories' to two lines over 'Last hour'.
 - Small: Search count + Follow button wrap at 130%; Daily cover stat boxes uneven at 130%; tiny download button; Settings row gap.
+- DONE on the branch (8 Dec, after 1.476, not built): the Fold side list's chips under the header. Cause: opening Search (or typing a new word) kept the list's old scroll; two results left it stuck 41px down. `srchTop()` puts the list at the top on a new search. Re-photographed: chips clear on the Fold and the small phone; the comic screen also clean.
