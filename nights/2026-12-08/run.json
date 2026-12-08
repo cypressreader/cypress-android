@@ -1,7 +1,7 @@
 {
- "at": "2026-12-08T17:36:13.298Z",
- "app": "1.477",
- "web": "2026.12.08c",
+ "at": "2026-12-08T22:03:22.414Z",
+ "app": "1.478",
+ "web": "2026.12.08d",
  "day": 20795,
  "situations": [
   {
@@ -58,24 +58,14 @@
    "situation": 1,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "In the left column, the \"MOST SINCE YOU LAST LOOKED.\" text sits tight under the tabs and is cut by the tab underline. The text starts right at the header edge with no space above it."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-all.jpg",
    "situation": 1,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The \"All Stories\" title is crowded under the \"TUESDAY, DECEMBER 8\" line, and the date wraps onto two lines. The \"59 stories\" text sits awkwardly against it."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-story.jpg",
@@ -84,8 +74,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "ugly",
-     "what": "In the left column, the title \"All Stories\" is squeezed onto two lines in the header. The row of icons beside it is crowded, and the card text under \"Last hour\" runs very close to the edges."
+     "how_bad": "small",
+     "what": "The first line of the \"Everything stays on this phone\" row in Settings sits tight against the icon, and the text wraps awkwardly. This is minor."
     }
    ]
   },
@@ -94,12 +84,7 @@
    "situation": 1,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The \"2 stories · 2 unread\" text wraps awkwardly onto two lines beside the \"Follow this topic\" button, which also wraps to two lines."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-comic.jpg",
@@ -120,7 +105,12 @@
    "situation": 1,
    "screen": "Settings",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "The settings preview card is in full color, with a blue label and an orange sunset, while the theme is Black & White. It looks like it belongs to a different color theme."
+    }
+   ]
   },
   {
    "file": "02-daily.jpg",
@@ -137,7 +127,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "In the second and third story cards, the summary text runs right up to the card's right border (\"stories.\" and \"organizers\") with no padding, while the left side has a normal margin."
+     "what": "In the second and third story cards, the summary text runs right up to the card's right border (\"stories.\" and \"organizers\"), with no padding on that side. The left side has a clear margin."
     }
    ]
   },
@@ -148,8 +138,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "ugly",
-     "what": "The story card at the bottom is dark, which does not match the light day theme around it."
+     "how_bad": "small",
+     "what": "The \"Mark read\" label and its dropdown button are not lined up with the \"Last hour\" heading. The heading sits lower than the label."
     }
    ]
   },
@@ -167,8 +157,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "ugly",
-     "what": "The first result card is dark, while the High Contrast day theme and the second card are light. It looks like it belongs to a different color theme."
+     "how_bad": "small",
+     "what": "On the dark first result card, the large \"H\" letter is drawn up to the card's right edge and top edge, so it looks cropped, whereas on the light card it sits inside. Its placement is inconsistent between the two cards."
     }
    ]
   },
@@ -208,7 +198,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The gold underline of the active 'Today' tab is drawn over the first line of the story summary just below the tab bar, so the line is partly covered by the gold bar."
+     "what": "The yellow tab underline at the top overlaps and covers the first line of the story summary text just under the tab bar, so that line is hard to read."
     }
    ]
   },
@@ -219,8 +209,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "The cover story's picture is a cropped screenshot that is cut off at the top, so its title and menu are chopped. The 'Deep reads' chip is cut at the right edge, which is fine for a sliding row."
+     "how_bad": "ugly",
+     "what": "The cover story picture at the top of the list is a green-toned screenshot, which clashes with the rosewood/sepia theme around it."
     }
    ]
   },
@@ -229,7 +219,12 @@
    "situation": 3,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "The picture inside the story is a green-toned screenshot that looks like a different color theme from the rosewood page. It is also small and centred with empty margins on both sides, unlike the full-width text."
+    }
+   ]
   },
   {
    "file": "03-search.jpg",
@@ -243,7 +238,12 @@
    "situation": 3,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "The comic picture is a green-toned image that clashes with the rosewood theme, and the large empty area below the caption leaves the page looking unfinished."
+    }
+   ]
   },
   {
    "file": "03-saved.jpg",
@@ -264,19 +264,23 @@
    "situation": 4,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "On the Daily cover, the small gray 'CIRCUIT (SAMPLE)' label at the left edge sits partly behind the 'BEFORE BED' heading and the big faint headline text, so the two overlap and are hard to read."
+    },
+    {
+     "how_bad": "small",
+     "what": "The 'Play Daily' button at the bottom of the cover is pushed to the right edge of its panel and almost touches the border, while the '40 left' line above it sits at the left. The two do not line up."
+    }
+   ]
   },
   {
    "file": "04-daily-lower.jpg",
    "situation": 4,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "At the top of the left column, the 'Today' tab's gold underline is half hidden and cuts into the headline text scrolling beneath it, so the underline overlaps the words 'into a second week'."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "04-all.jpg",
@@ -292,8 +296,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "In the left list, the header title 'All Stories' wraps onto two lines and crowds the icons, while the other screens use a single-line title. It looks cramped but is still readable."
+     "how_bad": "ugly",
+     "what": "In the story on the right, the drop-cap 'O' is followed by small caps that sit on a different baseline from the larger text. The first line looks uneven against the lines below it."
     }
    ]
   },
@@ -302,7 +306,12 @@
    "situation": 4,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The search results show '2 stories · 2 unread' wrapped onto two lines next to the 'Follow this topic' button, which also wraps. The header row looks cramped and unbalanced."
+    }
+   ]
   },
   {
    "file": "04-comic.jpg",
@@ -330,19 +339,19 @@
    "situation": 5,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The two boxes under the CyPress title (\"40 stories 46 minutes\" and \"23 ready offline No. 342\") are different heights and their top and bottom lines do not line up, so the pair looks uneven."
+    }
+   ]
   },
   {
    "file": "05-daily-lower.jpg",
    "situation": 5,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "The italic summary and the 'Markets steady as talks continue into a second week' text in the quote block above run almost to the right edge of the screen, past the right margin the rest of the page keeps. The text is also tight against the left rule, so that block looks misaligned with the cards below it."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "05-all.jpg",
@@ -384,7 +393,12 @@
    "situation": 5,
    "screen": "Settings",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The close (X) button at top right sits tight against the screen edge and its outer ring is nearly touching the edge, unlike the left margin used by the rest of the page."
+    }
+   ]
   },
   {
    "file": "06-daily.jpg",
@@ -401,7 +415,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "At the top of the list, just under the tab underline, a line of heading text is sliced off and only its bottom edge shows. It looks like clipped text rather than a clean scroll edge."
+     "what": "Under the sticky Today / This week tabs, a line of small spaced capitals (\"since you last looked\") is cut in half by the tab bar's edge, so only the bottom part of the letters shows."
     }
    ]
   },
@@ -427,7 +441,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The 'Offline · showing saved stories' label sits tight against the header, and its black strip is narrower than the screen. It looks cramped and not aligned with the other content."
+     "what": "The \"Offline · showing saved stories\" label is a tight black strip with its text nearly touching the edges, and it is not lined up with the search field above it. It looks cramped next to the rest of the layout."
     }
    ]
   },
@@ -473,8 +487,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "In the open story on the right, the footer line \"HARBOR · COUNCIL APPROVES THE HARBOR PLAN AFTER A… · 1\" sits tight against the progress bar beneath it, and the screenshot picture in the story is a grey, washed-out image that doesn't sit with the high-contrast look."
+     "how_bad": "ugly",
+     "what": "In the left column the header title \"All Stories / Last hour\" is squeezed onto three lines and crowds the top bar. Above the \"Last hour\" heading, the small \"2 STORIES\" label is cut off and slides under the header."
     }
    ]
   },
@@ -483,7 +497,12 @@
    "situation": 7,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The \"Follow this topic\" button text is squeezed onto two lines. The \"2 stories · 2 unread\" count beside it also wraps awkwardly, so the row looks cramped."
+    }
+   ]
   },
   {
    "file": "07-saved.jpg",
@@ -497,12 +516,7 @@
    "situation": 7,
    "screen": "Settings",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "The Look preview card shows a colorful sunset cover with a blue-orange gradient, which clashes with the pure black-and-white High Contrast theme around it."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "08-daily.jpg",
@@ -537,7 +551,7 @@
   "model": "claude-sonnet-5-5",
   "screens": 58,
   "read": 116662,
-  "wrote": 1477,
+  "wrote": 1696,
   "cost": 0.25
  }
 }
