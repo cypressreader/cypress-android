@@ -145,8 +145,8 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   DAVID: 'Build' (2:05 PM PT). 1.479 (web 2026.12.08e) bumped + whats-new. Second look: 1 real (toggleWeb ends the page
   turn first - fixed), rest false alarms. Screen check-up 0 broken. Tests green. LAYOUT GRID 1st run 7/11 FAIL - all 42
   = today's issue still carried the Shutterstock/AFP Harry photos the app now refuses; removed the 4 agency photos from
-  world-edition.json (www + docs/app); grid re-run ALL 11 CLEAN 3:31 PM PT. MERGED to main d18f1b59 3:32 PM PT; phone build
-  running. NEXT: David installs 1.479 and checks Bluesky/Mastodon posts (TESTING.md end).
+  world-edition.json (www + docs/app); grid re-run ALL 11 CLEAN 3:31 PM PT. MERGED to main d18f1b59 3:32 PM PT; PHONE BUILD GREEN 3:51 PM PT;
+  web live. NEXT: David installs 1.479 and checks Bluesky/Mastodon posts (TESTING.md end).
   WATCH: gather/cover do not strip agency INLINE photos - the app refuses them (weInl) so they just vanish; fine, but if
   the grid ever flags one, strip them in the edition build too.
 
