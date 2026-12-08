@@ -3205,3 +3205,8 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] Page-turn reader, Fold open: a tall portrait picture stays in its column; no column with only two lines of text.
 - [ ] Open a story in pages, switch to scrolling (reader settings): "Keep reading" sits under the story, nothing off to the right.
 - [ ] All Stories, Latest and Top: scroll a long way; never three stories in a row from one site.
+
+## 8 Dec 2026 - Shorts keep their bar (branch claude/handoff-continuation-ysslyl, not built)
+- [ ] Videos page, Fold and phone: play a Short in the Shorts row, scroll away - the bar at the bottom shows its title and pause, not a lone ×.
+- [ ] Tap that bar: the Short pops up as an upright floating player; ▾ tucks it back, × closes it.
+- [ ] Scroll back to the Short: it returns to its tile and keeps playing.
