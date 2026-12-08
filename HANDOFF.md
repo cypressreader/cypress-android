@@ -102,6 +102,21 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   RELEVANCE (David: the rocking chair 'just looks completely out of place'): GRAVE_NOTE now sets the memorial in the
   story's own place (where it happened, or where the news is today: courthouse steps for a trial) and says a reader
   must tell which story it belongs to; no lettering on the building. Shooting -> white lilies at a grocery window.
+  INSIDE ACCENTS (David: 'Yes, build the inside accents and fix the bar'; mockup https://claude.ai/artifact/6fd2sa5TSZjt5ceyi6NZzs):
+  cover.js `readTint` also returns `in {d,n}` (vivid box at the lightest shade 4.6:1 on cream #f3ecdc / darkest 4.6:1 on
+  night story #123524); `tintAll` writes `section.tint` from each section's first story with art (else photo). App:
+  `weTc()` -> `.we-tc` + `--wtd/--wtn` on opener/spread/split pages and `wePage` story pages (cur[i].wtc); CSS
+  `.we.we.we-day:not(.we-hv) .we-tc{--wa:var(--wtd)}` + night twin; mood bar rules now `:not(.we-tc)` (the 'bar' fix).
+  High contrast keeps its gray. Today's live tints are mostly the old gold (flat drawings) until paintings land. 17c35516.
+  TEASER PREVIEW (David: 'Design a preview page ... reader mode options and always for this site'): openReader: `tzOn(a,f)`
+  (isShortFeed, not f.web/f.rv, not book/audio/video, not TZF) skips stored + fetched full text, `tzShow` = opening lines
+  italic large + 'Continue at <site>' card (brand color, opens via openTab = in-app Custom Tab) + Reader view button
+  (`[data-tzrv]` -> TZF, this story) + 'Always for this site' checkbox (`[data-tzal]` -> f.rv=1, toast). Site settings
+  'Open stories in' gains 'Preview, with a link to the site' (value p, shown only for short feeds). linkPeek skips .tzc.
+  The MAGAZINE's own story pages are not affected (edition feeds are not the reader's feeds) - open question.
+  OPT-OUT: docs/index.html footer 'For publishers' paragraph (email, gone within a week); scripts/edition/left-out.json
+  (sites:[{host,name}]) read by pick.js `leftOut()`: drops the outlet's feeds and any story whose link is on that host
+  (lead replaced by the next outlet). Empty list today.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at

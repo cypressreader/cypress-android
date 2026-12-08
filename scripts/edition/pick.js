@@ -28,6 +28,12 @@ const fs=require('fs'),https=require('https'),{openApp}=require('./app');
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const WIDE=process.argv.includes('--wide');/* read the swept publishers too - see the note in the catalogue read below */
 const OUT=arg('--json'),HOURS=Number(arg('--hours')||36);
+/* A PUBLISHER WHO ASKS TO BE LEFT OUT IS LEFT OUT (David, 8 Dec 2026). cypressreader.com tells publishers to write in;
+   their site goes in left-out.json and from the next edition no feed of theirs is read and no story of theirs is
+   printed, as the lead or as one of the other outlets beside it. */
+const LEFT=(()=>{try{return JSON.parse(fs.readFileSync(__dirname+'/left-out.json','utf8')).sites||[]}catch(e){return[]}})();
+const LEFT_H=LEFT.map(x=>String(x.host||'').toLowerCase().replace(/^www\./,'')).filter(Boolean),LEFT_N=new Set(LEFT.map(x=>String(x.name||'').toLowerCase()).filter(Boolean));
+const leftOut=(u,o)=>{if(o&&LEFT_N.has(String(o).toLowerCase()))return true;let h='';try{h=new URL(u).hostname.toLowerCase().replace(/^www\./,'')}catch(e){return false}return LEFT_H.some(x=>h===x||h.endsWith('.'+x))};
 
 /* THE DESK. Ten sections, fixed order, fixed number of places (the method page: "each with a fixed number of
    places ... A section may run short but never borrows"). Each section lists the outlets whose feeds it reads,
@@ -376,7 +382,8 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
  /* a desk that matches a kind of story rather than a place reads everything the others read */
  const everyone=want.slice();
  for(const d of DESKS)if(d.any)d.outlets=everyone;
- const feeds=want.filter(o=>cat.m[o]).map((o,i)=>({id:'e'+i,url:cat.m[o],title:o,outlet:o}));
+ const gone=want.filter(o=>cat.m[o]&&leftOut(cat.m[o],o));if(gone.length)console.log('left out at their request: '+gone.join(', '));
+ const feeds=want.filter(o=>cat.m[o]&&!gone.includes(o)).map((o,i)=>({id:'e'+i,url:cat.m[o],title:o,outlet:o}));
  /* which outlets each desk may take from, worked out once */
  for(const d of DESKS)d.from=new Set(d.any?everyone:[...(d.cats||[]).flatMap(inCat),...(d.outlets||[])]);
  /* the site behind each feed, worked out by the app's own siteOf, so the relay asks Google News for the right
@@ -445,6 +452,9 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
    summary:x.summary||'',more:(x.more||[]).map(m=>({f:m.f,l:m.l,t:m.t,img:m.img||'',s:S[m.l]||''}))}));
  });
 
+ /* and a left-out site's story reached through another feed: dropped as one of the others, and as the lead the next outlet takes its place */
+ if(LEFT.length)for(let i=groups.length-1;i>=0;i--){const g=groups[i];g.more=g.more.filter(m=>!leftOut(m.l));
+  if(leftOut(g.link)){const m=g.more.shift();if(!m){groups.splice(i,1);continue}Object.assign(g,{title:m.t,link:m.l,feedId:m.f,img:m.img,summary:m.s})}}
  const outletOf={},siteFor={};for(const f of feeds){outletOf[f.id]=f.outlet;siteFor[f.id]=f.site}
  for(const g of groups)g.site=siteFor[g.feedId]||'';
  /* HOW MANY SEPARATE NEWSROOMS REPORTED IT - which is not the same as how many mastheads carried it.
