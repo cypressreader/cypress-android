@@ -15870,8 +15870,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.07d';const APP_LABEL='1.474';
-const CHANGES=["The Daily's player: \"40 left\" and the time stack neatly when space is tight, with no stray dot, and the bar and Play Daily button sit inside the cover's frame.","Search on the Fold: while you search, the box gets the whole bar instead of squeezing between icons.","Text-only stories in Search are easier to read: the big letter behind the headline is fainter.","Stories without a picture line up their time and reading length under the headline.","Black & White: the dot beside \"Developing\" no longer has a pale box around it."];
+const APP_VERSION='2026.12.08a';const APP_LABEL='1.475';
+const CHANGES=["Reading in pages: a column no longer stops early and leaves blank space before a heading.","All Stories opens with a story that has a picture whenever there is one.","Banner ads hidden inside some local news stories are now removed.","The app no longer refreshes every time you step away for a few seconds, or when your phone wakes up. It refreshes after three minutes or more away, or after a real loss of connection.","Smoother fast scrolling at night: pictures in the story list draw faster, so the screen no longer goes blank mid-swipe."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
