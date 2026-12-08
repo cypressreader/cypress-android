@@ -29,6 +29,12 @@
  *   node scripts/edition/cover.js --write         # do it, and stamp a fresh rev so phones take the change
  *   node scripts/edition/cover.js --edition f.json [--write]   # another file; never mirrors to the live copy
  *   node scripts/edition/cover.js --selfcheck     # the order above, proved on made-up issues
+ *
+ * THE PICTURE'S OWN COLOURS (David, 8 Dec 2026: the plain green block under the cover picture 'looks out of
+ * place because it's boring'; he chose a page coloured from the picture). Once the picture is chosen its colours
+ * are read here and saved as `cover.tint` {g: page, a: accent}. The app takes it only if cream type reads at 7:1
+ * on the page and the accent at 4.5:1 (`weTint`), so a bad reading falls back to the house green, never to an
+ * unreadable cover. A grey picture gets no tint at all.
  */
 const fs=require('fs'),path=require('path'),ED=require('./twin');
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
@@ -148,6 +154,43 @@ if(process.argv.includes('--selfcheck')){
  console.log(bad?bad+' case(s) wrong':'every case behaved');process.exit(bad?1:0);
 }
 
+/* the colours, read in a bare browser page: the picture's pixels counted into 4,096 colour boxes; the page is the
+   box with the most COLOURFUL area (count x saturation, ignoring near-black and near-white), darkened until cream
+   reads at 7.6:1; the accent is the most vivid box, lightened until it reads at 5:1 on that page */
+async function readTint(tab,bytes){
+ return await tab.evaluate(async b64=>await new Promise(res=>{const im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,160/Math.max(im.naturalWidth,im.naturalHeight));
+   c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+   const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data,bx=new Map();
+   for(let i=0;i<d.length;i+=4){const q=(d[i]>>4)<<8|(d[i+1]>>4)<<4|d[i+2]>>4,o=bx.get(q)||[0,0,0,0];o[0]++;o[1]+=d[i];o[2]+=d[i+1];o[3]+=d[i+2];bx.set(q,o)}
+   const N=d.length/4,hsv=([r,g,b])=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),dd=M-m;let h=0;
+     if(dd)h=M===r?((g-b)/dd)%6:M===g?(b-r)/dd+2:(r-g)/dd+4;return[(h*60+360)%360,M?dd/M:0,M]},
+    rgb=(h,s,v)=>{const f=n=>{const kk=(n+h/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(kk,4-kk,1))))};return[f(5),f(3),f(1)]},
+    L=c=>{const t=c.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*t[0]+.7152*t[1]+.0722*t[2]},
+    cr=(a,b)=>{const x1=L(a),x2=L(b);return(Math.max(x1,x2)+.05)/(Math.min(x1,x2)+.05)},hx=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
+   const cols=[...bx.values()].map(o=>({n:o[0]/N,c:[o[1]/o[0],o[2]/o[0],o[3]/o[0]].map(Math.round)})).map(o=>({...o,h:hsv(o.c)}));
+   const base=cols.filter(o=>o.h[1]>.12&&o.h[2]>.2&&o.h[2]<.95).sort((a,b)=>b.n*b.h[1]-a.n*a.h[1])[0];
+   if(!base)return res(null);
+   let[h,sa,v]=base.h;sa=Math.min(Math.max(sa,.35),.8);let g=rgb(h,sa,v);const CR=[243,236,220];
+   while(cr(g,CR)<7.6&&v>.05){v-=.01;g=rgb(h,sa,v)}
+   const ac=cols.filter(o=>o.n>.004).sort((a,b)=>b.h[1]*b.h[2]-a.h[1]*a.h[2])[0]||base;
+   let[h2,s2,v2]=ac.h;s2=Math.min(s2,.6);let a=rgb(h2,s2,v2);
+   while(cr(a,g)<5&&s2>.1){v2=Math.min(.97,v2+.03);if(v2>=.97)s2-=.02;a=rgb(h2,s2,v2)}
+   res({g:hx(g),a:hx(a)})};
+  im.onerror=()=>res(null);im.src='data:image/jpeg;base64,'+b64}),bytes.toString('base64'));
+}
+const fetchBytes=u=>new Promise(res=>{const c=require('child_process').spawn('curl',['-s','--max-time','60','-L',u]),ch=[];
+ c.stdout.on('data',d=>ch.push(d));c.on('error',()=>res(null));c.on('close',()=>{const b=Buffer.concat(ch);res(b.length>1000?b:null)})});
+async function tintAll(f){let br=null,tab=null;
+ for(const e of f.editions||[]){const c=e.cover||{},u=(c.photo&&c.photo.url)||(c.draw&&c.draw.url)||'';delete c.tint;if(!u)continue;
+  const b=/^https:\/\//.test(u)?await fetchBytes(u):(()=>{try{return fs.readFileSync(path.resolve(__dirname,'../../docs/app',u))}catch(x){return null}})();
+  if(!b){console.log((e.name||e.id)+': the cover picture could not be read, so it keeps the house green');continue}
+  if(!tab){br=await require('playwright').chromium.launch();tab=await br.newPage()}
+  const t=await readTint(tab,b).catch(()=>null);
+  if(t){c.tint=t;console.log((e.name||e.id)+': page '+t.g+', accent '+t.a+' (from the picture)')}
+  else console.log((e.name||e.id)+': the picture has no colour to match, so it keeps the house green')}
+ if(br)await br.close()}
+
 const f=JSON.parse(fs.readFileSync(EDITION,'utf8'));
 let bare=0;
 for(const e of f.editions||[]){
@@ -158,8 +201,9 @@ for(const e of f.editions||[]){
   +(r.moved?'  [the cover story moved]':'')+(r.why?'  - '+r.why:'')+(r.opened?'\n   '+r.opened+' section'+(r.opened===1?' now opens':'s now open')+' on a pictured story':''));
  if(r.step==='type')bare++;
 }
+tintAll(f).catch(x=>console.log('the cover colours could not be read ('+x.message+'), so the covers keep the house green')).then(()=>{
 if(WRITE){f.rev=new Date().toISOString();
  ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
  console.log('written, rev '+f.rev)}
 else console.log('(nothing written - add --write)');
-process.exit(bare?3:0);
+process.exit(bare?3:0)});

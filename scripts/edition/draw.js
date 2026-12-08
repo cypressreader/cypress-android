@@ -22,8 +22,10 @@
  * cannot put a drawing on a page this repo has decided against.
  *
  * THE STYLE IS LOCKED, because a model left to itself makes the glossy rendered thing everyone recognises on
- * sight, and that would be worse than a bare page. Flat, two or three colours from the edition's own palette,
- * no gradients, no photographic rendering, no faces, no lettering. A printed cartoon or a paperback cover.
+ * sight, and that would be worse than a bare page. Since 8 Dec 2026 it is a GOUACHE PAINTING in the manner of a
+ * literary magazine (David, choosing it over the flat two-colour print and a woodcut: 'I like painting because
+ * colors are limitless' - each picture brings its own colours, which the cover's colour match is made from).
+ * Still no faces, no living thing, no lettering.
  *
  * Every one of them is labelled on the page: "Illustration made by a machine" - David's wording, 2026-11-27.
  *
@@ -59,6 +61,11 @@ const ART=path.resolve(__dirname,'../../docs/app/we-art');
    returns real SVG and is billed at the dearer vector rate, so it is not used here - the plate is raster and
    the house palette is imposed below. */
 const MODEL='recraftv4_1_flash_v2';
+/* THE MIX (David, 8 Dec 2026, from six inside stories painted by both: https://claude.ai/artifact/BLgjLXxE5MCGBXnuF8uMeB).
+   The full model gets the object right (a real astrolabe where the flash model painted a ship's wheel) at five
+   times the price, 35 credits against 7. It paints where a picture is seen biggest: the cover and the story a
+   section opens on. Everything else is the flash model. About 14 of 33 a night, ~$16 a month. */
+const MODEL_BIG='recraftv4_1';
 const DRAW_URL='https://external.api.recraft.ai/v1/images/generations';
 const DRAW_SIZE='1280x832';
 
@@ -75,19 +82,19 @@ const NEVER=new Set([]);
 /* The style, word for word on every prompt. The negative half matters more than the positive half. */
 /* The style, word for word on every prompt. Tested 27 Nov: the model obeys the SHAPE instructions well and
    ignores the COLOUR ones about half the time - a plate came back pink and pale blue however many times the
-   prompt said otherwise. So the colours are not argued for here, they are imposed afterwards by housePalette.
-   What this half of the prompt is for is composition: one object, centred, flat, no text, nobody in it. */
-const STYLE='Two-colour screen print, flat vector editorial illustration in the style of a 1960s printed '
- +'newspaper cartoon. Solid flat fills, hard edges, bold poster shapes, no photographic rendering, no 3D, '
- +'no gradients, no soft shadows, no texture, no grain, no halftone, no distressed or weathered surface. '
- +'ONE subject, close to the viewer and drawn large, filling most of the frame and cropped by its edges. '
- +'Behind it a SIMPLE setting of two or three large flat shapes and nothing more - a sill, a horizon, a '
- +'window, a wall, a table. No clutter, no furnished room, no many small objects, no busy detail, and never '
- +'a small object floating alone in an empty field. ONE subject only, never two objects side by side. '
- +'Square corners, full bleed, the drawing runs to all four '
- +'edges. NO LIVING THING in it whatsoever. Absolutely no people, no human '
- +'figures, no faces, no hands, no crowds, no animals, no text, no letters, no numbers, no logos, no watermark, '
- +'no signature, no border, no frame, no margin.';
+   prompt said otherwise. That was when the colours were imposed afterwards; a painting chooses its own now.
+   What the prompt is still for is composition: one subject, high in the frame, no text, nobody in it. */
+const STYLE='Gouache editorial painting in the manner of a classic literary magazine illustration: visible '
+ +'brush strokes, rich colour chosen to suit the scene, soft natural light, painterly, calm and thoughtful. '
+ +'ONE subject, seen whole and drawn large, in a simple everyday setting. No clutter, no many small objects. '
+ +'Composition: the main subject sits in the UPPER HALF of the picture; the lower third is a quiet, fully '
+ +'painted continuation of the scene - floor, water, ground or shadow - with no important detail, because the '
+ +'page sets type over it. Never leave bare paper or an unfinished edge. Square corners, full bleed, the painting runs to all four edges. '
+ +'NO LIVING THING in it whatsoever. Absolutely no people, no human figures, no faces, no hands, no crowds, '
+ +'no animals, no text, no letters, no numbers, no logos, no watermark, no signature, no border, no frame, no margin.';
+/* WHY 'UPPER HALF': on the Fold and tablet cover the picture runs the full height and the lower part sits under
+   the type. The first painting tried had its microphone low in the frame and it vanished under the headline;
+   asked for the subject up top, the second kept it. */
 /* THREE ADDITIONS ON 30 NOV 2026, each for a fault seen on a real plate and not guessed at:
    - 'no texture, no grain, no halftone, no distressed surface': a model asked for a flat plate drew a
      deliberately weathered one, and a distressed texture survives the three-colour mapping as gold blotches
@@ -114,27 +121,31 @@ const STYLE='Two-colour screen print, flat vector editorial illustration in the 
    idea written as a sentence were kept. So a picture editor writes the brief: a model reads the headline and
    the standfirst and names ONE concrete object. If it will not, NOTHING IS DRAWN - a bad picture is worse
    than a bare page, which is the whole rule of this file. */
-const BRIEF='You are a magazine picture editor briefing an illustrator. You are given a headline and a '
- +'standfirst. Reply with ONE sentence of at most 28 words: name a single concrete inanimate subject to draw, '
- +'say plainly how it is seen, and say WHERE IT SITS - a windowsill, a tabletop beside a window, a shelf, a '
- +'doorway, a roof, a stone step, a workbench. Name a real everyday place, not a bare floor and not a '
- +'nowhere; a floor on its own gives the page nothing to look at. A sill, a '
- +'tate, a window, a horizon, a wall, a floor. THE SETTING IS SURFACES AND ARCHITECTURE ONLY - never a '
- +'second object beside the subject, never "next to a" anything: one subject, and what it rests on or '
- +'stands against. The subject must be one a reader connects to the story the '
- +'moment they read the headline, and it must be close and dominant, not lost in its setting. Keep the setting '
- +'ordinary and specific; never an empty desert, a void or a vast nowhere. Never a person, a face, a body '
- +'part, an animal, a crowd, a weapon, a flag or a logo - AND NEVER AN OBJECT THAT DEPICTS ONE: no '
- +'statue, no carving, no portrait, no figurine, no animal-shaped pin or badge, because an illustrator '
- +'draws the living thing and not the trinket. Never the emblem of a film, a team or a company. Never '
- +'anything carrying writing, and nothing that is normally PRINTED ON: no sign, no book cover, no screen '
- +'showing text, no newspaper, no label, no ticket or stub, no receipt, no card, no poster, no banknote. '
- +'An illustrator hands those back covered in invented lettering. Never '
- +'the literal event. KEEP THE VIEWPOINT PLAIN: the subject seen whole and the right way up, as anyone '
- +'would come across it. Never "seen from behind", never "coiled", "folded", "shattered" or "tangled", and '
- +'never an adjective about texture, grain, focus or light. Those read as instructions to the illustrator '
- +'and come back as something a reader cannot name: asked for a dish seen from behind it drew a lid with a '
- +'knob on it, and asked for a tightly coiled pipe it drew a tangle of rings. '
+/* THE BRIEF, REWRITTEN FOR PAINTINGS (8 Dec 2026). The flat-print brief allowed one object on a surface and no
+   word about light; painted from it, three stories in a row came back as one object on a brown workbench. The
+   samples David chose were SCENES with a place and a time of day - a projector throwing light in a dark room, a
+   lake at dawn, a recorder on a cliff under stars - so the brief now asks for that: one subject a reader ties to
+   the story at once, in a specific place, with the light and time of day that give the painting its colour.
+   Every prohibition on what may appear is unchanged. */
+const BRIEF='You are a magazine picture editor briefing a painter. You are given a headline and a '
+ +'standfirst. Reply with ONE sentence of at most 34 words: name a single concrete inanimate subject that a '
+ +'reader connects to the story the moment they read the headline, the specific place it is in (a room, a '
+ +'harbour, a field, a street at night, a shoreline, a rooftop, a station platform, a garden - never a desk, '
+ +'a table or a workbench unless the story is about one, and never a void), and the light and time of day (dawn mist, warm lamplight, a blue winter dusk, noon sun) that give '
+ +'the painting its colour. Vary the place and the light from story to story. The subject must be close and '
+ +'dominant, seen whole and the right way up. Never a person, a face, a body part, an animal, a crowd, a '
+ +'weapon, a flag or a logo - AND NEVER AN OBJECT THAT DEPICTS ONE: no statue, no carving, no portrait, no '
+ +'figurine, no award statuette, because a painter paints the living thing and not the trinket. Never the emblem of a film, a '
+ +'team or a company. Never anything carrying writing, and nothing that is normally PRINTED ON: no sign, no '
+ +'book cover, no screen showing text, no newspaper, no label, no ticket, no receipt, no card, no poster, '
+ +'no banknote - a painter hands those back covered in invented lettering. Never the literal event. '
+ +'THE SUBJECT SHOWS WHAT THE STORY IS ABOUT, never a vague symbol: no prism, sphere, cube, crystal, '
+ +'orb or abstract shape. Three examples of the kind of answer wanted. A seabird\'s call recorded on a remote '
+ +'island: "A single small field recorder rests on a rocky cliff edge above the Pacific under a deep starry '
+ +'sky at blue dusk." A crypto exchange moving billions: "A single heavy steel bank vault door stands half '
+ +'open in a dim stone room, cold light spilling across the floor at night." A film review site being bought: '
+ +'"A single vintage film projector throws a warm beam across a dark living room toward a glowing screen, '
+ +'under lamplight at night." '
  +'Begin with "A single". No preamble, no quotation marks, no explanation.';
 /* THE BRIEF AND THE STYLE USED TO CONTRADICT EACH OTHER (fixed 30 Nov 2026, the first thing the real
    pipeline showed). The brief was asked for an object and nothing else, and the style forbade any setting at
@@ -152,17 +163,21 @@ const BRIEF='You are a magazine picture editor briefing an illustrator. You are 
 const WORDS='gemini-3.1-flash-lite';
 const WORDS_URL='https://generativelanguage.googleapis.com/v1beta/openai/chat/completions';
 
+/* Left to choose, the brief writer picked high noon for four stories in a row and every page came out the same
+   sand colour. Each story is handed a light instead, the same one every time for the same story, so a magazine
+   of paintings runs from dawn to night and the cover's colour match has something different to match each day. */
+const LIGHT=['misty dawn','pale overcast morning','bright winter noon','late-afternoon gold','blue dusk','warm lamplight at night','rainy evening','moonlit night'];
 async function askIdea(st){
- const r=await post(WORDS_URL,{model:WORDS,max_tokens:60,temperature:.4,
+ const r=await post(WORDS_URL,{model:WORDS,max_tokens:90,temperature:.6,
   messages:[{role:'system',content:BRIEF},
-   {role:'user',content:'Headline: '+String(st.t||'')+'\nStandfirst: '+String(st.dek||'')}]});
+   {role:'user',content:'Headline: '+String(st.t||'')+'\nStandfirst: '+String(st.dek||'')+'\nLight for this one: '+LIGHT[parseInt(key(st.l||st.t),36)%LIGHT.length]}]});
  if(r.code!==200||!r.json||r.json.error||!r.json.choices){
   const why=(r.json&&r.json.error&&r.json.error.message)||r.raw||('HTTP '+r.code);
   return{err:why};
  }
  let t=String((((r.json.choices||[])[0]||{}).message||{}).content||'').replace(/\s+/g,' ').trim();
  t=t.replace(/^["\u201c\u2018']+|["\u201d\u2019']+$/g,'').trim();
- const m=t.match(/^(.{10,240}?[.!?])(\s|$)/);if(m)t=m[1];/* one sentence was asked for; hold it to one */
+ const m=t.match(/^(.{10,300}?[.!?])(\s|$)/);if(m)t=m[1];/* one sentence was asked for; hold it to one */
  if(!/^A single/i.test(t)||t.length<12)return{err:'the brief came back in a shape I did not ask for: '+t.slice(0,70)};
  return{idea:t};
 }
@@ -190,8 +205,8 @@ const getBytes=url=>new Promise(res=>{
  c.on('error',()=>res(null));
  c.on('close',()=>res(Buffer.concat(ch)));
 });
-async function draw(prompt){
- const r=await post(DRAW_URL,{prompt,model:MODEL,size:DRAW_SIZE,n:1});
+async function draw(prompt,model){
+ const r=await post(DRAW_URL,{prompt,model:model||MODEL,size:DRAW_SIZE,n:1});
  if(r.code!==200||!r.json||r.json.error||!r.json.data){
   const why=(r.json&&(r.json.error||r.json.message))||r.raw||('HTTP '+r.code);
   return{err:typeof why==='string'?why:JSON.stringify(why).slice(0,160)};
@@ -204,84 +219,32 @@ async function draw(prompt){
 }
 /* The safety filter refuses about one prompt in five, and it is not reading the subject: the same story
    drew fine in the other edition on the same run. It is a coin toss, so it is tossed twice. */
-async function drawTwice(prompt){
- const a=await draw(prompt);
+async function drawTwice(prompt,model){
+ const a=await draw(prompt,model);
  if(!a.err)return a;
  await new Promise(r=>setTimeout(r,1500));
- return await draw(prompt);
+ return await draw(prompt,model);
 }
 
-/* THE HOUSE PALETTE, IMPOSED. The model will not hold a palette on instruction, so every pixel is mapped to
-   one of the edition's three colours by brightness: light becomes the paper, dark becomes the ink, and a
-   midtone becomes the red if it is warm and the ink if it is cool. It cannot drift, whatever the model does
-   on the day, and the result reads as a real two-colour print rather than a flat render.
-   Done on the canvas of the browser the pipeline already runs, so there is no new dependency and nothing
-   extra has to exist on the machine that runs the scheduled build. */
-const PAPER=[243,236,220],INK=[18,53,36],RED=[201,162,74];/* the CyPress colors since 30 Nov 2026: cream, evergreen, brass (they were cream, navy and red) */
-/* THE PAGE'S SHAPE, ASKED FOR UP FRONT (30 Nov 2026). This used to draw a square and then cut a 3:5 band out
-   of the MIDDLE of it, which threw the subject away whenever the subject sat high: a lightbulb hanging from a
-   flex came back as the cone of light with no bulb in it. The picture is now requested at the page's shape, so
-   there is nothing to cut. */
+/* THE FINISHING STEP. Until 8 Dec 2026 every pixel was forced to the house cream, evergreen and brass here,
+   because the flat print model would not hold a palette. A painting keeps its own colours - they are the point -
+   so all that is left is the page's shape: the model paints 1280x832 and the page wants 5:3, so a thin band is
+   cut off, mostly from the BOTTOM (the subject is asked for in the upper half), with a small inset on the sides
+   where models leave a signature. Done on the canvas of the browser the pipeline already runs. */
 const ART_W=1200,ART_H=720;
-async function housePalette(tab,bytes){
+async function finish(tab,bytes){
  const mime=(bytes[0]===0xFF&&bytes[1]===0xD8)?'image/jpeg':'image/png';
- const out=await tab.evaluate(async ([d,m,P,I,R,AW,AH])=>await new Promise(res=>{
+ const out=await tab.evaluate(async ([d,m,AW,AH])=>await new Promise(res=>{
   const im=new Image();
-  im.onload=()=>{
-   const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
-   const x=c.getContext('2d');x.drawImage(im,0,0);
-   const g=x.getImageData(0,0,c.width,c.height),a=g.data,W0=c.width,H0=c.height,N=W0*H0;
-   /* 1. every pixel to one of the three house colours, by brightness. The model will not hold a palette on
-         instruction, so it is imposed here and cannot drift. */
-   const ix=new Uint8Array(N);
-   for(let i=0,j=0;i<a.length;i+=4,j++){
-    const r=a[i],gg=a[i+1],b=a[i+2],l=.299*r+.587*gg+.114*b,warm=r-(gg+b)/2;
-    ix[j]=l>188?0:(l<92?1:(warm>8?2:1));
-   }
-   /* 2. DESPECKLE (30 Nov 2026). A hard three-way threshold turns any soft shading into salt-and-pepper: a
-         gradient whose brightness crosses a threshold mid-sweep came out as gold grit sprayed over the whole
-         plate. Two passes of a 3x3 majority vote: an isolated speck is outvoted by its neighbours and goes,
-         while a real edge keeps its own side's majority and stays hard - which is what flat poster art wants. */
-   const vote=src=>{const o=new Uint8Array(src);
-    for(let y=1;y<H0-1;y++)for(let xx=1;xx<W0-1;xx++){
-     const k=y*W0+xx,n=[0,0,0];
-     for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dx||dy)n[src[k+dy*W0+dx]]++;
-     let best=0;for(let t=1;t<3;t++)if(n[t]>n[best])best=t;
-     if(n[best]>=6&&best!==src[k])o[k]=best;
-    }
-    return o};
-   let q=vote(vote(ix));
-   for(let i=0,j=0;i<a.length;i+=4,j++){const t=[P,I,R][q[j]];a[i]=t[0];a[i+1]=t[1];a[i+2]=t[2];a[i+3]=255}
-   x.putImageData(g,0,0);
-   /* 3. Trim the outer margin, where the model leaves its strays - a signature, a stray glyph, a drawn border.
-         The window is the page's shape; where the picture is not that shape already, its vertical position is
-         chosen to hold the most DRAWING rather than blindly centred, so a high subject is no longer cut off.
-         'Most drawing' is measured as edges - pixels whose neighbour is a different colour - and NOT as 'how
-         much of it is not the paper colour'. That was tried first and picked the emptiest band of the picture,
-         because a plate whose background maps to the brass is entirely 'not paper': it cropped a hanging bulb
-         down to bare background with the model's signature in the corner. Flat ground has no edges whatever
-         colour it is; a drawn object has nothing but. */
-   const ins=Math.round(Math.min(W0,H0)*.03);
-   let W=W0-ins*2,H=Math.round(W*AH/AW);
-   if(H>H0-ins*2){H=H0-ins*2;W=Math.round(H*AW/AH)}
-   const ox=Math.round((W0-W)/2);
-   let oy=Math.round((H0-H)/2),bestInk=-1;
-   if(H<H0-ins*2){
-    const rowEdge=new Float64Array(H0);
-    for(let y=0;y<H0-1;y++){let s=0;const k0=y*W0;
-     for(let xx=ox;xx<ox+W-1;xx++){const v=q[k0+xx];if(v!==q[k0+xx+1]||v!==q[k0+W0+xx])s++}
-     rowEdge[y]=s}
-    let run=0;for(let y=ins;y<ins+H;y++)run+=rowEdge[y];
-    bestInk=run;oy=ins;
-    for(let y=ins+H;y<H0-ins;y++){run+=rowEdge[y]-rowEdge[y-H];if(run>bestInk){bestInk=run;oy=y-H+1}}
-   }
-   const o=document.createElement('canvas');o.width=W;o.height=H;
-   o.getContext('2d').drawImage(c,ox,oy,W,H,0,0,W,H);
-   res({u:o.toDataURL('image/jpeg',.9),w:W,h:H});
-  };
+  im.onload=()=>{const W0=im.naturalWidth,H0=im.naturalHeight,ins=Math.round(Math.min(W0,H0)*.02);
+   let W=W0-ins*2,H=Math.round(W*AH/AW);if(H>H0-ins){H=H0-ins;W=Math.round(H*AW/AH)}
+   const ox=Math.round((W0-W)/2),oy=Math.round((H0-H)*.3);
+   const o=document.createElement('canvas');o.width=Math.min(W,AW);o.height=Math.round(o.width*H/W);
+   o.getContext('2d').drawImage(im,ox,oy,W,H,0,0,o.width,o.height);
+   res({u:o.toDataURL('image/jpeg',.88),w:o.width,h:o.height})};
   im.onerror=()=>res(null);
   im.src='data:'+m+';base64,'+d;
- }),[bytes.toString('base64'),mime,PAPER,INK,RED,ART_W,ART_H]);
+ }),[bytes.toString('base64'),mime,ART_W,ART_H]);
  return out?{buf:Buffer.from(out.u.split(',')[1],'base64'),w:out.w,h:out.h}:null;
 }
 const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
@@ -291,12 +254,12 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
     it. No model, no allowance spent. This exists because the finishing step has had two faults of its own that
     had nothing to do with the drawing - a centre crop that cut the subject out, and a three-way threshold that
     turned soft shading into grit - and both could only be seen by eye on a real picture. Keep a few awkward
-    ones around and check this after touching housePalette. */
+    ones around and check this after touching finish. */
  if(arg('--plate')){
   const src=arg('--plate');
   const {openApp}=require('./app');
   const app=await openApp(),tab=await app.ctx.newPage();
-  const jp=await housePalette(tab,fs.readFileSync(src));
+  const jp=await finish(tab,fs.readFileSync(src));
   await app.close();
   if(!jp){console.error('could not read '+src);process.exit(1)}
   const out=arg('--out')||src.replace(/\.(jpe?g|png)$/i,'')+'-plate.jpg';
@@ -310,7 +273,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
   if(NEVER.has(s.name))continue;
   if(st.photo&&st.photo.url)continue;/* a real photograph always wins */
   if(st.art&&st.art.url&&!REDRAW)continue;/* a drawing already passed an eye: do not spend it again */
-  jobs.push({e:e.id,section:s.name,st});
+  jobs.push({e:e.id,section:s.name,st,big:s.stories[0]===st});/* the story the section opens on */
  }
  /* A DRAWING FOR THE COVER (David, 2026-11-28: "always a cover story with a picture or drawing"). Asked for
     with --cover. cover.js is the one place that decides what the cover carries; it is asked here whether a
@@ -321,7 +284,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
   for(const e of f.editions||[]){const had=e.cover&&e.cover.draw;if(had)delete e.cover.draw;const r=choose(e);if(had)e.cover.draw=had;
    if(!r.top||['near-big','near-framed','strong'].includes(r.step))continue;
    if(had&&had.url&&!REDRAW)continue;
-   jobs.push({e:e.id,section:'Cover',st:r.top.st,cover:e})}}
+   jobs.push({e:e.id,section:'Cover',st:r.top.st,cover:e,big:true})}}
  console.log('pages that may carry an illustration and have no photograph: '+jobs.length);
  for(const j of jobs)console.log('  '+j.e+'  '+j.section.padEnd(17)+j.st.t.slice(0,54));
  if(!jobs.length)process.exit(0);
@@ -350,9 +313,9 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
    const bb=await askIdea(j.st);
    if(bb.err){console.log('  no brief - '+bb.err.slice(0,90));continue}
    console.log('  brief: '+bb.idea);
-   const r=await drawTwice(STYLE+' '+bb.idea);
+   const r=await drawTwice(STYLE+' '+bb.idea,j.big?MODEL_BIG:MODEL);
    if(r.err){console.log('  not drawn - '+String(r.err).slice(0,90));continue}
-   const jp=await housePalette(tab,r.png);
+   const jp=await finish(tab,r.png);
    if(!jp){console.log('  the finishing step could not read it');continue}
    const f=path.join(out,j.section.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.jpg');
    fs.writeFileSync(f,jp.buf);console.log('  -> '+f+'  ('+jp.w+'x'+jp.h+')');ok++;
@@ -384,9 +347,9 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
   let idea=j.st.idea;
   if(!idea){const b=await askIdea(j.st);if(b.err){failed++;why=why||b.err;process.stdout.write('b');continue}idea=b.idea}
   briefs.push(j.section+': '+idea);
-  const r=await drawTwice(STYLE+' '+idea);
+  const r=await drawTwice(STYLE+' '+idea,j.big?MODEL_BIG:MODEL);
   if(r.err){failed++;why=why||r.err;process.stdout.write('x');continue}
-  const jp=await housePalette(tab,r.png);
+  const jp=await finish(tab,r.png);
   if(!jp){failed++;process.stdout.write('x');continue}
   const name=key(j.st.l||j.st.t)+(j.cover?'-c':'')+'.jpg';
   fs.writeFileSync(path.join(ART,name),jp.buf);

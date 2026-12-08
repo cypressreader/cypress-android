@@ -82,7 +82,18 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   plates; flash has mood but gets objects wrong (astrolabe -> wheel, clouds in a PC panel); full gets objects right.
   My pick offered: full model for cover + section leads (~14/night), flash for the rest = ~$16/month vs $7 / $35.
   Prompt used: scratchpad paint/gen.js (gouache style + 'main subject in the upper half; lower third calm'). Moving the
-  pipeline means draw.js STYLE swap + housePalette OFF for paintings. Waiting on David's pick.
+  pipeline means draw.js STYLE swap + housePalette OFF for paintings.
+  DAVID: 'Do your recommendation with the mix' -> BUILT on this branch (scripts only, NOT merged; the nightly
+  reviewer trig_0144s3HtryH6KGjmAGPQFBRE runs draw.js --cover and cover.js FROM MAIN, so it starts the first night
+  after a merge): draw.js STYLE = gouache painting, subject in upper half, lower third fully painted; MODEL_BIG
+  `recraftv4_1` for the cover + each section's first story (`job.big`), flash for the rest; housePalette REMOVED
+  -> `finish()` only trims to 1200x720 (crop mostly from the bottom); BRIEF rewritten for scenes (place + light, no
+  desks unless the story is about one, no abstract shapes/statuettes, 3 worked examples) and each story is handed a
+  light from `LIGHT` by its key so the issue varies. cover.js: `readTint()` + `tintAll()` read the cover picture
+  (photo url via curl, or docs/app/<draw.url>) in a bare chromium page and save `cover.tint {g,a}` (none for a gray
+  picture; the app's weTint still checks contrast). --selfcheck behaves; dry run on live: #133524/#49b780.
+  Samples: 3 rounds of --sample into scratchpad paint/sample (the last round on topic, varied light).
+  Carried-over stories keep their old flat drawings until redrawn, so the first painted issue may mix the two.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
