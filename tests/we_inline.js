@@ -40,7 +40,8 @@ const CLEAR = ['logo', 'text', 'child', 'body', 'grief', 'mugshot'];
     await p.waitForSelector('.we-sc .we-pg', { timeout: 30000 }); await p.waitForTimeout(2500);
 
     const put = await p.evaluate(CL => { const e = weEd(WE.d);
-      const sec = e.sections.find(s => s.name === 'Long read'); if (!sec) return 'no Long read section in this edition';
+      /* the day's Long read can come out empty (8 Dec 2026): then any section's first story carries the pictures */
+      const sec = e.sections.find(s => s.name === 'Long read' && (s.stories || []).length) || e.sections.find(s => (s.stories || []).length); if (!sec) return 'no story in this edition';
       sec.stories[0].inline = [
         { url: 'https://example.com/a.jpg', w: 1600, h: 1000, credit: 'Example Press', clear: CL, after: 3 },
         { url: 'https://example.com/b.jpg', w: 1400, h: 1050, credit: 'Example Press', clear: CL, after: 9 },
@@ -48,11 +49,11 @@ const CLEAR = ['logo', 'text', 'child', 'body', 'grief', 'mugshot'];
         { url: 'https://example.com/no.jpg', w: 1600, h: 1000, credit: 'Example Press', clear: CL.filter(c => c !== 'grief'), after: 14 },
         /* no credit: same */
         { url: 'https://example.com/nc.jpg', w: 1600, h: 1000, credit: '', clear: CL, after: 18 }];
-      WE.sig = ''; render(); return '' }, CLEAR);
+      window.__inl = sec.stories[0].l; WE.sig = ''; render(); return '' }, CLEAR);
     if (put) { bad(put); throw new Error(put) }
     await p.waitForTimeout(2500);
 
-    const k = await p.evaluate(() => WE.cur.findIndex(a => a.wsec === 'Long read'));
+    const k = await p.evaluate(() => WE.cur.findIndex(a => a.link === window.__inl));
     await p.evaluate(k => weRead(k, WE.pg | 0), k);
     await p.waitForSelector('.we-sc .we-sp', { timeout: 15000 }).catch(() => {});
     await p.waitForTimeout(2000);
