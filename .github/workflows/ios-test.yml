@@ -1,0 +1,122 @@
+# CyPress: a TEST iPhone build. Builds the same web app into an iPhone app on one of GitHub's Macs and runs it
+# in Apple's iPhone simulator, takes screenshots and keeps the app's log. No Apple account, no signing, nothing is
+# published: a simulator build cannot be put on a real iPhone. It only answers "how much carries over?".
+# Results (screenshots, app.log, build.log, report.txt) go to the "ios-results" branch, replaced on every run.
+# Start it by pushing a change to ios-test/RUN on a claude/ branch, or by hand.
+name: iPhone test build
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "ios-test/**"
+      - ".github/workflows/ios-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-test
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      OUT: ios-out
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Capacitor and its iPhone part (not saved in package.json)
+        run: |
+          mkdir -p "$OUT"
+          npm ci --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund @capacitor/ios@7
+          npx cap --version | tee -a "$OUT/report.txt"
+
+      - name: Create the iPhone project
+        run: |
+          npx cap add ios 2>&1 | tee "$OUT/cap-add.log"
+          # publishers' feeds are often plain http: allow them, as the Android build does (allowMixedContent)
+          P=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" "$P" || true
+          /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" "$P" || true
+          npx cap sync ios 2>&1 | tee -a "$OUT/cap-add.log"
+          # the CyPress tree icon (docs/app/icon-512.png, the web app's), enlarged to Apple's 1024 px and without transparency
+          I=$(find ios/App/App/Assets.xcassets/AppIcon.appiconset -name '*.png' | head -1)
+          if [ -n "$I" ]; then
+            sips -z 1024 1024 docs/app/icon-512.png --out /tmp/i.png > /dev/null && sips -s format jpeg /tmp/i.png --out /tmp/i.jpg > /dev/null && sips -s format png /tmp/i.jpg --out "$I" > /dev/null
+            echo "icon: $(basename "$I") $(sips -g pixelWidth -g hasAlpha "$I" | tail -2 | tr -s ' ' | tr '\n' ' ')" >> "$OUT/report.txt"
+          else echo "icon: no AppIcon file found" >> "$OUT/report.txt"; fi
+          # TEST COPY ONLY: the script that taps through the app (ios-test/drive.js) goes into the copied page, never into www/
+          PUB=ios/App/App/public
+          cp ios-test/drive.js "$PUB/drive.js"
+          cp ios-test/ios.css "$PUB/ios.css"
+          python3 -c "import sys;p=sys.argv[1];s=open(p).read();i=s.index('</head>');open(p,'w').write(s[:i]+'<link rel=\"stylesheet\" href=\"ios.css\">'+s[i:])" "$PUB/index.html"
+          python3 -c "import sys;p=sys.argv[1];s=open(p).read();i=s.rindex('</body>');open(p,'w').write(s[:i]+'<script src=\"drive.js\"></script>'+s[i:])" "$PUB/index.html"
+          grep -c 'drive.js' "$PUB/index.html" >> "$OUT/report.txt"
+
+      - name: Build for the simulator (no signing)
+        run: |
+          cd ios/App
+          if [ -d App.xcworkspace ]; then W="-workspace App.xcworkspace"; else W="-project App.xcodeproj"; fi
+          set -o pipefail
+          xcodebuild $W -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ../../build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ../../$OUT/build-full.log | grep -E "error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)" | head -200 > ../../$OUT/build.log || { tail -80 ../../$OUT/build-full.log >> ../../$OUT/build.log; exit 1; }
+          echo "build: ok" >> ../../$OUT/report.txt
+
+      - name: Run it on a simulated iPhone and an iPad, take screenshots
+        run: |
+          APP=$(find build/Build/Products -name App.app -maxdepth 3 | head -1)
+          echo "app: $APP" >> "$OUT/report.txt"
+          shoot() { # $1 device name pattern, $2 file prefix
+            UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys,re;d=json.load(sys.stdin)['devices'];c=[x for k,v in d.items() if 'iOS' in k for x in v if re.search(r'$1',x['name'])];print(c[-1]['udid'] if c else '')")
+            [ -n "$UDID" ] || { echo "$2: no simulator matching $1" >> "$OUT/report.txt"; return; }
+            NAME=$(xcrun simctl list devices | grep "$UDID" | sed 's/ (.*//;s/^ *//')
+            echo "$2: $NAME" >> "$OUT/report.txt"
+            xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null
+            xcrun simctl ui "$UDID" appearance light || true
+            xcrun simctl install "$UDID" "$APP"
+            # a first boot keeps setting itself up for minutes: wait for that, then launch and wait for the launch to return
+            sleep 30
+            T0=$(date +%s)
+            # write the app's log as it goes (a file is otherwise filled in batches and its end is lost)
+            SIMCTL_CHILD_NSUnbufferedIO=YES xcrun simctl launch --terminate-running-process --stdout="$PWD/$OUT/$2-app.log" --stderr="$PWD/$OUT/$2-app.log" "$UDID" com.cypress.reader
+            echo "$2 launch took $(( $(date +%s) - T0 ))s" >> "$OUT/report.txt"
+            # the times of drive.js's steps: welcome, loading, front page, story, next page, back, All Stories, scrolled
+            prev=0
+            for t in 4 30 58 72 84 95 108 118; do sleep $(( t - prev )); prev=$t; xcrun simctl io "$UDID" screenshot "$OUT/$2-$(printf %03d $t)s.png" > /dev/null 2>&1; done
+            sleep 8
+            # and once more in dark mode
+            xcrun simctl ui "$UDID" appearance dark || true; sleep 4; xcrun simctl io "$UDID" screenshot "$OUT/$2-dark.png" > /dev/null 2>&1
+            xcrun simctl terminate "$UDID" com.cypress.reader || true; sleep 2; xcrun simctl io "$UDID" screenshot "$OUT/$2-home.png" > /dev/null 2>&1
+            grep 'CYT' "$OUT/$2-app.log" > "$OUT/$2-steps.txt" || echo "no CYT lines in the app log" > "$OUT/$2-steps.txt"
+            xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'process == "App"' > "$OUT/$2-system.log" 2>/dev/null || true
+            xcrun simctl shutdown "$UDID" || true
+          }
+          shoot 'iPhone 1[5-7]( Pro)?$' iphone
+          shoot 'iPad (Air|Pro)' ipad
+          ls "$OUT" >> "$OUT/report.txt"
+
+      - name: Save the results to the ios-results branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d "$OUT" ] || exit 0
+          cd "$OUT"
+          for f in *.png; do [ -f "$f" ] && sips -s format jpeg -s formatOptions 80 -Z 1600 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done
+          rm -f build-full.log
+          echo "commit: ${GITHUB_SHA} (${GITHUB_REF_NAME}), $(date -u)" >> report.txt
+          git init -q -b ios-results .
+          git add -A
+          git -c user.name=ios-test -c user.email=ios-test@users.noreply.github.com commit -qm "iPhone test of ${GITHUB_SHA} (${GITHUB_REF_NAME})"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ios-results

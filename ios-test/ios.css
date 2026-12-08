@@ -1,0 +1,5 @@
+/* TEST COPY ONLY (added by .github/workflows/ios-test.yml): room for the iPhone's clock and camera cutout.
+   The page already reaches under them (viewport-fit=cover); the top bars now step down by that much.
+   If this works it moves into www/index.html, scoped to iPhone, when David decides on an iPhone app. */
+.top{padding-top:calc(clamp(16px,3vw,28px) + env(safe-area-inset-top))!important}
+#rd .bar{padding-top:calc(7px + env(safe-area-inset-top))!important}

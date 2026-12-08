@@ -28,22 +28,75 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
-- **7 Dec 2026, 8:30 PM Pacific - branch `claude/handoff-continuation-ysslyl` (= hbuvxo + one fix commit). NOT built; main is still 1.473.**
-  Task (2) DONE: all seven items queued at the end of FIXES.md (six screen check-up items + the two Coast leftover rules),
-  each checked by re-taking that night's photos (`DAY=20794 node scripts/selfcheck/run.js`, OUT= in the scratchpad).
-  Tests touching those parts: cover_art, trend_strip 0 FAIL. No version bump / whats-new yet (do it on `build`).
-  Found on the way: the High Contrast "pale box" was the Developing dot's pulse squared off by Square corners (`html.sq *`).
-  Tonight's check-up (folder `nights/2026-12-07` on `self-check` now holds the 8 Dec run) has NEW findings not yet looked at:
-  comic/search chips cut by the header on the Fold, "All Stories" title wrapping beside three icons, Daily cover date
-  lines touching, "23 READY OFFLINE" box wrapping, Settings row gap. Read README.md there before picking.
-  **8:35 PM - David's Fold video recording ("Shorts sometimes don't show the player bar or pip when scrolling; small videos
-  stay in player mode and don't expand"): FIXED (781de9b).** The Shorts tile's `aspect-ratio:9/16` also hit the docked
-  player, making the 64px bar 36px wide (just a stray x, nothing to tap to pop it up). Guard `tests/short_dock.js` in
-  the build's guards row. Asked David whether "don't expand" also means a Short should open big on the first tap
-  (today it plays in its widened tile in the Shorts row; Up next videos play in the big screen at the top).
-  **NEXT 3 TASKS:** (1) David's phone findings on 1.473 (list at the end of TESTING.md) - waiting on him.
-  (2) Tonight's check-up findings above (look, then fix the real ones). (3) Still open from 1.472: Fold fast-scroll
-  stutter in All Stories, welcome steps, Settings cards.
+- **8 Dec 2026, 9:35 PM Pacific - DAVID: 'Build'. Branch `claude/handoff-continuation-ysslyl` = main (1.475) + the Shorts fix, as 1.476.**
+  This session started from hbuvxo, not knowing that another session had built 1.474 and 1.475 on main the same
+  afternoon. Its seven check-up fixes duplicated main's own (main's versions were kept; this session's were dropped
+  in the merge). Only new thing: Shorts scrolled away docked as a 36px sliver (David's Fold recording), fixed with
+  `.vd.vdsh>.cyv.cyd{aspect-ratio:auto}`; guard `tests/short_dock.js` in the guards row. Before a session starts work,
+  `git log origin/main` - main may have moved past the handoff branch.
+  Open question to David: should a Short open big on the first tap (today: plays in its widened tile)?
+
+- **8 Dec 2026, 6:45 PM Pacific - DAVID: 'Build.' 1.475 (web 2026.12.08a) bumped + whats-new on the branch. Second look found
+  two real points, fixed: bare 'leaderboard' dropped from ADPATH (golf pictures), OFF0 starts at launch when opened offline.
+  Third (paid-ad link) = false alarm (only drops the picture). Waiting on Self-check / Tests / Layout check for the last
+  commit, then merge to main. Page-turn text shift: David will send a video next time it happens.**
+
+- **8 Dec 2026, 5:54 PM Pacific - DAVID's four findings (1.474, Fold). Three fixed on the branch, not built:**
+  (a) All Stories cover = Nature color bar: folder lead score now gives a picture +1000 (line ~8187), so a story with a picture always wins.
+  (b) Valley News avocado ad in the story: ADPATH knows ad-size names (728x90...) and 'leaderboard'; inAdBox knows AdRotate
+  (`gofollow`, `g-single`) and links with utm_medium=paid/cpc/display. Guard: tests/ad_banner.js.
+  (c) 'Refreshing a lot': coming back refreshed if the last refresh was 10+ min ago even after a few seconds away -> now also
+  needs 3+ min away (AWAY0); the 'online' event (Android sends it on wake) refreshed -> now only after a 30 s+ outage (OFF0).
+  (d) NOT done: scroll stutter + story text shifting on page turns (he wants promo video footage). Diagnostics: slow frames
+  are quietRender 256-297 ms and loadFlush 314 ms in the first 20 s (redraws as feeds land), a 0.92 jump at 25 s and scroll
+  moved by code 5379>6061>5379 at 29 s after a redraw. Asked David for a short video of the page-turn shift.
+  VIDEO (18 s fast scroll, All Stories, night, Fold): the screen goes empty green for up to ~2 s during flings = painting
+  can't keep up (not a refresh). Change: dropped the night picture filter on list cards and In-brief photos (each filtered
+  picture painted on its own); story pages keep theirs. Unverified (needs the phone). Next suspects if it persists: cards
+  switched on by cvAhead's observer in bursts mid-fling; full-size feed pictures decoded for small tiles.
+  The page-turn text shift is NOT in this video - still need one.
+
+- **8 Dec 2026, 5:45 PM Pacific - new session; branch is now `claude/handoff-continuation-1tuhb8` (= rvakdu + main's 8 Dec edition commits). Nothing changed in the app; waiting for David's bug fixes (task 1 below).**
+
+- **7 Dec 2026, 5:44 PM Pacific - HANDOFF. DAVID: 'Let's handoff because I have some bug fixes to do.'**
+  main = 1.474 (66275cf), phone build green, web live. Branch `claude/handoff-continuation-rvakdu` = main + one app fix
+  not yet built (blank space before headings in page mode, `fillVoids`, guard in tests/column_voids.js) + the iPhone test
+  build (dev-only, `.github/workflows/ios-test.yml`, `ios-test/`) + notes. Nothing running, no check in flight.
+  iPhone: David was curious only - 'I'll worry about that later'. Do not start iPhone work unprompted.
+  **NEXT 3 TASKS (these replace every older list below):**
+  (1) David's bug fixes - he arrives with them; start there.
+  (2) The heading-gap fix rides in the next build: on `build`, the two looks first (ai-results review.md, a
+  scripts/selfcheck/RUN push), bump to 1.475 + whats-new ('no blank space before a heading in page mode').
+  (3) Still waiting on David's phone checks: TESTING.md '1.473, on the phone', '7 Dec evening - check-up fixes', and the
+  XDA story on the Fold. Older open items from 1.472: Fold fast scrolling in All Stories, welcome steps, Settings cards.
+
+- **7 Dec 2026, 4:30 PM Pacific - iPhone TEST build works (David asked; ideas only, nothing decided).** `.github/workflows/ios-test.yml`
+  builds the same `www` with Capacitor 7 iOS on a GitHub Mac (simulator, no signing, no Apple account), opens it on an
+  iPhone 16 and an iPad Air, screenshots + logs to the `ios-results` branch. Start: push a change to `ios-test/RUN`.
+  Result: builds first try, no app changes; welcome screen right on both, dark mode follows the device. TAP-THROUGH
+  (`ios-test/drive.js`, injected into the test copy only): 6/6 sites, 160 stories, pictures, story opens, page turns on
+  iPad, back, All Stories, scroll - no errors. iPhone top bars ran under the clock: `contentInset:'always'` did NOT fix
+  it (added a bottom strip); `ios-test/ios.css` (`.top` and `#rd .bar` padding + `env(safe-area-inset-top)`) DOES -
+  move it into www scoped to iPhone if David goes ahead. Tree icon from docs/app/icon-512.png via sips: works. Not yet:
+  audio (read-aloud, Play Daily), sharing, Android-only parts (widgets, read-aloud,
+  background refresh). Advice given: iPhone app via Capacitor beats a web-only subscription; skip iPhone widgets at
+  first; keep the five Android widgets but add no more. Subscriber web sign-in idea: Google sign-in + sync via the
+  reader's own Google Drive (no CyPress server holding feeds) - not started.
+
+- **7 Dec 2026, 3:40 PM Pacific - 1.474 BUILT OK (main 66275cf, phone build green at 3:32 PM, every gate passed). DAVID's Fold video (XDA story,
+  pages): columns end early before a heading. Cause: heading + subheading + picture/pull quote kept together, jump whole to
+  the next column; `fillVoids` only moved a picture that itself opened a column. FIX on the branch (not on main): a heading
+  run opening a column with a picture/quote under it -> the picture trades places with the next paragraph (once).
+  Guard: 'Headings over pictures' in tests/column_voids.js (failed before at 1100x820, 54% column). Goes in the next build.**
+- **7 Dec 2026, 2:40 PM Pacific - DAVID: 'Build'. 1.474 (web 2026.12.07d) = the check-up fixes below; bumped + whats-new on
+  the branch. Second look: nothing wrong. Screen check-up: 0 broken; it showed the Developing-dot fix missed Black & White
+  at night (`einkd`), now `^=eink`. Waiting for the branch's Layout check on the last commit, then merge to main.**
+- **7 Dec 2026, 2:19 PM Pacific - new session; branch is now `claude/handoff-continuation-rvakdu` (= hbuvxo + this work).**
+  Task (2) DONE on the branch, not built: the six screen check-up items + Coast leftovers (details at the end of FIXES.md,
+  phone checks at the end of TESTING.md). Each re-photographed with `ONLY=n node scripts/selfcheck/run.js`; related tests
+  pass (st3 flaked under 13 parallel suites, passes alone). Layout grid not run (no magazine change); the build gate runs it.
+  **Next:** (1) David's phone findings on 1.473 (TESTING.md '1.473, on the phone'). (2) Offer `build` for these fixes
+  (two looks first). (3) Still open from 1.472: Fold fast scrolling in All Stories, welcome steps, Settings cards.
 
 - **7 Dec 2026, 2:00 PM Pacific - DAVID: 'When you're done with the build etc. Let's do a hand off.' 1.473 BUILT OK.**
   main = 1.473 = commit 8c6f06f, phone build green (all gate rows, guards, speed) at about 1:57 PM PT; web app live.

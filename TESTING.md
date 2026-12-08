@@ -3206,7 +3206,25 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] Open a story in pages, switch to scrolling (reader settings): "Keep reading" sits under the story, nothing off to the right.
 - [ ] All Stories, Latest and Top: scroll a long way; never three stories in a row from one site.
 
-## 8 Dec 2026 - Shorts keep their bar (branch claude/handoff-continuation-ysslyl, not built)
+## 7 Dec 2026, evening - check-up fixes (branch claude/handoff-continuation-rvakdu), not built
+- [ ] Daily cover at larger text on a small phone: "40 left" and the time on two lines with no dot hanging at the end of the first; at normal text the dot is there between them.
+- [ ] Daily cover on the Fold and on a small phone: the player bar and Play Daily sit inside the gold frame with a little room below.
+- [ ] Search on the unfolded Fold: while searching, only the menu, the box and the magnifier show; the box is wide.
+- [ ] Search results: on the second text-only card the big letter is faint behind the headline.
+- [ ] Daily, lower down: on text-only rows the time / read-length line starts under the headline.
+- [ ] Black & White (and High Contrast): the dot beside DEVELOPING has no pale box around it.
+
+## 7 Dec 2026, 3:40 PM - blank space before headings in pages (branch, after 1.474, not built)
+- [ ] Fold, pages, the XDA story 'I gave five AI coding tools the same codebase': no column ends 5+ lines early before a heading; the picture or pull quote under a heading may now sit one paragraph lower.
+
+## 8 Dec - David's four findings (on the branch, not built)
+- [ ] All Stories opens with a story that has a picture (not the Nature color bar) whenever any story has one.
+- [ ] Valley News crash story: no avocado banner between the AI summary and the text.
+- [ ] Reading for 10+ minutes, switch out of the app for a few seconds and back: no refresh (progress bar stays away). Away 3+ minutes: it refreshes.
+- [ ] Wi-Fi blip / waking the phone: no refresh unless the connection was really down 30 s or more.
+- [ ] Night theme, All Stories on the Fold: fast flings no longer show empty green screens (list pictures lost their night filter; story pages keep it). Pictures in the list may look a touch brighter at night.
+
+## 8 Dec 2026 - 1.476: Shorts keep their bar
 - [ ] Videos page, Fold and phone: play a Short in the Shorts row, scroll away - the bar at the bottom shows its title and pause, not a lone ×.
 - [ ] Tap that bar: the Short pops up as an upright floating player; ▾ tucks it back, × closes it.
 - [ ] Scroll back to the Short: it returns to its tile and keeps playing.

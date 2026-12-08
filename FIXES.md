@@ -425,4 +425,12 @@ retune. Gates can be run on a branch for free with `[apk]` in the commit message
 - [x] High Contrast, Fold: the small icon beside the DEVELOPING label sits in a pale box that looks mismatched. (`05-all.jpg`)
 - [x] Remove the two leftover CSS rules for the retired Coast theme.
 - Not bugs, do not chase: the check's stand-in pictures are screenshots (reported as "badly cropped"), and a headline passing under the docked tabs mid-scroll.
-- (8 Dec 2026) All seven above DONE on `claude/handoff-continuation-ysslyl`, checked by re-taking the 7 Dec photos (`DAY=20794 node scripts/selfcheck/run.js`). The High Contrast "box" was the live dot's pulse caught mid-animation and squared off by the Square corners setting (`html.sq *`); dots now stay round.
+- DONE 7 Dec 2026 evening (branch claude/handoff-continuation-rvakdu, not built): all seven. Player line: the dot sits in the gap and is clipped when the time wraps (`.qsg`). Search letter: pick 7 (opacity .3) no longer hits the paper cards after a colored one (.1). Fold search: `body.split` hides the title and the two icons while searching, as on a phone. Play Daily: `.dcv-prog` bottom padding 14 -> 26px, clear of the frame drawn 12px in. List rows with no picture: time line starts at the left. Black & White: no ripple around the Developing dot. Coast's two 7 Dec rules removed. Each re-photographed with `ONLY=n node scripts/selfcheck/run.js`.
+
+## Queued from the 1.475 screen check-up (8 Dec; none from the 1.475 changes)
+- Fold side list: top chip row clipped under the header (comic open; Search filter chips). Most worth doing.
+- Daily at 130% on the Fold, Black & White: intro line in wide capitals + heavy quote bar crowd the narrow column.
+- Daily, small phone, Rosewood night: big headline wraps short and ragged.
+- Daily cover player (Fold, Cypress night, Smoother scrolling off): Play Daily still pushes the bar's right edge.
+- Fold story with one site, High Contrast: left header wraps 'All Stories' to two lines over 'Last hour'.
+- Small: Search count + Follow button wrap at 130%; Daily cover stat boxes uneven at 130%; tiny download button; Settings row gap.
