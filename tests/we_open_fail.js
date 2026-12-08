@@ -30,9 +30,10 @@ const { openApp } = require('../scripts/edition/app');
       /* build 695, David's diagnostics: 'nothing came back' in 542 ms and 14x TypeError: Failed to fetch.
          getFull RESOLVES with nothing - it does not reject - and the reader must be told retrying will not help. */
       await p.evaluate(() => { window.__bad = 2 }); await p.click('.we-cv .we-h a'); await p.waitForTimeout(2000);
-      const r = await p.evaluate(() => ({ open: WE.sp != null, gone: (WE.gone && WE.gone.size) || 0, said: [...document.querySelectorAll('.we-sp p')].map(x => x.textContent).join(' ') }));
+      const r = await p.evaluate(() => ({ open: WE.sp != null, gone: (WE.gone && WE.gone.size) || 0, said: [...document.querySelectorAll('.we-sp p')].map(x => x.textContent).join(' '), card: !!document.querySelector('.we-sp a.we-cont[href]') }));
       if (!r.open) bad(w.name + ': the refused story was closed under the reader');
-      else if (!/would not send the story/i.test(r.said)) bad(w.name + ': a refused story still says "' + r.said.slice(0, 60) + '"');
+      /* a refusal ends with the 'Continue at <site>' card, the magazine's way of sending the reader on (8 Dec 2026) */
+      else if (!r.card) bad(w.name + ': a refused story has no Continue at card; it says "' + r.said.slice(0, 60) + '"');
       else if (r.gone) bad(w.name + ': the refused story was removed from the issue');
       else ok(w.name + ': a story the publisher refuses says so, and stays in the issue');
       await p.evaluate(() => weRdClose()); await p.waitForTimeout(900);
