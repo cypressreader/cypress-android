@@ -28,7 +28,7 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
-- **8 Dec 2026, 9:35 PM Pacific - DAVID: 'Build'. Branch `claude/handoff-continuation-ysslyl` = main (1.475) + the Shorts fix, as 1.476.**
+- **8 Dec 2026, 9:54 PM Pacific: 1.476 MERGED to main (980b69e), phone build running. Earlier, 9:35 PM - DAVID: 'Build'. Branch `claude/handoff-continuation-ysslyl` = main (1.475) + the Shorts fix, as 1.476.**
   This session started from hbuvxo, not knowing that another session had built 1.474 and 1.475 on main the same
   afternoon. Its seven check-up fixes duplicated main's own (main's versions were kept; this session's were dropped
   in the merge). Only new thing: Shorts scrolled away docked as a 36px sliver (David's Fold recording), fixed with
