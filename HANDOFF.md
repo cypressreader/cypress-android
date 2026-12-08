@@ -28,6 +28,18 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+- **7 Dec 2026, 5:44 PM Pacific - HANDOFF. DAVID: 'Let's handoff because I have some bug fixes to do.'**
+  main = 1.474 (66275cf), phone build green, web live. Branch `claude/handoff-continuation-rvakdu` = main + one app fix
+  not yet built (blank space before headings in page mode, `fillVoids`, guard in tests/column_voids.js) + the iPhone test
+  build (dev-only, `.github/workflows/ios-test.yml`, `ios-test/`) + notes. Nothing running, no check in flight.
+  iPhone: David was curious only - 'I'll worry about that later'. Do not start iPhone work unprompted.
+  **NEXT 3 TASKS (these replace every older list below):**
+  (1) David's bug fixes - he arrives with them; start there.
+  (2) The heading-gap fix rides in the next build: on `build`, the two looks first (ai-results review.md, a
+  scripts/selfcheck/RUN push), bump to 1.475 + whats-new ('no blank space before a heading in page mode').
+  (3) Still waiting on David's phone checks: TESTING.md '1.473, on the phone', '7 Dec evening - check-up fixes', and the
+  XDA story on the Fold. Older open items from 1.472: Fold fast scrolling in All Stories, welcome steps, Settings cards.
+
 - **7 Dec 2026, 4:30 PM Pacific - iPhone TEST build works (David asked; ideas only, nothing decided).** `.github/workflows/ios-test.yml`
   builds the same `www` with Capacitor 7 iOS on a GitHub Mac (simulator, no signing, no Apple account), opens it on an
   iPhone 16 and an iPad Air, screenshots + logs to the `ios-results` branch. Start: push a change to `ios-test/RUN`.
