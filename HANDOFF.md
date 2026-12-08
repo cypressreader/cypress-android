@@ -28,6 +28,15 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+- **7 Dec 2026, 4:30 PM Pacific - iPhone TEST build works (David asked; ideas only, nothing decided).** `.github/workflows/ios-test.yml`
+  builds the same `www` with Capacitor 7 iOS on a GitHub Mac (simulator, no signing, no Apple account), opens it on an
+  iPhone 16 and an iPad Air, screenshots + logs to the `ios-results` branch. Start: push a change to `ios-test/RUN`.
+  Result: builds first try, no app changes; welcome screen right on both, dark mode follows the device. Not yet: tapping
+  through (feeds loading, reader, audio), the CyPress icon (stand-in icon now), Android-only parts (widgets, read-aloud,
+  background refresh). Advice given: iPhone app via Capacitor beats a web-only subscription; skip iPhone widgets at
+  first; keep the five Android widgets but add no more. Subscriber web sign-in idea: Google sign-in + sync via the
+  reader's own Google Drive (no CyPress server holding feeds) - not started.
+
 - **7 Dec 2026, 3:40 PM Pacific - 1.474 BUILT OK (main 66275cf, phone build green at 3:32 PM, every gate passed). DAVID's Fold video (XDA story,
   pages): columns end early before a heading. Cause: heading + subheading + picture/pull quote kept together, jump whole to
   the next column; `fillVoids` only moved a picture that itself opened a column. FIX on the branch (not on main): a heading
