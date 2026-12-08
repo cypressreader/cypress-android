@@ -50,6 +50,12 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" "$P" || true
           /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" "$P" || true
           npx cap sync ios 2>&1 | tee -a "$OUT/cap-add.log"
+          # the CyPress tree icon (docs/app/icon-512.png, the web app's), enlarged to Apple's 1024 px and without transparency
+          I=$(find ios/App/App/Assets.xcassets/AppIcon.appiconset -name '*.png' | head -1)
+          if [ -n "$I" ]; then
+            sips -z 1024 1024 docs/app/icon-512.png --out /tmp/i.png > /dev/null && sips -s format jpeg /tmp/i.png --out /tmp/i.jpg > /dev/null && sips -s format png /tmp/i.jpg --out "$I" > /dev/null
+            echo "icon: $(basename "$I") $(sips -g pixelWidth -g hasAlpha "$I" | tail -2 | tr -s ' ' | tr '\n' ' ')" >> "$OUT/report.txt"
+          else echo "icon: no AppIcon file found" >> "$OUT/report.txt"; fi
           # TEST COPY ONLY: the script that taps through the app (ios-test/drive.js) goes into the copied page, never into www/
           PUB=ios/App/App/public
           cp ios-test/drive.js "$PUB/drive.js"
@@ -91,6 +97,7 @@ jobs:
             sleep 8
             # and once more in dark mode
             xcrun simctl ui "$UDID" appearance dark || true; sleep 4; xcrun simctl io "$UDID" screenshot "$OUT/$2-dark.png" > /dev/null 2>&1
+            xcrun simctl terminate "$UDID" com.cypress.reader || true; sleep 2; xcrun simctl io "$UDID" screenshot "$OUT/$2-home.png" > /dev/null 2>&1
             grep 'CYT' "$OUT/$2-app.log" > "$OUT/$2-steps.txt" || echo "no CYT lines in the app log" > "$OUT/$2-steps.txt"
             xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'process == "App"' > "$OUT/$2-system.log" 2>/dev/null || true
             xcrun simctl shutdown "$UDID" || true
