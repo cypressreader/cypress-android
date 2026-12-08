@@ -3231,3 +3231,5 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] (after 1.476, branch) Tap a Short in the Shorts row: it opens in the big screen at the top, standing upright and nearly screen-tall; its title sits under it. Tap an Up next video afterwards: the big screen goes back to widescreen.
 - [ ] (after 1.476, branch) Scroll down All Stories, tap Search, type a word: the results start at the top with All / Unread / Saved fully visible under the search box (Fold and phone).
 - [ ] (after 1.476, branch) Add a site: type `@Gargron@mastodon.social`, then paste `https://mastodon.social/tags/photography`, then type a Bluesky name like `bsky.app`-style `someone.bsky.social` - each adds and shows posts. Type `r/news`: a clear message says Reddit stopped sharing posts with reader apps in November 2026, and nothing is added. The hint under the box mentions Mastodon and Bluesky.
+
+- 8 Dec 2026, David on 1.477: Short opens big - VERIFIED. r/news shows the Reddit note - VERIFIED. Mastodon/Bluesky follow not tried (no accounts; none needed - any public name works). Search starting at the top: not reported yet.
