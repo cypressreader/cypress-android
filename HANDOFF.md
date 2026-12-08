@@ -34,7 +34,7 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   in the merge). Only new thing: Shorts scrolled away docked as a 36px sliver (David's Fold recording), fixed with
   `.vd.vdsh>.cyv.cyd{aspect-ratio:auto}`; guard `tests/short_dock.js` in the guards row. Before a session starts work,
   `git log origin/main` - main may have moved past the handoff branch.
-  David, 10:20 PM: 'Yes it should' (a Short opens big). DONE on the branch, NOT built: a tapped Short takes the big
+  David, about midnight 8-9 Dec: 'Yes it should' (a Short opens big). DONE on the branch, NOT built: a tapped Short takes the big
   screen at the top like Up next (`.vdn` instead of `.vdn:not(.vdsh)` in the [data-cyt] click handler; the lead gets
   `vdsh`), upright, width min(min(72vh,640px)*9/16,100%). tests/short_dock.js checks it (Fold 343x610, phone 360x640).
 
