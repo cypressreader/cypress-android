@@ -11403,7 +11403,7 @@ function switchReader(){
  layout();applyHl();
 }
 function toggleWeb(auto){
- const w=$('.web'),b=$('#wb');if(!w)return;if(w.hidden&&curA&&socPost(curA.link)){extOpen(curA.link);return}if(R.T){D=null;endTurn(false)}
+ const w=$('.web'),b=$('#wb');if(!w)return;if(R.T){D=null;endTurn(false)}if(w.hidden&&curA&&socPost(curA.link)){extOpen(curA.link);return}
  if(!w.hidden){w.hidden=true;R.web=false;b.innerHTML=svg(GLOBE);b.title='View the site in the app';return}
  w.hidden=false;R.web=true;R.auto=!!auto;b.innerHTML=svg(PAGE);b.title='Back to reader view';loadWeb();
 }
