@@ -167,10 +167,21 @@ const WORDS_URL='https://generativelanguage.googleapis.com/v1beta/openai/chat/co
    sand colour. Each story is handed a light instead, the same one every time for the same story, so a magazine
    of paintings runs from dawn to night and the cover's colour match has something different to match each day. */
 const LIGHT=['misty dawn','pale overcast morning','bright winter noon','late-afternoon gold','blue dusk','warm lamplight at night','rainy evening','moonlit night'];
+/* A GRAVE STORY IS PAINTED, AND PAINTED WITH RESPECT (David, 8 Dec 2026: 'Painted art is about expression. It's ok
+   to have it painted as long as it's respectful'). The first painted sample for a mass shooting was a chained
+   padlock at dusk - a clever symbol, which is exactly what a grave story must not get. So a story about death,
+   killing, disaster or war is briefed as a quiet memorial: soft light, muted colour, an object of mourning or of
+   ordinary life left behind. Never the event, a weapon, damage, or a symbol that comments. The eye that reviews
+   every picture rejects anything still wrong in tone. */
+const GRAVE=/\b(kill(s|ed|ing)?|dead|death|deaths|died|dies|murder\w*|shoot(ing|ings)?|shot|massacre|gunman|victims?|funeral|mourn\w*|war|bomb\w*|attack(s|ed)?|crash(ed)?|disaster|earthquake|flood(s|ing)?|wildfire)\b/i;
+const GRAVE_NOTE='This is a grave story about loss of life. The painting must be quiet and respectful: soft, gentle light '
+ +'(a still overcast morning or a calm dusk), muted colour, and a subject of remembrance or of ordinary life left '
+ +'behind - candles, flowers laid on a step, an empty bench, a porch light left on. Never the event, a weapon, '
+ +'damage, police tape, a lock or chain, or any symbol that makes a point about it.';
 async function askIdea(st){
  const r=await post(WORDS_URL,{model:WORDS,max_tokens:90,temperature:.6,
   messages:[{role:'system',content:BRIEF},
-   {role:'user',content:'Headline: '+String(st.t||'')+'\nStandfirst: '+String(st.dek||'')+'\nLight for this one: '+LIGHT[parseInt(key(st.l||st.t),36)%LIGHT.length]}]});
+   {role:'user',content:'Headline: '+String(st.t||'')+'\nStandfirst: '+String(st.dek||'')+(GRAVE.test(st.t+' '+(st.dek||''))?'\n'+GRAVE_NOTE:'\nLight for this one: '+LIGHT[parseInt(key(st.l||st.t),36)%LIGHT.length])}]});
  if(r.code!==200||!r.json||r.json.error||!r.json.choices){
   const why=(r.json&&r.json.error&&r.json.error.message)||r.raw||('HTTP '+r.code);
   return{err:why};
@@ -236,10 +247,19 @@ async function finish(tab,bytes){
  const mime=(bytes[0]===0xFF&&bytes[1]===0xD8)?'image/jpeg':'image/png';
  const out=await tab.evaluate(async ([d,m,AW,AH])=>await new Promise(res=>{
   const im=new Image();
-  im.onload=()=>{const W0=im.naturalWidth,H0=im.naturalHeight,ins=Math.round(Math.min(W0,H0)*.02);
+  im.onload=()=>{const c0=document.createElement('canvas');c0.width=im.naturalWidth;c0.height=im.naturalHeight;
+   const x0=c0.getContext('2d');x0.drawImage(im,0,0);const px=x0.getImageData(0,0,c0.width,c0.height).data,CW=c0.width,CH=c0.height;
+   /* a painter sometimes leaves a band of bare white paper round the edge (the first respectful painting of a grave
+      story had one on three sides). A line that is almost all near-white is paper, not painting: trimmed, up to
+      15% a side, before the picture is cut to the page's shape. */
+   const blank=(x1,y1,x2,y2)=>{let w=0,n=0;for(let y=y1;y<=y2;y+=2)for(let xx=x1;xx<=x2;xx+=2){const i=(y*CW+xx)*4;n++;if(px[i]>232&&px[i+1]>228&&px[i+2]>220)w++}return w/n>.96};
+   let L=0,T=0,Rt=CW-1,B=CH-1;const mx=Math.round(CW*.15),my=Math.round(CH*.15);
+   while(L<mx&&blank(L,T,L,B))L+=2;while(CW-1-Rt<mx&&blank(Rt,T,Rt,B))Rt-=2;
+   while(T<my&&blank(L,T,Rt,T))T+=2;while(CH-1-B<my&&blank(L,B,Rt,B))B-=2;
+   const W0=Rt-L+1,H0=B-T+1,ins=Math.round(Math.min(W0,H0)*.02);
    let W=W0-ins*2,H=Math.round(W*AH/AW);if(H>H0-ins){H=H0-ins;W=Math.round(H*AW/AH)}
-   const ox=Math.round((W0-W)/2),oy=Math.round((H0-H)*.3);
-   const o=document.createElement('canvas');o.width=Math.min(W,AW);o.height=Math.round(o.width*H/W);
+   const ox=L+Math.round((W0-W)/2),oy=T+Math.round((H0-H)*.3);
+   const o=document.createElement('canvas');o.width=AW;o.height=AH;
    o.getContext('2d').drawImage(im,ox,oy,W,H,0,0,o.width,o.height);
    res({u:o.toDataURL('image/jpeg',.88),w:o.width,h:o.height})};
   im.onerror=()=>res(null);

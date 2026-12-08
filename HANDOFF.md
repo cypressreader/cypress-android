@@ -94,6 +94,11 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   picture; the app's weTint still checks contrast). --selfcheck behaves; dry run on live: #133524/#49b780.
   Samples: 3 rounds of --sample into scratchpad paint/sample (the last round on topic, varied light).
   Carried-over stories keep their old flat drawings until redrawn, so the first painted issue may mix the two.
+  GRAVE STORIES (David: 'Painted art is about expression. It's ok to have it painted as long as it's respectful'):
+  draw.js `GRAVE` regex (killed/death/shooting/war/disaster...) swaps the story's light for `GRAVE_NOTE`: quiet memorial,
+  soft light, muted colour, candles/flowers/empty bench; never the event, a weapon, tape, a lock or chain. The mass
+  shooting went from a chained padlock to an empty rocking chair on a porch. `finish()` now trims bare white paper
+  borders (up to 15% a side) and always writes 1200x720.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
