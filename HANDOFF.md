@@ -42,6 +42,12 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   NHQ20260830_admin_0002, NASA/John Kraus). Tonight's real cover drawing (we-art/xl9xei-c.jpg) is an unreadable abstract.
   Copyright mockups: https://claude.ai/artifact/SuUK1eF2DdbpMGYpS3VXPa (teaser preview + in-app sheet, opt-out footer).
   Waiting on David's pick; nothing in the app changed.
+  FOLD/TABLET COVER (David: 'picture only takes the top half, bottom looks plain'): real-app shots (script pattern =
+  tests/we_cover_legible.js: route https://cover.test, set weEd(WE.d).cover, render) added to the samples artifact.
+  Cause in the cover code (~line 18523): a drawing or a <1600px photo is FRAMED (`fdr`/`fph`, aspect clamped 1-2.2) =
+  a band over the top of the spread + plain green text block; full-bleed (`okFull`) darkens the whole picture under
+  the text. Proposed: on two-page screens a picture page + text page (left page all picture, masthead on a small top
+  shade only; right page solid with lead + teasers). Needs the layout grid. Not started.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
