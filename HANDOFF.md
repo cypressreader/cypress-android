@@ -73,6 +73,9 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   rebuilds. Tests we_cover_hold/legible, we_fold_nav, fold_stale, fold_story, unfold_cost: 0 FAILs. Artifact with all
   shots: https://claude.ai/artifact/KrEkeysWffPxEY6f5B6Kwp. Open choice offered: nudge the picture down sideways so
   the painting's microphone clears the masthead shade.
+  PHONE MATCHED TOO (David: 'Phone should also match the tablet style of color matching'): the one-page cover gets
+  `we-tn` + the tint when it has a picture (ok||cvf); page = --cvg; a photo cover (`we-on`) fades into --cvg from ~26%
+  down to solid at 60% and its cover-lines box loses the black gradient. Cover tests 0 FAILs. Artifact v3 shows it.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
