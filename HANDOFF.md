@@ -36,6 +36,11 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   Tonight's check-up (folder `nights/2026-12-07` on `self-check` now holds the 8 Dec run) has NEW findings not yet looked at:
   comic/search chips cut by the header on the Fold, "All Stories" title wrapping beside three icons, Daily cover date
   lines touching, "23 READY OFFLINE" box wrapping, Settings row gap. Read README.md there before picking.
+  **8:50 PM - David's Fold video recording ("Shorts sometimes don't show the player bar or pip when scrolling; small videos
+  stay in player mode and don't expand"): FIXED (781de9b).** The Shorts tile's `aspect-ratio:9/16` also hit the docked
+  player, making the 64px bar 36px wide (just a stray x, nothing to tap to pop it up). Guard `tests/short_dock.js` in
+  the build's guards row. Asked David whether "don't expand" also means a Short should open big on the first tap
+  (today it plays in its widened tile in the Shorts row; Up next videos play in the big screen at the top).
   **NEXT 3 TASKS:** (1) David's phone findings on 1.473 (list at the end of TESTING.md) - waiting on him.
   (2) Tonight's check-up findings above (look, then fix the real ones). (3) Still open from 1.472: Fold fast-scroll
   stutter in All Stories, welcome steps, Settings cards.
