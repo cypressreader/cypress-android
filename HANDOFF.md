@@ -28,6 +28,18 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+- **7 Dec 2026, ~9:30 PM Pacific - branch `claude/handoff-continuation-ysslyl` (= hbuvxo + one fix commit). NOT built; main is still 1.473.**
+  Task (2) DONE: all seven items queued at the end of FIXES.md (six screen check-up items + the two Coast leftover rules),
+  each checked by re-taking that night's photos (`DAY=20794 node scripts/selfcheck/run.js`, OUT= in the scratchpad).
+  Tests touching those parts: cover_art, trend_strip 0 FAIL. No version bump / whats-new yet (do it on `build`).
+  Found on the way: the High Contrast "pale box" was the Developing dot's pulse squared off by Square corners (`html.sq *`).
+  Tonight's check-up (folder `nights/2026-12-07` on `self-check` now holds the 8 Dec run) has NEW findings not yet looked at:
+  comic/search chips cut by the header on the Fold, "All Stories" title wrapping beside three icons, Daily cover date
+  lines touching, "23 READY OFFLINE" box wrapping, Settings row gap. Read README.md there before picking.
+  **NEXT 3 TASKS:** (1) David's phone findings on 1.473 (list at the end of TESTING.md) - waiting on him.
+  (2) Tonight's check-up findings above (look, then fix the real ones). (3) Still open from 1.472: Fold fast-scroll
+  stutter in All Stories, welcome steps, Settings cards.
+
 - **7 Dec 2026, 2:00 PM Pacific - DAVID: 'When you're done with the build etc. Let's do a hand off.' 1.473 BUILT OK.**
   main = 1.473 = commit 8c6f06f, phone build green (all gate rows, guards, speed) at about 1:57 PM PT; web app live.
   This branch = main + HANDOFF-only commits. Nothing in flight, no check running. Both pre-build looks were read and
