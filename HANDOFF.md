@@ -28,7 +28,7 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
-- **8 Dec 2026, 6:55 PM Pacific - 1.475 MERGED to main (4482138); phone build running.** Checks before merge: second look
+- **8 Dec 2026, 6:55 PM Pacific - 1.475 MERGED to main (4482138); phone build GREEN at 7:13 PM, web live.** Checks before merge: second look
   clean, Tests + Layout check passed on ef602aa, screen check-up 0 broken (its 'looks wrong' items are older, queued at the end
   of FIXES.md - the Fold side-list chips clipped under the header is the one most worth doing).
   **NEXT 3 TASKS:** (1) David's phone checks of 1.475 (end of TESTING.md, '8 Dec'); scrolling blanks are the one to hear about.
