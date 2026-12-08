@@ -3216,3 +3216,9 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 
 ## 7 Dec 2026, 3:40 PM - blank space before headings in pages (branch, after 1.474, not built)
 - [ ] Fold, pages, the XDA story 'I gave five AI coding tools the same codebase': no column ends 5+ lines early before a heading; the picture or pull quote under a heading may now sit one paragraph lower.
+
+## 8 Dec - David's four findings (on the branch, not built)
+- [ ] All Stories opens with a story that has a picture (not the Nature color bar) whenever any story has one.
+- [ ] Valley News crash story: no avocado banner between the AI summary and the text.
+- [ ] Reading for 10+ minutes, switch out of the app for a few seconds and back: no refresh (progress bar stays away). Away 3+ minutes: it refreshes.
+- [ ] Wi-Fi blip / waking the phone: no refresh unless the connection was really down 30 s or more.

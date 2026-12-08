@@ -28,6 +28,16 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+- **8 Dec 2026, 5:54 PM Pacific - DAVID's four findings (1.474, Fold). Three fixed on the branch, not built:**
+  (a) All Stories cover = Nature color bar: folder lead score now gives a picture +1000 (line ~8187), so a story with a picture always wins.
+  (b) Valley News avocado ad in the story: ADPATH knows ad-size names (728x90...) and 'leaderboard'; inAdBox knows AdRotate
+  (`gofollow`, `g-single`) and links with utm_medium=paid/cpc/display. Guard: tests/ad_banner.js.
+  (c) 'Refreshing a lot': coming back refreshed if the last refresh was 10+ min ago even after a few seconds away -> now also
+  needs 3+ min away (AWAY0); the 'online' event (Android sends it on wake) refreshed -> now only after a 30 s+ outage (OFF0).
+  (d) NOT done: scroll stutter + story text shifting on page turns (he wants promo video footage). Diagnostics: slow frames
+  are quietRender 256-297 ms and loadFlush 314 ms in the first 20 s (redraws as feeds land), a 0.92 jump at 25 s and scroll
+  moved by code 5379>6061>5379 at 29 s after a redraw. Asked David for a short video of the page-turn shift.
+
 - **8 Dec 2026, 5:45 PM Pacific - new session; branch is now `claude/handoff-continuation-1tuhb8` (= rvakdu + main's 8 Dec edition commits). Nothing changed in the app; waiting for David's bug fixes (task 1 below).**
 
 - **7 Dec 2026, 5:44 PM Pacific - HANDOFF. DAVID: 'Let's handoff because I have some bug fixes to do.'**
