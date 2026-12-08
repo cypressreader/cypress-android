@@ -3222,3 +3222,4 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] Valley News crash story: no avocado banner between the AI summary and the text.
 - [ ] Reading for 10+ minutes, switch out of the app for a few seconds and back: no refresh (progress bar stays away). Away 3+ minutes: it refreshes.
 - [ ] Wi-Fi blip / waking the phone: no refresh unless the connection was really down 30 s or more.
+- [ ] Night theme, All Stories on the Fold: fast flings no longer show empty green screens (list pictures lost their night filter; story pages keep it). Pictures in the list may look a touch brighter at night.

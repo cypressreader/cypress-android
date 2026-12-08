@@ -37,6 +37,11 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   (d) NOT done: scroll stutter + story text shifting on page turns (he wants promo video footage). Diagnostics: slow frames
   are quietRender 256-297 ms and loadFlush 314 ms in the first 20 s (redraws as feeds land), a 0.92 jump at 25 s and scroll
   moved by code 5379>6061>5379 at 29 s after a redraw. Asked David for a short video of the page-turn shift.
+  VIDEO (18 s fast scroll, All Stories, night, Fold): the screen goes empty green for up to ~2 s during flings = painting
+  can't keep up (not a refresh). Change: dropped the night picture filter on list cards and In-brief photos (each filtered
+  picture painted on its own); story pages keep theirs. Unverified (needs the phone). Next suspects if it persists: cards
+  switched on by cvAhead's observer in bursts mid-fling; full-size feed pictures decoded for small tiles.
+  The page-turn text shift is NOT in this video - still need one.
 
 - **8 Dec 2026, 5:45 PM Pacific - new session; branch is now `claude/handoff-continuation-1tuhb8` (= rvakdu + main's 8 Dec edition commits). Nothing changed in the app; waiting for David's bug fixes (task 1 below).**
 
