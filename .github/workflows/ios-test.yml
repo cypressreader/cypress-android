@@ -50,6 +50,11 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity dict" "$P" || true
           /usr/libexec/PlistBuddy -c "Add :NSAppTransportSecurity:NSAllowsArbitraryLoads bool true" "$P" || true
           npx cap sync ios 2>&1 | tee -a "$OUT/cap-add.log"
+          # TEST COPY ONLY: the script that taps through the app (ios-test/drive.js) goes into the copied page, never into www/
+          PUB=ios/App/App/public
+          cp ios-test/drive.js "$PUB/drive.js"
+          python3 -c "import sys;p=sys.argv[1];s=open(p).read();i=s.rindex('</body>');open(p,'w').write(s[:i]+'<script src=\"drive.js\"></script>'+s[i:])" "$PUB/index.html"
+          grep -c 'drive.js' "$PUB/index.html" >> "$OUT/report.txt"
 
       - name: Build for the simulator (no signing)
         run: |
@@ -77,11 +82,13 @@ jobs:
             T0=$(date +%s)
             xcrun simctl launch --terminate-running-process --stdout="$PWD/$OUT/$2-app.log" --stderr="$PWD/$OUT/$2-app.log" "$UDID" com.cypress.reader
             echo "$2 launch took $(( $(date +%s) - T0 ))s" >> "$OUT/report.txt"
-            LP=0
-            for t in 4 10 20 40; do sleep $(( t - ${prev:-0} )); prev=$t; xcrun simctl io "$UDID" screenshot "$OUT/$2-${t}s.png" > /dev/null 2>&1; done
+            # the times of drive.js's steps: welcome, loading, front page, story, next page, back, All Stories, scrolled
             prev=0
-            # the same app opened again (a warm start), and once more in dark mode
+            for t in 4 30 58 72 84 95 108 118; do sleep $(( t - prev )); prev=$t; xcrun simctl io "$UDID" screenshot "$OUT/$2-$(printf %03d $t)s.png" > /dev/null 2>&1; done
+            sleep 8
+            # and once more in dark mode
             xcrun simctl ui "$UDID" appearance dark || true; sleep 4; xcrun simctl io "$UDID" screenshot "$OUT/$2-dark.png" > /dev/null 2>&1
+            grep 'CYT' "$OUT/$2-app.log" > "$OUT/$2-steps.txt" || echo "no CYT lines in the app log" > "$OUT/$2-steps.txt"
             xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'process == "App"' > "$OUT/$2-system.log" 2>/dev/null || true
             xcrun simctl shutdown "$UDID" || true
           }
