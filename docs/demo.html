@@ -6126,7 +6126,7 @@ html body #grid#grid#grid.list .card.list-row.noimg .src.src::before{display:non
 <input type="color" id="cp" hidden aria-label="Site color">
 <dialog id="dlg" aria-labelledby="dlg-t"><form method="dialog" id="frm">
  <div class="sh dsh"><h2 id="dlg-t">Add a site</h2><button type="button" class="ib" id="dlgx" aria-label="Close"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <input id="u" placeholder="Search, or paste a site address" aria-label="Search sites, topics or feelings, or paste a site address" required autocomplete="off"><div id="pwwarn" class="pwwarn" role="status" hidden></div><small class="uhint">Try a topic like cooking, or paste a site address</small><div id="err" role="alert"></div><div id="pop"></div>
+ <input id="u" placeholder="Search, or paste a site address" aria-label="Search sites, topics or feelings, or paste a site address" required autocomplete="off"><div id="pwwarn" class="pwwarn" role="status" hidden></div><small class="uhint">Try a topic like cooking, a site address, or a Mastodon or Bluesky account</small><div id="err" role="alert"></div><div id="pop"></div>
  <div id="mwl" class="mwl" hidden><h3 class="ahd">More ways to add</h3><div class="agl"><button type="button" class="arow" id="opmlbtn"><i class="atl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg></i><span><b>Import your list from another app</b></span></button><button type="button" class="arow" id="watchadd"><i class="atl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></svg></i><span><b>Watch a page for changes</b></span></button><button type="button" class="arow" id="savelnk"><i class="atl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></i><span><b>Save a link to read later</b></span></button><button type="button" class="arow" id="teach"><i class="atl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span><b>Teach CyPress a site it can’t find on its own</b></span></button></div></div>
  <details id="adv" class="adv" hidden><summary>Name and folder</summary><label for="n">Name (optional)</label><input id="n">
  <label for="fo">Folder</label><select id="fo"></select>
@@ -12843,13 +12843,16 @@ async function findFeed(url,sig){
  else if(/youtube\.com\/@/.test(url)){try{const t=await fetchText(url,x=>/channelId|channel_id/.test(x));const m=t.match(/"(?:channelId|externalId)":"(UC[\w-]+)"/)||t.match(/channel_id=(UC[\w-]+)/);if(m)url='https://www.youtube.com/feeds/videos.xml?channel_id='+m[1]}catch(e){}}
  /* B46: URL-pattern shortcuts — no scraping needed */
  else if(nlFeed(url))url=nlFeed(url);
- else{const rd=url.match(/(?:www\.)?reddit\.com\/r\/([A-Za-z0-9_]+)/);if(rd)url='https://www.reddit.com/r/'+rd[1]+'/.rss';
- else{const gh=url.match(/(?:www\.)?github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/);if(gh)url='https://github.com/'+gh[1]+'/'+gh[2]+'/releases.atom'}}
+ else{const gh=url.match(/(?:www\.)?github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/);if(gh)url='https://github.com/'+gh[1]+'/'+gh[2]+'/releases.atom'}
  const u=new URL(url),h=u.hostname.replace(/^www\./,''),k=Object.keys(KNOWN).find(k=>h===k||h.endsWith('.'+k));
  /* B2: one stop signal for every request below; a caller that gave up (timed out, or the person kept typing) cancels them all */
  const ac=new AbortController(),q=s=>({push(){},sig:s||ac.signal}),stop=()=>{if(ac.signal.aborted)throw new Error('stopped')};
  if(sig){if(sig.aborted)ac.abort();else sig.addEventListener('abort',()=>ac.abort(),{once:true})}
  stop();
+ /* Reddit switched its feeds off on 13 Nov 2026: say so instead of adding a site that never loads */
+ if(isReddit(url))throw 'reddit';
+ /* a Mastodon hashtag page names itself as its feed; the feed is the same address plus .rss */
+ if(/^\/tags\/[^/.]+\/?$/.test(u.pathname)){const t=u.origin+u.pathname.replace(/\/$/,'')+'.rss';try{return{url:t,xml:await fetchText(t,isFeed,q())}}catch(e){stop()}}
  /* a Substack newsletter on its own domain (example.com/p/a-post) keeps its feed at /feed */
  if(/^\/p\/[^/]+/.test(u.pathname)){try{return{url:u.origin+'/feed',xml:await fetchText(u.origin+'/feed',isFeed,q())}}catch(e){stop()}}
  /* the address itself: a feed is used as is, a web page is kept for the feeds it declares */
@@ -13518,8 +13521,8 @@ $('#frm').onsubmit=async e=>{
   if(!known(url))Promise.race([fetchText('https://'+host(url)),new Promise((_,j)=>setTimeout(j,6000))]).then(t=>{const m=new DOMParser().parseFromString(t,'text/html').querySelector('meta[name="theme-color"]');if(m&&/^#[0-9a-f]{3,8}$/i.test(m.content)&&S.feeds.includes(f)){f.color=m.content;save();render()}}).catch(()=>{});
  }catch(x){
   let q=$('#u').value.trim(),bad=false;try{bad=!/\./.test(new URL(socialUrl(q)).hostname)}catch(_){bad=true}
-  if(bad&&q&&!/[.@\/:]/.test(q)&&x!=='dup'){if(WS.q!==q)webSearch(q);btn.disabled=false;btn.textContent='Add site';return}
-  err.textContent=x==='dup'?'That site is already in your list.':!q?'Type a website address first.':bad?'That doesn’t look like a web address. Try something like example.com.':!navigator.onLine?'You’re offline, so CyPress couldn’t check that address. Connect and try again.':'CyPress couldn’t find stories at that address. Nothing was added. Check the spelling, or type the site’s name to search for it. If the address is right, tap “Teach CyPress” below and it will try to learn the site from its page.'}
+  if(bad&&q&&!/[.@\/:]/.test(q)&&x!=='dup'&&x!=='reddit'){if(WS.q!==q)webSearch(q);btn.disabled=false;btn.textContent='Add site';return}
+  err.textContent=x==='reddit'?'Reddit stopped sharing posts with reader apps in November 2026, so CyPress can’t follow it. Nothing was added.':x==='dup'?'That site is already in your list.':!q?'Type a website address first.':bad?'That doesn’t look like a web address. Try something like example.com.':!navigator.onLine?'You’re offline, so CyPress couldn’t check that address. Connect and try again.':'CyPress couldn’t find stories at that address. Nothing was added. Check the spelling, or type the site’s name to search for it. If the address is right, tap “Teach CyPress” below and it will try to learn the site from its page.'}
  btn.disabled=false;btn.textContent='Add site';
 };
 setTimeout(()=>watchCheck(),8000);
@@ -16604,6 +16607,7 @@ function suggestFeeds(){
 }
 
 /* ---------- social handles ---------- */
+function isReddit(u){return/^https?:\/\/([\w-]+\.)*reddit\.com(\/|$)/i.test(u)}
 function socialUrl(v){
  v=v.trim();let m;
  if(m=v.match(/^\/?r\/([\w]+)\/?$/i))return'https://www.reddit.com/r/'+m[1]+'/.rss';
@@ -20484,6 +20488,7 @@ async function scrapeLearned(f){
 function feedReason(f){
  const nm=f.title||host(f.url);
  if(!navigator.onLine)return 'You’re offline';
+ if(isReddit(f.url))return 'Reddit stopped sharing posts with reader apps in November 2026';
  const l=(FLG[f.id]||[]).join(' ');
  if(/HTTP (404|410)/.test(l))return nm+' may have moved its address';
  if(/HTTP (401|403)/.test(l))return nm+' is blocking CyPress';

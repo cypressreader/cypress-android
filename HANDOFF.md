@@ -39,6 +39,13 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   tests/deep3.js 'update: only once' flaked (~1 in 24): the test browser can start a reload with empty storage and the
   seed script re-planted the old version. Seed now skips reloads. deep/deep2/instant_open/preload_instant share the old
   seed line - same fix if one of them ever flakes after a reload.
+  SOCIAL FRONT DOOR (David asked, 8 Dec ~1 AM PT; branch, not built): REDDIT SWITCHED ITS FEEDS OFF 13 NOV 2026 (TechCrunch
+  30 Sep; tested: every subreddit answers an empty 'Not Found' feed; public API ends March 2027) - do not add Reddit back.
+  findFeed refuses reddit.com with 'reddit' (add-site message says why), feedReason names it for subreddits already
+  followed, Mastodon /tags/x pages -> /tags/x.rss. Hint under the add box mentions Mastodon and Bluesky. Mastodon
+  handles + profile links and Bluesky handles + profile links already worked. X / Threads / Instagram: no feeds exist.
+  tests/feed_discovery.js covers it. On `build` whats-new: 'Follow Mastodon and Bluesky accounts and Mastodon hashtags;
+  Reddit links now explain that Reddit stopped sharing posts with reader apps'.
   On `build`: 1.477 + whats-new line ("Tap a Short and it opens big at the top, standing upright").
   1.476 itself = 1.475 + docked Shorts bar (`.vd.vdsh>.cyv.cyd{aspect-ratio:auto}`; was a 36px sliver, a stray x).
   **Lesson:** this session began from an old handoff branch while another session had built 1.474/1.475 on main, and

@@ -9,7 +9,8 @@ const SITES={
  'c.test':{'/blog/':page(''),'/blog/feed':rss('Blog C')},
  'e.test':{'/':page(''),'/feeds/posts/default':'<feed xmlns="http://www.w3.org/2005/Atom"><title>Blogger E</title><entry><title>p1</title></entry><entry><title>p2</title></entry><entry><title>p3</title></entry></feed>'},
  'g.test':{'/':page('<link rel="alternate" type="application/rss+xml" href="https://feeds.g.test/main?fmt=xml">'),'/main':rss('Wrong')},
- 'feeds.g.test':{'/main':rss('Site G feed')}
+ 'feeds.g.test':{'/main':rss('Site G feed')},
+ 'toot.test':{'/tags/photography':page('<link rel="alternate" type="application/rss+xml" href="https://toot.test/tags/photography">'),'/tags/photography.rss':rss('#photography')}
 };
 (async()=>{
  const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:412,height:860}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
@@ -30,6 +31,9 @@ const SITES={
  r=await find('https://e.test/');ck('finds a Blogger-style feed',r.url==='https://e.test/feeds/posts/default',JSON.stringify(r));
  r=await find('https://g.test/');ck('follows a feed link that points to another host',r.url.startsWith('https://feeds.g.test/main')&&r.title==='Site G feed',JSON.stringify(r));
  r=await find('https://medium.com/@someone');ck('a Medium profile becomes its feed address',/^https:\/\/medium\.com\/feed\/@someone$/.test(r.url||''),JSON.stringify(r));
+ r=await find('https://toot.test/tags/photography');ck('a Mastodon hashtag page becomes its feed (the page names itself as its feed)',r.url==='https://toot.test/tags/photography.rss',JSON.stringify(r));
+ const n0=asked.length;r=await find('https://www.reddit.com/r/gadgets/.rss');ck('Reddit (feeds switched off 13 Nov 2026) is refused with its own reason, without asking Reddit',r.err==='reddit'&&!asked.slice(n0).some(h=>/reddit/.test(h)),JSON.stringify(r));
+ r=await p.evaluate(()=>feedReason({id:'zz',url:'https://www.reddit.com/r/gadgets/.rss',title:'r/gadgets'}));ck('a subreddit already followed says why it does not load',/Reddit stopped sharing/.test(r),r);
  const sh=await p.evaluate(()=>{const fs=[];const o=fetchText;return [socialUrl('r/gadgets'),socialUrl('@someone@mastodon.social'),socialUrl('someone.bsky.social')]});
  ck('shortcuts: subreddit, Mastodon and Bluesky names',sh[0]==='https://www.reddit.com/r/gadgets/.rss'&&sh[1]==='https://mastodon.social/@someone.rss'&&/bsky\.app\/profile\/someone\.bsky\.social\/rss/.test(sh[2]),JSON.stringify(sh));
  ck('no page errors',!errs.length,errs[0]);await b.close();console.log(bad?'feed_discovery '+bad+' FAILED':'feed_discovery all passed');process.exit(bad?1:0)})();
