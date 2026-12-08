@@ -3233,3 +3233,9 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] (after 1.476, branch) Add a site: type `@Gargron@mastodon.social`, then paste `https://mastodon.social/tags/photography`, then type a Bluesky name like `bsky.app`-style `someone.bsky.social` - each adds and shows posts. Type `r/news`: a clear message says Reddit stopped sharing posts with reader apps in November 2026, and nothing is added. The hint under the box mentions Mastodon and Bluesky.
 
 - 8 Dec 2026, David on 1.477: Short opens big - VERIFIED. r/news shows the Reddit note - VERIFIED. Mastodon/Bluesky follow not tried (no accounts; none needed - any public name works). Search starting at the top: not reported yet.
+
+## After 1.478 (branch claude/handoff-continuation-w7ukjv, not built yet)
+- [ ] Bluesky post opens with its text (and pictures), no butterfly logo; Site view opens the browser.
+- [ ] Mastodon post (@Gargron@mastodon.social) opens with its text; Site view opens the browser.
+- [ ] Adding a Bluesky or Mastodon account shows no 'couldn't load the full articles' heads-up.
+- [ ] Black & White day: no black slab cards in All Stories / Search; Fold side by side at large text: 'All Stories' on one line.

@@ -132,6 +132,16 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   OPT-OUT: docs/index.html footer 'For publishers' paragraph (email, gone within a week); scripts/edition/left-out.json
   (sites:[{host,name}]) read by pick.js `leftOut()`: drops the outlet's feeds and any story whose link is on that host
   (lead replaced by the next outlet). Empty list today.
+  AFTER 1.478 (NOT built, on this branch): (a) AGENCY PHOTOS -> PAINTINGS: cover.js AGENCY (AP/AFP/EFE/Reuters/Getty/
+  Shutterstock/...) - `usable` refuses them, draw.js paints those stories; app `WE_AGENCY` in `wePhotoOk`. (b) screen
+  check-up item 9: gold Daily tab bar tucked inside the docked strip (`.bmseg.dtabs .tbi{bottom:0}`); Fold side-by-side
+  <1100px: All Stories title gets its own row (`body.split .tm-day:has(.wmeta){display:block}`); the top-bar 2-line title
+  there is the old deliberate choice (needs 141px, has 109) - left; Black & White DAY: every picture-less card takes the
+  paper (widened `:where(.card.noimg+.card.noimg, html[data-theme=eink] .card.noimg:not(.lead,...))`), lead keeps dark.
+  (c) DAVID'S PHONE (1.478): Bluesky/Mastodon posts opened to the logo (butterfly) / blank Site view, and Add warned
+  'couldn't load full articles'. `socPost(link)`: no fetch, no og picture, no teaser, Site view -> browser (extOpen),
+  preCheck skips all-post feeds. Search tab jumping to top = the 1.477 fix he asked for. New social accounts land in
+  Unfiled (no folder suggestion) - offered, not built.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at

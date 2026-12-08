@@ -297,7 +297,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
  const jobs=[];
  for(const e of f.editions||[])for(const s of e.sections||[])for(const st of s.stories||[]){
   if(NEVER.has(s.name))continue;
-  if(st.photo&&st.photo.url)continue;/* a real photograph always wins */
+  if(st.photo&&st.photo.url&&!require('./cover').agency(st.photo))continue;/* a real photograph always wins - unless a news agency's (cover.js AGENCY): that story is painted */
   if(st.art&&st.art.url&&!REDRAW)continue;/* a drawing already passed an eye: do not spend it again */
   jobs.push({e:e.id,section:s.name,st,big:s.stories[0]===st});/* the story the section opens on */
  }

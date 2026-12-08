@@ -45,9 +45,14 @@ const NOT_COVER=new Set(['Obituary','From the archive','Back page','Review','Exp
 const MARKS=['logo','text','child','body','grief','mugshot'];                               /* the app's WE_CLEAR */
 const ACCUSE=/\b(scandal|charged|accused|alleged|allegedly|indicted|arrested|convicted|guilty|suspect|fraud)\b/i;/* the app's WE_ACCUSE */
 const BIG=1600,FRAMED=1000;
+/* A NEWS AGENCY'S PHOTOGRAPH IS NEVER PRINTED (David, 8 Dec 2026: 'Yes, swap agency photos for paintings'). Agency
+   pictures are licensed to the publisher's own site, not to the magazine; the story gets its painting instead. The
+   app's WE_AGENCY says the same, and draw.js paints these stories as if they had no photograph. */
+const AGENCY={test:c=>/\b(AP|AFP|EFE|EPA-EFE)\b/.test(c)||/associated press|getty|reuters|agence france|shutterstock|alamy|bloomberg|xinhua|anadolu|\bpa (images|wire|media)\b|\bsipa\b|zuma|nurphoto|imagn|sopa images|kyodo|yonhap/i.test(c)};
+const agency=p=>!!(p&&AGENCY.test(String(p.credit||'')));
 
 const usable=(st,min)=>{const p=st&&st.photo;
- return !!(p&&/^https:\/\//.test(p.url||'')&&String(p.credit||'').trim()&&(+p.w||0)>=min&&(+p.w||0)>=(+p.h||0)
+ return !!(p&&!agency(p)&&/^https:\/\//.test(p.url||'')&&String(p.credit||'').trim()&&(+p.w||0)>=min&&(+p.w||0)>=(+p.h||0)
   &&MARKS.every(k=>(p.clear||[]).includes(k))&&!(p.people!==false&&ACCUSE.test(String(st.h||st.t||'')))
   /* THE EYE'S SCORE (photos.js, 'THE SCORE AND THE COVER', 6 Dec 2026): a weak picture (q 1-2) is never the cover, nor one the eye said must not be (`cover:false`:
      a cheerful picture over a grim headline, a subject the cover crop would cut). No score = 3, so issues cleared before this behave as they did */
@@ -125,7 +130,7 @@ function apply(e){
  return{...r,moved:!!(r.pick&&!same),opened};
 }
 
-module.exports={choose,apply,usable};
+module.exports={choose,apply,usable,agency};
 if(require.main!==module)return;/* draw.js asks `choose` whether a photograph will do before it draws one */
 if(process.argv.includes('--selfcheck')){
  const ph=(w,h,extra)=>({url:'https://x.example/p.jpg',credit:'A. Photographer',w,h,clear:MARKS.slice(),people:false,...extra});
