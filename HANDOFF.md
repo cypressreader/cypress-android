@@ -54,6 +54,17 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   Color match plan: cover.js samples the cover picture at build (darkest strong color -> page, most vivid -> accent,
   lightest -> type), nudged to pass we_cover_legible, saved in the edition; gray pictures fall back to theme green.
   Waiting on David's pick. Nothing in the app changed.
+  DAVID PICKED (2) + (5), 'in woodcut, nasa, and painted, new pictures'. BUILT IN THE APP on this branch, NOT built/merged:
+  on two-page screens a drawing now flows full height like a photo (`cvFl`), shade + page take `cover.tint {g,a}` via
+  `weTint()` (rejected unless cream type >=7:1 and accent >=4.5:1 on g -> falls back to theme green), right page shows
+  'Inside this issue' = 3 pictures (`cvIns`, first pictured story per section, not the lead; else the old 3 lines).
+  Phone cover unchanged. Tests we_cover_hold/legible/fold_nav 0 FAILs; css checks clean. Shots + new pictures in
+  scratchpad covers/shots2 (Audi woodcut, NASA Roman fairing KSC-20260824-PH-SER01_0005 credit NASA/Kim Shiflett,
+  radio painting). LESSONS: a square drawing's lower ~40% is under the type, so cover drawings must be prompted
+  'main subject in the TOP HALF, bottom third calm and plain' (first painting lost its microphone); tablet sideways
+  (1280x800) leaves only a thin band of picture - known weak spot. NOT DONE: `scripts/edition/cover.js` computing
+  `cover.tint` at build (palette script = scratchpad covers/tint.py: median-cut, most-common saturated color darkened
+  to 7.6:1 vs cream, most vivid lightened to 5:1); top-half rule in draw.js; layout grid run. Waiting on David's look.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
