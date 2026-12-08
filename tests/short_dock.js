@@ -1,4 +1,4 @@
-/* A SHORT SCROLLED AWAY KEEPS ITS BAR (David's Fold recording, 7 Dec 2026: "Shorts some times don't show the player
+/* A SHORT OPENS BIG, AND SCROLLED AWAY KEEPS ITS BAR (David's Fold recording, 7 Dec 2026: "Shorts some times don't show the player
  * bars or the pip mode when scrolling ... small videos only stay in the video player mode and don't expand").
  * The Shorts tile is upright (aspect-ratio 9/16) and that rule also caught the docked player, so the 64px-tall bar
  * came out 36px wide: no title, no pause, nothing to tap to make it larger, just a stray x. Checked on the Fold and
@@ -21,6 +21,11 @@ const {openApp}=require('../scripts/edition/app');
   const dock=async sel=>{await p.evaluate(s=>{const b=document.querySelector(s);b.scrollIntoView({block:'center'});b.click()},sel);await p.waitForTimeout(600);
    await p.evaluate(()=>{const m=document.querySelector('main');m.scrollTop+=2500;window.scrollBy(0,2500)});await p.waitForTimeout(800);
    return p.evaluate(()=>{const v=document.querySelector('div.cyv');return v?{d:v.classList.contains('cyd'),w:Math.round(v.getBoundingClientRect().width)}:null})};
+  /* David, 8 Dec 2026: 'Yes it should' (a tapped Short opens big, in the screen at the top, like Up next) - upright there */
+  {await p.evaluate(()=>{const b=document.querySelector('.vdsh .vdb');b.scrollIntoView({block:'center'});b.click()});await p.waitForTimeout(600);
+   const b=await p.evaluate(()=>{const v=document.querySelector('div.cyv'),r=v.getBoundingClientRect();return{lead:v.parentElement.classList.contains('vdl'),w:r.width,h:r.height}});
+   if(!b.lead||!(b.h>b.w*1.5)||b.h<VH*.5)bad(nm+': a tapped Short did not open big and upright at the top ('+JSON.stringify(b)+')');else console.log('ok '+nm+': Short opens at the top, '+Math.round(b.w)+'x'+Math.round(b.h));
+   await p.evaluate(()=>{const x=document.querySelector('div.cyv .cyx');x&&x.click();render0()});await p.waitForTimeout(600)}
   const s=await dock('.vdsh .vdb');
   if(!s||!s.d)bad(nm+': the Short did not dock when scrolled away ('+JSON.stringify(s)+')');
   else if(s.w<VW*.5)bad(nm+': the docked Short bar is '+s.w+'px wide on a '+VW+'px screen');
