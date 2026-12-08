@@ -29,7 +29,11 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 ## 4. Active state
 
 - **8 Dec 2026, 12:45 AM Pacific - DAVID: 'Build.' 1.477 (web 2026.12.08c) bumped + whats-new on `claude/handoff-continuation-w7ukjv`
-  (Short opens big, Search starts at top, social front door). Two looks + Layout/Tests checks running; merge to main when green.**
+  (Short opens big, Search starts at top, social front door). All checks green (review: 2 false alarms; screen check 0 broken,
+  same spacing details as before). MERGED to main 4311f45 at 1:2x AM PT; phone build running.**
+  COPYRIGHT LOOK (David asked): link back to publisher on every story = done; teaser-only feeds still fetch the full page
+  (David's call); wire/agency photos can still be used full-size (proposed: a credit naming Getty/AP/Reuters -> drawing on
+  the cover); NO publisher opt-out (proposed: a line on the website + a list the edition skips). Offered, not yet asked for.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
