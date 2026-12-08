@@ -28,17 +28,20 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
-- **8 Dec 2026, 9:54 PM Pacific: 1.476 BUILT OK: main = 980b69e, phone build green (all gates) at 10:12 PM PT. Nothing in flight. Earlier, 9:35 PM - DAVID: 'Build'. Branch `claude/handoff-continuation-ysslyl` = main (1.475) + the Shorts fix, as 1.476.**
-  This session started from hbuvxo, not knowing that another session had built 1.474 and 1.475 on main the same
-  afternoon. Its seven check-up fixes duplicated main's own (main's versions were kept; this session's were dropped
-  in the merge). Only new thing: Shorts scrolled away docked as a 36px sliver (David's Fold recording), fixed with
-  `.vd.vdsh>.cyv.cyd{aspect-ratio:auto}`; guard `tests/short_dock.js` in the guards row. Before a session starts work,
-  `git log origin/main` - main may have moved past the handoff branch.
-  David, about midnight 8-9 Dec: 'Yes it should' (a Short opens big). DONE on the branch, NOT built: a tapped Short takes the big
-  screen at the top like Up next (`.vdn` instead of `.vdn:not(.vdsh)` in the [data-cyt] click handler; the lead gets
-  `vdsh`), upright, width min(min(72vh,640px)*9/16,100%). tests/short_dock.js checks it (Fold 343x610, phone 360x640).
+- **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
+  Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
+  the top, upright, like Up next (David: 'Yes it should'). `[data-cyt]` click handler matches `.vdn` (was
+  `.vdn:not(.vdsh)`) and gives the lead `vdsh`; `.vdl.vdsh` sizes it width min(min(72vh,640px)*9/16,100%).
+  tests/short_dock.js covers it (Fold 343x610, phone 360x640) + the 1.476 docked-bar fix; yt_inline 0 FAIL.
+  On `build`: 1.477 + whats-new line ("Tap a Short and it opens big at the top, standing upright").
+  1.476 itself = 1.475 + docked Shorts bar (`.vd.vdsh>.cyv.cyd{aspect-ratio:auto}`; was a 36px sliver, a stray x).
+  **Lesson:** this session began from an old handoff branch while another session had built 1.474/1.475 on main, and
+  redid seven fixes already shipped. FIRST thing every session: `git fetch origin main && git log HEAD..origin/main`.
+  **NEXT 3 TASKS:** (1) David's phone results on 1.476 (Shorts bar; TESTING.md end) and on this branch's Short-opens-big.
+  (2) Page-turn text shift: waiting for David's video (see the 5:54 PM note (d)); Fold fast-scroll stutter after
+  1.475's night-filter change - unverified. (3) The screen check-up's open items (FIXES.md '1.475 screen check-up').
 
-- **8 Dec 2026, 6:45 PM Pacific - DAVID: 'Build.' 1.475 (web 2026.12.08a) bumped + whats-new on the branch. Second look found
+- **(1.475 BUILT, see above.) 8 Dec 2026, 6:45 PM Pacific - DAVID: 'Build.' 1.475 (web 2026.12.08a) bumped + whats-new on the branch. Second look found
   two real points, fixed: bare 'leaderboard' dropped from ADPATH (golf pictures), OFF0 starts at launch when opened offline.
   Third (paid-ad link) = false alarm (only drops the picture). Waiting on Self-check / Tests / Layout check for the last
   commit, then merge to main. Page-turn text shift: David will send a video next time it happens.**
