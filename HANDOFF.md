@@ -28,6 +28,11 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+- **8 Dec 2026, 6:45 PM Pacific - DAVID: 'Build.' 1.475 (web 2026.12.08a) bumped + whats-new on the branch. Second look found
+  two real points, fixed: bare 'leaderboard' dropped from ADPATH (golf pictures), OFF0 starts at launch when opened offline.
+  Third (paid-ad link) = false alarm (only drops the picture). Waiting on Self-check / Tests / Layout check for the last
+  commit, then merge to main. Page-turn text shift: David will send a video next time it happens.**
+
 - **8 Dec 2026, 5:54 PM Pacific - DAVID's four findings (1.474, Fold). Three fixed on the branch, not built:**
   (a) All Stories cover = Nature color bar: folder lead score now gives a picture +1000 (line ~8187), so a story with a picture always wins.
   (b) Valley News avocado ad in the story: ADPATH knows ad-size names (728x90...) and 'leaderboard'; inAdBox knows AdRotate
