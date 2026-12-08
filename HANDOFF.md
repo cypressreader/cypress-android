@@ -122,6 +122,10 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   `weHand(a,open)` (a.whand) for a story getFull returns pw/gated_preview or a publisher refuses: weFill prints the
   opening the site sent (<=2 paragraphs, else the dek) and an `a.we-cont` 'Continue at <outlet>' card in the section color
   (opens via openTab). The old 'did not come through in full' note (<60 words) is now the same card.
+  1.478 BUMPED (web 2026.12.08d) + whats-new, NOT merged - waiting for David's 'build'. Checks: second look 2 false alarms
+  (fsweb Site view clears rv; weTint accent-lighter assumption); screen check-up 0 broken (same spacing details);
+  reader + magazine tests 0 FAIL after fixing tests/we_open_fail.js (card, not the old wording) and tests/we_inline.js
+  (today's Long read is empty); layout grid restarted 10:16 AM PT on the final code (grid2.log in scratchpad).
   OPT-OUT: docs/index.html footer 'For publishers' paragraph (email, gone within a week); scripts/edition/left-out.json
   (sites:[{host,name}]) read by pick.js `leftOut()`: drops the outlet's feeds and any story whose link is on that host
   (lead replaced by the next outlet). Empty list today.
