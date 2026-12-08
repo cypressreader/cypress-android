@@ -48,6 +48,12 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   a band over the top of the spread + plain green text block; full-bleed (`okFull`) darkens the whole picture under
   the text. Proposed: on two-page screens a picture page + text page (left page all picture, masthead on a small top
   shade only; right page solid with lead + teasers). Needs the layout grid. Not started.
+  COVER LOWER HALF (David circled the plain green text block: 'boring'): 6 ideas mocked at Fold proportions,
+  https://claude.ai/artifact/S9bMoL6EiMHg1xE91SzSVP - (1) picture colors, (2) picture flows down into a matched page
+  color [my pick], (3) cream printed page, (4) one big cover line, (5) inside-this-issue thumbnails, (6) round close-up.
+  Color match plan: cover.js samples the cover picture at build (darkest strong color -> page, most vivid -> accent,
+  lightest -> type), nudged to pass we_cover_legible, saved in the edition; gray pictures fall back to theme green.
+  Waiting on David's pick. Nothing in the app changed.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
