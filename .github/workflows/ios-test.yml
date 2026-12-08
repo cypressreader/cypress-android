@@ -72,13 +72,16 @@ jobs:
             xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null
             xcrun simctl ui "$UDID" appearance light || true
             xcrun simctl install "$UDID" "$APP"
-            xcrun simctl launch --console-pty "$UDID" com.cypress.reader > "$OUT/$2-app.log" 2>&1 &
-            LP=$!
+            # a first boot keeps setting itself up for minutes: wait for that, then launch and wait for the launch to return
+            sleep 30
+            T0=$(date +%s)
+            xcrun simctl launch --terminate-running-process --stdout="$PWD/$OUT/$2-app.log" --stderr="$PWD/$OUT/$2-app.log" "$UDID" com.cypress.reader
+            echo "$2 launch took $(( $(date +%s) - T0 ))s" >> "$OUT/report.txt"
+            LP=0
             for t in 4 10 20 40; do sleep $(( t - ${prev:-0} )); prev=$t; xcrun simctl io "$UDID" screenshot "$OUT/$2-${t}s.png" > /dev/null 2>&1; done
             prev=0
             # the same app opened again (a warm start), and once more in dark mode
             xcrun simctl ui "$UDID" appearance dark || true; sleep 4; xcrun simctl io "$UDID" screenshot "$OUT/$2-dark.png" > /dev/null 2>&1
-            kill $LP 2>/dev/null || true
             xcrun simctl spawn "$UDID" log show --last 3m --style compact --predicate 'process == "App"' > "$OUT/$2-system.log" 2>/dev/null || true
             xcrun simctl shutdown "$UDID" || true
           }
