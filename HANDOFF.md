@@ -142,6 +142,12 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   'couldn't load full articles'. `socPost(link)`: no fetch, no og picture, no teaser, Site view -> browser (extOpen),
   preCheck skips all-post feeds. Search tab jumping to top = the 1.477 fix he asked for. New social accounts land in
   Unfiled (no folder suggestion) - offered, not built.
+  DAVID: 'Build' (2:05 PM PT). 1.479 (web 2026.12.08e) bumped + whats-new. Second look: 1 real (toggleWeb ends the page
+  turn first - fixed), rest false alarms. Screen check-up 0 broken. Tests green. LAYOUT GRID 1st run 7/11 FAIL - all 42
+  = today's issue still carried the Shutterstock/AFP Harry photos the app now refuses; removed the 4 agency photos from
+  world-edition.json (www + docs/app), grid re-running (grid4.log, --jobs 3) from ~3:05 PM PT. Merge to main when clean.
+  WATCH: gather/cover do not strip agency INLINE photos - the app refuses them (weInl) so they just vanish; fine, but if
+  the grid ever flags one, strip them in the edition build too.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
