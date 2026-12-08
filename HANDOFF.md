@@ -65,6 +65,14 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   (1280x800) leaves only a thin band of picture - known weak spot. NOT DONE: `scripts/edition/cover.js` computing
   `cover.tint` at build (palette script = scratchpad covers/tint.py: median-cut, most-common saturated color darkened
   to 7.6:1 vs cream, most vivid lightened to 5:1); top-half rule in draw.js; layout grid run. Waiting on David's look.
+  TABLET SIDEWAYS FIXED (David: 'picture left page and words right'): `weCls()` = 1 phone / 2 two pages / 3 wide-short
+  (w > h*1.25); 3 gives the spread class `we-csd` (NOT `we-sd` - that name is the story-note element and added a 10px
+  margin): left page = picture only + masthead on a tinted top shade + credit bottom-left; right page = lead, dek,
+  Inside this issue. weFit's `we-csd` branch: headline 8.6->5.8cqw, then the dek goes, then the pictures go whole
+  (Fold too: an Inside row is never left half-full or headless). Book signature uses weCls, so turning a tablet
+  rebuilds. Tests we_cover_hold/legible, we_fold_nav, fold_stale, fold_story, unfold_cost: 0 FAILs. Artifact with all
+  shots: https://claude.ai/artifact/KrEkeysWffPxEY6f5B6Kwp. Open choice offered: nudge the picture down sideways so
+  the painting's microphone clears the masthead shade.
 
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at

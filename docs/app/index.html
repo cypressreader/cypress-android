@@ -5910,6 +5910,17 @@ html body #rd#rd .cols .body p.dropcap .dcl{font-variant-caps:all-small-caps;let
 .we .we-cv.we-csp.we-cs2 .we-sw{margin-top:0}
 /* the picture's own colors (`we-tn`): the shade under the type and the page are the darkest strong color of the picture, the labels its most vivid one */
 .we .we-cv.we-cs.we-tn{background:var(--cvg)}
+.we .we-cv.we-cs.we-csd .we-csf{height:100%}
+.we .we-cv.we-cs1.we-csd .we-csf img{width:100%;left:0;object-position:50% 45%}
+.we .we-cv.we-cs1.we-csd .we-csf::after{background:linear-gradient(180deg,color-mix(in srgb,var(--cvg,#071a11) 92%,transparent),color-mix(in srgb,var(--cvg,#071a11) 78%,transparent) 30%,color-mix(in srgb,var(--cvg,#071a11) 30%,transparent) 42%,transparent 54%,transparent 82%,color-mix(in srgb,var(--cvg,#071a11) 45%,transparent))}
+.we .we-cv.we-cs1.we-csd .we-ci{padding:0;min-height:100%}
+.we .we-cv.we-cs1.we-csd .we-csf figcaption{right:auto;left:8.8cqw;bottom:3.6cqw}
+.we .we-cv.we-cs2.we-csd .we-ci{padding:10cqw 8.8cqw 8cqw;min-height:100%}
+.we .we-cv.we-csd .we-lead{margin:0 0 6cqw;padding:0;text-align:left}
+.we .we-cv.we-csd .we-lead .we-k{font-size:max(10px,2.6cqw);margin-bottom:3.6cqw}
+.we .we-cv.we-csd .we-h{line-height:1.02;text-wrap:balance;margin:0}
+.we .we-cv.we-csd .we-o{margin-top:3.6cqw}
+
 .we.we .we-cv.we-csp.we-tn .we-csf::after{background:linear-gradient(180deg,transparent calc(var(--cvt,58%) - 26%),color-mix(in srgb,var(--cvg) 18%,transparent) calc(var(--cvt,58%) - 16%),color-mix(in srgb,var(--cvg) 48%,transparent) calc(var(--cvt,58%) - 8%),color-mix(in srgb,var(--cvg) 82%,transparent) var(--cvt,58%),var(--cvg) calc(var(--cvt,58%) + 16%))}
 .we.we .we-cv.we-csp.we-tn .we-csf figcaption,.we.we .we-cv.we-csp.we-tn .we-ex{background:color-mix(in srgb,var(--cvg) 86%,transparent)}
 .we.we .we-cv.we-tn .we-k{color:var(--cva);border-color:var(--cva);opacity:1}
@@ -18408,7 +18419,7 @@ function weRdClose(fromPop){weSeen();NAVAT=Date.now();
     (1 Dec 2026). It dropped a story and rebuilt the magazine while the reader was still arriving on the
     page behind it, so the page went from under them. It now waits for them to come to rest, like every
     other rebuild: `weSettle` re-arms itself while a finger is moving or a layer is in flight. */
- if(WE.resettle){WE.resettle=0;clearTimeout(WE.stl);WE.stl=setTimeout(weSettle,2000)}/* the phone was folded or unfolded while this story was open: the book behind it is still laid out for the other width */if(WE.redo||WE.pend||(WE.wcls&&WE.wcls!==(innerWidth>=600?2:1)))setTimeout(()=>{if(WE.sp==null&&S.sel==='we'){if(WE.pend){if(!WE.live&&weNewer(WE.pend,WE.d)){WE.d=WE.pend;WE.sig=''}WE.pend=null}render()}},120);const sc=document.querySelector('.we-sc');WE.rd=null;if(WE.sp==null)return;const bk=sc;
+ if(WE.resettle){WE.resettle=0;clearTimeout(WE.stl);WE.stl=setTimeout(weSettle,2000)}/* the phone was folded or unfolded while this story was open: the book behind it is still laid out for the other width */if(WE.redo||WE.pend||(WE.wcls&&WE.wcls!==(weCls())))setTimeout(()=>{if(WE.sp==null&&S.sel==='we'){if(WE.pend){if(!WE.live&&weNewer(WE.pend,WE.d)){WE.d=WE.pend;WE.sig=''}WE.pend=null}render()}},120);const sc=document.querySelector('.we-sc');WE.rd=null;if(WE.sp==null)return;const bk=sc;
  const back=WE.spBack|0;WE.sp=null;
  if(sc)[...sc.querySelectorAll('.we-sp')].forEach(x=>x.remove());
  wePad(sc,sc.clientWidth>=600);weFolio();if(!fromPop)dropLayer('weread');
@@ -18438,6 +18449,8 @@ function weRdClose(fromPop){weSeen();NAVAT=Date.now();
    masthead makes the first one taller - and the scrim then stepped down the middle of the spread, putting
    back the very seam this layout removes. The higher of the two wins, so the darkening runs straight
    across the fold and the second page simply sits on more of it than it needs. */
+/* the book's shape: 1 = one page, 2 = two pages, 3 = two pages on a wide, short screen (a tablet held sideways), where the cover is laid out picture-left, words-right. Turning the tablet rebuilds the book. */
+function weCls(){return innerWidth<600?1:innerWidth>innerHeight*1.25?3:2}
 function weCvScrim(){const pg=[...document.querySelectorAll('.we-cv.we-csp')];if(!pg.length)return;
  let top=101;
  for(const cv of pg){const ci=cv.querySelector('.we-ci'),h=cv.clientHeight;if(!ci||!h)continue;
@@ -18446,8 +18459,12 @@ function weCvScrim(){const pg=[...document.querySelectorAll('.we-cv.we-csp')];if
    const b=k.getBoundingClientRect();if(b.height<1)continue;top=Math.min(top,(b.top-r0)/h*100)}}
  if(top>100)return;const v=Math.max(0,top).toFixed(1)+'%';
  for(const cv of pg)cv.style.setProperty('--cvt',v)}
-function weFit(){const cv=document.querySelector('.we-cv'),h=cv&&cv.querySelector('.we-h');if(!h||!cv.clientHeight)return;cv.classList.remove('we-ns','we-tall');
- if(cv.classList.contains('we-cs')){/* the cover spread: the headline has half the screen's width and the room under the picture */const ci=cv.querySelector('.we-ci');for(const z of [12,11,10,9,8.2,7.4,6.6,5.8]){h.style.fontSize=z+'cqw';if(ci.scrollHeight<=cv.clientHeight+1)break}/* the right-hand page: on a short screen, or with the phone's text turned up, three cover lines do not fit under the picture - the last was cut by the page number and 'Swipe to open' fell off the page. A cover line that does not fit is not printed. */const c2=document.querySelector('.we-cv.we-cs2'),s2=c2&&c2.querySelector('.we-sw'),l2=c2&&c2.querySelector('.we-cls');if(s2){/* 4 Dec 2026, issue No. 10 on a short fold at the largest text: on a photograph cover this page's words are set from the foot upward, and a long opening line plus three cover lines climbed into the photo credit at the top (the build's gate caught it). Reaching the credit counts as not fitting, the same as running off the foot. */const cp2=c2.classList.contains('we-csp')&&c2.querySelector('figcaption'),ci2=c2.querySelector('.we-ci'),o2=()=>s2.getBoundingClientRect().bottom>c2.getBoundingClientRect().bottom-c2.clientWidth*.07||!!(cp2&&ci2&&ci2.firstElementChild&&ci2.firstElementChild.getBoundingClientRect().top<cp2.getBoundingClientRect().bottom+6);while(l2&&l2.children.length&&o2())l2.lastElementChild.remove();const dk=c2.querySelector('.we-cdk');if(dk&&o2())dk.remove()}weCvScrim();return}/* the publisher's headline is never cut: it steps down in size until it fits, then the shape goes, then the cover grows */
+function weFit(){const cv=document.querySelector('.we-cv.we-csd.we-cs2')||document.querySelector('.we-cv'),h=cv&&cv.querySelector('.we-h');if(!h||!cv.clientHeight)return;cv.classList.remove('we-ns','we-tall');
+ if(cv.classList.contains('we-csd')){/* tablet sideways: the right page holds the lead, the dek and Inside this issue. The headline steps down first; then the dek goes; the pictures go only as a whole, with their heading */const ci=cv.querySelector('.we-ci'),sw=cv.querySelector('.we-sw'),ov=()=>ci.scrollHeight>cv.clientHeight+1||!!(sw&&sw.getBoundingClientRect().bottom>cv.getBoundingClientRect().bottom-cv.clientWidth*.07);
+  for(const z of [8.6,7.8,7,6.4,5.8]){h.style.fontSize=z+'cqw';if(!ov())return}
+  const dk=cv.querySelector('.we-cdk');if(dk&&ov())dk.remove();if(!ov())return;
+  const ins=cv.querySelector('.we-ins');if(ins){ins.remove();const ih=cv.querySelector('.we-inh');if(ih)ih.remove()}return}
+ if(cv.classList.contains('we-cs')){/* the cover spread: the headline has half the screen's width and the room under the picture */const ci=cv.querySelector('.we-ci');for(const z of [12,11,10,9,8.2,7.4,6.6,5.8]){h.style.fontSize=z+'cqw';if(ci.scrollHeight<=cv.clientHeight+1)break}/* the right-hand page: on a short screen, or with the phone's text turned up, three cover lines do not fit under the picture - the last was cut by the page number and 'Swipe to open' fell off the page. A cover line that does not fit is not printed. */const c2=document.querySelector('.we-cv.we-cs2'),s2=c2&&c2.querySelector('.we-sw'),l2=c2&&c2.querySelector('.we-cls');if(s2){/* 4 Dec 2026, issue No. 10 on a short fold at the largest text: on a photograph cover this page's words are set from the foot upward, and a long opening line plus three cover lines climbed into the photo credit at the top (the build's gate caught it). Reaching the credit counts as not fitting, the same as running off the foot. */const cp2=c2.classList.contains('we-csp')&&c2.querySelector('figcaption'),ci2=c2.querySelector('.we-ci'),o2=()=>s2.getBoundingClientRect().bottom>c2.getBoundingClientRect().bottom-c2.clientWidth*.07||!!(cp2&&ci2&&ci2.firstElementChild&&ci2.firstElementChild.getBoundingClientRect().top<cp2.getBoundingClientRect().bottom+6);if(l2&&l2.classList.contains('we-ins')){if(o2()){l2.remove();const ih=c2.querySelector('.we-inh');if(ih)ih.remove()}}else while(l2&&l2.children.length&&o2())l2.lastElementChild.remove();const dk=c2.querySelector('.we-cdk');if(dk&&o2())dk.remove()}weCvScrim();return}/* the publisher's headline is never cut: it steps down in size until it fits, then the shape goes, then the cover grows */
  const Z=cv.classList.contains('we-on')?[8.4,7.6,6.8,6,5.4]:[11,10,9,8,7,6],ci=cv.firstElementChild,sw=cv.querySelector('.we-sw'),over=()=>ci.scrollHeight>cv.clientHeight+1||weWide(h)>.96||(sw&&sw.getBoundingClientRect().bottom>cv.getBoundingClientRect().bottom-cv.clientWidth*.05);/* the last line on the cover stays clear of the frame and the page number: a flex column lets it slide into the padding without ever reporting an overflow */
  for(const z of Z){h.style.fontSize=z+'cqw';if(!over())return}
  /* then a cover line goes before the cover's shape does: two lines that fit beat three that push 'Swipe to open' onto the frame */
@@ -18478,7 +18495,7 @@ function renderWE(){
  }
  /* a cover tapped on the Books page: the newest issue, or a kept one by its date */
  if(WE.iss){const v=WE.iss;WE.iss='';const p=v==='live'?WE.live:wePast().find(x=>String(x.date)===v);if(p&&String(p.date)!==String(WE.d.date)){WE.live=v==='live'?null:WE.live||WE.d;WE.d=p;WE.sig='';WE.gone=new Set();WE.pg=0}}
- {const sig=(S.weEd||'')+'|'+WE.d.date+'|'+WE.d.issue+'|'+(innerWidth>=600?2:1)/* folding or unfolding does rebuild: a story is laid out differently one page wide */+'|'+[...(WE.gone||[])].sort().join(',')+'|'+weYours(weKey(WE.d)).map(x=>x.l).join(',');/* sorted: the same dropped stories in another order are the same book, and used to rebuild it */
+ {const sig=(S.weEd||'')+'|'+WE.d.date+'|'+WE.d.issue+'|'+(weCls())/* folding or unfolding does rebuild: a story is laid out differently one page wide */+'|'+[...(WE.gone||[])].sort().join(',')+'|'+weYours(weKey(WE.d)).map(x=>x.l).join(',');/* sorted: the same dropped stories in another order are the same book, and used to rebuild it */
   {const w=g.querySelector('.we');if(w)w.classList.toggle('we-day',!weNight())}
   if(WE.sig===sig&&g.querySelector('.we-sc'))return;
   /* THE BOOK IS NEVER REBUILT UNDER AN OPEN STORY (David's friend, 2026-11-28, phone: "she was on a story and
@@ -18634,11 +18651,16 @@ function renderWE(){
      their color from the picture (`c.tint`, read once by scripts/edition/cover.js), so the foot of the cover looks
      made for that picture. The right page shows three pictures from inside the issue instead of three lines. */
   cvFl=!!(cvP||fdr),cvTn=weTint(c.tint),
+  /* TABLET SIDEWAYS (David, 8 Dec 2026: 'Fix tablet sideways, picture left page and words right'). A screen this short
+     left a thin strip of picture above the masthead. Here the left page is all picture (masthead on a shade at the
+     top) and the lead story moves to the right page above the dek and Inside this issue. */
+  cvSd=weCls()===3,cvLd=`<div class="we-lead"><div class="we-k">Lead story${ls?' &middot; '+esc(ls.name):''}</div><h3 class="we-h">${A(lead)}</h3><div class="we-o">${esc(lead.o)}</div></div>`,
+  cvCap=`<figcaption>${cvP?`Photo: <span class="we-cr">${esc(weCred(cvP.credit))}</span>`:'Illustration made by a machine'}</figcaption>`,
   cvIns=(()=>{const pu=(st,x)=>st===lead?'':wePhotoOk(st.photo,0,st.t)?st.photo.url:weArtPass(st.art,x.s.name)?weArtUrl(st.art.url):'',o=secs.map(x=>{const st=x.s.stories.find(st=>pu(st,x));return st?{x,st,u:pu(st,x)}:null}).filter(Boolean).slice(0,3);
    return o.length===3?`<p class="we-inh">Inside this issue</p><ul class="we-cls we-ins">${o.map(({x,st,u})=>`<li><a href="${esc(st.l)}" data-wecl><img alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(u)}" onerror="this.remove()"><b>${esc(x.s.name)}</b><span>${esc(st.h||st.t)}</span></a></li>`).join('')}</ul>`:''})(),
   SPREAD=WTWO&&cvU&&!WE.lite?[
-   `<section class="we-pg we-cv we-cs we-cs1${cvFl?' we-csp':''}${cvTn?' we-tn':''}"${cvTn} aria-label="Cover"><figure class="we-csf" data-wepl="${esc(lead.l)}"><img alt="" referrerpolicy="no-referrer" data-wep src="${esc(cvU)}"${cvFo}></figure><div class="we-ci">${EC}<div class="we-top"><h2 class="we-m">CyPress<small>The World Edition</small></h2><div class="we-dl"><select class="we-ed" aria-label="Edition: ${esc(e.name)}. Change edition">${d.editions.map(x=>`<option value="${esc(x.id)}"${x===e?' selected':''}>${esc(x.name)}</option>`).join('')}</select><i aria-hidden="true">&mdash;</i><span>${esc(date)}</span><i aria-hidden="true">&mdash;</i><span>No. ${+d.issue||1}</span></div></div><div class="we-lead"><div class="we-k">Lead story${ls?' &middot; '+esc(ls.name):''}</div><h3 class="we-h">${A(lead)}</h3><div class="we-o">${esc(lead.o)}</div></div></div>${FO}</section>`,
-   `<section class="we-pg we-cv we-cs we-cs2${cvFl?' we-csp':''}${cvTn?' we-tn':''}"${cvTn} aria-label="Cover, continued"><figure class="we-csf"><img alt="" referrerpolicy="no-referrer" data-wep src="${esc(cvU)}"${cvFo}><figcaption>${cvP?`Photo: <span class="we-cr">${esc(weCred(cvP.credit))}</span>`:'Illustration made by a machine'}</figcaption></figure><div class="we-ci">${weLn(lead,'we-cdk')}${cvIns||cvLines}<div class="we-sw">Swipe to open <span aria-hidden="true">&#8250;</span></div></div>${FO}</section>`]:null;
+   `<section class="we-pg we-cv we-cs we-cs1${cvSd?' we-csd':cvFl?' we-csp':''}${cvTn?' we-tn':''}"${cvTn} aria-label="Cover"><figure class="we-csf" data-wepl="${esc(lead.l)}"><img alt="" referrerpolicy="no-referrer" data-wep src="${esc(cvU)}"${cvFo}>${cvSd?cvCap:''}</figure><div class="we-ci">${EC}<div class="we-top"><h2 class="we-m">CyPress<small>The World Edition</small></h2><div class="we-dl"><select class="we-ed" aria-label="Edition: ${esc(e.name)}. Change edition">${d.editions.map(x=>`<option value="${esc(x.id)}"${x===e?' selected':''}>${esc(x.name)}</option>`).join('')}</select><i aria-hidden="true">&mdash;</i><span>${esc(date)}</span><i aria-hidden="true">&mdash;</i><span>No. ${+d.issue||1}</span></div></div>${cvSd?'':cvLd}</div>${FO}</section>`,
+   `<section class="we-pg we-cv we-cs we-cs2${cvSd?' we-csd':cvFl?' we-csp':''}${cvTn?' we-tn':''}"${cvTn} aria-label="Cover, continued">${cvSd?'':`<figure class="we-csf"><img alt="" referrerpolicy="no-referrer" data-wep src="${esc(cvU)}"${cvFo}>${cvCap}</figure>`}<div class="we-ci">${cvSd?cvLd:''}${weLn(lead,'we-cdk')}${cvIns||cvLines}<div class="we-sw">Swipe to open <span aria-hidden="true">&#8250;</span></div></div>${FO}</section>`]:null;
  let P=(SPREAD?SPREAD:WTWO?[CVPIC?`<section class="we-pg we-cv we-lg-${lg}${art?' we-on we-ag':''}${!ok&&!art&&!cvf?' we-ty':''}${cvf?' we-fr':''}" aria-label="Cover"><div class="we-ci">${EC}<div class="we-top"><h2 class="we-m">CyPress<small>The World Edition</small></h2><div class="we-dl"><select class="we-ed" aria-label="Edition: ${esc(e.name)}. Change edition">${d.editions.map(x=>`<option value="${esc(x.id)}"${x===e?' selected':''}>${esc(x.name)}</option>`).join('')}</select><i aria-hidden="true">&mdash;</i><span>${esc(date)}</span><i aria-hidden="true">&mdash;</i><span>No. ${+d.issue||1}</span></div>${ok?`<small class="we-pc">Photo: ${esc(c.photo.credit)}</small>`:''}</div><div class="we-mid">${cvf}</div>${!heavy&&!art&&WE_SHAPES[c.shape]?`<svg class="we-shp" viewBox="0 0 100 100" aria-hidden="true">${WE_SHAPES[c.shape].replace(/<path /g,'<path pathLength="1" ')}</svg>`:''}</div>${ok?pic(c.photo,'we-ph'):''}${FO}</section>`:`<section class="we-pg we-cv we-lg-${lg}${art?' we-on we-ag':''}${!ok&&!art&&!cvf?' we-ty':''}${cvf?' we-fr':''}" aria-label="Cover"><div class="we-ci">${EC}<div class="we-top"><h2 class="we-m">CyPress<small>The World Edition</small></h2><div class="we-dl"><select class="we-ed" aria-label="Edition: ${esc(e.name)}. Change edition">${d.editions.map(x=>`<option value="${esc(x.id)}"${x===e?' selected':''}>${esc(x.name)}</option>`).join('')}</select><i aria-hidden="true">&mdash;</i><span>${esc(date)}</span><i aria-hidden="true">&mdash;</i><span>No. ${+d.issue||1}</span></div>${ok?`<small class="we-pc">Photo: ${esc(c.photo.credit)}</small>`:''}</div><div class="we-mid">${cvf}</div>${!heavy&&!art&&WE_SHAPES[c.shape]?`<svg class="we-shp" viewBox="0 0 100 100" aria-hidden="true">${WE_SHAPES[c.shape].replace(/<path /g,'<path pathLength="1" ')}</svg>`:''}${(()=>{const o=secs.filter(x=>x.s.stories[0]!==lead);const pick=[o[0],o[Math.floor(o.length/2)],o[o.length-1]].filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,3);
   return pick.length?`<ul class="we-cls">${pick.map(x=>{const st=x.s.stories[0];return `<li><b>${esc(x.s.name)}</b><span><a href="${esc(st.l)}" data-wecl>${esc(st.h||st.t)}</a></span></li>`}).join('')}</ul>`:''})()}</div>${FO}</section>`,
   CVPIC?`<section class="we-pg we-cv we-cvb" aria-label="Cover, continued"><div class="we-ci">${(()=>{const o=secs.filter(x=>x.s.stories[0]!==lead);const pick=[o[0],o[Math.floor(o.length/2)],o[o.length-1]].filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,3);
@@ -18728,7 +18750,7 @@ const f=sc.children[i]&&sc.children[i].querySelector('.we-fo'),nm=f&&f.getAttrib
       built for one width or the other and nothing rebuilt it when the width changed; it stayed wrong until
       some unrelated redraw. With a story open the story is re-cut instead (shapeFull), and the book follows
       when the story closes. */
-   if(WE.wcls&&WE.wcls!==(innerWidth>=600?2:1)&&WE.sp==null){render();return}
+   if(WE.wcls&&WE.wcls!==(weCls())&&WE.sp==null){render();return}
    const zk=sc.clientWidth+'x'+sc.clientHeight;if(WE.zk===zk)return;WE.zk=zk;drawArt();wePad(sc,two());weFit();weFitAll();WE.snap&&WE.snap()};
   WE.snap=()=>{const u=pw()*(two()?2:1);if(u)sc.scrollLeft=Math.round(sc.scrollLeft/u)*u;lab()};
   /* The last page used to have the cover's artwork painted over it after render, which is why it ended on a
@@ -18743,7 +18765,7 @@ const f=sc.children[i]&&sc.children[i].querySelector('.we-fo'),nm=f&&f.getAttrib
     if(at<0)at=Math.min(wePlace.i,ch.length-1);
     if(two())at-=at%2}
    sc.scrollLeft=Math.max(0,at)*pw()}
-  WE.pgEd=e.id;WE.wcls=innerWidth>=600?2:1;lab();weAll(sc);
+  WE.pgEd=e.id;WE.wcls=weCls();lab();weAll(sc);
   /* once per issue per run of the app, only when the reader is on the cover and it has a picture. It starts
      when the cover picture is actually ready, and at 2.5s regardless, so it can never hold the page back. */
   {const key=d.date+'|'+e.id;if(WE.devFor!==key&&(WE.pg|0)===0&&!matchMedia('(prefers-reduced-motion:reduce)').matches){WE.devFor=key;
