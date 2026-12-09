@@ -433,7 +433,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
      if(!a.date||a.date<cut)continue;
      if(junkItem(a)||dealItem(a)||promoItem(a)||notNews(a))continue;
      /* only what the edition needs from a story, so a day's worth fits in the page */
-     window.__we.push({feedId:a.feedId,title:a.title,link:a.link,date:a.date,img:a.img||'',summary:a.summary||''});
+     window.__we.push({feedId:a.feedId,title:a.title,link:a.link,date:a.date,img:a.img||'',summary:a.summary||'',author:a.author||''});
     }
    }
   },{part,hours:HOURS});
@@ -443,18 +443,20 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   /* each story's own feed summary, by address: group() keeps only the headline of the outlets it folds in, and the
      editing desk (desk.js) writes its one line from what SEVERAL outlets said, so their summaries travel too */
   const S={};for(const a of window.__we)if(a.link&&a.summary)S[a.link]=String(a.summary).replace(/\s+/g,' ').trim().slice(0,300);
+  /* THE WRITER'S NAME (David, 9 Dec 2026: 'We need to make sure we give both the site and the author credit'): the feed's author, by address, so it survives group() too */
+  const W={};for(const a of window.__we)if(a.link&&a.author)W[a.link]=String(a.author).replace(/\s+/g,' ').trim().slice(0,80);
   const g=group(window.__we);window.__we=[];
   /* THE ADDRESS LOSES ITS TRACKING. A feed stamps its links so the publisher can tell a reader came from the
      feed (`?at_medium=RSS&at_campaign=rss`, `?source=feed_all_articles`, `utm_*`). The magazine promises no
      tracking and was printing those in every "open the original" link. */
   const cleanLink=u=>{try{const x=new URL(u);for(const k of [...x.searchParams.keys()])if(/^(utm_|at_|ns_|mc_|fb|gclid|cmpid|ref$|ref_|source$|src$|smid|partner|ito|cid$|xtor)/i.test(k))x.searchParams.delete(k);return x.href}catch(e){return u}};
   return g.map(x=>({title:x.title,link:cleanLink(x.link),feedId:x.feedId,date:x.date,img:x.img||'',
-   summary:x.summary||'',more:(x.more||[]).map(m=>({f:m.f,l:m.l,t:m.t,img:m.img||'',s:S[m.l]||''}))}));
+   summary:x.summary||'',by:W[x.link]||'',more:(x.more||[]).map(m=>({f:m.f,l:m.l,t:m.t,img:m.img||'',s:S[m.l]||'',w:W[m.l]||''}))}));
  });
 
  /* and a left-out site's story reached through another feed: dropped as one of the others, and as the lead the next outlet takes its place */
  if(LEFT.length)for(let i=groups.length-1;i>=0;i--){const g=groups[i];g.more=g.more.filter(m=>!leftOut(m.l));
-  if(leftOut(g.link)){const m=g.more.shift();if(!m){groups.splice(i,1);continue}Object.assign(g,{title:m.t,link:m.l,feedId:m.f,img:m.img,summary:m.s})}}
+  if(leftOut(g.link)){const m=g.more.shift();if(!m){groups.splice(i,1);continue}Object.assign(g,{title:m.t,link:m.l,feedId:m.f,img:m.img,summary:m.s,by:m.w||''})}}
  const outletOf={},siteFor={};for(const f of feeds){outletOf[f.id]=f.outlet;siteFor[f.id]=f.site}
  for(const g of groups)g.site=siteFor[g.feedId]||'';
  /* HOW MANY SEPARATE NEWSROOMS REPORTED IT - which is not the same as how many mastheads carried it.
@@ -570,7 +572,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     used.add(g.link);for(const m of g.more)if(m.l)used.add(m.l);
    }
    got.set(d.name,mine.map(g=>({t:ownWords(g.title,g.outlet),o:g.outlet,l:g.link,n:g.n,
-    dek:g.summary||'',img:g.img||'',date:g.date,outlets:g.outlets,
+    dek:g.summary||'',img:g.img||'',date:g.date,outlets:g.outlets,...(g.by?{by:g.by}:{}),
     sibs:(g.more||[]).filter(m=>m.l&&!/news\.google\.com/.test(m.l)).map(m=>({o:outletOf[m.f]||'',l:m.l,t:ownWords(m.t||'',outletOf[m.f]||''),img:m.img||'',...(m.s?{d:m.s}:{})})).slice(0,4)})));
   }
   /* A SECTION THAT RUNS SHORT HANDS ITS PLACES TO ONE THAT HAS MORE TO SAY (David, 2026-11-27, told that the
@@ -604,7 +606,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     spoke.set(g.outlet,(spoke.get(g.outlet)||0)+1);
     used.add(g.link);for(const m of g.more)if(m.l)used.add(m.l);
     mine.push({t:ownWords(g.title,g.outlet),o:g.outlet,l:g.link,n:g.n,
-     dek:g.summary||'',img:g.img||'',date:g.date,outlets:g.outlets,
+     dek:g.summary||'',img:g.img||'',date:g.date,outlets:g.outlets,...(g.by?{by:g.by}:{}),
      sibs:(g.more||[]).filter(m=>m.l&&!/news\.google\.com/.test(m.l)).map(m=>({o:outletOf[m.f]||'',l:m.l,t:ownWords(m.t||'',outletOf[m.f]||''),img:m.img||'',...(m.s?{d:m.s}:{})})).slice(0,4),...flag});
     extra++;
    }

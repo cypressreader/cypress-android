@@ -106,6 +106,12 @@ function build(src){
    const sw=r.swap&&r.swap.l?r.swap:null;
    const o={t:(sw&&sw.t)||st.t,o:(sw&&sw.o)||st.o,l:(sw&&sw.l)||st.l};
    o.t=tidyHead(o.t,o.o);
+   /* THE WRITER IS CREDITED BESIDE THE SITE (David, 9 Dec 2026: 'We need to make sure we give both the site and the
+      author credit'). The feed's author, else the page's own (gather.js); for a swapped story only the page that was
+      read. A name that is only the site's own, a desk, or a web address is no byline. */
+   {let w=String((sw?r.by:(st.by||r.by))||'').replace(/\s+/g,' ').replace(/^by\s+/i,'').trim();
+    if(w&&w.length<=80&&!/^https?:|\/\//i.test(w)&&w.toLowerCase()!==String(o.o||'').toLowerCase()
+     &&!/^(staff|staff writers?|editors?|editorial|admin(istrator)?|news ?desk|web ?desk|newsroom|guest|contributor)$/i.test(w))o.by=w}
    const ph=pics.get(st.l);
    if(ph)o.photo={url:ph.url,credit:ph.credit,w:ph.w,h:ph.h,people:ph.people!==false,
      clear:ph.clear,by:'Claude, looked at each one'};
