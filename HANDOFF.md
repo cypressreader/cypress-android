@@ -28,6 +28,8 @@ Last updated: 2026-12-09 2:20 AM PT (see top of Active state). Do NOT push HANDO
 
 ## 4. Active state
 
+- **9 Dec 2026, 11:20 AM Pacific - TASK 1 DONE early: the scheduled run rebuilt issue No. 15 at ~4:20 AM PT (main 2a6e83e, layout check PASS 0 problems). First issue with everything: cover.tint KEPT (#372624/#7e9fc3), 24/24 paintings have art.cap, st.by on 50/53 stories (the 3 without are wire stories with no named writer), section tints 10/18. The only faults file (2026-12-09-15.md) is last night's old ghost report, cause fixed in 1.481.** Next: David's phone checks; fold stutter waits on his report.
+
 - **9 Dec 2026, 2:20 AM Pacific - HANDOFF. main = 1.481 (build 48248260720 GREEN) + edition/site commits (captions 0eec50e, Tristan Times 79b568c, worker fe54889). Branch `claude/handoff-continuation-w7ukjv` = main + ONE unbuilt app change: tablet-sideways cover picture starts under the masthead (f6a072d).**
   Done this session: build confirmed; captions backfilled into issue 15 (31/31, layout check PASS); Tristan Times live at cypressreader.com/tristan-times/, worker now follows Muse's copy automatically (fallback to docs/tristan-times/). Publisher opt-out and Social folder were already shipped (stale notes fixed).
   **NEXT 3 TASKS:** (1) after today's edition (~5 PM PT): faults file clean, every painting has art.cap, writers' st.by filled, cover.tint kept. (2) David's phone checks: TESTING.md 'After 1.480' + the sideways-tablet cover once he says `build`. (3) Fold fling stutter / page-turn text shift - waiting on his report or video.
