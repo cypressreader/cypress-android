@@ -242,6 +242,24 @@ async function story(u, payload) {
   });
 }
 
+/* THE TRISTAN TIMES (David, 9 Dec 2026: 'let muse add magazines when they are ready automatically'). Muse publishes
+   each new issue to one fixed address; this page shows that copy, so a new issue is live here within 5 minutes with
+   nothing to commit. If Muse's site fails, the copy saved in docs/tristan-times/ is served instead. Unlisted: nothing
+   links here. */
+const MUSE = 'https://cymail-e026e.web.app/tristan-times.html';
+async function tristan(req, u, env) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Not found', { status: 404 });
+  if (u.pathname === '/tristan-times') return Response.redirect(u.origin + '/tristan-times/', 301);
+  try {
+    const r = await fetch((env && env.MUSE_URL) || MUSE, { cf: { cacheTtl: 300, cacheEverything: true }, signal: AbortSignal.timeout(15000) });
+    const n = +(r.headers.get('content-length') || 0);
+    if (r.ok && /text\/html/i.test(r.headers.get('content-type') || '') && !(n && n < 2000)) {
+      return new Response(r.body, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-content-type-options': 'nosniff' } });
+    }
+  } catch (e) {}
+  return site(req, new URL(u.origin + '/tristan-times/'));
+}
+
 async function site(req, u) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Not found', { status: 404 });
   let p = u.pathname;
@@ -500,6 +518,7 @@ export default {
     const m = u.pathname.match(/^\/s\/([zp][A-Za-z0-9_-]{1,4000})$/);
     if (m) return story(u, m[1]);
     if (/^\/s(\/|$)/.test(u.pathname)) return new Response('Not found', { status: 404 });
+    if (/^\/tristan-times(\/|\/index\.html)?$/.test(u.pathname)) return tristan(req, u, env);
     return site(req, u);
   }
 };
