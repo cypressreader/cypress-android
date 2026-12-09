@@ -1,47 +1,47 @@
 {
- "at": "2026-12-08T22:12:34.670Z",
+ "at": "2026-12-09T01:46:06.983Z",
  "app": "1.479",
  "web": "2026.12.08e",
- "day": 20795,
+ "day": 20796,
  "situations": [
   {
    "n": 1,
-   "says": "the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling on",
+   "says": "a phone, normal text, day, Cypress theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 2,
-   "says": "a phone, text at 115%, day, High Contrast theme, Smoother scrolling off",
+   "says": "a small phone, text at 130%, day, Newsprint theme, Smoother scrolling off",
    "errors": []
   },
   {
    "n": 3,
-   "says": "a small phone, normal text, night, Sepia Rosewood theme, Smoother scrolling on",
+   "says": "the unfolded Fold, text at 115%, night, Black & White theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 4,
-   "says": "the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling off",
+   "says": "a phone, normal text, night, High Contrast theme, Smoother scrolling off",
    "errors": []
   },
   {
    "n": 5,
-   "says": "a phone, text at 130%, day, Newsprint theme, Smoother scrolling on",
+   "says": "a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 6,
-   "says": "a small phone, text at 115%, day, Black & White theme, Smoother scrolling off, then the connection is lost",
+   "says": "the unfolded Fold, text at 130%, day, Cypress theme, Smoother scrolling off, then the connection is lost",
    "errors": []
   },
   {
    "n": 7,
-   "says": "the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling on, only one site",
+   "says": "a phone, text at 115%, night, Newsprint theme, Smoother scrolling on, only one site",
    "errors": []
   },
   {
    "n": 8,
-   "says": "a phone, normal text, night, Sepia Rosewood theme, Smoother scrolling off, no sites yet",
+   "says": "a small phone, normal text, night, Black & White theme, Smoother scrolling off, no sites yet",
    "errors": []
   }
  ],
@@ -51,12 +51,7 @@
    "situation": 1,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The large faint '342' behind the cover headline is not a fault, but the headline 'Council approves the harbor plan…' runs right to the card's edge with almost no margin on the right."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-daily-lower.jpg",
@@ -72,8 +67,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "The cover-story picture in the left column is cropped at the right edge, so the picture and the 'CYPRESS' frame are cut off."
+     "how_bad": "ugly",
+     "what": "The cover story's picture is cropped at the top, so the title bar of the screenshot is cut off and the image looks pushed up inside its frame."
     }
    ]
   },
@@ -110,12 +105,7 @@
    "situation": 1,
    "screen": "Settings",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "The preview cover in the Look pane is in full color (blue label, orange sky), which clashes with the Black & White theme."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "02-daily.jpg",
@@ -131,8 +121,12 @@
    "found": [],
    "seen": [
     {
+     "how_bad": "ugly",
+     "what": "The boxed title \"THE FRONT PAGE\" is broken into two boxes that overlap each other, so the top edge of the \"PAGE\" box cuts across the bottom of the \"THE FRONT\" box."
+    },
+    {
      "how_bad": "small",
-     "what": "In the second and third story cards, the summary text runs right up to the card's right border (\"list of stories.\" and \"organizers\"), with no padding on the right like the left side has."
+     "what": "The \"VOL. 26 / 01 / NO. 342\" line is jammed right up against the tab underline, with the \"01\" touching the line above it. It looks cramped and collides with the header."
     }
    ]
   },
@@ -141,12 +135,7 @@
    "situation": 2,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The cover story picture is cut off at the top, so the app's title text above the image is sliced in half. It also sits close under the chip row with an uneven gap."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "02-story.jpg",
@@ -197,8 +186,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "ugly",
-     "what": "The yellow underline of the active \"Today\" tab sits below the tab row and overlaps the first lines of the scrolled content, where it cuts across the top of the text. The text beneath it is half hidden."
+     "how_bad": "small",
+     "what": "At the bottom of the left column, the 'Next up' heading box has a thick white line along its top edge and sits tight against the '5 STORIES' label, so it looks cramped next to the other section headings."
     }
    ]
   },
@@ -207,19 +196,19 @@
    "situation": 3,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The cover story card's picture is a squeezed screenshot cropped at the top, so its top edge is cut off, and its left panel is cut off mid-line."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "03-story.jpg",
    "situation": 3,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The footer caption at the bottom of the right pane is cut off with '…' and sits right on top of the progress bar, so it looks squeezed against the edge."
+    }
+   ]
   },
   {
    "file": "03-search.jpg",
@@ -261,42 +250,38 @@
    "situation": 4,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The first card at the top of the list is cut off by the header, with the active tab underline sitting on top of the card's summary text. This looks like normal scrolling, but the underline touches the text."
+    }
+   ]
   },
   {
    "file": "04-all.jpg",
    "situation": 4,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "The cover story picture at the top is cut off by the filter row above it, so only the lower part of the screenshot shows. The 'Developing' row of chips also runs under the picture's top edge with no gap."
+    }
+   ]
   },
   {
    "file": "04-story.jpg",
    "situation": 4,
    "screen": "A story, first page",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the left column's story card, the 'HARBOR' label and '· DEVELOPING' are separated by an odd wide gap, so the label row looks misaligned."
-    },
-    {
-     "how_bad": "ugly",
-     "what": "In the left column, a big empty gap sits between the top rule and the 'Last hour' heading, leaving a hole above the section."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "04-search.jpg",
    "situation": 4,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The '2 stories · 2 unread' count wraps onto two lines because the 'Follow this topic' button, which also wraps to two lines, is squeezing it."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "04-comic.jpg",
@@ -324,31 +309,26 @@
    "situation": 5,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The red 'Tuesday Evening Edition December 8' line wraps so 'December 8' sits alone on a second line, and the stats boxes next to each other are uneven. The left box has two lines and the right box has three, so their top and bottom rules do not line up."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "05-daily-lower.jpg",
    "situation": 5,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "At the bottom, the 'Next up' heading sits tight against the thick rule above it and the '5 stories' label, so that block looks cramped compared with the spacing elsewhere."
+    }
+   ]
   },
   {
    "file": "05-all.jpg",
    "situation": 5,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The large 'Deadline' cover-story picture is a screenshot cropped at the top, so its title bar is cut off. It is a thin clipped slice with no visible fault in the layout itself, but the crop looks careless."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "05-story.jpg",
@@ -397,26 +377,31 @@
    "situation": 6,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "At the top, just under the tab row, a line of heading text is sliced off by the tab bar, so only the bottom edges of its letters peek out."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-all.jpg",
    "situation": 6,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The cover story picture in the left column is cropped so hard that its left edge shows only slivers of the screenshot, and the 'The Daily' title is cut off at the left side."
+    }
+   ]
   },
   {
    "file": "06-story.jpg",
    "situation": 6,
    "screen": "A story opened with no connection",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "In the left column the 'All Stories' title is pushed up and cut off at the top edge of the screen, and it sits squeezed against the 'Offline' pill below it."
+    }
+   ]
   },
   {
    "file": "06-search.jpg",
@@ -425,8 +410,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "The '2 stories · 2 unread' count wraps onto two lines because the 'Follow this topic' button takes up the space beside it, which looks cramped and a little misaligned."
+     "how_bad": "ugly",
+     "what": "The first story card (Harbor) has a pale grey-green box with a big 'H' sitting inside a dark green card. The box looks like a placeholder block and clashes with the dark card around it."
     }
    ]
   },
@@ -449,7 +434,12 @@
    "situation": 7,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "At the top left of the cover frame there is a dim dark circle that looks like an empty, unlabeled button. It is almost invisible against the dark background."
+    }
+   ]
   },
   {
    "file": "07-daily-lower.jpg",
@@ -463,23 +453,19 @@
    "situation": 7,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The \"Deep reads\" tab at the top is cut off at the right edge, and the \"Harbor\" chip in the Developing row is also clipped. Both rows slide sideways, so this is minor."
+    }
+   ]
   },
   {
    "file": "07-story.jpg",
    "situation": 7,
    "screen": "A story, first page",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "In the left list, the 'All Stories / Last hour' title in the top bar wraps onto three cramped lines. It crowds the bar and the '2 STORIES' label is cut off right underneath it."
-    },
-    {
-     "how_bad": "small",
-     "what": "The story picture on the right is a grey, washed-out image on the black High Contrast page, so it looks faded against 'nothing faded'. The card on the left with a grey gradient also looks faded."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "07-search.jpg",
@@ -500,19 +486,19 @@
    "situation": 7,
    "screen": "Settings",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The preview thumbnail of the cover is full-color (blue and orange sky), which clashes with the otherwise black-and-white High Contrast look."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "08-daily.jpg",
    "situation": 8,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The selected 'The Daily' highlight in the bottom bar is tight against the bar's top and left edges, and the label is cramped inside it. The other tabs' highlights have more breathing room."
+    }
+   ]
   },
   {
    "file": "08-all.jpg",
@@ -539,8 +525,8 @@
  "looked": {
   "model": "claude-sonnet-5-5",
   "screens": 58,
-  "read": 116662,
-  "wrote": 1455,
-  "cost": 0.25
+  "read": 111277,
+  "wrote": 1272,
+  "cost": 0.24
  }
 }
