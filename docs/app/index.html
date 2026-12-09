@@ -15992,8 +15992,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.08g';const APP_LABEL='1.481';
-const CHANGES=["The World Edition credits the writer as well as the site: \"By name · Site · date\".","Each painting in the magazine has a short line saying what it shows and why it fits the story.","Paintings are credited \"CyPress Studio · Made with AI\".","The magazine's one-paragraph summaries are labeled \"Summary · Made with AI\", so it's clear only the summary was written by AI, not the story.","News-agency photos are spotted more reliably, and those stories get a painting instead."];
+const APP_VERSION='2026.12.09a';const APP_LABEL='1.482';
+const CHANGES=["In the World Edition, the line explaining a painting now shows once you open the story, not on the pages you swipe through.","When a site won't send a magazine story, the app quietly tries the site's own mobile page and fills in the whole story if that works.","Tablet held sideways: the cover painting starts below the magazine's name, so the name no longer covers it."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
