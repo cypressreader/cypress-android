@@ -2,7 +2,7 @@
 Old detail (dated session logs, FIXES 16-26 notes, debugging traces) lives in `HANDOFF-ARCHIVE.md`: don't read it on boot, `grep` it only if needed.
 Keep THIS file under ~8 KB: when it grows past that, move finished/dated items to the archive and keep only rules, open items and the next tasks.
 
-Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = main + World Edition test version, issue 43 (b)+(c) in, APK 469 asked for). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
+Last updated: 2026-12-09 2:20 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
 ## 1. Working & locked (verified; don't change core logic without asking)
 - Locked looks for Halcyon, the Daily and Headlines (palette, `--disp` headlines, `sh()`/`DAYDEK`, shared front page): archive grep 'moved-1387d'. Don't change them without asking.
 - **Story card size** Compact|Medium|Large drives `--csz`. Cards|Columns (wire) view exists only with Medium/Large + tiles (by design). Daily + Compact sets `data-cards="narrow"` on `#grid` (CSS needs both selectors). Wire "Cards" sets `data-w="mag"`.
@@ -27,6 +27,10 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 - Dead ends with full notes in the archive (grep "Dead ends moved"): the perf set (fixOrph in rAF, sticky `nv`, `cutOf` cache key, cheapening `endTurn`, read-ahead timers, preloading Inter, close-from-Daily), forced hero card in list view, feed photos under 1600px, nested `<form>` in Add, ABC News feed, L6 timeline. Cards/Columns "gone" = Compact size/list view.
 
 ## 4. Active state
+
+- **9 Dec 2026, 2:20 AM Pacific - HANDOFF. main = 1.481 (build 48248260720 GREEN) + edition/site commits (captions 0eec50e, Tristan Times 79b568c, worker fe54889). Branch `claude/handoff-continuation-w7ukjv` = main + ONE unbuilt app change: tablet-sideways cover picture starts under the masthead (f6a072d).**
+  Done this session: build confirmed; captions backfilled into issue 15 (31/31, layout check PASS); Tristan Times live at cypressreader.com/tristan-times/, worker now follows Muse's copy automatically (fallback to docs/tristan-times/). Publisher opt-out and Social folder were already shipped (stale notes fixed).
+  **NEXT 3 TASKS:** (1) after today's edition (~5 PM PT): faults file clean, every painting has art.cap, writers' st.by filled, cover.tint kept. (2) David's phone checks: TESTING.md 'After 1.480' + the sideways-tablet cover once he says `build`. (3) Fold fling stutter / page-turn text shift - waiting on his report or video.
 
 - **9 Dec 2026, 11:00 PM Pacific - DAVID: 'Merge then handoff.' 1.481 (web 2026.12.08g) MERGED to main f0774680; phone build run 48248260720 GREEN 11:21 PM PT (every job passed).**
   Issue No. 15 (built 4:39 PM PT, before the merge) went out WITHOUT cover tint: old check.js counted `.we-tn` as ghosts (fixed in 1.481). First issue with tint + `st.by` + `art.cap` = 9 Dec evening's.
