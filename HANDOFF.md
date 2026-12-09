@@ -28,6 +28,12 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
 
 ## 4. Active state
 
+- **9 Dec 2026, 11:00 PM Pacific - DAVID: 'Merge then handoff.' 1.481 (web 2026.12.08g) MERGED to main f0774680; phone build run 48248260720 STARTED (not yet seen finish - check it first: `gh api repos/cypressreader/cypress-android/actions/runs/48248260720`).**
+  1.480 (shipped ~7 PM, build v1020 green): Social folder, plain loading words, country labels + your region, Reuters/AP person check (native, `putOnScreen` in CyNativePlugin.java), "New" instead of a lone dot, check-up spacing fixes.
+  1.481: magazine writer credit 'By NAME · Site · date' (pick.js `by` -> gather.js page ld+json/meta -> compose.js `st.by` -> app `wby`); painting caption line (draw.js `askCap` looks at the JPEG, `art.cap`, backfills; app `weAc`); credit 'CyPress Studio · Made with AI'; 'Summary · Made with AI' / 'Note · Made with AI'; agency photos also by photographer + file name (`WE_AGFILE`/`AGFILE`); check.js no longer counts the tinted cover `.we-tn` as a ghost.
+  **NEXT 3 TASKS:** (1) confirm build 48248260720 green; read tonight's desk report (.github/edition/faults/, the issue's art.cap + st.by actually filled, cover tint kept). (2) David's phone checks: TESTING.md "After 1.480" (Reuters/AP check screen, Cancel, Social folder, country labels). (3) Fold fling stutter / page-turn text shift - waiting on his report / video.
+
+
 - **8 Dec 2026, 12:45 AM Pacific - DAVID: 'Build.' 1.477 (web 2026.12.08c) bumped + whats-new on `claude/handoff-continuation-w7ukjv`
   (Short opens big, Search starts at top, social front door). All checks green (review: 2 false alarms; screen check 0 broken,
   same spacing details as before). MERGED to main 4311f45; PHONE BUILD GREEN 1:47 AM PT (every gate row, guards, speed), web live.**
