@@ -14,7 +14,7 @@
  *   - the brief may never name the literal event, a person, a face, a body part, a crowd or an animal;
  *   - nothing living and no lettering may appear in the picture;
  *   - EVERY drawing is looked at by eye before it prints, and rejecting all of them is a correct outcome;
- *   - the page labels it "Illustration made by a machine" - David's wording, 2026-11-27.
+ *   - the page labels it "CyPress Studio · Made with AI" - David's wording, 2026-12-09 (was "CyPress Studio · Made with AI", 2026-11-27).
  * The Obituary is the page where this is thinnest: a drawn object beside a named person who has just died.
  * It is allowed because he said every section, but it is the first one to look hard at.
  *
@@ -27,7 +27,7 @@
  * colors are limitless' - each picture brings its own colours, which the cover's colour match is made from).
  * Still no faces, no living thing, no lettering.
  *
- * Every one of them is labelled on the page: "Illustration made by a machine" - David's wording, 2026-11-27.
+ * Every one of them is labelled on the page: "CyPress Studio · Made with AI" - David's wording, 2026-12-09 (was "CyPress Studio · Made with AI", 2026-11-27).
  *
  * Drawn at BUILD TIME, here, never by a phone. The file is written to docs/app/we-art/ and served from the
  * site like any other picture, so it is NOT carried inside the app and the download does not grow.
@@ -75,7 +75,7 @@ const DRAW_SIZE='1280x832';
    happen. He has taken that call; a bare page is now the worse of the two. WHAT STILL HOLDS, and what the
    27 Nov rule now rests on entirely: a drawing is only ever made when there is NO photograph, the brief may
    never name the literal event or any person, nothing living or lettered may be in it, every one is looked
-   at by eye before it prints, and the page labels it 'Illustration made by a machine'. To narrow it again,
+   at by eye before it prints, and the page labels it 'CyPress Studio · Made with AI'. To narrow it again,
    name sections here. */
 const NEVER=new Set([]);
 
@@ -305,7 +305,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
     with --cover. cover.js is the one place that decides what the cover carries; it is asked here whether a
     photograph will do, and only when none will - not the lead's, not a near story's, not a strong story's -
     is the day's lead drawn. The drawing is kept or thrown away by the same eye and the same rules as any
-    other, and the app labels it "Illustration made by a machine". */
+    other, and the app labels it "CyPress Studio · Made with AI". */
  if(process.argv.includes('--cover')){const{choose}=require('./cover');
   for(const e of f.editions||[]){const had=e.cover&&e.cover.draw;if(had)delete e.cover.draw;const r=choose(e);if(had)e.cover.draw=had;
    if(!r.top||['near-big','near-framed','strong'].includes(r.step))continue;
