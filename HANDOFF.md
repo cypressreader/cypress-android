@@ -158,6 +158,12 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   catalog host -> `CCH` hosts -> OWNERS -> TLD. Shown: add/browse/search rows ('US · host'), the paste-an-address preview
   card, and a site's details (ownerCard, else 'About this site · Based in'). NOT in Your sites (David: not in the feed bar). Browse > topic: Where chips (Everywhere + top 5 countries with counts, `CCF` kept across
   topics). Search 'us news' / 'american' / 'british' / 'canada' ... -> `ccList` (News, Politics, Business, Money).
+  (d) YOUR REGION (David: 'see if it applies to me and my region'): `MYCC` from the phone's language region (en-US ->
+  US; no permission). `ccLabel`: no label for your own country; editions `CCED`/`ccEd` (Guardian US, BBC US & Canada,
+  Guardian Australia, Daily Mail .com) read 'UK paper · US edition' and count as US for Where/search (`ccFor`). Browse
+  topic starts on your country (`CCF=null`), Everywhere one tap. catSearch +2 for your country's NEWS only (a +2 on every
+  topic broke feed_search 'home decor'). REUTERS/AP: Google News headline feeds work (100 each, decode OK); the story
+  pages sit behind bot walls (AP Cloudflare 'Just a moment', Reuters refused) - offered: open them in Site view by default.
   WATCH: gather/cover do not strip agency INLINE photos - the app refuses them (weInl) so they just vanish; fine, but if
   the grid ever flags one, strip them in the edition build too.
 
