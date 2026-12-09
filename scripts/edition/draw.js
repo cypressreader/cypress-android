@@ -184,6 +184,25 @@ const GRAVE_NOTE='This is a grave story about loss of life. The painting must be
  +'must be able to tell from the picture which story it belongs to. Soft, gentle light (a still overcast '
  +'morning or a calm dusk), muted colour. No sign or lettering on the building. Never the event, a weapon, '
  +'damage, police tape, a lock or chain, or any symbol that makes a point about it.';
+/* THE CAPTION (David, 9 Dec 2026: 'Some of them I understand what they mean. Others like this I have no idea. Would
+   an artistic description of the picture and why it was chosen make sense?'). A model LOOKS at the finished painting -
+   not the brief, which the painter does not always follow - and writes one line: what it shows, a colon, why it fits
+   the story. Kept as art.cap; the page prints it above 'CyPress Studio · Made with AI'. No caption is no harm: the
+   page prints the credit alone, as before. */
+const CAP='You write the one-line caption under a painting in a print magazine. The painting illustrates a news story, '
+ +'and the reader may not see at once how it connects. Write ONE sentence of at most 24 words in two halves joined by '
+ +'a colon: first what the painting really shows (only what is in the picture), then, after the colon, why it fits '
+ +'the story, in plain words a reader of the headline will recognise. Example, for a story about a town library '
+ +'closing: Lamplight falls on rows of empty shelves: the last evening of a room the town grew up in. Plain, warm, a '
+ +'little literary, US spelling. No "this painting", "depicts", "symbolizes", no quotation marks, no names of real '
+ +'people unless the headline has them. Never make light of loss of life.';
+async function askCap(st,buf){
+ const r=await post(WORDS_URL,{model:WORDS,max_tokens:90,temperature:.5,messages:[{role:'system',content:CAP},
+  {role:'user',content:[{type:'text',text:'Headline: '+String(st.t||st.h||'')+(st.dek?'\nStandfirst: '+String(st.dek):'')},
+   {type:'image_url',image_url:{url:'data:image/jpeg;base64,'+buf.toString('base64')}}]}]});
+ let t=String(((((r.json||{}).choices||[])[0]||{}).message||{}).content||'').replace(/\s+/g,' ').trim().replace(/^["\u201c']+|["\u201d']+$/g,'');
+ return /^.{20,220}:.{8,}[.!?]$/.test(t)&&!/\b(depicts|symboli[sz]es|this painting)\b/i.test(t)?t:'';
+}
 async function askIdea(st){
  const r=await post(WORDS_URL,{model:WORDS,max_tokens:90,temperature:.6,
   messages:[{role:'system',content:BRIEF},
@@ -313,7 +332,8 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
    jobs.push({e:e.id,section:'Cover',st:r.top.st,cover:e,big:true})}}
  console.log('pages that may carry an illustration and have no photograph: '+jobs.length);
  for(const j of jobs)console.log('  '+j.e+'  '+j.section.padEnd(17)+j.st.t.slice(0,54));
- if(!jobs.length)process.exit(0);
+ const noCap=()=>(f.editions||[]).some(e=>(e.sections||[]).some(sc=>(sc.stories||[]).some(st=>st.art&&st.art.url&&!st.art.cap))||(e.cover&&e.cover.draw&&e.cover.draw.url&&!e.cover.draw.cap));
+ if(!jobs.length&&!noCap())process.exit(0);/* nothing to draw - but a painting printed before captions still gets its line */
 
  /* --sample N [--out dir] : draw N plates and put them in a folder, TOUCHING NOTHING. Same model, same
     brief, same style, same finishing step as a real run - the only difference is that the issue is not
@@ -379,11 +399,20 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
   if(!jp){failed++;process.stdout.write('x');continue}
   const name=key(j.st.l||j.st.t)+(j.cover?'-c':'')+'.jpg';
   fs.writeFileSync(path.join(ART,name),jp.buf);
-  const art={url:'we-art/'+name,w:jp.w,h:jp.h};done.set(kk,art);
+  const art={url:'we-art/'+name,w:jp.w,h:jp.h};const cap=await askCap(j.cover?{t:j.st.t||j.st.h,dek:j.st.dek}:j.st,jp.buf);if(cap)art.cap=cap;done.set(kk,art);
   if(j.cover){j.cover.cover=j.cover.cover||{};j.cover.cover.draw={...art}}else j.st.art={...art};
   live.add(name);made++;process.stdout.write('.');
  }
  process.stdout.write('\n');
+ /* paintings already printed, from the days before captions: each gets its line the first time it is seen */
+ let capped=0;
+ for(const e of f.editions||[]){
+  const ld=e.cover&&Array.isArray(e.cover.lead)?((e.sections||[])[e.cover.lead[0]]||{stories:[]}).stories[e.cover.lead[1]]:null;
+  const all=[...(e.sections||[]).flatMap(sc=>(sc.stories||[]).map(st=>[st.art,st])),[e.cover&&e.cover.draw,ld]];
+  for(const [a,st] of all){if(!a||a.cap||!a.url)continue;const fp=path.join(ART,String(a.url).replace(/^.*\//,''));if(!fs.existsSync(fp))continue;
+   const c=await askCap(st||{},fs.readFileSync(fp));if(c){a.cap=c;capped++}}
+ }
+ if(capped)console.log(capped+' paintings captioned');
  /* Keep the folder to what the editions still point AT - which is not the same as what was drawn just now.
     Pruning by 'drawn this run' deleted the one good drawing the moment a skip was added, because a drawing
     that was kept rather than redrawn is exactly the one nothing in this run touched. Read the file. */
@@ -397,7 +426,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
  const LIVE=ED.isLive(EDITION);
  if(LIVE)for(const old of fs.readdirSync(ART))if(/\.jpg$/.test(old)&&!live.has(old))fs.unlinkSync(path.join(ART,old));
 
- if(made){
+ if(made||capped){
   f.rev=new Date().toISOString();/* an issue corrected during its own day must still reach a phone that already has it */
   ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
  }
