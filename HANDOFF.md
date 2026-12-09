@@ -153,6 +153,11 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   WORDS (David: 'this site checks for bots makes it sound like we are doing something shady'): watchdog says 'Still
   loading…'; Site view 'This page isn’t loading right now / is taking a while / can’t be shown inside the app', the Why?
   box never shown; hairline tooltip no longer names routes. tests slow_load + blocked_fetch updated, 0 FAIL.
+  (c) COUNTRY OF A SITE (David: 'label or search for US sites'; chose labels + filter): `CCN` (non-US catalog names by
+  country, '?' = no label; every other catalog name = US; BBC*/Guardian* = UK), `ccOf(url,title)` = catalog url -> title ->
+  catalog host -> `CCH` hosts -> OWNERS -> TLD. Shown: add/browse/search rows ('US · host'), Your sites (`.frcc` small
+  label after the name). Browse > topic: Where chips (Everywhere + top 5 countries with counts, `CCF` kept across
+  topics). Search 'us news' / 'american' / 'british' / 'canada' ... -> `ccList` (News, Politics, Business, Money).
   WATCH: gather/cover do not strip agency INLINE photos - the app refuses them (weInl) so they just vanish; fine, but if
   the grid ever flags one, strip them in the edition build too.
 
