@@ -48,8 +48,10 @@ const BIG=1600,FRAMED=1000;
 /* A NEWS AGENCY'S PHOTOGRAPH IS NEVER PRINTED (David, 8 Dec 2026: 'Yes, swap agency photos for paintings'). Agency
    pictures are licensed to the publisher's own site, not to the magazine; the story gets its painting instead. The
    app's WE_AGENCY says the same, and draw.js paints these stories as if they had no photograph. */
-const AGENCY={test:c=>/\b(AP|AFP|EFE|EPA-EFE)\b/.test(c)||/associated press|getty|reuters|agence france|shutterstock|alamy|bloomberg|xinhua|anadolu|\bpa (images|wire|media)\b|\bsipa\b|zuma|nurphoto|imagn|sopa images|kyodo|yonhap/i.test(c)};
-const agency=p=>!!(p&&AGENCY.test(String(p.credit||'')));
+const AGENCY={test:c=>/\b(AP|AFP|EFE|EPA-EFE)\b/.test(c)||/associated press|getty|reuters|agence france|shutterstock|alamy|bloomberg|xinhua|anadolu|\bpa (images|wire|media)\b|\bsipa\b|zuma|nurphoto|imagn|sopa images|kyodo|yonhap|jam press/i.test(c)};
+/* the 9 Dec 2026 desk: the publisher's own name in the credit hid Reuters, AP and Getty pictures - the photographer line and the file name are read too (the app's WE_AGFILE) */
+const AGFILE=/getty|reuters|(^|[^a-z])(rtr[a-z0-9]{4,}|rc2[a-z0-9]{6,}|ap\d{5,}|afp|epa[_-]?efe|jmp\d{4,})([^a-z]|$)|shutterstock|alamy|xinhua|anadolu|nurphoto|zuma|sipa[_-]|jam[_-]?press/i;
+const agency=p=>!!(p&&(AGENCY.test(String(p.credit||'')+' '+String(p.by||''))||AGFILE.test(String(p.url||'').split(/[?#]/)[0].split('/').pop())));
 
 const usable=(st,min)=>{const p=st&&st.photo;
  return !!(p&&!agency(p)&&/^https:\/\//.test(p.url||'')&&String(p.credit||'').trim()&&(+p.w||0)>=min&&(+p.w||0)>=(+p.h||0)

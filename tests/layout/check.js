@@ -169,7 +169,7 @@ function ghostScan(opts) {
   const host = document.querySelector('.we'), sc = document.querySelector('.we-sc'), f = [];
   if (!host || !sc) return [{ kind: 'ghost', what: 'the edition is not on screen' }];
   /* 1. no copy of any page, in any form, anywhere in the edition (the curl's strips, leaf, under-page and copies) */
-  const copies = host.querySelectorAll('.we-tn,.we-cp,.we-lf,.we-un,.we-sl,.we-fc,.tl,.tl-leaf,.we-slide');
+  const copies = /* not .we-tn: since 8 Dec 2026 that is the picture-matched cover color on the cover itself, not a turn copy (the 9 Dec desk dropped the color to get past 157 false ghosts) */host.querySelectorAll('.we-cp,.we-lf,.we-un,.we-sl,.we-fc,.tl,.tl-leaf,.we-slide');
   if (copies.length) f.push({ kind: 'ghost', what: copies.length + ' page copies in the DOM after the turn (' + [...new Set([...copies].map(e => String(e.className).split(' ')[0]))].join(', ') + ')' });
   if (opts && opts.mid) return f;
   /* 1b. (issue 54) THE REAL GHOST. Issue 53 removed every page copy and the Fold still showed the old page over the new one, so a copy was never the whole story:
