@@ -32,6 +32,7 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   Issue No. 15 (built 4:39 PM PT, before the merge) went out WITHOUT cover tint: old check.js counted `.we-tn` as ghosts (fixed in 1.481). First issue with tint + `st.by` + `art.cap` = 9 Dec evening's.
   1.480 (shipped ~7 PM, build v1020 green): Social folder, plain loading words, country labels + your region, Reuters/AP person check (native, `putOnScreen` in CyNativePlugin.java), "New" instead of a lone dot, check-up spacing fixes.
   1.481: magazine writer credit 'By NAME · Site · date' (pick.js `by` -> gather.js page ld+json/meta -> compose.js `st.by` -> app `wby`); painting caption line (draw.js `askCap` looks at the JPEG, `art.cap`, backfills; app `weAc`); credit 'CyPress Studio · Made with AI'; 'Summary · Made with AI' / 'Note · Made with AI'; agency photos also by photographer + file name (`WE_AGFILE`/`AGFILE`); check.js no longer counts the tinted cover `.we-tn` as a ghost.
+  ON THE BRANCH, NOT BUILT (9 Dec ~midnight PT): tablet-sideways cover picture starts under the masthead (whole painting shows). Cover tests 0 FAILs; layout grid has no wide-short screen so it does not cover this. Publisher opt-out + Social folder turned out to be already shipped.
   **NEXT 3 TASKS:** (1) after 9 Dec's edition run (~5 PM PT): check .github/edition/faults/ is clean and the issue has art.cap + st.by filled and cover.tint kept. (2) David's phone checks: TESTING.md "After 1.480" (Reuters/AP check screen, Cancel, Social folder, country labels). (3) Fold fling stutter / page-turn text shift - waiting on his report / video.
 
 
@@ -78,8 +79,7 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   Inside this issue. weFit's `we-csd` branch: headline 8.6->5.8cqw, then the dek goes, then the pictures go whole
   (Fold too: an Inside row is never left half-full or headless). Book signature uses weCls, so turning a tablet
   rebuilds. Tests we_cover_hold/legible, we_fold_nav, fold_stale, fold_story, unfold_cost: 0 FAILs. Artifact with all
-  shots: https://claude.ai/artifact/KrEkeysWffPxEY6f5B6Kwp. Open choice offered: nudge the picture down sideways so
-  the painting's microphone clears the masthead shade.
+  shots: https://claude.ai/artifact/KrEkeysWffPxEY6f5B6Kwp. Sideways picture now STARTS under the masthead (9 Dec, `.we-cs1.we-csd .we-csf img` top:41cqw, page color above; a landscape/square picture fills the height, so object-position could not move it).
   PHONE MATCHED TOO (David: 'Phone should also match the tablet style of color matching'): the one-page cover gets
   `we-tn` + the tint when it has a picture (ok||cvf); page = --cvg; a photo cover (`we-on`) fades into --cvg from ~26%
   down to solid at 60% and its cover-lines box loses the black gradient. Cover tests 0 FAILs. Artifact v3 shows it.
@@ -147,8 +147,7 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   paper (widened `:where(.card.noimg+.card.noimg, html[data-theme=eink] .card.noimg:not(.lead,...))`), lead keeps dark.
   (c) DAVID'S PHONE (1.478): Bluesky/Mastodon posts opened to the logo (butterfly) / blank Site view, and Add warned
   'couldn't load full articles'. `socPost(link)`: no fetch, no og picture, no teaser, Site view -> browser (extOpen),
-  preCheck skips all-post feeds. Search tab jumping to top = the 1.477 fix he asked for. New social accounts land in
-  Unfiled (no folder suggestion) - offered, not built.
+  preCheck skips all-post feeds. Search tab jumping to top = the 1.477 fix he asked for. New social accounts -> Social folder (built in 1.480, `socFeed`).
   DAVID: 'Build' (2:05 PM PT). 1.479 (web 2026.12.08e) bumped + whats-new. Second look: 1 real (toggleWeb ends the page
   turn first - fixed), rest false alarms. Screen check-up 0 broken. Tests green. LAYOUT GRID 1st run 7/11 FAIL - all 42
   = today's issue still carried the Shutterstock/AFP Harry photos the app now refuses; removed the 4 agency photos from
