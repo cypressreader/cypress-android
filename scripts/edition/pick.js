@@ -433,7 +433,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
      if(!a.date||a.date<cut)continue;
      if(junkItem(a)||dealItem(a)||promoItem(a)||notNews(a))continue;
      /* only what the edition needs from a story, so a day's worth fits in the page */
-     window.__we.push({feedId:a.feedId,title:a.title,link:a.link,date:a.date,img:a.img||'',summary:a.summary||'',author:a.author||''});
+     window.__we.push({feedId:a.feedId,title:a.title,link:a.link,date:a.date,img:a.img||'',summary:a.summary||'',author:a.by||a.author||''});
     }
    }
   },{part,hours:HOURS});
