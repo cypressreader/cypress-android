@@ -28,6 +28,9 @@ Last updated: 2026-12-09 2:20 AM PT (see top of Active state). Do NOT push HANDO
 
 ## 4. Active state
 
+- **9 Dec 2026, 1:45 PM Pacific - DAVID 'Build'. 1.482 (web 2026.12.09a) MERGED to main f896f34; phone build run 48412698465 STARTED.** Second look: 1 point (WENR cleared before weOwn) = false alarm, weOwn uses fromPage/fetchText only, never Jina. Self-check of 93ef31a: 0 broken, Daily/All/Search spacing notes as before. Includes: captions only in opened story, sideways tablet cover, magazine publisher's-own-copy retry + gather.js swap rule (first edition run after merge).
+  NEXT: confirm build green; David's phone: TESTING.md 'Magazine: publisher's own copy' (a Hill story) + 'After 1.480'; main app Jina limit = his call; fold stutter waits on his video.
+
 - **9 Dec 2026, ~1:30 PM Pacific - DAVID 'Go' (publisher's own copy only, and swap stories that need outside help). ON BRANCH 7106bdd, NOT BUILT:**
   App: `weOwn()` = AMP (/amp/, ?amp=1) + wp-json + lite, 12 s, runs behind the Continue card when getFull returns nothing or a preview (not gate/nofree/PAYRE); fills the story in if one answers. `noReader()` now true for WENR (being opened) and every link in S.weDl (this + last issue) -> the magazine NEVER uses r.jina.ai on any path (open, read-ahead, weArrive, weDeep). Main app unchanged (still uses Jina; offered David the same limit, his call).
   Build: gather.js `OUTSIDE` tiers (reader/deep/mirror/morss) = verdict fail -> sibling swap or drop; 'proxy' (public relay, runner only) prefers a sibling that reads directly, else keeps. Takes effect at the first edition run after merge. Today: 56 direct, 2 wp-json, 3 proxy, 0 outside.
