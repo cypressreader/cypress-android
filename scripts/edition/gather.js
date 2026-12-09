@@ -27,6 +27,7 @@ const OUT=arg('--json'),FIX=arg('--fixtures'),CAND=arg('--candidates');
    about whether the story is any good. That judgement is pass 2, and it needs a model. */
 const MIN_WORDS=120;          /* a printed page holds 150-250; under 120 there is not a page in it */
 const MIN_PARAS=3;
+const OUTSIDE=/^(reader|deep|mirror|morss)$/;/* routes that are not the publisher's own (direct, wp-json, lite, feed are) */
 /* One slow publisher must never stall the edition. The app tries the page, several relays and a reader service in
    turn, each with its own timeout, so a story that is simply unreachable can take minutes to give up - fine on a
    phone where a person is waiting and can leave, useless in a build that has to finish. A story that has not been
@@ -179,6 +180,11 @@ function candidates(){
   if(r.err)return 'the fetch itself failed ('+r.err+')';
   if(r.none)return 'could not be fetched or read';
   if(r.pw||r.gate||r.preview)return 'behind a paywall or sign-in';
+  /* ONLY THE PUBLISHER'S OWN ROUTES COUNT (David, 9 Dec 2026: 'limit any story in the magazine that even requires
+     it ... then find a different source'). A story only an outside reading service or a mirror could read is a story
+     the phone cannot open either - the magazine no longer uses those - so it goes like a refused one: another
+     newsroom's version first, then a stand-by. */
+  if(OUTSIDE.test(r.tier||''))return 'only an outside reading service could read it ('+r.tier+')';
   if(r.paras<MIN_PARAS)return 'only '+r.paras+' paragraph'+(r.paras===1?'':'s');
   if(r.words<MIN_WORDS)return 'only '+r.words+' words';
   return junk(r);
@@ -194,10 +200,14 @@ function candidates(){
   while(i<list.length){
    const c=list[i++];
    let r=await readOne(lp,c.link),why=verdict(r),swap=null;
-   if(why)for(const sb of (c.sibs||[]).slice(0,2)){
+   /* a public relay is outside help too, but only here: the runner is refused where a phone, which goes straight to
+      the site, often is not. So it is a preference, not a rule - another newsroom that answers directly wins, and
+      with none the story stays. */
+   const relay=!why&&r&&r.tier==='proxy';
+   if(why||relay)for(const sb of (c.sibs||[]).slice(0,2)){
     if(!sb||!sb.l||/news\.google\.com/.test(sb.l))continue;
     const r2=await readOne(lp,sb.l),w2=verdict(r2);
-    if(!w2){r=r2;why='';swap={l:sb.l,o:sb.o||'',t:sb.t||''};break}
+    if(!w2&&!(relay&&r2.tier==='proxy')){r=r2;why='';swap={l:sb.l,o:sb.o||'',t:sb.t||''};break}
    }
    if(why){dropped.push({...c,why,log:(r&&r.log)||[]});process.stdout.write('x')}
    else{kept.push({...c,tier:r.tier,paras:r.paras,words:r.words,text:r.text,pics:r.pics||[],swap,...(r.by?{by:r.by}:{})});

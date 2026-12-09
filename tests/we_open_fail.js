@@ -29,7 +29,8 @@ const { openApp } = require('../scripts/edition/app');
       if (c.lead !== a.lead) bad(w.name + ': the cover story changed from "' + String(a.lead).slice(0, 30) + '" to "' + String(c.lead).slice(0, 30) + '"'); else if (c.gone) bad(w.name + ': ' + c.gone + ' story was removed from the issue'); else ok(w.name + ': the cover and the issue are as they were');
       /* build 695, David's diagnostics: 'nothing came back' in 542 ms and 14x TypeError: Failed to fetch.
          getFull RESOLVES with nothing - it does not reject - and the reader must be told retrying will not help. */
-      await p.evaluate(() => { window.__bad = 2 }); await p.click('.we-cv .we-h a'); await p.waitForTimeout(2000);
+      /* ...and the publisher's own other copies refuse too (weOwn, 9 Dec 2026); when one answers the story fills in instead */
+      await p.evaluate(() => { window.__bad = 2; weOwn = () => Promise.resolve(null) }); await p.click('.we-cv .we-h a'); await p.waitForTimeout(2000);
       const r = await p.evaluate(() => ({ open: WE.sp != null, gone: (WE.gone && WE.gone.size) || 0, said: [...document.querySelectorAll('.we-sp p')].map(x => x.textContent).join(' '), card: !!document.querySelector('.we-sp a.we-cont[href]') }));
       if (!r.open) bad(w.name + ': the refused story was closed under the reader');
       /* a refusal ends with the 'Continue at <site>' card, the magazine's way of sending the reader on (8 Dec 2026) */

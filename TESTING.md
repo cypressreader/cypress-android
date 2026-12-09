@@ -3246,3 +3246,7 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] Press Cancel on that screen: it closes and the usual "isn't loading right now" message shows; the app is not stuck.
 - [ ] Open a second Reuters story right after passing: it should open without asking again.
 - [ ] Leave the app on the home screen while feeds refresh: no check screen ever pops up on its own.
+
+## Magazine: publisher's own copy, no outside reading service (9 Dec 2026, branch claude/handoff-continuation-w7ukjv) - implemented, unverified on a phone
+- Open a Hill story in the magazine (or any site that stopped at 'Continue at'). Expect: the opening + card at once, then within ~12 s the whole story replaces it if The Hill's own mobile page or WordPress feed answers. If not, the card stays.
+- A painting's one-line caption shows only inside an opened story, not on the cover or the pages you swipe through.
