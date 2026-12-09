@@ -28,6 +28,9 @@ Last updated: 2026-12-09 2:20 AM PT (see top of Active state). Do NOT push HANDO
 
 ## 4. Active state
 
+- **9 Dec 2026, 12:10 PM Pacific - ON BRANCH, NOT BUILT: painting captions (art.cap) show only inside an OPENED story (weArtFig); removed from cover, section pages, story pictures (David: on the swipe pages it took room and read as part of the story). The harness serves no we-art files, so not photographed; code has one weAc caller left. Branch merged with main (today's issue).**
+  READER VIEW (David asked if it exists): main app = yes (default already loads the full story; opt-in teaser preview has 'Reader view' + 'Always for this site', site setting 'Open stories in'). Magazine = NO button: it always tries the full story itself; when the site refuses (The Hill answers 403) or it looks like a subscriber preview it stops at the opening + 'Continue at'. The main reader's 'Try another way' (getFullDeep, up to 30 s) is NOT used by the magazine. Offered: a 'Read it here' on that card that runs it. Waiting on David.
+
 - **9 Dec 2026, 11:20 AM Pacific - TASK 1 DONE early: the scheduled run rebuilt issue No. 15 at ~4:20 AM PT (main 2a6e83e, layout check PASS 0 problems). First issue with everything: cover.tint KEPT (#372624/#7e9fc3), 24/24 paintings have art.cap, st.by on 50/53 stories (the 3 without are wire stories with no named writer), section tints 10/18. The only faults file (2026-12-09-15.md) is last night's old ghost report, cause fixed in 1.481.** Next: David's phone checks; fold stutter waits on his report.
 
 - **9 Dec 2026, 2:20 AM Pacific - HANDOFF. main = 1.481 (build 48248260720 GREEN) + edition/site commits (captions 0eec50e, Tristan Times 79b568c, worker fe54889). Branch `claude/handoff-continuation-w7ukjv` = main + ONE unbuilt app change: tablet-sideways cover picture starts under the masthead (f6a072d).**
