@@ -3250,3 +3250,4 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 ## Magazine: publisher's own copy, no outside reading service (9 Dec 2026, branch claude/handoff-continuation-w7ukjv) - implemented, unverified on a phone
 - Open a Hill story in the magazine (or any site that stopped at 'Continue at'). Expect: the opening + card at once, then within ~12 s the whole story replaces it if The Hill's own mobile page or WordPress feed answers. If not, the card stays.
 - A painting's one-line caption shows only inside an opened story, not on the cover or the pages you swipe through.
+- VERIFIED on David's phone, 9 Dec 2026 (1.482): The Hill fills in inside the magazine; AP News and Reuters work.

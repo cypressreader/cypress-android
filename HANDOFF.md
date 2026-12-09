@@ -28,6 +28,7 @@ Last updated: 2026-12-09 2:20 AM PT (see top of Active state). Do NOT push HANDO
 
 ## 4. Active state
 
+- **9 Dec 2026, afternoon - DAVID ON 1.482: 'The hill worked. AP news works. Reuters works.' Magazine own-copy retry + Reuters/AP person check VERIFIED on device.** Still open from 'After 1.480': Social folder, country labels (not reported). Main-app Jina limit = his call; fold stutter waits on his video; check tonight's edition (first with the gather.js swap rule).
 - **9 Dec 2026, 2:33 PM Pacific - 1.482 BUILD GREEN (run 48417912719, every gate + build). On phones via update.** NEXT: David's phone checks (TESTING.md 'Magazine: publisher's own copy' - a Hill story; 'After 1.480'); main-app Jina limit = his call; fold stutter waits on his video. Tonight's edition run is the first with the gather.js swap rule.
 
 - **9 Dec 2026, 2:15 PM Pacific - first 1.482 build (48412698465) STOPPED at the gates, no app made: (a) grid.js counted `- **note**` lines as problems (check.js passes them); issue 15 has 2 pictures the app rightly refuses (Eisenkot, horses) -> 7 rows failed on notes only. (b) we_cover_legible averaged the 2px accent border-bottom of `.we-k` 'Lead story' into the background: 4.49:1 measured, words really 4.8:1. Both TESTS fixed (48ccb61, on main), app unchanged; live-standard-day row ok locally, cover tests 0 FAILs. Tests-only pushes don't start a build -> dispatched build-apk on main: run 48417912719.**
