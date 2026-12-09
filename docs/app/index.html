@@ -4062,7 +4062,7 @@ body.narrow .dcov{min-height:max(400px,calc(100svh - 215px - env(safe-area-inset
 .fr .frc{grid-area:c}.fr .frt{grid-area:t}
 .fr .frn{grid-area:n;display:flex;align-items:center;gap:6px;min-width:0}
 .fr .frm{margin:0;font-size:11px;opacity:.8}/* R3 V5: every site row is two lines from the first draw (the second line is reserved), so rows never grow or cut a name later */.fr .frn{min-height:15px}
-.fr .frn{justify-content:flex-start;gap:0}.fr .frn u{margin:0;padding:0}.fr .frn u+.frm{margin-left:5px}.fr .frn u+.frm::before{content:'·';margin-right:5px}
+.fr .frn{justify-content:flex-start;gap:0}.fr .frn u{margin:0;padding:0}.fr .frn u+.frm{margin-left:5px}/* David 9 Dec 2026 ('weird random dot under Engadget and XDA'): with counts hidden, the new-stories mark alone on the second line read as a stray dot - it says New instead */.fr .frn u.nd{width:auto;height:auto;background:none;border-radius:0;text-decoration:none;font:600 11px/1 var(--sans);letter-spacing:.02em;color:var(--logo,var(--ink))}.fr .frn u.nd::before{content:'New'}.fr .frn u+.frm::before{content:'·';margin-right:5px}
 .fr.fr3 .frm{display:none}
 
 /* the More menu: four small labelled groups, compact enough to fit a phone screen without scrolling */
