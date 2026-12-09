@@ -14788,6 +14788,7 @@ try{new PerformanceObserver(l=>{for(const e of l.getEntries()){LT.n++;LT.ms+=e.d
 const LOAF=[];
 try{new PerformanceObserver(l=>{for(const e of l.getEntries()){if(e.duration<120)continue;const sc=(e.scripts||[]).slice().sort((x,y)=>y.duration-x.duration)[0];try{const L=SHPL.length?SHPL[SHPL.length-1]:'';if(/ shape /.test(SHPL.slice(-12).join())&&e.startTime>performance.now()-3000)SHPL.push('long '+Math.round(e.duration)+'ms blocked '+Math.round(e.blockingDuration||0)+' draw '+Math.round(e.renderStart?e.startTime+e.duration-e.renderStart:0)+' '+((e.scripts||[]).slice().sort((x,y)=>y.duration-x.duration).slice(0,2).map(x=>Math.round(x.duration)+'ms '+(x.invoker||'')+' '+(x.sourceFunctionName||'')+'@'+(x.sourceCharPosition||'')).join(', ')))}catch(_){}LOAF.push({d:Math.round(e.duration),t:Math.round(e.startTime/1000),b:Math.round(e.blockingDuration||0),r:Math.round(e.renderStart?e.startTime+e.duration-e.renderStart:0),s:sc?Math.round(sc.duration)+'ms '+(sc.invoker||'')+' '+(sc.sourceFunctionName||'')+'@'+(sc.sourceCharPosition||0):'no script'});LOAF.sort((x,y)=>y.d-x.d);if(LOAF.length>5)LOAF.length=5}}).observe({type:'long-animation-frame',buffered:true})}catch(e){}
 function mzSum(){const o=['','Story opening (last '+MZ.L.length+' taps)'];
+ try{o.push('Magazine stories opened (last '+WEOL.length+'): '+(WEOL.join(' | ')||'none yet'))}catch(e){}
  try{const by={};NAVL.forEach(x=>(by[x.k]=by[x.k]||[]).push(x));const q=(v)=>{v=v.slice().sort((a,b)=>a-b);return v[v.length>>1]};
   o.push('Menu taps (this session, tap to page shown): '+(Object.keys(by).map(k=>k+' x'+by[k].length+' median '+q(by[k].map(x=>x.ms))+' ms (build '+q(by[k].map(x=>x.b))+') slowest '+Math.max(...by[k].map(x=>x.ms))).join(' · ')||'none yet'));
   const lf=localStorage.getItem('folio')||'';let all=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);all+=k.length+(localStorage.getItem(k)||'').length}
@@ -18337,7 +18338,16 @@ function weRead(i,from){WE.at=from>=0?from+1:null;
    /* turned away, or a preview from a site that does not mark the story for subscribers: the opening and the
       Continue card show at once, and the publisher's own other copies (weOwn) are tried behind them - the whole
       story is poured in if one answers */
-   if(online()&&(!n||(n.pw||n.gated_preview)&&!n.gate&&!n.nofree&&!PAYRE.test(pwHost(a.link))))weOwn(a.link).then(o=>{if(!o||acHas(a.link))return;
+   /* EVERY STORY IN THE MAGAZINE WAS READ FREE AND WHOLE WHEN THE ISSUE WAS BUILT (gather.js drops paywalled ones), so on the
+      phone 'looks like a preview' is weak evidence (David, 9 Dec 2026: The Hill, 827 words, kept to two paragraphs here
+      while the main app showed it all - under 900 words and a sign-up line at the end reads as a gate). A story that
+      arrives with 350 words or more is printed whole; a shorter one always gets the publisher's own copies, unless the
+      site is one of the known paywalled newspapers. */
+   const nw=n?(n.textContent||'').trim().split(/\s+/).length:0;
+   /* for Copy diagnostics (no site names): what the magazine got when a story opened, and what the publisher's own copies said */
+   WEOL.push(n?nw+' words, route '+(n.tier||'?')+(n.pw?', looks paywalled':'')+(n.gated_preview?', looks like a preview':'')+(n.gate?', sign-up wall on the page':'')+(n.nofree?', page says not free':'')+(n.incomplete?', looks cut short':''):'nothing came back');if(WEOL.length>8)WEOL.shift();
+   if(n&&(n.pw||n.gated_preview)&&!PAYRE.test(pwHost(a.link))&&nw>=350){n.pw=false;n.gated_preview=false}
+   if(online()&&(!n||n.pw||n.gated_preview)&&!PAYRE.test(pwHost(a.link)))weOwn(a.link).then(o=>{if(!o||acHas(a.link))return;
     weAuthor(a,o);const d=document.createElement('div');d.append(dropTitle(o.cloneNode(true),a.title));if(!acStoreOk(o,a))return;
     acPut(a.link,d.innerHTML,1);rtSet(a.link,d);saveSoon();if(WE.rd===a.link){a.whand=0;weFill(a,d.innerHTML)}});
    if(!n){weFail(a,S.offline||!navigator.onLine?'offline':'refused');return}
@@ -18392,14 +18402,16 @@ function weDrop(a){(WE.gone=WE.gone||new Set()).add(a.link);weRdClose();render()
    without an outside reading service - Safari's Reader and Apple News never route around a site that says no). Its mobile
    (AMP) page, its WordPress feed and its lite site, straight from the publisher, 12 s at most. Never a reader service,
    never for a story the site marks for subscribers. The edition build swaps out stories only an outside route could read. */
+const WEOL=[];
 async function weOwn(url){let u;try{url=await gnResolve(url);u=new URL(url)}catch(e){return null}
+ const said=[],tag=(k,p)=>p.then(f=>{said.push(k+' ok');return f},e=>{said.push(k+' no');throw e});
  const lg=[],ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000),base=url.replace(/[?#].*$/,'').replace(/\/$/,''),slug=u.pathname.split('/').filter(Boolean).pop()||'';
  const ok=f=>{if(!f||(f.textContent||'').length<1500||paywalled(f.textContent))throw 0;const t=tidy(f.cloneNode(true));try{junkClean(t,url)}catch(e){}t.tier='own';return t};
- const t=[fromPage(base+'/amp/',lg,'',ac.signal).then(ok),fromPage(url+(url.includes('?')?'&':'?')+'amp=1',lg,'',ac.signal).then(ok)];
- if(slug&&!WPNO.has(u.origin))t.push(fetchText(u.origin+'/wp-json/wp/v2/posts?slug='+encodeURIComponent(slug)+'&_fields=content',x=>x.trim().startsWith('['),{push(){},sig:ac.signal}).then(x=>ok(fromHTML((JSON.parse(x)[0]||{}).content&&JSON.parse(x)[0].content.rendered||'',url))));
- const lu=liteUrl(url);if(lu)t.push(fromPage(lu,lg,'',ac.signal).then(ok));
+ const t=[tag('mobile page',fromPage(base+'/amp/',lg,'',ac.signal).then(ok)),tag('mobile page 2',fromPage(url+(url.includes('?')?'&':'?')+'amp=1',lg,'',ac.signal).then(ok))];
+ if(slug&&!WPNO.has(u.origin))t.push(tag('WordPress feed',fetchText(u.origin+'/wp-json/wp/v2/posts?slug='+encodeURIComponent(slug)+'&_fields=content',x=>x.trim().startsWith('['),{push(){},sig:ac.signal}).then(x=>ok(fromHTML((JSON.parse(x)[0]||{}).content&&JSON.parse(x)[0].content.rendered||'',url)))));
+ const lu=liteUrl(url);if(lu)t.push(tag('lite site',fromPage(lu,lg,'',ac.signal).then(ok)));
  t.forEach(p=>p.catch(()=>{}));
- try{return await Promise.any(t)}catch(e){return null}finally{clearTimeout(to);ac.abort()}}
+ try{return await Promise.any(t)}catch(e){return null}finally{clearTimeout(to);ac.abort();WEOL.push('  own copies: '+(said.join(', ')||'none answered in 12 s'));if(WEOL.length>8)WEOL.shift()}}
 function weHand(a,open){a.whand=1;weFill(a,String(open||''))}
 function weFail(a,why){if(WE.rd!==a.link)return;if(why==='refused')return weHand(a,'');
  const msg=why==='pictures'?'This one is mostly pictures, and they are best seen where they were published.'
