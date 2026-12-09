@@ -147,6 +147,12 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   = today's issue still carried the Shutterstock/AFP Harry photos the app now refuses; removed the 4 agency photos from
   world-edition.json (www + docs/app); grid re-run ALL 11 CLEAN 3:31 PM PT. MERGED to main d18f1b59 3:32 PM PT; PHONE BUILD GREEN 3:51 PM PT;
   web live. NEXT: David installs 1.479 and checks Bluesky/Mastodon posts (TESTING.md end).
+  9 DEC (after 1.479, NOT built): DAVID: Bluesky/Mastodon load right, B&W good. (a) SOCIAL FOLDER: `socFeed(url)` (bsky
+  /profile/x/rss, mastodon @x.rss /users/x.rss /tags/x.rss); the add preview pre-selects a "Social" chip (existing folder or
+  made on add; None opts out per url via `SOCNO`); the Add site button files such a feed into Social too. (b) PLAIN LOADING
+  WORDS (David: 'this site checks for bots makes it sound like we are doing something shady'): watchdog says 'Still
+  loading…'; Site view 'This page isn’t loading right now / is taking a while / can’t be shown inside the app', the Why?
+  box never shown; hairline tooltip no longer names routes. tests slow_load + blocked_fetch updated, 0 FAIL.
   WATCH: gather/cover do not strip agency INLINE photos - the app refuses them (weInl) so they just vanish; fine, but if
   the grid ever flags one, strip them in the edition build too.
 

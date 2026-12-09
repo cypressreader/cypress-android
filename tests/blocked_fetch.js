@@ -27,7 +27,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'
  await p.waitForFunction(()=>{const m=document.querySelector('.web .wmsg');return m&&!m.hidden},null,{timeout:40000}).catch(()=>{});
  const wv=await p.evaluate(()=>{const m=document.querySelector('.web .wmsg');return{shown:!!m&&!m.hidden,txt:m?m.textContent:'',ld:document.querySelector('.web').classList.contains('ld'),retry:!!document.querySelector('#wtry')}});
  ck('the site view ends honestly instead of hanging on Loading site',wv.shown&&!wv.ld&&wv.retry,JSON.stringify(wv));
- ck('the site view says it was blocked, not slow',/bot check/.test(wv.txt),wv.txt);
+ ck('the site view says plainly the page is not loading, with no talk of bot checks',/isn’t loading right now/.test(wv.txt)&&!/bot|automated/i.test(wv.txt),wv.txt);
  const h=await p.evaluate(()=>({hill:hdrFor('https://thehill.com/a/b'),other:hdrFor('https://example.org/')}));
  ck('thehill.com gets browser-like headers',/Chrome/.test(h.hill['User-Agent'])&&h.hill['Sec-Fetch-Mode']==='navigate'&&!h.other['Sec-Fetch-Mode'],JSON.stringify(h));
  ck('no page errors',!errs.length,errs[0]);
