@@ -1,6 +1,6 @@
 # A second look at the app change
 
-Read Dec 9, 11:33 AM Pacific, against `origin/main` (780 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 9, 1:18 PM Pacific, against `origin/main` (3,582 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** The comment says the caption appears once the story is open, but the added changes remove weAc(...) from every figcaption shown and no replacement is added, so the caption never appears anywhere.  
-  `Shown only once the story is OPEN (David, 9 Dec: on the pages you swipe through it took room and read as part of the story).`
+- **Likely wrong:** `WENR` is cleared as soon as `getFull` settles, but `weOwn` runs afterwards, so the own-copy pass is no longer covered by the rule that opened stories never go to a reader service.  
+  `getFull(a.link,false).finally(()=>WENR.delete(a.link)).then(n=>{clearTimeout(late);`
