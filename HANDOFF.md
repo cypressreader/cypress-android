@@ -28,6 +28,12 @@ Last updated: 2026-12-09 2:20 AM PT (see top of Active state). Do NOT push HANDO
 
 ## 4. Active state
 
+- **9 Dec 2026, ~1:30 PM Pacific - DAVID 'Go' (publisher's own copy only, and swap stories that need outside help). ON BRANCH 7106bdd, NOT BUILT:**
+  App: `weOwn()` = AMP (/amp/, ?amp=1) + wp-json + lite, 12 s, runs behind the Continue card when getFull returns nothing or a preview (not gate/nofree/PAYRE); fills the story in if one answers. `noReader()` now true for WENR (being opened) and every link in S.weDl (this + last issue) -> the magazine NEVER uses r.jina.ai on any path (open, read-ahead, weArrive, weDeep). Main app unchanged (still uses Jina; offered David the same limit, his call).
+  Build: gather.js `OUTSIDE` tiers (reader/deep/mirror/morss) = verdict fail -> sibling swap or drop; 'proxy' (public relay, runner only) prefers a sibling that reads directly, else keeps. Takes effect at the first edition run after merge. Today: 56 direct, 2 wp-json, 3 proxy, 0 outside.
+  Why The Hill failed on the phone is NOT known: build read it via wp-json (827 words); phone got something flagged pw/gated_preview. The Hill answers 403/429 from this container, so untested against it. Tests: we_own_copy (new) 4/4, we_open_fail 8/8 (step now stubs weOwn), we_story_kick/away, we_last_route, privacy_hosts, slow_load 0 FAILs. TESTING.md entry added.
+  NEXT: on `build`, two looks (ai-results review.md + self-check), bump label, whats-new (captions only in opened story; sideways tablet cover; magazine retries the publisher's own copy).
+
 - **9 Dec 2026, 12:10 PM Pacific - ON BRANCH, NOT BUILT: painting captions (art.cap) show only inside an OPENED story (weArtFig); removed from cover, section pages, story pictures (David: on the swipe pages it took room and read as part of the story). The harness serves no we-art files, so not photographed; code has one weAc caller left. Branch merged with main (today's issue).**
   READER VIEW (David asked if it exists): main app = yes (default already loads the full story; opt-in teaser preview has 'Reader view' + 'Always for this site', site setting 'Open stories in'). Magazine = NO button: it always tries the full story itself; when the site refuses (The Hill answers 403) or it looks like a subscriber preview it stops at the opening + 'Continue at'. The main reader's 'Try another way' (getFullDeep, up to 30 s) is NOT used by the magazine. Offered: a 'Read it here' on that card that runs it. Waiting on David.
 
