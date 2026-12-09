@@ -92,7 +92,8 @@ const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
           const cs = getComputedStyle(el), m = (cs.color || '').match(/\d+/g) || [255, 255, 255];
           out.push({ what: t.replace(/\s+/g, ' ').slice(0, 36), col: [+m[0], +m[1], +m[2]],
             size: parseFloat(cs.fontSize) || 16, weight: +cs.fontWeight || 400,
-            x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) });
+            /* the box inside the borders: a line's own rule (the 2px accent under 'Lead story') is not what the words sit on, and with a bright accent it read as background (9 Dec 2026: 4.49:1 measured, 5.2:1 real) */
+            ...(bt => ({ x: Math.round(b.x + bt[3]), y: Math.round(b.y + bt[0]), w: Math.round(b.width - bt[1] - bt[3]), h: Math.round(b.height - bt[0] - bt[2]) }))(['Top', 'Right', 'Bottom', 'Left'].map(k => parseFloat(cs['border' + k + 'Width']) || 0)) });
         }
       }
       /* transparent, not hidden: an element's own background has to stay */

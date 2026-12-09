@@ -40,7 +40,7 @@ const run = r => new Promise(res => { const out = path.resolve('layout-out', r.n
   const env = Object.assign({}, process.env, { EDITION: path.join(tmp, r.issue + '.json'), TEXTZOOM: String(r.zoom), NIGHT: r.night ? '1' : '', WIDTHS: r.widths, OUT: out });
   const t0 = Date.now(), p = spawn(process.execPath, [path.join(__dirname, 'check.js')], { env }); let buf = '';
   p.stdout.on('data', d => buf += d); p.stderr.on('data', d => buf += d);
-  p.on('close', code => { fs.writeFileSync(log, buf); const probs = buf.split('\n').filter(l => /^- \*\*/.test(l)), ran = /\d+ pages/.test(buf);
+  p.on('close', code => { fs.writeFileSync(log, buf); const probs = buf.split('\n').filter(l => /^- \*\*/.test(l) && !/^- \*\*note\*\*/.test(l))/* a note is not a fault: check.js passes a page with notes (a picture the app rightly refused, a story the harness could not open) and so does the grid (9 Dec 2026: 1.482's build stopped on seven rows of notes alone) */, ran = /\d+ pages/.test(buf);
     res({ r, code, probs, ran, mins: ((Date.now() - t0) / 6e4).toFixed(1), log }) }) });
 (async () => { const q = rows.slice(), done = []; console.log('the grid: ' + rows.length + ' row(s), ' + jobs + ' at a time\n');
   await Promise.all(Array.from({ length: jobs }, async () => { for (let r; (r = q.shift());) { const x = await run(r); done.push(x);
