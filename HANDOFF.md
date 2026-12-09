@@ -167,6 +167,8 @@ Last updated: 2026-11-25 (main = 1.396, green; branch preview/world-edition = ma
   WATCH: gather/cover do not strip agency INLINE photos - the app refuses them (weInl) so they just vanish; fine, but if
   the grid ever flags one, strip them in the edition build too.
 
+(e) REUTERS / AP PERSON CHECK (9 Dec, committed, not built): the phone's hidden browser now lets DataDome (Reuters) run, spots a "please wait" or captcha page, and - only for the story open on screen - shows that browser full-screen with a line and Cancel; once passed, the page is read into reader view (2-minute limit). Native: `CHECK_HOSTS`+datadome.co, `grab` returns human/wait, `putOnScreen()` in native/CyNativePlugin.java. App: `lg.orig` (getFull00) -> fromPage wrapper `orig` -> fetchText `fg` -> `browserFetch({url,show:fg})`. Phone checks in TESTING.md "After 1.480". Not compiled here (no Android SDK) - the phone build compiles it.
+
 - **9 Dec 2026, 12:05 AM Pacific - HANDOFF. main = 1.476 (980b69e), phone build green, web live.**
   Branch `claude/handoff-continuation-ysslyl` = main + ONE app change NOT built: a tapped Short opens big in the screen at
   the top, upright, like Up next (David: 'Yes it should'). `[data-cyt]` click handler matches `.vdn` (was

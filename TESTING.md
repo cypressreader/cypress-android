@@ -3239,3 +3239,10 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - [ ] Mastodon post (@Gargron@mastodon.social) opens with its text; Site view opens the browser.
 - [ ] Adding a Bluesky or Mastodon account shows no 'couldn't load the full articles' heads-up.
 - [ ] Black & White day: no black slab cards in All Stories / Search; Fold side by side at large text: 'All Stories' on one line.
+
+## After 1.480 (unverified - Reuters / AP person check, 9 Dec 2026)
+- [ ] Open a Reuters story (Reuters feed). Either it opens in reader view after a short wait, or a white screen appears saying "This site wants to check that you're a person" with the site's check under it. Pass the check: the screen should close by itself and the story open in CyPress's reader.
+- [ ] Same with an AP story (Cloudflare "Just a moment").
+- [ ] Press Cancel on that screen: it closes and the usual "isn't loading right now" message shows; the app is not stuck.
+- [ ] Open a second Reuters story right after passing: it should open without asking again.
+- [ ] Leave the app on the home screen while feeds refresh: no check screen ever pops up on its own.

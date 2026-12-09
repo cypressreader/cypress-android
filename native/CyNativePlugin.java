@@ -61,7 +61,8 @@ public class CyNativePlugin extends Plugin {
     }
 
     /** Sites whose bot check runs from another address; everything else from other companies is blocked in the hidden browser. */
-    private static final String[] CHECK_HOSTS = {"challenges.cloudflare.com", "captcha-delivery.com", "hcaptcha.com", "perimeterx.net", "px-cdn.net", "px-cloud.net"};
+    // datadome.co (9 Dec 2026): Reuters' check runs from there; without it the check never finished and Reuters never opened
+    private static final String[] CHECK_HOSTS = {"challenges.cloudflare.com", "captcha-delivery.com", "datadome.co", "hcaptcha.com", "perimeterx.net", "px-cdn.net", "px-cloud.net"};
     private final java.util.ArrayDeque<PluginCall> bQueue = new java.util.ArrayDeque<>();
     private boolean bBusy = false;
 
@@ -100,10 +101,19 @@ public class CyNativePlugin extends Plugin {
         final String host = Uri.parse(url).getHost() == null ? "" : Uri.parse(url).getHost().toLowerCase(Locale.ROOT).replaceFirst("^www\\.", "");
         final Runnable[] fin = new Runnable[1];
         final String[] got = {""};
+        /* SHOWN ONLY WHEN A PERSON IS NEEDED (David, 9 Dec 2026: 'open in browser then immediately pull what it needs for a
+           reader view'). For the story you just opened (show=true, never a background refresh): when the site's check
+           wants a person (a captcha box) or is still waiting after ~6 s, this same browser is put on screen with a short
+           line and Cancel. Once the check passes, the page is read and the overlay goes away, and the story opens in the
+           app's reader. The site usually remembers the phone afterwards, so the next story opens without it. */
+        final boolean show = Boolean.TRUE.equals(call.getBoolean("show", false));
+        final android.view.ViewGroup[] shown = {null};
+        final int[] waits = {0};
         fin[0] = () -> {
             if (done[0]) return;
             done[0] = true;
             h.removeCallbacksAndMessages(null);
+            try { if (shown[0] != null && shown[0].getParent() != null) ((android.view.ViewGroup) shown[0].getParent()).removeView(shown[0]); } catch (Throwable t) { /* ignore */ }
             try { w.stopLoading(); w.destroy(); } catch (Throwable t) { /* ignore */ }
             JSObject r = new JSObject();
             r.put("text", got[0]);
@@ -131,14 +141,21 @@ public class CyNativePlugin extends Plugin {
                     h.post(fin[0]);
                 }
             }, "CyGrab");
+            // 'human': a check that wants a person (a captcha frame); 'wait': a check still running; else the page is read.
+            // The page is fetched again with its cookies; if that comes back short, the page as drawn is taken instead.
             final String grab = "(function(){var t=document.title||'';"
-                + "if(/just a moment|attention required|checking your browser|verify you are human|please wait|one more step/i.test(t))return 'wait';"
-                + "fetch(location.href,{credentials:'include'}).then(function(r){return r.ok?r.text():''}).then(function(x){CyGrab.done('" + tok + "',x)},function(){CyGrab.done('" + tok + "','')});return 'ok'})()";
+                + "if(document.querySelector('iframe[src*=\\\"captcha-delivery.com\\\"],iframe[src*=\\\"hcaptcha.com\\\"],iframe[src*=\\\"challenges.cloudflare.com\\\"],#px-captcha'))return 'human';"
+                + "if(/just a moment|attention required|checking your browser|verify you are human|please wait|one more step|access to this page has been denied/i.test(t))return 'wait';"
+                + "fetch(location.href,{credentials:'include'}).then(function(r){return r.ok?r.text():''}).then(function(x){var d=document.documentElement.outerHTML;CyGrab.done('" + tok + "',x&&x.length>d.length/3?x:d)},function(){CyGrab.done('" + tok + "',document.documentElement.outerHTML)});return 'ok'})()";
             final Runnable[] check = new Runnable[1];
             check[0] = () -> {
                 if (done[0]) return;
                 w.evaluateJavascript(grab, v -> {
-                    if (!done[0] && v != null && v.contains("wait")) h.postDelayed(check[0], 1500);
+                    if (done[0] || v == null) return;
+                    boolean human = v.contains("human"), wait = v.contains("wait");
+                    if (wait) waits[0]++;
+                    if (show && shown[0] == null && (human || waits[0] >= 4)) putOnScreen(w, shown, fin, h);
+                    if (human || wait) h.postDelayed(check[0], 1500);
                 });
             };
             w.setWebViewClient(new android.webkit.WebViewClient() {
@@ -161,6 +178,43 @@ public class CyNativePlugin extends Plugin {
         } catch (Throwable t) {
             fin[0].run();
         }
+    }
+
+    /** Puts the hidden browser on screen over the app: a line saying why, a Cancel button, and the site's check below.
+     *  Pictures are turned on (a captcha needs them) and the time limit becomes two minutes. */
+    private void putOnScreen(final android.webkit.WebView w, final android.view.ViewGroup[] shown, final Runnable[] fin, final android.os.Handler h) {
+        try {
+            android.content.Context c = getContext();
+            float dp = c.getResources().getDisplayMetrics().density;
+            android.widget.LinearLayout box = new android.widget.LinearLayout(c);
+            box.setOrientation(android.widget.LinearLayout.VERTICAL);
+            box.setBackgroundColor(Color.WHITE);
+            box.setFitsSystemWindows(true);
+            box.setClickable(true);
+            android.widget.LinearLayout bar = new android.widget.LinearLayout(c);
+            bar.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            bar.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            int pad = (int) (14 * dp);
+            bar.setPadding(pad, pad, pad / 2, pad);
+            android.widget.TextView tv = new android.widget.TextView(c);
+            tv.setText("This site wants to check that you’re a person. Do what it asks, and the story opens in CyPress.");
+            tv.setTextColor(0xFF1E1E1E);
+            tv.setTextSize(15);
+            bar.addView(tv, new android.widget.LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+            android.widget.Button no = new android.widget.Button(c);
+            no.setText("Cancel");
+            no.setOnClickListener(v -> fin[0].run());
+            bar.addView(no);
+            box.addView(bar, new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
+            android.webkit.WebSettings ws = w.getSettings();
+            ws.setBlockNetworkImage(false);
+            ws.setLoadsImagesAutomatically(true);
+            box.addView(w, new android.widget.LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+            getActivity().addContentView(box, new android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT));
+            shown[0] = box;
+            h.removeCallbacks(fin[0]);
+            h.postDelayed(fin[0], 120000);
+        } catch (Throwable t) { /* stays hidden; the usual time limit still ends it */ }
     }
 
     private volatile long received = 0;
