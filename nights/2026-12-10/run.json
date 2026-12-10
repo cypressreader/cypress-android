@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T09:49:31.883Z",
+ "at": "2026-12-10T16:40:01.235Z",
  "app": "1.483",
  "web": "2026.12.09b",
  "day": 20797,
@@ -51,12 +51,7 @@
    "situation": 1,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The 'i' info button at the top right of the cover is small, about 44 pixels wide, so it is a bit tight to tap."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-daily-lower.jpg",
@@ -65,8 +60,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "In the Ledger card at the bottom, the headline is set in a small condensed type while the summary below it is larger and in a different font, so the hierarchy looks inverted: the summary outweighs the headline."
+     "how_bad": "ugly",
+     "what": "The summary text in the second card is much narrower than the card, so it wraps early and leaves a wide empty gap on the right while the other cards use the full width."
     }
    ]
   },
@@ -75,7 +70,12 @@
    "situation": 1,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The cover story picture is cropped so the top of the screenshot is cut off, and the card title 'Deadline' sits tight above a rule with a second card cut off at the bottom; the cropping looks awkward."
+    }
+   ]
   },
   {
    "file": "01-story.jpg",
@@ -141,7 +141,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "At the bottom of the open story, the footer line \"HARBOR · COUNCIL APPROVES THE HARBOR PLAN AFTER A… · 1\" is cut off with an ellipsis and sits tight against the progress bar."
+     "what": "The footer line at the bottom of the open story, \"HARBOR · COUNCIL APPROVES THE HARBOR PLAN AFTER A… · 1\", is squeezed against the bottom edge and its progress bar, with almost no space below it."
     }
    ]
   },
@@ -150,12 +150,7 @@
    "situation": 2,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the left list, the second search result's headline has \"(Harbor)\" appended, so it wraps into a third line and looks unlike the first card. The first card is dark and the second is light, which makes the two results look inconsistent."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "02-comic.jpg",
@@ -183,7 +178,12 @@
    "situation": 3,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The 'Play Daily' pill and the '40 left / 1 hr 37 min' text sit very close to the edges of the player bar. The chevron is squeezed between them, so the bar looks cramped."
+    }
+   ]
   },
   {
    "file": "03-daily-lower.jpg",
@@ -200,7 +200,7 @@
    "seen": [
     {
      "how_bad": "ugly",
-     "what": "The cover story picture at the top is cut off. The top of its \"The Daily\" screenshot is sliced through, so the headline text and sidebar are half-visible."
+     "what": "The cover-story picture under the Developing row is cropped at the top. The 'The Daily' title and the app name in the screenshot are cut in half, so the picture looks badly framed."
     }
    ]
   },
@@ -216,12 +216,7 @@
    "situation": 3,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "On the second result card, the big faint \"H\" letter is drawn over the line under the headline and the download button. It looks a bit cluttered, but the text stays readable."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "03-comic.jpg",
@@ -249,16 +244,7 @@
    "situation": 4,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "On the Daily cover, the stats line (\"39 READY OFFLINE / NO. 344\") sits on top of the faint background picture's \"CYPRESS\" lettering and small print. The text is cluttered and harder to read there."
-    },
-    {
-     "how_bad": "ugly",
-     "what": "The small \"CIRCUIT (SAMPLE)\" label and the big \"Mondays\" headline overlap the large faded headline of the background picture (\"The slow return of the long read\"). The two layers of text clash and look messy."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "04-daily-lower.jpg",
@@ -272,14 +258,24 @@
    "situation": 4,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The cover story's picture is a tiny screenshot with unreadable text and the top of its content is cut off at the image edge. It looks cropped and fuzzy."
+    }
+   ]
   },
   {
    "file": "04-story.jpg",
    "situation": 4,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "Below the headline and summary the story page is an empty dark area with no text or picture, so the first page looks half blank."
+    }
+   ]
   },
   {
    "file": "04-search.jpg",
@@ -293,7 +289,12 @@
    "situation": 4,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The comic picture is shown small and blurry, with its fine text unreadable. It does not fill the page width cleanly and leaves a large empty space below."
+    }
+   ]
   },
   {
    "file": "04-saved.jpg",
@@ -321,7 +322,12 @@
    "situation": 5,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "In the left column, the summary text of the 'Schools to close early on Friday' card sits indented, while the 'Signal' card above it starts further left. The card text edges don't line up down the list."
+    }
+   ]
   },
   {
    "file": "05-all.jpg",
@@ -331,7 +337,7 @@
    "seen": [
     {
      "how_bad": "ugly",
-     "what": "The cover picture at the top of the list is cropped on both sides, so the left edge of the image and the right edge of the screenshot are cut off and part of the picture is missing."
+     "what": "The cover story picture in the left column is cropped, so the left edge of the screenshot is cut off (the sidebar is half visible) and it looks badly framed."
     }
    ]
   },
@@ -340,43 +346,33 @@
    "situation": 5,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "In the 'Harbor · Developing' card the gap between 'HARBOR' and '· DEVELOPING' is oddly wide and the dot sits far from the site name, so the label looks misaligned."
+    }
+   ]
   },
   {
    "file": "05-search.jpg",
    "situation": 5,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the right-hand cover page, the masthead line runs 'THURSDAY MORNING EDITION' straight into 'DECEMBER 10' with no gap between them, so the two read as one jammed-together string."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "05-comic.jpg",
    "situation": 5,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The left list column has a thick dark vertical line along its right edge that sits against the divider, which looks like a doubled or misplaced border."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "05-saved.jpg",
    "situation": 5,
    "screen": "Saved stories, with nothing saved",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the right-hand cover page, the masthead line runs 'THURSDAY MORNING EDITION' straight into 'DECEMBER 10' with no gap between them, so the two read as one jammed-together string."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "05-settings.jpg",
@@ -390,7 +386,12 @@
    "situation": 6,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The row of buttons under the bottom bar (\"10-minute version\", \"Catch me up\", \"Surprise me\") is cut off by the bar, so only the tops of the labels show. The bar covering the page is by design, but the labels are clipped here."
+    }
+   ]
   },
   {
    "file": "06-daily-lower.jpg",
@@ -404,12 +405,7 @@
    "situation": 6,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The cover story picture is a dark screenshot that is cropped at the top. The header of the pictured screen is cut off, so the image looks clipped."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-story.jpg",
@@ -426,7 +422,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The search box is not lined up with the rest of the header. It sits off-center and close to the right-hand search icon. The \"Offline\" label is jammed right against the bottom of the box."
+     "what": "The \"Offline · showing saved stories\" label sits tight under the search box and almost touches it. It is also off-center from the search field and icon, so the header looks cramped and misaligned."
     }
    ]
   },
@@ -463,19 +459,19 @@
    "situation": 7,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "The 'Harbor' site banner is bright blue-violet with white diagonal stripes, which clashes with the warm dark rosewood theme around it and looks like it belongs to a different color scheme."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "07-story.jpg",
    "situation": 7,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "Under the headline and summary the story page is a big empty dark area before the footer bar. No article text or picture fills the space, so the first page looks unfinished."
+    }
+   ]
   },
   {
    "file": "07-search.jpg",
@@ -531,7 +527,7 @@
   "model": "claude-sonnet-5-5",
   "screens": 58,
   "read": 109845,
-  "wrote": 1379,
+  "wrote": 1264,
   "cost": 0.23
  }
 }
