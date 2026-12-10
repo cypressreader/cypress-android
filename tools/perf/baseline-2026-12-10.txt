@@ -46,3 +46,10 @@ Daily scroll: slow frames 13 > 71 (raw 78/10/13 vs 127/71/7 - noisy)
 All Stories scroll back up: slow frames 6 > 36
 # Trace of Daily scroll (fold): Dynamic adds repeated restyles of ~76 elements and a bigger worst restyle (339 vs 223 ms / ~950 elements).
 # Suspects, untested: the 1.6 s background + box-shadow transitions on .top/.dtabs/#tabs (the dtabs shadow spreads 100vmax, so every frame of the fade repaints a huge area), and tinting from pictures (analyzePx/createImageBitmap) when stories open.
+
+# SECOND BATCH, same day, Dynamic only, 3 runs each (now / bar fades instant / all Dynamic extras off via isOn('dynx')=false), phone, MEDIANS:
+open a story: text shown 738 / 706 / 712 ms (default Cypress in batch 1: 707) -> batch 1's 1197 did NOT repeat
+page turns: 727,726,709 / 732,703,708 / 763,718,714 ms -> same as default
+Daily scroll slow frames: 34 / 24 / 25 (raw 57/17/34, 13/24/42, 24/25/29) -> within noise
+CONCLUSION: in this harness (software rendering, made-up pictures) Dynamic is not reliably slower, and neither suspect moves the numbers.
+What the harness cannot see: the GPU cost of #dynbg's full-screen color layers fading, and color changes from real photos after a scroll stops. Needs a real device.
