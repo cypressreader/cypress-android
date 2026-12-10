@@ -2,7 +2,7 @@
 Old detail (dated session logs, FIXES 16-26 notes, debugging traces) lives in `HANDOFF-ARCHIVE.md`: don't read it on boot, `grep` it only if needed.
 Keep THIS file under ~8 KB: when it grows past that, move finished/dated items to the archive and keep only rules, open items and the next tasks.
 
-Last updated: 2026-12-10 2:00 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
+Last updated: 2026-12-10 8:45 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
 ## 1. Working & locked (verified; don't change core logic without asking)
 - Locked looks for Halcyon, the Daily and Headlines (palette, `--disp` headlines, `sh()`/`DAYDEK`, shared front page): archive grep 'moved-1387d'. Don't change them without asking.
 - **Story card size** Compact|Medium|Large drives `--csz`. Cards|Columns (wire) view exists only with Medium/Large + tiles (by design). Daily + Compact sets `data-cards="narrow"` on `#grid` (CSS needs both selectors). Wire "Cards" sets `data-w="mag"`.
@@ -27,6 +27,9 @@ Last updated: 2026-12-10 2:00 AM PT (see top of Active state). Do NOT push HANDO
 - Dead ends with full notes in the archive (grep "Dead ends moved"): the perf set (fixOrph in rAF, sticky `nv`, `cutOf` cache key, cheapening `endTurn`, read-ahead timers, preloading Inter, close-from-Daily), forced hero card in list view, feed photos under 1600px, nested `<form>` in Add, ABC News feed, L6 timeline. Cards/Columns "gone" = Compact size/list view.
 
 ## 4. Active state
+
+- **10 Dec 2026, 8:45 AM Pacific - EDITION No. 16 SECOND RUN (4:39 AM PT, run 48537563202, reviewed ac47dbe on main) CHECKED: READ 53 of 94, DROPPED 41 - none for 'outside reading service' (softened rule works); 40 are 'could not be fetched or read' (runner blocked by sites; CNN/Reuters/AP/Axios no answer), 1 'only 2 paragraphs'. Home 4 of 5 (was 2). 30 US + 31 Intl stories. Idea for later: the drops are the runner being refused, not bad stories.**
+  **NEXT 3 TASKS:** (1) Dynamic stutter: needs a phone - David's screen recording, or adapt the emulator test to time Dynamic vs Cypress. (2) `build` when David says (branch: 3 spacing fixes + tab bar fade; Tests/Layout/Self-check green before the fade; fade photographed locally only). (3) Ideas offered: All Stories header crowding; site colors not toned to the theme.
 
 - **10 Dec 2026, 8:32 AM Pacific - DYNAMIC CHASE: second batch did NOT repeat the first (open 738 vs 1197 ms; turns same as default). Bar fades instant and all Dynamic extras off both made no measurable difference. Harness cannot measure GPU work (#dynbg full-screen fading layers) or real-photo tints. Nothing changed in the app. NEXT: needs a real phone - David's screen recording of the stutter, or the emulator test (tests/device/run.js; has a nodynx switch) adapted to time Dynamic vs Cypress scrolling. Asked David which.**
 - **10 Dec 2026, 2:48 AM Pacific - DYNAMIC THEME SPEED (David: 'the one that stutters most'): confirmed slower, numbers in tools/perf/baseline-2026-12-10.txt (perf.js now takes THEME=). Consistent: first story open +40-70% (707>1197 ms phone), page turns slower with style work ~doubled, Daily scroll slow frames ~2x+ (noisy). Suspects NOT yet tested: 1.6 s background/box-shadow transitions on .top/.dtabs/#tabs (100vmax shadow repaint), picture tinting (analyzePx) on open. Offered David to chase; waiting.**
