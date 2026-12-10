@@ -2342,6 +2342,8 @@ html.rmo #fxl,html.lowp #fxl{display:none!important}
 #set.inpage #setpane{display:block}
 #set .sset{padding:6px 0 10px;position:sticky;top:0;z-index:3;background:var(--pn)}
 #set .sgl{background:var(--bg);border-radius:20px;overflow:hidden;margin:0 0 14px}
+/* High Contrast paints the groups the color of the page, so the gap between two groups read as a stray space: box each group in, as High Contrast does the search box */
+html.hc #set .sgl{border:2px solid var(--ink)}
 #set .sgi{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;min-height:66px;text-align:left;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #set .sgi+.sgi{border-top:1px solid var(--ln)}
 #set .sgi .ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
@@ -5090,6 +5092,8 @@ html.magx #grid.fed .wmom.fd-spl img{filter:none}
 #grid .card.card.list-row.noimg{grid-template-columns:minmax(0,1fr) auto!important;border-left:3px solid color-mix(in srgb,var(--b,var(--a1)) 70%,transparent);padding-left:12px}
 #grid .card.card.list-row.noimg>.tx{grid-column:1!important}
 #grid:is(:not([data-w=mag]),.nrp) .card.card:is(.nr-row,.nr-late):not(.nr-m:where(#grid:not(.nrp) *)).noimg{grid-template-columns:minmax(0,1fr)!important;border-left:3px solid color-mix(in srgb,var(--b,var(--a1)) 70%,transparent);padding-left:12px!important}
+/* High Contrast boxes every card in: a card with no picture keeps the same inset on the right as on the left, or its summary runs into the border */
+html.hc #grid:is(:not([data-w=mag]),.nrp) .card.card:is(.nr-row,.nr-late).noimg{padding-right:12px!important}
 #grid:is(:not([data-w=mag]),.nrp) .card.card:is(.nr-row,.nr-late):not(.nr-m:where(#grid:not(.nrp) *)).noimg>.tx{grid-column:1!important}
 #grid:is(:not([data-w=mag]),.nrp) .card.card:is(.nr-row,.nr-late):not(.nr-m:where(#grid:not(.nrp) *)).noimg::before{content:none!important;display:none!important}
 @media(min-width:700px){#grid[data-w="mag"]:not([data-cards="narrow"]):not([data-cards="compact"]):not(.nrp) .card.card:is(.nr-row,.nr-late):not(.nr-m).noimg::before{content:none!important;display:none!important}}
@@ -5484,7 +5488,7 @@ html[data-theme^=halcyon] #grid .card.noimg{--b:#1d4a33!important}html[data-them
 html[data-theme^=halcyon] #grid .tmast:not(.art) small{color:#7d5f14}html[data-theme=halcyond] #grid .tmast:not(.art) small{color:#e2c27a}/* F12: on a photo masthead the label stays white like the rest of its text (dark brass measured 1.96:1 there, light brass 3:1 on a bright photo) */
 html body main #grid.wire h3.dsh.wsec,html.magx body main #grid.fed.wire h3.dsh.wsec{background:transparent!important;border:0!important;border-bottom:1px solid var(--ln)!important;border-radius:0!important;padding:6px 0 14px!important}html body main #grid.wire h3.dsh.wsec::after{display:block!important;bottom:-2px}
 /* R1/F04: three headline sizes instead of one, times the story-size setting: the lead 26-32 px, secondary stories 20 px, rows 16-17 px (Compact, list view and the Daily's narrow cards keep their own row sizes) */
-@media(max-width:899px){#grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card:is(.nr-lead,.nr-hero,.lead) h3{font-size:calc(clamp(1.65rem,7.2vw,2rem)*var(--csz,1))!important;line-height:1.08!important;letter-spacing:-.015em}}
+@media(max-width:899px){#grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card:is(.nr-lead,.nr-hero,.lead) h3{font-size:calc(clamp(1.65rem,7.2cqi,2rem)*var(--csz,1))!important;line-height:1.08!important;letter-spacing:-.015em}}
 #grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card:is(.mid,.nr-wide,.nr-tall,.nr-sp,.nr-colr,.spread):not(.nr-lead,.nr-hero,.lead) h3{font-size:calc(clamp(1.25rem,2.5vw,1.6rem)*var(--csz,1))!important}
 #grid .card:is(.nr-row,.nr-tri):not(.nr-lead,.nr-hero,.lead) h3{font-size:calc(clamp(1.05rem,1.6vw,1.25rem)*var(--csz,1))!important}
 /* F10: a story row squeezed into a narrow column (tablets, two or three across) puts its photo on top instead of leaving 2-3 words a line beside it */
@@ -5502,7 +5506,7 @@ html.tlay:is([data-theme=rosewood],[data-theme=rosewoodd],[data-theme=newsprint]
 #grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card.noimg:is(.nr-lead,.nr-hero,.lead)>:is(.ov,svg):where(.ov),#grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card.noimg:is(.nr-lead,.nr-hero,.lead)>:is(.ov,svg):where(svg){display:none!important}
 #grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card.noimg:is(.nr-lead,.nr-hero,.lead)>.tx{padding:8px 44px 18px 0!important;max-height:none;overflow:visible}
 #grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card.noimg:is(.nr-lead,.nr-hero,.lead) :is(h3,h3 a):where(h3),#grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card.noimg:is(.nr-lead,.nr-hero,.lead) :is(h3,h3 a):where(a){color:var(--ink)!important;text-shadow:none!important}
-#grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card.noimg:is(.nr-lead,.nr-hero,.lead) h3{font-size:calc(clamp(1.75rem,7.6vw,2.4rem)*var(--csz,1))!important;line-height:1.06!important;max-width:none;margin:4px 0 8px}
+#grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card.noimg:is(.nr-lead,.nr-hero,.lead) h3{font-size:calc(clamp(1.75rem,7.6cqi,2.4rem)*var(--csz,1))!important;line-height:1.06!important;max-width:none;margin:4px 0 8px}
 #grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card.noimg:is(.nr-lead,.nr-hero,.lead) .tx>p{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:italic 400 16px/1.45 var(--serif)!important;color:var(--mut)!important;border:0!important;padding:0!important;margin:0 0 8px;opacity:1;text-shadow:none}
 html body #grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card.noimg:is(.nr-lead,.nr-hero,.lead) :is(.src,.src :is(.sn,.ssec)):where(.src),html body #grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card.noimg:is(.nr-lead,.nr-hero,.lead) :is(.src,.src :is(.sn,.ssec)):where(.sn),html body #grid:not(.list,[data-cards=compact],[data-cards=narrow]) .card.noimg:is(.nr-lead,.nr-hero,.lead) :is(.src,.src :is(.sn,.ssec)):where(.ssec){color:color-mix(in srgb,var(--a1,var(--ink)) 80%,var(--ink))!important;text-shadow:none!important}
 html[data-theme=halcyon] body #grid .card.noimg:is(.nr-lead,.nr-hero,.lead) :is(.src,.src :is(.sn,.ssec)):where(.src),html[data-theme=halcyon] body #grid .card.noimg:is(.nr-lead,.nr-hero,.lead) :is(.src,.src :is(.sn,.ssec)):where(.sn),html[data-theme=halcyon] body #grid .card.noimg:is(.nr-lead,.nr-hero,.lead) :is(.src,.src :is(.sn,.ssec)):where(.ssec){color:#7d5f14!important}html[data-theme=halcyond] body #grid .card.noimg:is(.nr-lead,.nr-hero,.lead) :is(.src,.src :is(.sn,.ssec)):where(.src),html[data-theme=halcyond] body #grid .card.noimg:is(.nr-lead,.nr-hero,.lead) :is(.src,.src :is(.sn,.ssec)):where(.sn),html[data-theme=halcyond] body #grid .card.noimg:is(.nr-lead,.nr-hero,.lead) :is(.src,.src :is(.sn,.ssec)):where(.ssec){color:#e2c27a!important}
