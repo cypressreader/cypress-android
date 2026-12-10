@@ -435,3 +435,6 @@ retune. Gates can be run on a branch for free with `[apk]` in the commit message
 - Fold story with one site, High Contrast: left header wraps 'All Stories' to two lines over 'Last hour'.
 - Small: Search count + Follow button wrap at 130%; Daily cover stat boxes uneven at 130%; tiny download button; Settings row gap.
 - DONE on the branch (8 Dec, after 1.476, not built): the Fold side list's chips under the header. Cause: opening Search (or typing a new word) kept the list's old scroll; two results left it stuck 41px down. `srchTop()` puts the list at the top on a new search. Re-photographed: chips clear on the Fold and the small phone; the comic screen also clean.
+
+## Story first page half empty on a small phone at larger text (check-up 10 Dec 2026, situations 4 and 7)
+Small phone, text 115%/130%, night (Newsprint, Sepia Rosewood): opened story page 1 = headline + summary + date, then an empty area down to the footer; text starts on page 2. Same on main 1.483 (not caused by 1.484). Likely the opening picture (1600x900) does not fit under the tall headline and moves to page 2 with nothing pulled up. Reproduce: DAY=20797 ONLY=4 node scripts/selfcheck/run.js -> 04-story.jpg.

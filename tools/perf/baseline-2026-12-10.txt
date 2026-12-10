@@ -1,0 +1,55 @@
+# Speed baseline, 10 Dec 2026 (app 2026.12.09b + Daily spacing fixes), tools/perf/perf.js, CPU slowed x4, 80 sites / 2000 stories
+# NOISE: the same build ranged 15-105 slow frames on 'Daily: scroll down' between runs on a cloud machine. Compare with tools/perf/cmp.sh, several paired runs, never one.
+
+## phone
+== cold start (stored stories) {"firstCardMs":2308,"lcp":2820}
+== Daily: scroll down {"frames":150,"slowFrames":56,"maxFrameMs":377,"scrolled":9000}
+== switch to All Stories {"ms":88}
+== All Stories: scroll down {"frames":200,"slowFrames":20,"maxFrameMs":145,"scrolled":9170}
+== All Stories: scroll back up {"frames":120,"slowFrames":34,"maxFrameMs":94,"scrolled":0}
+== switch back to Daily {"ms":112}
+== open a story (first time) {"textShownMs":1102,"fullTextMs":1614,"pages":8}
+== turn page 1 {"ms":749,"frames":29,"slowFrames":7,"over50":2,"maxFrameMs":83}
+== turn page 2 {"ms":789,"frames":30,"slowFrames":9,"over50":2,"maxFrameMs":67}
+== turn page 3 {"ms":753,"frames":34,"slowFrames":10,"over50":0,"maxFrameMs":43}
+== close the story {"ms":311}
+== open the same story again {"textShownMs":523,"fullTextMs":575,"pages":9}
+== next story (swipe to next) {"textShownMs":392}
+== close again {"ms":475}
+
+## fold
+== cold start (stored stories) {"firstCardMs":3163,"lcp":2884}
+== Daily: scroll down {"frames":150,"slowFrames":15,"maxFrameMs":150,"scrolled":9000}
+== switch to All Stories {"ms":54}
+== All Stories: scroll down {"frames":200,"slowFrames":13,"maxFrameMs":152,"scrolled":9510}
+== All Stories: scroll back up {"frames":120,"slowFrames":4,"maxFrameMs":99,"scrolled":0}
+== switch back to Daily {"ms":105}
+== open a story (first time) {"textShownMs":1758,"fullTextMs":2110,"pages":9}
+== turn page 1 {"ms":731,"frames":35,"slowFrames":4,"over50":0,"maxFrameMs":44}
+== turn page 2 {"ms":720,"frames":35,"slowFrames":7,"over50":1,"maxFrameMs":58}
+== turn page 3 {"ms":719,"frames":38,"slowFrames":3,"over50":0,"maxFrameMs":43}
+== close the story {"ms":166}
+== open the same story again {"textShownMs":445,"fullTextMs":571,"pages":9}
+== next story (swipe to next) {"textShownMs":265}
+== close again {"ms":176}
+
+# Dynamic theme vs default (Cypress), THEME=dynamic, 3 runs each, MEDIANS (default > dynamic)
+## phone
+open a story (first time): text shown 707 > 1197 ms; style 612 > 953
+turn page 1/2/3: 721/712/702 > 854/760/760 ms; style about doubles (238 > 484)
+Daily scroll: slow frames 20 > 38 (raw 21/13/20 vs 24/70/38)
+All Stories scroll: worst frame 535 > 981, blocked 480 > 965
+## fold
+open a story (first time): text shown 920 > 1355 ms; style 553 > 1289
+turn page 1/2: 714/754 > 893/995 ms
+Daily scroll: slow frames 13 > 71 (raw 78/10/13 vs 127/71/7 - noisy)
+All Stories scroll back up: slow frames 6 > 36
+# Trace of Daily scroll (fold): Dynamic adds repeated restyles of ~76 elements and a bigger worst restyle (339 vs 223 ms / ~950 elements).
+# Suspects, untested: the 1.6 s background + box-shadow transitions on .top/.dtabs/#tabs (the dtabs shadow spreads 100vmax, so every frame of the fade repaints a huge area), and tinting from pictures (analyzePx/createImageBitmap) when stories open.
+
+# SECOND BATCH, same day, Dynamic only, 3 runs each (now / bar fades instant / all Dynamic extras off via isOn('dynx')=false), phone, MEDIANS:
+open a story: text shown 738 / 706 / 712 ms (default Cypress in batch 1: 707) -> batch 1's 1197 did NOT repeat
+page turns: 727,726,709 / 732,703,708 / 763,718,714 ms -> same as default
+Daily scroll slow frames: 34 / 24 / 25 (raw 57/17/34, 13/24/42, 24/25/29) -> within noise
+CONCLUSION: in this harness (software rendering, made-up pictures) Dynamic is not reliably slower, and neither suspect moves the numbers.
+What the harness cannot see: the GPU cost of #dynbg's full-screen color layers fading, and color changes from real photos after a scroll stops. Needs a real device.

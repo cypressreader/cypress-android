@@ -3252,3 +3252,9 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - A painting's one-line caption shows only inside an opened story, not on the cover or the pages you swipe through.
 - VERIFIED on David's phone, 9 Dec 2026 (1.482): The Hill fills in inside the magazine; AP News and Reuters work.
 - CORRECTION 9 Dec 2026: the 'Hill worked' report above was in the MAIN app. In the magazine (1.482) the Hill TikTok story still stopped at two paragraphs + 'Continue at The Hill'. Cause not seen (The Hill blocks the cloud). Next build: a story arriving with 350+ words prints whole even if it 'looks like a preview'; a short one always gets the publisher's own copies (except PAYRE sites); and Settings > Sites & backup > Copy support info now has a 'Magazine stories opened' line (words, route, which preview/paywall signals fired, what each own copy said). After installing: open the Hill story in the magazine, then Copy support info and paste it.
+
+## Daily tab bar fade + check-up spacing (branch claude/handoff-continuation-w7ukjv, 10 Dec 2026) - implemented, unverified on a phone
+- Daily, scroll down until Today / This week docks: stories slide under a short fade, no sliced line of letters right under the bar. At the very top the cover picture must NOT be washed by the fade.
+- Needs a recent Android System WebView (Chrome 133+); on older ones there is simply no fade.
+- High Contrast: Daily cards without a picture have equal space left and right; Settings groups are boxed.
+- Unfolded Fold: the Daily's top headline fits its column (about 3 lines), no letter tops peeking under it.

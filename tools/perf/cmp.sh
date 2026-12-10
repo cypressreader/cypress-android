@@ -1,6 +1,6 @@
 #!/bin/bash
 # cmp.sh <before.html> <after.html> [flows] : runs both, prints a side by side of busy/style/blocked per flow
-F=${3:-boot,scroll,open,turn}; D=$(dirname $0)
+F=${3:-boot,scroll,open,turn}; D=$(cd "$(dirname "$0")" && pwd)
 APP=$1 FLOWS=$F JSON_OUT=$D/a.json timeout 800 node $D/perf.js >$D/a.txt 2>&1
 APP=$2 FLOWS=$F JSON_OUT=$D/b.json timeout 800 node $D/perf.js >$D/b.txt 2>&1
 node -e "
