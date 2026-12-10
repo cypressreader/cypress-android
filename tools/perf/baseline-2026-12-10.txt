@@ -32,3 +32,17 @@
 == open the same story again {"textShownMs":445,"fullTextMs":571,"pages":9}
 == next story (swipe to next) {"textShownMs":265}
 == close again {"ms":176}
+
+# Dynamic theme vs default (Cypress), THEME=dynamic, 3 runs each, MEDIANS (default > dynamic)
+## phone
+open a story (first time): text shown 707 > 1197 ms; style 612 > 953
+turn page 1/2/3: 721/712/702 > 854/760/760 ms; style about doubles (238 > 484)
+Daily scroll: slow frames 20 > 38 (raw 21/13/20 vs 24/70/38)
+All Stories scroll: worst frame 535 > 981, blocked 480 > 965
+## fold
+open a story (first time): text shown 920 > 1355 ms; style 553 > 1289
+turn page 1/2: 714/754 > 893/995 ms
+Daily scroll: slow frames 13 > 71 (raw 78/10/13 vs 127/71/7 - noisy)
+All Stories scroll back up: slow frames 6 > 36
+# Trace of Daily scroll (fold): Dynamic adds repeated restyles of ~76 elements and a bigger worst restyle (339 vs 223 ms / ~950 elements).
+# Suspects, untested: the 1.6 s background + box-shadow transitions on .top/.dtabs/#tabs (the dtabs shadow spreads 100vmax, so every frame of the fade repaints a huge area), and tinting from pictures (analyzePx/createImageBitmap) when stories open.
