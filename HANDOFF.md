@@ -2,7 +2,7 @@
 Old detail (dated session logs, FIXES 16-26 notes, debugging traces) lives in `HANDOFF-ARCHIVE.md`: don't read it on boot, `grep` it only if needed.
 Keep THIS file under ~8 KB: when it grows past that, move finished/dated items to the archive and keep only rules, open items and the next tasks.
 
-Last updated: 2026-12-10 12:35 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
+Last updated: 2026-12-10 2:00 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
 ## 1. Working & locked (verified; don't change core logic without asking)
 - Locked looks for Halcyon, the Daily and Headlines (palette, `--disp` headlines, `sh()`/`DAYDEK`, shared front page): archive grep 'moved-1387d'. Don't change them without asking.
 - **Story card size** Compact|Medium|Large drives `--csz`. Cards|Columns (wire) view exists only with Medium/Large + tiles (by design). Daily + Compact sets `data-cards="narrow"` on `#grid` (CSS needs both selectors). Wire "Cards" sets `data-w="mag"`.
@@ -28,6 +28,7 @@ Last updated: 2026-12-10 12:35 AM PT (see top of Active state). Do NOT push HAND
 
 ## 4. Active state
 
+- **10 Dec 2026, ~2:00 AM Pacific - ADDED ON BRANCH, NOT BUILT: fade under the docked Today / This week bar (`.bmseg.dtabs::after`, only while docked via `container-type:scroll-state` + `@container scroll-state(stuck:top)`; its 100vmax shadow now paints sideways/up only, clip-path leaves 16px below). Off at the top so the cover is untouched. Speed: 5 paired cmp.sh runs, no consistent cost (Daily scroll is VERY noisy here: same build 15-105 slow frames). Speed baseline saved tools/perf/baseline-2026-12-10.txt; cmp.sh now works from any folder. Branch check-up (Self-check run on 64c930e): 0 broken, none of the 3 fixes recurred; Tests + Layout check green. Second look flagged cqi as risky: false alarm (main is the feed container; tablets/desktop sizes unchanged by arithmetic, Fold only).** Ideas offered David, not started: All Stories header crowding; site colors not toned to the theme (Harbor violet on Rosewood, every night).
 - **10 Dec 2026, 12:35 AM Pacific - ON BRANCH 5e40940, NOT BUILT: three fixes from the 9 Dec check-up (reproduced with `DAY=20797 ONLY=n node scripts/selfcheck/run.js`; PROBE= env runs a JS expression at each shot).** (a) High Contrast Daily cards with no picture: right inset 12px like the left (summary ran into the border). (b) High Contrast Settings: groups boxed in (the 14px gap between groups read as stray). (c) Daily lead headline sized by `cqi` of the `main` column, not `vw`: on the Fold it was 38px in a 343px column, hit the 4-line clamp and the next line's letter tops peeked out; now 28px, 3 lines; phones measured identical. settings_ux 38 PASS, settings_reach ok, css-keys/has/pf clean.
   **NEXT 3 TASKS:** (1) After the ~3:39 AM PT edition run: READ/DROPPED counts, no story dropped for 'outside reading service', Home not thin. (2) Offer David `build` for these fixes (two looks first). (3) Waiting on David: Copy support info when a magazine story stops at 'Continue at'; phone checks Social folder + country labels; fold stutter video; main-app Jina limit.
 

@@ -1,0 +1,34 @@
+# Speed baseline, 10 Dec 2026 (app 2026.12.09b + Daily spacing fixes), tools/perf/perf.js, CPU slowed x4, 80 sites / 2000 stories
+# NOISE: the same build ranged 15-105 slow frames on 'Daily: scroll down' between runs on a cloud machine. Compare with tools/perf/cmp.sh, several paired runs, never one.
+
+## phone
+== cold start (stored stories) {"firstCardMs":2308,"lcp":2820}
+== Daily: scroll down {"frames":150,"slowFrames":56,"maxFrameMs":377,"scrolled":9000}
+== switch to All Stories {"ms":88}
+== All Stories: scroll down {"frames":200,"slowFrames":20,"maxFrameMs":145,"scrolled":9170}
+== All Stories: scroll back up {"frames":120,"slowFrames":34,"maxFrameMs":94,"scrolled":0}
+== switch back to Daily {"ms":112}
+== open a story (first time) {"textShownMs":1102,"fullTextMs":1614,"pages":8}
+== turn page 1 {"ms":749,"frames":29,"slowFrames":7,"over50":2,"maxFrameMs":83}
+== turn page 2 {"ms":789,"frames":30,"slowFrames":9,"over50":2,"maxFrameMs":67}
+== turn page 3 {"ms":753,"frames":34,"slowFrames":10,"over50":0,"maxFrameMs":43}
+== close the story {"ms":311}
+== open the same story again {"textShownMs":523,"fullTextMs":575,"pages":9}
+== next story (swipe to next) {"textShownMs":392}
+== close again {"ms":475}
+
+## fold
+== cold start (stored stories) {"firstCardMs":3163,"lcp":2884}
+== Daily: scroll down {"frames":150,"slowFrames":15,"maxFrameMs":150,"scrolled":9000}
+== switch to All Stories {"ms":54}
+== All Stories: scroll down {"frames":200,"slowFrames":13,"maxFrameMs":152,"scrolled":9510}
+== All Stories: scroll back up {"frames":120,"slowFrames":4,"maxFrameMs":99,"scrolled":0}
+== switch back to Daily {"ms":105}
+== open a story (first time) {"textShownMs":1758,"fullTextMs":2110,"pages":9}
+== turn page 1 {"ms":731,"frames":35,"slowFrames":4,"over50":0,"maxFrameMs":44}
+== turn page 2 {"ms":720,"frames":35,"slowFrames":7,"over50":1,"maxFrameMs":58}
+== turn page 3 {"ms":719,"frames":38,"slowFrames":3,"over50":0,"maxFrameMs":43}
+== close the story {"ms":166}
+== open the same story again {"textShownMs":445,"fullTextMs":571,"pages":9}
+== next story (swipe to next) {"textShownMs":265}
+== close again {"ms":176}
