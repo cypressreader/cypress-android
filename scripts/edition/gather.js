@@ -181,10 +181,10 @@ function candidates(){
   if(r.none)return 'could not be fetched or read';
   if(r.pw||r.gate||r.preview)return 'behind a paywall or sign-in';
   /* ONLY THE PUBLISHER'S OWN ROUTES COUNT (David, 9 Dec 2026: 'limit any story in the magazine that even requires
-     it ... then find a different source'). A story only an outside reading service or a mirror could read is a story
-     the phone cannot open either - the magazine no longer uses those - so it goes like a refused one: another
-     newsroom's version first, then a stand-by. */
-  if(OUTSIDE.test(r.tier||''))return 'only an outside reading service could read it ('+r.tier+')';
+     it ... then find a different source'). The magazine no longer uses an outside reading service or a mirror, so a
+     story only those could read here is swapped for another newsroom's version that reads directly, when there is one. */
+  /* ...but as a PREFERENCE, below (9 Dec 2026 evening: as a hard rule it dropped 29 of 97 stories, the House shutdown
+     bill among them - those sites refuse the build machine, not a phone, which goes straight to the site) */
   if(r.paras<MIN_PARAS)return 'only '+r.paras+' paragraph'+(r.paras===1?'':'s');
   if(r.words<MIN_WORDS)return 'only '+r.words+' words';
   return junk(r);
@@ -203,11 +203,11 @@ function candidates(){
    /* a public relay is outside help too, but only here: the runner is refused where a phone, which goes straight to
       the site, often is not. So it is a preference, not a rule - another newsroom that answers directly wins, and
       with none the story stays. */
-   const relay=!why&&r&&r.tier==='proxy';
+   const relay=!why&&r&&(r.tier==='proxy'||OUTSIDE.test(r.tier||''));
    if(why||relay)for(const sb of (c.sibs||[]).slice(0,2)){
     if(!sb||!sb.l||/news\.google\.com/.test(sb.l))continue;
     const r2=await readOne(lp,sb.l),w2=verdict(r2);
-    if(!w2&&!(relay&&r2.tier==='proxy')){r=r2;why='';swap={l:sb.l,o:sb.o||'',t:sb.t||''};break}
+    if(!w2&&!(relay&&(r2.tier==='proxy'||OUTSIDE.test(r2.tier||'')))){r=r2;why='';swap={l:sb.l,o:sb.o||'',t:sb.t||''};break}
    }
    if(why){dropped.push({...c,why,log:(r&&r.log)||[]});process.stdout.write('x')}
    else{kept.push({...c,tier:r.tier,paras:r.paras,words:r.words,text:r.text,pics:r.pics||[],swap,...(r.by?{by:r.by}:{})});
