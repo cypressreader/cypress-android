@@ -1,5 +1,5 @@
 /* speed harness: realistic load (many sites, pictures), CPU slowed, times each flow and names the costliest functions.
-   APP=path VW=phone|fold RATE=4 FLOWS=boot,scroll,tab,open,turn,close; PROFILE_OUT=file keeps the last flow's CPU profile */
+   APP=path VW=phone|fold RATE=4 FLOWS=boot,scroll,tab,open,turn,close; THEME=dynamic (a theme name); PROFILE_OUT=file keeps the last flow's CPU profile */
 const fs=require('fs'),path=require('path');const R=path.resolve(__dirname,'../..');const {PW}=require(R+'/tests/mock');const {chromium}=require(PW);
 const APP=process.env.APP||R+'/www/index.html',RATE=+(process.env.RATE||4),VW=process.env.VW||'phone',NF=+(process.env.NF||80),NI=+(process.env.NI||25);
 const APPVER=(fs.readFileSync(APP,'utf8').match(/const APP_VERSION='([^']+)'/)||[])[1]||'';
@@ -25,7 +25,7 @@ const artHtml=t=>`<html><head><title>${t}</title></head><body><article><h1>${t}<
   if(m[2]==='feed')return r.fulfill({status:200,contentType:'text/xml',body:feedXml(m[1][0].toUpperCase()+m[1].slice(1),NI)});
   if(m[3]){if(+process.env.IMGDELAY)await new Promise(z=>setTimeout(z,+process.env.IMGDELAY));/* IMGDELAY=ms: pictures arrive late, as they do from real sites */return r.fulfill({status:200,contentType:'image/jpeg',body:pics[+m[3]%pics.length]})}
   return r.fulfill({status:200,contentType:'text/html',body:artHtml(m[1]+' '+m[2])})});
- const sd={feeds:Array.from({length:NF},(_,i)=>({id:'f'+i,title:name(i),url:`https://${name(i).toLowerCase()}.test/feed`,folder:i<12?'d1':i<30?'d2':''})),folders:[{id:'d1',name:'Tech'},{id:'d2',name:'World'}],sel:'all',scroll:'pages',ver:APPVER,smn:1,intro:false,setall:1};
+ const sd={feeds:Array.from({length:NF},(_,i)=>({id:'f'+i,title:name(i),url:`https://${name(i).toLowerCase()}.test/feed`,folder:i<12?'d1':i<30?'d2':''})),folders:[{id:'d1',name:'Tech'},{id:'d2',name:'World'}],sel:'all',scroll:'pages',ver:APPVER,smn:1,intro:false,setall:1,...(process.env.THEME?{theme:process.env.THEME}:{})};
  await p.addInitScript(sd=>{try{if(!localStorage.getItem('folio'))localStorage.setItem('folio',JSON.stringify(sd))}catch(e){}},sd);
  const cdp=await ctx.newCDPSession(p);await cdp.send('Performance.enable');
  const met=async()=>{const m=(await cdp.send('Performance.getMetrics')).metrics;const g=k=>m.find(x=>x.name===k).value*1000;return {script:g('ScriptDuration'),layout:g('LayoutDuration'),style:g('RecalcStyleDuration'),task:g('TaskDuration')}};
@@ -58,7 +58,7 @@ const artHtml=t=>`<html><head><title>${t}</title></head><body><article><h1>${t}<
  /* first run: fetch everything (unthrottled), so the store is full */
  await p.goto('file://'+APP);await p.waitForTimeout(2500);await p.click('text=Get started').catch(()=>{});
  await p.waitForFunction(()=>typeof items!=='undefined'&&Object.keys(items).length>=S.feeds.length*.9,null,{timeout:120000}).catch(()=>console.log('feeds did not all load'));await p.waitForTimeout(4000);
- console.log('stories loaded',await p.evaluate(()=>Object.values(items).reduce((a,x)=>a+x.length,0)),'sites',NF,'| view',VW,vp.width+'x'+vp.height,'| cpu x'+RATE,'| app',APPVER);
+ console.log('stories loaded',await p.evaluate(()=>Object.values(items).reduce((a,x)=>a+x.length,0)),'sites',NF,'| view',VW,vp.width+'x'+vp.height,'| cpu x'+RATE,'| app',APPVER,'| theme',await p.evaluate(()=>document.documentElement.dataset.theme));
  await cdp.send('Emulation.setCPUThrottlingRate',{rate:RATE});
  if(FL.includes('boot'))await flow('cold start (stored stories)',async()=>{const t0=Date.now();await p.reload();await p.waitForFunction(()=>document.querySelector('#grid .card'),null,{timeout:60000});const first=Date.now()-t0;const lcp=await p.evaluate(()=>new Promise(r=>{let v=0;new PerformanceObserver(l=>{v=l.getEntries().pop().startTime}).observe({type:'largest-contentful-paint',buffered:true});setTimeout(()=>r(Math.round(v)),1500)}));return {firstCardMs:first,lcp}},6000);
  await p.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
