@@ -34,9 +34,12 @@ const PAGE = '<!doctype html><html><head><meta charset="utf-8"><title>A stand-in
 const ED = require('../www/world-edition.json');
 const STORIES = (ED.editions || [ED]).flatMap(e => e.sections.flatMap(s => s.stories));
 const host = l => { try { return new URL(l).hostname.replace(/^www\./, '') } catch (e) { return '' } };
+/* count EVERY story address in the issue, not just the sections: the week's picks (week.stories) are downloaded
+   too, and on 10 Dec 2026 four BBC picks there made seven stubborn stories against the cap of six */
+const LINKS = [...new Set(JSON.stringify(ED).match(/"l":"[^"]+"/g).map(x => x.slice(5, -1)))];
 const HOSTS = [];
 for (const h of [...new Set(STORIES.map(t => host(t.l)).filter(Boolean))]) {
-  if (STORIES.filter(t => HOSTS.concat(h).includes(host(t.l))).length > 4) continue;
+  if (LINKS.filter(l => HOSTS.concat(h).includes(host(l))).length > 4) continue;
   HOSTS.push(h);
 }
 const dec = u => { try { return decodeURIComponent(u) } catch (e) { return u } };

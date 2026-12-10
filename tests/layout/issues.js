@@ -21,7 +21,10 @@ const each = (f, fn) => { for (const e of f.editions || []) { e.sections = (e.se
    not guilty": the app rightly refused it on three widths and the row failed on the news of the day rather
    than on anything about the layout, which is the one thing this fixture must never do. */
 const photoOf = f => { for (const e of f.editions || []) for (const s of e.sections || []) for (const t of s.stories || []) if (t.photo && t.photo.url) return Object.assign({}, t.photo, { clear: PH.clear, people: false }); return PH };
-const bare = t => { delete t.photo; delete t.art; delete t.plate; delete t.inline; return t };
+/* bare = every PICTURE missing (photos, paintings, inline pictures: what a phone can fail to download). A plate is set in type
+   (scripts/edition/plate.js) and ships inside the issue, so it cannot go missing; stripping it too (8 Dec) made a page no reader can
+   see - on 10 Dec a lone Long read story whose only visual was a number plate, which the build had passed because of that plate. */
+const bare = t => { delete t.photo; delete t.art; delete t.inline; return t };
 const fixLead = e => { if (e.cover) e.cover.lead = [0, 0] };
 const SHAPES = {
   /* what a reviewed issue looks like: few stories, most sections one deep, and the leads pictured */
