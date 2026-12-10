@@ -2,7 +2,7 @@
 Old detail (dated session logs, FIXES 16-26 notes, debugging traces) lives in `HANDOFF-ARCHIVE.md`: don't read it on boot, `grep` it only if needed.
 Keep THIS file under ~8 KB: when it grows past that, move finished/dated items to the archive and keep only rules, open items and the next tasks.
 
-Last updated: 2026-12-10 8:45 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
+Last updated: 2026-12-10 9:12 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
 ## 1. Working & locked (verified; don't change core logic without asking)
 - Locked looks for Halcyon, the Daily and Headlines (palette, `--disp` headlines, `sh()`/`DAYDEK`, shared front page): archive grep 'moved-1387d'. Don't change them without asking.
 - **Story card size** Compact|Medium|Large drives `--csz`. Cards|Columns (wire) view exists only with Medium/Large + tiles (by design). Daily + Compact sets `data-cards="narrow"` on `#grid` (CSS needs both selectors). Wire "Cards" sets `data-w="mag"`.
@@ -28,7 +28,8 @@ Last updated: 2026-12-10 8:45 AM PT (see top of Active state). Do NOT push HANDO
 
 ## 4. Active state
 
-- **10 Dec 2026, ~9:00 AM Pacific - DAVID 'Build'. 1.484 (web 2026.12.10a) bumped + whats-new on branch 1f3895c (main merged in). Second look: 3 false alarms (fade query, clip-path, cqi - all measured). Self-check of 1ae41aa: 0 broken; 'story first page half empty' (small phone, 115/130%, night) is the SAME on main -> FIXES.md, not this build. Waiting for the branch Layout check to finish, then merge to main -> phone build.**
+- **10 Dec 2026, 9:12 AM Pacific - 1.484 MERGED to main b7c7418 (branch Layout check + Tests + Self-check green). Phone build run 48601198909 STARTED. NEXT: confirm green; David's phone checks = TESTING.md 'Daily tab bar fade + check-up spacing'.**
+- **10 Dec 2026, 8:43 AM Pacific - DAVID 'Build'. 1.484 (web 2026.12.10a) bumped + whats-new on branch 1f3895c (main merged in). Second look: 3 false alarms (fade query, clip-path, cqi - all measured). Self-check of 1ae41aa: 0 broken; 'story first page half empty' (small phone, 115/130%, night) is the SAME on main -> FIXES.md, not this build. Waiting for the branch Layout check to finish, then merge to main -> phone build.**
 - **10 Dec 2026, 8:45 AM Pacific - EDITION No. 16 SECOND RUN (4:39 AM PT, run 48537563202, reviewed ac47dbe on main) CHECKED: READ 53 of 94, DROPPED 41 - none for 'outside reading service' (softened rule works); 40 are 'could not be fetched or read' (runner blocked by sites; CNN/Reuters/AP/Axios no answer), 1 'only 2 paragraphs'. Home 4 of 5 (was 2). 30 US + 31 Intl stories. Idea for later: the drops are the runner being refused, not bad stories.**
   **NEXT 3 TASKS:** (1) Dynamic stutter: needs a phone - David's screen recording, or adapt the emulator test to time Dynamic vs Cypress. (2) `build` when David says (branch: 3 spacing fixes + tab bar fade; Tests/Layout/Self-check green before the fade; fade photographed locally only). (3) Ideas offered: All Stories header crowding; site colors not toned to the theme.
 
