@@ -6315,7 +6315,7 @@ const PW_GATE=/\b(?:subscribe to continue reading|for subscribers only|reached y
 const PWH=new Map(),pwHost=u=>{let h=PWH.get(u);if(h!==undefined)return h;try{h=new URL(/^[a-z][a-z0-9+.-]*:/i.test(u)?u:'https://'+u).hostname.replace(/^www\./,'').toLowerCase()}catch(e){h=''}if(PWH.size>=4000)PWH.clear();PWH.set(u,h);return h};
 const isPaywallDomain=u=>{const h=pwHost(String(u||''));return !!h&&PAYWALL_DOMAINS.some(d=>h===d||h.endsWith('.'+d))};
 /* a story in the magazine (this issue or the last, S.weDl) or being opened there (WENR) never goes to an outside reading service, on any of the magazine's paths - opening, reading ahead, the download pass, its last-resort pass (David, 9 Dec 2026; see weOwn) */
-const WENR=new Set();const noReader=u=>{try{return WENR.has(u)||(S.weDl||[]).some(x=>x&&Array.isArray(x.ls)&&x.ls.includes(u))||isPaywallDomain(u)||(!!curA&&curA.restricted===true&&String(u||'').indexOf(String(curA.link||'~'))===0)}catch(e){return false}};
+const WENR=new Set(),WEOL=[];/* WEOL: what the magazine got when its stories opened, for Copy support info */const noReader=u=>{try{return WENR.has(u)||(S.weDl||[]).some(x=>x&&Array.isArray(x.ls)&&x.ls.includes(u))||isPaywallDomain(u)||(!!curA&&curA.restricted===true&&String(u||'').indexOf(String(curA.link||'~'))===0)}catch(e){return false}};
 const isRestrictedStory=a=>!!a&&(a.restricted===true||isPaywallDomain(a.link));
 function feedRestrictInfo(f){
  if(!f)return null;
@@ -15993,8 +15993,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.09a';const APP_LABEL='1.482';
-const CHANGES=["In the World Edition, the line explaining a painting now shows once you open the story, not on the pages you swipe through.","When a site won't send a magazine story, the app quietly tries the site's own mobile page and fills in the whole story if that works.","Tablet held sideways: the cover painting starts below the magazine's name, so the name no longer covers it."];
+const APP_VERSION='2026.12.09b';const APP_LABEL='1.483';
+const CHANGES=["World Edition: a story that arrives in full is shown in full, even if the site's page looks like it only shares an opening.","When a magazine story comes up short, the app always tries the site's own mobile copy (except on newspapers that need a subscription).","Settings > Sites & backup > Copy support info now says what happened when you opened magazine stories, to help track down problems. It never includes site names."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -18282,7 +18282,6 @@ function weDrop(a){(WE.gone=WE.gone||new Set()).add(a.link);weRdClose();render()
    without an outside reading service - Safari's Reader and Apple News never route around a site that says no). Its mobile
    (AMP) page, its WordPress feed and its lite site, straight from the publisher, 12 s at most. Never a reader service,
    never for a story the site marks for subscribers. The edition build swaps out stories only an outside route could read. */
-const WEOL=[];
 async function weOwn(url){let u;try{url=await gnResolve(url);u=new URL(url)}catch(e){return null}
  const said=[],tag=(k,p)=>p.then(f=>{said.push(k+' ok');return f},e=>{said.push(k+' no');throw e});
  const lg=[],ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000),base=url.replace(/[?#].*$/,'').replace(/\/$/,''),slug=u.pathname.split('/').filter(Boolean).pop()||'';
