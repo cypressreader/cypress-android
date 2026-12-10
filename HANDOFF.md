@@ -28,6 +28,7 @@ Last updated: 2026-12-10 8:45 AM PT (see top of Active state). Do NOT push HANDO
 
 ## 4. Active state
 
+- **10 Dec 2026, ~9:00 AM Pacific - DAVID 'Build'. 1.484 (web 2026.12.10a) bumped + whats-new on branch 1f3895c (main merged in). Second look: 3 false alarms (fade query, clip-path, cqi - all measured). Self-check of 1ae41aa: 0 broken; 'story first page half empty' (small phone, 115/130%, night) is the SAME on main -> FIXES.md, not this build. Waiting for the branch Layout check to finish, then merge to main -> phone build.**
 - **10 Dec 2026, 8:45 AM Pacific - EDITION No. 16 SECOND RUN (4:39 AM PT, run 48537563202, reviewed ac47dbe on main) CHECKED: READ 53 of 94, DROPPED 41 - none for 'outside reading service' (softened rule works); 40 are 'could not be fetched or read' (runner blocked by sites; CNN/Reuters/AP/Axios no answer), 1 'only 2 paragraphs'. Home 4 of 5 (was 2). 30 US + 31 Intl stories. Idea for later: the drops are the runner being refused, not bad stories.**
   **NEXT 3 TASKS:** (1) Dynamic stutter: needs a phone - David's screen recording, or adapt the emulator test to time Dynamic vs Cypress. (2) `build` when David says (branch: 3 spacing fixes + tab bar fade; Tests/Layout/Self-check green before the fade; fade photographed locally only). (3) Ideas offered: All Stories header crowding; site colors not toned to the theme.
 
