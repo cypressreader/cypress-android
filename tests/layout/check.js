@@ -231,14 +231,15 @@ const STANDIN = '<!doctype html><html lang="en"><head><meta charset="utf-8"><tit
 const shown = async (page, fn, opts) => { const h = await page.addStyleTag({ content: '.we-sc>.we-pg{visibility:visible!important}' }); const r = await page.evaluate(fn, opts); await h.evaluate(e => e.remove()); return r };
 const measure = (page, opts) => shown(page, inPage, opts);
 /* every picture address the issue being served names (its 'url' fields), so the stand-in below can tell a picture from an article */
+const BADPIC = new Map();/* pictures the build machine could not download (blocked, an error page, not an image) */
 const NET = []; process.on('exit', () => { if (NET.length) console.log('PICTURE TRAFFIC (' + NET.length + ', first 60):\n' + NET.slice(0, 60).join('\n')) });
 const PICS = new Set(); try { (function w(o, k) { if (typeof o === 'string') { if (k === 'url' && /^https?:/.test(o)) PICS.add(o.split('?')[0]) } else if (o && typeof o === 'object') for (const x in o) w(o[x], Array.isArray(o) ? k : x) })(JSON.parse(fs.readFileSync(EDITION || path.join(__dirname, '../../docs/app/world-edition.json'), 'utf8')), '') } catch (e) {}
 async function open(browser, url, w, h) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: false, hasTouch: false, ignoreHTTPSErrors: true, colorScheme: NIGHT ? 'dark' : 'light' }), page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(e.message));
   /* what became of every request for one of the issue's pictures: printed when the run ends, so a row that loses its figures on the build machine says why */
-  page.on('response', r => { if (PICS.has(r.url().split('?')[0])) NET.push(r.request().resourceType() + ' ' + r.status() + ' ' + (r.headers()['content-type'] || '-') + (r.fromServiceWorker() ? ' sw' : '') + ' ' + r.url().slice(0, 90)) });
-  page.on('requestfailed', q => { if (PICS.has(q.url().split('?')[0])) NET.push(q.resourceType() + ' FAILED ' + ((q.failure() || {}).errorText || '') + ' ' + q.url().slice(0, 90)) });
+  page.on('response', r => { const k = r.url().split('?')[0]; if (PICS.has(k) && r.request().resourceType() === 'image' && (r.status() >= 400 || !/^image\//.test(r.headers()['content-type'] || ''))) BADPIC.set(k, r.status() + ' ' + (r.headers()['content-type'] || 'no type')); if (PICS.has(r.url().split('?')[0])) NET.push(r.request().resourceType() + ' ' + r.status() + ' ' + (r.headers()['content-type'] || '-') + (r.fromServiceWorker() ? ' sw' : '') + ' ' + r.url().slice(0, 90)) });
+  page.on('requestfailed', q => { if (PICS.has(q.url().split('?')[0])) BADPIC.set(q.url().split('?')[0], (q.failure() || {}).errorText || 'failed'); if (PICS.has(q.url().split('?')[0])) NET.push(q.resourceType() + ' FAILED ' + ((q.failure() || {}).errorText || '') + ' ' + q.url().slice(0, 90)) });
   page.on('console', m => { if (m.type() === 'error' && NET.length < 400) NET.push('console: ' + m.text().slice(0, 160)) });
   /* publishers are unreachable from a cloud runner, so without this only one story in eighteen ever loads and the check measures empty pages.
      A stand-in article answers every off-site page fetch, so the pages carry the type a reader would see. Pictures are left alone. STANDIN=0 turns it off. */
@@ -288,7 +289,7 @@ function picScan(opts) {
   const one = (a, name, page, fig) => { if (!a) return;
     const ttl = String(a.title || '').slice(0, 60), kind = a.wart && !a.wph ? 'drawing' : 'picture';
     if (!want(a)) { if (a.wph || a.wart) f.push({ kind: 'note', pageName: name, page, what: 'the ' + kind + ' was refused by the app: ' + why(a), text: ttl }); return }
-    if (!fig) return f.push({ kind: 'nofig', pageName: name, page, what: 'the story has a ' + kind + ' the app accepts and the page draws no figure at all', text: ttl });
+    if (!fig) return f.push({ kind: 'nofig', pageName: name, page, what: 'the story has a ' + kind + ' the app accepts and the page draws no figure at all', text: ttl, src: String((a.wph && a.wph.url) || (a.wart && weArtUrl(a.wart.url)) || '').split('?')[0] });
     const cs = getComputedStyle(fig), b = fig.getBoundingClientRect(), img = fig.querySelector('img');
     const gone = cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < .05;
     if (gone || b.width < 40 || b.height < 40) f.push({ kind: 'nofig', pageName: name, page, what: 'the figure is in the page but not visible: ' + Math.round(b.width) + 'x' + Math.round(b.height) + (gone ? ', hidden' : ''), text: ttl });
@@ -429,6 +430,11 @@ const INJECT = () => {
     await ctx.close();
   }
   await browser.close(); if (srv) srv.close();
+  /* A PICTURE THE MACHINE COULD NOT DOWNLOAD IS NOT A LAYOUT FAULT (9 Dec 2026: 1.483's build stopped on the sea otters
+     story because Inside Climate News answered the runner's picture request with a page, not a photo - ERR_BLOCKED_BY_ORB -
+     and the app rightly left out a picture it could not show; the same row passed in the cloud session). A 'no figure'
+     whose picture failed to download here is a note; one whose picture arrived stays a fault. */
+  for (const f of report.failures) if (f.kind === 'nofig' && f.src && BADPIC.has(f.src)) { f.kind = 'note'; f.what += ' - its picture did not download on this machine (' + BADPIC.get(f.src) + '), so the app rightly left it out' }
   const by = {}; report.failures.forEach(f => { by[f.kind] = (by[f.kind] || 0) + 1 }); report.summary = by;
   fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 1));
   const md = ['# World Edition layout check', '', `${SELF ? '**SELF-TEST** (defects injected on purpose). ' : ''}${report.failures.some(f => f.kind !== 'note') ? 'FAIL' : 'PASS'}: ${report.failures.filter(f => f.kind !== 'note').length} problem(s) ${JSON.stringify(by)}`, ''];
