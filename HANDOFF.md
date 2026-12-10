@@ -2,7 +2,7 @@
 Old detail (dated session logs, FIXES 16-26 notes, debugging traces) lives in `HANDOFF-ARCHIVE.md`: don't read it on boot, `grep` it only if needed.
 Keep THIS file under ~8 KB: when it grows past that, move finished/dated items to the archive and keep only rules, open items and the next tasks.
 
-Last updated: 2026-12-10 10:24 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
+Last updated: 2026-12-10 11:08 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
 ## 1. Working & locked (verified; don't change core logic without asking)
 - Locked looks for Halcyon, the Daily and Headlines (palette, `--disp` headlines, `sh()`/`DAYDEK`, shared front page): archive grep 'moved-1387d'. Don't change them without asking.
 - **Story card size** Compact|Medium|Large drives `--csz`. Cards|Columns (wire) view exists only with Medium/Large + tiles (by design). Daily + Compact sets `data-cards="narrow"` on `#grid` (CSS needs both selectors). Wire "Cards" sets `data-w="mag"`.
@@ -27,6 +27,9 @@ Last updated: 2026-12-10 10:24 AM PT (see top of Active state). Do NOT push HAND
 - Dead ends with full notes in the archive (grep "Dead ends moved"): the perf set (fixOrph in rAF, sticky `nv`, `cutOf` cache key, cheapening `endTurn`, read-ahead timers, preloading Inter, close-from-Daily), forced hero card in list view, feed photos under 1600px, nested `<form>` in Add, ABC News feed, L6 timeline. Cards/Columns "gone" = Compact size/list view.
 
 ## 4. Active state
+
+- **10 Dec 2026, 11:08 AM Pacific - 1.484 BUILD GREEN (run 48620655038, every gate + build; main 4eef9db). On phones via update.**
+  **NEXT 3 TASKS:** (1) David's phone checks: TESTING.md 'Daily tab bar fade + check-up spacing' (fade only when docked, cover untouched; Fold headline; High Contrast cards/Settings). (2) Dynamic stutter: needs a phone - his screen recording, or adapt tests/device/run.js to time Dynamic vs Cypress. (3) FIXES.md: story first page half empty on small phone at larger text (same on 1.483); ideas offered: All Stories header crowding, site colors toned to theme.
 
 - **10 Dec 2026, 10:24 AM Pacific - 1.484 FIRST BUILD (48601198909) STOPPED AT THE GATES, no app. Three causes, none from the Daily changes: (1) 8 grid rows: 'unemployment' split mid-word in the magazine cover's 'Inside this issue' (Fold, large text, today's issue) -> APP FIX in weFit: a headline steps down (min 9px) until its longest word fits (measured per word with overflow-wrap normal on the span). (2) bare row: Long read lone story whose only visual is a NUMBER PLATE; issues.js bare() stripped plates too -> bare now strips pictures only (plates are type, ship inside the issue). (3) guards we_last_route: test picked BBC whose 4 week.stories made 7 stubborn vs cap of 6 -> test counts every 'l' in the issue. Locally: live-xlarge-day, thin-large-day, bare-standard-night 0 problems; cover_tablet/cover_fit/we_cover_legible/we_last_route 0 FAILs. Branch db34aa4: waiting on its checks, then merge + rebuild.**
 - **10 Dec 2026, 9:12 AM Pacific - 1.484 MERGED to main b7c7418 (branch Layout check + Tests + Self-check green). Phone build run 48601198909 STARTED. NEXT: confirm green; David's phone checks = TESTING.md 'Daily tab bar fade + check-up spacing'.**
