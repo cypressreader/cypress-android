@@ -2,7 +2,7 @@
 Old detail (dated session logs, FIXES 16-26 notes, debugging traces) lives in `HANDOFF-ARCHIVE.md`: don't read it on boot, `grep` it only if needed.
 Keep THIS file under ~8 KB: when it grows past that, move finished/dated items to the archive and keep only rules, open items and the next tasks.
 
-Last updated: 2026-12-09 6:15 PM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
+Last updated: 2026-12-10 1:00 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
 ## 1. Working & locked (verified; don't change core logic without asking)
 - Locked looks for Halcyon, the Daily and Headlines (palette, `--disp` headlines, `sh()`/`DAYDEK`, shared front page): archive grep 'moved-1387d'. Don't change them without asking.
 - **Story card size** Compact|Medium|Large drives `--csz`. Cards|Columns (wire) view exists only with Medium/Large + tiles (by design). Daily + Compact sets `data-cards="narrow"` on `#grid` (CSS needs both selectors). Wire "Cards" sets `data-w="mag"`.
@@ -27,6 +27,9 @@ Last updated: 2026-12-09 6:15 PM PT (see top of Active state). Do NOT push HANDO
 - Dead ends with full notes in the archive (grep "Dead ends moved"): the perf set (fixOrph in rAF, sticky `nv`, `cutOf` cache key, cheapening `endTurn`, read-ahead timers, preloading Inter, close-from-Daily), forced hero card in list view, feed photos under 1600px, nested `<form>` in Add, ABC News feed, L6 timeline. Cards/Columns "gone" = Compact size/list view.
 
 ## 4. Active state
+
+- **10 Dec 2026, 1:00 AM Pacific - ON BRANCH 5e40940, NOT BUILT: three fixes from the 9 Dec check-up (reproduced with `DAY=20797 ONLY=n node scripts/selfcheck/run.js`; PROBE= env runs a JS expression at each shot).** (a) High Contrast Daily cards with no picture: right inset 12px like the left (summary ran into the border). (b) High Contrast Settings: groups boxed in (the 14px gap between groups read as stray). (c) Daily lead headline sized by `cqi` of the `main` column, not `vw`: on the Fold it was 38px in a 343px column, hit the 4-line clamp and the next line's letter tops peeked out; now 28px, 3 lines; phones measured identical. settings_ux 38 PASS, settings_reach ok, css-keys/has/pf clean.
+  **NEXT 3 TASKS:** (1) After the ~3:39 AM PT edition run: READ/DROPPED counts, no story dropped for 'outside reading service', Home not thin. (2) Offer David `build` for these fixes (two looks first). (3) Waiting on David: Copy support info when a magazine story stops at 'Continue at'; phone checks Social folder + country labels; fold stutter video; main-app Jina limit.
 
 - **9 Dec 2026, 6:15 PM Pacific - HANDOFF (David: 'Fresh session'). main = 1.483 (build 48445585994 GREEN) + softened gather.js swap rule (f5778e6). Branch `claude/handoff-continuation-w7ukjv` = main, nothing unbuilt.**
   Shipped today: 1.482 (captions only in opened story, sideways-tablet cover, magazine retries publisher's own copy, magazine never uses Jina) and 1.483 (magazine trusts 350+ words, always tries own copy when short, Copy support info 'Magazine stories opened' line). Test fixes: grid.js ignores notes, we_cover_legible measures inside borders, check.js BADPIC turns a blocked-photo nofig into a note. The Hill/AP/Reuters verified in the MAIN app; magazine Hill case unverified (story rotated out).
