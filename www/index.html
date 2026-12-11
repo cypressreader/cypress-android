@@ -6055,6 +6055,11 @@ html body #grid .card .cfoot>*,html body #grid .card .src>*{margin-left:.8em!imp
 html body #grid .card .cfoot>time::before,html body #grid .card .cfoot>.rt::before,html body #grid .card .cfoot>.pw::before,html body #grid .card .src>.cdot::before{content:'\00b7'!important;display:inline-block;width:.8em;margin:0 0 0 -.8em!important;padding:0!important;text-align:center;opacity:.55}
 html body #grid .card .cfoot>.cby+time::before{content:none!important}
 html body #grid .card .cfoot>.cby+time{margin-left:.35em!important}
+/* type review 1: the summary block in the Daily reads as an ordinary story, not a quote */
+html body .dpq.dpq-s,html body #grid.wire .dpq.dpq-s{border:0;padding:0;text-align:left;margin:4px 0 28px}
+html body .dpq.dpq-s .dpq-t{display:block;margin:0 0 8px;font:400 clamp(22px,5.6cqi,28px)/1.15 var(--disp,var(--serif));letter-spacing:0;text-transform:none;color:var(--ink);text-wrap:balance}
+html body .dpq.dpq-s p{margin:0 0 8px;font:400 16px/1.5 var(--serif,Georgia,serif)!important;font-style:normal!important;color:var(--mut)!important;text-wrap:pretty}
+html body .dpq.dpq-s .dpq-src{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 /* type review 21, Dec 2026: nothing a reader needs is set below 12px (the check-up measured site names, counts, cover small print and labels at 9-11px). Last in the sheet so it wins; Android's font-size setting still scales it up. */
 html body .dml b,
 html body .spe-cta,
@@ -9642,7 +9647,9 @@ function royalHtml(a,ix){
 }
 function pullQuoteHtml(a){
  const q=nrQuoteText(a);if(!q||!q.q)return '';
- const i=cur.indexOf(a);return `<blockquote class="dpq"><p>${q.real?'“':''}${esc(q.q)}${q.real?'”':''}</p><cite>${i<0?esc(fof(a).title):`<a class="cvlead dpq-a" href="${esc(a.link)}" data-i="${i}" aria-label="${esc(fof(a).title)} · Read the story: ${esc(a.title)}"><b class="dpq-t" aria-hidden="true">${esc(a.title)}</b>${esc(fof(a).title)}<span aria-hidden="true"> · Read the story</span></a>`}</cite></blockquote>`;
+ const i=cur.indexOf(a);/* type review 1, Dec 2026 (David: 'set summary as ordinary text'): only a real quote from the story is dressed as a pull quote; a site's summary is shown as what it is - headline, then the summary in plain text */
+ if(!q.real){const t=`<b class="dpq-t">${esc(a.title)}</b>`;return `<div class="dpq dpq-s">${i<0?t:`<a class="cvlead dpq-a" href="${esc(a.link)}" data-i="${i}" aria-label="${esc(a.title)}, ${esc(fof(a).title)}">${t}</a>`}<p>${esc(q.q)}</p><span class="dpq-src">${esc(fof(a).title)}</span></div>`}
+ return `<blockquote class="dpq"><p>${q.real?'“':''}${esc(q.q)}${q.real?'”':''}</p><cite>${i<0?esc(fof(a).title):`<a class="cvlead dpq-a" href="${esc(a.link)}" data-i="${i}" aria-label="${esc(fof(a).title)} · Read the story: ${esc(a.title)}"><b class="dpq-t" aria-hidden="true">${esc(a.title)}</b>${esc(fof(a).title)}<span aria-hidden="true"> · Read the story</span></a>`}</cite></blockquote>`;
 }
 /* THE DESK'S OWN PICKS (scripts/edition/extras.js, in the World Edition file as desk3): which printed story is the day's good news, which headline carries the number worth setting large, and which stories are advertising or lists. They apply when this phone holds that story; the keyword picks below stay as the fallback */
 let D3C=null;const desk3=()=>{try{return (WE.d&&WE.d.desk3)||D3C||(D3C=(weKept()||{}).desk3||{})}catch(e){return {}}},d3Is=(x,a)=>!!x&&(x.l===a.link||(!!x.t&&x.t===a.title)),deskFill=a=>(desk3().filler||[]).some(x=>d3Is(x,a));
