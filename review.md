@@ -1,6 +1,6 @@
 # A second look at the app change
 
-Read Dec 11, 3:06 PM Pacific, against `origin/main` (9,539 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 11, 3:20 PM Pacific, against `origin/main` (9,612 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** WE.cur may be null/undefined when the tick or label runs after the edition is closed, causing a script error in the interval timer.  
-  `const weKdLeft=()=>WE.cur.filter(x=>!acHas(x.link)&&!isPay(x));`
+- **Likely wrong:** Each 3-second tick after 15s without progress restarts a preload pass without resetting w.at, so it can launch repeated overlapping passes.  
+  `if(left&&WE.on===false&&dpOk(1)&&S.sel==='we'&&Date.now()-w.at>15000)wePreload();`
