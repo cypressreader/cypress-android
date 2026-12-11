@@ -2,7 +2,7 @@
 Old detail (dated session logs, FIXES 16-26 notes, debugging traces) lives in `HANDOFF-ARCHIVE.md`: don't read it on boot, `grep` it only if needed.
 Keep THIS file under ~8 KB: when it grows past that, move finished/dated items to the archive and keep only rules, open items and the next tasks.
 
-Last updated: 2026-12-11 1:20 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
+Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
 ## 1. Working & locked (verified; don't change core logic without asking)
 - Locked looks for Halcyon, the Daily and Headlines (palette, `--disp` headlines, `sh()`/`DAYDEK`, shared front page): archive grep 'moved-1387d'. Don't change them without asking.
 - **Story card size** Compact|Medium|Large drives `--csz`. Cards|Columns (wire) view exists only with Medium/Large + tiles (by design). Daily + Compact sets `data-cards="narrow"` on `#grid` (CSS needs both selectors). Wire "Cards" sets `data-w="mag"`.
@@ -27,6 +27,24 @@ Last updated: 2026-12-11 1:20 AM PT (see top of Active state). Do NOT push HANDO
 - Dead ends with full notes in the archive (grep "Dead ends moved"): the perf set (fixOrph in rAF, sticky `nv`, `cutOf` cache key, cheapening `endTurn`, read-ahead timers, preloading Inter, close-from-Daily), forced hero card in list view, feed photos under 1600px, nested `<form>` in Add, ABC News feed, L6 timeline. Cards/Columns "gone" = Compact size/list view.
 
 ## 4. Active state
+
+- **11 Dec 2026, 12:03 PM Pacific - DESIGN REVIEW: ALL 17 ITEMS BUILT on claude/handoff-continuation-w7ukjv (not on main). 1.486 APK built green
+  (re-run of 48855264859 passed 11:45 AM PT).** Commits: 2a00b24f (r1 green check only on downloaded, r2 headline row), 3428f600 (r3
+  site-name style, square dots), 47d59df3 (r4 Daily cover: no 'The Daily' motto, no season dots), 77eded86 (r5: body.narrow hides
+  #side-list>.nav - phone bar has them, Fold keeps them; My Sites open once via S.mfo=2), c54f6bb8 (r13 WE Aa opens #aapop with class
+  aawe - .aanw rows hidden, A-/A+ step WEFS via weFs(); r6 names: 'World Edition', cover 'Friday evening, December 11', digest->catch-up
+  in Settings, WE 'Keep this story'->Save, story back '‹ Back' (it returns to the page you came from, so not 'Contents'), Settings
+  card 'Cypress theme · 15 sites'; r12 Sections first chip via <!--sec--> in allSeg, tabs in span.bmtl display:contents, date+unread
+  one line; r10 tiles name 3 sites, 'More sets ›' (OB.more _p) shows packs 4-10; cover story-box line-height 1.3 - cover_rules type
+  cover was failing before today too), f4fbe9cf (r14 story menu: only Save on top, one column, round 48px tags), 1c614d36 (r16 a.wssd
+  drops .we-ss when it equals paragraph 1; r17 WE drop cap Literata 600, var(--logo) by day; r9 kicker hides site (span.ksn hidden,
+  kSep, .k0), folio '1 of 6'; r7 WE cover: .we-ex static, centered, dots, .we-ed field-sizing, no .we-mid; r15 contents count = WE.cur
+  everywhere (weSay), Listen links get a .we-lsm line; r8 search: headline matches first, no 2nd count; r11 Card size Compact/Medium/
+  Large (CD_HINT), Page layout 3 choices). Tests updated: deep.js (phone menu rows), menu.js (quick = save), deep3.js (compact).
+  Passed: deep 280/0, menu 36/0, cover_rules 0, masthead_gap, st3/st7b/st9, today_since, triage, side_labels, flagship 39, reader_bar,
+  reader_asides, folio_dial, story_pos, we_* (7). Grid + deep2/deep3 running at 12:03 PM.
+  **NEXT 3 TASKS:** (1) Read the grid + deep2/deep3 results; fix anything. (2) Show David the result (screens) and ask: build?
+  Before build: the two looks (ai-results review.md, Self-check). Version bump + whats-new on build. (3) Issue No. 18 captions/sentence case.
 
 - **11 Dec 2026, 10:50 AM Pacific - 1.486 phone build BLOCKED by one gate, fix on branch; DESIGN REVIEW artifact out for David.**
   Build 48848016285 (main c734c1e): every layout gate + speed green; `gate (guards)` failed on tests/we_open_fail.js 'connection back'
