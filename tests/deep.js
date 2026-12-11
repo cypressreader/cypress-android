@@ -22,7 +22,8 @@ for(const [vp,w,h,touch] of VPS){
  // 2 navigation via sidebar
  for(const sel of ['all','f:d1','s:f2','saved','notes','today']){
   await openSide();await E(()=>{S.fcol=S.fcol||{};S.fcol._mf=0;S.fcol._un=0;S.folders.forEach(x=>{S.fcol[x.id]=0});side()});/* My Feeds starts collapsed: open it so its rows are there */
-  const vis=await E(s=>{const e=document.querySelector(`[data-sel="${s}"]`);if(!e)return 'missing';const r=e.getBoundingClientRect();const t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e.contains(t)||t===e?'ok':'covered by '+(t&&(t.id||t.className))},sel);
+  const vis=await E(s=>{const e=document.querySelector(`[data-sel="${s}"]`);if(!e)return 'missing';/* design review 4 (11 Dec 2026): on a phone the bottom bar holds The Daily, World Edition and All Stories, so the menu leaves those rows out */if(document.body.classList.contains('narrow')&&e.matches('#side-list>.nav'))return getComputedStyle(e).display==='none'&&(()=>{const t=document.querySelector('#tabs');return t&&!t.hidden&&getComputedStyle(t).display!=='none'})()?'in the bottom bar':'still in the menu';const r=e.getBoundingClientRect();const t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return e.contains(t)||t===e?'ok':'covered by '+(t&&(t.id||t.className))},sel);
+  if(vis==='in the bottom bar'||vis==='still in the menu'){ck(vp,'phone menu leaves '+sel+' to the bottom bar',vis==='in the bottom bar',vis);continue}
   ck(vp,'sidebar item tappable '+sel,vis==='ok',vis);
   if(vis==='ok'){await tap(`[data-sel="${sel}"]`);await p.waitForTimeout(250);ck(vp,'sidebar opens '+sel,await E(s=>S.sel===s,sel));ck(vp,'drawer closes '+sel,w>720||await E(()=>!document.body.classList.contains('open')))}
  }
