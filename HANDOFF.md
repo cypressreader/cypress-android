@@ -43,8 +43,12 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   Large (CD_HINT), Page layout 3 choices). Tests updated: deep.js (phone menu rows), menu.js (quick = save), deep3.js (compact).
   Passed: deep 280/0, menu 36/0, cover_rules 0, masthead_gap, st3/st7b/st9, today_since, triage, side_labels, flagship 39, reader_bar,
   reader_asides, folio_dial, story_pos, we_* (7). Grid + deep2/deep3 running at 12:03 PM.
-  **NEXT 3 TASKS:** (1) Read the grid + deep2/deep3 results; fix anything. (2) Show David the result (screens) and ask: build?
-  Before build: the two looks (ai-results review.md, Self-check). Version bump + whats-new on build. (3) Issue No. 18 captions/sentence case.
+  CHECKS DONE 1:35 PM PT: grid 11/11 clean (after 37f8095d: the WE cover's .we-mid band must stay - it places the drawn issue number
+  on photo-less covers; hiding it put cover lines over it), deep2 122/0, deep3 194/0. Two looks done: second look 'nothing that looks
+  like a mistake'; Self-check (re-run after the Microsoft 403) - fixed the one of ours (Fold Daily page said 'Evening Edition':
+  edLine(), 2e94362b); the rest were in main's nightly too. Release-notes draft is on ai-results notes.md (good; use it).
+  **NEXT 3 TASKS:** (1) On David's 'build': bump APP_VERSION/APP_LABEL (1.487) + workflow APP_LABEL, whats-new from notes.md,
+  sync-whats-new, merge to main. (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
 
 - **11 Dec 2026, 10:50 AM Pacific - 1.486 phone build BLOCKED by one gate, fix on branch; DESIGN REVIEW artifact out for David.**
   Build 48848016285 (main c734c1e): every layout gate + speed green; `gate (guards)` failed on tests/we_open_fail.js 'connection back'
