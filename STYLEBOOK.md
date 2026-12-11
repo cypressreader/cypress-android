@@ -189,6 +189,20 @@ The full rules live beside the code that uses them, and they are part of this st
 A picture that is not a real photograph of the story, or a drawing that says something the story does not,
 is worse than a bare page.
 
+**Captions under a drawing (David, 2026-12-11: "just the meaning of the photo not what it is").** One short line,
+ten words or fewer, saying why the picture is on the page. Never what it shows: the reader can see that.
+*The central bank's firm hand on the economy* - not *A heavy iron key rests on cold stone: ...*
+(`scripts/edition/draw.js`, `CAP`).
+
+## 4b. Headlines are in sentence case
+
+**(David, 2026-12-11, type review point 4.)** Every headline is printed in sentence case: a capital on the first
+word, on the word after a colon, and on names - nothing else. *NASA and Italian Space Agency partner to build a
+lunar base*, not *... Partner to Build a Lunar Base*. The build does this (`sentenceCase` in
+`scripts/edition/compose.js`): a word keeps its capital when the article itself capitalizes it mid-sentence, or when
+it has a second capital or a digit (NASA, iPhone, F-35). When the editor rewrites or checks a headline, keep to the
+same rule, and restore a name the build lowered.
+
 ---
 
 ## 5. What the editor never does
