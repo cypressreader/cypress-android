@@ -207,8 +207,10 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       const r = { theme: await page.evaluate(() => document.documentElement.dataset.theme + (document.documentElement.classList.contains('dynx') ? '+dynx' : '')) };
       await FR(); for (let i = 0; i < 5; i++) { await swipe(.5, .8, .5, .3, 180); await sleep(700) } r.scroll = await READ();
       if (k.endsWith('1')) await shot(s, k);
-      await page.evaluate(() => scrollTo(0, 0)); await sleep(1500);
-      const t0 = Date.now(); await FR(); await page.locator('#grid .card').nth(1).click({ timeout: 15000 }); await page.waitForSelector('#rd.on', { timeout: 15000 }); r.openMs = Date.now() - t0;
+      /* run 2 failed here: scrollTo left the list scrolled (the list scrolls inside main) and Playwright could not tap a card off screen. Back to the top, then a real finger tap on the first card wholly on screen */
+      const at = await page.evaluate(() => { document.querySelector('main').scrollTop = 0; scrollTo(0, 0); const c = [...document.querySelectorAll('#grid .card')].find(c => { const b = c.getBoundingClientRect(); return b.top > 120 && b.bottom < innerHeight - 120 && b.height > 60 }); if (!c) return null; const b = c.getBoundingClientRect(); return [(b.left + b.width / 2) * devicePixelRatio, (b.top + Math.min(b.height / 2, 60)) * devicePixelRatio] });
+      await sleep(1500); if (!at) throw new Error('no card wholly on screen to open');
+      const t0 = Date.now(); await FR(); await sx(`input tap ${Math.round(at[0])} ${Math.round(at[1])}`); await page.waitForSelector('#rd.on', { timeout: 15000 }); r.openMs = Date.now() - t0;
       await sleep(2500); r.open = await READ(); await page.evaluate(() => { const t = document.querySelector('.tipx,[data-tip] button'); if (t) t.click() }).catch(() => {});
       await FR(); for (let i = 0; i < 2; i++) { await swipe(.85, .5, .15, .5); await sleep(1500) } r.turns = await READ();
       await back(); await sleep(1500); out[k] = r;
