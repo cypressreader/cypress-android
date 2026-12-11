@@ -190,6 +190,31 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     await page.evaluate(() => { S.theme = 'dynamic'; applyTheme(); render() }); return out;
   });
 
+  /* 11 Dec 2026: David finds the Dynamic theme stutters most on his phone; the cloud machine's timings could not separate it from Cypress (noise). Same emulator,
+     same stories, real finger swipes: All Stories scrolled and one story opened and turned, Cypress then Dynamic, twice, counting slow frames (a frame over 34 ms
+     is a dropped frame at 60 Hz; over 50 ms a visible hitch). The emulator draws with its own graphics, so a gap here is real but its size is not a phone's. */
+  await step('theme-speed', async s => {
+    const out = {}, FR = () => page.evaluate(() => { window.__fr = []; let l = performance.now(); const f = t => { window.__fr.push(t - l); l = t; if (window.__fr.length < 4000) window.__frid = requestAnimationFrame(f) }; cancelAnimationFrame(window.__frid); window.__frid = requestAnimationFrame(f) }),
+      READ = () => page.evaluate(() => { cancelAnimationFrame(window.__frid); const d = (window.__fr || []).slice(1); return { frames: d.length, over34: d.filter(x => x > 34).length, over50: d.filter(x => x > 50).length, worst: Math.round(Math.max(0, ...d)) } });
+    for (const [k, t] of [['cypress1', 'halcyon'], ['dynamic1', 'dynamic'], ['cypress2', 'halcyon'], ['dynamic2', 'dynamic']]) {
+      await page.evaluate(t => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.theme = t; applyTheme(); S.sel = 'all'; render(); document.querySelector('main').scrollTop = 0; scrollTo(0, 0) }, t); await sleep(5000);
+      const r = { theme: await page.evaluate(() => document.documentElement.dataset.theme + (document.documentElement.classList.contains('dynx') ? '+dynx' : '')) };
+      await FR(); for (let i = 0; i < 5; i++) { await swipe(.5, .8, .5, .3, 180); await sleep(700) } r.scroll = await READ();
+      if (k.endsWith('1')) await shot(s, k);
+      await page.evaluate(() => scrollTo(0, 0)); await sleep(1500);
+      const t0 = Date.now(); await FR(); await page.locator('#grid .card').nth(1).click({ timeout: 15000 }); await page.waitForSelector('#rd.on', { timeout: 15000 }); r.openMs = Date.now() - t0;
+      await sleep(2500); r.open = await READ(); await page.evaluate(() => { const t = document.querySelector('.tipx,[data-tip] button'); if (t) t.click() }).catch(() => {});
+      await FR(); for (let i = 0; i < 2; i++) { await swipe(.85, .5, .15, .5); await sleep(1500) } r.turns = await READ();
+      await back(); await sleep(1500); out[k] = r;
+    }
+    const sum = (a, b, f) => f(out[a]) + f(out[b]);
+    out.verdict = { scrollHitches: { cypress: sum('cypress1', 'cypress2', r => r.scroll.over50), dynamic: sum('dynamic1', 'dynamic2', r => r.scroll.over50) },
+      openHitches: { cypress: sum('cypress1', 'cypress2', r => r.open.over50), dynamic: sum('dynamic1', 'dynamic2', r => r.open.over50) },
+      turnHitches: { cypress: sum('cypress1', 'cypress2', r => r.turns.over50), dynamic: sum('dynamic1', 'dynamic2', r => r.turns.over50) },
+      openMs: { cypress: sum('cypress1', 'cypress2', r => r.openMs) / 2, dynamic: sum('dynamic1', 'dynamic2', r => r.openMs) / 2 } };
+    await page.evaluate(() => { S.theme = 'dynamic'; applyTheme(); S.sel = 'all'; render() }); return out;
+  });
+
   /* other screens on the same emulator: Fold cover (411x902), Fold open (884x1104), then the open Fold turned sideways */
   await step('big-text', async s => {
     try { await sx('settings put system font_scale 1.3'); await restart(); await shot(s); return await storyTour(s, 1) }
