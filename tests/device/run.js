@@ -194,7 +194,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
      same stories, real finger swipes: All Stories scrolled and one story opened and turned, Cypress then Dynamic, twice, counting slow frames (a frame over 34 ms
      is a dropped frame at 60 Hz; over 50 ms a visible hitch). The emulator draws with its own graphics, so a gap here is real but its size is not a phone's. */
   await step('theme-speed', async s => {
-    const out = {}, FR = () => page.evaluate(() => { window.__fr = []; let l = performance.now(); const f = t => { window.__fr.push(t - l); l = t; if (window.__fr.length < 4000) window.__frid = requestAnimationFrame(f) }; cancelAnimationFrame(window.__frid); window.__frid = requestAnimationFrame(f) }),
+    const out = {}, FR = () => page.evaluate(() => { window.__fr = []; let l = performance.now(); window.__lf = []; const f = t => { window.__fr.push(t - l); if (t - l > 50) window.__lf.push(t); l = t; if (window.__fr.length < 4000) window.__frid = requestAnimationFrame(f) }; cancelAnimationFrame(window.__frid); window.__frid = requestAnimationFrame(f) }),
       READ = () => page.evaluate(() => { cancelAnimationFrame(window.__frid); const d = (window.__fr || []).slice(1); return { frames: d.length, over34: d.filter(x => x > 34).length, over50: d.filter(x => x > 50).length, worst: Math.round(Math.max(0, ...d)) } });
     /* run 2 (11 Dec): Dynamic scrolled with 2.3x Cypress's hitches (156 vs 68), both rounds. Each suspect is now taken away by itself: the two fixed tint layers
        behind the page (nobg), the watcher that finds the story on screen (noio: an IntersectionObserver that reads styles), and every Dynamic extra (nodynx) */
@@ -213,7 +213,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     /* run 11 (3 rounds, very steady): per round cypress ~23, dynamic ~61, nofade ~27, nolayers ~32, noslide ~61. The page-tint layers' transition is what is
        left, though the tint should not even change between 0.7 s swipes. Run 12 counted 2 tint changes and 4 fades in every Dynamic scroll window (the hurry counter was wrong). Run 13: a fade is now finished at once when the finger moves; the app counts it (dynSet.hn). Run 12 counts what happens during each scroll: fades started on the tint layers,
        old-color layers on the bars, hurries, dynApply calls, and which animations are running when the scroll ends */
-    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''] };
+    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], nofade: ['dynamic', 'fade'] };
     await page.evaluate(() => { window.__ii = imgInfo; window.__fd = window.FaceDetector });
     const order = [1, 2, 3].flatMap(n => Object.keys(V).map(v => v + n));
     for (const k of order) { const [t, cut, gap = 700] = V[k.slice(0, -1)];
@@ -231,11 +231,13 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
           /* run 13: hn stayed 0 although 2 tint changes landed in every scroll window: a timeline of tint changes, fades and scroll events (on window, document, main) */
           const T = () => Math.round(performance.now() - window.__t0); window.__tl = [];
           const a2 = dynApply; dynApply = function (c) { window.__tl.push('A' + T() + (dynSet.sc ? '/sc-' + (Date.now() - dynSet.sc) : '')); return a2.apply(this, arguments) };
-          let lw = 0, ld = 0, lm = 0; addEventListener('scroll', e => { const t = T(); if (t - lw > 150) window.__tl.push('W' + t + (e.target === document ? 'd' : e.target.tagName ? e.target.tagName[0] : '?')); lw = t }, { capture: true, passive: true });
+          let lw = 0, ld = 0, lm = 0; addEventListener('scroll', () => { (window.__st = window.__st || []).push(performance.now()) }, { capture: true, passive: true }); addEventListener('scroll', e => { const t = T(); if (t - lw > 150) window.__tl.push('W' + t + (e.target === document ? 'd' : e.target.tagName ? e.target.tagName[0] : '?')); lw = t }, { capture: true, passive: true });
           document.querySelector('main').addEventListener('scroll', () => { const t = T(); if (t - lm > 150) window.__tl.push('M' + t); lm = t }, { passive: true });
           document.addEventListener('scroll', () => { const t = T(); if (t - ld > 150) window.__tl.push('D' + t); ld = t }, { passive: true });
-        } window.__hn0 = dynSet.hn || 0; window.__t0 = performance.now(); window.__tl = [] });
+        } window.__hn0 = dynSet.hn || 0; window.__t0 = performance.now(); window.__tl = []; window.__st = [] });
       await FR(); for (let i = 0; i < 5; i++) { await swipe(.5, .8, .5, .3, 180); await sleep(gap) } r.scroll = await READ();
+      /* run 14: the tint changes and fades landed in the still gaps between swipes (adb swipes come ~4 s apart), so the slow frames are split: while the page moves (within 0.3 s of a scroll event) and while it is still */
+      r.split = await page.evaluate(() => { const st = window.__st || [], mv = t => st.some(x => t >= x - 20 && t <= x + 300); const lf = window.__lf || []; return { moving: lf.filter(mv).length, still: lf.filter(t => !mv(t)).length } });
       r.during = await page.evaluate(() => Object.assign(window.__cnt, { tl: window.__tl.join(' ').slice(0, 900), hurry: (dynSet.hn || 0) - window.__hn0, layerAnims: [...document.querySelectorAll('#dynbg i,.dynfo,.top,#tabs')].flatMap(e => e.getAnimations().map(a => (e.id || e.className.split(' ')[0]) + ':' + (a.transitionProperty || a.animationName || 'waapi') + ':' + a.playState)).join(' ') })); r.tintChanges = await page.evaluate(() => dynSet.t || 0);
       if (k.endsWith('1')) await shot(s, k);
       /* run 2 failed here: scrollTo left the list scrolled (the list scrolls inside main) and Playwright could not tap a card off screen. Back to the top, then a real finger tap on the first card wholly on screen */
@@ -248,7 +250,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       } catch (e) { out[k] = { error: String(e.message || e).split('\n')[0].slice(0, 200) }; note({ themeSpeedFailed: k, error: out[k].error, closed: !page || page.isClosed() }) }
     }
     const sum = (v, f) => [out[v + '1'], out[v + '2'], out[v + '3']].filter(r => r && !r.error).reduce((a, r) => a + f(r), 0), by = f => Object.fromEntries(Object.keys(V).map(v => [v, sum(v, f)]));
-    out.verdict = { scrollHitches: by(r => r.scroll.over50), scrollFrames: by(r => r.scroll.frames), openHitches: by(r => r.open.over50), turnHitches: by(r => r.turns.over50), openMs: by(r => r.openMs / 2) };
+    out.verdict = { movingHitches: by(r => r.split.moving), stillHitches: by(r => r.split.still), scrollHitches: by(r => r.scroll.over50), scrollFrames: by(r => r.scroll.frames), openHitches: by(r => r.open.over50), turnHitches: by(r => r.turns.over50), openMs: by(r => r.openMs / 2) };
     await page.evaluate(() => { document.getElementById('cut-bg')?.remove(); document.getElementById('cut-fade')?.remove(); imgInfo = window.__ii; window.FaceDetector = window.__fd; S.dynx = true; S.theme = 'dynamic'; applyTheme(); S.sel = 'all'; render() }); return out;
   });
 
