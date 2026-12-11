@@ -196,8 +196,14 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
   await step('theme-speed', async s => {
     const out = {}, FR = () => page.evaluate(() => { window.__fr = []; let l = performance.now(); const f = t => { window.__fr.push(t - l); l = t; if (window.__fr.length < 4000) window.__frid = requestAnimationFrame(f) }; cancelAnimationFrame(window.__frid); window.__frid = requestAnimationFrame(f) }),
       READ = () => page.evaluate(() => { cancelAnimationFrame(window.__frid); const d = (window.__fr || []).slice(1); return { frames: d.length, over34: d.filter(x => x > 34).length, over50: d.filter(x => x > 50).length, worst: Math.round(Math.max(0, ...d)) } });
-    for (const [k, t] of [['cypress1', 'halcyon'], ['dynamic1', 'dynamic'], ['cypress2', 'halcyon'], ['dynamic2', 'dynamic']]) {
-      await page.evaluate(t => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.theme = t; applyTheme(); S.sel = 'all'; render(); document.querySelector('main').scrollTop = 0; scrollTo(0, 0) }, t); await sleep(5000);
+    /* run 2 (11 Dec): Dynamic scrolled with 2.3x Cypress's hitches (156 vs 68), both rounds. Each suspect is now taken away by itself: the two fixed tint layers
+       behind the page (nobg), the watcher that finds the story on screen (noio: an IntersectionObserver that reads styles), and every Dynamic extra (nodynx) */
+    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], nobg: ['dynamic', 'bg'], noio: ['dynamic', 'io'], nodynx: ['dynamic', 'x'] };
+    const order = Object.keys(V).flatMap(v => [v + '1']).concat(Object.keys(V).map(v => v + '2'));
+    for (const k of order) { const [t, cut] = V[k.slice(0, -1)];
+      await page.evaluate(([t, cut]) => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.dynx = cut !== 'x'; S.theme = t; applyTheme(); S.sel = 'all'; render(); document.querySelector('main').scrollTop = 0; scrollTo(0, 0);
+        let st = document.getElementById('cut-bg'); if (st) st.remove(); if (cut === 'bg') { st = document.createElement('style'); st.id = 'cut-bg'; st.textContent = '#dynbg{display:none!important}'; document.head.append(st) } }, [t, cut]); await sleep(5000);
+      if (cut === 'io') await page.evaluate(() => { if (dynLive.io) { dynLive.io.disconnect(); dynLive.io = null } });
       const r = { theme: await page.evaluate(() => document.documentElement.dataset.theme + (document.documentElement.classList.contains('dynx') ? '+dynx' : '')) };
       await FR(); for (let i = 0; i < 5; i++) { await swipe(.5, .8, .5, .3, 180); await sleep(700) } r.scroll = await READ();
       if (k.endsWith('1')) await shot(s, k);
@@ -207,12 +213,9 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       await FR(); for (let i = 0; i < 2; i++) { await swipe(.85, .5, .15, .5); await sleep(1500) } r.turns = await READ();
       await back(); await sleep(1500); out[k] = r;
     }
-    const sum = (a, b, f) => f(out[a]) + f(out[b]);
-    out.verdict = { scrollHitches: { cypress: sum('cypress1', 'cypress2', r => r.scroll.over50), dynamic: sum('dynamic1', 'dynamic2', r => r.scroll.over50) },
-      openHitches: { cypress: sum('cypress1', 'cypress2', r => r.open.over50), dynamic: sum('dynamic1', 'dynamic2', r => r.open.over50) },
-      turnHitches: { cypress: sum('cypress1', 'cypress2', r => r.turns.over50), dynamic: sum('dynamic1', 'dynamic2', r => r.turns.over50) },
-      openMs: { cypress: sum('cypress1', 'cypress2', r => r.openMs) / 2, dynamic: sum('dynamic1', 'dynamic2', r => r.openMs) / 2 } };
-    await page.evaluate(() => { S.theme = 'dynamic'; applyTheme(); S.sel = 'all'; render() }); return out;
+    const sum = (v, f) => f(out[v + '1']) + f(out[v + '2']), by = f => Object.fromEntries(Object.keys(V).map(v => [v, sum(v, f)]));
+    out.verdict = { scrollHitches: by(r => r.scroll.over50), scrollFrames: by(r => r.scroll.frames), openHitches: by(r => r.open.over50), turnHitches: by(r => r.turns.over50), openMs: by(r => r.openMs / 2) };
+    await page.evaluate(() => { document.getElementById('cut-bg')?.remove(); S.dynx = true; S.theme = 'dynamic'; applyTheme(); S.sel = 'all'; render() }); return out;
   });
 
   /* other screens on the same emulator: Fold cover (411x902), Fold open (884x1104), then the open Fold turned sideways */
