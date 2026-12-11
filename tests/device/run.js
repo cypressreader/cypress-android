@@ -201,6 +201,9 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], nobg: ['dynamic', 'bg'], noio: ['dynamic', 'io'], nodynx: ['dynamic', 'x'] };
     const order = Object.keys(V).flatMap(v => [v + '1']).concat(Object.keys(V).map(v => v + '2'));
     for (const k of order) { const [t, cut] = V[k.slice(0, -1)];
+      /* run 5 (after the fix) lost the page after the first round with no crash or page error: reconnect and go on, noting where */
+      if (!page || page.isClosed()) { note({ themeSpeedReconnect: k }); await restart() }
+      try {
       await page.evaluate(([t, cut]) => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.dynx = cut !== 'x'; S.theme = t; applyTheme(); S.sel = 'all'; render(); document.querySelector('main').scrollTop = 0; scrollTo(0, 0);
         let st = document.getElementById('cut-bg'); if (st) st.remove(); if (cut === 'bg') { st = document.createElement('style'); st.id = 'cut-bg'; st.textContent = '#dynbg{display:none!important}'; document.head.append(st) } }, [t, cut]); await sleep(5000);
       if (cut === 'io') await page.evaluate(() => { if (dynLive.io) { dynLive.io.disconnect(); dynLive.io = null } });
@@ -214,8 +217,9 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       await sleep(2500); r.open = await READ(); await page.evaluate(() => { const t = document.querySelector('.tipx,[data-tip] button'); if (t) t.click() }).catch(() => {});
       await FR(); for (let i = 0; i < 2; i++) { await swipe(.85, .5, .15, .5); await sleep(1500) } r.turns = await READ();
       await back(); await sleep(1500); out[k] = r;
+      } catch (e) { out[k] = { error: String(e.message || e).split('\n')[0].slice(0, 200) }; note({ themeSpeedFailed: k, error: out[k].error, closed: !page || page.isClosed() }) }
     }
-    const sum = (v, f) => f(out[v + '1']) + f(out[v + '2']), by = f => Object.fromEntries(Object.keys(V).map(v => [v, sum(v, f)]));
+    const sum = (v, f) => [out[v + '1'], out[v + '2']].filter(r => r && !r.error).reduce((a, r) => a + f(r), 0), by = f => Object.fromEntries(Object.keys(V).map(v => [v, sum(v, f)]));
     out.verdict = { scrollHitches: by(r => r.scroll.over50), scrollFrames: by(r => r.scroll.frames), openHitches: by(r => r.open.over50), turnHitches: by(r => r.turns.over50), openMs: by(r => r.openMs / 2) };
     await page.evaluate(() => { document.getElementById('cut-bg')?.remove(); S.dynx = true; S.theme = 'dynamic'; applyTheme(); S.sel = 'all'; render() }); return out;
   });
