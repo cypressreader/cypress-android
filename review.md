@@ -1,10 +1,10 @@
 # A second look at the app change
 
-Read Dec 11, 2:50 AM Pacific, against `origin/main` (14,847 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 11, 2:57 AM Pacific, against `origin/main` (15,207 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Will break:** q can be null (nrQuoteText may return null, as the other call site guards with q?), so reading q.real throws a TypeError.  
-  `if(!q.real){const t='<b class="dpq-t">${esc(a.title)}</b>';return`
-- **Likely wrong:** If ago(d) already returns text ending in 'ago' (or a non-minutes form), this produces 'ago ago'.  
+- **Will break:** q can be null (nrQuoteText returns null for some stories), so reading q.real throws and breaks rendering of the Daily.  
+  `if(!q.real){const t='<b class="dpq-t">${esc(a.title)}</b>';`
+- **Will break:** An extra closing brace was added after the original 'if(s)return s}', so the braces no longer balance and the script breaks.  
+  `if(s){cvHeld=1;return s}}`
+- **Likely wrong:** The change is written to add ' ago' to the old output, but ago(d) may already include 'ago', and the 'ago' text is appended only for the under-a-week branch, so readers could see 'ago ago' or inconsistent wording.  
   `ago(d)+' ago'/* type review 11, Dec 2026: beside '2-min read', a bare '1 min' read as a length too */;const`
-- **Likely wrong:** After the regex strip c can still be non-empty, but if o.cap is whitespace-only or the replacement yields an empty string, c[0] is undefined and toUpperCase throws.  
-  `c[0].toUpperCase()+c.slice(1)`
