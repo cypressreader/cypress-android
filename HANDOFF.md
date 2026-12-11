@@ -66,7 +66,8 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   David: photo 1 was All Stories, Cypress: his headline font is Sans (Modern preset) - only nr-late used var(--serif). b27ef0ce: .mid too,
   sizes x var(--csz) (deep3 large>medium). Grid 11/11 clean, deep/deep2/deep3/st3/flagship/cover_rules/masthead_gap/today_since 0 FAIL.
   Second look: weKdTick could restart wePreload every 3 s -> w.rt throttle 15 s (f69d881d). 1.488 MERGED to main 3:31 PM PT (f69d881d).
-  **NEXT 3 TASKS:** (1) Watch 1.488 APK build (Microsoft 403 -> rerun-failed-jobs). (2) David's phone checks 1.487/1.488 (TESTING.md).
+  1.488 APK built 3:56 PM PT (release v1082; first try failed on Maven 429, rerun green).
+  **NEXT 3 TASKS:** (1) David installs 1.488. (2) David's phone checks 1.487/1.488 (TESTING.md).
   (3) Green check low contrast on dark-green cards (self-check 11 Dec); Issue No. 18 captions.
   OLD: **NEXT 3 TASKS:** (1) Grid result; then ask David: build 1.488 with it? (whats-new line + TESTING row on build). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
 
