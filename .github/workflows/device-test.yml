@@ -60,6 +60,16 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      # 11 Dec 2026: Maven Central answered 'too many requests' (429) three tries running, twice in one evening; keep Gradle's downloads between runs
+      - name: Keep Gradle's downloads between runs
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: device-gradle-${{ hashFiles('package.json', 'package-lock.json') }}
+          restore-keys: device-gradle-
+
       - name: Build the test copy of the app (debug, so the page inside can be inspected)
         run: |
           set -e
