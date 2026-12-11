@@ -1216,7 +1216,7 @@ body.split .card.act{outline:3px solid var(--logo);outline-offset:2px}
 .spe .lgm{width:84px;height:84px;background:var(--logo);opacity:.35;-webkit-mask:var(--lm) center/contain no-repeat;mask:var(--lm) center/contain no-repeat}
 .spe.spe-ed{justify-content:space-between;align-items:stretch;text-align:left;padding:24px 32px 22px;color:var(--ink);max-width:680px;margin:0 auto;gap:16px}
 .spe-hd{text-align:center;border-top:3px double var(--ink);border-bottom:1px solid var(--ln);padding:10px 0 12px}
-.spe-meta{display:flex;justify-content:space-between;font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.spe-meta{display:flex;flex-wrap:wrap;column-gap:1.4em;justify-content:space-between;/* type review 19: "EDITIONDECEMBER" ran together when the line was tight */font:700 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .spe-mast{display:inline-flex;align-items:center;gap:10px;font:400 clamp(28px,3.6vw,40px)/1 var(--disp,var(--serif));letter-spacing:.28em;color:var(--ink)}
 .spe-mast .lgm{width:26px;height:26px;opacity:.9}
 .spe-motto{margin:4px 0 0;font:italic 400 14px var(--disp,var(--serif));color:var(--mut)}
@@ -5817,7 +5817,7 @@ html.lowp .we *,html.lowp .we *::before{animation:none!important;transition:none
 .we-bd .we-pq2{margin:1.1em 0;padding:.8em 0;border-left:0;border-right:0}
 .we-v1 .we-bd .we-pq2{text-align:center;border-top:1px solid var(--wi);border-bottom:1px solid var(--wi);font-size:clamp(24px,6.6cqw,34px);padding:1em .4em}
 .we-v2 .we-bd .we-pq2{border-top:6px solid var(--wa);border-bottom:0;padding:.7em 0 0;font-size:clamp(26px,7.2cqw,38px);line-height:1.15;margin-top:0}
-.we-v2 .we-bd .we-dc::first-line{font-variant-caps:all-small-caps;letter-spacing:.06em}
+/* type review 8, Dec 2026 (David: pick the drop cap that reads best): no small-capital first line after the drop cap - the big letter then the sentence in ordinary type, the same in every story and in the main reader */
 .we-fin{margin-top:auto;padding-top:6cqw;text-align:center}
 /* ---- ONE STORY PAGE FOR THE READER AND THE MAGAZINE (David, 2 Dec 2026: 'Do all six') ----
    Measured on the same story at 412px: the reader's text was 21px against the magazine's 15, its summary line bigger than the text, grey and hyphenated, its
@@ -6060,6 +6060,14 @@ html body .dpq.dpq-s,html body #grid.wire .dpq.dpq-s{border:0;padding:0;text-ali
 html body .dpq.dpq-s .dpq-t{display:block;margin:0 0 8px;font:400 clamp(22px,5.6cqi,28px)/1.15 var(--disp,var(--serif));letter-spacing:0;text-transform:none;color:var(--ink);text-wrap:balance}
 html body .dpq.dpq-s p{margin:0 0 8px;font:400 16px/1.5 var(--serif,Georgia,serif)!important;font-style:normal!important;color:var(--mut)!important;text-wrap:pretty}
 html body .dpq.dpq-s .dpq-src{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+/* type review 20: story headlines in lists break into even lines, as the magazine's already do ('Markets steady / as talks continue / into a second week') */
+html body #grid .card h3,html body #grid .dpq-t{text-wrap:balance}
+/* type review 14: the story's summary under the headline is upright (three or four lines of italic read slowly); a shade lighter so it still steps back from the story */
+html body #rd#rd .cols>.whyit p,html body #rd#rd .cols .whyit:not(.ai) p{font-style:normal!important;color:color-mix(in srgb,var(--ink) 78%,var(--pn,var(--bg)))!important}
+/* type review 8: the main reader's drop cap is followed by ordinary type, tucked close (the small-capital run-in and a wide gap read 'O FFICIALS' as two words) */
+html body #rd#rd .cols .body p.dropcap .dcl{font-variant-caps:normal!important;letter-spacing:inherit!important}
+html body #rd#rd .cols .body p.dropcap .dcap{padding-right:.04em!important}
+html body .we-bd .we-dc::first-letter{padding-right:.04em!important}
 /* type review 21, Dec 2026: nothing a reader needs is set below 12px (the check-up measured site names, counts, cover small print and labels at 9-11px). Last in the sheet so it wins; Android's font-size setting still scales it up. */
 html body .dml b,
 html body .spe-cta,
