@@ -3341,3 +3341,5 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] World Edition > Contents > "Send this edition to Kindle" while stories are still downloading: shows "Waiting for the whole edition: N of M ready", sends by itself when all are in; one book arrives on the Kindle with every story, in magazine order.
 - [ ] Tap the waiting button again: cancels, nothing sent. Offline / data saver: says why, no wait.
 - [ ] On a black and white Kindle: cover shows "World Edition, US, No. N", bold CYPRESS and headlines, readable as a library thumbnail.
+- [ ] 1.488 All Stories video card: tap the picture (not just Play) plays it; scroll away -> bar; tap bar -> larger player; scroll back to the story -> the video is back in its card and keeps playing.
+- [ ] 1.488 Story lists (Cypress theme): all row headlines semi-bold and readable; on the open Fold, headlines and summaries larger.

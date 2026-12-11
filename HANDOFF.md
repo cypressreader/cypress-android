@@ -59,6 +59,10 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   between, block centered when no photo; photo contrast 1.3 + framed. export_colophon/pdf_export_native/triage 0 FAIL.
   David said YES to build 1.488. b0fdd409 on branch: version 1.488 / 2026.12.11c, whats-new, TESTING rows, selfcheck triggered.
   Merge to main ONLY after: local grid (/tmp/grid.log) clean + review.md (ai-results) + self-check README read.
+  David photos (phone+Fold): thin narrow list headlines hard to read, Fold too small -> 7a11f552: Cypress .cu/.nr-row/.dq-c h3 = var(--serif) 600
+  clamp(17.5..22); >=700px 20-24px + 16px summaries. Could NOT find the bold SANS headline in his photo 1 (his card 1) - ask if it matters.
+  David video: card video now plays on picture tap; docked card video returns into its card on scroll back (short_dock.js guard, fails on old).
+  1.488 whats-new + TESTING rows added for both. Remaining before merge: tests in /tmp/tests.out, grid, fresh second look.
   **NEXT 3 TASKS:** (1) Grid result; then ask David: build 1.488 with it? (whats-new line + TESTING row on build). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
 
 - **11 Dec 2026, 10:50 AM Pacific - 1.486 phone build BLOCKED by one gate, fix on branch; DESIGN REVIEW artifact out for David.**
