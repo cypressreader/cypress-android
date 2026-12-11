@@ -14080,7 +14080,9 @@ function dynApply(c,trim){
 /* a color change re-styles the page, so it waits until the finger is off and the scroll has stopped (it stuttered mid-scroll) */
 addEventListener('scroll',()=>{dynSet.sc=Date.now()},{capture:true,passive:true});
 function dynTrim(T){const root=document.documentElement;if(T){root.style.setProperty('--logo',T.a);root.style.setProperty('--a1',T.a);dynAccentOff.on=true}else dynAccentOff()}
-function dynBars(v){let e=document.getElementById('dynst');if(!e){if(!v)return;e=document.createElement('style');e.id='dynst';document.head.append(e)}e.textContent=v?'html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs){--dynb:'+v+'}':''}
+/* 11 Dec 2026: the bar color was a <style> whose text was rewritten on every tint change, and a changed style sheet makes the browser re-check every element on the page (thousands of cards): on the Android emulator Dynamic scrolled with twice Cypress's hitches (99 vs 48), and stopping the tint changes brought it back to 58. Now the color is written on the three bars themselves, so only they are restyled; dynLive puts it on bars drawn later */
+function dynBars(v,snap){dynBars.v=v;for(const e of document.querySelectorAll('.top,.dtabs,#tabs')){if(e.style.getPropertyValue('--dynb')===v)continue;
+ /* snap: a bar just drawn takes the color at once instead of fading in from the page color */if(snap)e.style.transition='none';v?e.style.setProperty('--dynb',v):e.style.removeProperty('--dynb');if(snap){getComputedStyle(e).backgroundColor;e.style.transition=''}}}
 function dynIdle(){const q=Date.now()-(dynSet.sc||0);if(q<200){dynSet.w=setTimeout(dynIdle,200-q);return}dynApply(dynSet.tgt,dynSet.tt)}
 function dynSet(c,trim){
  if(!c)return;if(trim)dynSet.tt=true;
@@ -14128,6 +14130,7 @@ function dynLive(){
  const r=document.documentElement,on=isOn('dynx')&&r.dataset.theme==='dynamic';
  if(dynLive.io){dynLive.io.disconnect();dynLive.io=null}
  if(!on){dynBars('');const d=document.getElementById('dynbg');if(d)d.remove();dynSet.c=null;dynSet.tb=null;dynAccentOff();clearTimeout(dynSet.w);return}
+ if(dynBars.v)dynBars(dynBars.v,1);/* bars drawn since the last tint change */
  const g=$('#grid');if(!g)return;
  const cs=[...g.querySelectorAll(':scope>.card,:scope>.cover,:scope .card,:scope [data-href]')];/* text-only rows and boxes count too */
  const c0=cs[0]?(secCol(cs[0])||cs[0].style.getPropertyValue('--b')||getComputedStyle(cs[0]).getPropertyValue('--b')).trim():'';
@@ -14145,7 +14148,7 @@ function dynLive(){
   else if(c)dynSet(c)},{rootMargin:'-20% 0px -45% 0px'});
  cs.forEach(x=>io.observe(x));dynLive.io=io;
  /* David 2026-10-31: stories drawn later (lower sections, more while scrolling) are watched too, so the color keeps moving all the way down */
- if(!dynLive.mo){dynLive.mo=new MutationObserver(ms=>{const o=dynLive.io;if(!o)return;for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches('.card,[data-href]'))o.observe(n);else n.querySelectorAll('.card,[data-href]').forEach(c=>o.observe(c))}});dynLive.mo.observe(g,{childList:true,subtree:true})}
+ if(!dynLive.mo){dynLive.mo=new MutationObserver(ms=>{const o=dynLive.io;if(!o)return;for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(dynBars.v&&(n.matches('.dtabs')||n.querySelector('.dtabs')))dynBars(dynBars.v,1);if(n.matches('.card,[data-href]'))o.observe(n);else n.querySelectorAll('.card,[data-href]').forEach(c=>o.observe(c))}});dynLive.mo.observe(g,{childList:true,subtree:true})}
 }
 function dynReader(){
  if(!isOn('dynx')||document.documentElement.dataset.theme!=='dynamic')return;
