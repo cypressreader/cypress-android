@@ -14089,7 +14089,8 @@ function dynBars(v,snap){dynBars.v=v;for(const e of document.querySelectorAll('.
  const was=!snap&&v&&e.style.getPropertyValue('--dynb')&&getComputedStyle(e).backgroundColor;
  v?e.style.setProperty('--dynb',v):e.style.removeProperty('--dynb');
  if(was&&e.animate){e.querySelector(':scope>.dynfo')?.remove();const o=document.createElement('i');o.className='dynfo';o.setAttribute('aria-hidden','true');o.style.background=o.style.color=was;e.append(o);o.animate([{opacity:1},{opacity:0}],{duration:1600,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>o.remove(),()=>{})}}}
-function dynIdle(){const q=Date.now()-(dynSet.sc||0);if(q<200){dynSet.w=setTimeout(dynIdle,200-q);return}dynApply(dynSet.tgt,dynSet.tt)}
+/* the page must have been still for 0.9 s (was 0.2): between quick flicks the whole page was recolored, only to change again on the next flick (Android emulator 11 Dec 2026) */
+function dynIdle(){const q=Date.now()-(dynSet.sc||0);if(q<900){dynSet.w=setTimeout(dynIdle,900-q);return}dynApply(dynSet.tgt,dynSet.tt)}
 function dynSet(c,trim){
  if(!c)return;if(trim)dynSet.tt=true;
  const d=document.getElementById('dynbg'),has=!!(d&&d.classList.contains('has')),now=Date.now();

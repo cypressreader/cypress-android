@@ -205,10 +205,12 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
        tint layers (an opacity cross-fade) against the three bars (background-color and shadow fades, repainted every frame) */
     /* run 8: dynamic 139, nobarfade 116, nolayerfade 99, nofade 50, cypress 54: both fades cost. Run 9 is the app with the fix (bar fades are an opacity layer;
        a fade still running when scrolling starts finishes in ~0.2 s), against Cypress and against no fades at all */
-    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], nofade: ['dynamic', 'fade'] };
+    /* run 9 (bar fade as a layer + hurried fades): dynamic 93, cypress 50. Run 10 adds: the tint waits for 0.9 s of stillness (was 0.2). The usual swipes pause
+       0.7 s, under that wait, so the 'slow' rounds pause 1.5 s and the tint does change between their swipes */
+    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], cypressslow: ['halcyon', '', 1500], dynamicslow: ['dynamic', '', 1500] };
     await page.evaluate(() => { window.__ii = imgInfo; window.__fd = window.FaceDetector });
     const order = Object.keys(V).flatMap(v => [v + '1']).concat(Object.keys(V).map(v => v + '2'));
-    for (const k of order) { const [t, cut] = V[k.slice(0, -1)];
+    for (const k of order) { const [t, cut, gap = 700] = V[k.slice(0, -1)];
       /* run 5 (after the fix) lost the page after the first round with no crash or page error: reconnect and go on, noting where */
       if (!page || page.isClosed()) { note({ themeSpeedReconnect: k }); await restart() }
       try {
@@ -218,7 +220,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       await page.evaluate(cut => { window.FaceDetector = cut === 'face' ? undefined : window.__fd; imgInfo = cut === 'ii' ? async u => (IIS[u] && IIS[u].v >= 5 ? IIS[u] : null) : window.__ii;
         let st = document.getElementById('cut-fade'); if (st) st.remove(); const F = { fade: '#dynbg i,.top,.dtabs,#tabs', barfade: '.top,.dtabs,#tabs', layerfade: '#dynbg i' }[cut]; if (F) { st = document.createElement('style'); st.id = 'cut-fade'; st.textContent = F + '{transition:none!important}'; document.head.append(st) } }, cut);
       const r = { theme: await page.evaluate(() => document.documentElement.dataset.theme + (document.documentElement.classList.contains('dynx') ? '+dynx' : '') + ' face:' + typeof window.__fd + ' measured:' + Object.keys(IIS).length) };
-      await FR(); for (let i = 0; i < 5; i++) { await swipe(.5, .8, .5, .3, 180); await sleep(700) } r.scroll = await READ();
+      await FR(); for (let i = 0; i < 5; i++) { await swipe(.5, .8, .5, .3, 180); await sleep(gap) } r.scroll = await READ(); r.tintChanges = await page.evaluate(() => dynSet.t || 0);
       if (k.endsWith('1')) await shot(s, k);
       /* run 2 failed here: scrollTo left the list scrolled (the list scrolls inside main) and Playwright could not tap a card off screen. Back to the top, then a real finger tap on the first card wholly on screen */
       const at = await page.evaluate(() => { document.querySelector('main').scrollTop = 0; scrollTo(0, 0); /* run 3: the top story is the cover (a.cvlead), taller than a card: tap any story whose tap point is on screen, clear of the bars */ const c = [...document.querySelectorAll('#grid .card,#grid a.cvlead,#grid [data-href]')].find(c => { const b = c.getBoundingClientRect(); return b.top > 120 && b.top + 80 < innerHeight - 160 && b.height > 60 }); if (!c) return null; const b = c.getBoundingClientRect(); return [(b.left + b.width / 2) * devicePixelRatio, (b.top + Math.min(b.height / 2, 80)) * devicePixelRatio] });
