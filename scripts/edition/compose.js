@@ -105,7 +105,7 @@ function build(src){
       story was read instead, so that is the one printed - its masthead, its headline, its address */
    const sw=r.swap&&r.swap.l?r.swap:null;
    const o={t:(sw&&sw.t)||st.t,o:(sw&&sw.o)||st.o,l:(sw&&sw.l)||st.l};
-   o.t=tidyHead(o.t,o.o);
+   o.t=sentenceCase(tidyHead(o.t,o.o),r.text);
    /* THE WRITER IS CREDITED BESIDE THE SITE (David, 9 Dec 2026: 'We need to make sure we give both the site and the
       author credit'). The feed's author, else the page's own (gather.js); for a swapped story only the page that was
       read. A name that is only the site's own, a desk, or a web address is no byline. */
@@ -265,6 +265,20 @@ const tidyHead=(t,outlet)=>{let x=String(t||'').replace(/\s+/g,' ').trim();
  x=x.replace(/\s*(?:\u2026|\.\s*\.\s*\.)\s*$/,'').replace(/\s*[-\u2013\u2014]\s*$/,'').trim();
  if(outlet){const o=String(outlet).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');x=x.replace(new RegExp('\\s+[-\\u2013\\u2014|]\\s+'+o+'\\s*$','i'),'')}
  return x.replace(/^([a-z])/,c=>c.toUpperCase())};
+
+/* ONE CASE STYLE FOR HEADLINES: SENTENCE CASE (type review point 4, David, 11 Dec 2026; STYLEBOOK.md 'Headlines').
+   Some newsrooms send Title Case ("NASA and Italian Space Agency Partner to Build Lunar Base"), most send sentence
+   case, and the Contents page printed both. A Title Case headline is lowered word by word, except a word the
+   article itself capitalizes in the middle of a sentence (a name: Italian Space Agency, Cisco Secure Email Gateway),
+   anything with a second capital or a digit (NASA, iPhone, F-35), the first word, and the word after a colon. With
+   no article text nothing is changed: a name lowered by guesswork is worse than a capital too many. */
+const sentenceCase=(t,text)=>{const w=String(t||'').split(' '),body=String(text||'').split(t).join(' ');
+ const long=w.slice(1).filter(x=>/^[A-Za-zÀ-ɏ]{4,}/.test(x));
+ if(body.length<200||long.length<3||long.filter(x=>/^[A-Z]/.test(x)).length/long.length<.8)return t;
+ const keep=x=>{const c=x.replace(/^[^A-Za-zÀ-ɏ]+|[^A-Za-zÀ-ɏ]+$/g,'').replace(/['’]s$/,'');
+  if(!c||c.length<2||/[A-Z].*[A-Z]|\d/.test(x))return true;
+  const e=c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('[a-z\\u00e0-\\u024f,;]\\s+'+e+'(?![\\w\\u00c0-\\u024f])').test(body)};
+ return w.map((x,i)=>i===0||/[:?!]$/.test(w[i-1])||!/^[A-Z]/.test(x)||keep(x)?x:x[0].toLowerCase()+x.slice(1)).join(' ')};
 
 const srcEds=(cand.editions&&cand.editions.length)?cand.editions
  :[{id:'us',name:'US Edition',regions:['US'],fallback:true,sections:cand.sections||[]}];

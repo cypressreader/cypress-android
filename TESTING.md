@@ -3320,3 +3320,4 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Stop on a story for a second or two. The page color should drift to the new tint smoothly, with no flicker; the top bar and the Today / This week bar change color along with the page, not ahead of it or behind.
 - [ ] Start scrolling while the color is still drifting. It should jump to its new color at once (a small step), with no stutter under your finger.
 - [ ] The bars' text and buttons stay crisp and on top during the color change; nothing shifts.
+- [x] CONFIRMED on David's phone, 1.485 (11 Dec 2026): "Dynamic is working great". Scrolling smooth; the color drift at rest is fine on a real phone (the emulator's slow still-screen frames were its software drawing).

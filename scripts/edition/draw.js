@@ -189,19 +189,20 @@ const GRAVE_NOTE='This is a grave story about loss of life. The painting must be
    not the brief, which the painter does not always follow - and writes one line: what it shows, a colon, why it fits
    the story. Kept as art.cap; the page prints it above 'CyPress Studio · Made with AI'. No caption is no harm: the
    page prints the credit alone, as before. */
-const CAP='You write the one-line caption under a painting in a print magazine. The painting illustrates a news story, '
- +'and the reader may not see at once how it connects. Write ONE sentence of at most 24 words in two halves joined by '
- +'a colon: first what the painting really shows (only what is in the picture), then, after the colon, why it fits '
- +'the story, in plain words a reader of the headline will recognise. Example, for a story about a town library '
- +'closing: Lamplight falls on rows of empty shelves: the last evening of a room the town grew up in. Plain, warm, a '
- +'little literary, US spelling. No "this painting", "depicts", "symbolizes", no quotation marks, no names of real '
- +'people unless the headline has them. Never make light of loss of life.';
+/* SHORTER, AND ONLY WHAT IT MEANS (David, 11 Dec 2026: 'shorten the description, just the meaning of the photo not
+   what it is'). The reader can see what is in the picture; the line says why it is there, in a few words. */
+const CAP='You write the caption under a painting in a print magazine. The painting illustrates a news story, and the '
+ +'reader can already see what is in it. Write ONE short line, at most 10 words, saying only what the painting means '
+ +'for the story - never what it shows. Example, for a story about a town library closing, under a painting of empty '
+ +'shelves at dusk: The last evening of a room the town grew up in. Plain, warm, US spelling. No colon, no "this '
+ +'painting", "depicts", "symbolizes", no quotation marks, no names of real people unless the headline has them. '
+ +'Never make light of loss of life.';
 async function askCap(st,buf){
- const r=await post(WORDS_URL,{model:WORDS,max_tokens:90,temperature:.5,messages:[{role:'system',content:CAP},
+ const r=await post(WORDS_URL,{model:WORDS,max_tokens:40,temperature:.5,messages:[{role:'system',content:CAP},
   {role:'user',content:[{type:'text',text:'Headline: '+String(st.t||st.h||'')+(st.dek?'\nStandfirst: '+String(st.dek):'')},
    {type:'image_url',image_url:{url:'data:image/jpeg;base64,'+buf.toString('base64')}}]}]});
  let t=String(((((r.json||{}).choices||[])[0]||{}).message||{}).content||'').replace(/\s+/g,' ').trim().replace(/^["\u201c']+|["\u201d']+$/g,'');
- return /^.{20,220}:.{8,}[.!?]$/.test(t)&&!/\b(depicts|symboli[sz]es|this painting)\b/i.test(t)?t:'';
+ return /^[^:]{12,90}[.!?]?$/.test(t)&&t.split(' ').length<=12&&!/\b(depicts|symboli[sz]es|this painting)\b/i.test(t)?t:'';
 }
 async function askIdea(st){
  const r=await post(WORDS_URL,{model:WORDS,max_tokens:90,temperature:.6,
