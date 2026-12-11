@@ -28,7 +28,7 @@ Last updated: 2026-12-11 1:20 AM PT (see top of Active state). Do NOT push HANDO
 
 ## 4. Active state
 
-- **11 Dec 2026, ~11:15 AM Pacific - 1.486 phone build BLOCKED by one gate, fix on branch; DESIGN REVIEW artifact out for David.**
+- **11 Dec 2026, 10:50 AM Pacific - 1.486 phone build BLOCKED by one gate, fix on branch; DESIGN REVIEW artifact out for David.**
   Build 48848016285 (main c734c1e): every layout gate + speed green; `gate (guards)` failed on tests/we_open_fail.js 'connection back'
   - the test let the REAL publisher answer, and No. 17's cover story is NPR, which refuses the robot. Fixed the test (dc56d5a, fake
   story when __bad===0; 8/8 ok). The APK was skipped: it needs dc56d5a on main (asked David; a push to main starts a new build).
