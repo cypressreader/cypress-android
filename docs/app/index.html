@@ -1759,15 +1759,17 @@ html.dynx[data-theme=dynamic] body{background:none}
 #dynbg i{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease-in-out;will-change:opacity;background:radial-gradient(120% 55% at 50% -8%,var(--tg,color-mix(in srgb,var(--c) 16%,transparent)),transparent 72%),var(--tb,color-mix(in srgb,var(--c) 5%,var(--bg)))}
 #dynbg i{transition-duration:1.6s}
 #dynbg i.on{opacity:1}
+.dynfo{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;will-change:opacity}
+.dtabs>.dynfo{box-shadow:0 -100vmax 0 100vmax currentColor}/* the docked Daily tabs paint their color past their own box with a wide shadow: the fading old color covers that too */
 html.dynx[data-theme=dynamic] #grid .card{border-bottom:2px solid color-mix(in srgb,var(--b) 55%,transparent)}
 /* the front-page cards already show their site with the dot and tinted divider, so no extra underline glued under the headline */
 html.dynx[data-theme=dynamic] #grid .card.nr{border-bottom-width:0}
 html.dynx[data-theme=dynamic] #grid .card.act{box-shadow:0 0 0 2px color-mix(in srgb,var(--b) 70%,transparent),0 8px 26px color-mix(in srgb,var(--b) 30%,transparent)}
 /* the top bar, the Daily tabs and the bottom bar wear the page's own tint (one color, set with the page in dynApply) and fade with it */
-html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(.top),html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(.dtabs),html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(#tabs){--ln:color-mix(in srgb,var(--ink) 14%,transparent);background:var(--dynb,var(--bg))!important;transition:background-color 1.6s ease-in-out,box-shadow 1.6s ease-in-out,transform var(--dur-2) ease/* keeps the bars sliding away on scroll: this rule used to replace that animation, so they popped in and out (David, 2026-11-11) */}
+html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(.top),html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(.dtabs),html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(#tabs){--ln:color-mix(in srgb,var(--ink) 14%,transparent);background:var(--dynb,var(--bg))!important;transition:transform var(--dur-2) ease/* the color change itself fades in dynBars (an old-color layer fading out), not here: a background-color fade repainted the bars on every frame while the list scrolled (Android emulator 11 Dec 2026: Dynamic 163 hitches, Cypress 61, Dynamic with no fades 60). This also */ keeps the bars sliding away on scroll: this rule used to replace that animation, so they popped in and out (David, 2026-11-11) */}
 html.dynx[data-theme=dynamic] .dtabs{box-shadow:0 -100vmax 0 100vmax var(--dynb,var(--bg))}
 html.dynx[data-theme=dynamic] #rd{transition:background-color var(--dur-3) ease}
-/* David 2026-11-20: with Remove animations, Reduce motion or low power on, the tint snapped to the next color the moment scrolling stopped. A color fade is not movement, so it still fades there (the bars still do not slide) */@media(prefers-reduced-motion:reduce){html.dynx[data-theme=dynamic] #dynbg i{transition:opacity 1.6s ease-in-out!important}html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(.top),html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(.dtabs),html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(#tabs){transition:background-color 1.6s ease-in-out,box-shadow 1.6s ease-in-out!important}}html:is(.rmo,.lowp).dynx[data-theme=dynamic] #dynbg i{transition:opacity 1.6s ease-in-out!important}html:is(.rmo,.lowp).dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(.top),html:is(.rmo,.lowp).dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(.dtabs),html:is(.rmo,.lowp).dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(#tabs){transition:background-color 1.6s ease-in-out,box-shadow 1.6s ease-in-out!important}
+/* David 2026-11-20: with Remove animations, Reduce motion or low power on, the tint snapped to the next color the moment scrolling stopped. A color fade is not movement, so it still fades there (the bars still do not slide) */@media(prefers-reduced-motion:reduce){html.dynx[data-theme=dynamic] #dynbg i{transition:opacity 1.6s ease-in-out!important}html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(.top),html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(.dtabs),html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(#tabs){transition:none!important}}html:is(.rmo,.lowp).dynx[data-theme=dynamic] #dynbg i{transition:opacity 1.6s ease-in-out!important}html:is(.rmo,.lowp).dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(.top),html:is(.rmo,.lowp).dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(.dtabs),html:is(.rmo,.lowp).dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs):where(#tabs){transition:none!important}
 .cols>.hsf.hs-cov{height:calc(var(--ch)*.62);break-after:auto;margin:0 0 18px;border-radius:16px;overflow:hidden}/* Dynamic cover: the picture takes most of page 1 and the story starts under it */
 /* scrolling stories: the cover stays put while the story slides up over it on a sheet */
 #rd.vert .cols>.hsf.hs-cov{position:sticky;top:0;height:72svh;margin:0;z-index:0}html.rdx #rd.vert .cols>.hsf.hs-cov img.hero{height:100%;max-height:none!important;aspect-ratio:auto!important;object-fit:cover}
@@ -3716,7 +3718,7 @@ body:not(.narrow):not(.split).reading:not(.sideshow) #sideh{display:flex}
 .bi-art.bi-pat{aspect-ratio:2/1;border-radius:8px;margin-bottom:12px}
 .sun-c.noimg{background-image:var(--pat),linear-gradient(160deg,color-mix(in srgb,var(--b,#1f6a48) 75%,#0b2119),#0b2119);background-size:96px 96px,auto}
 .sun-i.noimg .sun-im{display:block;height:96px;aspect-ratio:auto;background-image:var(--pat),linear-gradient(150deg,color-mix(in srgb,var(--b,#1f6a48) 100%,#fff 10%),color-mix(in srgb,var(--b,#1f6a48) 100%,#000 38%));background-size:96px 96px,auto}
-.fd-ft:not([data-nm])::before{display:none}.fd-ft::before{content:attr(data-nm) / "";display:flex;align-items:center;padding:0 20px;color:#fff;font:500 clamp(1.6rem,6vw,2.4rem)/1 var(--disp,var(--fd));text-shadow:0 1px 8px rgba(0,0,0,.3);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;height:72px;margin-bottom:16px;border-radius:6px;background-image:var(--pat),linear-gradient(150deg,color-mix(in srgb,var(--fa,var(--b,#1f6a48)) 100%,#fff 10%),color-mix(in srgb,var(--fa,var(--b,#1f6a48)) 100%,#000 38%));background-size:96px 96px,auto}
+.fd-ft:not([data-nm])::before{display:none}.fd-ft::before{content:attr(data-nm) / "";display:flex;align-items:center;padding:0 20px;color:#fff;font:500 clamp(1.6rem,6vw,2.4rem)/1 var(--disp,var(--fd));text-shadow:0 1px 8px rgba(0,0,0,.3);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;height:72px;margin-bottom:16px;border-radius:6px;--fx:color-mix(in oklab,var(--fa,var(--b,#1f6a48)) 60%,var(--a1,#777));/* the site's color leans 40% toward the theme's own accent: a violet site sat on Sepia Rosewood like a stray from another theme (check-up, every night 7-10 Dec) */background-image:var(--pat),linear-gradient(150deg,color-mix(in srgb,var(--fx) 100%,#000 10%),color-mix(in srgb,var(--fx) 100%,#000 38%));background-size:96px 96px,auto}
 /* correction round, cluster 14: quote cards */
 .hlh{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.hlh .hint{margin:0}
 .hlc{position:relative;margin:0 0 16px;padding:26px 22px 14px 24px;border:0;border-radius:6px;background:linear-gradient(160deg,color-mix(in srgb,var(--b) 14%,var(--pn)),var(--pn));border-top:4px solid var(--b);box-shadow:0 1px 0 var(--ln)}
@@ -5290,7 +5292,7 @@ html.micro #tabs .tpill.mv{transition:transform var(--dur-3) cubic-bezier(.3,1.3
 #grid h3.dsh.wsec.wnew::after{display:none}
 /* 1.174 look, part 2: one masthead, one section style, cream label on photos, giant monogram, two-line drop cap, story ending, side-menu sites, settings jump chips and full text, clearer switches */
 .tmast.tm-day{text-align:left;border-top:0;padding:8px 0 10px;margin:0 0 8px}
-.tmast.tm-day small{color:var(--logo)}@media(max-width:699px){.tmast.tm-day{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 4px;margin:0 0 6px}.tmast.tm-day h2{display:none}#grid .tmast.tm-day{view-timeline:none}.tmast.tm-day>.wmeta{display:flex;align-items:center;gap:10px;margin:0}}
+.tmast.tm-day small{color:var(--logo)}@media(max-width:699px){.tmast.tm-day{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 4px;margin:0 0 6px}.tmast.tm-day h2{display:none}#grid .tmast.tm-day{view-timeline:none}.tmast.tm-day>.wmeta{display:flex;align-items:center;gap:10px;margin:0}}
 /* visual review: All Stories count and Sections share the title block (one row less above the first story) */.tm-day:has(.wmeta){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}.tm-day>.wmeta{display:contents}/* side by side under 1100px the list is a ~315px column: "All Stories" beside Sections needs ~380px, so the title takes its own row again *//* screen check 8 Dec 2026: on the Fold's list column 'All Stories' missed one line by 2 px and broke onto two; the 44 px icon buttons keep their own space, so the gaps between them can be smaller, and at larger text (9 Dec) the buttons give up 4 px each */body.split .top{column-gap:2px}body.split .top>.ib{width:40px;min-width:40px}@media(max-width:1099px){body.split .tm-day:has(.wmeta){display:block}body.split .tm-day .nr-meta{text-align:left}}.tm-day .nr-meta{grid-area:1/2;text-align:right}.tm-day .wsecb{grid-area:2/2}.tm-day .wdens{grid-column:1/-1;justify-self:start;margin-top:8px}
 html #grid.wire h3.dsh.wsec,html.magx #grid.fed.wire h3.dsh.wsec{background:color-mix(in srgb,var(--a1) 10%,var(--bg))!important;color:var(--ink);border:0!important;border-left:3px solid var(--a1)!important;border-radius:0 10px 10px 0!important;padding:10px 12px 10px 14px!important;margin-top:26px;display:flex;flex-wrap:wrap;align-items:baseline;row-gap:2px}
 html #grid.wire h3.dsh.wsec::after,html.magx #grid.fed.wire h3.dsh.wsec::after{display:none}
@@ -13949,19 +13951,26 @@ function dynApply(c,trim){
  next.style.setProperty('--c',first||!dynSet.c?c:'color-mix(in srgb,'+dynSet.c+' 20%,'+c+')');
  {const T=dynTone(c,dynIsDark()),root=document.documentElement;
   /* a color set on the page root restyles every story on it (a pause each time the tint moved): the bar color goes in a rule for the three bars only, and the trim (logo, labels, buttons) changes only on a story open or tab switch, when the screen changes anyway */
-  if(T){const tb=first||!dynSet.tb?T.bg:'color-mix(in srgb,'+dynSet.tb+' 20%,'+T.bg+')';next.style.setProperty('--tb',tb);dynBars(tb);next.style.setProperty('--tg',T.glow);dynSet.tb=T.bg}
+  if(T){const tb=first||!dynSet.tb?T.bg:'color-mix(in srgb,'+dynSet.tb+' 20%,'+T.bg+')';next.style.setProperty('--tb',tb);dynBars(tb,first);next.style.setProperty('--tg',T.glow);dynSet.tb=T.bg}
   else{next.style.removeProperty('--tb');next.style.removeProperty('--tg');dynBars('');dynSet.tb=null}
   if(trim||first)dynTrim(T)}
  dynSet.t=Date.now();dynSet.c=c;d.dataset.on=next===a?'a':'b';
  if(first){next.style.setProperty('transition','none','important')}
- next.classList.add('on');prev.classList.remove('on');d.classList.add('has');
+ next.classList.add('on');prev.classList.remove('on');d.classList.add('has');if(!first)dynSet.fe=Date.now()+1800;
  if(first){void next.offsetWidth;next.style.transition=''}
 }
 /* a color change re-styles the page, so it waits until the finger is off and the scroll has stopped (it stuttered mid-scroll) */
-addEventListener('scroll',()=>{dynSet.sc=Date.now()},{capture:true,passive:true});
+/* 11 Dec 2026: a fade still running when the finger moves again is finished at once (sped up 8x, it still blended for 0.2 s and cost as much; each tint is only a 20% step, so the jump hardly shows): two half-see-through full-screen layers, redrawn under a moving page every frame, were half of Dynamic's scrolling hitches on the Android emulator (Dynamic 139, Cypress 54, no fades 50) */
+addEventListener('scroll',()=>{dynSet.sc=Date.now();if(dynSet.fe>dynSet.sc){dynSet.fe=0;dynSet.hn=(dynSet.hn||0)+1;for(const a of document.getElementById('dynbg')?.getAnimations({subtree:true})||[])a.finish();document.querySelectorAll('.dynfo').forEach(o=>o.remove())}},{capture:true,passive:true});
 function dynTrim(T){const root=document.documentElement;if(T){root.style.setProperty('--logo',T.a);root.style.setProperty('--a1',T.a);dynAccentOff.on=true}else dynAccentOff()}
-function dynBars(v){let e=document.getElementById('dynst');if(!e){if(!v)return;e=document.createElement('style');e.id='dynst';document.head.append(e)}e.textContent=v?'html.dynx[data-theme=dynamic] :is(.top,.dtabs,#tabs){--dynb:'+v+'}':''}
-function dynIdle(){const q=Date.now()-(dynSet.sc||0);if(q<200){dynSet.w=setTimeout(dynIdle,200-q);return}dynApply(dynSet.tgt,dynSet.tt)}
+/* 11 Dec 2026: the bar color was a <style> whose text was rewritten on every tint change, and a changed style sheet makes the browser re-check every element on the page (thousands of cards): on the Android emulator Dynamic scrolled with twice Cypress's hitches (99 vs 48), and stopping the tint changes brought it back to 58. Now the color is written on the three bars themselves, so only they are restyled; dynLive puts it on bars drawn later */
+function dynBars(v,snap){dynBars.v=v;for(const e of document.querySelectorAll('.top,.dtabs,#tabs')){if(e.style.getPropertyValue('--dynb')===v)continue;
+ /* the bar takes the new color at once and a layer of the old color, behind its buttons, fades out on top of it: an opacity fade the phone draws without repainting the bar (snap: a bar just drawn, or the first tint, needs no fade) */
+ const was=!snap&&v&&e.style.getPropertyValue('--dynb')&&getComputedStyle(e).backgroundColor;
+ v?e.style.setProperty('--dynb',v):e.style.removeProperty('--dynb');
+ if(was&&e.animate){e.querySelector(':scope>.dynfo')?.remove();const o=document.createElement('i');o.className='dynfo';o.setAttribute('aria-hidden','true');o.style.background=o.style.color=was;e.append(o);o.animate([{opacity:1},{opacity:0}],{duration:1600,easing:'ease-in-out',fill:'forwards'}).finished.then(()=>o.remove(),()=>{});dynSet.fe=Date.now()+1800}}}
+/* the page must have been still for 0.9 s (was 0.2): between quick flicks the whole page was recolored, only to change again on the next flick (Android emulator 11 Dec 2026) */
+function dynIdle(){const q=Date.now()-(dynSet.sc||0);if(q<900){dynSet.w=setTimeout(dynIdle,900-q);return}dynApply(dynSet.tgt,dynSet.tt)}
 function dynSet(c,trim){
  if(!c)return;if(trim)dynSet.tt=true;
  const d=document.getElementById('dynbg'),has=!!(d&&d.classList.contains('has')),now=Date.now();
@@ -14008,6 +14017,7 @@ function dynLive(){
  const r=document.documentElement,on=isOn('dynx')&&r.dataset.theme==='dynamic';
  if(dynLive.io){dynLive.io.disconnect();dynLive.io=null}
  if(!on){dynBars('');const d=document.getElementById('dynbg');if(d)d.remove();dynSet.c=null;dynSet.tb=null;dynAccentOff();clearTimeout(dynSet.w);return}
+ if(dynBars.v)dynBars(dynBars.v,1);/* bars drawn since the last tint change */
  const g=$('#grid');if(!g)return;
  const cs=[...g.querySelectorAll(':scope>.card,:scope>.cover,:scope .card,:scope [data-href]')];/* text-only rows and boxes count too */
  const c0=cs[0]?(secCol(cs[0])||cs[0].style.getPropertyValue('--b')||getComputedStyle(cs[0]).getPropertyValue('--b')).trim():'';
@@ -14025,7 +14035,7 @@ function dynLive(){
   else if(c)dynSet(c)},{rootMargin:'-20% 0px -45% 0px'});
  cs.forEach(x=>io.observe(x));dynLive.io=io;
  /* David 2026-10-31: stories drawn later (lower sections, more while scrolling) are watched too, so the color keeps moving all the way down */
- if(!dynLive.mo){dynLive.mo=new MutationObserver(ms=>{const o=dynLive.io;if(!o)return;for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.matches('.card,[data-href]'))o.observe(n);else n.querySelectorAll('.card,[data-href]').forEach(c=>o.observe(c))}});dynLive.mo.observe(g,{childList:true,subtree:true})}
+ if(!dynLive.mo){dynLive.mo=new MutationObserver(ms=>{const o=dynLive.io;if(!o)return;for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(dynBars.v&&(n.matches('.dtabs')||n.querySelector('.dtabs')))dynBars(dynBars.v,1);if(n.matches('.card,[data-href]'))o.observe(n);else n.querySelectorAll('.card,[data-href]').forEach(c=>o.observe(c))}});dynLive.mo.observe(g,{childList:true,subtree:true})}
 }
 function dynReader(){
  if(!isOn('dynx')||document.documentElement.dataset.theme!=='dynamic')return;
@@ -15999,8 +16009,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.10a';const APP_LABEL='1.484';
-const CHANGES=["The Daily: when the Today / This week tabs stay pinned at the top, stories now fade out gently beneath them instead of showing a sliced line of text.","Unfolded Fold: the Daily's top headline is sized for its column, so it fits on a few lines instead of being cut off.","High Contrast: story cards with no picture have the same space on both sides, and the Settings lists are boxed into their groups."];
+const APP_VERSION='2026.12.10b';const APP_LABEL='1.485';
+const CHANGES=["Dynamic theme: scrolling is smoother. The page and the bars change color without slowing the list down, and the color only moves once you've settled on a story.","All Stories: stories without a picture show their site's color softened toward your theme, so it no longer clashes.","All Stories on a phone: a little more room between the filter buttons and the date."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */

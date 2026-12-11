@@ -51,7 +51,7 @@ run 2026-11-25 world d: run 61's RenderThread segfaulted just after the cover. T
 run 2026-11-25 world e: issue 41 round eight - the phone's story page scrolls as a whole page (no sliced line), a turn shows one page and one back label, a story's pages count themselves, and the author the publisher declares is printed. Run 62 never reached the emulator (Maven Central 429); the build is now tried up to three times.
 run 2026-11-25 world f: issue 42 round nine - a story that cannot be prepared leaves the edition (the ready line should now go green), MJ's 16 photo picks in the data and printed inside story views, no half-printed line at a page's bottom, the return remembers the page itself. Run 63's live log named the one failure: the CBS storms link is a VIDEO page, so nothing can come back.
 run 2026-11-25 world g: WELITE off - the phone pass draws the real edition again (cover art and MJ's photographs), so the run can finally see the pictures. Run 63 showed the emulator survives the cover, so the lite pass has done its job.
-STEPS=we-widths
+STEPS=theme-speed
 magazine walks at three text sizes - 2026-11-28T19:54:14Z
 native page curl, first run: held part-way and photographed, phone and tablet - 2026-12-02
 native page curl, second run: the first never compiled anything (the build could not download a Kotlin library) - 2026-12-02
@@ -67,3 +67,18 @@ native page curl, tenth run: the cover turn with a late second picture, and with
 native page curl, eleventh run: each half of the second picture is judged by itself; the cover turned five times - 2026-12-06
 native page curl, twelfth run: the page under the leaf is printed from the second picture; where the page landed is recorded - 2026-12-06
 native page curl, thirteenth run: the cover turned five times the app's own way, photographed after landing - 2026-12-06
+theme speed: Cypress vs Dynamic, slow frames while scrolling, opening and turning a story, twice each - 2026-12-11
+theme speed run 2: which part of Dynamic stutters - tint layers hidden, story watcher stopped, extras off - 2026-12-11
+theme speed run 3: same as run 2, the story is opened by a real tap on a card on screen - 2026-12-11
+theme speed run 4: the cover story can be the one tapped; Gradle downloads kept between runs - 2026-12-11
+theme speed run 5: after the fix (bar color written on the bars, no style sheet rewrite) - 2026-12-11
+theme speed run 6: after the fix; a lost page reconnects and the step goes on - 2026-12-11
+theme speed run 7: face detector off / picture measuring off / color fades off, one at a time - 2026-12-11
+theme speed run 8: bar fades vs page-tint fades - 2026-12-11
+theme speed run 9: the fixed app - Dynamic vs Cypress vs no fades - 2026-12-11
+theme speed run 10: tint waits for 0.9 s of stillness; slow rounds pause 1.5 s between swipes - 2026-12-11
+theme speed run 11: fixed app, three rounds: nofade / nolayers / noslide - 2026-12-11
+theme speed run 12: count fades, hurries and tint changes during each scroll - 2026-12-11
+theme speed run 13: fades finished at once when the finger moves - 2026-12-11
+theme speed run 14: timeline of tint changes and scroll events - 2026-12-11
+theme speed run 15: slow frames while moving vs while still - 2026-12-11

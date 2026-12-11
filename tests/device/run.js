@@ -190,6 +190,70 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     await page.evaluate(() => { S.theme = 'dynamic'; applyTheme(); render() }); return out;
   });
 
+  /* 11 Dec 2026: David finds the Dynamic theme stutters most on his phone; the cloud machine's timings could not separate it from Cypress (noise). Same emulator,
+     same stories, real finger swipes: All Stories scrolled and one story opened and turned, Cypress then Dynamic, twice, counting slow frames (a frame over 34 ms
+     is a dropped frame at 60 Hz; over 50 ms a visible hitch). The emulator draws with its own graphics, so a gap here is real but its size is not a phone's. */
+  await step('theme-speed', async s => {
+    const out = {}, FR = () => page.evaluate(() => { window.__fr = []; let l = performance.now(); window.__lf = []; const f = t => { window.__fr.push(t - l); if (t - l > 50) window.__lf.push(t); l = t; if (window.__fr.length < 4000) window.__frid = requestAnimationFrame(f) }; cancelAnimationFrame(window.__frid); window.__frid = requestAnimationFrame(f) }),
+      READ = () => page.evaluate(() => { cancelAnimationFrame(window.__frid); const d = (window.__fr || []).slice(1); return { frames: d.length, over34: d.filter(x => x > 34).length, over50: d.filter(x => x > 50).length, worst: Math.round(Math.max(0, ...d)) } });
+    /* run 2 (11 Dec): Dynamic scrolled with 2.3x Cypress's hitches (156 vs 68), both rounds. Each suspect is now taken away by itself: the two fixed tint layers
+       behind the page (nobg), the watcher that finds the story on screen (noio: an IntersectionObserver that reads styles), and every Dynamic extra (nodynx) */
+    /* run 6 (after the bar fix): still 155 vs 71; noio 86, nobg 142. Desktop Chrome shows no difference, so the cost is something only the phone does: the watcher
+       asks imgInfo for every card it crosses, and imgInfo decodes the picture and runs Android's face detector. Run 7 takes those away one at a time:
+       noface (no FaceDetector), noii (imgInfo answers only from what is already measured), nofade (the tint changes snap, no 1.6 s fades) */
+    /* run 7: nofade 60 = cypress 61 (dynamic 163); noface and noii changed nothing (the emulator has no FaceDetector). Run 8 splits the fades: the page's two
+       tint layers (an opacity cross-fade) against the three bars (background-color and shadow fades, repainted every frame) */
+    /* run 8: dynamic 139, nobarfade 116, nolayerfade 99, nofade 50, cypress 54: both fades cost. Run 9 is the app with the fix (bar fades are an opacity layer;
+       a fade still running when scrolling starts finishes in ~0.2 s), against Cypress and against no fades at all */
+    /* run 9 (bar fade as a layer + hurried fades): dynamic 93, cypress 50. Run 10 adds: the tint waits for 0.9 s of stillness (was 0.2). The usual swipes pause
+       0.7 s, under that wait, so the 'slow' rounds pause 1.5 s and the tint does change between their swipes */
+    /* run 10: dynamic 119 / cypress 68 (fast), 127 / 52 (1.5 s pauses): the 0.9 s wait changed nothing measurable. Run 11, three rounds each, on the fixed app:
+       nofade (every transition on the tint layers and the bars off, and no old-color layers), nolayers (the page tint layers not drawn), noslide (the bars'
+       slide-away transitions off only) */
+    /* run 11 (3 rounds, very steady): per round cypress ~23, dynamic ~61, nofade ~27, nolayers ~32, noslide ~61. The page-tint layers' transition is what is
+       left, though the tint should not even change between 0.7 s swipes. Run 12 counted 2 tint changes and 4 fades in every Dynamic scroll window (the hurry counter was wrong). Run 13: a fade is now finished at once when the finger moves; the app counts it (dynSet.hn). Run 12 counts what happens during each scroll: fades started on the tint layers,
+       old-color layers on the bars, hurries, dynApply calls, and which animations are running when the scroll ends */
+    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], nofade: ['dynamic', 'fade'] };
+    await page.evaluate(() => { window.__ii = imgInfo; window.__fd = window.FaceDetector });
+    const order = [1, 2, 3].flatMap(n => Object.keys(V).map(v => v + n));
+    for (const k of order) { const [t, cut, gap = 700] = V[k.slice(0, -1)];
+      /* run 5 (after the fix) lost the page after the first round with no crash or page error: reconnect and go on, noting where */
+      if (!page || page.isClosed()) { note({ themeSpeedReconnect: k }); await restart() }
+      try {
+      await page.evaluate(([t, cut]) => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.dynx = cut !== 'x'; S.theme = t; applyTheme(); S.sel = 'all'; render(); document.querySelector('main').scrollTop = 0; scrollTo(0, 0);
+        let st = document.getElementById('cut-bg'); if (st) st.remove(); if (cut === 'bg') { st = document.createElement('style'); st.id = 'cut-bg'; st.textContent = '#dynbg{display:none!important}'; document.head.append(st) } }, [t, cut]); await sleep(5000);
+      if (cut === 'io') await page.evaluate(() => { if (dynLive.io) { dynLive.io.disconnect(); dynLive.io = null } });
+      await page.evaluate(cut => { window.FaceDetector = cut === 'face' ? undefined : window.__fd; imgInfo = cut === 'ii' ? async u => (IIS[u] && IIS[u].v >= 5 ? IIS[u] : null) : window.__ii;
+        let st = document.getElementById('cut-fade'); if (st) st.remove(); const F = { fade: '#dynbg i,.top,.dtabs,#tabs{transition:none!important}.dynfo{display:none!important}', slide: '.top,.dtabs,#tabs{transition:none!important}' }[cut]; if (F) { st = document.createElement('style'); st.id = 'cut-fade'; st.textContent = F; document.head.append(st) } }, cut);
+      const r = { theme: await page.evaluate(() => document.documentElement.dataset.theme + (document.documentElement.classList.contains('dynx') ? '+dynx' : '') + ' face:' + typeof window.__fd + ' measured:' + Object.keys(IIS).length) };
+      await page.evaluate(() => { const c = window.__cnt = { run: 0, fo: 0, apply: 0, hurry: 0, layerAnims: '' }; const d = document.getElementById('dynbg'); if (d && !d.__w) { d.__w = 1; d.addEventListener('transitionrun', () => window.__cnt.run++, true) }
+        if (!window.__wa) { window.__wa = 1; const a = dynApply; dynApply = function () { window.__cnt.apply++; return a.apply(this, arguments) }; new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.classList && n.classList.contains('dynfo')) window.__cnt.fo++ }).observe(document.body, { childList: true, subtree: true });
+          /* run 13: hn stayed 0 although 2 tint changes landed in every scroll window: a timeline of tint changes, fades and scroll events (on window, document, main) */
+          const T = () => Math.round(performance.now() - window.__t0); window.__tl = [];
+          const a2 = dynApply; dynApply = function (c) { window.__tl.push('A' + T() + (dynSet.sc ? '/sc-' + (Date.now() - dynSet.sc) : '')); return a2.apply(this, arguments) };
+          let lw = 0, ld = 0, lm = 0; addEventListener('scroll', () => { (window.__st = window.__st || []).push(performance.now()) }, { capture: true, passive: true }); addEventListener('scroll', e => { const t = T(); if (t - lw > 150) window.__tl.push('W' + t + (e.target === document ? 'd' : e.target.tagName ? e.target.tagName[0] : '?')); lw = t }, { capture: true, passive: true });
+          document.querySelector('main').addEventListener('scroll', () => { const t = T(); if (t - lm > 150) window.__tl.push('M' + t); lm = t }, { passive: true });
+          document.addEventListener('scroll', () => { const t = T(); if (t - ld > 150) window.__tl.push('D' + t); ld = t }, { passive: true });
+        } window.__hn0 = dynSet.hn || 0; window.__t0 = performance.now(); window.__tl = []; window.__st = [] });
+      await FR(); for (let i = 0; i < 5; i++) { await swipe(.5, .8, .5, .3, 180); await sleep(gap) } r.scroll = await READ();
+      /* run 14: the tint changes and fades landed in the still gaps between swipes (adb swipes come ~4 s apart), so the slow frames are split: while the page moves (within 0.3 s of a scroll event) and while it is still */
+      r.split = await page.evaluate(() => { const st = window.__st || [], mv = t => st.some(x => t >= x - 20 && t <= x + 300); const lf = window.__lf || []; return { moving: lf.filter(mv).length, still: lf.filter(t => !mv(t)).length } });
+      r.during = await page.evaluate(() => Object.assign(window.__cnt, { tl: window.__tl.join(' ').slice(0, 900), hurry: (dynSet.hn || 0) - window.__hn0, layerAnims: [...document.querySelectorAll('#dynbg i,.dynfo,.top,#tabs')].flatMap(e => e.getAnimations().map(a => (e.id || e.className.split(' ')[0]) + ':' + (a.transitionProperty || a.animationName || 'waapi') + ':' + a.playState)).join(' ') })); r.tintChanges = await page.evaluate(() => dynSet.t || 0);
+      if (k.endsWith('1')) await shot(s, k);
+      /* run 2 failed here: scrollTo left the list scrolled (the list scrolls inside main) and Playwright could not tap a card off screen. Back to the top, then a real finger tap on the first card wholly on screen */
+      const at = await page.evaluate(() => { document.querySelector('main').scrollTop = 0; scrollTo(0, 0); /* run 3: the top story is the cover (a.cvlead), taller than a card: tap any story whose tap point is on screen, clear of the bars */ const c = [...document.querySelectorAll('#grid .card,#grid a.cvlead,#grid [data-href]')].find(c => { const b = c.getBoundingClientRect(); return b.top > 120 && b.top + 80 < innerHeight - 160 && b.height > 60 }); if (!c) return null; const b = c.getBoundingClientRect(); return [(b.left + b.width / 2) * devicePixelRatio, (b.top + Math.min(b.height / 2, 80)) * devicePixelRatio] });
+      await sleep(1500); if (!at) throw new Error('no card wholly on screen to open');
+      const t0 = Date.now(); await FR(); await sx(`input tap ${Math.round(at[0])} ${Math.round(at[1])}`); await page.waitForSelector('#rd.on', { timeout: 15000 }); r.openMs = Date.now() - t0;
+      await sleep(2500); r.open = await READ(); await page.evaluate(() => { const t = document.querySelector('.tipx,[data-tip] button'); if (t) t.click() }).catch(() => {});
+      await FR(); for (let i = 0; i < 2; i++) { await swipe(.85, .5, .15, .5); await sleep(1500) } r.turns = await READ();
+      await back(); await sleep(1500); out[k] = r;
+      } catch (e) { out[k] = { error: String(e.message || e).split('\n')[0].slice(0, 200) }; note({ themeSpeedFailed: k, error: out[k].error, closed: !page || page.isClosed() }) }
+    }
+    const sum = (v, f) => [out[v + '1'], out[v + '2'], out[v + '3']].filter(r => r && !r.error).reduce((a, r) => a + f(r), 0), by = f => Object.fromEntries(Object.keys(V).map(v => [v, sum(v, f)]));
+    out.verdict = { movingHitches: by(r => r.split.moving), stillHitches: by(r => r.split.still), scrollHitches: by(r => r.scroll.over50), scrollFrames: by(r => r.scroll.frames), openHitches: by(r => r.open.over50), turnHitches: by(r => r.turns.over50), openMs: by(r => r.openMs / 2) };
+    await page.evaluate(() => { document.getElementById('cut-bg')?.remove(); document.getElementById('cut-fade')?.remove(); imgInfo = window.__ii; window.FaceDetector = window.__fd; S.dynx = true; S.theme = 'dynamic'; applyTheme(); S.sel = 'all'; render() }); return out;
+  });
+
   /* other screens on the same emulator: Fold cover (411x902), Fold open (884x1104), then the open Fold turned sideways */
   await step('big-text', async s => {
     try { await sx('settings put system font_scale 1.3'); await restart(); await shot(s); return await storyTour(s, 1) }

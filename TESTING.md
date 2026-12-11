@@ -3258,3 +3258,65 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 - Needs a recent Android System WebView (Chrome 133+); on older ones there is simply no fade.
 - High Contrast: Daily cards without a picture have equal space left and right; Settings groups are boxed.
 - Unfolded Fold: the Daily's top headline fits its column (about 3 lines), no letter tops peeking under it.
+
+## CURRENT PHONE CHECKLIST for 1.484 (11 Dec 2026)
+The short list to run on a phone today. It was drawn from the unticked items above: the last ten days, plus the older checks that only a real phone can show and that no later section settled. About 700 older unticked items were judged stale or superseded and left out. They are still above, unchanged. The numbers in brackets are this file's line numbers.
+
+### The Daily
+- [ ] Scroll the Daily down until the Today / This week tabs dock. Stories should slide under a short fade, with no sliced line of letters under the bar. At the very top, the cover photo must not look washed. [3257]
+- [ ] On the unfolded Fold, the Daily's top headline fits its column (about 3 lines), with no letter tops peeking under it. [3260]
+- [ ] In High Contrast, Daily cards without a picture have equal space left and right, and Settings groups are boxed. [3259]
+- [ ] With large text (Android font size up a notch or two), the Daily cover's "40 left" and the time sit on two lines. The Play Daily bar sits inside the gold frame with room below it. [3210, 3211]
+- [ ] Open the Daily cold and leave it for a minute while sites arrive. The cover, pictures and text should not flash or move. [3109]
+- [ ] Fling the Daily and All Stories fast, down and back up, on both the Fold and the phone. There should be no hitch and no empty picture boxes. [3072, 3159, 3194]
+- [ ] Switch between Daily, All Stories and Saved from the bottom bar. Each comes back at once, at the same spot. [3010]
+- [ ] Open All Stories. It opens with a story that has a picture, and never shows three stories in a row from one site. [3221, 3207]
+- [ ] (New on the branch, not yet built) All Stories: the date line has breathing room under the filter chips. A story with no picture shows its site's color softened toward the theme.
+
+### Reading a story
+- [ ] Open a story in pages. The small line under the page ("3 OF 13") is fully visible. A tall picture stays in its column, and no column holds only two lines. [3204, 3205]
+- [ ] Switch a story from pages to scrolling. "Keep reading" sits under the story, with nothing off to the right. [3206]
+- [ ] On the Fold in pages view, turn pages forward and back. Each page lands in its final arrangement with no later jump, and no column ends 5 or more lines early before a heading. [3198, 3218]
+- [ ] Swipe sideways past the last page. The page follows your finger and thins. A full swipe opens the next story; a short one springs back. [3067]
+- [ ] Open a Reuters story. It either opens in reader view or shows a "check you're a person" screen, which closes itself once you pass it. Cancel closes it with the usual "isn't loading" message. Try an AP story the same way. A second Reuters story should then open without asking again. [3244-3247]
+- [ ] Open a Bluesky post and a Mastodon post. Each shows its text and pictures, with no butterfly logo. "Site view" opens the browser. Adding such an account shows no "couldn't load" note. [3238-3240]
+- [ ] Open a comic and a podcast episode. Neither shows a "Partial story" note. [3135, 3136]
+
+### The magazine (World Edition)
+- [ ] Open a story from a site that stops at "Continue at" (The Hill). It shows the opening at once, then fills in the whole story within about 12 seconds. [3251, 3254]
+- [ ] On the Fold, turn the cover forward 5 or more times, by tapping the edge and by swiping. The back of the lifting page always shows Contents, and the new spread appears without a touch. [3104]
+- [ ] Press Back out of a story repeatedly. It goes story, then section page, then Contents, then out, and never bounces you to the cover. [2874, 2892]
+- [ ] Turn on Battery Saver or Data Saver and open the magazine. Contents keeps its full story count and says "N ready, the rest load as you open them". Turn it off and reopen, and the count climbs until all are ready. [3166, 3168]
+- [ ] Unfold and open the magazine. The cover is one photo across both pages, with no step in the darkening down the middle. Folded, it looks as before. [2896, 2897]
+- [ ] Turn Android font size up one or two notches and open the magazine. The cover's "Swipe to open" stays inside the frame, and photo credits stay clear of other text. [2839]
+
+### Sound
+- [ ] On Wi-Fi and charging, the Compact natural voice downloads by itself (Settings, Listen shows "Downloading…"), and the first story then reads in it. It does not download on mobile data, when unplugged, or with Data Saver on. [2866, 2867]
+- [ ] Settings, Listen, "Who reads" lists nine readers once the voice is ready. Pick one, and the next story is read by it. [2868]
+- [ ] On the magazine's Contents page, "Listen to the briefing" welcomes you, reads each top story with its outlet, then signs off. Tapping it again stops it at once. [3147]
+- [ ] Play a podcast and open the player. Set the skip times (for example Back 10 s, Forward 1 min). The round buttons, the mini player and the lock-screen buttons all jump those distances. [3130, 3131]
+- [ ] While a story or podcast plays, check the lock screen and the notification shade. Back, play/pause and forward should be there and stay there. Note what else shows (photo, headline, site). [2355, 3006]
+- [ ] Play a Short in the Shorts row and scroll away. The bottom bar shows its title and a pause button. Tapping it pops the Short up as an upright floating player, and scrolling back returns it to its tile. [3228-3230]
+
+### Widgets and sharing
+- [ ] On the home-screen Top Story widget, once you open the app and pictures arrive, more than one of the five stories carries a photo. It still updates after you leave the app. [3040, 3084]
+- [ ] The widget buttons (Save, Listen, Previous, Next) are easy to tap on the Fold. Save and Listen appear only when the widget is wide enough. [2102, 2104]
+- [ ] Open an .epub from Files or Downloads and choose CyPress Reader. The book is added and opens, whether the app was closed or already open. [2245]
+
+### Updates and background
+- [ ] Read for 10 minutes or more, leave the app for a few seconds and come back: it should not refresh. Away for 3 minutes or more, it should refresh. Waking the phone or a short Wi-Fi blip should not refresh. [3223, 3224]
+- [ ] Leave the app on the home screen while sites refresh. No "check you're a person" screen ever pops up on its own. [3248]
+- [ ] Open the Daily on mobile data, wait a minute, then switch to airplane mode. Every story in the issue opens with its text and pictures. With Data Saver on, it does not download on mobile data. [2992, 2993]
+- [ ] Settings, Offline: "Today's issue" shows the story count, picture count and size in MB. Note the real size. [2998]
+
+### Settings
+- [ ] Open Settings and each of its pages. Settings sit in soft cards, a switch that is off shows an outlined track, and "More options" opens as its own page. Back returns you to the same scroll place. [3172, 3173, 3175]
+- [ ] With Android font size at 130%, Settings' rows of pills wrap instead of running off the card. [3178]
+- [ ] In the welcome steps (Settings, About CyPress, Redo setup), Get started, Skip and start with popular sites, and Restore from backup all work. [3181, 3182]
+
+## Dynamic stutter fix (11 Dec 2026, branch claude/handoff-continuation-w7ukjv) - implemented, unverified on a phone
+Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic now has no more slow frames than Cypress (37 vs 49). Its remaining extra slow frames come while the screen is still and the page color fades; the emulator draws with software, a phone should not.
+- [ ] Dynamic, All Stories and the Daily: flick quickly down and back up. Is it as smooth as Cypress?
+- [ ] Stop on a story for a second or two. The page color should drift to the new tint smoothly, with no flicker; the top bar and the Today / This week bar change color along with the page, not ahead of it or behind.
+- [ ] Start scrolling while the color is still drifting. It should jump to its new color at once (a small step), with no stutter under your finger.
+- [ ] The bars' text and buttons stay crisp and on top during the color change; nothing shifts.
