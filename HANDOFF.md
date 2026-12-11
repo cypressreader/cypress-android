@@ -50,7 +50,9 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   BUILT: 1.487 (web 2026.12.11b) merged to main 569f9fc4 at 1:59 PM PT (David said 'build'); TESTING.md '1.487 (design review)'.
   1.487 APK BUILT GREEN 2:30 PM PT (run 48884619171, after re-running a Microsoft 403 gate). David asked: whole magazine to Kindle?
   Answer: not in one tap (Save each, then Saved > pick > Send to Kindle); offered a "Send this edition to Kindle" button on WE contents.
-  **NEXT 3 TASKS:** (1) If David says yes: build the edition-to-Kindle button (exKindle(WE.cur ready stories)). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
+  BUILT (branch, 85f92d57): WE contents "Send this edition to Kindle" (data-wekd: exKindle(WE.cur with acHas, "World Edition, US, No. 17")).
+  Tested: 4 ready stories -> 573 KB EPUB, subject "CyPress: World Edition, US, No. 17". Full grid running 2:45 PM PT.
+  **NEXT 3 TASKS:** (1) Grid result; then ask David: build 1.488 with it? (whats-new line + TESTING row on build). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
 
 - **11 Dec 2026, 10:50 AM Pacific - 1.486 phone build BLOCKED by one gate, fix on branch; DESIGN REVIEW artifact out for David.**
   Build 48848016285 (main c734c1e): every layout gate + speed green; `gate (guards)` failed on tests/we_open_fail.js 'connection back'
