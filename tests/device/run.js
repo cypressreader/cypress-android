@@ -198,7 +198,11 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       READ = () => page.evaluate(() => { cancelAnimationFrame(window.__frid); const d = (window.__fr || []).slice(1); return { frames: d.length, over34: d.filter(x => x > 34).length, over50: d.filter(x => x > 50).length, worst: Math.round(Math.max(0, ...d)) } });
     /* run 2 (11 Dec): Dynamic scrolled with 2.3x Cypress's hitches (156 vs 68), both rounds. Each suspect is now taken away by itself: the two fixed tint layers
        behind the page (nobg), the watcher that finds the story on screen (noio: an IntersectionObserver that reads styles), and every Dynamic extra (nodynx) */
-    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], nobg: ['dynamic', 'bg'], noio: ['dynamic', 'io'], nodynx: ['dynamic', 'x'] };
+    /* run 6 (after the bar fix): still 155 vs 71; noio 86, nobg 142. Desktop Chrome shows no difference, so the cost is something only the phone does: the watcher
+       asks imgInfo for every card it crosses, and imgInfo decodes the picture and runs Android's face detector. Run 7 takes those away one at a time:
+       noface (no FaceDetector), noii (imgInfo answers only from what is already measured), nofade (the tint changes snap, no 1.6 s fades) */
+    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], noio: ['dynamic', 'io'], noface: ['dynamic', 'face'], noii: ['dynamic', 'ii'], nofade: ['dynamic', 'fade'] };
+    await page.evaluate(() => { window.__ii = imgInfo; window.__fd = window.FaceDetector });
     const order = Object.keys(V).flatMap(v => [v + '1']).concat(Object.keys(V).map(v => v + '2'));
     for (const k of order) { const [t, cut] = V[k.slice(0, -1)];
       /* run 5 (after the fix) lost the page after the first round with no crash or page error: reconnect and go on, noting where */
@@ -207,7 +211,9 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       await page.evaluate(([t, cut]) => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.dynx = cut !== 'x'; S.theme = t; applyTheme(); S.sel = 'all'; render(); document.querySelector('main').scrollTop = 0; scrollTo(0, 0);
         let st = document.getElementById('cut-bg'); if (st) st.remove(); if (cut === 'bg') { st = document.createElement('style'); st.id = 'cut-bg'; st.textContent = '#dynbg{display:none!important}'; document.head.append(st) } }, [t, cut]); await sleep(5000);
       if (cut === 'io') await page.evaluate(() => { if (dynLive.io) { dynLive.io.disconnect(); dynLive.io = null } });
-      const r = { theme: await page.evaluate(() => document.documentElement.dataset.theme + (document.documentElement.classList.contains('dynx') ? '+dynx' : '')) };
+      await page.evaluate(cut => { window.FaceDetector = cut === 'face' ? undefined : window.__fd; imgInfo = cut === 'ii' ? async u => (IIS[u] && IIS[u].v >= 5 ? IIS[u] : null) : window.__ii;
+        let st = document.getElementById('cut-fade'); if (st) st.remove(); if (cut === 'fade') { st = document.createElement('style'); st.id = 'cut-fade'; st.textContent = '#dynbg i,.top,.dtabs,#tabs{transition:none!important}'; document.head.append(st) } }, cut);
+      const r = { theme: await page.evaluate(() => document.documentElement.dataset.theme + (document.documentElement.classList.contains('dynx') ? '+dynx' : '') + ' face:' + typeof window.__fd + ' measured:' + Object.keys(IIS).length) };
       await FR(); for (let i = 0; i < 5; i++) { await swipe(.5, .8, .5, .3, 180); await sleep(700) } r.scroll = await READ();
       if (k.endsWith('1')) await shot(s, k);
       /* run 2 failed here: scrollTo left the list scrolled (the list scrolls inside main) and Playwright could not tap a card off screen. Back to the top, then a real finger tap on the first card wholly on screen */
@@ -221,7 +227,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     }
     const sum = (v, f) => [out[v + '1'], out[v + '2']].filter(r => r && !r.error).reduce((a, r) => a + f(r), 0), by = f => Object.fromEntries(Object.keys(V).map(v => [v, sum(v, f)]));
     out.verdict = { scrollHitches: by(r => r.scroll.over50), scrollFrames: by(r => r.scroll.frames), openHitches: by(r => r.open.over50), turnHitches: by(r => r.turns.over50), openMs: by(r => r.openMs / 2) };
-    await page.evaluate(() => { document.getElementById('cut-bg')?.remove(); S.dynx = true; S.theme = 'dynamic'; applyTheme(); S.sel = 'all'; render() }); return out;
+    await page.evaluate(() => { document.getElementById('cut-bg')?.remove(); document.getElementById('cut-fade')?.remove(); imgInfo = window.__ii; window.FaceDetector = window.__fd; S.dynx = true; S.theme = 'dynamic'; applyTheme(); S.sel = 'all'; render() }); return out;
   });
 
   /* other screens on the same emulator: Fold cover (411x902), Fold open (884x1104), then the open Fold turned sideways */
