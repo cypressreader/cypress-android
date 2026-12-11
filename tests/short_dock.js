@@ -35,5 +35,13 @@ const {openApp}=require('../scripts/edition/app');
    else console.log('ok '+nm+': docked bar '+s.w+'px, pops up '+Math.round(f.w)+'x'+Math.round(f.h))}
   await p.evaluate(()=>{const x=document.querySelector('div.cyv .cyx');x&&x.click()});
   const l=await dock('.vdl .vdb');if(!l||!l.d||l.w!==s.w)bad(nm+': an ordinary video docks differently ('+JSON.stringify(l)+' vs '+JSON.stringify(s)+')');
+  /* David's All Stories recording, 11 Dec 2026: 'shouldn't it play if the picture is clicked anywhere?' and, once docked and popped up,
+     'no way to get it back to the original rectangle view even when scrolling back to where the rectangle was' */
+  {await p.evaluate(()=>{const x=document.querySelector('div.cyv .cyx');x&&x.click();S.sel='all';render0()});await p.waitForTimeout(900);
+   const r=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),c=[...document.querySelectorAll('#grid .card')].find(c=>c.querySelector(':scope>.mb[data-cyt]')&&c.querySelector(':scope>pf-i,:scope>img'));if(!c)return{err:'no video card with a picture'};
+    c.scrollIntoView({block:'center'});await W(300);c.querySelector(':scope>pf-i,:scope>img').click();await W(600);const v=()=>document.querySelector('div.cyv'),o={pic:!!(v()&&c.contains(v()))};
+    const m=document.querySelector('main');m.scrollTop+=2500;window.scrollBy(0,2500);await W(900);o.dock=!!(v()&&v().classList.contains('cyd'));if(o.dock){v().querySelector('.cyo').click();await W(300);o.pop=v().classList.contains('cye')}
+    c.scrollIntoView({block:'center'});await W(900);o.back=!!(v()&&c.contains(v())&&!v().classList.contains('cyd')&&!v().classList.contains('cye'));return o});
+   if(!r.pic||!r.dock||!r.pop||!r.back)bad(nm+': All Stories video card: picture tap plays / docks / pops up / returns to its card on scrolling back = '+JSON.stringify(r));else console.log('ok '+nm+': All Stories video: picture plays it, docks, pops up, comes back into its card')}
   await app.close?.()}
  console.log(fails?fails+' FAIL':'all pass');process.exit(fails?1:0)})();
