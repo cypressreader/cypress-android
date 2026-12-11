@@ -3,7 +3,7 @@ const {APP}=require('./env');const {mock,PW}=require('./mock');const {chromium}=
 let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else console.log('ok',n)};
 /* the trimmed menu (B32): 11 actions, plus Save as PDF and Send to Kindle (B66) = 13. Copy link, Translate, Full screen, Show my feeds and the second site-view item are gone on purpose */
 /* polish S-03: three labeled groups (This story / Open or send / site name), no More expander; the sheet scrolls on a short phone */
-const WANT={quick:['save','aa'],list:['share','pdf','kindle','hub','jump','upnext','tr','web','browser','unread','junk','rp']};
+const WANT={quick:['save'],/* design review 14: Listen and Text live in the reader bar */list:['share','pdf','kindle','hub','jump','upnext','tr','web','browser','unread','junk','rp']};
 const GONE=['copy','translate','fullscreen','fdn','webpref'];
 (async()=>{
  const b=await chromium.launch();
