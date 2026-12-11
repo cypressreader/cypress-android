@@ -213,7 +213,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     /* run 11 (3 rounds, very steady): per round cypress ~23, dynamic ~61, nofade ~27, nolayers ~32, noslide ~61. The page-tint layers' transition is what is
        left, though the tint should not even change between 0.7 s swipes. Run 12 counted 2 tint changes and 4 fades in every Dynamic scroll window (the hurry counter was wrong). Run 13: a fade is now finished at once when the finger moves; the app counts it (dynSet.hn). Run 12 counts what happens during each scroll: fades started on the tint layers,
        old-color layers on the bars, hurries, dynApply calls, and which animations are running when the scroll ends */
-    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], nofade: ['dynamic', 'fade'] };
+    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''] };
     await page.evaluate(() => { window.__ii = imgInfo; window.__fd = window.FaceDetector });
     const order = [1, 2, 3].flatMap(n => Object.keys(V).map(v => v + n));
     for (const k of order) { const [t, cut, gap = 700] = V[k.slice(0, -1)];
@@ -228,9 +228,15 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       const r = { theme: await page.evaluate(() => document.documentElement.dataset.theme + (document.documentElement.classList.contains('dynx') ? '+dynx' : '') + ' face:' + typeof window.__fd + ' measured:' + Object.keys(IIS).length) };
       await page.evaluate(() => { const c = window.__cnt = { run: 0, fo: 0, apply: 0, hurry: 0, layerAnims: '' }; const d = document.getElementById('dynbg'); if (d && !d.__w) { d.__w = 1; d.addEventListener('transitionrun', () => window.__cnt.run++, true) }
         if (!window.__wa) { window.__wa = 1; const a = dynApply; dynApply = function () { window.__cnt.apply++; return a.apply(this, arguments) }; new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.classList && n.classList.contains('dynfo')) window.__cnt.fo++ }).observe(document.body, { childList: true, subtree: true });
-        } window.__hn0 = dynSet.hn || 0 });
+          /* run 13: hn stayed 0 although 2 tint changes landed in every scroll window: a timeline of tint changes, fades and scroll events (on window, document, main) */
+          const T = () => Math.round(performance.now() - window.__t0); window.__tl = [];
+          const a2 = dynApply; dynApply = function (c) { window.__tl.push('A' + T() + (dynSet.sc ? '/sc-' + (Date.now() - dynSet.sc) : '')); return a2.apply(this, arguments) };
+          let lw = 0, ld = 0, lm = 0; addEventListener('scroll', e => { const t = T(); if (t - lw > 150) window.__tl.push('W' + t + (e.target === document ? 'd' : e.target.tagName ? e.target.tagName[0] : '?')); lw = t }, { capture: true, passive: true });
+          document.querySelector('main').addEventListener('scroll', () => { const t = T(); if (t - lm > 150) window.__tl.push('M' + t); lm = t }, { passive: true });
+          document.addEventListener('scroll', () => { const t = T(); if (t - ld > 150) window.__tl.push('D' + t); ld = t }, { passive: true });
+        } window.__hn0 = dynSet.hn || 0; window.__t0 = performance.now(); window.__tl = [] });
       await FR(); for (let i = 0; i < 5; i++) { await swipe(.5, .8, .5, .3, 180); await sleep(gap) } r.scroll = await READ();
-      r.during = await page.evaluate(() => Object.assign(window.__cnt, { hurry: (dynSet.hn || 0) - window.__hn0, layerAnims: [...document.querySelectorAll('#dynbg i,.dynfo,.top,#tabs')].flatMap(e => e.getAnimations().map(a => (e.id || e.className.split(' ')[0]) + ':' + (a.transitionProperty || a.animationName || 'waapi') + ':' + a.playState)).join(' ') })); r.tintChanges = await page.evaluate(() => dynSet.t || 0);
+      r.during = await page.evaluate(() => Object.assign(window.__cnt, { tl: window.__tl.join(' ').slice(0, 900), hurry: (dynSet.hn || 0) - window.__hn0, layerAnims: [...document.querySelectorAll('#dynbg i,.dynfo,.top,#tabs')].flatMap(e => e.getAnimations().map(a => (e.id || e.className.split(' ')[0]) + ':' + (a.transitionProperty || a.animationName || 'waapi') + ':' + a.playState)).join(' ') })); r.tintChanges = await page.evaluate(() => dynSet.t || 0);
       if (k.endsWith('1')) await shot(s, k);
       /* run 2 failed here: scrollTo left the list scrolled (the list scrolls inside main) and Playwright could not tap a card off screen. Back to the top, then a real finger tap on the first card wholly on screen */
       const at = await page.evaluate(() => { document.querySelector('main').scrollTop = 0; scrollTo(0, 0); /* run 3: the top story is the cover (a.cvlead), taller than a card: tap any story whose tap point is on screen, clear of the bars */ const c = [...document.querySelectorAll('#grid .card,#grid a.cvlead,#grid [data-href]')].find(c => { const b = c.getBoundingClientRect(); return b.top > 120 && b.top + 80 < innerHeight - 160 && b.height > 60 }); if (!c) return null; const b = c.getBoundingClientRect(); return [(b.left + b.width / 2) * devicePixelRatio, (b.top + Math.min(b.height / 2, 80)) * devicePixelRatio] });
