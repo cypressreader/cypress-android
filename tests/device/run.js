@@ -207,9 +207,12 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
        a fade still running when scrolling starts finishes in ~0.2 s), against Cypress and against no fades at all */
     /* run 9 (bar fade as a layer + hurried fades): dynamic 93, cypress 50. Run 10 adds: the tint waits for 0.9 s of stillness (was 0.2). The usual swipes pause
        0.7 s, under that wait, so the 'slow' rounds pause 1.5 s and the tint does change between their swipes */
-    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], cypressslow: ['halcyon', '', 1500], dynamicslow: ['dynamic', '', 1500] };
+    /* run 10: dynamic 119 / cypress 68 (fast), 127 / 52 (1.5 s pauses): the 0.9 s wait changed nothing measurable. Run 11, three rounds each, on the fixed app:
+       nofade (every transition on the tint layers and the bars off, and no old-color layers), nolayers (the page tint layers not drawn), noslide (the bars'
+       slide-away transitions off only) */
+    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], nofade: ['dynamic', 'fade'], nolayers: ['dynamic', 'bg'], noslide: ['dynamic', 'slide'] };
     await page.evaluate(() => { window.__ii = imgInfo; window.__fd = window.FaceDetector });
-    const order = Object.keys(V).flatMap(v => [v + '1']).concat(Object.keys(V).map(v => v + '2'));
+    const order = [1, 2, 3].flatMap(n => Object.keys(V).map(v => v + n));
     for (const k of order) { const [t, cut, gap = 700] = V[k.slice(0, -1)];
       /* run 5 (after the fix) lost the page after the first round with no crash or page error: reconnect and go on, noting where */
       if (!page || page.isClosed()) { note({ themeSpeedReconnect: k }); await restart() }
@@ -218,7 +221,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
         let st = document.getElementById('cut-bg'); if (st) st.remove(); if (cut === 'bg') { st = document.createElement('style'); st.id = 'cut-bg'; st.textContent = '#dynbg{display:none!important}'; document.head.append(st) } }, [t, cut]); await sleep(5000);
       if (cut === 'io') await page.evaluate(() => { if (dynLive.io) { dynLive.io.disconnect(); dynLive.io = null } });
       await page.evaluate(cut => { window.FaceDetector = cut === 'face' ? undefined : window.__fd; imgInfo = cut === 'ii' ? async u => (IIS[u] && IIS[u].v >= 5 ? IIS[u] : null) : window.__ii;
-        let st = document.getElementById('cut-fade'); if (st) st.remove(); const F = { fade: '#dynbg i,.top,.dtabs,#tabs', barfade: '.top,.dtabs,#tabs', layerfade: '#dynbg i' }[cut]; if (F) { st = document.createElement('style'); st.id = 'cut-fade'; st.textContent = F + '{transition:none!important}'; document.head.append(st) } }, cut);
+        let st = document.getElementById('cut-fade'); if (st) st.remove(); const F = { fade: '#dynbg i,.top,.dtabs,#tabs{transition:none!important}.dynfo{display:none!important}', slide: '.top,.dtabs,#tabs{transition:none!important}' }[cut]; if (F) { st = document.createElement('style'); st.id = 'cut-fade'; st.textContent = F; document.head.append(st) } }, cut);
       const r = { theme: await page.evaluate(() => document.documentElement.dataset.theme + (document.documentElement.classList.contains('dynx') ? '+dynx' : '') + ' face:' + typeof window.__fd + ' measured:' + Object.keys(IIS).length) };
       await FR(); for (let i = 0; i < 5; i++) { await swipe(.5, .8, .5, .3, 180); await sleep(gap) } r.scroll = await READ(); r.tintChanges = await page.evaluate(() => dynSet.t || 0);
       if (k.endsWith('1')) await shot(s, k);
@@ -231,7 +234,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       await back(); await sleep(1500); out[k] = r;
       } catch (e) { out[k] = { error: String(e.message || e).split('\n')[0].slice(0, 200) }; note({ themeSpeedFailed: k, error: out[k].error, closed: !page || page.isClosed() }) }
     }
-    const sum = (v, f) => [out[v + '1'], out[v + '2']].filter(r => r && !r.error).reduce((a, r) => a + f(r), 0), by = f => Object.fromEntries(Object.keys(V).map(v => [v, sum(v, f)]));
+    const sum = (v, f) => [out[v + '1'], out[v + '2'], out[v + '3']].filter(r => r && !r.error).reduce((a, r) => a + f(r), 0), by = f => Object.fromEntries(Object.keys(V).map(v => [v, sum(v, f)]));
     out.verdict = { scrollHitches: by(r => r.scroll.over50), scrollFrames: by(r => r.scroll.frames), openHitches: by(r => r.open.over50), turnHitches: by(r => r.turns.over50), openMs: by(r => r.openMs / 2) };
     await page.evaluate(() => { document.getElementById('cut-bg')?.remove(); document.getElementById('cut-fade')?.remove(); imgInfo = window.__ii; window.FaceDetector = window.__fd; S.dynx = true; S.theme = 'dynamic'; applyTheme(); S.sel = 'all'; render() }); return out;
   });
