@@ -6083,6 +6083,11 @@ html body .spsm h5{font-family:var(--serif)!important;letter-spacing:0!important
 /* design review 2 (11 Dec 2026, David accepted): in a story row the headline outranks the summary - semi-bold and a size up; the summary lighter and two lines at most */
 html body #grid#grid .card.nr-late h3,html body #grid#grid .card.nr-late h3 a{font-weight:600!important;font-size:clamp(17.5px,1vw + 10.5px,22px)!important;line-height:1.28!important}
 html body #grid#grid .card.nr-late .tx>p{color:color-mix(in srgb,var(--ink) 66%,transparent)!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* design review 3 (11 Dec 2026, David accepted): a site's name has ONE look everywhere - small spaced capitals in the app's sans - and the site's own color appears only as a small square (the In brief letter circles were the only place purple, red and teal showed up) */
+html body #grid#grid#grid#grid#grid .card .src .sn,html body #grid#grid#grid#grid#grid .fd-fb .fdn,html body #grid#grid#grid#grid#grid .fd-bl time i{font-family:var(--sans)!important;font-weight:600!important;font-size:11.5px!important;letter-spacing:.1em!important;text-transform:uppercase!important;font-variant:normal!important;font-style:normal!important}
+html body #grid .fd-bl time i,html body #grid .fd-fb .fdn{color:var(--snc,color-mix(in srgb,var(--ink) 74%,var(--bg)))!important}
+html[data-theme=halcyon]{--snc:#7d5f14}html[data-theme=halcyond]{--snc:#e2c27a}
+html body #grid .fd-dot{left:-32px;top:7px;width:10px;height:10px;border-radius:2px;font-size:0;color:transparent;box-shadow:0 0 0 3px var(--bg)}html body #grid .fd-dot img{display:none}
 /* type review 12, Dec 2026: spaced capitals only for a site or section NAME; the words around it ('Cover story', 'Developing', 'Read the story', the time) are set in ordinary small type, so the name stands out */
 html body .fd-fb small,html body .spe-k{text-transform:none!important;letter-spacing:0!important;font-weight:500!important}
 html body .fd-fb small .fdn,html body .spe-k .fdn{text-transform:uppercase;letter-spacing:.12em;font-weight:600}
