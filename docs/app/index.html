@@ -18338,7 +18338,7 @@ function weKdLbl(){const b=document.querySelector('[data-wekd]');if(!b)return;co
  if(l&&l.nodeType===3)l.nodeValue=w?'Waiting for the whole edition: '+(WE.cur.length-weKdLeft().length)+' of '+WE.cur.length+' ready':'Send this edition to Kindle';
  const m=b.querySelector('.we-lsm');if(m)m.textContent=w?'Sends by itself when every story is in. Tap to cancel':'One book of the whole edition';b.setAttribute('aria-pressed',String(!!w))}
 function weKdTick(){const w=WE.kdw;if(!w)return;const left=weKdLeft().length;if(left!==w.left){w.left=left;w.at=Date.now()}
- if(left&&WE.on===false&&dpOk(1)&&S.sel==='we'&&Date.now()-w.at>15000)wePreload();/* the pass ended with stories still missing: one more pass */
+ if(left&&WE.on===false&&dpOk(1)&&S.sel==='we'&&Date.now()-Math.max(w.at,w.rt||0)>15000){w.rt=Date.now();wePreload()}/* the pass ended with stories still missing: one more pass, at most every 15 s (w.rt; w.at stays the last progress, for 'stuck') */
  const stuck=left&&!WE.on&&Date.now()-w.at>120000;
  if(left&&!stuck){weKdLbl();return}
  clearInterval(w.iv);WE.kdw=null;weKdLbl();const l=WE.cur.filter(a=>acHas(a.link));
