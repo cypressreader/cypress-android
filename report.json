@@ -1,0 +1,871 @@
+{
+ "sha": "8dbe8019f92fc01320a54a0920bc557b1faf4fcd",
+ "branch": "claude/handoff-continuation-w7ukjv",
+ "app": "2026.12.10a",
+ "android": "16",
+ "sdk": "36",
+ "model": "sdk_gphone64_x86_64",
+ "steps": [
+  {
+   "name": "first-run",
+   "ok": true,
+   "shots": [
+    "01-first-run.jpg"
+   ],
+   "info": {
+    "w": 412,
+    "h": 842,
+    "dpr": 2.625,
+    "sideways": false,
+    "cards": 0,
+    "theme": "halcyon",
+    "reader": false,
+    "native": true
+   },
+   "ms": 27432,
+   "errors": [],
+   "stalls": [
+    229
+   ]
+  },
+  {
+   "name": "feed",
+   "ok": true,
+   "shots": [
+    "02-feed.jpg"
+   ],
+   "info": {
+    "w": 412,
+    "h": 842,
+    "dpr": 2.625,
+    "sideways": false,
+    "cards": 32,
+    "theme": "dynamic",
+    "reader": false,
+    "firstCardMs": 31480
+   },
+   "ms": 42964,
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Refused to load the script 'https://mps.nbcuni.com/fetch/ext/load-nbcnews-bento.js?nowrite=jq' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)"
+   ],
+   "stalls": [
+    208,
+    913,
+    212,
+    337,
+    298,
+    684,
+    461,
+    468,
+    479
+   ]
+  },
+  {
+   "name": "curl",
+   "ok": true,
+   "shots": [
+    "03-curl-before.jpg",
+    "04-curl-fwd-30.jpg",
+    "05-curl-fwd-55.jpg",
+    "06-curl-fwd-80.jpg",
+    "07-curl-fwd-landed.jpg",
+    "08-curl-back-30.jpg",
+    "09-curl-back-55.jpg",
+    "10-curl-back-80.jpg",
+    "11-curl-back-landed.jpg",
+    "12-curl-cover-before.jpg",
+    "13-curl-cover-30.jpg",
+    "14-curl-cover-55.jpg",
+    "15-curl-cover-80.jpg",
+    "16-curl-cover-landed.jpg",
+    "17-curl-cover-later.jpg",
+    "18-curl-cover2-30.jpg",
+    "19-curl-cover2-55.jpg",
+    "20-curl-cover2-80.jpg",
+    "21-curl-cover2-landed.jpg",
+    "22-curl-cover2-later.jpg",
+    "23-curl-cover3-30.jpg",
+    "24-curl-cover3-55.jpg",
+    "25-curl-cover3-80.jpg",
+    "26-curl-cover3-landed.jpg",
+    "27-curl-cover3-later.jpg",
+    "28-curl-cover4-30.jpg",
+    "29-curl-cover4-55.jpg",
+    "30-curl-cover4-80.jpg",
+    "31-curl-cover4-landed.jpg",
+    "32-curl-cover4-later.jpg",
+    "33-curl-cover5-30.jpg",
+    "34-curl-cover5-55.jpg",
+    "35-curl-cover5-80.jpg",
+    "36-curl-cover5-landed.jpg",
+    "37-curl-cover5-later.jpg",
+    "38-curl-coverapp1-landed.jpg",
+    "39-curl-coverapp2-landed.jpg",
+    "40-curl-coverapp3-landed.jpg",
+    "41-curl-coverapp4-landed.jpg",
+    "42-curl-coverapp5-landed.jpg",
+    "43-curl-after-finger.jpg"
+   ],
+   "info": {
+    "screen": {
+     "w": 412,
+     "h": 842,
+     "dpr": 2.625,
+     "two": false,
+     "pages": 23
+    },
+    "forward": {
+     "from": 4,
+     "begin": {
+      "how": "copy",
+      "ms": 103
+     },
+     "run": {
+      "frames": 12,
+      "worst": 67
+     },
+     "at": 5,
+     "scroll": [
+      2060,
+      412,
+      5
+     ]
+    },
+    "back": {
+     "from": 5,
+     "begin": {
+      "how": "copy",
+      "ms": 46
+     },
+     "target": {
+      "ms": 228,
+      "tries": 1
+     },
+     "run": {
+      "frames": 7,
+      "worst": 108
+     },
+     "at": 4,
+     "scroll": [
+      1648,
+      412,
+      4
+     ]
+    },
+    "cover": {
+     "from": 0,
+     "begin": {
+      "how": "copy",
+      "ms": 33
+     },
+     "run": {
+      "frames": 9,
+      "worst": 119
+     },
+     "at": 1,
+     "scroll": [
+      412,
+      412,
+      1
+     ],
+     "scrollLater": 412
+    },
+    "coverAgain": [
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 34
+      },
+      "run": {
+       "frames": 10,
+       "worst": 82
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 21
+      },
+      "run": {
+       "frames": 9,
+       "worst": 93
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 22
+      },
+      "run": {
+       "frames": 11,
+       "worst": 127
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 27
+      },
+      "run": {
+       "frames": 10,
+       "worst": 96
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     }
+    ],
+    "coverApp": [
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 29,
+       "wait": 0,
+       "frames": 10,
+       "worst": 127
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 28,
+       "wait": 0,
+       "frames": 9,
+       "worst": 136
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 23,
+       "wait": 0,
+       "frames": 9,
+       "worst": 124
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 24,
+       "wait": 0,
+       "frames": 10,
+       "worst": 137
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 30,
+       "wait": 0,
+       "frames": 10,
+       "worst": 126
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     }
+    ],
+    "appTurn": {
+     "pg": 2,
+     "last": {
+      "how": "copy",
+      "begin": 25,
+      "wait": 0,
+      "frames": 12,
+      "worst": 132
+     },
+     "why": null,
+     "left": 0
+    },
+    "appBack": {
+     "pg": 1,
+     "last": {
+      "how": "copy",
+      "begin": 29,
+      "target": 94,
+      "tries": 1,
+      "wait": 0,
+      "frames": 10,
+      "worst": 91
+     },
+     "why": null
+    },
+    "finger": {
+     "pg": 2,
+     "last": {
+      "how": "copy",
+      "begin": 25,
+      "wait": 414,
+      "frames": 10,
+      "worst": 61
+     },
+     "why": null
+    }
+   },
+   "ms": 136742,
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Refused to load the script 'https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.min.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ],
+   "stalls": [
+    567,
+    329,
+    715,
+    325,
+    766,
+    325,
+    219,
+    357
+   ]
+  },
+  {
+   "name": "theme-speed",
+   "ok": true,
+   "shots": [
+    "44-theme-speed-cypress1.jpg",
+    "45-theme-speed-dynamic1.jpg",
+    "46-theme-speed-nofade1.jpg"
+   ],
+   "info": {
+    "cypress1": {
+     "theme": "halcyon+dynx face:undefined measured:75",
+     "scroll": {
+      "frames": 892,
+      "over34": 48,
+      "over50": 33,
+      "worst": 1150
+     },
+     "split": {
+      "moving": 17,
+      "still": 16
+     },
+     "during": {
+      "run": 0,
+      "fo": 0,
+      "apply": 0,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W630M M630 W885M M885 W1217M M1217 W4844M M4844 W5397M M5397 W9099M M9101 W9424M M9424 W10410M M10410 W13379M M13379 W13946M M13946 W17644M M17645 W18888M M18889"
+     },
+     "tintChanges": 1796972193163,
+     "openMs": 970,
+     "open": {
+      "frames": 27,
+      "over34": 14,
+      "over50": 11,
+      "worst": 867
+     },
+     "turns": {
+      "frames": 506,
+      "over34": 21,
+      "over50": 18,
+      "worst": 1417
+     }
+    },
+    "dynamic1": {
+     "theme": "dynamic+dynx face:undefined measured:95",
+     "scroll": {
+      "frames": 892,
+      "over34": 99,
+      "over50": 64,
+      "worst": 567
+     },
+     "split": {
+      "moving": 14,
+      "still": 50
+     },
+     "during": {
+      "run": 4,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W910M M910 A1810/sc-900 W4726M M4726 W4878M M4878 W5274M M5274 W9023M M9023 W9254M M9254 W9509M M9509 W13341M M13341 W13918M M13918 A14818/sc-900 W17740M M17740 W18308M M18308"
+     },
+     "tintChanges": 1796972397335,
+     "openMs": 2428,
+     "open": {
+      "frames": 36,
+      "over34": 31,
+      "over50": 29,
+      "worst": 1200
+     },
+     "turns": {
+      "frames": 280,
+      "over34": 62,
+      "over50": 51,
+      "worst": 750
+     }
+    },
+    "nofade1": {
+     "theme": "dynamic+dynx face:undefined measured:95",
+     "scroll": {
+      "frames": 1051,
+      "over34": 35,
+      "over50": 24,
+      "worst": 550
+     },
+     "split": {
+      "moving": 12,
+      "still": 12
+     },
+     "during": {
+      "run": 0,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W1134M M1134 A2035/sc-901 W4837M M4837 W5155M M5155 W9073M M9073 W9491M M9492 W13369M M13369 W13836M M13836 A14736/sc-900 W17675M M17675 W18228M M18228"
+     },
+     "tintChanges": 1796972446690,
+     "openMs": 1893,
+     "open": {
+      "frames": 59,
+      "over34": 44,
+      "over50": 28,
+      "worst": 900
+     },
+     "turns": {
+      "frames": 428,
+      "over34": 22,
+      "over50": 18,
+      "worst": 1700
+     }
+    },
+    "cypress2": {
+     "theme": "halcyon+dynx face:undefined measured:95",
+     "scroll": {
+      "frames": 1052,
+      "over34": 41,
+      "over50": 27,
+      "worst": 567
+     },
+     "split": {
+      "moving": 17,
+      "still": 10
+     },
+     "during": {
+      "run": 0,
+      "fo": 0,
+      "apply": 0,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W667M M667 W990M M990 W4658M M4658 W5235M M5235 W9008M M9008 W9169M M9169 W9494M M9494 W13292M M13292 W13567M M13567 W13857M M13857 W17543M M17543 W17885M M17885"
+     },
+     "tintChanges": 1796972458261,
+     "openMs": 1094,
+     "open": {
+      "frames": 108,
+      "over34": 16,
+      "over50": 12,
+      "worst": 450
+     },
+     "turns": {
+      "frames": 504,
+      "over34": 18,
+      "over50": 15,
+      "worst": 1383
+     }
+    },
+    "dynamic2": {
+     "theme": "dynamic+dynx face:undefined measured:95",
+     "scroll": {
+      "frames": 858,
+      "over34": 100,
+      "over50": 72,
+      "worst": 533
+     },
+     "split": {
+      "moving": 12,
+      "still": 60
+     },
+     "during": {
+      "run": 4,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W1047M M1047 W4661M M4661 W5169M M5169 A6069/sc-900 W8936M M8936 W9453M M9453 W13212M M13212 W13740M M13740 A14641/sc-901 W17511M M17511 W18044M M18044"
+     },
+     "tintChanges": 1796972539055,
+     "openMs": 1593,
+     "open": {
+      "frames": 55,
+      "over34": 43,
+      "over50": 18,
+      "worst": 667
+     },
+     "turns": {
+      "frames": 432,
+      "over34": 24,
+      "over50": 17,
+      "worst": 1300
+     }
+    },
+    "nofade2": {
+     "theme": "dynamic+dynx face:undefined measured:95",
+     "scroll": {
+      "frames": 1073,
+      "over34": 37,
+      "over50": 27,
+      "worst": 550
+     },
+     "split": {
+      "moving": 18,
+      "still": 9
+     },
+     "during": {
+      "run": 0,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W1006M M1007 A1900/sc-901 W4724M M4725 W4984M M4984 W5327M M5327 W9070M M9070 W9236M M9236 W9518M M9518 W13405M M13405 W13840M M13840 A14741/sc-900 W17689M M17689 W18237M M18237"
+     },
+     "tintChanges": 1796972584077,
+     "openMs": 1619,
+     "open": {
+      "frames": 57,
+      "over34": 39,
+      "over50": 23,
+      "worst": 700
+     },
+     "turns": {
+      "frames": 436,
+      "over34": 20,
+      "over50": 16,
+      "worst": 1300
+     }
+    },
+    "cypress3": {
+     "theme": "halcyon+dynx face:undefined measured:95",
+     "scroll": {
+      "frames": 1029,
+      "over34": 36,
+      "over50": 24,
+      "worst": 800
+     },
+     "split": {
+      "moving": 15,
+      "still": 9
+     },
+     "during": {
+      "run": 0,
+      "fo": 0,
+      "apply": 0,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W1388M M1388 W4641M M4641 W5014M M5014 W8900M M8900 W9401M M9401 W13192M M13192 W13712M M13712 W17383M M17383"
+     },
+     "tintChanges": 1796972594084,
+     "openMs": 1104,
+     "open": {
+      "frames": 116,
+      "over34": 15,
+      "over50": 13,
+      "worst": 467
+     },
+     "turns": {
+      "frames": 502,
+      "over34": 22,
+      "over50": 16,
+      "worst": 1350
+     }
+    },
+    "dynamic3": {
+     "theme": "dynamic+dynx face:undefined measured:95",
+     "scroll": {
+      "frames": 863,
+      "over34": 99,
+      "over50": 67,
+      "worst": 533
+     },
+     "split": {
+      "moving": 11,
+      "still": 56
+     },
+     "during": {
+      "run": 4,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W1066M M1066 W4695M M4695 W5212M M5212 A6112/sc-900 W8943M M8943 W9446M M9446 W13159M M13159 W13529M M13529 A14429/sc-900 W17411M M17411 W17970M M17970"
+     },
+     "tintChanges": 1796972674074,
+     "openMs": 1426,
+     "open": {
+      "frames": 57,
+      "over34": 42,
+      "over50": 22,
+      "worst": 633
+     },
+     "turns": {
+      "frames": 426,
+      "over34": 24,
+      "over50": 14,
+      "worst": 1333
+     }
+    },
+    "nofade3": {
+     "theme": "dynamic+dynx face:undefined measured:95",
+     "scroll": {
+      "frames": 1061,
+      "over34": 33,
+      "over50": 25,
+      "worst": 550
+     },
+     "split": {
+      "moving": 14,
+      "still": 11
+     },
+     "during": {
+      "run": 0,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W954M M954 W4665M M4665 W4865M M4865 W5130M M5130 A6029/sc-900 W8862M M8862 W9044M M9044 W9475M M9475 W13166M M13166 W13749M M13749 A14649/sc-900 W17414M M17415 W17967M M17967"
+     },
+     "tintChanges": 1796972718860,
+     "openMs": 1163,
+     "open": {
+      "frames": 49,
+      "over34": 39,
+      "over50": 21,
+      "worst": 450
+     },
+     "turns": {
+      "frames": 428,
+      "over34": 24,
+      "over50": 19,
+      "worst": 1367
+     }
+    },
+    "verdict": {
+     "movingHitches": {
+      "cypress": 49,
+      "dynamic": 37,
+      "nofade": 44
+     },
+     "stillHitches": {
+      "cypress": 35,
+      "dynamic": 166,
+      "nofade": 32
+     },
+     "scrollHitches": {
+      "cypress": 84,
+      "dynamic": 203,
+      "nofade": 76
+     },
+     "scrollFrames": {
+      "cypress": 2973,
+      "dynamic": 2613,
+      "nofade": 3185
+     },
+     "openHitches": {
+      "cypress": 36,
+      "dynamic": 69,
+      "nofade": 72
+     },
+     "turnHitches": {
+      "cypress": 49,
+      "dynamic": 82,
+      "nofade": 53
+     },
+     "openMs": {
+      "cypress": 1584,
+      "dynamic": 2723.5,
+      "nofade": 2337.5
+     }
+    }
+   },
+   "ms": 413495,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Refused to load the script 'https://emp.bbci.co.uk/emp/bump-4/bump-4.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://static.files.bbci.co.uk/iplayer-web/react/19.0.0/react.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)"
+   ],
+   "stalls": [
+    380,
+    531,
+    349,
+    222,
+    208,
+    279,
+    203
+   ]
+  }
+ ],
+ "webview": "Chrome/133.0.6943.137",
+ "crashes": []
+}

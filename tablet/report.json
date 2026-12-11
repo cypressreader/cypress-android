@@ -1,0 +1,757 @@
+{
+ "sha": "8dbe8019f92fc01320a54a0920bc557b1faf4fcd",
+ "branch": "claude/handoff-continuation-w7ukjv",
+ "app": "2026.12.10a",
+ "android": "16",
+ "sdk": "36",
+ "model": "sdk_gphone64_x86_64",
+ "steps": [
+  {
+   "name": "first-run",
+   "ok": true,
+   "shots": [
+    "01-first-run.jpg"
+   ],
+   "info": {
+    "w": 1280,
+    "h": 744,
+    "dpr": 2,
+    "sideways": false,
+    "cards": 0,
+    "theme": "halcyon",
+    "reader": false,
+    "native": true
+   },
+   "ms": 25803,
+   "errors": [],
+   "stalls": []
+  },
+  {
+   "name": "feed",
+   "ok": true,
+   "shots": [
+    "02-feed.jpg"
+   ],
+   "info": {
+    "w": 1280,
+    "h": 744,
+    "dpr": 2,
+    "sideways": false,
+    "cards": 31,
+    "theme": "halcyon",
+    "reader": false,
+    "firstCardMs": 17877
+   },
+   "ms": 31150,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Refused to load the script 'https://mps.nbcuni.com/fetch/ext/load-nbcnews-bento.js?nowrite=jq' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "stalls": [
+    1164,
+    717,
+    290,
+    326,
+    1696,
+    236,
+    432,
+    814,
+    305,
+    317,
+    997,
+    312,
+    247,
+    247,
+    450,
+    634,
+    235,
+    231,
+    205,
+    406,
+    214,
+    354,
+    225
+   ]
+  },
+  {
+   "name": "curl",
+   "ok": true,
+   "shots": [
+    "03-curl-before.jpg",
+    "04-curl-fwd-30.jpg",
+    "05-curl-fwd-55.jpg",
+    "06-curl-fwd-80.jpg",
+    "07-curl-fwd-landed.jpg",
+    "08-curl-back-30.jpg",
+    "09-curl-back-55.jpg",
+    "10-curl-back-80.jpg",
+    "11-curl-back-landed.jpg",
+    "12-curl-cover-before.jpg",
+    "13-curl-cover-30.jpg",
+    "14-curl-cover-55.jpg",
+    "15-curl-cover-80.jpg",
+    "16-curl-cover-landed.jpg",
+    "17-curl-cover-later.jpg",
+    "18-curl-cover2-30.jpg",
+    "19-curl-cover2-55.jpg",
+    "20-curl-cover2-80.jpg",
+    "21-curl-cover2-landed.jpg",
+    "22-curl-cover2-later.jpg",
+    "23-curl-cover3-30.jpg",
+    "24-curl-cover3-55.jpg",
+    "25-curl-cover3-80.jpg",
+    "26-curl-cover3-landed.jpg",
+    "27-curl-cover3-later.jpg",
+    "28-curl-cover4-30.jpg",
+    "29-curl-cover4-55.jpg",
+    "30-curl-cover4-80.jpg",
+    "31-curl-cover4-landed.jpg",
+    "32-curl-cover4-later.jpg",
+    "33-curl-cover5-30.jpg",
+    "34-curl-cover5-55.jpg",
+    "35-curl-cover5-80.jpg",
+    "36-curl-cover5-landed.jpg",
+    "37-curl-cover5-later.jpg",
+    "38-curl-coverapp1-landed.jpg",
+    "39-curl-coverapp2-landed.jpg",
+    "40-curl-coverapp3-landed.jpg",
+    "41-curl-coverapp4-landed.jpg",
+    "42-curl-coverapp5-landed.jpg",
+    "43-curl-after-finger.jpg"
+   ],
+   "info": {
+    "screen": {
+     "w": 1280,
+     "h": 744,
+     "dpr": 2,
+     "two": true,
+     "pages": 30
+    },
+    "forward": {
+     "from": 4,
+     "begin": {
+      "how": "copy",
+      "ms": 110
+     },
+     "target": {
+      "ms": 295,
+      "tries": 1
+     },
+     "run": {
+      "frames": 5,
+      "worst": 203
+     },
+     "at": 6,
+     "scroll": [
+      3840,
+      1280,
+      6
+     ]
+    },
+    "back": {
+     "from": 6,
+     "begin": {
+      "how": "copy",
+      "ms": 48
+     },
+     "target": {
+      "ms": 160,
+      "tries": 1
+     },
+     "run": {
+      "frames": 5,
+      "worst": 197
+     },
+     "at": 4,
+     "scroll": [
+      2560,
+      1280,
+      4
+     ]
+    },
+    "cover": {
+     "from": 0,
+     "begin": {
+      "how": "copy",
+      "ms": 46
+     },
+     "target": {
+      "ms": 2763,
+      "tries": 9
+     },
+     "run": {
+      "frames": 5,
+      "worst": 236
+     },
+     "at": 0,
+     "scroll": [
+      0,
+      1280,
+      0
+     ],
+     "scrollLater": 0
+    },
+    "coverAgain": [
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 33
+      },
+      "target": {
+       "ms": 120,
+       "tries": 1
+      },
+      "run": {
+       "frames": 5,
+       "worst": 178
+      },
+      "at": 2,
+      "scroll": [
+       1280,
+       1280,
+       2
+      ],
+      "scrollLater": 1280
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 33
+      },
+      "target": {
+       "ms": 144,
+       "tries": 1
+      },
+      "run": {
+       "frames": 5,
+       "worst": 226
+      },
+      "at": 2,
+      "scroll": [
+       1280,
+       1280,
+       2
+      ],
+      "scrollLater": 1280
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 34
+      },
+      "target": {
+       "ms": 114,
+       "tries": 1
+      },
+      "run": {
+       "frames": 5,
+       "worst": 177
+      },
+      "at": 2,
+      "scroll": [
+       1280,
+       1280,
+       2
+      ],
+      "scrollLater": 1280
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 36
+      },
+      "target": {
+       "ms": 178,
+       "tries": 1
+      },
+      "run": {
+       "frames": 6,
+       "worst": 236
+      },
+      "at": 2,
+      "scroll": [
+       1280,
+       1280,
+       2
+      ],
+      "scrollLater": 1280
+     }
+    ],
+    "coverApp": [
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 37,
+       "target": 201,
+       "tries": 1,
+       "wait": 0,
+       "frames": 5,
+       "worst": 168
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     },
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 38,
+       "target": 87,
+       "tries": 1,
+       "wait": 0,
+       "frames": 5,
+       "worst": 183
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     },
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 40,
+       "target": 75,
+       "tries": 1,
+       "wait": 0,
+       "frames": 5,
+       "worst": 160
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     },
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 47,
+       "target": 120,
+       "tries": 1,
+       "wait": 0,
+       "frames": 5,
+       "worst": 221
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     },
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 39,
+       "target": 148,
+       "tries": 1,
+       "wait": 0,
+       "frames": 5,
+       "worst": 167
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     }
+    ],
+    "appTurn": {
+     "pg": 4,
+     "last": {
+      "how": "copy",
+      "begin": 43,
+      "target": 239,
+      "tries": 1,
+      "wait": 0,
+      "frames": 5,
+      "worst": 169
+     },
+     "why": null,
+     "left": 0
+    },
+    "appBack": {
+     "pg": 2,
+     "last": {
+      "how": "copy",
+      "begin": 43,
+      "target": 165,
+      "tries": 1,
+      "wait": 0,
+      "frames": 5,
+      "worst": 164
+     },
+     "why": null
+    },
+    "finger": {
+     "pg": 4,
+     "last": {
+      "how": "copy",
+      "begin": 43,
+      "target": 145,
+      "tries": 1,
+      "wait": 495,
+      "frames": 3,
+      "worst": 133
+     },
+     "why": null
+    }
+   },
+   "ms": 168800,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Refused to load the script 'https://cdn.jsdelivr.net/npm/jquery@3.6.1/dist/jquery.min.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+   ],
+   "stalls": [
+    1746,
+    1690,
+    930,
+    721,
+    208,
+    336,
+    204,
+    213,
+    240,
+    220,
+    248,
+    1682,
+    394
+   ]
+  },
+  {
+   "name": "world",
+   "ok": false,
+   "shots": [
+    "44-world-cover.jpg",
+    "45-world-ready.jpg",
+    "46-world-contents.jpg",
+    "47-world-section.jpg",
+    "48-world-story.jpg",
+    "49-world-turn1.jpg",
+    "50-world-turn2.jpg",
+    "51-world-rapid.jpg",
+    "52-world-back.jpg",
+    "53-world-FAILED.jpg"
+   ],
+   "error": "the story opened with no body on the device. Tries: [{\"t\":\"Navi Pillay defends Gaza genocide report\",\"go\":1,\"ms\":792,\"w\":\"stored\"},{\"t\":\"DeepSeek weighs $250 billion IPO valuati\",\"go\":1,\"ms\":1064,\"w\":\"stored\"},{\"t\":\"Putin declines to give timeline to end U\",\"go\":1,\"ms\":1326,\"w\":\"stored\"},{\"t\":\"Coinbase Sets Jan. 19 Bitcoin Custody De\",\"go\":1,\"ms\":1745,\"w\":\"stored\"},{\"t\":\"The Asteroids That Brought",
+   "ms": 46522,
+   "errors": [],
+   "stalls": [
+    413
+   ]
+  },
+  {
+   "name": "we-widths",
+   "ok": true,
+   "shots": [
+    "54-we-widths-w1280.jpg",
+    "55-we-widths-w1365.jpg",
+    "56-we-widths-w1919.jpg",
+    "57-we-widths-w1921.jpg"
+   ],
+   "info": {
+    "1280-Tech": {
+     "before": 12,
+     "after": 12,
+     "off": 0,
+     "pw": 640,
+     "left": "Tech",
+     "right": "Tech, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1280-World": {
+     "before": 6,
+     "after": 6,
+     "off": 0,
+     "pw": 640,
+     "left": "World",
+     "right": "World, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1280-Sport": "no section page",
+    "1365-Tech": {
+     "before": 12,
+     "after": 12,
+     "off": 0,
+     "pw": 682.5,
+     "left": "Tech",
+     "right": "Tech, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1365-World": {
+     "before": 6,
+     "after": 6,
+     "off": 0,
+     "pw": 682.5,
+     "left": "World",
+     "right": "World, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1365-Sport": "no section page",
+    "1919-Tech": {
+     "before": 12,
+     "after": 12,
+     "off": 0,
+     "pw": 959.5,
+     "left": "Tech",
+     "right": "Tech, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1919-World": {
+     "before": 6,
+     "after": 6,
+     "off": 0,
+     "pw": 959.5,
+     "left": "World",
+     "right": "World, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1919-Sport": "no section page",
+    "1921-Tech": {
+     "before": 12,
+     "after": 12,
+     "off": 0,
+     "pw": 960.5,
+     "left": "Tech",
+     "right": "Tech, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1921-World": {
+     "before": 6,
+     "after": 6,
+     "off": 0,
+     "pw": 960.5,
+     "left": "World",
+     "right": "World, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1921-Sport": "no section page"
+   },
+   "ms": 108263,
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "stalls": [
+    293,
+    665,
+    2766,
+    848,
+    342,
+    263,
+    1878,
+    274,
+    230,
+    319,
+    223,
+    231,
+    327,
+    899,
+    762,
+    731,
+    293,
+    528,
+    249,
+    232,
+    223,
+    287,
+    719,
+    235,
+    257,
+    654,
+    246,
+    227,
+    542,
+    532,
+    712,
+    559,
+    386,
+    208
+   ]
+  }
+ ],
+ "webview": "Chrome/133.0.6943.137",
+ "crashes": []
+}
