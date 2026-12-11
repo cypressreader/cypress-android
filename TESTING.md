@@ -3321,3 +3321,8 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Start scrolling while the color is still drifting. It should jump to its new color at once (a small step), with no stutter under your finger.
 - [ ] The bars' text and buttons stay crisp and on top during the color change; nothing shifts.
 - [x] CONFIRMED on David's phone, 1.485 (11 Dec 2026): "Dynamic is working great". Scrolling smooth; the color drift at rest is fine on a real phone (the emulator's slow still-screen frames were its software drawing).
+
+## 1.486 (type review, 11 Dec 2026) - check on the phone
+- Daily: summaries in plain text under headlines; no dot alone at a line's start or end; "26 min ago"; nothing reads too small.
+- Black & White story text: steady size (about 16px), comfortable lines.
+- World Edition: story bar "< Edition | Aa | Listen | Share | Explain" fits one line; Contents ends on a whole row with "More stories"; Fold spreads: "Turn for more" right page only, last spread level; cover photo credit top-right of the picture; captions one short line.
