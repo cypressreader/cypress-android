@@ -63,7 +63,12 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   clamp(17.5..22); >=700px 20-24px + 16px summaries. Could NOT find the bold SANS headline in his photo 1 (his card 1) - ask if it matters.
   David video: card video now plays on picture tap; docked card video returns into its card on scroll back (short_dock.js guard, fails on old).
   1.488 whats-new + TESTING rows added for both. Remaining before merge: tests in /tmp/tests.out, grid, fresh second look.
-  **NEXT 3 TASKS:** (1) Grid result; then ask David: build 1.488 with it? (whats-new line + TESTING row on build). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
+  David: photo 1 was All Stories, Cypress: his headline font is Sans (Modern preset) - only nr-late used var(--serif). b27ef0ce: .mid too,
+  sizes x var(--csz) (deep3 large>medium). Grid 11/11 clean, deep/deep2/deep3/st3/flagship/cover_rules/masthead_gap/today_since 0 FAIL.
+  Second look: weKdTick could restart wePreload every 3 s -> w.rt throttle 15 s (f69d881d). 1.488 MERGED to main 3:31 PM PT (f69d881d).
+  **NEXT 3 TASKS:** (1) Watch 1.488 APK build (Microsoft 403 -> rerun-failed-jobs). (2) David's phone checks 1.487/1.488 (TESTING.md).
+  (3) Green check low contrast on dark-green cards (self-check 11 Dec); Issue No. 18 captions.
+  OLD: **NEXT 3 TASKS:** (1) Grid result; then ask David: build 1.488 with it? (whats-new line + TESTING row on build). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
 
 - **11 Dec 2026, 10:50 AM Pacific - 1.486 phone build BLOCKED by one gate, fix on branch; DESIGN REVIEW artifact out for David.**
   Build 48848016285 (main c734c1e): every layout gate + speed green; `gate (guards)` failed on tests/we_open_fail.js 'connection back'
