@@ -3313,3 +3313,10 @@ The short list to run on a phone today. It was drawn from the unticked items abo
 - [ ] Open Settings and each of its pages. Settings sit in soft cards, a switch that is off shows an outlined track, and "More options" opens as its own page. Back returns you to the same scroll place. [3172, 3173, 3175]
 - [ ] With Android font size at 130%, Settings' rows of pills wrap instead of running off the card. [3178]
 - [ ] In the welcome steps (Settings, About CyPress, Redo setup), Get started, Skip and start with popular sites, and Restore from backup all work. [3181, 3182]
+
+## Dynamic stutter fix (11 Dec 2026, branch claude/handoff-continuation-w7ukjv) - implemented, unverified on a phone
+Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic now has no more slow frames than Cypress (37 vs 49). Its remaining extra slow frames come while the screen is still and the page color fades; the emulator draws with software, a phone should not.
+- [ ] Dynamic, All Stories and the Daily: flick quickly down and back up. Is it as smooth as Cypress?
+- [ ] Stop on a story for a second or two. The page color should drift to the new tint smoothly, with no flicker; the top bar and the Today / This week bar change color along with the page, not ahead of it or behind.
+- [ ] Start scrolling while the color is still drifting. It should jump to its new color at once (a small step), with no stutter under your finger.
+- [ ] The bars' text and buttons stay crisp and on top during the color change; nothing shifts.
