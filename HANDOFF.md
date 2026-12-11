@@ -43,9 +43,14 @@ Last updated: 2026-12-11 1:20 AM PT (see top of Active state). Do NOT push HANDO
   - should open the same sheet as a normal story; r14 story '...' menu: drop Listen/Text (already in bar), one column, round tags;
   r16 WE story summary = first paragraph word for word -> hide summary; r15 WE contents '33 stories' top vs '43 stories' foot;
   r17 WE drop cap brown display face vs green Literata elsewhere. r6 table also: Save vs 'Keep this story'; Contents/Close/Edition.
+  DAVID'S ANSWERS (read 11:10 AM PT): ACCEPT r2 r3 r4 r6 r7 r8 r9 r11 r12 r13 r14 r15 r16 r17. WITH CHANGES: r1 - keep a mark
+  (only DOWNLOADED stories get .rdy via markReady/acGet; the test sites had all downloaded) but as a small plain green check, no
+  filled circle (mock shown: scratch r1b css); r5 - on Fold/tablet there is NO bottom bar, so keep Daily/World Edition/All Stories
+  rows in the menu there; drop them only where the bottom bar shows; My Sites open by default everywhere; r10 - the extra-sets
+  link short: 'More sets ›', not a sentence. Pushed test fix to main 0ad5550 at 11:08 AM PT (1.486 rebuild).
   Capture harness (scratch, not committed): selfcheck run.js copy with CSS=/JS= injection per shot.
-  **NEXT 3 TASKS:** (1) If David says go: push dc56d5a to main so 1.486 builds; watch the gates. (2) When he says 'review done',
-  read the `decisions` collection and implement the accepted ones (with his notes) on this branch; layout changes go through the grid.
+  **NEXT 3 TASKS:** (1) Watch the 1.486 rebuild from 0ad5550. (2) Implement the review (answers above) on this branch,
+  one commit per item; layout changes go through the grid.
   (3) Tomorrow's issue No. 18: check captions (draw.js CAP) and sentence case (compose.js sentenceCase).
 
 - **11 Dec 2026, 10:30 AM Pacific - 1.486 (web 2026.12.11a) MERGED to main c734c1e: the whole 22-point type review (entry below).**
