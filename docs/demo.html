@@ -14076,11 +14076,12 @@ function dynApply(c,trim){
   if(trim||first)dynTrim(T)}
  dynSet.t=Date.now();dynSet.c=c;d.dataset.on=next===a?'a':'b';
  if(first){next.style.setProperty('transition','none','important')}
- next.classList.add('on');prev.classList.remove('on');d.classList.add('has');
+ next.classList.add('on');prev.classList.remove('on');d.classList.add('has');if(!first)dynSet.fe=Date.now()+1800;
  if(first){void next.offsetWidth;next.style.transition=''}
 }
 /* a color change re-styles the page, so it waits until the finger is off and the scroll has stopped (it stuttered mid-scroll) */
-addEventListener('scroll',()=>{dynSet.sc=Date.now()},{capture:true,passive:true});
+/* 11 Dec 2026: a fade still running when the finger moves again is finished quickly (about 0.2 s): two half-see-through full-screen layers, redrawn under a moving page every frame, were half of Dynamic's scrolling hitches on the Android emulator (Dynamic 139, Cypress 54, no fades 50) */
+addEventListener('scroll',()=>{dynSet.sc=Date.now();if(dynSet.fe>dynSet.sc){dynSet.fe=0;for(const e of document.querySelectorAll('#dynbg i,.dynfo'))for(const a of e.getAnimations())a.playbackRate=8}},{capture:true,passive:true});
 function dynTrim(T){const root=document.documentElement;if(T){root.style.setProperty('--logo',T.a);root.style.setProperty('--a1',T.a);dynAccentOff.on=true}else dynAccentOff()}
 /* 11 Dec 2026: the bar color was a <style> whose text was rewritten on every tint change, and a changed style sheet makes the browser re-check every element on the page (thousands of cards): on the Android emulator Dynamic scrolled with twice Cypress's hitches (99 vs 48), and stopping the tint changes brought it back to 58. Now the color is written on the three bars themselves, so only they are restyled; dynLive puts it on bars drawn later */
 function dynBars(v,snap){dynBars.v=v;for(const e of document.querySelectorAll('.top,.dtabs,#tabs')){if(e.style.getPropertyValue('--dynb')===v)continue;

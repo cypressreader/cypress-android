@@ -203,7 +203,9 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
        noface (no FaceDetector), noii (imgInfo answers only from what is already measured), nofade (the tint changes snap, no 1.6 s fades) */
     /* run 7: nofade 60 = cypress 61 (dynamic 163); noface and noii changed nothing (the emulator has no FaceDetector). Run 8 splits the fades: the page's two
        tint layers (an opacity cross-fade) against the three bars (background-color and shadow fades, repainted every frame) */
-    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], nofade: ['dynamic', 'fade'], nobarfade: ['dynamic', 'barfade'], nolayerfade: ['dynamic', 'layerfade'] };
+    /* run 8: dynamic 139, nobarfade 116, nolayerfade 99, nofade 50, cypress 54: both fades cost. Run 9 is the app with the fix (bar fades are an opacity layer;
+       a fade still running when scrolling starts finishes in ~0.2 s), against Cypress and against no fades at all */
+    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], nofade: ['dynamic', 'fade'] };
     await page.evaluate(() => { window.__ii = imgInfo; window.__fd = window.FaceDetector });
     const order = Object.keys(V).flatMap(v => [v + '1']).concat(Object.keys(V).map(v => v + '2'));
     for (const k of order) { const [t, cut] = V[k.slice(0, -1)];
