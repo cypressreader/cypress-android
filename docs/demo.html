@@ -21729,17 +21729,26 @@ async function exCover(stories,label,gray){
  const ink=gray?'#000':'#f3ead6',sub=gray?'#222':'#cfe3d6',gold=gray?'#000':'#d1ad55';
  if(gray){x.fillStyle='#fff';x.fillRect(0,0,W,H)}else{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#12432f');g.addColorStop(.6,'#0a2018');g.addColorStop(1,'#050f0b');x.fillStyle=g;x.fillRect(0,0,W,H)}
  const lead=stories.find(s=>s.imgUrl),bm=lead?await edBitmap(lead.imgUrl):null;let ph=0;
- if(bm){ph=760;const top=430,sc=Math.max(W/bm.width,ph/bm.height),dw=bm.width*sc,dh=bm.height*sc;x.save();x.beginPath();x.rect(60,top,W-120,ph);x.clip();if(gray&&'filter' in x)x.filter='grayscale(1) contrast(1.2)';x.drawImage(bm,(W-dw)/2,top+(ph-dh)/2,dw,dh);x.restore();x.filter='none';try{bm.close&&bm.close()}catch(e){}}
+ if(bm){ph=760;const top=gray?450:430,sc=Math.max(W/bm.width,ph/bm.height),dw=bm.width*sc,dh=bm.height*sc;x.save();x.beginPath();x.rect(60,top,W-120,ph);x.clip();if(gray&&'filter' in x)x.filter='grayscale(1) contrast(1.3) brightness(1.08)';x.drawImage(bm,(W-dw)/2,top+(ph-dh)/2,dw,dh);x.restore();x.filter='none';if(gray){x.strokeStyle='#000';x.lineWidth=3;x.strokeRect(60,top,W-120,ph)}try{bm.close&&bm.close()}catch(e){}}
  x.strokeStyle=gray?'#000':gold;x.lineWidth=gray?10:5;x.strokeRect(36,36,W-72,H-72);
  /* M1/M3: the vector cypress mark above the masthead: brass on the green cover, black on the black and white one (the light layer at 55%) */
  try{const mh=92,ms=mh/1920,P=exMarkPaths();x.save();x.translate(W/2-1344*ms/2,62);x.scale(ms,ms);x.fillStyle=gray?'#000':gold;x.globalAlpha=.55;x.fill(P[0],'evenodd');x.globalAlpha=1;x.fill(P[1],'evenodd');x.restore()}catch(e){}
- x.fillStyle=ink;x.font=`400 104px ${DF}`;x.textAlign='left';{const m='CYPRESS',LS=24,ws=[...m].map(ch=>x.measureText(ch).width),tw=ws.reduce((a,b)=>a+b,0)+LS*(m.length-1);let ex=W/2-tw/2;[...m].forEach((ch,i)=>{x.fillText(ch,ex,262);ex+=ws[i]+LS})}
- x.fillStyle=gold;x.font=`700 34px ${SF}`;{const ed=label.toUpperCase().slice(0,44),LS=8,ws=[...ed].map(ch=>x.measureText(ch).width),tw=ws.reduce((a,b)=>a+b,0)+LS*(ed.length-1);let ex=W/2-tw/2;[...ed].forEach((ch,i)=>{x.fillText(ch,ex,320);ex+=ws[i]+LS})}
- x.textAlign='center';x.fillStyle=sub;x.font=`italic 400 44px ${DF}`;x.fillText(new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),W/2,375);
+ /* David, 11 Dec 2026: 'make sure the cover will look good on a black and white Kindle screen'. A Kindle shows the cover in 16 grays and, in
+    the library, about 150 px wide: the masthead is larger, and on the black and white cover its hairline strokes are thickened so it does
+    not fade to gray; the photo gets more contrast and a little light (e-ink darkens the middle grays), and the headlines fill the page */
+ x.fillStyle=ink;x.font=`400 ${gray?132:104}px ${DF}`;x.textAlign='left';if(gray){x.strokeStyle=ink;x.lineWidth=2.5;x.lineJoin='round'}{const m='CYPRESS',LS=24,ws=[...m].map(ch=>x.measureText(ch).width),tw=ws.reduce((a,b)=>a+b,0)+LS*(m.length-1);let ex=W/2-tw/2;[...m].forEach((ch,i)=>{x.fillText(ch,ex,gray?280:262);if(gray)x.strokeText(ch,ex,280);ex+=ws[i]+LS})}
+ x.fillStyle=gold;x.font=`700 ${gray?38:34}px ${SF}`;{const ed=label.toUpperCase().slice(0,44),LS=8,ws=[...ed].map(ch=>x.measureText(ch).width),tw=ws.reduce((a,b)=>a+b,0)+LS*(ed.length-1);let ex=W/2-tw/2;[...ed].forEach((ch,i)=>{x.fillText(ch,ex,gray?340:320);ex+=ws[i]+LS})}
+ x.textAlign='center';x.fillStyle=sub;x.font=`italic 400 44px ${DF}`;x.fillText(new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),W/2,gray?395:375);
  /* headlines under the picture */
- let y=ph?430+ph+90:600;x.textAlign='left';
+ let y=ph?(gray?450:430)+ph+90:600;x.textAlign='left';
  const wrap=(t,f,maxW,n)=>{x.font=f;const ws=t.split(' ');const ls=[];let l='';for(const w of ws){const tt=l?l+' '+w:w;if(x.measureText(tt).width>maxW&&l){ls.push(l);l=w}else l=tt}if(l)ls.push(l);if(ls.length>n){ls.length=n;ls[n-1]=ls[n-1].replace(/\s*\S*$/,'')+'…'}return ls};
- stories.slice(0,4).forEach((s,i)=>{const big=i===0,f=big?`400 ${ph?64:88}px ${DF}`:`400 ${ph?40:48}px ${DF}`,ls=wrap(s.title,f,W-200,big?(ph?3:5):(ph?1:2));if(y>H-150)return;x.font=f;x.fillStyle=ink;ls.forEach(l=>{x.fillText(l,100,y);y+=big?(ph?72:100):(ph?50:58)});y+=big?(ph?18:40):(ph?8:16)});
+ /* lay the headlines out first, then place the block: under the picture, or centered in the page when there is none (an empty lower
+    half reads as a blank book in the Kindle library). Thin rules between them; on black and white the strokes are thickened */
+ const lh=b=>b?(ph?72:112):(ph?50:64),gap=ph?24:46,bot=H-150,blk=[];let need=0;
+ for(const[i,s]of stories.slice(0,8).entries()){const big=i===0,f=big?`400 ${ph?64:96}px ${DF}`:`400 ${ph?40:52}px ${DF}`,ls=wrap(s.title,f,W-200,big?(ph?3:4):2),h=ls.length*lh(big)+(i?gap:0);if(y+need+h>bot)break;blk.push({big,f,ls});need+=h}
+ if(!ph)y=Math.max(y,y+(bot-y-need)/2-40);
+ const fz=b=>b?(ph?64:96):(ph?40:52);blk.forEach((b,i)=>{if(i){const p=blk[i-1].big,ry=((y-lh(p)+.28*fz(p))+(y+gap-.72*fz(b.big)))/2;x.fillStyle=gray?'#000':gold;x.fillRect(100,ry-1,120,gray?3:2);y+=gap}x.font=b.f;x.fillStyle=ink;if(gray){x.strokeStyle=ink;x.lineWidth=b.big?2:1.4}
+  b.ls.forEach(l=>{x.fillText(l,100,y);if(gray)x.strokeText(l,100,y);y+=lh(b.big)})});
  x.textAlign='center';x.fillStyle=sub;x.font=`600 30px ${SF}`;x.fillText(stories.length+(stories.length===1?' story':' stories')+'  ·  via CyPress',W/2,H-80);
  const bl=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));return new Uint8Array(await bl.arrayBuffer());
 }
@@ -21780,14 +21789,14 @@ function exPull(bl){
   if(k>=0){const rest=se.slice(0,k).concat(se.slice(k+1)).join('').trim(),nb=bl.slice();if(rest.length>=40)nb[i]=Object.assign({},b,{s:rest});else nb.splice(i,1);return {text:se[k].trim(),bl:nb}}}
  return null;
 }
-async function epubMake(stories,mode,title){
+async function epubMake(stories,mode,title,ed){
  const bw=mode!=='color',uid='urn:uuid:'+(crypto.randomUUID?crypto.randomUUID():'cypress-'+Date.now().toString(16)),files=[],imgs=[];
  const addImg=async u=>{const j=await exJpeg(u,bw,bw?900:1100);if(!j)return null;const n=imgs.length+1,href='images/i'+n+'.jpg';imgs.push({href,bytes:j.bytes});return href};
  /* H5: with more than one story the book reads in three groups: the cover story, the features (long reads, 6 minutes and more) and the short ones ("In brief"), each story with its minutes */
- const grouped=stories.length>1,gOf=new Map();
+ const grouped=stories.length>1&&!ed,gOf=new Map();/* an edition (World Edition to Kindle) keeps the magazine's own order */
  if(grouped){const rest=stories.slice(1);rest.forEach(s=>gOf.set(s,(s.min||0)>=6?1:2));gOf.set(stories[0],0);stories=[stories[0],...rest.filter(s=>gOf.get(s)===1),...rest.filter(s=>gOf.get(s)===2)]}
  const GN=['Cover story','Features','In brief'],GK=['Cover story','Feature','In brief'];
- const cov=await exCover(stories,stories.length===1?'A story from CyPress':'Your Selection  ·  '+exDate(),bw);
+ const cov=await exCover(stories,ed?title:stories.length===1?'A story from CyPress':'Your Selection  ·  '+exDate(),bw);
  const chapters=[];let idx=0;
  for(const st of stories){
   idx++;const id='s'+idx;let body='';
@@ -21857,10 +21866,10 @@ async function exKindle(list,bt){
  const mode=S.kmode==='color'?'color':'bw';
  exBusy(1,'Making your Kindle book…');
  try{
-  const stories=[];for(const a of list)stories.push(await exStory(a));
+  const stories=[];for(const a of list){const st=await exStory(a);if(a.wsec)st.wsec=a.wsec;stories.push(st)}
   if(!stories.length||!stories.some(s=>(s.eblocks||s.blocks).length)){exBusy(0);failNote('Couldn’t make the Kindle book','the story text is not on this device yet. Open it once, then try again');return}
   const solo=stories.length===1&&!bt,title=bt||(solo?stories[0].title:'Your Selection, '+exDate());
-  const blob=await epubMake(stories,mode,title),nm='CyPress-'+(solo||bt?exSlug(title):'selection-'+dayKey())+'-'+(mode==='bw'?'bw':'color')+'.epub';
+  const blob=await epubMake(stories,mode,title,!!bt),nm='CyPress-'+(solo||bt?exSlug(title):'selection-'+dayKey())+'-'+(mode==='bw'?'bw':'color')+'.epub';
   const extra={email:addr,subject:'CyPress: '+title.slice(0,80)};
   const ok=await saveFile(nm,blob,extra);exBusy(0);
   if(ok&&!NATIVE){toast('Saved. Attach it to the email that opens',()=>{webDownload(nm,blob)},'Save again');setTimeout(()=>{location.href='mailto:'+encodeURIComponent(addr)+'?subject='+encodeURIComponent(extra.subject)+'&body='+encodeURIComponent('Attach the book you just saved, then send.')},900)}

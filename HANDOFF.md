@@ -54,6 +54,9 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   Tested: 4 ready stories -> 573 KB EPUB, subject "CyPress: World Edition, US, No. 17". Full grid running 2:45 PM PT.
   David: it must WAIT for the whole edition. 7fd13dcb: WE.kdw wait (weKdTick every 3 s, weKdLbl "N of M ready", tap again cancels,
   offline/data saver toast and no wait, stalled 2 min after pass ends -> sends ready + says how many missing). Tested 4/43 -> waited, sent 718 KB when all in.
+  David: 'make sure the cover will look good on a black and white Kindle screen'. exCover: B&W masthead 132px with stroke, label = edition
+  name (epubMake 4th arg ed; edition keeps magazine order, no Cover/Features regroup), headlines 96/52px stroked on B&W, thin rules
+  between, block centered when no photo; photo contrast 1.3 + framed. export_colophon/pdf_export_native/triage 0 FAIL.
   **NEXT 3 TASKS:** (1) Grid result; then ask David: build 1.488 with it? (whats-new line + TESTING row on build). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
 
 - **11 Dec 2026, 10:50 AM Pacific - 1.486 phone build BLOCKED by one gate, fix on branch; DESIGN REVIEW artifact out for David.**
