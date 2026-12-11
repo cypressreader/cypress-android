@@ -3326,3 +3326,13 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - Daily: summaries in plain text under headlines; no dot alone at a line's start or end; "26 min ago"; nothing reads too small.
 - Black & White story text: steady size (about 16px), comfortable lines.
 - World Edition: story bar "< Edition | Aa | Listen | Share | Explain" fits one line; Contents ends on a whole row with "More stories"; Fold spreads: "Turn for more" right page only, last spread level; cover photo credit top-right of the picture; captions one short line.
+
+## 1.487 (design review, 17 points) - check on the phone
+- [ ] Story lists: headline larger and bolder than the summary; green check only on stories downloaded for offline.
+- [ ] Side menu on the phone: no Daily / World Edition / All Stories rows (bottom bar has them); on the Fold they are still there. My Sites open.
+- [ ] World Edition story: "Aa" opens the reading sheet (Size, Theme, Dim, Warm light); A-/A+ change the magazine text; close returns to the story.
+- [ ] World Edition cover: Contents on its own line, title centered, dots only between items; cover lines clear of the issue number.
+- [ ] Story "..." menu: Save on top, one column, round tags; story foot reads "1 of 6"; no site name over the headline.
+- [ ] All Stories: Sections is the first chip; date and unread count on one line.
+- [ ] Settings > The Daily: Card size Compact / Medium / Large; picking a Page layout while Compact goes back to Medium.
+- [ ] Setup (Settings > About > run setup again): tiles name three sites; "More sets" shows seven more.

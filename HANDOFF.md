@@ -47,8 +47,8 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   on photo-less covers; hiding it put cover lines over it), deep2 122/0, deep3 194/0. Two looks done: second look 'nothing that looks
   like a mistake'; Self-check (re-run after the Microsoft 403) - fixed the one of ours (Fold Daily page said 'Evening Edition':
   edLine(), 2e94362b); the rest were in main's nightly too. Release-notes draft is on ai-results notes.md (good; use it).
-  **NEXT 3 TASKS:** (1) On David's 'build': bump APP_VERSION/APP_LABEL (1.487) + workflow APP_LABEL, whats-new from notes.md,
-  sync-whats-new, merge to main. (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
+  BUILT: 1.487 (web 2026.12.11b) merged to main 569f9fc4 at 1:59 PM PT (David said 'build'); TESTING.md '1.487 (design review)'.
+  **NEXT 3 TASKS:** (1) Confirm the 1.487 phone build went green (Microsoft 403 on Playwright install = infra: re-run failed jobs). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
 
 - **11 Dec 2026, 10:50 AM Pacific - 1.486 phone build BLOCKED by one gate, fix on branch; DESIGN REVIEW artifact out for David.**
   Build 48848016285 (main c734c1e): every layout gate + speed green; `gate (guards)` failed on tests/we_open_fail.js 'connection back'
