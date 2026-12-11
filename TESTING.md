@@ -3336,3 +3336,8 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] All Stories: Sections is the first chip; date and unread count on one line.
 - [ ] Settings > The Daily: Card size Compact / Medium / Large; picking a Page layout while Compact goes back to Medium.
 - [ ] Setup (Settings > About > run setup again): tiles name three sites; "More sets" shows seven more.
+
+## 1.488 (send the edition to Kindle)
+- [ ] World Edition > Contents > "Send this edition to Kindle" while stories are still downloading: shows "Waiting for the whole edition: N of M ready", sends by itself when all are in; one book arrives on the Kindle with every story, in magazine order.
+- [ ] Tap the waiting button again: cancels, nothing sent. Offline / data saver: says why, no wait.
+- [ ] On a black and white Kindle: cover shows "World Edition, US, No. N", bold CYPRESS and headlines, readable as a library thumbnail.
