@@ -16009,8 +16009,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.10a';const APP_LABEL='1.484';
-const CHANGES=["The Daily: when the Today / This week tabs stay pinned at the top, stories now fade out gently beneath them instead of showing a sliced line of text.","Unfolded Fold: the Daily's top headline is sized for its column, so it fits on a few lines instead of being cut off.","High Contrast: story cards with no picture have the same space on both sides, and the Settings lists are boxed into their groups."];
+const APP_VERSION='2026.12.10b';const APP_LABEL='1.485';
+const CHANGES=["Dynamic theme: scrolling is smoother. The page and the bars change color without slowing the list down, and the color only moves once you've settled on a story.","All Stories: stories without a picture show their site's color softened toward your theme, so it no longer clashes.","All Stories on a phone: a little more room between the filter buttons and the date."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
