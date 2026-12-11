@@ -6049,6 +6049,12 @@ html body #grid#grid#grid.list .card.list-row.noimg .src.src::before{display:non
 /* /c3 */
 /* type review 9, Dec 2026: Black & White sets stories in Libre Baskerville (html.rdserif + the theme's --serif), wide with a tall x-height - at 18px a phone line held 31 letters. .89em = 16px at the default size reads as large as the other faces at 18 and fits about 36; a size you pick scales with it */
 html.rdserif[data-theme=eink] #rd .cols .body{font-size:.89em}
+/* type review 18, Dec 2026 (David: 'the dot is to separate things... there shouldn't be a dot at the end of something'): a dot is drawn only BETWEEN two items on one line. Every item after the first carries its dot in the gap to its left; the row is moved left by that gap and clipped back, so an item that wraps to the start of a line has its dot cut away instead of leading the line. */
+html body #grid .card .cfoot,html body #grid .card .src{column-gap:0!important;margin-left:-.8em!important;clip-path:inset(-2em -2em -2em .8em)}
+html body #grid .card .cfoot>*,html body #grid .card .src>*{margin-left:.8em!important;margin-right:0!important}
+html body #grid .card .cfoot>time::before,html body #grid .card .cfoot>.rt::before,html body #grid .card .cfoot>.pw::before,html body #grid .card .src>.cdot::before{content:'\00b7'!important;display:inline-block;width:.8em;margin:0 0 0 -.8em!important;padding:0!important;text-align:center;opacity:.55}
+html body #grid .card .cfoot>.cby+time::before{content:none!important}
+html body #grid .card .cfoot>.cby+time{margin-left:.35em!important}
 /* type review 21, Dec 2026: nothing a reader needs is set below 12px (the check-up measured site names, counts, cover small print and labels at 9-11px). Last in the sheet so it wins; Android's font-size setting still scales it up. */
 html body .dml b,
 html body .spe-cta,
