@@ -35,7 +35,13 @@ Last updated: 2026-12-11 1:20 AM PT (see top of Active state). Do NOT push HANDO
   meaning only, <=10 words (draw.js CAP; live issue's 23 rewritten by hand; weAc prints an old 'X: Y' caption's Y); sentence case at
   build (compose.js sentenceCase keeps words the article capitalizes mid-sentence / NASA / digits; STYLEBOOK 4b), live issue's 6
   Title Case heads fixed by hand (also br + desk3 copies). Layout check phone+fold PASS 0. world-edition.json change rides with the build.
-  NEXT: grid + app tests, two looks, then offer 'build'.
+  Two looks done (11 Dec ~3 AM PT): second-look review's 3 flags all false alarms (q null-checked above; braces balance; ago() has
+  no 'ago'). Check-up on this branch: fixed what was ours (px dot rows + color square back, phone card headline gap, Newsprint
+  cover stat boxes + wrapped edition line, commit c9da5fd). Not ours: Fold paged story page ends 2 lines in (same before), High
+  Contrast read cards dim (same before); balanced Daily headlines leave a ragged right (that IS point 20 - ask David if it bothers).
+  Also fixed two tests failing before today: we_cover_hold (held cover re-searched other stories, cvHeld) and we_own_copy (test
+  forgot only from memory + let real fetches in; app: noReader sees the open issue, ACDROP, longer own copy replaces a preview).
+  NEXT: grid run + app tests, then offer 'build'.
 
 - **11 Dec 2026, 1:20 AM Pacific - TASK 2 DONE ON BRANCH (not built; main = 1.485): the three open check-up 'looks wrong' items fixed, each reproduced and re-photographed with `DAY=20798 ONLY=n node scripts/selfcheck/run.js`.** (a) 4f7bc5a Search/All Stories on wide screens: a picture-less color card no longer draws the pale letter box (the min-width:700px `::before` block) inside it - one `::before{content:none}` rule on the color-card selector group. (b) 8a80929 Fold split view: while the section name shows under the title (`.top.sec`), the title is one 16px line, not two lines + section line crowding the bar. (c) 690a248 Daily pull quote (`.dpq p`, `.dpq-t`) sized by `cqi` not `vw`: Fold 46 -> 32px, phone 36px both before and after. Tests deep3 menu_clear story_pos flagship patterns daily_real today_since layout (216 screens, bad 0): 0 FAILs.
   **NEXT 3 TASKS:** (1) David's phone checks: TESTING.md 'CURRENT PHONE CHECKLIST for 1.484' - act on what he reports. (2) Offer `build` for these three fixes (two looks first: ai-results review.md + self-check). Smaller check-up items still open: stray dot starting a wrapped card footer line ('· +13 more sites'), masthead 'EDITION' running into the date on the Fold. (3) Open questions for David in the CARRIED FORWARD block (grouped card in All Stories, 'Copy the list of lines removed', the 'N new' pill).

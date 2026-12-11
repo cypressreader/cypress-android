@@ -17,6 +17,7 @@
  *   node tests/we_own_copy.js
  */
 const { openApp } = require('../scripts/edition/app');
+const STORIES = new Set(); { const w = o => { if (Array.isArray(o)) o.forEach(w); else if (o && typeof o === 'object') { if (typeof o.l === 'string') STORIES.add(o.l.replace(/[?#].*$/, '').replace(/\/$/, '')); Object.values(o).forEach(w) } }; w(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../www/world-edition.json'), 'utf8'))) }
 const para = i => `<p>Paragraph ${i} of the stand-in story keeps going at an ordinary length so the page fills the way a real one does, with names, places and a few numbers like ${i * 37}.</p>`;
 const LONG = `<!doctype html><html><head><title>Stand-in</title></head><body><article><h1>Stand-in</h1>${Array.from({ length: 14 }, (_, i) => para(i + 1)).join('')}<p>Continue reading with our free newsletter, sign up today.</p></article></body></html>`;
 const WALL = `<!doctype html><html><head><title>Stand-in</title></head><body><article><h1>Stand-in</h1>${para(1)}${para(2)}<div class="paywall">Already a subscriber? Log in to continue. Subscribe now to continue reading this story.</div></article></body></html>`;
@@ -25,6 +26,9 @@ const AMP = `<!doctype html><html><head><title>Stand-in</title></head><body><art
   let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m) }, ok = m => console.log('ok   ' + m);
   for (const mode of ['amp answers', 'all refuse', 'long preview', 'short behind a wall']) {
     const app = await openApp({ wake: false }); const p = app.page; let amp = 0, jina = 0;
+    /* every story in the issue answers 'refused' from the very start: a real fetch the background download began before
+       the stand-ins below were in place could land later and fill the saved copy with the real article */
+    await p.context().route(u => STORIES.has(u.href.replace(/[?#].*$/, '').replace(/\/(amp\/?)?$/, '')), r => r.fulfill({ status: 403, contentType: 'text/html', body: '<html><body>Forbidden</body></html>' }));
     try {
       await p.waitForTimeout(1200); await p.click('text=Get started', { timeout: 1500 }).catch(() => {});
       await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.sel = 'we'; render() });
