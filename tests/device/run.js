@@ -201,7 +201,9 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     /* run 6 (after the bar fix): still 155 vs 71; noio 86, nobg 142. Desktop Chrome shows no difference, so the cost is something only the phone does: the watcher
        asks imgInfo for every card it crosses, and imgInfo decodes the picture and runs Android's face detector. Run 7 takes those away one at a time:
        noface (no FaceDetector), noii (imgInfo answers only from what is already measured), nofade (the tint changes snap, no 1.6 s fades) */
-    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], noio: ['dynamic', 'io'], noface: ['dynamic', 'face'], noii: ['dynamic', 'ii'], nofade: ['dynamic', 'fade'] };
+    /* run 7: nofade 60 = cypress 61 (dynamic 163); noface and noii changed nothing (the emulator has no FaceDetector). Run 8 splits the fades: the page's two
+       tint layers (an opacity cross-fade) against the three bars (background-color and shadow fades, repainted every frame) */
+    const V = { cypress: ['halcyon', ''], dynamic: ['dynamic', ''], nofade: ['dynamic', 'fade'], nobarfade: ['dynamic', 'barfade'], nolayerfade: ['dynamic', 'layerfade'] };
     await page.evaluate(() => { window.__ii = imgInfo; window.__fd = window.FaceDetector });
     const order = Object.keys(V).flatMap(v => [v + '1']).concat(Object.keys(V).map(v => v + '2'));
     for (const k of order) { const [t, cut] = V[k.slice(0, -1)];
@@ -212,7 +214,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
         let st = document.getElementById('cut-bg'); if (st) st.remove(); if (cut === 'bg') { st = document.createElement('style'); st.id = 'cut-bg'; st.textContent = '#dynbg{display:none!important}'; document.head.append(st) } }, [t, cut]); await sleep(5000);
       if (cut === 'io') await page.evaluate(() => { if (dynLive.io) { dynLive.io.disconnect(); dynLive.io = null } });
       await page.evaluate(cut => { window.FaceDetector = cut === 'face' ? undefined : window.__fd; imgInfo = cut === 'ii' ? async u => (IIS[u] && IIS[u].v >= 5 ? IIS[u] : null) : window.__ii;
-        let st = document.getElementById('cut-fade'); if (st) st.remove(); if (cut === 'fade') { st = document.createElement('style'); st.id = 'cut-fade'; st.textContent = '#dynbg i,.top,.dtabs,#tabs{transition:none!important}'; document.head.append(st) } }, cut);
+        let st = document.getElementById('cut-fade'); if (st) st.remove(); const F = { fade: '#dynbg i,.top,.dtabs,#tabs', barfade: '.top,.dtabs,#tabs', layerfade: '#dynbg i' }[cut]; if (F) { st = document.createElement('style'); st.id = 'cut-fade'; st.textContent = F + '{transition:none!important}'; document.head.append(st) } }, cut);
       const r = { theme: await page.evaluate(() => document.documentElement.dataset.theme + (document.documentElement.classList.contains('dynx') ? '+dynx' : '') + ' face:' + typeof window.__fd + ' measured:' + Object.keys(IIS).length) };
       await FR(); for (let i = 0; i < 5; i++) { await swipe(.5, .8, .5, .3, 180); await sleep(700) } r.scroll = await READ();
       if (k.endsWith('1')) await shot(s, k);
