@@ -18442,9 +18442,31 @@ function weBrief(btn){
 }
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-webrief]');if(!b)return;e.preventDefault();e.stopPropagation();weBrief(b)},true);
 /* David, 11 Dec 2026: 'build the send edition to Kindle button' - the whole issue as one Kindle book, in the edition's order, from the stories already on this phone (the same book maker as Saved > Send to Kindle) */
+/* David, 11 Dec 2026: 'it should wait until the full magazine downloads before sending, so they get a complete edition and not
+   accidentally a partial one'. A tap on an edition still downloading WAITS: the button says how far along it is (a second tap
+   cancels), and the book is sent by itself once every story is in. A story the edition cannot get leaves the edition (weSettle),
+   so 'every story' always arrives; the one guard is a pass that has ended and made no progress for two minutes - then the
+   ready ones are sent and the reader is told how many could not be downloaded. Paywalled stories are never waited for. */
+const weKdLeft=()=>WE.cur.filter(x=>!acHas(x.link)&&!isPay(x));
+function weKdLbl(){const b=document.querySelector('[data-wekd]');if(!b)return;const w=WE.kdw,l=b.firstChild;
+ if(l&&l.nodeType===3)l.nodeValue=w?'Waiting for the whole edition: '+(WE.cur.length-weKdLeft().length)+' of '+WE.cur.length+' ready':'Send this edition to Kindle';
+ const m=b.querySelector('.we-lsm');if(m)m.textContent=w?'Sends by itself when every story is in. Tap to cancel':'One book of the whole edition';b.setAttribute('aria-pressed',String(!!w))}
+function weKdTick(){const w=WE.kdw;if(!w)return;const left=weKdLeft().length;if(left!==w.left){w.left=left;w.at=Date.now()}
+ if(left&&WE.on===false&&dpOk(1)&&S.sel==='we'&&Date.now()-w.at>15000)wePreload();/* the pass ended with stories still missing: one more pass */
+ const stuck=left&&!WE.on&&Date.now()-w.at>120000;
+ if(left&&!stuck){weKdLbl();return}
+ clearInterval(w.iv);WE.kdw=null;weKdLbl();const l=WE.cur.filter(a=>acHas(a.link));
+ if(!l.length){toast('The edition could not be downloaded. Check your connection, then try again');return}
+ if(stuck)toast(plu(left,'story','stories')+' could not be downloaded, so the book has the other '+l.length);
+ exKindle(l,w.t)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wekd]');if(!b)return;e.preventDefault();e.stopPropagation();
- const l=WE.cur.filter(a=>acHas(a.link));if(!l.length){toast('No stories are ready on this phone yet. Give the edition a minute to download, then try again');return}
- exKindle(l,b.dataset.wekd.replace(/, No\. $/,''))},true);
+ if(WE.kdw){clearInterval(WE.kdw.iv);WE.kdw=null;weKdLbl();toast('Stopped. Nothing was sent');return}
+ const t=b.dataset.wekd.replace(/, No\. $/,''),left=weKdLeft().length;
+ if(!left){exKindle(WE.cur.filter(a=>acHas(a.link)),t);return}
+ if(!dpOk(1)){toast(S.offline||!online()?'You are offline. Connect, then send the edition so it goes out whole':'Your phone is saving data or battery, so the edition is not downloading. Turn that off or join Wi-Fi, then send it so it goes out whole');return}
+ WE.kdw={t,left,at:Date.now(),iv:setInterval(weKdTick,3000)};weKdLbl();
+ toast('The edition is still downloading ('+(WE.cur.length-left)+' of '+WE.cur.length+' ready). Your Kindle book will be sent as soon as every story is in. Keep the magazine open');
+ if(!WE.on)wePreload()},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-weplay]');if(!b)return;e.preventDefault();e.stopPropagation();weListen()},true);
 /* Opening an earlier issue. The live one is remembered so there is always a way back, and the magazine is
    rebuilt from the top: a kept issue is a whole edition file, so nothing else has to know it is not today's. */
@@ -19097,7 +19119,7 @@ function renderWE(){
      the line, page number, no picture - so sixteen sections take the room eleven did. On the fold the news
      pages are the left-hand page and the one-liners the right. */
    const fr=WTWO&&secs.length>12?/* the fold only: on a phone the contents scroll, and a headline cut to one line on a 320px screen at large text was a headline cut short (grid, long-xlarge-night) */Math.max(1,secs.findIndex(x=>!WE_FRONT.has(x.s.name))):secs.length,
-   rows=secs.map((x,k)=>{const cp=k>=fr,f=x.s.stories[0],ph=!cp&&wePhotoOk(f.photo,false,f.t),T=f.h||f.t;return `<li${cp?' class="we-ol"':''}><button type="button" data-wej="we-s${x.i}" data-wek="${I(f)}" aria-label="${esc(x.s.name)}: ${esc(T)}, page ${pnum[k]}"><b>${k+1}</b><span class="we-tx"><span class="we-tn2">${esc(x.s.name)}</span><span class="we-th">${esc(T)}${(I(f),'')}</span></span><span class="we-tb">${ph?pic(f.photo,'we-tm'):''}</span><i>${pnum[k]}</i></button></li>`});const foot=`<div class="we-ft">${('speechSynthesis' in window)?'<button type="button" class="we-lk we-lis" data-weplay>Listen to this edition<small class="we-lsm">Every story, read aloud in order</small></button>'+(Array.isArray(d.brief)&&d.brief.length>=4?'<button type="button" class="we-lk we-lis" data-webrief aria-pressed="false">Listen to the briefing<small class="we-lsm">One line on each top story, about '+Math.max(1,Math.round(d.brief.map(x=>String(x&&x.say||'')).join(' ').split(/\s+/).length/150))+' min</small></button>':''):''}<button type="button" class="we-lk we-kd" data-wekd="World Edition, ${esc(String(e.name).replace(/ Edition$/,''))}, No. ${+d.issue||''}">Send this edition to Kindle<small class="we-lsm">One book of the stories ready on this phone</small></button><button type="button" class="we-lk" data-wej="we-how">How this edition was picked</button><p class="we-rdy" role="status"></p></div>`;const head=`<div class="we-tt"><span>Contents</span><span>${n===1?'1 story':n+' stories'}</span></div>`;if(!WTWO)return [`<section class="we-pg we-toc we-scr" data-fit aria-label="Contents"><div class="we-in">${EX}${head}<ol class="we-tl">${rows.join('')}</ol>${foot}</div>${FO}</section>`];const half=fr<rows.length?fr:Math.ceil(rows.length/2);return [`<section class="we-pg we-toc" data-fit aria-label="Contents"><div class="we-in">${EX}${head}<ol class="we-tl">${rows.slice(0,half).join('')}</ol></div>${FO}</section>`,`<section class="we-pg we-toc we-toc2" data-fit aria-label="Contents, continued"><div class="we-in">${EX.replace('<button ','<button tabindex="-1" aria-hidden="true" ')}<ol class="we-tl">${rows.slice(half).join('')}</ol>${foot}</div>${FO}</section>`]})()]);
+   rows=secs.map((x,k)=>{const cp=k>=fr,f=x.s.stories[0],ph=!cp&&wePhotoOk(f.photo,false,f.t),T=f.h||f.t;return `<li${cp?' class="we-ol"':''}><button type="button" data-wej="we-s${x.i}" data-wek="${I(f)}" aria-label="${esc(x.s.name)}: ${esc(T)}, page ${pnum[k]}"><b>${k+1}</b><span class="we-tx"><span class="we-tn2">${esc(x.s.name)}</span><span class="we-th">${esc(T)}${(I(f),'')}</span></span><span class="we-tb">${ph?pic(f.photo,'we-tm'):''}</span><i>${pnum[k]}</i></button></li>`});const foot=`<div class="we-ft">${('speechSynthesis' in window)?'<button type="button" class="we-lk we-lis" data-weplay>Listen to this edition<small class="we-lsm">Every story, read aloud in order</small></button>'+(Array.isArray(d.brief)&&d.brief.length>=4?'<button type="button" class="we-lk we-lis" data-webrief aria-pressed="false">Listen to the briefing<small class="we-lsm">One line on each top story, about '+Math.max(1,Math.round(d.brief.map(x=>String(x&&x.say||'')).join(' ').split(/\s+/).length/150))+' min</small></button>':''):''}<button type="button" class="we-lk we-kd" aria-pressed="false" data-wekd="World Edition, ${esc(String(e.name).replace(/ Edition$/,''))}, No. ${+d.issue||''}">Send this edition to Kindle<small class="we-lsm">One book of the whole edition</small></button><button type="button" class="we-lk" data-wej="we-how">How this edition was picked</button><p class="we-rdy" role="status"></p></div>`;const head=`<div class="we-tt"><span>Contents</span><span>${n===1?'1 story':n+' stories'}</span></div>`;if(!WTWO)return [`<section class="we-pg we-toc we-scr" data-fit aria-label="Contents"><div class="we-in">${EX}${head}<ol class="we-tl">${rows.join('')}</ol>${foot}</div>${FO}</section>`];const half=fr<rows.length?fr:Math.ceil(rows.length/2);return [`<section class="we-pg we-toc" data-fit aria-label="Contents"><div class="we-in">${EX}${head}<ol class="we-tl">${rows.slice(0,half).join('')}</ol></div>${FO}</section>`,`<section class="we-pg we-toc we-toc2" data-fit aria-label="Contents, continued"><div class="we-in">${EX.replace('<button ','<button tabindex="-1" aria-hidden="true" ')}<ol class="we-tl">${rows.slice(half).join('')}</ol>${foot}</div>${FO}</section>`]})()]);
  /* one idea per page: a section opens on a page of its own (its photo when one passes the checklist, type when none does), and its other stories follow on the next page */
  /* PICTURES BEYOND THE OPENER (David, 2026-11-28: "more pictures in the magazine? The ones there look good
     but they are rare"). Only a section's opening story ever showed its picture: every other story was a
@@ -19262,6 +19284,7 @@ function weSay(){weMins();const el=document.querySelector('.we-rdy');if(!el)retu
  const n=WE.cur.length,got=WE.cur.filter(a=>acHas(a.link)).length,done=n>0&&got===n;
  el.classList.toggle('we-all',done);el.title='';
  /* design review 15 (11 Dec 2026): the contents' heading said 33 (the sections) while this line said 43 (everything you can open, More stories too): both say the full count */
+ if(WE.kdw)weKdLbl();
  document.querySelectorAll('.we-tt>span:last-child').forEach(t=>{const v=n===1?'1 story':n+' stories';if(t.textContent!==v)t.textContent=v});
  el.textContent=done?`${n===1?'1 story':n+' stories'} \u00b7 all ready to read`:`${n===1?'1 story':n+' stories'} \u00b7 ${got} ready${!WE.on&&!dpOk(1)?', the rest load as you open them':' so far'}`}
 /* A story that could not be prepared after its three goes leaves the edition: the shelf runs shorter, and the
