@@ -39,6 +39,10 @@ Last updated: 2026-12-11 1:20 AM PT (see top of Active state). Do NOT push HANDO
   (World Edition, Daily, 'digest' -> Catch-up?, Settings card); r4 Daily cover drop 'THE DAILY' + dots; r12 All Stories: Sections
   into chip row, date+count one line; r10 onboarding tiles name 3 sites + '7 more sets'; r9 story: site once, foot '1 of 6';
   r7 WE cover masthead centered, Contents own line, dots not dashes; r8 search count once; r11 Compact under Card size.
+  Added 11 Dec (David: 'check sub menus ... inside a story or magazine'), now 17: r13 magazine 'Aa' only cycles text size (toast)
+  - should open the same sheet as a normal story; r14 story '...' menu: drop Listen/Text (already in bar), one column, round tags;
+  r16 WE story summary = first paragraph word for word -> hide summary; r15 WE contents '33 stories' top vs '43 stories' foot;
+  r17 WE drop cap brown display face vs green Literata elsewhere. r6 table also: Save vs 'Keep this story'; Contents/Close/Edition.
   Capture harness (scratch, not committed): selfcheck run.js copy with CSS=/JS= injection per shot.
   **NEXT 3 TASKS:** (1) If David says go: push dc56d5a to main so 1.486 builds; watch the gates. (2) When he says 'review done',
   read the `decisions` collection and implement the accepted ones (with his notes) on this branch; layout changes go through the grid.
