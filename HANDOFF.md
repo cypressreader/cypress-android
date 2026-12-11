@@ -52,6 +52,8 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   Answer: not in one tap (Save each, then Saved > pick > Send to Kindle); offered a "Send this edition to Kindle" button on WE contents.
   BUILT (branch, 85f92d57): WE contents "Send this edition to Kindle" (data-wekd: exKindle(WE.cur with acHas, "World Edition, US, No. 17")).
   Tested: 4 ready stories -> 573 KB EPUB, subject "CyPress: World Edition, US, No. 17". Full grid running 2:45 PM PT.
+  David: it must WAIT for the whole edition. 7fd13dcb: WE.kdw wait (weKdTick every 3 s, weKdLbl "N of M ready", tap again cancels,
+  offline/data saver toast and no wait, stalled 2 min after pass ends -> sends ready + says how many missing). Tested 4/43 -> waited, sent 718 KB when all in.
   **NEXT 3 TASKS:** (1) Grid result; then ask David: build 1.488 with it? (whats-new line + TESTING row on build). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
 
 - **11 Dec 2026, 10:50 AM Pacific - 1.486 phone build BLOCKED by one gate, fix on branch; DESIGN REVIEW artifact out for David.**
