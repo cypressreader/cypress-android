@@ -28,6 +28,22 @@ Last updated: 2026-12-11 1:20 AM PT (see top of Active state). Do NOT push HANDO
 
 ## 4. Active state
 
+- **11 Dec 2026, ~11:15 AM Pacific - 1.486 phone build BLOCKED by one gate, fix on branch; DESIGN REVIEW artifact out for David.**
+  Build 48848016285 (main c734c1e): every layout gate + speed green; `gate (guards)` failed on tests/we_open_fail.js 'connection back'
+  - the test let the REAL publisher answer, and No. 17's cover story is NPR, which refuses the robot. Fixed the test (dc56d5a, fake
+  story when __bad===0; 8/8 ok). The APK was skipped: it needs dc56d5a on main (asked David; a push to main starts a new build).
+  David asked for a multi-role design review: artifact https://claude.ai/artifact/NjdavKozrYHztHfba63Qoo - 12 recommendations with
+  before/after phone shots, Accept / Accept with changes / Decline + notes saved to its db collection `decisions` (doc ids r1..r12,
+  `general`; read with ArtifactData list). Ids: r2 headline outranks summary; r1 offline mark (.rdy) looks like a button; r3 one
+  site-name style + drop letter circles; r5 side menu = your sites (drop Daily/WE/All rows, My Sites open); r6 one name per place
+  (World Edition, Daily, 'digest' -> Catch-up?, Settings card); r4 Daily cover drop 'THE DAILY' + dots; r12 All Stories: Sections
+  into chip row, date+count one line; r10 onboarding tiles name 3 sites + '7 more sets'; r9 story: site once, foot '1 of 6';
+  r7 WE cover masthead centered, Contents own line, dots not dashes; r8 search count once; r11 Compact under Card size.
+  Capture harness (scratch, not committed): selfcheck run.js copy with CSS=/JS= injection per shot.
+  **NEXT 3 TASKS:** (1) If David says go: push dc56d5a to main so 1.486 builds; watch the gates. (2) When he says 'review done',
+  read the `decisions` collection and implement the accepted ones (with his notes) on this branch; layout changes go through the grid.
+  (3) Tomorrow's issue No. 18: check captions (draw.js CAP) and sentence case (compose.js sentenceCase).
+
 - **11 Dec 2026, 10:30 AM Pacific - 1.486 (web 2026.12.11a) MERGED to main c734c1e: the whole 22-point type review (entry below).**
   Phone build started at merge (Build CyPress APK + Tests running). **NEXT 3 TASKS:** (1) Confirm the 1.486 phone build and its
   gates went green; if a gate fails, fix on this branch. (2) David's phone checks: TESTING.md '1.486 (type review)' - act on what he
