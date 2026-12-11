@@ -42,8 +42,11 @@ const AMP = `<!doctype html><html><head><title>Stand-in</title></head><body><art
         if (mode === 'short behind a wall' && !isAmp) return r.fulfill({ status: 200, contentType: 'text/html', body: WALL });
         return r.fulfill({ status: 403, contentType: 'text/html', body: '<html><body>Forbidden</body></html>' });
       });
-      await p.evaluate(l => { delete AC[l]; PFHOT.delete(l); delete INF[l] }, link);
-      await p.waitForTimeout(700); await p.click('.we-sc>.we-pg.we-cur a[data-we]'); await p.waitForTimeout(45000);
+      /* forgotten from memory AND the saved copy: the saved copy loads back into memory a moment after start, so a
+         memory-only delete was refilled before the tap about half the time and nothing was fetched at all */
+      const forget = () => p.evaluate(l => { acDrop(l); PFHOT.delete(l); delete INF[l] }, link);
+      await forget();
+      await p.waitForTimeout(700); await forget(); await p.click('.we-sc>.we-pg.we-cur a[data-we]'); await p.waitForTimeout(45000);
       const r = await p.evaluate(() => { const t = [...document.querySelectorAll('.we-sp')].map(x => x.textContent).join(' '); return { standIn: (t.match(/stand-in story/g) || []).length, card: !!document.querySelector('.we-sp a.we-cont[href]') } });
       if (mode === 'long preview' || mode === 'short behind a wall') { if (r.standIn >= 10 && !r.card) ok(mode + ': the whole story is printed (' + r.standIn + ' paragraphs)'); else bad(mode + ': only ' + r.standIn + ' paragraphs and ' + (r.card ? 'the Continue card' : 'no card') + ' (AMP asked ' + amp + 'x)') }
       else if (mode === 'amp answers') { if (r.standIn >= 10 && !r.card) ok(mode + ': the whole story came from the publisher\'s AMP copy (' + r.standIn + ' paragraphs)'); else bad(mode + ': the story did not fill in from the AMP copy (' + r.standIn + ' paragraphs, card ' + r.card + ', AMP asked ' + amp + 'x)') }

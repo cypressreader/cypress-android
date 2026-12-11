@@ -6172,9 +6172,9 @@ html body #grid#grid#grid.list .card.list-row.noimg .src.src::before{display:non
 /* type review 9, Dec 2026: Black & White sets stories in Libre Baskerville (html.rdserif + the theme's --serif), wide with a tall x-height - at 18px a phone line held 31 letters. .89em = 16px at the default size reads as large as the other faces at 18 and fits about 36; a size you pick scales with it */
 html.rdserif[data-theme=eink] #rd .cols .body{font-size:.89em}
 /* type review 18, Dec 2026 (David: 'the dot is to separate things... there shouldn't be a dot at the end of something'): a dot is drawn only BETWEEN two items on one line. Every item after the first carries its dot in the gap to its left; the row is moved left by that gap and clipped back, so an item that wraps to the start of a line has its dot cut away instead of leading the line. */
-html body #grid .card .cfoot,html body #grid .card .src{column-gap:0!important;margin-left:-.8em!important;clip-path:inset(-2em -2em -2em .8em)}
-html body #grid .card .cfoot>*,html body #grid .card .src>*{margin-left:.8em!important;margin-right:0!important}
-html body #grid .card .cfoot>time::before,html body #grid .card .cfoot>.rt::before,html body #grid .card .cfoot>.pw::before,html body #grid .card .src>.cdot::before{content:'\00b7'!important;display:inline-block;width:.8em;margin:0 0 0 -.8em!important;padding:0!important;text-align:center;opacity:.55}
+html body #grid .card .cfoot,html body #grid .card .src{column-gap:0!important;margin-left:-10px!important;clip-path:inset(-2em -2em -2em 10px)}
+html body #grid .card .cfoot>*,html body #grid .card .src>*{margin-left:10px!important;margin-right:0!important}
+html body #grid .card .cfoot>time::before,html body #grid .card .cfoot>.rt::before,html body #grid .card .cfoot>.pw::before,html body #grid .card .src>.cdot::before{content:'\00b7'!important;display:inline-block;width:10px;margin:0 0 0 -10px!important;padding:0!important;text-align:center;opacity:.55}
 html body #grid .card .cfoot>.cby+time::before{content:none!important}
 html body #grid .card .cfoot>.cby+time{margin-left:.35em!important}
 /* type review 1: the summary block in the Daily reads as an ordinary story, not a quote */
@@ -6212,6 +6212,9 @@ html body .we-toc.we-scr .we-tl[data-more]{-webkit-mask-image:linear-gradient(18
 /* type review 5 (11 Dec 2026): the cover photo credit has one place - small, running up the picture's right edge under the masthead */html body .we-cv .we-top{position:relative}html body .we-cv .we-top>.we-pc{position:absolute;top:calc(100% + 3cqw);right:0;margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font:500 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;max-height:60cqh;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 6px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.5)}
 html body .we-sb .we-tls>[data-wefs]{text-transform:none!important;letter-spacing:0!important;min-width:0;font-size:13px!important}
 html body .we-toc .we-tmo{align-self:flex-start;background:none;border:0;padding:10px 0;min-height:44px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--wa);cursor:pointer}html body .we-toc .we-tmo[hidden]{display:none}
+/* type review 1: on phones a card hides its summary, and with no quote-dressed summary under it any more the headline sat on the footer rule */@media (max-width:720px){html body #grid .card .tx>.cfoot{margin-top:.7em!important}}
+/* type review 18: the site's color square sits past the clipped strip that hides a dot at the start of a line */html body #grid .card .src::before{margin-left:10px!important}
+/* type review 21: at the 12px floor the Newsprint cover's stat boxes outgrew their slot; they wrap inside it instead */html body .dcov .dcv-ear{max-width:100%!important;box-sizing:border-box;letter-spacing:.04em!important}
 /* type review 21, Dec 2026: nothing a reader needs is set below 12px (the check-up measured site names, counts, cover small print and labels at 9-11px). Last in the sheet so it wins; Android's font-size setting still scales it up. */
 html body .dml b,
 html body .spe-cta,
@@ -6519,7 +6522,7 @@ const PW_GATE=/\b(?:subscribe to continue reading|for subscribers only|reached y
 const PWH=new Map(),pwHost=u=>{let h=PWH.get(u);if(h!==undefined)return h;try{h=new URL(/^[a-z][a-z0-9+.-]*:/i.test(u)?u:'https://'+u).hostname.replace(/^www\./,'').toLowerCase()}catch(e){h=''}if(PWH.size>=4000)PWH.clear();PWH.set(u,h);return h};
 const isPaywallDomain=u=>{const h=pwHost(String(u||''));return !!h&&PAYWALL_DOMAINS.some(d=>h===d||h.endsWith('.'+d))};
 /* a story in the magazine (this issue or the last, S.weDl) or being opened there (WENR) never goes to an outside reading service, on any of the magazine's paths - opening, reading ahead, the download pass, its last-resort pass (David, 9 Dec 2026; see weOwn) */
-const WENR=new Set(),WEOL=[];/* WEOL: what the magazine got when its stories opened, for Copy support info */const noReader=u=>{try{return WENR.has(u)||(S.weDl||[]).some(x=>x&&Array.isArray(x.ls)&&x.ls.includes(u))||isPaywallDomain(u)||(!!curA&&curA.restricted===true&&String(u||'').indexOf(String(curA.link||'~'))===0)}catch(e){return false}};
+const WENR=new Set(),WEOL=[];/* WEOL: what the magazine got when its stories opened, for Copy support info */const noReader=u=>{try{return WENR.has(u)||(S.weDl||[]).some(x=>x&&Array.isArray(x.ls)&&x.ls.includes(u))||(typeof WE==='object'&&WE&&WE.d&&(WE.d.editions||[]).some(e=>(e.sections||[]).some(s=>(s.stories||[]).some(st=>st&&st.l===u))))||isPaywallDomain(u)||(!!curA&&curA.restricted===true&&String(u||'').indexOf(String(curA.link||'~'))===0)}catch(e){return false}};
 const isRestrictedStory=a=>!!a&&(a.restricted===true||isPaywallDomain(a.link));
 function feedRestrictInfo(f){
  if(!f)return null;
@@ -7140,7 +7143,7 @@ function consentPurge(d){
 function legalClean(h){const t=document.createElement('template');t.innerHTML=h;const n=consentPurge(t.content);return{h:n?t.innerHTML:h,n,w:(t.content.textContent||'').trim().split(/\s+/).filter(Boolean).length}}
 function legalBody(b){try{return b?consentPurge(b):0}catch(e){return 0}}
 const RD_RF=new Set();
-function acDrop(l){delete AC[l];try{if(IDB.ok)idbTx('readwrite',st=>st.delete(l))}catch(e){}}
+/* ACDROP: dropped while the start-up load of saved copies was still landing - that load must not put them back */const ACDROP=new Set();function acDrop(l){delete AC[l];ACDROP.add(l);try{if(IDB.ok)idbTx('readwrite',st=>st.delete(l))}catch(e){}}
 function extract0(html,base,MT){
  const d=typeof html==='string'?new DOMParser().parseFromString(html,'text/html'):html;/* og() hands over the page it already parsed */try{consentPurge(d)}catch(e){}try{junkDom(d,base)}catch(e){}
  try{if(isOn('txo'))d.querySelectorAll('img,picture,video,iframe,source,amp-img,svg').forEach(e=>e.remove())}catch(e){}
@@ -7642,6 +7645,8 @@ function covFit(pv){/* round two P3: pv = only the small preview covers in Setti
   /* the paper's name must fit its column on one line, whatever the screen shape or letter spacing */
   const m=cv.querySelector('.cvm'),mb=m&&m.parentElement;
   if(m&&mb){const mk=mb.clientWidth+'|'+cv.className+'|'+m.textContent;if(m.dataset.mk!==mk){m.style.removeProperty('font-size');const cs=getComputedStyle(mb),av=mb.clientWidth-(parseFloat(cs.paddingLeft)||0)-(parseFloat(cs.paddingRight)||0),ow=m.style.whiteSpace;m.style.whiteSpace='nowrap';const w=m.getBoundingClientRect().width;m.style.whiteSpace=ow;if(av>20&&w>av){const f=parseFloat(getComputedStyle(m).fontSize)||40;m.style.setProperty('font-size',Math.max(14,Math.floor(f*av/w*.97))+'px','important')}m.dataset.mk=mk}}
+  /* type review 18: when the edition line wraps, the date takes its own line and the dot goes - a dot never ends a line */
+  {const s=cv.querySelector('.dcv-ed>.dcv-eds'),d=s&&s.nextElementSibling;if(d){s.style.display='';d.style.display='';if(d.getBoundingClientRect().top>s.getBoundingClientRect().top+2){s.style.display='none';d.style.display='block'}}}
   const h=cv.querySelector('.cvlead h2,.dcv-lead h2');if(!h)return;
   /* David 2026-11-20: the Daily cover fills the screen below the bar, tabs and Breaking strip, never more, so it is seen whole without scrolling */
   if(cv.classList.contains('dcov')){cv.style.removeProperty('min-height');const sc=cv.closest('main'),av=Math.round(VH-(cv.getBoundingClientRect().top+(sc?sc.scrollTop:0)+scrollY)-10),cm=parseFloat(getComputedStyle(cv).minHeight)||0;if(cm>av)cv.style.minHeight=Math.max(320,av)+'px'}
@@ -13903,9 +13908,9 @@ const acReady=(async()=>{
  if(await idbOpen()){try{ckIdb()}catch(e){}
   /* review L6: only the newest 120 story bodies are read at startup (the rest are read when opened, like acTrim leaves them); reading every body cost tens of MB of copying on a cold start */
   await new Promise(res=>{try{const t=IDB.db.transaction('art','readonly'),st=t.objectStore('art');t.oncomplete=t.onabort=t.onerror=()=>res();
-   if(!st.indexNames.contains('t')){const c=st.openCursor();c.onsuccess=()=>{const k=c.result;if(k){if(k.value&&k.value.h)AC[k.key]=k.value;k.continue()}};return}
+   if(!st.indexNames.contains('t')){const c=st.openCursor();c.onsuccess=()=>{const k=c.result;if(k){if(k.value&&k.value.h&&!ACDROP.has(k.key))AC[k.key]=k.value;k.continue()}};return}
    const ks=[],kc=st.index('t').openKeyCursor(null,'prev');kc.onsuccess=()=>{const c=kc.result;if(c){const k=c.primaryKey;if(typeof k==='string'&&k!=='~cache'&&!k.startsWith('bi:'))ks.push([k,c.key]);c.continue();return}
-    /* the 120 newest are asked for together (one after another made the ready dots and offline text late) */ks.slice(120).forEach(([k,tt])=>{AC[k]={t:tt,h:'',c:1}});ks.slice(0,120).forEach(([k])=>{const g=st.get(k);g.onsuccess=()=>{const v=g.result;if(v&&v.h)AC[k]=v}})}}catch(e){res()}});
+    /* the 120 newest are asked for together (one after another made the ready dots and offline text late) */ks.slice(120).forEach(([k,tt])=>{if(!ACDROP.has(k))AC[k]={t:tt,h:'',c:1}});ks.slice(0,120).forEach(([k])=>{const g=st.get(k);g.onsuccess=()=>{const v=g.result;if(v&&v.h&&!ACDROP.has(k))AC[k]=v}})}}catch(e){res()}});
   const ks=Object.keys(old);
   if(ks.length){const ok=await idbTx('readwrite',st=>{for(const k of ks){if(!AC[k]){AC[k]=old[k];st.put(old[k],k)}}});if(ok)try{localStorage.removeItem(AK)}catch(e){}}
   acTrim();
@@ -18447,7 +18452,7 @@ function weRead(i,from){WE.at=from>=0?from+1:null;
    /* for Copy diagnostics (no site names): what the magazine got when a story opened, and what the publisher's own copies said */
    WEOL.push(n?nw+' words, route '+(n.tier||'?')+(n.pw?', looks paywalled':'')+(n.gated_preview?', looks like a preview':'')+(n.gate?', sign-up wall on the page':'')+(n.nofree?', page says not free':'')+(n.incomplete?', looks cut short':''):'nothing came back');if(WEOL.length>8)WEOL.shift();
    if(n&&(n.pw||n.gated_preview)&&!PAYRE.test(pwHost(a.link))&&nw>=350){n.pw=false;n.gated_preview=false}
-   if(online()&&(!n||n.pw||n.gated_preview)&&!PAYRE.test(pwHost(a.link)))weOwn(a.link).then(o=>{if(!o||acHas(a.link))return;
+   if(online()&&(!n||n.pw||n.gated_preview)&&!PAYRE.test(pwHost(a.link)))weOwn(a.link).then(o=>{/* a saved copy blocks it only when that copy is at least as long: the background download may have saved the same preview first */if(!o||(acGet(a.link)||'').replace(/<[^>]+>/g,'').length>=(o.textContent||'').length)return;
     weAuthor(a,o);const d=document.createElement('div');d.append(dropTitle(o.cloneNode(true),a.title));if(!acStoreOk(o,a))return;
     acPut(a.link,d.innerHTML,1);rtSet(a.link,d);saveSoon();if(WE.rd===a.link){a.whand=0;weFill(a,d.innerHTML)}});
    if(!n){weFail(a,S.offline||!navigator.onLine?'offline':'refused');return}
