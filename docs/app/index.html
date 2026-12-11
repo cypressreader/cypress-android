@@ -18774,6 +18774,7 @@ function renderWE(){
     or its name), not its number: the phone and the fold do not have the same pages in the same order. */
  const wePlace=(()=>{if(WE.want){const w=WE.want;WE.want=null;return w}const o=g.querySelector('.we-sc'),pg=o&&o.children[WE.pg|0];
   return pg&&WE.pgEd===weEd(WE.d).id?{id:pg.id||'',lab:pg.getAttribute('aria-label')||'',i:WE.pg|0}:null})();
+ let cvHeld=0;
  const d=WE.d,e=weEd(d),c0=e.cover||{},gone=WE.gone||new Set(),
   secs=e.sections.map((s,i)=>({s:gone.size?Object.assign({},s,{stories:s.stories.filter(st=>!gone.has(st.l))}):s,i})).filter(x=>x.s.stories.length),
   yp=(()=>{const ls=weYours(weKey(d)).filter(st=>!gone.has(st.l));if(ls.length){const at=secs.findIndex(x=>x.s.name==='Back page');secs.splice(at<0?secs.length:at,0,{s:{name:'Your pages',stories:ls},i:900})}return ls})(),
@@ -18785,7 +18786,7 @@ function renderWE(){
      report). But the COVER read `gone` afresh on every render, so each drop and each retry moved the cover story.
      It now reuses the story it settled on while that story is still in the book, so a cover changes at most once
      when its own story really is lost, and never flips back. A new edition (`rev`) or the other edition re-chooses. */
-  lead0=(()=>{if(WE.cvl&&WE.cvl.k===cvk){const s=secs.flatMap(x=>x.s.stories).find(st=>st.l===WE.cvl.l);if(s)return s}
+  lead0=(()=>{if(WE.cvl&&WE.cvl.k===cvk){const s=secs.flatMap(x=>x.s.stories).find(st=>st.l===WE.cvl.l);if(s){cvHeld=1;return s}}
    return (L0&&!gone.has(L0.l)?L0:null)||secs[0].s.stories[0]})(),heavy=c0.mood==='heavy';
  /* A COVER WITH NO PICTURE LOOKS FOR ONE (David, 28 Nov: 'If there isn't a picture it should look at other
     stories until it can find one'). The pipeline normally chooses the cover's picture, but an issue can reach
@@ -18794,11 +18795,12 @@ function renderWE(){
  let c=c0,lead=lead0;
  /* the cover's picture belongs to the story the cover was made for: if that story is not in the book, its picture does not stay behind over another story's headline (29 Nov 2026: a singer's photograph over 'USC marching band benched') */
  if(lead0!==L0)c=Object.assign({},c0,{photo:null,frame:0,draw:null,art:null});/* the settled lead, not merely whether L0 is in the book: the cover can be led by another story while L0 is present */
+ /* a HELD cover does not go looking in OTHER stories again: that search ran when it settled, and running it again after a lost story returned flipped the cover back to that story (tests/we_cover_hold.js) */
  if(!c.art&&!c.draw&&!wePhotoOk(c.photo,heavy,lead0.t)){const all=secs.flatMap(x=>x.s.stories),
    big=st=>!!(st&&st.photo&&Math.max(+st.photo.w||0,+st.photo.h||0)>=1000&&wePhotoOk(st.photo,heavy,st.t)),
    /* the cover's own story first: taking the first story in the book with a big enough photograph moved the
       cover story as stories came and went, and put a picture on the cover that was about something else. */
-   alt=big(lead0)?lead0:all.find(st=>big(st));
+   alt=big(lead0)?lead0:cvHeld?null:all.find(st=>big(st));
   if(alt){lead=alt;c=Object.assign({},c,{photo:alt.photo,frame:1})}}
  WE.cvl={k:cvk,l:lead&&lead.l};/* what the cover settled on, held until the story leaves the book or a new edition arrives */
  const dt=new Date(d.date+'T12:00:00'),date=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
