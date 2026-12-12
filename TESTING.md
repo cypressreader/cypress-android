@@ -3411,3 +3411,4 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 ## Unreleased (expert review x12: counts)
 - [ ] Daily cover player line says "40 stories · 1 hr 38 min" (not "40 left"); All Stories says "· 59 new". Settings > Look > Hide counts: numbers and the reading streak go, dots stay beside sites with something new.
 - x14/x21/x22 (messages): error messages now end with the next step; "Sleep timer stopped", "Remove limited sites…", shorter toasts and tips. Read a few on the phone (storage full, backup restore with a wrong file, Kindle send) — check none is cut off and each says what to do next.
+- x26 (web update check): on the website app, after a new version goes live, the "A new version of CyPress is ready" bar appears within a visit or two and Refresh opens the new version straight away (no second download). Settings > About > Check for updates says the right thing both ways.

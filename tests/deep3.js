@@ -218,11 +218,13 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  ck('update','update check parses version',await p.E(()=>/const APP_VERSION='([^']+)'/.test(document.documentElement.innerHTML)));
  await p.ctx.close()}
 {// update banner via http server
- const http=require('http'),fs=require('fs');let ver='2026.10.01a';const srv=http.createServer((q,r)=>{let t=fs.readFileSync(APP,'utf8');const cv=(t.match(/const APP_VERSION='([^']+)'/)||[])[1];if(ver!==cv)t=t.replace("const APP_VERSION='"+cv+"'","const APP_VERSION='"+ver+"'");r.writeHead(200,{'Content-Type':'text/html'});r.end(t)}).listen(8765);
+ const http=require('http'),fs=require('fs');let ver='2026.10.01a';const srv=http.createServer((q,r)=>{if(q.url.startsWith('/sw.js')){r.writeHead(200,{'Content-Type':'text/javascript'});return r.end(fs.readFileSync(require('path').join(__dirname,'../docs/app/sw.js')))}let t=fs.readFileSync(APP,'utf8');const cv=(t.match(/const APP_VERSION='([^']+)'/)||[])[1];if(ver!==cv)t=t.replace("const APP_VERSION='"+cv+"'","const APP_VERSION='"+ver+"'");r.writeHead(200,{'Content-Type':'text/html'});r.end(t)}).listen(8765);
  const ctx=await b.newContext({viewport:{width:884,height:1060}});const p=await ctx.newPage();await mock(p);await p.addInitScript(s=>{try{if(!localStorage.getItem('folio'))localStorage.setItem('folio',JSON.stringify(s))}catch(e){}},seed(SITES));
  await p.route('http://localhost:8765/**',r=>r.continue());
- await p.goto('http://localhost:8765/');await W(1200);ver='2026.10.01';await p.evaluate(()=>checkUpdate());await W(800);
- ck('update','new version banner',await p.evaluate(()=>!!$('#upd')));await p.screenshot({path:'/tmp/t/v3-upd.png',clip:{x:0,y:0,width:884,height:80}});
+ await p.goto('http://localhost:8765/');await W(1200);/* x26: the offline helper answers the check, so it has to be running */await p.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:10000}).catch(()=>{});ck('update','offline helper running',await p.evaluate(()=>!!navigator.serviceWorker.controller));
+ ver='2026.10.01';await p.evaluate(()=>checkUpdate());await W(800);
+ ck('update','new version banner',await p.evaluate(()=>!!$('#upd')));
+ {let big=0;p.on('response',x=>{if(new URL(x.url()).pathname==='/'&&x.request().resourceType()!=='document')big++});await p.evaluate(()=>{$('#upd').remove()});ver='2026.10.01a';await p.evaluate(()=>checkUpdate());await W(800);ck('update','same version: no banner',await p.evaluate(()=>!$('#upd')));ck('update','the page itself never downloads the app',big===0,'page fetches '+big)}await p.screenshot({path:'/tmp/t/v3-upd.png',clip:{x:0,y:0,width:884,height:80}});
  srv.close();await ctx.close()}
 
 /* 48 narrow cover screen */

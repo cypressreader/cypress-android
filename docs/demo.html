@@ -20632,14 +20632,17 @@ function whatsNew(){
  const d=document.createElement('dialog');d.id='wn';d.setAttribute('aria-label','What’s New');{const lk=LOGOS[S.logo]?S.logo:'tree';d.innerHTML=`<div class="wnh"><span class="wnlg" style="--lm:${mkLm(lk,1)}"></span><div><h2>What’s New</h2><small>CyPress ${esc(APP_LABEL)}</small></div><button class="ib" data-wnx aria-label="Close">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div><div class="sbox wnbox"><ul class="wnl">${CHANGES.slice(0,8).map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ul></div><div class="row"><button class="go" data-wnx>Got it</button></div>`}
  document.body.append(d);d.addEventListener('click',e=>{if(e.target.closest('[data-wnx]'))d.close()});d.addEventListener('close',()=>d.remove());setTimeout(()=>{if($('#shr')&&$('#shr').open){$('#shr').addEventListener('close',()=>{if(!d.open&&d.isConnected)d.showModal()},{once:true});return}if(!$('#ob')||!$('#ob').open)d.showModal()},1900);
 }
-async function checkUpdate(){
- if(NATIVE||!/^https?:/.test(location.protocol)||!navigator.onLine||$('#upd'))return;
- /* the offline copy is refreshed by the service worker on every visit, so read that first; the whole 2.6 MB page is downloaded again only when there is no saved copy */
- try{let t='';const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration().catch(()=>null);
-  if(reg){try{await reg.update()}catch(e){}try{const ck=(await caches.keys()).find(x=>/^cyp-web/.test(x)),c=ck&&await caches.open(ck),r=c&&(await c.match('./')||await c.match(location.pathname));if(r)t=await r.text()}catch(e){}}
-  if(!t)t=await (await fetch(location.pathname,{cache:'no-store',signal:AbortSignal.timeout(15000)})).text();const m=t.match(/const APP_VERSION='([^']+)'/);
-  if(m&&m[1]!==APP_VERSION){const b=document.createElement('div');b.id='upd';b.innerHTML=`<span>A new version of CyPress is ready</span><button class="go" data-upd>Refresh</button><button class="ib" data-updx aria-label="Later">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button>`;document.body.append(b);
-   b.addEventListener('click',e=>{const u=e.target.closest('[data-upd]');if(u){if(u.disabled)return;u.disabled=true;fetch(location.pathname,{cache:'no-store',signal:AbortSignal.timeout(20000)}).then(async r=>{/* the saved copy answers every reload, so the new page is stored first: Refresh used to land on the old version */const y=r.ok&&!r.redirected&&await r.clone().text();if(!y||!y.includes('const APP_VERSION='))return;for(const k of await caches.keys())if(/^cyp-web/.test(k))await (await caches.open(k)).put(new Request(location.origin+location.pathname.replace(/index\.html$/,'')),r.clone())}).catch(()=>{}).finally(()=>location.reload())}else if(e.target.closest('[data-updx]'))b.remove()})}}catch(e){}
+/* IS THERE A NEWER VERSION (expert review x26): the offline helper (sw.js) already asks the server "changed since my copy?"
+   on every visit and keeps the saved copy's version beside it. So the page asks it one question and it answers with that
+   version; the page never reads or downloads the 3 MB app itself. With no helper (first visit) the page is fresh anyway. */
+let updW=null;
+function checkUpdate(v){
+ if(NATIVE||!/^https?:/.test(location.protocol)||$('#upd'))return Promise.resolve();
+ if(v){if(v!==APP_VERSION){const b=document.createElement('div');b.id='upd';b.innerHTML=`<span>A new version of CyPress is ready</span><button class="go" data-upd>Refresh</button><button class="ib" data-updx aria-label="Later">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button>`;document.body.append(b);
+  /* the helper saved the new copy before it said so, so a reload opens it */
+  b.addEventListener('click',e=>{if(e.target.closest('[data-upd]'))location.reload();else if(e.target.closest('[data-updx]'))b.remove()})}return Promise.resolve()}
+ const c=navigator.onLine&&navigator.serviceWorker&&navigator.serviceWorker.controller;if(!c)return Promise.resolve();
+ return new Promise(r=>{updW=r;c.postMessage({type:'check'});setTimeout(r,15000)});
 }
 /* David 2026-10-31: the web app gets the same "Check for updates" row the Android app has (Settings > About CyPress > The app) */
 function webUpd(){
@@ -21526,7 +21529,7 @@ if(LIBBAD)setTimeout(()=>toast('Your library couldn’t be read. Restore a backu
 setTimeout(()=>{try{if(localStorage.getItem('folio-undo')!=='1')return;localStorage.removeItem('folio-undo');const prev=localStorage.getItem('folio-prev');localStorage.removeItem('folio-prev');/* the Undo below holds it; it is not kept forever */if(!prev)return;toast('Backup restored',()=>{try{freezeApp();libDrop();localStorage.setItem('folio',prev);localStorage.removeItem('folio-prev')}catch(err){FROZEN=false;toast('There isn’t enough storage space to undo');return}location.reload()})}catch(e){}},900);
 
 /* installable app support (works when hosted) */
-if('serviceWorker' in navigator&&!NATIVE&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{});/* the worker serves the saved copy first and fetches a fresh one behind it: when that one differs, the "new version" bar is offered */navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='update-ready')checkUpdate()})}
+if('serviceWorker' in navigator&&!NATIVE&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{});/* the worker serves the saved copy first and fetches a fresh one behind it: when that one differs, the "new version" bar is offered */navigator.serviceWorker.addEventListener('message',e=>{const d=e.data;if(d&&(d.type==='update-ready'||d.type==='ver')){if(d.v)checkUpdate(d.v);if(updW){updW();updW=null}}})}
 updVw();setAuto();applyTheme(false);startView();
 function mergePackFolders(){
  let moved=0,gone=0;const fk=f=>String(f.name).trim().toLowerCase();
