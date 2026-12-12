@@ -1,6 +1,6 @@
 # A second look at the app change
 
-Read Dec 12, 2:03 PM Pacific, against `origin/main` (16,187 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 12, 2:08 PM Pacific, against `origin/main` (16,615 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** The undo copy is now the library JSON.stringify(S) with its own `_split` marker removed and no folio:* parts. When Undo later writes it back after libDrop(), libJoin sees no parts and may lose them, and the saved/hl/read/hist data is also dropped.  
-  `localStorage.setItem('folio-prev',JSON.stringify(S));localStorage.setItem('folio-undo','1');kept=true`
+- **Likely wrong:** The label 'new' replaces 'unread' but the count variable still counts unread stories, so the text reads wrongly (e.g. '12 new') for older unread items.  
+  `new'}${nw?'`
