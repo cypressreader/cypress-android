@@ -16136,8 +16136,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.12c';const APP_LABEL='1.491';
-const CHANGES=["Stories from Google News no longer make Google think your phone is a robot. CyPress now looks up their real addresses one at a time and far less often, and it backs off for two hours if Google ever pushes back.","Photo credits under pictures inside edition stories are darker and easier to read."];
+const APP_VERSION='2026.12.12d';const APP_LABEL='1.492';
+const CHANGES=["On the open Fold and other wide screens, the Text button is back in a story's top bar, so you can switch between turning pages and scrolling, and change the font and size.","When scrolling through a story, the opening paragraph is the same size as the rest; the big first letter marks the start."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */

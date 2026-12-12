@@ -3356,3 +3356,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 ## 1.491 (Google News rate fix)
 - [ ] After a few refreshes, opening a Google News story (e.g. CNN, AP) opens the publisher's page, and Brave does not get Google's "automated queries" page.
 - [ ] If Google does push back, news-search sites still show headlines (from Bing) and the app stops asking Google for 2 hours.
+
+## 1.492
+- [ ] Fold, story open: a "Text" button sits between Listen and More; it opens the panel with Pages or scroll.
+- [ ] Scroll mode: the opening paragraph matches the others in size and spacing, and the big first letter spans two lines.
