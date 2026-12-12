@@ -67,6 +67,10 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   sizes x var(--csz) (deep3 large>medium). Grid 11/11 clean, deep/deep2/deep3/st3/flagship/cover_rules/masthead_gap/today_since 0 FAIL.
   Second look: weKdTick could restart wePreload every 3 s -> w.rt throttle 15 s (f69d881d). 1.488 MERGED to main 3:31 PM PT (f69d881d).
   1.488 APK built 3:56 PM PT (release v1082; first try failed on Maven 429, rerun green).
+  12 Dec: David: Kindle cover 'no life' -> exCover rewritten: nameplate band / picture band (T=430..B=H-400, full width) / cover-story headline band.
+  Picture = WE cover img (exKindle reads first '.we-cv' img + data-wepl), else lead story img, else the cypress mark large as art.
+  Contents 'smaller, easier to read': nav entries = headline + <small>site · N min</small>, no numbers, edition grouped by wsec runs.
+  On branch, NOT in a build yet (next = 1.489: whats-new + TESTING rows on bump). export_colophon/pdf_export_native/triage 0 FAIL.
   **NEXT 3 TASKS:** (1) David installs 1.488. (2) David's phone checks 1.487/1.488 (TESTING.md).
   (3) Green check low contrast on dark-green cards (self-check 11 Dec); Issue No. 18 captions.
   OLD: **NEXT 3 TASKS:** (1) Grid result; then ask David: build 1.488 with it? (whats-new line + TESTING row on build). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
