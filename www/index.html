@@ -20888,6 +20888,10 @@ async function relayCheck(force){
 
 /* ---------- back button: close layers instead of leaving the app ---------- */
 const LAYER=[];
+/* PREDICTIVE BACK ON THE FIRST SCREEN (expert review x19): the phone is told whether anything is open for Back to close.
+   With nothing open, its Back hook steps aside and Android shows its own "back to home" preview. Checked once per turn
+   of the event loop, after popstate and keepView have settled; only a change is sent. */
+let BKS=null,BKQ=0;function backSync(){if(BKQ||!NATIVE)return;BKQ=1;setTimeout(()=>{BKQ=0;const o=LAYER.length>0;if(o===BKS)return;const c=CyN();if(!c)return;BKS=o;Promise.resolve(c.backState({open:o})).catch(()=>{BKS=null})},0)}
 function drawer(o){const b=document.body;if(o===b.classList.contains('open'))return;if(o&&!side.on){side.on=1;if(side.d){side.d=0;side()}}const ae=document.activeElement;b.classList.toggle('open',o);/* focus goes into the drawer when it opens and back to the menu button when it closes */if(o&&b.classList.contains('narrow'))requestAnimationFrame(()=>{const f=[...document.querySelectorAll('body>aside :is(a[href],button):not([hidden])')].find(x=>x.getClientRects().length);if(f)f.focus({preventScroll:true})});else if(!o&&ae&&ae.closest&&ae.closest('body>aside')){const m=$('#menu');if(m)m.focus({preventScroll:true})}if(o&&fitSide.d){fitSide.d=0;/* R3 P5: the drawer starts sliding first; its rows are measured a frame later (measuring at once held the slide for most of a second) */requestAnimationFrame(()=>setTimeout(()=>{try{fitSide()}catch(e){}},0))}if(o)pushLayer('drawer');else dropLayer('drawer')}
 /* round two G2: unfolding to a wide screen forgets the open side bar, so Back is never spent on nothing */onRsz(()=>{if(document.body.classList.contains('open')&&getComputedStyle($('aside')).position!=='fixed')drawer(false)});
 window.cyBack=()=>{if(!LAYER.length)return false;history.back();return true};
@@ -20905,8 +20909,8 @@ let POPQ=[];
 let NAVAT=0;
 function navBusy(){return !!POPSKIP||POPQ.length>0||Date.now()-NAVAT<1500}
 try{if(history.state&&history.state.cp)history.replaceState(null,'')}catch(e){}
-function pushLayer(name){if(LAYER[LAYER.length-1]===name)return;LAYER.push(name);if(POPSKIP){POPQ.push(name);return}try{history.pushState({cp:name,n:LAYER.length},'')}catch(e){}}
-function dropLayer(name){const i=LAYER.lastIndexOf(name);if(i<0)return false;if(i===LAYER.length-1&&history.state&&history.state.cp===name){popSkip();history.back();}LAYER.splice(i,1);
+function pushLayer(name){if(LAYER[LAYER.length-1]===name)return;LAYER.push(name);backSync();if(POPSKIP){POPQ.push(name);return}try{history.pushState({cp:name,n:LAYER.length},'')}catch(e){}}
+function dropLayer(name){const i=LAYER.lastIndexOf(name);if(i<0)return false;backSync();if(i===LAYER.length-1&&history.state&&history.state.cp===name){popSkip();history.back();}LAYER.splice(i,1);
  if(name!=='view')keepView();return true}
 /* THE VIEW NEVER GOT ITS OWN BACK LEVEL IF ANYTHING WAS OPEN WHEN IT WAS DRAWN (1 Dec 2026, and this is the
    bug behind 'Back on a section page left the magazine at once', 'it kept kicking me back', and every
@@ -20940,7 +20944,7 @@ const DLG={};let DLGN=0;
 (()=>{const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){const was=this.open;sm.apply(this,arguments);if(!was&&this.open){const n='dlg:'+(this.id||'x')+':'+(++DLGN);this._ly=n;DLG[n]=this;pushLayer(n)}}})();
 document.addEventListener('close',e=>{const d=e.target;if(d&&d._ly){const n=d._ly;d._ly=null;delete DLG[n];dropLayer(n)}},true);
 addEventListener('popstate',()=>{
- NAVAT=Date.now();
+ NAVAT=Date.now();backSync();
  /* and after this has run, whichever way it ends: a dialog closed by Back empties the stack without going
     through dropLayer, and leaves the same hole. */
  Promise.resolve().then(keepView);
@@ -21437,7 +21441,7 @@ setTimeout(()=>{if(document.documentElement.classList.contains('boot')){try{rend
 /* one quiet retry for feeds that failed on launch (slow wifi, radio waking up) */
 setTimeout(()=>{if(S.offline||FROZEN||!navigator.onLine)return;S.feeds.filter(f=>state[f.id]==='err'&&!paused(f)&&!rfDead(f)).forEach(f=>load(f,true).catch(()=>{}))},15000);
 applyLogo();
-introAnim();whatsNew();smartNotice();setTimeout(checkUpdate,8000);setTimeout(relayCheck,6000);nativeSetup();
+introAnim();whatsNew();smartNotice();setTimeout(checkUpdate,8000);setTimeout(relayCheck,6000);nativeSetup();backSync();
 if(FIRST||!S.onboarded)setTimeout(()=>obOpen(false),60);
 setTimeout(()=>{if(S.sync)syncNow()},2000);
 

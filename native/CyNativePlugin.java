@@ -245,6 +245,18 @@ public class CyNativePlugin extends Plugin {
         }
     }
 
+    /* expert review x19: the page says whether anything is open for Back to close (see MainActivity.pageBack) */
+    @PluginMethod
+    public void backState(PluginCall call) {
+        try {
+            android.app.Activity a = getActivity();
+            if (a instanceof MainActivity) ((MainActivity) a).pageBack(Boolean.TRUE.equals(call.getBoolean("open", true)));
+        } catch (Exception e) {
+            // the hook stays on, as before
+        }
+        call.resolve();
+    }
+
     @PluginMethod
     public void info(PluginCall call) {
         try {

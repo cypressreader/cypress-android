@@ -38,7 +38,7 @@ async function mk(b,{native=false,gh={tag:'v7',notes:'Faster loading.\nUpdates i
    download:async a=>{rec('download',a);if(st.failDl)throw new Error('Download failed: HTTP 404');st.prog=0;for(let i=0;i<5;i++){await new Promise(r=>setTimeout(r,150));st.prog=(i+1)*20}return{size:100}},
    progress:async()=>({received:st.prog,total:100,busy:true}),
    install:async()=>{rec('install');if(!st.perm)throw new Error('NEEDS_PERMISSION')},
-   setBars:async a=>{rec('setBars',a)},shareFile:async a=>{rec('shareFile',a)},shareText:async a=>{rec('shareText',a)}}}};
+   backState:async a=>{rec('backState',a)},setBars:async a=>{rec('setBars',a)},shareFile:async a=>{rec('shareFile',a)},shareText:async a=>{rec('shareText',a)}}}};
  });
  await p.addInitScript(()=>{document.addEventListener('DOMContentLoaded',()=>{for(const sh of document.styleSheets){let r;try{r=sh.cssRules}catch(e){continue}for(let i=r.length-1;i>=0;i--){const t=r[i].selectorText||'';if(t==='.snav'||/^\.sgrp:not\(\.open\)/.test(t))sh.deleteRule(i)}}})});
  await p.addInitScript(s=>{try{if(!localStorage.getItem('folio'))localStorage.setItem('folio',JSON.stringify(s))}catch(e){}},S2());
@@ -161,6 +161,16 @@ const calls=(p,n)=>p.evaluate(n=>window.__calls.filter(c=>c[0]===n).map(c=>c[1])
   const r=await timed(p,'https://gamma.test/feed');
   ck('G','blocked site is never sent to a public relay in the app',!p.hits.some(h=>/allorigins|corsproxy|codetabs/.test(h.u)),JSON.stringify({ms:r.ms,lg:r.lg}));
   ck('G','log says direct failed',r.lg.some(x=>/^direct: /.test(x)),JSON.stringify(r.lg));
+  await p.ctx.close();}
+
+ /* ---------- H: predictive back (x19): the phone hears whether anything is open for Back to close ---------- */
+ {const p=await mk(b,{native:true});await W(300);
+  const last=async()=>{const c=await calls(p,'backState');return c.length?c[c.length-1].open:null};
+  ck('H','first screen: nothing open',await last()===false,JSON.stringify(await calls(p,'backState')));
+  await p.evaluate(()=>openReader(cur[0]));await W(500);
+  ck('H','story open: Back is ours',await last()===true);
+  await p.evaluate(()=>history.back());await W(700);
+  ck('H','story closed: nothing open again',await last()===false,JSON.stringify({c:await calls(p,'backState'),L:await p.evaluate(()=>LAYER.slice())}));
   await p.ctx.close();}
 
  await b.close();

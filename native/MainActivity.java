@@ -25,6 +25,20 @@ public class MainActivity extends BridgeActivity {
     private static final String TAG = "CyMainActivity";
     private final Handler handler = new Handler(Looper.getMainLooper());
     private OnBackPressedCallback backCallback;
+    /* expert review x19: whether the page has anything open that Back should close. On the first screen with nothing open
+       the page says false, this hook steps aside, and Android itself handles Back - with its own predictive "back to home"
+       animation. Until the page first says, the hook stays on, as before. */
+    private volatile boolean pageOpen = true;
+
+    public void pageBack(final boolean open) {
+        pageOpen = open;
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (backCallback != null) backCallback.setEnabled(pageOpen);
+            }
+        });
+    }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -138,7 +152,7 @@ public class MainActivity extends BridgeActivity {
             try {
                 getOnBackPressedDispatcher().onBackPressed();
             } finally {
-                backCallback.setEnabled(true);
+                backCallback.setEnabled(pageOpen);
             }
         } catch (Throwable t) {
             try {
