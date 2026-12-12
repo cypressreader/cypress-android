@@ -16257,7 +16257,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.12.12c';const APP_LABEL='1.491';
-const CHANGES=["Stories from Google News no longer make Google think your phone is a robot. CyPress now looks up their real addresses one at a time and far less often, and it backs off for two hours if Google ever pushes back."];
+const CHANGES=["Stories from Google News no longer make Google think your phone is a robot. CyPress now looks up their real addresses one at a time and far less often, and it backs off for two hours if Google ever pushes back.","Photo credits in the edition are a touch darker, so they stay easy to read on every cover color."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -20653,7 +20653,7 @@ function gnSave(){try{const k=Object.keys(GNC);if(k.length>500)k.slice(0,k.lengt
 function gnDecode(link){try{const m=/news\.google\.com\/(?:rss\/)?(?:articles|read)\/([A-Za-z0-9_-]+)/.exec(link||'');if(!m)return'';let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const x=atob(b).match(/https?:\/\/[\x21-\x7e]+/);if(!x)return'';return /^https?:\/\/(?!news\.google\.)/.test(x[0])?x[0]:''}catch(e){return''}}
 /* David 2026-12-12: Google showed his phone (and his browser) its 'automated queries' page. Every news-search story cost two Google requests to find its real address, 24 at a time per site on each refresh, plus one per picture lookup.
  Now: one lookup at a time, 1.2 s apart, a story you open goes first, background lookups stop at 30 an hour, and when Google refuses, nothing more is asked of it for 2 hours */
-let GNB=+(localStorage.getItem('folio-gnb')||0);const GNT=[],GNQ=[];let GNR=0;
+let GNB=0;try{GNB=+(localStorage.getItem('folio-gnb')||0)}catch(e){}const GNT=[],GNQ=[];let GNR=0;
 const gnOff=()=>Date.now()<GNB;
 function gnStop(){GNB=Date.now()+72e5;try{localStorage.setItem('folio-gnb',GNB)}catch(e){}}
 function gnPump(){if(GNR||!GNQ.length)return;GNR=1;GNQ.shift()()}

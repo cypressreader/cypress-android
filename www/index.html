@@ -20533,7 +20533,7 @@ function gnSave(){try{const k=Object.keys(GNC);if(k.length>500)k.slice(0,k.lengt
 function gnDecode(link){try{const m=/news\.google\.com\/(?:rss\/)?(?:articles|read)\/([A-Za-z0-9_-]+)/.exec(link||'');if(!m)return'';let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const x=atob(b).match(/https?:\/\/[\x21-\x7e]+/);if(!x)return'';return /^https?:\/\/(?!news\.google\.)/.test(x[0])?x[0]:''}catch(e){return''}}
 /* David 2026-12-12: Google showed his phone (and his browser) its 'automated queries' page. Every news-search story cost two Google requests to find its real address, 24 at a time per site on each refresh, plus one per picture lookup.
  Now: one lookup at a time, 1.2 s apart, a story you open goes first, background lookups stop at 30 an hour, and when Google refuses, nothing more is asked of it for 2 hours */
-let GNB=+(localStorage.getItem('folio-gnb')||0);const GNT=[],GNQ=[];let GNR=0;
+let GNB=0;try{GNB=+(localStorage.getItem('folio-gnb')||0)}catch(e){}const GNT=[],GNQ=[];let GNR=0;
 const gnOff=()=>Date.now()<GNB;
 function gnStop(){GNB=Date.now()+72e5;try{localStorage.setItem('folio-gnb',GNB)}catch(e){}}
 function gnPump(){if(GNR||!GNQ.length)return;GNR=1;GNQ.shift()()}
