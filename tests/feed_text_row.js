@@ -1,4 +1,4 @@
-/* "Feed text size" sits in the main list of Look and Layout, directly after "Story card size" (not buried in More Options), and its section reset restores Comfortable. */
+/* "Story list text size" sits in the main list of Look and Layout, directly after "Story card size" (not buried in More Options), and its section reset restores Comfortable. */
 const {APP,OUT}=require('./env');const {mock,PW}=require('./mock');const {chromium}=require(PW);
 let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else console.log('ok',n)};
 (async()=>{
@@ -17,7 +17,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    document.querySelector('#set').scrollTo&&0;
    return o});
   const t='['+W+'] ';
-  ck(t+'Feed text size comes right after Story card size',r.i>=0&&r.j===r.i+1,JSON.stringify(r.rows));
+  ck(t+'Story list text size comes right after Story card size',r.i>=0&&r.j===r.i+1,JSON.stringify(r.rows));
   ck(t+'it is in the main list, not under More Options',r.j>=0&&!r.more&&r.visible,JSON.stringify(r));
   ck(t+'the section reset puts it back to Comfortable',r.before==='l'&&r.after==='m'&&r.ts===undefined,JSON.stringify([r.before,r.after,r.ts]));
   ck(t+'no page errors',!errs.length,errs[0]);await p.close();
