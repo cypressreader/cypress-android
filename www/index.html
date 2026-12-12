@@ -5965,6 +5965,22 @@ html body #rd#rd .cols .body p.dropcap .dcl{font-variant-caps:all-small-caps;let
 /* inside this issue: three pictures from the book on the right page of the cover */
 .we .we-cv.we-cs2 .we-inh{margin:0 0 2.6cqw;font:700 max(9px,2.3cqw)/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#f3ecdc;opacity:.9}
 .we .we-cv.we-cs2 .we-cls.we-ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.4cqw}
+/* THE PICTURE MELTS INTO THE COVER (David, 12 Dec 2026, picking 2 of 5 for the phone and 4 of 5 for the Fold from
+   https://claude.ai/artifact/Q5uaTtsFP4bEtC3omaJN3V, like a music player's now-playing screen). A tiny blurred copy of the
+   photo, drawn once on a 48 px canvas and stretched, is the page; the photo itself runs to the edges and dissolves into it.
+   weMelt places it so the subject (the photo's focus point) never sits under the words, or leaves the cover as it was. */
+.we-cv .we-mb{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.we-cv.we-melt::before{display:none}
+.we-cv.we-melt .we-ci{position:relative;z-index:2}
+.we-cv .we-mh{position:absolute;left:0;right:0;top:0;overflow:hidden;z-index:1;pointer-events:none;-webkit-mask:linear-gradient(transparent var(--mt,0%),#000 var(--mt2,0%),#000 var(--mf,70%),transparent);mask:linear-gradient(transparent var(--mt,0%),#000 var(--mt2,0%),#000 var(--mf,70%),transparent)}
+.we-cv .we-mh img{position:absolute;max-width:none;object-fit:fill;display:block}
+.we-cv .we-mh::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--mbg,#071a11) 70%,transparent) var(--ms,22%),transparent calc(var(--ms,22%) + 9%))}.we.we .we-cv.we-melt .we-cf figcaption{background:color-mix(in srgb,var(--mbg,#071a11) 88%,transparent);padding:3px 6px;opacity:1;width:fit-content}
+.we-cv.we-melt .we-cf{background:none}
+.we-cv.we-melt .we-cf img{visibility:hidden}
+.we-cv.we-melt .we-top :is(h2,.we-dl):where(h2),.we-cv.we-melt .we-top :is(h2,.we-dl):where(.we-dl),.we-cv.we-melt .we-ex{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+
+.we .we-cv.we-cs.we-melt .we-csf{-webkit-mask:var(--mx),linear-gradient(#000 var(--mf,50%),transparent var(--mz,70%));-webkit-mask-composite:source-in;mask:var(--mx),linear-gradient(#000 var(--mf,50%),transparent var(--mz,70%));mask-composite:intersect}
+.we .we-cv.we-cs.we-melt .we-csf img{object-fit:fill}
 .we .we-cv.we-cs2 .we-cls.we-ins li,.we .we-cv.we-cs2 .we-cdk+.we-cls.we-ins li:first-child{padding:0;border:0}
 .we .we-cv.we-cs2 .we-ins a{display:block;color:inherit;text-decoration:none}
 .we .we-cv.we-cs2 .we-ins img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:.8cqw;margin:0 0 2cqw}
@@ -17934,6 +17950,58 @@ const WE_BIG=1600,WE_SM=600;/* a cover is printed full-bleed and needs the big f
 /* shown from the publisher's own server, never copied or stored; the page is already complete without it,
    so a late, missing or too-small picture is simply dropped (never a placeholder box). Story pages are built
    when the reader opens a story, long after the edition was drawn, so they are wired through here too. */
+/* weMelt: see the CSS note at .we-mb. The subject is a box round the photo's focus point (the edition's photo eye marks it,
+   else the upper middle the crop already keeps); the words are every line of text on the cover, measured. It tries the
+   photo as it falls, then slid, then zoomed in (never past double), then (phone) starting below the masthead; failing
+   all of that the cover stays exactly as it was. Drawn once per cover and after a resize, never during a page turn. */
+let WEM=0;function weMeltSoon(cv){if(!cv)return;cancelAnimationFrame(WEM);WEM=requestAnimationFrame(()=>{try{weMelt(cv)}catch(e){elog&&elog('weMelt',e)}})}
+addEventListener('resize',()=>{clearTimeout(weMeltSoon.t);weMeltSoon.t=setTimeout(()=>document.querySelectorAll('.we-cv.we-cf-host,.we-cv.we-cs1').forEach(weMeltSoon),300)});
+function weMelt(cv){
+ if(!cv||!cv.isConnected)return;
+ const fold=cv.classList.contains('we-cs');
+ const pages=fold?[cv.classList.contains('we-cs1')?cv:cv.previousElementSibling,null]:[cv];if(fold)pages[1]=pages[0]&&pages[0].nextElementSibling;
+ if(pages.some(x=>!x||!x.isConnected))return;
+ const im=(fold?pages[0].querySelector('.we-csf img'):cv.querySelector('.we-cf img'));if(!im||!im.naturalWidth)return;
+ if(!fold)cv.classList.add('we-cf-host');
+ const undo=()=>{for(const pg of pages){pg.classList.remove('we-melt');pg.querySelectorAll('.we-mb,.we-mh').forEach(x=>x.remove());pg.querySelectorAll('.we-csf').forEach(f=>{f.removeAttribute('style');const i=f.querySelector('img');if(i)i.style.cssText=i.dataset.weos||''})}};
+ undo();
+ const R0=pages[0].getBoundingClientRect(),R1=pages[pages.length-1].getBoundingClientRect(),W=R1.right-R0.left,H=R0.height;if(W<50||H<50)return;
+ const iw=im.naturalWidth,ih=im.naturalHeight;
+ const fp=(im.style.objectPosition||'').match(/([\d.]+)%\s+([\d.]+)%/),fx=fp?+fp[1]/100:.5,fy=fp?+fp[2]/100:(fold?.38:.3);
+ const sb=[Math.max(0,fx-.11),Math.max(0,fy-.13),Math.min(1,fx+.11),Math.min(1,fy+(fy<.6?.2:.13))];/* the subject: a face-sized box round the focus point, longer below it when the focus is high (it sits on the eyes; the chin is under them) */
+ const words=[];for(const pg of pages){const w=document.createTreeWalker(pg.querySelector('.we-ci')||pg,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())){if(!t.nodeValue.trim())continue;const el=t.parentElement;if(!el||!el.getClientRects().length||el.closest('option,select,figcaption'))continue;/* the photo credit is a few small letters at the picture's own edge */const r=document.createRange();r.selectNodeContents(t);for(const q of r.getClientRects())if(q.width>1)words.push([q.left-R0.left-6,q.top-R0.top-6,q.right-R0.left+6,q.bottom-R0.top+6])}
+  const sel=pg.querySelector('.we-ed');if(sel){const q=sel.getBoundingClientRect();words.push([q.left-R0.left-6,q.top-R0.top-6,q.right-R0.left+6,q.bottom-R0.top+6])}}
+ let top=0,bot,sharp;/* the picture's box, and the part of it that stays sharp */
+ if(fold){const dk=pages[1].querySelector('.we-cdk,.we-inh,.we-cls');const y=dk?dk.getBoundingClientRect().top-R0.top:H*.5;bot=H;sharp=[.42*W,0,W,Math.max(H*.3,y-14)+H*.05]}
+ else{const fg=cv.querySelector('.we-cf');const fr=fg.getBoundingClientRect();bot=Math.min(H,fr.bottom-R0.top+H*.01);sharp=[0,0,W,fr.bottom-R0.top-H*.06]/* the photo has faded out before the story rows under it start */}
+ const fe=fold?Math.max(H*.3,sharp[3]-H*.05)+H*.18:0;/* the Fold: where the picture has faded out */
+ const fit=(t0)=>{const bh=bot-t0,sc=Math.max(W/iw,bh/ih);let best=null,bd=1e9;
+  /* the Fold may also print the picture SMALLER than the spread: it fades into the blur below and to the left anyway, so it only has to reach the top, the right edge, and past both fades */
+  for(const z of fold?[1,.95,.9,.85,.8,.75,.7,1.1,1.2,1.35,1.5]:[1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2]){if(best)break;const w=iw*sc*z,h=ih*sc*z;if(w<W*.88||h<Math.min(bh,fe||bh))continue;
+  for(let ax=0;ax<=1.001;ax+=.05)for(let ay=0;ay<=1.001;ay+=.05){
+   const ox=w>=W?(w-W)*ax:w-W,oy=Math.max(0,h-(fold?fe:bh))*ay,pd=.02*W,r=[sb[0]*w-ox-pd,t0+sb[1]*h-oy-pd,sb[2]*w-ox+pd,t0+sb[3]*h-oy+pd];
+   if(r[0]<sharp[0]-2||r[2]>sharp[2]+2||r[1]<Math.max(sharp[1],t0)-2||r[3]>sharp[3]+2)continue;
+   if(words.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]))continue;
+   const d=(ax-fx)**2+(ay-fy)**2;if(d<bd){bd=d;best={w,h,ox,oy,t0,z}}}}
+  return best};
+ let b=fit(0);
+ if(!b&&!fold){const tp=cv.querySelector('.we-top');if(tp){const t0=tp.getBoundingClientRect().bottom-R0.top+8;if(t0<sharp[3]-H*.15)b=fit(t0)}}
+ if(!b)return;/* nothing keeps the subject clear: today's cover stays framed */
+ let bg='#071a11';for(let e=pages[0];e;e=e.parentElement){const c=getComputedStyle(e).backgroundColor;if(c&&!/^transparent$|,\s*0\)$/.test(c)){bg=c;break}}/* the page itself is see-through: its color is on a parent */
+ const lift=(m=>m?`rgb(${m.slice(0,3).map(v=>Math.min(255,Math.round(+v*1.15))).join()})`:bg)(bg.match(/\d+/g));/* a touch lighter than the page: the multiplied photo still shows its color */
+ pages.forEach((pg,k)=>{
+  const cvs=document.createElement('canvas');cvs.className='we-mb';cvs.width=48;cvs.height=48;cvs.setAttribute('aria-hidden','true');
+  try{const x=cvs.getContext('2d'),pr=pg.getBoundingClientRect(),sx=(pr.left-R0.left)/W,sw=pr.width/W;x.filter='blur(3px) saturate(1.6)';x.drawImage(im,iw*sx,0,iw*sw,ih,-6,-6,60,60);x.filter='none';x.globalCompositeOperation='multiply';x.fillStyle=lift;x.fillRect(0,0,48,48)/* MULTIPLIED by the page color: a white photograph comes out as the page itself and anything darker darker still, so every line holds at least as well as on the plain cover (other sites' pictures cannot be measured) */}catch(e){}
+  pg.prepend(cvs);pg.classList.add('we-melt');pg.style.setProperty('--mbg',bg)});
+ if(fold){const fm=Math.max(30,sharp[3]-H*.05)/H*100;
+  pages.forEach((pg,k)=>{const f=pg.querySelector('.we-csf'),i=f&&f.querySelector('img');if(!i)return;const pl=pg.getBoundingClientRect().left-R0.left,pw=pg.getBoundingClientRect().width;
+   if(i.dataset.weos===undefined)i.dataset.weos=i.style.cssText;i.style.cssText=`width:${b.w}px;height:${b.h}px;left:${-b.ox-pl}px;top:${-b.oy}px;object-position:0 0`;
+   const a0=(.12*W-pl)/pw*100,a1=(.46*W-pl)/pw*100;f.style.setProperty('--mx',k?'linear-gradient(#000,#000)':`linear-gradient(90deg,transparent ${a0.toFixed(1)}%,#000 ${a1.toFixed(1)}%)`);f.style.setProperty('--mf',fm.toFixed(1)+'%');f.style.setProperty('--mz',Math.min(100,fm+18).toFixed(1)+'%')})}
+ else{const hb=document.createElement('div');hb.className='we-mh';hb.setAttribute('aria-hidden','true');hb.style.height=bot+'px';
+  if(b.t0){hb.style.setProperty('--mt',(b.t0/bot*100).toFixed(1)+'%');hb.style.setProperty('--mt2',(b.t0/bot*100+14).toFixed(1)+'%')}
+  hb.style.setProperty('--mf',(sharp[3]/bot*100).toFixed(1)+'%');{const tp=cv.querySelector('.we-top');if(tp)hb.style.setProperty('--ms',((tp.getBoundingClientRect().bottom-R0.top)/bot*100).toFixed(1)+'%')}/* the masthead's own dark band */
+  const c=new Image();c.alt='';c.referrerPolicy='no-referrer';c.src=im.currentSrc||im.src;c.style.cssText=`width:${b.w}px;height:${b.h}px;left:${-b.ox}px;top:${b.t0-b.oy}px`;hb.append(c);cv.querySelector('.we-mb').after(hb)}
+}
 function wePics(root){if(!root)return;root.querySelectorAll('.we-ph,[data-wep],.we-tm').forEach(im=>{if(im.dataset.wewired)return;im.dataset.wewired='1';
   /* Every page of the edition is in the document from the start, so its pictures are already downloading long
      before the page is turned to - but a picture is DECODED when it is first painted, and that lands in the
@@ -17944,7 +18012,8 @@ function wePics(root){if(!root)return;root.querySelectorAll('.we-ph,[data-wep],.
   shown=()=>{if(!im.isConnected)return;if(Math.max(im.naturalWidth,im.naturalHeight)<(cov?WE_BIG:WE_SM))return off();
    if(cov){im.parentNode.classList.add('we-on');weFit()}
    else{box.classList.add('we-ok');if(Math.max(im.naturalWidth,im.naturalHeight)<1200)box.classList.add('we-fsm');/* a small file is never printed large */
-    (WE.pic=WE.pic||new Set()).add(box.getAttribute('data-wepl')||'');const pg=box.closest('.we-pg[data-fit]');if(pg)weFitPg(pg)}};
+    (WE.pic=WE.pic||new Set()).add(box.getAttribute('data-wepl')||'');const pg=box.closest('.we-pg[data-fit]');if(pg)weFitPg(pg)}
+   if(box.matches('.we-cf,.we-csf'))weMeltSoon(box.closest('.we-cv'))};
   im.onerror=off;im.onload=shown;if(im.complete&&im.naturalWidth)shown()})}
 /* issue 47 item 3 ASKED for a picture on every story, and the answer was a drawn mark - a shape on a colored
    ground - wherever no photograph passed. David, 2026-11-27: the marks mean nothing. Two circles in a red and blue
