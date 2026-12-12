@@ -3407,3 +3407,6 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 
 ## Unreleased (expert review x11: card letter)
 - [ ] Picture-less cards (site-color cards): the faint letter is a small monogram top right, beside the site name, never under the headline or the time row - day and night, All Stories and Search.
+
+## Unreleased (expert review x12: counts)
+- [ ] Daily cover player line says "40 stories · 1 hr 38 min" (not "40 left"); All Stories says "· 59 new". Settings > Look > Hide counts: numbers and the reading streak go, dots stay beside sites with something new.

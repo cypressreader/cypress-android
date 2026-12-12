@@ -10,8 +10,8 @@ const P=k=>'<p>'+('Paragraph '+k+' of the story with enough ordinary words to ma
   /* reader: the Aa popover */
   await p.evaluate(async html=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());const f=S.feeds[0];const a={feedId:f.id,title:'Aa story',link:'https://w.test/aa',date:Date.now(),summary:'x',img:'',html};items[f.id]=[a,...(items[f.id]||[])];S.sel='all';S.scroll='vertical';S.fs=18;S.lh=1.68;S.sep=false;render();await openReader(a);await new Promise(r=>setTimeout(r,2200))},P(1)+P(2)+P(3)+P(4));
   const q=(sel)=>p.evaluate(s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return {hidden:e.hidden,w:Math.round(r.width),h:Math.round(r.height),disp:cs.display,exp:e.getAttribute('aria-expanded'),role:e.getAttribute('role'),txt:e.textContent.trim().slice(0,40)}},sel);
-  const openAa=async()=>{await p.click('#mo');await p.waitForTimeout(150);await p.click('[data-act=aa]');await p.waitForTimeout(100);await p.evaluate(()=>{const d=document.getElementById('aamored');if(d)d.open=true})/* S-02: spacing and sepia sit under More */;};
-  ck(t+'the reader bar has no Aa buttons (Text and appearance is in the ... menu)',!(await q('#raa'))&&!(await q('#raaf')));
+  /* 12 Dec 2026: Aa is a story-bar button again (#aab, 'Text'), no longer in the ... menu */const openAa=async()=>{await p.click('#aab');await p.waitForTimeout(100);await p.evaluate(()=>{const d=document.getElementById('aamored');if(d)d.open=true})/* S-02: spacing and sepia sit under More */;};
+  ck(t+'the reader bar has one Text button (#aab) and none of the old Aa pair',!!(await q('#aab'))&&!(await q('#raa'))&&!(await q('#raaf')));
   await openAa();await p.waitForTimeout(300);
   let pop=await q('#aapop');ck(t+'tapping Aa opens the popover (a dialog, on screen)',pop&&!pop.hidden&&pop.w>200&&pop.role==='dialog',JSON.stringify(pop));
   
@@ -31,7 +31,7 @@ const P=k=>'<p>'+('Paragraph '+k+' of the story with enough ordinary words to ma
   await p.click('#aapop [data-sc="vertical"]');await p.waitForTimeout(400);
   await p.keyboard.press('Escape');await p.waitForTimeout(200);
   const esc=await p.evaluate(()=>({hid:document.getElementById('aapop').hidden,foc:document.activeElement&&document.activeElement.id,rd:document.getElementById('rd').classList.contains('on')}));
-  ck(t+'Escape closes the popover, returns focus to the ... button and leaves the story open',esc.hid&&esc.foc==='mo'&&esc.rd,JSON.stringify(esc));
+  ck(t+'Escape closes the popover, returns focus to the Text button and leaves the story open',esc.hid&&esc.foc==='aab'&&esc.rd,JSON.stringify(esc));
   await openAa();await p.waitForTimeout(200);await p.evaluate(()=>{const e=document.querySelector('.cols .tt')||document.querySelector('.cols .body p');e.dispatchEvent(new MouseEvent('click',{bubbles:true}))});await p.waitForTimeout(250);await p.evaluate(()=>{document.getElementById('rd').classList.remove('hbar','nobar','chromeoff')});
   ck(t+'tapping the story closes the popover',await p.evaluate(()=>document.getElementById('aapop').hidden));
   await openAa();await p.waitForTimeout(200);await p.click('#aamore');await p.waitForTimeout(700);
