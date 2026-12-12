@@ -7476,7 +7476,7 @@ async function og(a){
  if(!ogNet())return'';
  if(OGF[a.link]&&Date.now()-OGF[a.link]<864e5)return'';
  try{
-  const L=await gnResolve(a.link);if(/(^|\.)google\.com$/.test(new URL(L).hostname))return'';
+  const L=await gnResolve(a.link,1);if(/(^|\.)google\.com$/.test(new URL(L).hostname))return'';
   await ogSlot();let pg;try{pg=await fetchText(L,t=>/<meta/i.test(t))}finally{ogFree()}
   await bgGate();/* parse once the finger is still */
   const d=new DOMParser().parseFromString(pg,'text/html');
@@ -20611,7 +20611,7 @@ function fallbackScope(f){
 }
 const inSection=(link,sec)=>{if(!sec)return true;try{return new RegExp('/'+sec.replace(/[^a-z0-9]/g,'')+'([/-]|$)','i').test(new URL(link).pathname.replace(/[^a-z0-9/-]/gi,'').toLowerCase())||new RegExp('/'+sec+'([/-]|$)','i').test(new URL(link).pathname.toLowerCase())}catch(e){return false}};
 async function gnewsFeed(f,s,why){
- const lg=FLG[f.id]=FLG[f.id]||[];
+ const lg=FLG[f.id]=FLG[f.id]||[];if(gnOff()){lg.push('Google News is turning CyPress away for now, so Bing is asked instead');throw new Error('google resting')}
  const sc=fallbackScope(f);if(!sc.ok){lg.push('Headline search not used: this feed is one section of '+s+', and a search for the whole site would fill it with the site’s other stories');throw new Error('no safe fallback')}
  /* refreshing several times in a few minutes made Google turn every site away at once (8 sites offline together, 2026-11-16): a site Google answered for in the last 10 minutes keeps its stories and is not asked again */
  {const t=gnewsFeed.t[f.id],held=items[f.id]||[];if(t&&Date.now()-t<6e5&&held.length){lg.push('Google News was asked a few minutes ago, kept the stories already here');return held.slice()}}
@@ -20651,30 +20651,45 @@ async function bingFeed0(f,why,s){
 const GNC=(()=>{try{return JSON.parse(localStorage.getItem('folio-gn'))||{}}catch(e){return{}}})(),GNF=new Map(),GNP={};
 function gnSave(){try{const k=Object.keys(GNC);if(k.length>500)k.slice(0,k.length-400).forEach(x=>delete GNC[x]);localStorage.setItem('folio-gn',JSON.stringify(GNC))}catch(e){}}
 function gnDecode(link){try{const m=/news\.google\.com\/(?:rss\/)?(?:articles|read)\/([A-Za-z0-9_-]+)/.exec(link||'');if(!m)return'';let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const x=atob(b).match(/https?:\/\/[\x21-\x7e]+/);if(!x)return'';return /^https?:\/\/(?!news\.google\.)/.test(x[0])?x[0]:''}catch(e){return''}}
-async function gnBatch(link){
+/* David 2026-12-12: Google showed his phone (and his browser) its 'automated queries' page. Every news-search story cost two Google requests to find its real address, 24 at a time per site on each refresh, plus one per picture lookup.
+ Now: one lookup at a time, 1.2 s apart, a story you open goes first, background lookups stop at 30 an hour, and when Google refuses, nothing more is asked of it for 2 hours */
+let GNB=+(localStorage.getItem('folio-gnb')||0);const GNT=[],GNQ=[];let GNR=0;
+const gnOff=()=>Date.now()<GNB;
+function gnStop(){GNB=Date.now()+72e5;try{localStorage.setItem('folio-gnb',GNB)}catch(e){}}
+function gnPump(){if(GNR||!GNQ.length)return;GNR=1;GNQ.shift()()}
+async function gnBatch(link,bg){
+ if(gnOff())return'';
+ if(bg){const n=Date.now();while(GNT.length&&n-GNT[0]>36e5)GNT.shift();if(GNT.length>=30)return'';GNT.push(n)}
+ await new Promise(r=>{bg?GNQ.push(r):GNQ.unshift(r);gnPump()});
+ try{return gnOff()?'':await gnBatch0(link)}finally{setTimeout(()=>{GNR=0;gnPump()},1200)}
+}
+async function gnBatch0(link){
  const id=(/(?:articles|read)\/([^/?#]+)/.exec(link)||[])[1];if(!id)return'';
  const h={headers:NHDR,signal:AbortSignal.timeout(6500)};
- const pg=await (await fetch('https://news.google.com/rss/articles/'+id,h)).text();
+ const r0=await fetch('https://news.google.com/rss/articles/'+id,h),pg=await r0.text();
+ if(r0.status===429||/\/sorry\//.test(r0.url)||/unusual traffic|automated queries/i.test(pg)){gnStop();return''}
  const sg=/data-n-a-sg="([^"]+)"/.exec(pg),ts=/data-n-a-ts="([^"]+)"/.exec(pg);if(!sg||!ts)return'';
  const req=JSON.stringify([[['Fbv4je',JSON.stringify(['garturlreq',[['X','X',['X','X'],null,null,1,1,'US:en',null,1,null,null,null,null,null,0,1],'X','X',1,[1,1,1],1,1,null,0,0,null,0],id,+ts[1],sg[1]]),null,'generic']]]);
  const r=await fetch('https://news.google.com/_/DotsSplashUi/data/batchexecute',{method:'POST',headers:{...NHDR,'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'f.req='+encodeURIComponent(req),signal:AbortSignal.timeout(6500)});
+ if(r.status===429){gnStop();return''}
  const x=/garturlres\\*",\\*"(https?:[^"\\]+)/.exec(await r.text());return x?x[1].replace(/\\u003d/g,'=').replace(/\\u0026/g,'&'):'';
 }
-function gnResolve(link){
+function gnResolve(link,bg){
  if(!/news\.google\.com\/(rss\/)?(articles|read)\//.test(link||''))return Promise.resolve(link);
  if(GNC[link])return Promise.resolve(GNC[link]);
- const t=GNF.get(link);if(t&&Date.now()-t<90000)return Promise.resolve(link);
- if(GNP[link])return GNP[link];
- return GNP[link]=(async()=>{
-  let u=gnDecode(link);if(!u&&NATIVE){try{u=await gnBatch(link)}catch(e){}}
-  delete GNP[link];
+ const t=GNF.get(link);if(bg&&t&&Date.now()-t<90000)return Promise.resolve(link);
+ const k=bg?link:'!'+link;/* a story you open never waits behind a background lookup of the same link */
+ if(GNP[k])return GNP[k];
+ return GNP[k]=(async()=>{
+  let u=gnDecode(link);if(!u&&NATIVE){try{u=await gnBatch(link,bg)}catch(e){}}
+  delete GNP[k];
   if(u){GNC[link]=u;gnSave();return u}GNF.set(link,Date.now());return link;
  })();
 }
 /* resolve the newest Google News links ahead of time so opening a story is instant */
 async function gnPrefetch(list){
- const q=(list||[]).filter(a=>a&&/news\.google\.com/.test(a.link||'')&&!GNC[a.link]).slice(0,24);let n=0;
- await Promise.all([0,1,2,3,4].map(async()=>{while(n<q.length){const a=q[n++];try{await gnResolve(a.link)}catch(e){}}}));
+ const q=(list||[]).filter(a=>a&&/news\.google\.com/.test(a.link||'')&&!GNC[a.link]).slice(0,6);
+ for(const a of q){if(gnOff())break;try{await gnResolve(a.link,1)}catch(e){}}
 }
 const isGnews=u=>/news\.google\.com\/rss\/search/.test(u||'');
 const isHead=u=>isBing(u)||isGnews(u);
