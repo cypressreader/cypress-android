@@ -438,3 +438,4 @@ David's phone + Brave got Google's "sorry" page; a Brain Pickings story failed (
 - keep_redraw flake FOUND: Daily back page countdown 'in N min' (nextEdition) ticked between snapshots -> piece rewritten. Test now holds nextEdition still. All guards 0, deep 0 on 2768cf8c.
 - Phone cover: lead story moved directly under the photo (before the cover lines) when the cover has a photo (cvf); CSS .we-fr .we-lead+.we-cls. Guards + grid running.
 - 1.494 = 2026.12.12f (color wash, every face, lead under photo, keep_redraw + phone legibility guard). Grid 11/11, guards 0, reviews clean. Merging 1:0x AM PT.
+- No. 18 re-marked (09:18Z rev): Randy Newman/Taylor Swift photo faces [[12,5,36,58],[62,3,86,58]] (Fold -> framed, phone melts with both whole); surfer focus 55 -> [50,74] (was wrong).
