@@ -13,7 +13,7 @@
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
 
-    <application android:usesCleartextTraffic="true" android:networkSecurityConfig="@xml/cy_network" android:enableOnBackInvokedCallback="true">
+    <application android:usesCleartextTraffic="true" android:networkSecurityConfig="@xml/cy_network" android:enableOnBackInvokedCallback="true" android:localeConfig="@xml/cy_locales">
         <provider
             android:name="com.cypress.reader.CyFileProvider"
             android:authorities="${applicationId}.cyfiles"

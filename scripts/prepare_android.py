@@ -493,6 +493,8 @@ say('added the CyPress Android code')
 copy(os.path.join(ROOT, 'native', 'cy_paths.xml'), os.path.join(RES, 'xml', 'cy_paths.xml'))
 # deep dive 3: the network config is core, not an extra, so even the core-only build keeps our own hosts HTTPS-only
 copy(os.path.join(ROOT, 'native', 'cy_network.xml'), os.path.join(RES, 'xml', 'cy_network.xml'))
+# x25: the app's language (US English) for Android 13's per-app language list; core, since both manifests point at it
+copy(os.path.join(ROOT, 'native', 'cy_locales.xml'), os.path.join(RES, 'xml', 'cy_locales.xml'))
 copy(os.path.join(ROOT, 'native', 'AndroidManifest.release.xml'),
      os.path.join(APP, 'src', 'release', 'AndroidManifest.xml'))
 say('added the install permission and file sharing')

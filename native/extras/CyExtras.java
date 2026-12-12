@@ -369,13 +369,13 @@ public final class CyExtras {
         try {
             NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null) return;
-            NotificationChannel media = new NotificationChannel(CH_MEDIA, "Reading aloud", NotificationManager.IMPORTANCE_LOW);
+            NotificationChannel media = new NotificationChannel(CH_MEDIA, c.getString(R.string.cy_ch_media), NotificationManager.IMPORTANCE_LOW);
             media.setShowBadge(false);
             nm.createNotificationChannel(media);
-            nm.createNotificationChannel(new NotificationChannel(CH_ALERTS, "Keyword alerts", NotificationManager.IMPORTANCE_DEFAULT));
-            nm.createNotificationChannel(new NotificationChannel(CH_PACK, "Morning pack", NotificationManager.IMPORTANCE_DEFAULT));
-            nm.createNotificationChannel(new NotificationChannel(CH_BIG, "Big stories", NotificationManager.IMPORTANCE_HIGH));
-            nm.createNotificationChannel(new NotificationChannel(CH_DIGEST, "Digest", NotificationManager.IMPORTANCE_LOW));
+            nm.createNotificationChannel(new NotificationChannel(CH_ALERTS, c.getString(R.string.cy_ch_alerts), NotificationManager.IMPORTANCE_DEFAULT));
+            nm.createNotificationChannel(new NotificationChannel(CH_PACK, c.getString(R.string.cy_ch_pack), NotificationManager.IMPORTANCE_DEFAULT));
+            nm.createNotificationChannel(new NotificationChannel(CH_BIG, c.getString(R.string.cy_ch_big), NotificationManager.IMPORTANCE_HIGH));
+            nm.createNotificationChannel(new NotificationChannel(CH_DIGEST, c.getString(R.string.cy_ch_digest), NotificationManager.IMPORTANCE_LOW));
         } catch (Throwable t) {
             Log.w(TAG, "channels failed: " + t);
         }
