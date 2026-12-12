@@ -3366,3 +3366,8 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Fold, World Edition cover: the photo spreads across both pages and fades into the blur behind the headline and below the summary.
 - [ ] A face or main subject is never under any words. When it can't be kept clear, the cover stays framed as before.
 - [ ] Turning the Fold or rotating redraws the melt without a flash or a stuck old picture.
+
+## 1.494
+- [ ] World Edition cover: the blurred background takes the photo's colors (warm photo, warm glow), and every line still reads easily.
+- [ ] Phone cover: the lead story's label and headline sit directly under the photo; the two smaller stories and "Swipe to open" follow.
+- [ ] A cover photo with two people (once an issue marks faces): both stay whole and clear of words, or the cover is framed as before.

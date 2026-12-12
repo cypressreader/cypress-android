@@ -78,6 +78,12 @@
  * a third of the way down is [15, 33]. Two people: the point between them. Leave it out when the upper middle is right.
  * Example: {"4":{"ok":true,"q":4,"focus":[78,40]}}
  *
+ * EVERY FACE (David, 12 Dec 2026: the Fold cover kept Taylor Swift clear and left Randy Newman half faded behind the
+ * masthead, because one focus point only knows about one person). For every picture you CLEAR that shows a person's face,
+ * add `"faces"`: one box per face, [left, top, right, bottom] in percent, from the top of the hair to the chin. Up to six;
+ * a crowd where no face reads needs none. The cover lays its picture out so every box sits whole and clear of the words,
+ * and keeps the framed cover when it cannot. Example: {"4":{"ok":true,"q":4,"focus":[50,30],"faces":[[8,10,32,48],[62,6,88,46]]}}
+ *
  * THE BIAS IS DELIBERATE AND IT IS NOT SYMMETRIC. Wrongly clearing a picture publishes a mugshot or a grieving
  * face. Wrongly refusing one costs a bare page, which this magazine already treats as the correct outcome when
  * in doubt. So the eye does not need to be perfect, it needs to be CAUTIOUS: anything you are unsure about
