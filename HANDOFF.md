@@ -3,6 +3,7 @@ Old detail (dated session logs, FIXES 16-26 notes, debugging traces) lives in `H
 Keep THIS file under ~8 KB: when it grows past that, move finished/dated items to the archive and keep only rules, open items and the next tasks.
 
 Last updated: 2026-12-12 10:07 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
+- **Expert review page (10:38 AM PT, 12 Dec):** https://claude.ai/artifact/P9aFUkAHE1szUSi3a3gBGD - 25 specialists, 26 recommendations (ids x1-x26, biggest first: x1 unread stories refused, x2 one-box library storage, x3 130% text breaks Daily cover + bottom bar, x4 World Edition tiny print/taps, x5 small tap targets, x6 Undo too short for TalkBack), 8 areas signed off. David's choices: ArtifactData list collection `decisions` (doc `general` = overall notes). Waiting for David to say "review done"; then do accepted ones one at a time.
 ## 1. Working & locked (verified; don't change core logic without asking)
 - Locked looks for Halcyon, the Daily and Headlines (palette, `--disp` headlines, `sh()`/`DAYDEK`, shared front page): archive grep 'moved-1387d'. Don't change them without asking.
 - **Story card size** Compact|Medium|Large drives `--csz`. Cards|Columns (wire) view exists only with Medium/Large + tiles (by design). Daily + Compact sets `data-cards="narrow"` on `#grid` (CSS needs both selectors). Wire "Cards" sets `data-w="mag"`.
