@@ -78,7 +78,7 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   #grid.paper headings no flat bg; .card+.fd-brief/.fd-decks margin 18px; pressd photos no halftone mask; Cypress .fd-ft banner 22% site color).
   Re-shot with selfcheck ONLY=2,3,4,6,7 DAY=20799: all five fixed. deep/deep2/deep3/st3/flagship/cover_rules/masthead_gap/today_since/menu/short_dock 0 FAIL. NOT built: next = 1.490 (run grid before).
   David said BUILD 1.490: 9eeef990 on branch (2026.12.12b, whats-new, TESTING, selfcheck triggered). Local grid running (/tmp/grid2.log).
-  Merge only after grid clean + review.md + self-check README.
+  Grid 11/11 clean, review: nothing, self-check: only the drop cap (normal). 1.490 MERGED 6:30 PM PT (972cfc84), APK run 48919582845.
   **NEXT 3 TASKS:** (1) Grid on c014fc9d before 1.490. (2) David installs 1.489. (3) 1.490 when he says build (whats-new for the 5 fixes). (2) David's phone checks 1.487/1.488 (TESTING.md).
   (3) Green check low contrast on dark-green cards (self-check 11 Dec); Issue No. 18 captions.
   OLD: **NEXT 3 TASKS:** (1) Grid result; then ask David: build 1.488 with it? (whats-new line + TESTING row on build). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
@@ -413,3 +413,8 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   - QUEUED: the end of FIXES.md 'Queued for the build after 1.473' (six check-up items + Coast leftovers); older unverified phone items now folded into TESTING.md's 'CURRENT PHONE CHECKLIST for 1.484'.
   - HOW-TO: cellular is simulated with an `addInitScript` defining `navigator.connection.type`; throttle with CDP `Emulation.setCPUThrottlingRate`; story text made of one repeated paragraph is deduped, so use distinct paragraphs; `git checkout -- d7_*.png sp/` after tests. `weArtPass` needs an absolute HTTPS address (plates are testable only when published).
   - iPhone: David was curious only ('I'll worry about that later'). Don't start unprompted. Notes are in the archive (`ios-test/`, `ios-results` branch; `contentInset:'always'` did NOT fix the top inset).
+
+## 2026-12-12 evening: Google News "automated queries" block (e5b6dcfc, branch only, not on main)
+David's phone + Brave got Google's "sorry" page; a Brain Pickings story failed (direct timed out; the reader service refuses news.google.com links). Cause: gnPrefetch looked up 24 links per site x 2 requests each, 5 at once, every refresh, plus og() per picture. Fix: gnBatch queue (1 at a time, 1.2 s apart, opened story first), background cap 30/hour, prefetch newest 6, 429/sorry page -> 2 h rest (`folio-gnb`), gnewsFeed goes to Bing while resting. Guard tests/gn_rate.js. feed_assignment, st13, stand_in_saved 0 FAIL. Ships with the next build.
+- 1.490 APK (run 48919582845) FAILED the guards gate: we_contrast 4.28:1 on an edition photo credit ("Psyche", phone day, dynamic theme colors from the live cover). No 1.490 APK; fixed in de043c28 (credit opacity .72 -> .82) and ships as 1.491 (f31731a8 bump + Google News fix). David said "Build when ready" for 1.491: waiting on review.md + self-check, then merge.
+- 1.491 looks: review.md flagged unguarded localStorage read for GNB (fixed, try/catch) and the gnewsFeed throw (false alarm: bingFeed/loadFeed catch it and ask Bing). Self-check 1.491: one "looks wrong" = picture-less card pair in All Stories (phone, Cypress night, one site): the big faint watermark "H" sits behind a long headline. Not from this change; LATER.

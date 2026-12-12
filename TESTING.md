@@ -3352,3 +3352,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Open Fold, text 115%, Sepia Rosewood: the Daily's top headline shows in full, nothing peeking under it.
 - [ ] Daily "Next up" heading: no cream box, paper texture shows. Phone All Stories: gap between a card and In brief.
 - [ ] Newsprint at night: story photos clean. Cypress at night: a no-photo cover story's site banner is green, not purple.
+
+## 1.491 (Google News rate fix)
+- [ ] After a few refreshes, opening a Google News story (e.g. CNN, AP) opens the publisher's page, and Brave does not get Google's "automated queries" page.
+- [ ] If Google does push back, news-search sites still show headlines (from Bing) and the app stops asking Google for 2 hours.
