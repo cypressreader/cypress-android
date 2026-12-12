@@ -3380,3 +3380,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Close and reopen the app: saved stories and highlights still there; reading position kept.
 - [ ] Settings > storage line still shows a sensible library size.
 - [ ] Restore a backup, then Undo: the library you had comes back, saved stories included.
+
+## Unreleased (expert review x3: large text)
+- [ ] Phone text at 130% (Settings > Display > Font size), small phone: bottom bar labels sit on one line (Daily, Edition, All, Saved, Search); at normal text on a wide phone they keep the full words (The Daily, World Edition, All Stories).
+- [ ] Newsprint, Daily cover at 130%: the two boxed facts (stories/minutes, ready offline/No.) stack one above the other, same width, nothing cut at the right edge. TalkBack still reads "The Daily", "World Edition" on the bar.
