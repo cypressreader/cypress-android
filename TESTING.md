@@ -3395,3 +3395,6 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 
 ## Unreleased (expert review x6: Undo and TalkBack)
 - [ ] With TalkBack on: unsave a story - the "Undo" message is read out and stays about 15 seconds; swipe to the Undo button, it stays while focused. Without TalkBack: 6 seconds as before.
+
+## Unreleased (expert review x8: launch color)
+- [ ] Cold start the app (swipe it away first): the launch screen is cream paper by day (deep green with the phone in dark mode), then your theme - no green-then-navy flash. A brand-new install also starts on paper, not navy.

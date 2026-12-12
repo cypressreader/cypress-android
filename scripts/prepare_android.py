@@ -546,14 +546,15 @@ if not os.path.isfile(os.path.join(RES, 'mipmap-xxxhdpi', 'ic_launcher.png')):
     die('The launcher icon was not installed.')
 say('launcher icon installed (%s), replaced %d default files' % (ICON, removed))
 
-# 4. plain dark-navy launch screen (instead of the default Capacitor logo) ---------------------------------
+# 4. plain Cypress-page launch screen (instead of the default Capacitor logo) ---------------------------------
 count = 0
 for f in glob.glob(os.path.join(RES, '**', 'splash*.png'), recursive=True):
-    if solid_png(f, (0x0E, 0x12, 0x20)):
+    if solid_png(f, (0x0C, 0x26, 0x19) if '-night' in f else (0xF3, 0xEC, 0xDC)):
         count += 1
 say('launch screen images recolored: %d' % count)
 
-# 4b. Android 12+ system splash: dark navy behind the icon instead of a colour borrowed from the wallpaper.
+# 4b. Android 12+ system splash: the Cypress page colour (paper by day, deep green at night, res/values*/cy_splash.xml)
+# behind the icon, the colour the first frame also uses on a first run (expert review x8, 12 Dec 2026).
 # Only touched when the project uses the AndroidX splash theme, so an unexpected template never breaks the build.
 try:
     sty = os.path.join(RES, 'values', 'styles.xml')
@@ -561,10 +562,10 @@ try:
         sx = open(sty, encoding='utf-8').read()
         if 'Theme.SplashScreen' in sx and 'windowSplashScreenBackground' not in sx:
             sx2 = re.sub(r'(<style\s+name="AppTheme\.NoActionBarLaunch"[^>]*>)',
-                         r'\1\n        <item name="windowSplashScreenBackground">#123524</item>', sx, count=1)
+                         r'\1\n        <item name="windowSplashScreenBackground">@color/cy_splash</item>', sx, count=1)
             if sx2 != sx:
                 open(sty, 'w', encoding='utf-8').write(sx2)
-                say('Android 12 launch screen set to dark navy')
+                say('Android 12 launch screen set to the Cypress page colour')
             else:
                 say('Android 12 launch screen left as is (style not found)')
         else:

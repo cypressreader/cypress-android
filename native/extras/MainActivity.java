@@ -67,10 +67,13 @@ public class MainActivity extends BridgeActivity {
         });
 
         // First colour behind the bars and the page: the one the app used last time, so there is no
-        // flash of a different colour at launch. Dark navy the very first time.
-        int first = 0xFF0E1220;
+        // flash of a different colour at launch.
+        // expert review x8: the very first time, the Cypress page colour (paper, or deep green at night),
+        // the same colour as the launch screen (res/values*/cy_splash.xml)
+        int first = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+            == android.content.res.Configuration.UI_MODE_NIGHT_YES ? 0xFF0C2619 : 0xFFF3ECDC;
         try {
-            first = getSharedPreferences("cy_ui", MODE_PRIVATE).getInt("bars", 0xFF0E1220);
+            first = getSharedPreferences("cy_ui", MODE_PRIVATE).getInt("bars", first);
         } catch (Throwable t) {
             Log.w(TAG, "saved colour not read: " + t);
         }
