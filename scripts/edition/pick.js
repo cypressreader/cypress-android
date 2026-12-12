@@ -143,7 +143,15 @@ const MONEY=/\b(markets?|stocks?|share price|shares (fall|fell|rise|rose|jump|sl
    refuse foreign names, only stories with nothing American in them. Case matters: "US" is the country, "us" is not. */
 /* college sport reads like news to the sport filter: 'Auburn beats No. 6 Alabama and potentially knocks the Crimson Tide out of the CFP' reached Home on a trial pick (30 Nov) */
 const COLLEGE=/\b(CFP|College Football Playoff|college football|bowl game|Heisman|March Madness|Final Four|NCAA|Crimson Tide|Buckeyes|Longhorns|Seminoles|Sooners|quarterback|touchdowns?|tailback|head coach)\b|\bNo\. \d{1,2} [A-Z]|\b(upsets?|upsetting|knocks? .{0,30} out of)\b/i;
-const USA=new RegExp('\\b(U\\.S\\.|US\\b|USA|United States|Americans?\\b|Washington|White House|Congress\\w*|Senat(e|or|ors)|House (Republicans|Democrats|Speaker)|Capitol|Pentagon|Supreme Court justices?|Trump|Biden|Vance|Harris|Republicans?|Democrats?|GOP|governor|federal (judge|court|government|agency|agencies|workers|prosecutors?)|FBI|CIA|ICE\\b|FDA|CDC|EPA|IRS|FAA|NTSB|DOJ|Justice Department|Medicare|Medicaid|Social Security|Wall Street|Chicago|Los Angeles|L\\.A\\.|San Francisco|Houston|Philadelphia|Boston|Atlanta|Detroit|Miami|Seattle|Phoenix|Denver|Dallas|Minneapolis|New Orleans|Brooklyn|Manhattan|AG-elect|attorney general|state (senate|house|legislature)|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming)\\b');
+const USA=new RegExp('\\b(U\\.S\\.|US\\b|USA|United States|Americans?\\b|Washington|White House|Congress\\w*|Senat(e|or|ors)|House (Republicans|Democrats|Speaker)|Capitol|Pentagon|Supreme Court justices?|Trump|Biden|Vance|Harris|Republicans?|Democrats?|GOP|governor|federal (judge|court|government|agency|agencies|workers|prosecutors?)|FBI|CIA|ICE\\b|FDA|CDC|EPA|IRS|FAA|NTSB|DOJ|Justice Department|Medicare|Medicaid|Social Security|Wall Street|Chicago|Los Angeles|L\\.A\\.|San Francisco|Houston|Philadelphia|Boston|Atlanta|Detroit|Miami|Seattle|Phoenix|Denver|Dallas|Minneapolis|New Orleans|Brooklyn|Manhattan|Milwaukee|Baltimore|Portland|Las Vegas|San Diego|San Jose|Nashville|Memphis|Pittsburgh|Cleveland|St\\. Louis|Kansas City|Cincinnati|Indianapolis|Sacramento|Oakland|Tampa|Salt Lake City|Honolulu|Anchorage|Albuquerque|Tucson|Raleigh|Omaha|Louisville|AG-elect|attorney general|state (senate|house|legislature)|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming)\\b');
+/* AN EVENT THAT HAPPENED IN AMERICA IS AMERICAN NEWS, WHOEVER REPORTED IT (World Edition No. 18, 12 Dec 2026: the
+   Milwaukee mosque shooting, 38 newsrooms, came down a Euronews feed, so Home - American newsrooms only - never saw
+   it, World took it, and the editor rightly refused it as the wrong page: the US edition went out without it).
+   Two rules. Home and America take a story whose LEAD outlet is foreign when an American newsroom also told it, and
+   print that newsroom's copy (`ourLead`). And the US edition's World page refuses a headline set in an American
+   city or state (`USPLACE`) - only places: "Trump urges Putin..." is still world news. Georgia and Washington are
+   left out on purpose (a country; the government). */
+const USPLACE=new RegExp('\\b(Chicago|Los Angeles|San Francisco|Houston|Philadelphia|Boston|Atlanta|Detroit|Miami|Seattle|Phoenix|Denver|Dallas|Minneapolis|New Orleans|Brooklyn|Manhattan|'+'Milwaukee|Baltimore|Portland|Las Vegas|San Diego|San Jose|Nashville|Memphis|Pittsburgh|Cleveland|St\\. Louis|Kansas City|Cincinnati|Indianapolis|Sacramento|Oakland|Tampa|Salt Lake City|Honolulu|Anchorage|Albuquerque|Tucson|Raleigh|Omaha|Louisville'+'|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|West Virginia|Wisconsin|Wyoming)\\b');
 const DESK=[
  /* HOME IS HOME. It read the whole News and Politics categories - 110 outlets, most of them not American -
     with the named list merely added on top. On 28 November the US edition's Home section led on a Canadian
@@ -153,11 +161,11 @@ const DESK=[
  /* `count` is read for the COUNTING and never printed from: how widely a story is reported is what ranks it
     and chooses the cover, and that needs every newsroom, not only the ones this desk prints. Dropping the
     categories without it cut the lead from 12 newsrooms to 4 on a live run. */
- {name:'Home',find:USA,not:new RegExp(newsNot.source+'|'+COLLEGE.source,'i'),n:5,home:1,count:['News','Politics'],
+ {name:'Home',find:USA,not:new RegExp(newsNot.source+'|'+COLLEGE.source,'i'),n:5,home:1,us:1,count:['News','Politics'],
   outlets:['NPR','PBS NewsHour','NBC News','CBS News','AP News','Axios','The Hill','CNN','Fox News','Semafor','ProPublica','NPR Politics','The Hill Politics','Roll Call','Politico','The Intercept','FiveThirtyEight']},
  /* BBC News and Global News are DOMESTIC feeds - Britain's and Canada's - and filed a body found in a wood, a
     local sentencing and an ice hockey result under World on 28 November. The world feeds stay. */
- {name:'World',not:newsNot,n:5,
+ {name:'World',not:newsNot,n:5,abroad:1,
   outlets:['BBC World','The Guardian World','Al Jazeera','Deutsche Welle','Reuters','The Guardian','Foreign Policy','Foreign Affairs','BBC Politics','France 24','The Japan Times','CNA','Africanews','MercoPress','Euronews']},
  {name:'Business',find:MONEY,not:newsNot,n:3,cats:['Business','Money']},
 /* SCIENCE & HEALTH WAS THREE-QUARTERS TECHNOLOGY on 27 November - Nvidia chips in a Shanghai data centre,
@@ -270,7 +278,7 @@ const INTL=[
  {name:'Around the world',not:newsNot,n:7,outlets:ABROAD},
  /* what is happening IN America - so a US newsroom's report on Taiwan or Gaza is not it. The words are the
     country's own: its government, its states, its courts, its money. */
- {name:'America',n:3,outlets:AMERICAN,
+ {name:'America',n:3,us:1,outlets:AMERICAN,
   find:USA,
   /* "Canada's Supreme Court..." matched on the words Supreme Court, and a Los Angeles high-school final ran as
      American news. Another country named in the headline, or a school result, is not America. */
@@ -459,6 +467,10 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   if(leftOut(g.link)){const m=g.more.shift();if(!m){groups.splice(i,1);continue}Object.assign(g,{title:m.t,link:m.l,feedId:m.f,img:m.img,summary:m.s,by:m.w||''})}}
  const outletOf={},siteFor={};for(const f of feeds){outletOf[f.id]=f.outlet;siteFor[f.id]=f.site}
  for(const g of groups)g.site=siteFor[g.feedId]||'';
+ /* an American desk and a story led by a foreign newsroom: the same story as an American newsroom told it, or null (USPLACE above) */
+ const ourLead=(d,g)=>{if(d.from.has(g.outlet))return g;if(!d.us)return null;const m=g.more.find(x=>x.l&&d.from.has(outletOf[x.f]));if(!m)return null;
+  return{...g,title:m.t,link:m.l,feedId:m.f,img:m.img||'',summary:m.s||'',by:m.w||'',outlet:outletOf[m.f],site:siteFor[m.f]||'',
+   more:[{f:g.feedId,l:g.link,t:g.title,img:g.img||'',s:g.summary||'',w:g.by||''},...g.more.filter(x=>x!==m)]}};
  /* HOW MANY SEPARATE NEWSROOMS REPORTED IT - which is not the same as how many mastheads carried it.
     Two feeds of one outlet (NPR and NPR Health) are one voice. And a story that arrives under four mastheads
     with the SAME HEADLINE, word for word, is one newsroom's copy syndicated four times: the wire. Counting it
@@ -533,9 +545,9 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   const got=new Map();
   for(const d of order){
    const mine=[];
-   for(const g of groups){
+   for(let g of groups){
     if(mine.length>=d.n)break;
-    if(!d.from.has(g.outlet)||used.has(g.link)||stale(d,g))continue;
+    if(used.has(g.link)||stale(d,g)||!(g=ourLead(d,g))||used.has(g.link))continue;
     /* a desk that is a kind of story only takes a headline that is that kind */
     /* not a story on any desk, whatever the feed called it */
     if(notAStory(g.title,g.link))continue;
@@ -551,11 +563,12 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
        World, Aaron Rodgers in Culture and an ammunition plant in Business, all because of whose feed they
        came down. A headline that is plainly sport does not belong in a news or culture section. */
     if(d.not&&d.not.test(g.title||''))continue;
+    if(d.abroad&&USPLACE.test(g.title||''))continue;/* set in America: Home's, not World's (USPLACE) */
     /* THE HEADLINE THAT IS PRINTED IS HELD TO THE SAME TESTS as the one that was judged. They are not always the
        same words: the tests ran on the group's headline and `ownWords` then prints the chosen outlet's own, with
        its furniture off. "I, dishwasher | November 28th 2026" reached Business on a live pick that way, having
        passed as something else. */
-    {const T=ownWords(g.title,g.outlet);if(T!==g.title&&(notAStory(T,g.link)||(T||'').trim().split(/\s+/).length<3||(d.find&&!d.find.test(T))||(d.not&&d.not.test(T))))continue}
+    {const T=ownWords(g.title,g.outlet);if(T!==g.title&&(notAStory(T,g.link)||(T||'').trim().split(/\s+/).length<3||(d.find&&!d.find.test(T))||(d.not&&d.not.test(T))||(d.abroad&&USPLACE.test(T))))continue}
     /* no outlet speaks more than twice in one edition, however loud its feed is */
     if((spoke.get(g.outlet)||0)>=2)continue;
     /* one story per outlet per section: a desk whose other feeds went quiet would otherwise fill its whole
@@ -587,17 +600,18 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   /* the same gates for an overflow place and for a stand-by: up to `max` more for this desk, each marked with `flag` */
   const more=async(d,max,flag)=>{
    const mine=got.get(d.name)||[];let extra=0;
-   for(const g of groups){
+   for(let g of groups){
     if(extra>=max)break;
-    if(!d.from.has(g.outlet)||used.has(g.link)||stale(d,g))continue;
+    if(used.has(g.link)||stale(d,g)||!(g=ourLead(d,g))||used.has(g.link))continue;
     if(notAStory(g.title,g.link))continue;
     if(d.find&&!d.find.test(g.title||''))continue;
     if(d.not&&d.not.test(g.title||''))continue;
+    if(d.abroad&&USPLACE.test(g.title||''))continue;/* set in America: Home's, not World's (USPLACE) */
     /* THE HEADLINE THAT IS PRINTED IS HELD TO THE SAME TESTS as the one that was judged. They are not always the
        same words: the tests ran on the group's headline and `ownWords` then prints the chosen outlet's own, with
        its furniture off. "I, dishwasher | November 28th 2026" reached Business on a live pick that way, having
        passed as something else. */
-    {const T=ownWords(g.title,g.outlet);if(T!==g.title&&(notAStory(T,g.link)||(T||'').trim().split(/\s+/).length<3||(d.find&&!d.find.test(T))||(d.not&&d.not.test(T))))continue}
+    {const T=ownWords(g.title,g.outlet);if(T!==g.title&&(notAStory(T,g.link)||(T||'').trim().split(/\s+/).length<3||(d.find&&!d.find.test(T))||(d.not&&d.not.test(T))||(d.abroad&&USPLACE.test(T))))continue}
     if((spoke.get(g.outlet)||0)>=2)continue;
     if(mine.some(x=>x.o===g.outlet||x.outlet===g.outlet))continue;
     if(await isRepeat(accepted,g))continue;

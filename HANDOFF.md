@@ -2,7 +2,7 @@
 Old detail (dated session logs, FIXES 16-26 notes, debugging traces) lives in `HANDOFF-ARCHIVE.md`: don't read it on boot, `grep` it only if needed.
 Keep THIS file under ~8 KB: when it grows past that, move finished/dated items to the archive and keep only rules, open items and the next tasks.
 
-Last updated: 2026-12-12 4:40 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
+Last updated: 2026-12-12 10:20 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
 ## 1. Working & locked (verified; don't change core logic without asking)
 - Locked looks for Halcyon, the Daily and Headlines (palette, `--disp` headlines, `sh()`/`DAYDEK`, shared front page): archive grep 'moved-1387d'. Don't change them without asking.
 - **Story card size** Compact|Medium|Large drives `--csz`. Cards|Columns (wire) view exists only with Medium/Large + tiles (by design). Daily + Compact sets `data-cards="narrow"` on `#grid` (CSS needs both selectors). Wire "Cards" sets `data-w="mag"`.
@@ -27,6 +27,19 @@ Last updated: 2026-12-12 4:40 AM PT (see top of Active state). Do NOT push HANDO
 - Dead ends with full notes in the archive (grep "Dead ends moved"): the perf set (fixOrph in rAF, sticky `nv`, `cutOf` cache key, cheapening `endTurn`, read-ahead timers, preloading Inter, close-from-Daily), forced hero card in list view, feed photos under 1600px, nested `<form>` in Add, ABC News feed, L6 timeline. Cards/Columns "gone" = Compact size/list view.
 
 ## 4. Active state
+
+- **12 Dec 2026, ~10:20 AM Pacific - DAVID SAID 'Do all your recommendations' for the three edition-rule questions. DONE on branch claude/dreamy-pascal-k1dygt (not main).**
+  (a) photos.js drops news-agency pictures (cover.js `agency`) BEFORE measuring, so they never reach the contact sheet and the story asks
+  sibling outlets instead; clear.js refuses an agency picture too (old photos.json). (b) pick.js: `ourLead` - Home and America (`us:1`)
+  take a group led by a foreign outlet when an American co-outlet told it, printing that outlet's copy; US World (`abroad:1`) refuses a
+  headline set in a US city/state (`USPLACE`; no Georgia/Washington/Charlotte/Austin/Orlando); USA regex gained Milwaukee + 23 cities.
+  STYLEBOOK 2.3 World row says so. Not run end to end (needs the full feed read) - first real proof is the next edition build.
+  (c) edit.js `prune()`: after verdicts (and --drop-section) brief + desk3 entries for unprinted stories come off; a briefing under 4
+  lines is deleted (brief.js's floor) and the log says to rerun brief.js --write. Selfcheck +2 cases, all pass.
+  Live No. 18 cleaned on branch: desk3 6 dead picks removed; briefing rewritten (6 lines via brief.js --reply, gate passed) - asked
+  David whether to put that on main now (a push to main starts a phone build) or let tonight's issue replace it.
+  **NEXT 3 TASKS:** (1) David's answer on publishing the No. 18 fix to main. (2) Watch the next edition build's picks: Home should take
+  US events led by foreign feeds; no agency photos on the sheet. (3) His phone checks of 1.489-1.494 (TESTING.md); green check contrast.
 
 - **12 Dec 2026, 4:32 AM Pacific - WORLD EDITION No. 18 (second run, build 2026-12-12T11:39:11Z) REVIEWED AND PUBLISHED on main (09de1b2d).**
   Read 87, kept 44 (29 x 2.1 mostly 'no text', 12 x 2.3, 2 x 2.2); US 30 / Intl 30. 10 desk's lines dropped (each said more than the

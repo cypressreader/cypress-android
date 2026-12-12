@@ -108,6 +108,9 @@ for (const [no, c] of cands) {
   { const cr = String(c.credit || '').trim(), low = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const looksLikeCaption = cr.split(/\s+/).length > 7 || low(cr) === low(c.title) || (low(c.title).length > 20 && low(cr).startsWith(low(c.title).slice(0, 20))) || /^(a|an|the)\s/i.test(cr) || /\b(on a|in front of|depicting|showing|illustration of)\b/i.test(cr);
     if (looksLikeCaption && !/\b(getty|reuters|ap photo|afp|epa|shutterstock|alamy|nasa|esa|courtesy|\u00a9|cc by|via)\b/i.test(cr)) c.credit = String(c.outlet || c.o || '').trim() || cr; }
+  /* a news agency's photograph never prints (cover.js AGENCY; photos.js already leaves them off the sheet - this
+     catches an old photos.json): clearing one would only be a mark the app ignores */
+  if (require('./cover').agency({ credit: c.credit, url: c.url })) { refused++; console.log('  --  ' + name + ': a news agency\'s photograph (' + String(c.credit).slice(0, 50) + '), which the app never prints'); continue }
   if (!String(c.credit || '').trim()) { refused++; console.log('  --  ' + name + ': cleared, but it has no credit, so the app would refuse it'); continue }
   if (Math.max(+c.w || 0, +c.h || 0) < SM) { refused++; console.log('  --  ' + name + ': cleared, but it is only ' + c.w + 'x' + c.h); continue }
   const sts = byLink.get(c.link);

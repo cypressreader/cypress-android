@@ -118,7 +118,21 @@ function applyVerdicts(f,cards,vs){
    for(const s of e.sections||[])delete s.left}
   /* the cover names a story by position; cover.js runs after this and chooses again, but never leave it dangling */
   const c=e.cover;if(c&&Array.isArray(c.lead)){const s=(e.sections||[])[c.lead[0]];if(!s||!(s.stories||[])[c.lead[1]]){const si=(e.sections||[]).findIndex(x=>(x.stories||[]).length);c.lead=[Math.max(0,si),0];c.photo=null;delete c.frame}}}
+ Object.assign(out,prune(f));
  return{...out,counts}}
+
+/* WHAT POINTS AT A STORY THAT IS NO LONGER PRINTED (No. 18, 12 Dec 2026): the spoken briefing (`brief`, brief.js) and
+   the desk's picks for the Daily (`desk3`, extras.js) were written before the reading pass, and kept naming the
+   stories it refused - the briefing read out the Milwaukee shooting the issue did not carry. Each entry whose story
+   is in no edition comes off. A briefing left under four lines is no briefing (brief.js's own floor): it goes, and
+   brief.js --write writes a new one. */
+function prune(f){
+ const L=new Set();for(const e of f.editions||[])for(const s of e.sections||[])for(const st of s.stories||[])L.add(st.l);
+ const r={pruned:0};
+ if(Array.isArray(f.brief)){const k=f.brief.filter(b=>L.has(b.l));r.pruned+=f.brief.length-k.length;
+  if(k.length<4&&k.length<f.brief.length){delete f.brief;r.briefGone=1}else f.brief=k}
+ if(f.desk3&&typeof f.desk3==='object')for(const [n,v] of Object.entries(f.desk3))if(Array.isArray(v)){const k=v.filter(x=>L.has(x.l));r.pruned+=v.length-k.length;f.desk3[n]=k}
+ return r}
 
 if(process.argv.includes('--selfcheck')){
  const mk=()=>({date:'2026-01-01',issue:1,editions:[{name:'US',cover:{lead:[0,0]},sections:[
@@ -160,6 +174,11 @@ if(process.argv.includes('--selfcheck')){
   const c=lay(f,got),all=Object.fromEntries(c.map(x=>[x.no,{keep:true}])),no=l=>c.find(x=>x.link===l).no;all[no('https://x/f2')]={keep:false,rule:'2.2',why:'a column'};all[no('https://x/sa')]={keep:false,rule:'2.1',why:'not a story'};
   const r=applyVerdicts(f,c,all),fd=f.editions[0].sections[1];
   t('a kept stand-by takes a refused story\u2019s place, and an issue under 30 then takes the other kept one; a refused stand-by never',!r.err&&c.length===17&&fd.stories.length===7&&fd.stories[5].l==='https://x/sb'&&fd.stories[6].l==='https://x/sc'&&!('spare' in fd)&&!('left' in fd)&&r.promoted===1&&r.topped===1&&f.editions[0].sections[0].stories.length===8)}
+ {const f=mk(),c=lay(f,got),all=Object.fromEntries(c.map(x=>[x.no,{keep:x.link!=='https://x/h3'}]));
+  f.brief=['h0','h3','h4','f0','f1'].map(k=>({l:'https://x/'+k,o:'O',say:'x'}));f.desk3={good:[{l:'https://x/h3',t:'Home story 3'},{l:'https://x/f1',t:'Food story 1'}],num:[],filler:[]};
+  applyVerdicts(f,c,all);t('the briefing and the desk picks lose a refused story and keep the rest',f.brief.length===4&&!f.brief.some(b=>/h3$/.test(b.l))&&f.desk3.good.length===1&&f.desk3.good[0].l==='https://x/f1');
+  const g=mk(),c2=lay(g,got),all2=Object.fromEntries(c2.map(x=>[x.no,{keep:x.link!=='https://x/h3'}]));g.brief=['h0','h3','h4','f0'].map(k=>({l:'https://x/'+k,o:'O',say:'x'}));
+  const r2=applyVerdicts(g,c2,all2);t('a briefing left under four lines goes',!g.brief&&r2.briefGone===1)}
  console.log(bad?bad+' case(s) wrong':'every case behaved');process.exit(bad?1:0)}
 
 const f=JSON.parse(fs.readFileSync(EDITION,'utf8'));
@@ -179,6 +198,7 @@ if(DROPSEC){let n=0;
  const counts=(f.editions||[]).map(e=>({name:e.name||e.id,left:(e.sections||[]).reduce((a,sc)=>a+(sc.stories||[]).length,0)}));
  for(const c of counts)console.log('  '+c.name+': '+c.left+' stories');
  const low=counts.find(c=>c.left<10);if(low){console.error(low.name+' would be left with '+low.left+' stories - nothing written');process.exit(2)}
+ {const q=prune(f);if(q.pruned)console.log('  '+q.pruned+' briefing/desk pick'+(q.pruned===1?'':'s')+' named a dropped story and came off'+(q.briefGone?' (the briefing went: run brief.js --write)':''))}
  console.log('dropped "'+DROPSEC+'"'+(INED?' from '+INED:'')+': '+n+' stor'+(n===1?'y':'ies'));
  if(WRITE){f.rev=new Date().toISOString();ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */console.log('written, rev '+f.rev+' - run cover.js again')}
  else console.log('(nothing written - add --write)');
@@ -202,6 +222,7 @@ for(const x of r.sumless||[])console.log('  ~~  #'+x.no+' '+x.what+' dropped: '+
 if(r.err){console.error('\n'+r.err);process.exit(2)}
 console.log('\nread '+sh.cards.length+', kept '+r.kept+', refused '+r.refused.length+(Object.keys(r.byRule).length?' ('+Object.entries(r.byRule).map(([k,n])=>n+' under '+k).join(', ')+')':'')+', summaries dropped '+r.dekless.length+', desk lines dropped '+(r.sumless||[]).length);
 if(r.topped)console.log('  '+r.topped+' more kept stand-by stor'+(r.topped===1?'y':'ies')+' added to editions under '+TOPUP+' stories');
+if(r.pruned)console.log('  '+r.pruned+' briefing line'+(r.pruned===1?'':'s')+' and desk picks named a refused story and came off'+(r.briefGone?'; under four briefing lines were left, so the briefing went - run brief.js --write for a new one':''));
 if(r.promoted)console.log('  '+r.promoted+' stand-by stor'+(r.promoted===1?'y':'ies')+' took a refused story\u2019s place');
 for(const c of r.counts)console.log('  '+c.name+': '+c.left+' stories'+(r.promoted?' before the stand-bys':''));
 if(WRITE){f.rev=new Date().toISOString();

@@ -90,7 +90,8 @@
  * gets no mark, and a picture with no marks does not print. Never guess in favour of printing.
  * ---------------------------------------------------------------------------------------------------------
  */
-const fs=require('fs'),path=require('path'),{openApp}=require('./app');
+const fs=require('fs'),path=require('path'),{openApp}=require('./app'),{agency}=require('./cover');
+let agencyOut=0;
 
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const GOT=arg('--gathered'),CAND=arg('--candidates'),OUT=arg('--out')||'photos-out';
@@ -157,7 +158,11 @@ const full=u=>{try{const x=new URL(u),q=x.searchParams,m=/^(\d+),(\d+)$/.exec(q.
   const FURN=/\.svg(\?|$)|\/(icons?|social-icons?|sprites?|emoji|featured-programs?)\//i;
   const list=s.pics.filter(p=>{if(FURN.test(p.src))return false;const k=p.src.split(/[?#]/)[0];if(seen.has(k))return false;seen.add(k);return true})
    .map((p,i)=>({p,i})).sort((x,y)=>((x.p.og?0:x.p.cap?1:2)-(y.p.og?0:y.p.cap?1:2))||x.i-y.i).map(x=>x.p).slice(0,12);
-  const measure=async ps=>page.evaluate(async ps2=>{
+  /* A NEWS AGENCY'S PHOTOGRAPH NEVER PRINTS (cover.js AGENCY, the app's WE_AGENCY), and the eye looking at the sheet
+     cannot see that rule (No. 18, 12 Dec 2026: the Serbian blast photo, 'Photograph: Gavrilo Andric/Reuters', was
+     cleared by eye and refused by the app). So it never reaches the sheet: dropped here, before measuring, so a
+     story whose own picture was an agency's goes on to ask the other outlets, and else is painted. */
+  const measure=async ps=>{const keep=ps.filter(p=>!agency({credit:(p.cap||'')+' '+(p.alt||''),url:p.src}));agencyOut+=ps.length-keep.length;return page.evaluate(async ps2=>{
    const out=[];
    for(const p of ps2){
     if(LOGOISH.test(p.src)||/\/(avatar|icon|logo|badge|pixel|1x1)\b/i.test(p.src))continue;
@@ -187,7 +192,7 @@ const full=u=>{try{const x=new URL(u),q=x.searchParams,m=/^(\d+),(\d+)$/.exec(q.
    /* best first, and the size rule still decides what may open a section */
    out.sort((a,b)=>b.score-a.score);
    return out;/* the winner opens the story; the rest are what a long read can carry inside it */
-  },ps);
+  },keep)};
 
   s.all=await measure(list);s.best=s.all[0]||null;
   /* nothing printable of its own, or nothing big enough to open a section: ask the others who were there */
@@ -205,6 +210,7 @@ const full=u=>{try{const x=new URL(u),q=x.searchParams,m=/^(\d+),(\d+)$/.exec(q.
  process.stdout.write('\n');
 
  const have=stories.filter(s=>s.best);
+ if(agencyOut)console.log(agencyOut+' news-agency picture'+(agencyOut===1?'':'s')+' left off the sheet (they never print)');
  console.log(have.length+' of '+stories.length+' stories have a picture that passes the cheap checks ('
   +have.filter(s=>s.best.sib).length+' of them from another outlet that covered the story, '+asked+' sibling pages opened)');
  for(const s of have)console.log('  '+String(s.best.w+'x'+s.best.h).padStart(10)+(s.best.cover?' COVER':'      ')+'  '+s.section.padEnd(17)+s.title.slice(0,48));

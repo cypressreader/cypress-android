@@ -75,7 +75,7 @@ Each section prints one kind of thing. **Refuse** a story that is on the wrong p
 | **Home** (US edition) | What is happening in the United States | World news that happens to be written by an American newsroom; sport; celebrity |
 | **Around the world** (International) | The day's news from outside the United States, and the biggest American story if it is the biggest story | Local crime and local courts with no wider meaning; sport; celebrity |
 | **America** (International) | What is happening in the United States | A US newsroom's report on another country |
-| **World** (US edition) | News from outside the United States | Domestic stories of another country with no wider meaning; sport |
+| **World** (US edition) | News from outside the United States | Domestic stories of another country with no wider meaning; sport; an event that happened in the United States, whoever reported it (that is Home) |
 | **Business** | Companies, markets, the economy, work, money | Politics, military and diplomacy, unless the story is about their cost; personal-finance tips |
 | **Science & Health** | Research, medicine, space | Gadgets and product news; wellness advice; opinion about climate policy |
 | **Tech** | Technology and the companies that make it | A hobbyist's blog post; a rumour about an unreleased product with no source |
