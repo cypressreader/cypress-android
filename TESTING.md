@@ -3388,3 +3388,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 ## Unreleased (expert review x4: World Edition print and taps)
 - [ ] World Edition cover on the phone: the date line ("US Edition · Sat, Dec 12, 2026 · No. 18") is readable (11 px or more); on a small phone at large text it breaks onto two lines instead of running off. "‹ Contents" and "Change edition" are easy to hit with a thumb.
 - [ ] Story bar in the magazine: Back, Aa, Listen, Share, Explain look the same but are easy to tap (48 px tall). With A+ (Large / Extra large) the small labels across the magazine grow too.
+
+## Unreleased (expert review x5: tap targets)
+- [ ] Side menu: no color dot beside site names any more; tapping a site row anywhere opens it, rows feel easy to hit (48 px). Long-press a site: its settings sheet has a Color row; changing it recolors that site's picture-less cards.
+- [ ] Easy to hit with a thumb, look unchanged: the "Why" circle on the Daily cover, the card Save star, "Mark read" and the fold arrow on All Stories sections, the topic chips (Developing row), the story top bar buttons.
