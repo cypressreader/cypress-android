@@ -420,3 +420,4 @@ David's phone + Brave got Google's "sorry" page; a Brain Pickings story failed (
 - 1.491 looks: review.md flagged unguarded localStorage read for GNB (fixed, try/catch) and the gnewsFeed throw (false alarm: bingFeed/loadFeed catch it and ask Bing). Self-check 1.491: one "looks wrong" = picture-less card pair in All Stories (phone, Cypress night, one site): the big faint watermark "H" sits behind a long headline. Not from this change; LATER.
 - 1.491 MERGED 7:00 PM PT (a74d2a40), APK run 48922599680.
 - 1.491 APK run 48922599680 FAILED guards again: real culprit was .we-bd .we-inl figcaption opacity .8 (4.28:1 on #fffdf6); removed (7:1), the .72 edit reverted.
+- Re-merged 7:20 PM PT (baca0cfc), APK run 48924480374.
