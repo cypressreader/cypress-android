@@ -422,3 +422,4 @@ David's phone + Brave got Google's "sorry" page; a Brain Pickings story failed (
 - 1.491 APK run 48922599680 FAILED guards again: real culprit was .we-bd .we-inl figcaption opacity .8 (4.28:1 on #fffdf6); removed (7:1), the .72 edit reverted.
 - Re-merged 7:20 PM PT (baca0cfc), APK run 48924480374.
 - 1.491 APK BUILT 7:47 PM PT (release v1095; one Playwright-install retry). Next: David's phone checks (TESTING 1.488-1.491); LATER: watermark H behind long headline on picture-less card pair.
+- 2026-12-12 8 PM: Fold had no Aa (hidden at 760px+ since 55aeef61) so no Pages/scroll switch; Aa now on every width with label 'Text' (reader_bar test updated). On branch, not built.
