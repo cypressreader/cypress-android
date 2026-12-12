@@ -16136,8 +16136,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.12a';const APP_LABEL='1.489';
-const CHANGES=["Kindle books have a picture cover: the magazine's own cover photo or drawing runs across the middle, with the name and edition above and the cover story's headline below, and nothing printed over the picture. With no picture, a large cypress drawing is the artwork.","A Kindle book's contents page is smaller and easier to scan: each headline with its site and reading time on a small line under it, grouped by the magazine's sections."];
+const APP_VERSION='2026.12.12b';const APP_LABEL='1.490';
+const CHANGES=["The Daily's top headline is never cut short on the open Fold with larger text.","Section headings sit on the page's paper instead of a flat box, and on phones a story no longer touches the In brief box under it.","Newsprint at night shows photos clean, without the newspaper dot pattern.","In the Cypress theme, a site's banner on a cover story without a photo takes the theme's green."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
