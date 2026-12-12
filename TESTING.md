@@ -3398,3 +3398,6 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 
 ## Unreleased (expert review x8: launch color)
 - [ ] Cold start the app (swipe it away first): the launch screen is cream paper by day (deep green with the phone in dark mode), then your theme - no green-then-navy flash. A brand-new install also starts on paper, not navy.
+
+## Unreleased (expert review x9: phone contrast)
+- [ ] Turn on the phone's high-contrast / contrast setting (Android 14+: Settings > Accessibility > Color and motion > Contrast "High", or High contrast text): CyPress switches to Black & White with High Contrast once and says so. Switch it off in Settings: it stays off. (WebView may not pass the setting on - if nothing happens, note which phone setting was tried.)
