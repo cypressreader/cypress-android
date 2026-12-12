@@ -10,10 +10,8 @@ import android.view.View;
 import android.webkit.ValueCallback;
 import android.webkit.WebView;
 import androidx.activity.BackEventCompat;
+import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -69,16 +67,12 @@ public class MainActivity extends BridgeActivity {
         }
         super.onCreate(savedInstanceState);
 
-        // Keep the app out from under the status bar, camera cut-out, navigation bar and keyboard.
-        View root = findViewById(android.R.id.content);
-        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
-            Insets b = insets.getInsets(
-                WindowInsetsCompat.Type.systemBars()
-                    | WindowInsetsCompat.Type.displayCutout()
-                    | WindowInsetsCompat.Type.ime());
-            v.setPadding(b.left, b.top, b.right, b.bottom);
-            return WindowInsetsCompat.CONSUMED;
-        });
+        // EDGE TO EDGE (expert review x16, Capacitor 8). The page draws under the status bar and the gesture bar, and
+        // Capacitor's System Bars feature (capacitor.config.json) hands their sizes to the page as env(safe-area-inset-*),
+        // which the page's own rules already use; on a WebView older than 140 it pads the page instead, as this file used
+        // to. It also lifts the page above the keyboard. This file no longer pads anything: padding here as well would
+        // push the page in twice, and consuming the insets would hide them from Capacitor.
+        EdgeToEdge.enable(this);
 
         // First colour behind the bars and the page: the one the app used last time, so there is no
         // flash of a different colour at launch.

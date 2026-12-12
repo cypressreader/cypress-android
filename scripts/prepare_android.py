@@ -525,10 +525,7 @@ v, n = re.subn(r'(compileSdkVersion|targetSdkVersion)\s*=\s*\d+', lambda m: m.gr
 if n != 2:
     die('Could not set the Android target in variables.gradle (found %d of 2 settings).' % n)
 open(var, 'w', encoding='utf-8').write(v)
-gp = os.path.join(ROOT, 'android', 'gradle.properties')
-if os.path.isfile(gp) and 'suppressUnsupportedCompileSdk' not in open(gp, encoding='utf-8').read():
-    with open(gp, 'a', encoding='utf-8') as f:
-        f.write('\nandroid.suppressUnsupportedCompileSdk=36\n')
+# (Capacitor 8 builds for Android 16 itself, so the old 'unsupported compileSdk' warning no longer needs switching off - x16)
 say('targets Android 16 (API 36)')
 
 # 3. launcher icon -------------------------------------------------------------------------

@@ -7,12 +7,15 @@
   },
   "android": {
     "allowMixedContent": true,
-    "adjustMarginsForEdgeToEdge": "disable",
     "backgroundColor": "#F3ECDC"
   },
   "plugins": {
     "CapacitorHttp": {
       "enabled": true
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
     }
   }
 }
