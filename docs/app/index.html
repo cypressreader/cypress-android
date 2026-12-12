@@ -5362,6 +5362,11 @@ html[data-theme=eink] #grid .card.noimg:not(.list-row):not(.nr-row):not(.nr-late
 /* ---- welcome steps, calmer (David, 7 Dec 2026): one main button on the first and last screens, sets you can tell apart, one tick color, three tips ---- */
 .obtag{font:600 22px/1.2 var(--serif)!important;color:var(--ink)!important;text-wrap:balance;margin:6px 0 0}
 .ob0 .obexl{position:static;transform:none;grid-column:1/-1;justify-self:start;background:none;color:var(--mut);padding:0;letter-spacing:.1em}
+/* expert review x23: the example cards are a PICTURE of a front page, not stories to tap - so they sit in a thin phone outline with a speaker slot, tilted a touch, and the "Examples" caption sits outside it */
+.ob0 .obexl{display:block;text-align:center;margin:14px 0 -4px}
+.ob0 .obex{width:min(100%,336px);padding:22px 9px 10px;border:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:30px;background:var(--pn,var(--bg));box-shadow:0 10px 28px -14px rgb(0 0 0/.35);transform:rotate(-1.6deg);margin-top:12px}
+.ob0 .obex::before{content:"";position:absolute;top:9px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:2px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.ob0 .obex .obc{border-radius:12px}
 .obin:is(.obs0,.obs3) .obnav{flex-direction:column-reverse;align-items:stretch;gap:4px}
 .obin:is(.obs0,.obs3) .obnav .go{width:100%;min-height:52px;font-size:16px}
 .obin:is(.obs0,.obs3) .obnav .tx2{border:0;background:none;color:var(--logo);font-weight:600}
@@ -16078,7 +16083,7 @@ function obRender(){
  const d=$('#ob'),s=OB.step;if(!OB.more)OB.more=new Set();
  const dots=`<div class="obd" role="img" aria-label="Step ${s+1} of ${OB_STEPS.length}">${OB_STEPS.map((n,i)=>`<i class="${i===s?'on':i<s?'done':''}"></i>`).join('')}</div>`;
  let body='';
- if(s===0)body=`<div class="obw ob0"><span class="oblogo"><span class="lgm" style="--lm:${mkLm('tree')}"></span></span><h2 class="obn">CyPress</h2><p class="obtag">Your own magazine, from the sites you love</p><div class="obex" role="group" aria-label="Example stories, to show what your front page looks like"><span class="obexl" aria-hidden="true">Examples</span>${OB_EX.map(([c,t,dk,b])=>`<div class="card noimg obc" style="--b:${b}"><div class="ov"></div><div class="tx"><div class="src"><span class="sn">${c}</span></div><h3>${t}</h3>${dk?`<p>${dk}</p>`:''}</div></div>`).join('')}</div><p>Every story opens in full to page through. No account needed.</p></div>`;
+ if(s===0)body=`<div class="obw ob0"><span class="oblogo"><span class="lgm" style="--lm:${mkLm('tree')}"></span></span><h2 class="obn">CyPress</h2><p class="obtag">Your own magazine, from the sites you love</p><span class="obexl" aria-hidden="true">Examples</span><div class="obex" role="group" aria-label="Example stories, to show what your front page looks like">${OB_EX.map(([c,t,dk,b])=>`<div class="card noimg obc" style="--b:${b}"><div class="ov"></div><div class="tx"><div class="src"><span class="sn">${c}</span></div><h3>${t}</h3>${dk?`<p>${dk}</p>`:''}</div></div>`).join('')}</div><p>Every story opens in full to page through. No account needed.</p></div>`;
  else if(s===1){
   /* design review 10 (11 Dec 2026): each tile names three of its sites, so a set is not picked blind; "More sets" shows the other seven of the first eleven */
   const eds=(OB.more.has('_p')?[1,0,2,3,4,5,6,7,8,9,10]:[1,0,2,3]).map(i=>[i,PACKS[i]]).filter(x=>x[1]);
