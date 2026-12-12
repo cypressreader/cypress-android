@@ -425,3 +425,5 @@ David's phone + Brave got Google's "sorry" page; a Brain Pickings story failed (
 - 2026-12-12 8 PM: Fold had no Aa (hidden at 760px+ since 55aeef61) so no Pages/scroll switch; Aa now on every width with label 'Text' (reader_bar test updated). On branch, not built.
 - Scroll mode: opening (drop-cap) paragraph no longer 1.15em/1.45 (read as a mistake; cap took 3 lines). On branch, not built.
 - 1.492 bumped 9:01 PM PT (f26618cf): Text button on wide screens + even opening paragraph. David said Build; waiting on review.md + self-check, then merge.
+- 1.492 MERGED 9:10 PM PT, APK run 48934745349. Self-check LATER: gray translucent circles over the Daily cover number (Fold, Newsprint night; maybe a tap ripple), plus earlier watermark-H item.
+- 1.492 APK run 48934745349 FAILED guards: keep_redraw 412 'nothing new' kept 7 of 8 pieces. Not reproducible here (7 runs, incl. 6x CPU). Test now names the swapped piece on failure; rebuilt from main. If it fails again, read 'swapped' in the guards log.
