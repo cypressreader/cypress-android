@@ -71,7 +71,15 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   Picture = WE cover img (exKindle reads first '.we-cv' img + data-wepl), else lead story img, else the cypress mark large as art.
   Contents 'smaller, easier to read': nav entries = headline + <small>site · N min</small>, no numbers, edition grouped by wsec runs.
   On branch, NOT in a build yet (next = 1.489: whats-new + TESTING rows on bump). export_colophon/pdf_export_native/triage 0 FAIL.
-  **NEXT 3 TASKS:** (1) David installs 1.488. (2) David's phone checks 1.487/1.488 (TESTING.md).
+  1.489 (2026.12.12a) MERGED to main 4:52 PM PT (5a0e50c4), APK building (run 48908904759). Second look: po 'collision' = false alarm (ncx order 1..13).
+  Self-check 1.489 'looks wrong' (not from 1.489): Fold Rosewood 115% Daily nr-lead headline clamped 'o...' with a sliced line under it;
+  'Next up' header box flat; All Stories card butts 'In brief' box (B&W night); open-story photo dotted (Newsprint night Fold); purple site banner on Cypress night.
+  1.489 APK built 5:11 PM PT (release v1085). David said yes to the 5 self-check fixes -> c014fc9d on branch (lead h3 clamp 6 lh 1.12;
+  #grid.paper headings no flat bg; .card+.fd-brief/.fd-decks margin 18px; pressd photos no halftone mask; Cypress .fd-ft banner 22% site color).
+  Re-shot with selfcheck ONLY=2,3,4,6,7 DAY=20799: all five fixed. deep/deep2/deep3/st3/flagship/cover_rules/masthead_gap/today_since/menu/short_dock 0 FAIL. NOT built: next = 1.490 (run grid before).
+  David said BUILD 1.490: 9eeef990 on branch (2026.12.12b, whats-new, TESTING, selfcheck triggered). Local grid running (/tmp/grid2.log).
+  Merge only after grid clean + review.md + self-check README.
+  **NEXT 3 TASKS:** (1) Grid on c014fc9d before 1.490. (2) David installs 1.489. (3) 1.490 when he says build (whats-new for the 5 fixes). (2) David's phone checks 1.487/1.488 (TESTING.md).
   (3) Green check low contrast on dark-green cards (self-check 11 Dec); Issue No. 18 captions.
   OLD: **NEXT 3 TASKS:** (1) Grid result; then ask David: build 1.488 with it? (whats-new line + TESTING row on build). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
 

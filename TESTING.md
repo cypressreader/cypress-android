@@ -3347,3 +3347,8 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 ## 1.489 (Kindle cover and contents)
 - [ ] Send a World Edition to Kindle: the cover shows the magazine's cover picture (photo or drawing) between the name band and the cover story headline; readable as a library thumbnail on a black and white Kindle.
 - [ ] The book's contents page: headlines with a small "site · N min" line, grouped by section, no numbers.
+
+## 1.490 (screen check-up fixes)
+- [ ] Open Fold, text 115%, Sepia Rosewood: the Daily's top headline shows in full, nothing peeking under it.
+- [ ] Daily "Next up" heading: no cream box, paper texture shows. Phone All Stories: gap between a card and In brief.
+- [ ] Newsprint at night: story photos clean. Cypress at night: a no-photo cover story's site banner is green, not purple.
