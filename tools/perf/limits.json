@@ -1,11 +1,26 @@
 {
- "cold start (stored stories) / firstCardMs": 4800,
- "open a story (first time) / textShownMs": 1400,
- "open the same story again / textShownMs": 1100,
- "next story (swipe to next) / textShownMs": 800,
- "close the story / ms": 500,
- "switch back to Daily / ms": 250,
- "turn page 1 / maxFrameMs": 130,
- "turn page 2 / maxFrameMs": 130,
- "turn page 3 / maxFrameMs": 130
+ "_how": "expert review x17 (12 Dec 2026): each limit is the measured time plus a quarter. Phone: the slowest of the last six builds on GitHub's machines (48922599680-48955230886), +25%. Fold: never timed on GitHub yet, so the phone's limits times the Fold's measured slow-down (first card 1.5x, opening a story 1.6x, the rest 1x), and it only REPORTS (see report_only) until two or three builds have printed Fold numbers; then run `node tools/perf/limit.js --set` and paste.",
+ "report_only": ["fold"],
+ "phone": {
+  "cold start (stored stories) / firstCardMs": 4200,
+  "open a story (first time) / textShownMs": 950,
+  "open the same story again / textShownMs": 770,
+  "next story (swipe to next) / textShownMs": 370,
+  "close the story / ms": 450,
+  "switch back to Daily / ms": 140,
+  "turn page 1 / maxFrameMs": 70,
+  "turn page 2 / maxFrameMs": 70,
+  "turn page 3 / maxFrameMs": 70
+ },
+ "fold": {
+  "cold start (stored stories) / firstCardMs": 6340,
+  "open a story (first time) / textShownMs": 1520,
+  "open the same story again / textShownMs": 770,
+  "next story (swipe to next) / textShownMs": 370,
+  "close the story / ms": 450,
+  "switch back to Daily / ms": 140,
+  "turn page 1 / maxFrameMs": 70,
+  "turn page 2 / maxFrameMs": 70,
+  "turn page 3 / maxFrameMs": 70
+ }
 }

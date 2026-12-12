@@ -144,14 +144,12 @@ jobs:
           node scripts/copy-check.js || bad=1
           node scripts/edition/desk.js --selfcheck > "$RUNNER_TEMP/desk.log" 2>&1 || bad=1; tail -3 "$RUNNER_TEMP/desk.log"
           exit $bad
-      # THE SPEED LIMIT (4 Dec). Times start-up, opening a story, closing it and turning pages on a slowed
-      # processor and compares them with the ceilings in tools/perf/limits.json. For now it REPORTS and does
-      # not stop a build: the ceilings were measured in a cloud session, and these runners have not been
-      # measured yet. Once two or three builds have printed their numbers, set the ceilings from them
-      # (node tools/perf/limit.js --set) and delete the continue-on-error line.
+      # THE SPEED LIMIT (4 Dec; enforced from 12 Dec, expert review x17). Times start-up, opening a story, closing
+      # it and turning pages on a slowed processor, on the phone and the unfolded Fold, against tools/perf/limits.json:
+      # the slowest of six real builds here plus a quarter. A slower phone build does not go out. The Fold only
+      # reports ("SLOW") until its own numbers from these runners replace the estimate (limits.json, report_only).
       - name: The speed limit
         if: ${{ matrix.row == 'speed' }}
-        continue-on-error: true
         run: node tools/perf/limit.js
       - name: One row of the grid
         if: ${{ matrix.row != 'guards' && matrix.row != 'speed' }}
