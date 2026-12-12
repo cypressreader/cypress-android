@@ -62,12 +62,32 @@ function candidates(){
 }
 
 (async()=>{
- const list=candidates();
+ let list=candidates();
  if(!list.length){console.log('no candidate stories in '+EDITION);process.exit(1)}
+ /* THE BUILD HAS ALREADY READ THEM (expert review x1, 12 Dec 2026). The reviewer used to read every story a
+    second time from a cloud session, where many publishers refuse the machine - so on No. 18 a third of the
+    issue came back with no text and was refused under 2.1, though GitHub's build had read every one of them.
+    The build keeps what it read (got.json in the run's saved files), so a review takes that first and reads
+    here only what it does not cover. Skipped inside GitHub's own run, with --fixtures, or with --no-build. */
+ const pre=[];
+ if(!CAND&&!FIX&&!process.env.GITHUB_ACTIONS&&!process.argv.includes('--no-build'))try{
+  const {execFileSync}=require('child_process'),x=(c,a,o)=>execFileSync(c,a,{maxBuffer:1<<28,stdio:['ignore','pipe','ignore'],...o});
+  const repo=process.env.EDITION_REPO||'cypressreader/cypress-android';
+  const id=JSON.parse(x('gh',['api',`repos/${repo}/actions/artifacts?per_page=30`])).artifacts.filter(a=>/^edition-\d+$/.test(a.name)&&!a.expired)[0].id;
+  const zip=path.join(require('os').tmpdir(),'edition-got-'+id+'.zip');
+  fs.writeFileSync(zip,x('gh',['api',`repos/${repo}/actions/artifacts/${id}/zip`]));
+  const b=JSON.parse(x('unzip',['-p',zip,'got.json']));
+  const by=new Map();for(const k of b.kept||[]){by.set(k.link,k);if(k.swap&&k.swap.l)by.set(k.swap.l,k)}
+  list=list.filter(c=>{const k=by.get(c.link);if(!k)return true;pre.push({...k,link:c.link,title:c.title,outlet:c.outlet,section:c.section,edition:c.edition});return false});
+  console.log('FROM THE BUILD  '+pre.length+' stories already read by GitHub\'s build ('+(b.gathered||'?')+'); reading '+list.length+' here')
+ }catch(e){console.log('(could not take the build\'s reading - '+String(e.message||e).split('\n')[0].slice(0,120)+' - reading every story here)')}
+ if(!list.length&&pre.length){
+  if(OUT)fs.writeFileSync(OUT,JSON.stringify({gathered:new Date().toISOString(),kept:pre,dropped:[]},null,1));
+  console.log('READ  '+pre.length+' of '+pre.length+' stories (all from the build)'+(OUT?'\nwritten to '+OUT:''));process.exit(0)}
  /* with --fixtures the harness answers every off-site address with a local copy, so the whole path runs offline */
  const app=await openApp({fixtures:FIX}),p=app.page;
 
- const kept=[],dropped=[];
+ const kept=[...pre],dropped=[];
  /* One page per lane, so three stories are read at once. The app's own reader is what does the reading in
     each of them, exactly as before. */
  const lanes=[p];for(let i=1;i<LANES;i++)lanes.push(await app.ctx.newPage());
@@ -217,7 +237,7 @@ function candidates(){
  await Promise.all(lanes.map(work));
  process.stdout.write('\n\n');
 
- console.log('READ  '+kept.length+' of '+list.length+' stories');
+ console.log('READ  '+kept.length+' of '+(list.length+pre.length)+' stories');
  for(const k of kept)console.log('  '+String(k.words).padStart(5)+' words  '+k.tier.padEnd(8)+'  '+k.title.slice(0,62));
  if(dropped.length){
   console.log('\nDROPPED  '+dropped.length);
