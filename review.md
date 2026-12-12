@@ -1,10 +1,10 @@
 # A second look at the app change
 
-Read Dec 12, 11:12 AM Pacific, against `origin/main` (2,877 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 12, 11:25 AM Pacific, against `origin/main` (4,488 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Will break:** libDrop removes the split keys before the setItem of prev, and if that setItem fails the user has lost their saved, highlight, read and history data with no way to recover it.  
-  `restored',()=>{try{freezeApp();libDrop();localStorage.setItem('folio',prev);localStorage.removeItem('folio-prev')}catch(err){FROZEN=false;toast('There`
-- **Will break:** libDrop deletes the four library parts before the restored library is written. If the write fails with a quota error, the current library parts are already gone and the folio-prev copy is then removed, so the user loses everything.  
-  `try{libDrop();localStorage.setItem('folio',j)}catch(e1){/*`
-- **Likely wrong:** The old code held the library text in lf, and code that follows may use lf as a string (for example lf.slice). A bare {length} object would break that use.  
+- **Likely wrong:** The backup copy is made from S, which no longer holds a correct library once libJoin removed _split. It also never calls libDrop first, so the undo path after reload may combine it with stale split parts, and the removed code had a different restore path.  
+  `localStorage.setItem('folio-prev',JSON.stringify(S));localStorage.setItem('folio-undo','1');kept=true`
+- **Likely wrong:** If _split is set but an individual key is missing, the part is skipped and S[k] stays undefined; the condition also drops split data for an older library that still has the parts inline. Library parts can be lost.  
+  `if(v===null||!(sp||S[k]===undefined))continue;`
+- **Likely wrong:** The replacement object only has length, but later code that used lf as a string (for example slicing or parsing) will break. When LIBSZ is 0 the size ignores the split parts.  
   `lf={length:LIBSZ||(localStorage.getItem('folio')||'').length};let`
