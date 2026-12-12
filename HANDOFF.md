@@ -38,7 +38,7 @@ Last updated: 2026-12-12 10:07 AM PT (see top of Active state). Do NOT push HAND
   lines is deleted (brief.js's floor) and the log says to rerun brief.js --write. Selfcheck +2 cases, all pass.
   Live No. 18 cleaned on branch: desk3 6 dead picks removed; briefing rewritten (6 lines via brief.js --reply, gate passed) - David:
   'Let tonight's issue replace it' - so the No. 18 file fix stays on the branch only; the script changes go to main with the next build.
-  **NEXT 3 TASKS:** (1) Merge the edition-script changes with the next build (they must be on main before the edition runs use them). (2) Watch the next edition build's picks: Home should take
+  **NEXT 3 TASKS:** (1) Edition-script changes ride with David's next `build` (his call, 12 Dec: wait). Until then edition runs use the OLD rules (workflow runs from main), so tonight's issue may still misplace a US story / offer agency photos - review it with that in mind. (2) Watch the next edition build's picks: Home should take
   US events led by foreign feeds; no agency photos on the sheet. (3) His phone checks of 1.489-1.494 (TESTING.md); green check contrast.
 
 - **12 Dec 2026, 4:32 AM Pacific - WORLD EDITION No. 18 (second run, build 2026-12-12T11:39:11Z) REVIEWED AND PUBLISHED on main (09de1b2d).**
