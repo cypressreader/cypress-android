@@ -263,6 +263,9 @@ public class CyExtrasPlugin extends Plugin {
             r.put("powerSave", pm != null && pm.isPowerSaveMode());
             android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
             r.put("metered", cm != null && cm.isActiveNetworkMetered());
+            // expert review x6: TalkBack (or any touch-exploration reader) is on - the page keeps an Undo up longer
+            android.view.accessibility.AccessibilityManager am = (android.view.accessibility.AccessibilityManager) c.getSystemService(Context.ACCESSIBILITY_SERVICE);
+            r.put("reader", am != null && am.isEnabled() && am.isTouchExplorationEnabled());
             r.put("dataSaver", cm != null && Build.VERSION.SDK_INT >= 24
                 && cm.getRestrictBackgroundStatus() == android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED);
             // Wi-Fi or a cable: the WebView often leaves connection.type empty, so the page asks here

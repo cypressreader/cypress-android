@@ -3392,3 +3392,6 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 ## Unreleased (expert review x5: tap targets)
 - [ ] Side menu: no color dot beside site names any more; tapping a site row anywhere opens it, rows feel easy to hit (48 px). Long-press a site: its settings sheet has a Color row; changing it recolors that site's picture-less cards.
 - [ ] Easy to hit with a thumb, look unchanged: the "Why" circle on the Daily cover, the card Save star, "Mark read" and the fold arrow on All Stories sections, the topic chips (Developing row), the story top bar buttons.
+
+## Unreleased (expert review x6: Undo and TalkBack)
+- [ ] With TalkBack on: unsave a story - the "Undo" message is read out and stays about 15 seconds; swipe to the Undo button, it stays while focused. Without TalkBack: 6 seconds as before.
