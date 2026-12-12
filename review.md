@@ -1,8 +1,10 @@
 # A second look at the app change
 
-Read Dec 12, 1:25 PM Pacific, against `origin/main` (12,296 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 12, 1:31 PM Pacific, against `origin/main` (13,166 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Will break:** folio-prev now holds the in-memory library, whose saved, hl, read and hist parts are stored in separate keys and marked _split. After libDrop, undoing the restore reloads with those parts gone, so the previous library comes back without its saved stories.  
-  `localStorage.setItem('folio-prev',JSON.stringify(S));localStorage.setItem('folio-undo','1');kept=true`
-- **Will break:** The previous library is restored after the separate folio:saved, hl, read and hist keys are dropped. If prev is a full copy with _split set, libJoin finds no parts, so saved stories and history are lost on undo.  
-  `libDrop();localStorage.setItem('folio',prev);localStorage.removeItem('folio-prev')`
+- **Likely wrong:** The backup used to be a copy of the stored text, and the undo restores it with setItem('folio',prev). Now it is JSON.stringify(S), which still includes saved, hl, read and hist. After the undo, libJoin may overwrite or mix these with stale split keys, so the restored library can be wrong.  
+  `kept=false;try{flushSave();localStorage.setItem('folio-prev',JSON.stringify(S));localStorage.setItem('folio-undo','1');kept=true}`
+- **Likely wrong:** With min and max both 11px the clamp always returns 11px, so the font scale and container width are ignored. The text cannot scale with the reader's setting.  
+  `clamp(11px,calc(2.1cqw*var(--wfs,1)),11px)/1`
+- **Likely wrong:** While the toast holds focus, go() re-arms itself every ms. This is intended, but the focusout handler also sets its own timer and calls toast.q.shift() directly instead of next(). Two paths can both dismiss the toast and advance the queue, which can skip or double-show queued messages.  
+  `if(t.contains(document.activeElement)){go();return}t.className='';next()},ms)};go();`
