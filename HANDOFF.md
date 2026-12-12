@@ -2,7 +2,7 @@
 Old detail (dated session logs, FIXES 16-26 notes, debugging traces) lives in `HANDOFF-ARCHIVE.md`: don't read it on boot, `grep` it only if needed.
 Keep THIS file under ~8 KB: when it grows past that, move finished/dated items to the archive and keep only rules, open items and the next tasks.
 
-Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
+Last updated: 2026-12-12 4:40 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
 ## 1. Working & locked (verified; don't change core logic without asking)
 - Locked looks for Halcyon, the Daily and Headlines (palette, `--disp` headlines, `sh()`/`DAYDEK`, shared front page): archive grep 'moved-1387d'. Don't change them without asking.
 - **Story card size** Compact|Medium|Large drives `--csz`. Cards|Columns (wire) view exists only with Medium/Large + tiles (by design). Daily + Compact sets `data-cards="narrow"` on `#grid` (CSS needs both selectors). Wire "Cards" sets `data-w="mag"`.
@@ -27,6 +27,18 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
 - Dead ends with full notes in the archive (grep "Dead ends moved"): the perf set (fixOrph in rAF, sticky `nv`, `cutOf` cache key, cheapening `endTurn`, read-ahead timers, preloading Inter, close-from-Daily), forced hero card in list view, feed photos under 1600px, nested `<form>` in Add, ABC News feed, L6 timeline. Cards/Columns "gone" = Compact size/list view.
 
 ## 4. Active state
+
+- **12 Dec 2026, 4:32 AM Pacific - WORLD EDITION No. 18 (second run, build 2026-12-12T11:39:11Z) REVIEWED AND PUBLISHED on main (09de1b2d).**
+  Read 87, kept 44 (29 x 2.1 mostly 'no text', 12 x 2.3, 2 x 2.2); US 30 / Intl 30. 10 desk's lines dropped (each said more than the
+  opening). Voice: 8 say + 6 read. Photos 15 of 76 cleared; drawings 23 of 30 kept. Cover: AfD feature (US), Gen Z protests (Intl, framed).
+  Page check round 1 failed only on the Serbia blast photo: credit 'Gavrilo Andric/Reuters' -> app's agency rule refuses it; removed the
+  photo, both checks then 0. Faults: .github/edition/faults/2026-12-12-18b.md.
+  OPEN for David (edition rules, his call): (a) clear.js/photos.js should flag an agency credit on the contact sheet, the eye can't see
+  that rule; (b) the build put the Milwaukee mosque shooting (38 outlets) on US *World*, so it was refused and the US edition lacks it -
+  pick.js/compose page assignment for US events from foreign outlets (Dawn); (c) the issue's `brief` and `desk3` fields still list
+  refused stories - edit.js does not prune them.
+  **NEXT 3 TASKS:** (1) Ask David about (a)-(c) above before changing any edition script. (2) His phone checks of 1.489/1.490 (TESTING.md).
+  (3) Green check low contrast on dark-green cards (self-check 11 Dec).
 
 - **11 Dec 2026, 12:03 PM Pacific - DESIGN REVIEW: ALL 17 ITEMS BUILT on claude/handoff-continuation-w7ukjv (not on main). 1.486 APK built green
   (re-run of 48855264859 passed 11:45 AM PT).** Commits: 2a00b24f (r1 green check only on downloaded, r2 headline row), 3428f600 (r3
