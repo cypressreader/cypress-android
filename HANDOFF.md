@@ -427,3 +427,4 @@ David's phone + Brave got Google's "sorry" page; a Brain Pickings story failed (
 - 1.492 bumped 9:01 PM PT (f26618cf): Text button on wide screens + even opening paragraph. David said Build; waiting on review.md + self-check, then merge.
 - 1.492 MERGED 9:10 PM PT, APK run 48934745349. Self-check LATER: gray translucent circles over the Daily cover number (Fold, Newsprint night; maybe a tap ripple), plus earlier watermark-H item.
 - 1.492 APK run 48934745349 FAILED guards: keep_redraw 412 'nothing new' kept 7 of 8 pieces. Not reproducible here (7 runs, incl. 6x CPU). Test now names the swapped piece on failure; rebuilt from main. If it fails again, read 'swapped' in the guards log.
+- 1.492 APK BUILT 9:54 PM PT (release v1100, dispatch run 48936863760; keep_redraw passed). Cover-blur options artifact: https://claude.ai/artifact/Q5uaTtsFP4bEtC3omaJN3V (picks: phone 2 Bleed and melt, Fold 4 Split melt); waiting on David's choice.
