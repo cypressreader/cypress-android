@@ -78,7 +78,7 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   #grid.paper headings no flat bg; .card+.fd-brief/.fd-decks margin 18px; pressd photos no halftone mask; Cypress .fd-ft banner 22% site color).
   Re-shot with selfcheck ONLY=2,3,4,6,7 DAY=20799: all five fixed. deep/deep2/deep3/st3/flagship/cover_rules/masthead_gap/today_since/menu/short_dock 0 FAIL. NOT built: next = 1.490 (run grid before).
   David said BUILD 1.490: 9eeef990 on branch (2026.12.12b, whats-new, TESTING, selfcheck triggered). Local grid running (/tmp/grid2.log).
-  Merge only after grid clean + review.md + self-check README.
+  Grid 11/11 clean, review: nothing, self-check: only the drop cap (normal). 1.490 MERGED 6:30 PM PT (972cfc84), APK run 48919582845.
   **NEXT 3 TASKS:** (1) Grid on c014fc9d before 1.490. (2) David installs 1.489. (3) 1.490 when he says build (whats-new for the 5 fixes). (2) David's phone checks 1.487/1.488 (TESTING.md).
   (3) Green check low contrast on dark-green cards (self-check 11 Dec); Issue No. 18 captions.
   OLD: **NEXT 3 TASKS:** (1) Grid result; then ask David: build 1.488 with it? (whats-new line + TESTING row on build). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
