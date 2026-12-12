@@ -76,8 +76,8 @@ Last updated: 2026-12-11 12:03 PM PT (see top of Active state). Do NOT push HAND
   'Next up' header box flat; All Stories card butts 'In brief' box (B&W night); open-story photo dotted (Newsprint night Fold); purple site banner on Cypress night.
   1.489 APK built 5:11 PM PT (release v1085). David said yes to the 5 self-check fixes -> c014fc9d on branch (lead h3 clamp 6 lh 1.12;
   #grid.paper headings no flat bg; .card+.fd-brief/.fd-decks margin 18px; pressd photos no halftone mask; Cypress .fd-ft banner 22% site color).
-  Re-shot with selfcheck ONLY=2,3,4,6,7 DAY=20799: all five fixed. Tests running (/tmp/tests2.out). NOT built: next = 1.490.
-  **NEXT 3 TASKS:** (1) Tests result for c014fc9d. (2) David installs 1.489. (3) 1.490 when he says build (whats-new for the 5 fixes). (2) David's phone checks 1.487/1.488 (TESTING.md).
+  Re-shot with selfcheck ONLY=2,3,4,6,7 DAY=20799: all five fixed. deep/deep2/deep3/st3/flagship/cover_rules/masthead_gap/today_since/menu/short_dock 0 FAIL. NOT built: next = 1.490 (run grid before).
+  **NEXT 3 TASKS:** (1) Grid on c014fc9d before 1.490. (2) David installs 1.489. (3) 1.490 when he says build (whats-new for the 5 fixes). (2) David's phone checks 1.487/1.488 (TESTING.md).
   (3) Green check low contrast on dark-green cards (self-check 11 Dec); Issue No. 18 captions.
   OLD: **NEXT 3 TASKS:** (1) Grid result; then ask David: build 1.488 with it? (whats-new line + TESTING row on build). (2) His phone checks of 1.486/1.487. (3) Issue No. 18 captions/sentence case.
 
