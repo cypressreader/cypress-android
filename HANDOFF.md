@@ -28,7 +28,7 @@ Last updated: 2026-12-12 10:07 AM PT (see top of Active state). Do NOT push HAND
 
 ## 4. Active state
 
-- **12 Dec 2026, ~11 AM Pacific - offline check contrast on painted picture-less cards FIXED on branch (not built).** `#grid .card.noimg:not(.nr) .rdy` and
+- **12 Dec 2026, 10:23 AM Pacific - offline check contrast on painted picture-less cards FIXED on branch (not built).** `#grid .card.noimg:not(.nr) .rdy` and
   mag-view `.nr-row/.nr-late` noimg: color-mix(#2f8a55 25%, currentColor) + drop-shadow; was 2.3-2.9:1, now 5.0-6.4:1 in every theme (measured with a
   selfcheck PROBE). Daily paper cards unchanged (same green). ready_mark 0, st2 87/0, deep 280/0. TESTING row 'Unreleased ... offline check'.
 
