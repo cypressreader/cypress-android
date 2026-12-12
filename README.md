@@ -2,42 +2,34 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**The week so far:** 6 nights checked, 348 screens photographed. **0 broken, 27 that look wrong, 73 small details**. Looking at the photographs has cost about $1.45 this week.
+**The week so far:** 6 nights checked, 348 screens photographed. **0 broken, 25 that look wrong, 71 small details**. Looking at the photographs has cost about $1.44 this week.
 
 ## Friday, December 11 - app 1.492
 
-- **Looks wrong** - A story, first page. The big green drop cap "O" at the start of the article is separated from the rest of the word, so the text reads "O  fficials". The first lines are also indented well away from the left edge.  
-  Seen on a small phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-11/02-story.jpg)
-- **Looks wrong** - The Daily, at the top. On the Daily cover, the big '346' outline sits inside a large grey translucent circle that looks like a stray gray blob cutting across the headline and the right edge of the cover. It reads as a rendering glitch, not part of the design.  
-  Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-11/03-daily.jpg)
-- **Looks wrong** - All Stories. In the first card of the "Last hour" row, the big faint "H" sits behind the headline and runs under the words "approves the harbor plan", so the text and the letter overlap.  
+- **Looks wrong** - All Stories. In the first 'Last hour' card, the large faint 'H' letter sits behind the headline and runs under the words 'the' and 'plan', so the text is harder to read.  
   Seen on a phone, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-11/07-all.jpg)
-- **Small detail** - The Daily, a screen or two down. Just under the tab bar at the top, a stray gray fragment of a letter pokes out above the big headline "continue into a second week", and the headline's top is sliced off. It looks like a smudge between the tabs and the card.  
+- **Small detail** - The Daily, a screen or two down. Just under the tab bar, a stray grey curl (the bottom of a letter from the line above) pokes out above the big headline. The list is cut off right there by a faint band, so the headline looks clipped.  
   Seen on a phone, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-11/01-daily-lower.jpg)
-- **Small detail** - The Daily, a screen or two down. The "+13 more sites" line is indented slightly further than the other text above it, so its left edge does not line up. The green check mark sits at a different height than the line it belongs to.  
-  Seen on a small phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-11/02-daily-lower.jpg)
-- **Small detail** - All Stories. The first chip on the filter row ("Sections") has a lighter, thinner look than the others, and the tops of the "DEVELOPING" label and its chips do not line up.  
-  Seen on a small phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-11/02-all.jpg)
-- **Small detail** - The Daily, at the top. The 'Inside · December 12' line at the very bottom of the left column is cut off by the screen edge, so its second line is only half visible.  
+- **Small detail** - A story, first page. The large green drop cap "O" at the start of the article sits beside only two lines, and the first line reads "fficials" next to it. The cap is a little oversized and sits low against the text, so the start of the paragraph looks slightly awkward.  
+  Seen on a small phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-11/02-story.jpg)
+- **Small detail** - The Daily, at the top. In the Daily cover, the 'FROM THE MARGIN' label wraps onto two lines while 'OVER BREAKFAST' stays on one. The two columns of items below it start at slightly different heights and look uneven.  
   Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-11/03-daily.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). A thin white vertical line runs down the divider between the two columns. It looks like a stray edge or seam, not part of the layout.  
-  Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-11/03-comic.jpg)
-- **Small detail** - Saved stories, with nothing saved. A thin white vertical line runs down the divider between the two columns. It looks like a stray edge or seam, not part of the layout.  
-  Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-11/03-saved.jpg)
-- **Small detail** - All Stories. In the first card under "Last hour", the checkmark at the bottom right sits on top of the big faint "H" letter, so it is hard to see.  
-  Seen on a phone, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-11/04-all.jpg)
-- **Small detail** - A story, first page. The large drop-cap "O" at the start of the first paragraph sits apart from the rest of the word, so it reads as "O fficials" with a visible gap.  
+- **Small detail** - A story, first page. The large drop-cap "O" at the start of the first paragraph is separated from the rest of the word, so it reads "O fficials" with a visible gap.  
   Seen on a phone, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-11/04-story.jpg)
-- **Small detail** - All Stories. The "DEVELOPING" label and the chips beside it are different heights and don't line up, so the row looks slightly uneven.  
-  Seen on a small phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-11/05-all.jpg)
-- **Small detail** - Settings. The line "Everything stays on this phone" sits tight under the rule above it, with almost no space between them, while the rest of the header block is spaced more loosely.  
+- **Small detail** - A story, first page. The story picture is followed by a large empty gap before the "1 OF 10" footer, which makes the page look unfinished.  
+  Seen on a small phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-11/05-story.jpg)
+- **Small detail** - Settings. The line "Everything stays on this phone" sits very close under the divider line above it, so it looks cramped compared with the spacing elsewhere.  
   Seen on a small phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-11/05-settings.jpg)
-- **Small detail** - The Daily, at the top. At the bottom of the left column, the "INSIDE · DECEMBER 12 · 40 stories in this" line is cut off at the screen edge. It reads as if it were clipped, though it may simply continue below.  
+- **Small detail** - The Daily, at the top. At the bottom of the left column, the 'INSIDE · DECEMBER 12 · 40 stories in this' line is cut off at the screen edge.  
   Seen on the unfolded Fold, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-11/06-daily.jpg)
-- **Small detail** - A story opened with no connection. At the top left, the "Offline · showing saved stories" pill sits right under the "All Stories" title and the first card's top edge shows just below it as a stray sliver, which looks cramped.  
+- **Small detail** - A story opened with no connection. The story's big headline on the right is very large and wraps to five short lines, which makes the top of the page crowded; the drop cap 'O' also sits a bit apart from the rest of the word 'Officials'.  
   Seen on the unfolded Fold, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-11/06-story.jpg)
-- **Small detail** - The Daily, a screen or two down. The headline of the first story at the top of the list is cut off by the tab bar, so only the lower half of its first line shows. This is normal scrolling, but the line looks clipped.  
-  Seen on a phone, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-11/07-daily-lower.jpg)
+- **Small detail** - Search, looking for "council". The search box underline stops well short of the search icon and the field looks narrower than the header, so the two parts of the search bar do not line up.  
+  Seen on the unfolded Fold, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-11/06-search.jpg)
+- **Small detail** - Settings. The close (×) button at the top right is circled with a heavy outline that sits very close to the screen edge and is slightly clipped.  
+  Seen on the unfolded Fold, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-11/06-settings.jpg)
+- **Small detail** - All Stories. The 'Harbor' banner at the top of the cover story is a flat striped block with the name at the far left, which looks like a placeholder instead of a finished picture.  
+  Seen on a phone, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-11/07-all.jpg)
 
 ## Thursday, December 10 - app 1.484
 
