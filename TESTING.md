@@ -3410,3 +3410,4 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 
 ## Unreleased (expert review x12: counts)
 - [ ] Daily cover player line says "40 stories · 1 hr 38 min" (not "40 left"); All Stories says "· 59 new". Settings > Look > Hide counts: numbers and the reading streak go, dots stay beside sites with something new.
+- x14/x21/x22 (messages): error messages now end with the next step; "Sleep timer stopped", "Remove limited sites…", shorter toasts and tips. Read a few on the phone (storage full, backup restore with a wrong file, Kindle send) — check none is cut off and each says what to do next.
