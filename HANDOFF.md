@@ -420,3 +420,8 @@ David's phone + Brave got Google's "sorry" page; a Brain Pickings story failed (
 - 1.491 looks: review.md flagged unguarded localStorage read for GNB (fixed, try/catch) and the gnewsFeed throw (false alarm: bingFeed/loadFeed catch it and ask Bing). Self-check 1.491: one "looks wrong" = picture-less card pair in All Stories (phone, Cypress night, one site): the big faint watermark "H" sits behind a long headline. Not from this change; LATER.
 - 1.491 MERGED 7:00 PM PT (a74d2a40), APK run 48922599680.
 - 1.491 APK run 48922599680 FAILED guards again: real culprit was .we-bd .we-inl figcaption opacity .8 (4.28:1 on #fffdf6); removed (7:1), the .72 edit reverted.
+- Re-merged 7:20 PM PT (baca0cfc), APK run 48924480374.
+- 1.491 APK BUILT 7:47 PM PT (release v1095; one Playwright-install retry). Next: David's phone checks (TESTING 1.488-1.491); LATER: watermark H behind long headline on picture-less card pair.
+- 2026-12-12 8 PM: Fold had no Aa (hidden at 760px+ since 55aeef61) so no Pages/scroll switch; Aa now on every width with label 'Text' (reader_bar test updated). On branch, not built.
+- Scroll mode: opening (drop-cap) paragraph no longer 1.15em/1.45 (read as a mistake; cap took 3 lines). On branch, not built.
+- 1.492 bumped 9:01 PM PT (f26618cf): Text button on wide screens + even opening paragraph. David said Build; waiting on review.md + self-check, then merge.
