@@ -3371,3 +3371,6 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] World Edition cover: the blurred background takes the photo's colors (warm photo, warm glow), and every line still reads easily.
 - [ ] Phone cover: the lead story's label and headline sit directly under the photo; the two smaller stories and "Swipe to open" follow.
 - [ ] A cover photo with two people (once an issue marks faces): both stay whole and clear of words, or the cover is framed as before.
+
+### Unreleased (branch claude/dreamy-pascal-k1dygt): offline check on picture-less cards
+- [ ] All Stories / Search: a story with no picture is painted in its site's color (big faint letter behind). Once downloaded, its check mark (bottom right) is a pale green you can see clearly, day and night, in each theme. The Daily's checks on paper stay the usual green.
