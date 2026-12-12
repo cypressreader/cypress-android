@@ -119,6 +119,11 @@ for (const [no, c] of cands) {
   if (v.cover === false) photo.cover = false;
   /* where the subject is, in percent from the left and the top (photos.js, 'WHERE TO CROP'): the app crops around it; left out, it keeps the upper middle */
   if (Array.isArray(v.focus) && v.focus.length === 2 && v.focus.every(n => typeof n === 'number' && n >= 0 && n <= 100)) photo.focus = v.focus.map(Math.round);
+  /* every face in the frame, as boxes in percent [left, top, right, bottom] (photos.js, 'EVERY FACE'): the cover melt keeps them all whole and clear of words, or keeps the framed cover. A bad box drops the lot rather than half of them, since a missing face is the one that ends up under a headline */
+  if (Array.isArray(v.faces) && v.faces.length) {
+    const ok = v.faces.length <= 6 && v.faces.every(b => Array.isArray(b) && b.length === 4 && b.every(n => typeof n === 'number' && n >= 0 && n <= 100) && b[2] > b[0] && b[3] > b[1]);
+    if (ok) photo.faces = v.faces.map(b => b.map(Math.round)); else console.log('  !!  ' + name + ': its faces were not four numbers 0-100 each (left, top, right, bottom), so none were written');
+  }
   if (c.kind === 'inline') {
     photo.after = +c.after || 0;
     if (!inside.has(c.link)) inside.set(c.link, []);

@@ -17954,6 +17954,8 @@ const WE_BIG=1600,WE_SM=600;/* a cover is printed full-bleed and needs the big f
    else the upper middle the crop already keeps); the words are every line of text on the cover, measured. It tries the
    photo as it falls, then slid, then zoomed in (never past double), then (phone) starting below the masthead; failing
    all of that the cover stays exactly as it was. Drawn once per cover and after a resize, never during a page turn. */
+/* every face the eye marked (clear.js 'faces': boxes in percent), so the melt keeps them ALL whole and clear, not only the focus */
+const weFa=p=>{const f=Array.isArray(p&&p.faces)?p.faces.filter(b=>Array.isArray(b)&&b.length===4&&b.every(n=>n>=0&&n<=100)):[];return f.length?` data-wef="${f.slice(0,6).map(b=>b.map(n=>Math.round(n)).join()).join(';')}"`:''};
 let WEM=0;const WEMQ=new Set();function weMeltSoon(cv){if(!cv||!cv.nodeType)return;WEMQ.add(cv);if(WEM)return;WEM=requestAnimationFrame(()=>{WEM=0;const q=[...WEMQ];WEMQ.clear();for(const c of q)try{weMelt(c)}catch(e){elog&&elog('weMelt',e)}})}/* every cover asked for in this frame, not just the last */
 addEventListener('resize',()=>{clearTimeout(weMeltSoon.t);weMeltSoon.t=setTimeout(()=>document.querySelectorAll('.we-cv.we-cf-host,.we-cv.we-cs1').forEach(weMeltSoon),300)});
 function weMelt(cv){
@@ -17969,6 +17971,7 @@ function weMelt(cv){
  const iw=im.naturalWidth,ih=im.naturalHeight;
  const fp=(im.style.objectPosition||'').match(/([\d.]+)%\s+([\d.]+)%/),fx=fp?+fp[1]/100:.5,fy=fp?+fp[2]/100:(fold?.38:.3);
  const sb=[Math.max(0,fx-.11),Math.max(0,fy-.13),Math.min(1,fx+.11),Math.min(1,fy+(fy<.6?.2:.13))];/* the subject: a face-sized box round the focus point, longer below it when the focus is high (it sits on the eyes; the chin is under them) */
+ const subs=(im.dataset.wef||'').split(';').map(t=>t.split(',').map(n=>+n/100)).filter(b=>b.length===4&&b.every(n=>n>=0&&n<=1));if(!subs.length)subs.push(sb);/* every marked face must sit whole in the sharp part and under no words - a second person half faded behind the masthead looked like a mistake (David's Fold, 12 Dec 2026) - else the framed cover */
  const words=[];for(const pg of pages){const w=document.createTreeWalker(pg.querySelector('.we-ci')||pg,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())){if(!t.nodeValue.trim())continue;const el=t.parentElement;if(!el||!el.getClientRects().length||el.closest('option,select,figcaption'))continue;/* the photo credit is a few small letters at the picture's own edge */const r=document.createRange();r.selectNodeContents(t);for(const q of r.getClientRects())if(q.width>1)words.push([q.left-R0.left-6,q.top-R0.top-6,q.right-R0.left+6,q.bottom-R0.top+6])}
   const sel=pg.querySelector('.we-ed');if(sel){const q=sel.getBoundingClientRect();words.push([q.left-R0.left-6,q.top-R0.top-6,q.right-R0.left+6,q.bottom-R0.top+6])}}
  let top=0,bot,sharp;/* the picture's box, and the part of it that stays sharp */
@@ -17979,19 +17982,18 @@ function weMelt(cv){
   /* the Fold may also print the picture SMALLER than the spread: it fades into the blur below and to the left anyway, so it only has to reach the top, the right edge, and past both fades */
   for(const z of fold?[1,.95,.9,.85,.8,.75,.7,1.1,1.2,1.35,1.5]:[1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2]){if(best)break;const w=iw*sc*z,h=ih*sc*z;if(w<W*.88||h<Math.min(bh,fe||bh))continue;
   for(let ax=0;ax<=1.001;ax+=.05)for(let ay=0;ay<=1.001;ay+=.05){
-   const ox=w>=W?(w-W)*ax:w-W,oy=Math.max(0,h-(fold?fe:bh))*ay,pd=.02*W,r=[sb[0]*w-ox-pd,t0+sb[1]*h-oy-pd,sb[2]*w-ox+pd,t0+sb[3]*h-oy+pd];
-   if(r[0]<sharp[0]-2||r[2]>sharp[2]+2||r[1]<Math.max(sharp[1],t0)-2||r[3]>sharp[3]+2)continue;
-   if(words.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]))continue;
+   const ox=w>=W?(w-W)*ax:w-W,oy=Math.max(0,h-(fold?fe:bh))*ay,pd=.02*W;
+   if(subs.some(sb=>{const r=[sb[0]*w-ox-pd,t0+sb[1]*h-oy-pd,sb[2]*w-ox+pd,t0+sb[3]*h-oy+pd];
+    return r[0]<sharp[0]-2||r[2]>sharp[2]+2||r[1]<Math.max(sharp[1],t0)-2||r[3]>sharp[3]+2||words.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1])}))continue;
    const d=(ax-fx)**2+(ay-fy)**2;if(d<bd){bd=d;best={w,h,ox,oy,t0,z}}}}
   return best};
  let b=fit(0);
  if(!b&&!fold){const tp=cv.querySelector('.we-top');if(tp){const t0=tp.getBoundingClientRect().bottom-R0.top+8;if(t0<sharp[3]-H*.15)b=fit(t0)}}
  if(!b)return;/* nothing keeps the subject clear: today's cover stays framed */
  let bg='#071a11';for(let e=pages[0];e;e=e.parentElement){const c=getComputedStyle(e).backgroundColor;if(c&&!/^transparent$|,\s*0\)$/.test(c)){bg=c;break}}/* the page itself is see-through: its color is on a parent */
- const lift=(m=>m?`rgb(${m.slice(0,3).map(v=>Math.min(255,Math.round(+v*1.15))).join()})`:bg)(bg.match(/\d+/g));/* a touch lighter than the page: the multiplied photo still shows its color */
  pages.forEach((pg,k)=>{
   const cvs=document.createElement('canvas');cvs.className='we-mb';cvs.width=48;cvs.height=48;cvs.setAttribute('aria-hidden','true');
-  try{const x=cvs.getContext('2d'),pr=pg.getBoundingClientRect(),sx=(pr.left-R0.left)/W,sw=pr.width/W;x.filter='blur(3px) saturate(1.6)';x.drawImage(im,iw*sx,0,iw*sw,ih,-6,-6,60,60);x.filter='none';x.globalCompositeOperation='multiply';x.fillStyle=lift;x.fillRect(0,0,48,48)/* MULTIPLIED by the page color: a white photograph comes out as the page itself and anything darker darker still, so every line holds at least as well as on the plain cover (other sites' pictures cannot be measured) */}catch(e){}
+  try{const x=cvs.getContext('2d'),pr=pg.getBoundingClientRect(),sx=(pr.left-R0.left)/W,sw=pr.width/W;x.fillStyle=bg;x.fillRect(0,0,48,48);x.globalCompositeOperation='color';x.filter='blur(3px) saturate(1.5)';x.drawImage(im,iw*sx,0,iw*sw,ih,-6,-6,60,60)/* the photo's HUES on the page's own BRIGHTNESS ('color' blending): the page color is the picture's own (cover.js tint, checked for cream type at 7:1), so the wash glows in the photo's colors while every line holds exactly as on the plain cover - other sites' pictures cannot be measured, so the brightness is never taken from them. (12 Dec 2026: multiplying instead was safe but came out near black.) */}catch(e){}
   pg.prepend(cvs);pg.classList.add('we-melt');pg.style.setProperty('--mbg',bg)});
  if(fold){const fm=Math.max(30,sharp[3]-H*.05)/H*100;
   pages.forEach((pg,k)=>{const f=pg.querySelector('.we-csf'),i=f&&f.querySelector('img');if(!i)return;const pl=pg.getBoundingClientRect().left-R0.left,pw=pg.getBoundingClientRect().width;
@@ -18970,10 +18972,10 @@ function renderWE(){
  const okFull=wePhotoOk(c.photo,heavy,lead.t,1),
   fph=!okFull&&!c.art&&wePhotoOk(c.photo,heavy,lead.t)?c.photo:null,
   fdr=!okFull&&!c.art&&!fph&&c.draw&&!heavy&&!WE.lite&&/^https:\/\//.test(weArtUrl(c.draw.url)||'')&&Math.max(+c.draw.w||0,+c.draw.h||0)>=WE_SM?c.draw:null,
-  cvf=fph?`<figure class="we-fg we-ok we-cf" data-wepl="${esc(lead.l)}" style="--ar:${Math.max(1.2,Math.min(2.2,(+fph.w||3)/(+fph.h||2))).toFixed(3)}"><img alt="" referrerpolicy="no-referrer" data-wep src="${esc(fph.url)}"${Array.isArray(fph.focus)?` style="object-position:${+fph.focus[0]||50}% ${+fph.focus[1]||50}%"`:''}><figcaption>Photo: <span class="we-cr">${esc(weCred(fph.credit))}</span></figcaption></figure>`
+  cvf=fph?`<figure class="we-fg we-ok we-cf" data-wepl="${esc(lead.l)}" style="--ar:${Math.max(1.2,Math.min(2.2,(+fph.w||3)/(+fph.h||2))).toFixed(3)}"><img alt="" referrerpolicy="no-referrer" data-wep src="${esc(fph.url)}"${weFa(fph)}${Array.isArray(fph.focus)?` style="object-position:${+fph.focus[0]||50}% ${+fph.focus[1]||50}%"`:''}><figcaption>Photo: <span class="we-cr">${esc(weCred(fph.credit))}</span></figcaption></figure>`
    :fdr?`<figure class="we-fg we-ok we-ill we-cf" style="--ar:${Math.max(1,Math.min(2.2,(+fdr.w||5)/(+fdr.h||3))).toFixed(3)}"><img alt="" referrerpolicy="no-referrer" data-wep src="${esc(weArtUrl(fdr.url))}"><figcaption>CyPress Studio · Made with AI</figcaption></figure>`:'';
  const ok=okFull,art=!ok&&!cvf/* a cover with no photograph is always drawn now (David, 30 Nov: no empty space); it used to wait for the file to ask (c.art). `&&!cvf`: when the cover's own story is not in the book its picture is dropped and an alternative photograph is FRAMED instead (`cvf`) - that IS a photograph on the cover, so the drawn artwork must not be laid behind it and the line must not say the cover was drawn (David, 1 Dec: a globe showing through behind the picture, and 'it says drawn... while showing an actual picture') */,ls=e.sections.find(s=>s.stories.includes(lead));
- const pic=(ph,k)=>`<img class="${k}" alt="" referrerpolicy="no-referrer"${k?'':' data-wep'} src="${esc(ph.url)}"${Array.isArray(ph.focus)?` style="object-position:${+ph.focus[0]||50}% ${+ph.focus[1]||50}%"`:''}>`;/* the crop is the art director's: the focal point comes from the file, never a center-crop guess */
+ const pic=(ph,k)=>`<img class="${k}" alt="" referrerpolicy="no-referrer"${k?'':' data-wep'} src="${esc(ph.url)}"${weFa(ph)}${Array.isArray(ph.focus)?` style="object-position:${+ph.focus[0]||50}% ${+ph.focus[1]||50}%"`:''}>`;/* the crop is the art director's: the focal point comes from the file, never a center-crop guess */
  const lg=({corner:'corner',ghost:'ghost'})[c.logo]||'top';
  const FO='<i class="we-fo" aria-hidden="true"></i>',EX='<button type="button" class="we-ex" data-wex><span aria-hidden="true">&#8249;</span> Close</button>',
   EC='<button type="button" class="we-ex" data-wec><span aria-hidden="true">&#8249;</span> Contents</button>';/* inside the edition the corner mark goes back to the contents; only the cover and the contents leave the book */
