@@ -3404,3 +3404,6 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 
 ## Unreleased (expert review x10: 11px floor)
 - [ ] Small labels across the app (Deal tag, story tags, list-view times, menu "22 min to read", cover dates) read at 11 px or more; nothing new wraps or overflows at 115% and 130% phone text.
+
+## Unreleased (expert review x11: card letter)
+- [ ] Picture-less cards (site-color cards): the faint letter is a small monogram top right, beside the site name, never under the headline or the time row - day and night, All Stories and Search.
