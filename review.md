@@ -1,8 +1,8 @@
 # A second look at the app change
 
-Read Dec 12, 2:22 PM Pacific, against `origin/main` (19,158 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 12, 2:25 PM Pacific, against `origin/main` (20,175 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** The masthead label now says 'new' while the title still says 'Unread stories' and the number is the unread count, so the visible word is wrong.  
-  `<small>new</small></span>'}</header>${/^\d+`
-- **Likely wrong:** The focusout handler dismisses the toast and re-queues the next one while the original timer's `next()` may also run, so queued toasts can be shown twice or skipped.  
-  `clearTimeout(t._h);t._h=setTimeout(()=>{t.className='';const n=toast.q&&toast.q.shift();if(n)setTimeout(()=>toast(...n),240)},2000)`
+- **Likely wrong:** When a split library is read, a key whose value is already in S is skipped if _split is unset, but the _split flag is deleted from S before reading; if sp is truthy it works, but a corrupted or missing folio:key with _split set leaves S[k] undefined and later code reading S.saved crashes.  
+  `if(v===null||!(sp||S[k]===undefined))continue;`
+- **Likely wrong:** Relies on #fset having a data-id, which is not shown being set; if absent feedOf returns undefined and setting .color throws.  
+  `$('#fscol').oninput=e=>{feedOf($('#fset').dataset.id).color=e.target.value};`
