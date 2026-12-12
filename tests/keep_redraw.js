@@ -17,7 +17,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
   const wait=()=>new Promise(r=>setTimeout(r,400));const cv0=g.querySelector('.dcov');quiet();await wait();const cvA=g.querySelector('.dcov')===cv0;await new Promise(r=>setTimeout(r,2400));quiet();await wait();const cvB=g.querySelector('.dcov')===cv0;/* the cover is drawn ONCE: a redraw in its opening seconds (headline still rising in, issue number counting up) and one after they are over both leave it be */
   const d0=DGL.length,before=kids(),n0=before.length,inB=L=>L.filter(e=>before.includes(e)).length;
   /* 1: nothing changed */
-  quiet();await wait();const a1=kids(),same1=inB(a1);
+  quiet();await wait();const a1=kids(),same1=inB(a1),gone1=before.filter(e=>!a1.includes(e)).map(e=>String(e.className||e.tagName).slice(0,60)+' | '+e.textContent.replace(/\s+/g,' ').slice(0,80));/* flaked once on the phone build (12 Dec, 7 of 8 kept) and never here: name the piece that was swapped */
   /* 2: a site that is not in the issue brings new stories (the issue is full: 40) */
   const f9=S.feeds[S.feeds.length-1];items[f9.id]=Array.from({length:5},(_,i)=>({feedId:f9.id,title:'Late arrival '+i+' from somewhere else',link:'https://late.test/'+i,date:now-60e3-i,summary:'x '.repeat(20),img:''}));state[f9.id]='ok';items[f9.id].forEach(x=>S.read[x.link]=now);/* already read, so they take no place in the issue - but they are newer, so every card's place in the list moves */
   quiet();await wait();const d2=DGL.length,a2=kids(),same2=inB(a2),cover2=g.querySelector('.dcov')===before.find(e=>e.matches&&e.matches('.dcov'));
@@ -48,8 +48,8 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
   S.sel='all';render();await wait();quiet();await wait();const tv=[...g.querySelectorAll('[data-href],a[href]')].find(c=>{const r=c.getBoundingClientRect();return r.width&&r.bottom>120&&r.top<innerHeight-120&&/w\.test/.test(chref(c))}),th=tv&&chref(tv);let ta=null;for(const f of S.feeds)for(const x of items[f.id]||[])if(x.link===th)ta=x;
   if(ta)ta.title='All Stories headline corrected under your eyes';quiet();await wait();const allHeld=!!ta&&tv.isConnected&&!g.textContent.includes('corrected under your eyes')&&!!SBHOLD;
   Object.defineProperty(document,'hidden',{get:()=>true,configurable:true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden;await wait();const allFreed=!SBHOLD&&g.textContent.includes('corrected under your eyes');
-  return {allHeld,allFreed,m2,heldCover,putAway,held,opens,freed,moved,top,eq2,diff2,cvA,cvB,other,d0,d2,n0,same1,n1:a1.length,same2,cover2,swapped,shows,same3,equal:patched===full,diff:at<0?'':patched.slice(Math.max(0,at-80),at+120)+'  ||  '+full.slice(Math.max(0,at-80),at+120),kept:SBKEPT}});
- ck(W+' a redraw with nothing new leaves every piece of the page in place',r.n0>5&&r.same1===r.n0&&r.n1===r.n0,JSON.stringify({n0:r.n0,same1:r.same1,n1:r.n1}));
+  return {allHeld,allFreed,m2,heldCover,putAway,held,opens,freed,moved,top,eq2,diff2,cvA,cvB,other,d0,d2,n0,same1,gone1,n1:a1.length,same2,cover2,swapped,shows,same3,equal:patched===full,diff:at<0?'':patched.slice(Math.max(0,at-80),at+120)+'  ||  '+full.slice(Math.max(0,at-80),at+120),kept:SBKEPT}});
+ ck(W+' a redraw with nothing new leaves every piece of the page in place',r.n0>5&&r.same1===r.n0&&r.n1===r.n0,JSON.stringify({n0:r.n0,same1:r.same1,n1:r.n1,swapped:r.gone1}));
  ck(W+' the cover is drawn once: redraws during and after its opening seconds leave it be',r.cvA&&r.cvB,JSON.stringify({during:r.cvA,after:r.cvB}));
  ck(W+' stories arriving for another site leave the cover in place',r.cover2&&r.same2>=r.n0-3,JSON.stringify({same2:r.same2,n0:r.n0,cover2:r.cover2,issue:[r.d0,r.d2]}));
  ck(W+' a changed headline is swapped in',r.swapped&&r.shows&&r.same3>=1,JSON.stringify({swapped:r.swapped,shows:r.shows,same3:r.same3}));
