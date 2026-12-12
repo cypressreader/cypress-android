@@ -3343,3 +3343,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] On a black and white Kindle: cover shows "World Edition, US, No. N", bold CYPRESS and headlines, readable as a library thumbnail.
 - [ ] 1.488 All Stories video card: tap the picture (not just Play) plays it; scroll away -> bar; tap bar -> larger player; scroll back to the story -> the video is back in its card and keeps playing.
 - [ ] 1.488 Story lists (Cypress theme): all row headlines semi-bold and readable; on the open Fold, headlines and summaries larger.
+
+## 1.489 (Kindle cover and contents)
+- [ ] Send a World Edition to Kindle: the cover shows the magazine's cover picture (photo or drawing) between the name band and the cover story headline; readable as a library thumbnail on a black and white Kindle.
+- [ ] The book's contents page: headlines with a small "site · N min" line, grouped by section, no numbers.
