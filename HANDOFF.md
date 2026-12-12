@@ -2,7 +2,7 @@
 Old detail (dated session logs, FIXES 16-26 notes, debugging traces) lives in `HANDOFF-ARCHIVE.md`: don't read it on boot, `grep` it only if needed.
 Keep THIS file under ~8 KB: when it grows past that, move finished/dated items to the archive and keep only rules, open items and the next tasks.
 
-Last updated: 2026-12-12 10:20 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
+Last updated: 2026-12-12 10:07 AM PT (see top of Active state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
 ## 1. Working & locked (verified; don't change core logic without asking)
 - Locked looks for Halcyon, the Daily and Headlines (palette, `--disp` headlines, `sh()`/`DAYDEK`, shared front page): archive grep 'moved-1387d'. Don't change them without asking.
 - **Story card size** Compact|Medium|Large drives `--csz`. Cards|Columns (wire) view exists only with Medium/Large + tiles (by design). Daily + Compact sets `data-cards="narrow"` on `#grid` (CSS needs both selectors). Wire "Cards" sets `data-w="mag"`.
@@ -28,7 +28,7 @@ Last updated: 2026-12-12 10:20 AM PT (see top of Active state). Do NOT push HAND
 
 ## 4. Active state
 
-- **12 Dec 2026, ~10:20 AM Pacific - DAVID SAID 'Do all your recommendations' for the three edition-rule questions. DONE on branch claude/dreamy-pascal-k1dygt (not main).**
+- **12 Dec 2026, 10:07 AM Pacific - DAVID SAID 'Do all your recommendations' for the three edition-rule questions. DONE on branch claude/dreamy-pascal-k1dygt (not main).**
   (a) photos.js drops news-agency pictures (cover.js `agency`) BEFORE measuring, so they never reach the contact sheet and the story asks
   sibling outlets instead; clear.js refuses an agency picture too (old photos.json). (b) pick.js: `ourLead` - Home and America (`us:1`)
   take a group led by a foreign outlet when an American co-outlet told it, printing that outlet's copy; US World (`abroad:1`) refuses a
