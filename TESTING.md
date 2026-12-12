@@ -3384,3 +3384,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 ## Unreleased (expert review x3: large text)
 - [ ] Phone text at 130% (Settings > Display > Font size), small phone: bottom bar labels sit on one line (Daily, Edition, All, Saved, Search); at normal text on a wide phone they keep the full words (The Daily, World Edition, All Stories).
 - [ ] Newsprint, Daily cover at 130%: the two boxed facts (stories/minutes, ready offline/No.) stack one above the other, same width, nothing cut at the right edge. TalkBack still reads "The Daily", "World Edition" on the bar.
+
+## Unreleased (expert review x4: World Edition print and taps)
+- [ ] World Edition cover on the phone: the date line ("US Edition · Sat, Dec 12, 2026 · No. 18") is readable (11 px or more); on a small phone at large text it breaks onto two lines instead of running off. "‹ Contents" and "Change edition" are easy to hit with a thumb.
+- [ ] Story bar in the magazine: Back, Aa, Listen, Share, Explain look the same but are easy to tap (48 px tall). With A+ (Large / Extra large) the small labels across the magazine grow too.
