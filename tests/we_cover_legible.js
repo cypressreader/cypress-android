@@ -45,13 +45,31 @@ function pngPixels(buf) {
   }
   return { w, h, out, bpp };
 }
+/* a plain white PNG, made here: a white SVG prints, but the browser does not paint it onto the canvas the melt
+   blurs, so the wash under the phone's story rows went unmeasured (12 Dec 2026, caught by weakening it on purpose) */
+function whitePng(w, h) {
+  const crc = b => { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xEDB88320 & -(c & 1)) } return ~c >>> 0 };
+  const chunk = (t, d) => { const l = Buffer.alloc(4); l.writeUInt32BE(d.length); const td = Buffer.concat([Buffer.from(t), d]), c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([l, td, c]) };
+  const ih = Buffer.alloc(13); ih.writeUInt32BE(w, 0); ih.writeUInt32BE(h, 4); ih[8] = 8; ih[9] = 2;
+  const row = Buffer.alloc(1 + w * 3, 255); row[0] = 0;
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ih), chunk('IDAT', zlib.deflateSync(Buffer.concat(Array(h).fill(row)))), chunk('IEND', Buffer.alloc(0))]);
+}
 const lin = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4) };
 const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 
 (async () => {
   let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m) };
-  const app = await openApp({ viewport: { width: 859, height: 847 }, wake: false });
+  /* TWO COVERS: the Fold's spread, and the phone's (12 Dec 2026, 1.493: the phone photo now runs edge to edge
+     behind the masthead and melts into a blurred wash, so its type sits on the picture too). */
+  for (const phone of [false, true]) {
+  const where = phone ? 'phone: ' : 'Fold: ', CV = phone ? '.we-cv.we-melt' : '.we-cv.we-csp';
+  const app = await openApp({ viewport: phone ? { width: 412, height: 915 } : { width: 859, height: 847 }, wake: false });
   const p = app.page;
+  /* the phone's melt is drawn FROM the photograph (the blurred wash is the picture itself), so painting a frame
+     white would not reach it: every outside picture is served as a white one instead, and the check below
+     refuses to pass when none was printed */
+  if (phone) await p.route(u => !/^(127\.0\.0\.1|localhost)$/.test(u.hostname), r => r.request().resourceType() === 'image'
+    ? r.fulfill({ status: 200, contentType: 'image/png', body: whitePng(1600, 1100) }) : r.fallback());
   try {
     await p.waitForTimeout(1200);
     await p.click('text=Get started', { timeout: 1500 }).catch(() => {});
@@ -67,6 +85,14 @@ const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
     /* THE DAY'S ISSUE DOES NOT ALWAYS HAVE THIS KIND OF COVER (2 Dec 2026: the issue that arrived that morning led on a drawing, this check threw 'proves
        nothing', and a phone build that had not touched the cover was refused). The check is about the full-bleed photograph, so when the issue on screen has
        none it is GIVEN one - the cover's own story, a stand-in photograph the app will print - and the real cover code lays it out. */
+    if (phone) {
+      /* the subject placed high, where the melt always finds room (a low one can fall back to the framed cover, which proves nothing here) */
+      const n = await p.evaluate(() => { const f = document.querySelector('.we-cv .we-cf img'); if (!f || !f.naturalWidth) return 0;
+        f.dataset.weos = f.style.cssText = 'object-position:50% 30%'; weMelt(f.closest('.we-cv')); return document.querySelectorAll('.we-cv.we-melt .we-mh img').length });
+      if (!n) throw new Error('no melted phone cover on screen, so this proves nothing');
+      await p.waitForTimeout(800);
+    }
+    else {
     if (!(await p.evaluate(() => document.querySelectorAll('.we-cv.we-csp .we-csf').length))) {
       await app.ctx.route('https://cover.test/**', r => r.fulfill({ status: 200, contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1920"><rect width="100%" height="100%" fill="#fff"/></svg>' }));
       await p.evaluate(() => { const e = weEd(WE.d);
@@ -81,10 +107,11 @@ const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
       return f.length;
     });
     if (!painted) throw new Error('no full-bleed cover picture on screen, so this proves nothing');
+    }
 
-    const lines = await p.evaluate(() => {
+    const lines = await p.evaluate(CV => {
       const out = [];
-      for (const cv of document.querySelectorAll('.we-cv.we-csp')) {
+      for (const cv of document.querySelectorAll(CV)) {
         const sel = '.we-m, .we-m small, .we-dl, .we-k, .we-h, .we-o, figcaption, .we-ex, .we-cls b, .we-cls span, .we-sw, .we-cdk';
         for (const el of cv.querySelectorAll(sel)) {
           const t = (el.textContent || '').trim(); if (!t) continue;
@@ -97,12 +124,12 @@ const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
         }
       }
       /* transparent, not hidden: an element's own background has to stay */
-      for (const el of document.querySelectorAll('.we-cv.we-csp *')) {
+      for (const el of document.querySelectorAll(CV + ' *')) {
         el.style.color = 'transparent'; el.style.textShadow = 'none';
         try { el.style.setProperty('-webkit-text-fill-color', 'transparent') } catch (e) {}
       }
       return out;
-    });
+    }, CV);
     if (lines.length < 8) throw new Error('only ' + lines.length + ' lines found on the cover, so this proves nothing');
 
     await p.waitForTimeout(300);
@@ -119,13 +146,14 @@ const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
       const c = (Math.max(fore, back) + 0.05) / (Math.min(fore, back) + 0.05);
       /* WCAG: 3:1 for large text (24px, or 18.66px bold), 4.5:1 for the rest */
       const large = L.size >= 24 || (L.size >= 18.66 && L.weight >= 700), need = large ? 3 : 4.5;
-      if (c < need) bad('"' + L.what + '" is ' + c.toFixed(1) + ':1 on a white photograph, under the ' + need + ':1 it needs');
+      if (c < need) bad(where + '"' + L.what + '" is ' + c.toFixed(1) + ':1 on a white photograph, under the ' + need + ':1 it needs');
       if (c < worst) { worst = c; worstWhat = L.what }
     }
-    if (!fails) console.log('ok   every line on the cover holds over a pure white photograph (worst '
+    if (!fails) console.log('ok   ' + where + 'every line on the cover holds over a pure white photograph (worst '
       + worst.toFixed(1) + ':1, "' + worstWhat + '", across ' + lines.length + ' lines)');
-  } catch (e) { bad('we_cover_legible threw: ' + (e && e.message || e)) }
+  } catch (e) { bad(where + 'we_cover_legible threw: ' + (e && e.message || e)) }
   await app.close();
+  }
   console.log(fails ? '\n' + fails + ' FAIL' + (fails > 1 ? 'S' : '') : '\nall ok');
   process.exit(fails ? 1 : 0);
 })();
