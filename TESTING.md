@@ -3374,3 +3374,9 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 
 ### Unreleased (branch claude/dreamy-pascal-k1dygt): offline check on picture-less cards
 - [ ] All Stories / Search: a story with no picture is painted in its site's color (big faint letter behind). Once downloaded, its check mark (bottom right) is a pale green you can see clearly, day and night, in each theme. The Daily's checks on paper stay the usual green.
+
+## Unreleased (branch claude/dreamy-pascal-k1dygt): library stored in parts (expert review x2)
+- [ ] After updating, your saved stories, highlights, read marks and history are all still there (the first save after the update splits them into their own storage).
+- [ ] Close and reopen the app: saved stories and highlights still there; reading position kept.
+- [ ] Settings > storage line still shows a sensible library size.
+- [ ] Restore a backup, then Undo: the library you had comes back, saved stories included.
