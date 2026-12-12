@@ -3361,7 +3361,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Fold, story open: a "Text" button sits between Listen and More; it opens the panel with Pages or scroll.
 - [ ] Scroll mode: the opening paragraph matches the others in size and spacing, and the big first letter spans two lines.
 
-## Cover melt (unreleased)
+## 1.493 (cover melt)
 - [ ] Phone, World Edition cover: the photo runs edge to edge behind the masthead and melts into a blurred wash of its own colors; no hard edge where the picture ends.
 - [ ] Fold, World Edition cover: the photo spreads across both pages and fades into the blur behind the headline and below the summary.
 - [ ] A face or main subject is never under any words. When it can't be kept clear, the cover stays framed as before.

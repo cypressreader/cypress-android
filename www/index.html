@@ -16152,8 +16152,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.12d';const APP_LABEL='1.492';
-const CHANGES=["On the open Fold and other wide screens, the Text button is back in a story's top bar, so you can switch between turning pages and scrolling, and change the font and size.","When scrolling through a story, the opening paragraph is the same size as the rest; the big first letter marks the start."];
+const APP_VERSION='2026.12.12e';const APP_LABEL='1.493';
+const CHANGES=["The World Edition cover photo now melts into a soft, blurred wash of its own colors, like an album cover in a music player: edge to edge on phones, and across both pages on the open Fold.","Faces and the main subject of the photo stay clear of the words. When a photo can't be placed that way, the cover keeps its framed look."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -17954,7 +17954,7 @@ const WE_BIG=1600,WE_SM=600;/* a cover is printed full-bleed and needs the big f
    else the upper middle the crop already keeps); the words are every line of text on the cover, measured. It tries the
    photo as it falls, then slid, then zoomed in (never past double), then (phone) starting below the masthead; failing
    all of that the cover stays exactly as it was. Drawn once per cover and after a resize, never during a page turn. */
-let WEM=0;function weMeltSoon(cv){if(!cv)return;cancelAnimationFrame(WEM);WEM=requestAnimationFrame(()=>{try{weMelt(cv)}catch(e){elog&&elog('weMelt',e)}})}
+let WEM=0;const WEMQ=new Set();function weMeltSoon(cv){if(!cv||!cv.nodeType)return;WEMQ.add(cv);if(WEM)return;WEM=requestAnimationFrame(()=>{WEM=0;const q=[...WEMQ];WEMQ.clear();for(const c of q)try{weMelt(c)}catch(e){elog&&elog('weMelt',e)}})}/* every cover asked for in this frame, not just the last */
 addEventListener('resize',()=>{clearTimeout(weMeltSoon.t);weMeltSoon.t=setTimeout(()=>document.querySelectorAll('.we-cv.we-cf-host,.we-cv.we-cs1').forEach(weMeltSoon),300)});
 function weMelt(cv){
  if(!cv||!cv.isConnected)return;
