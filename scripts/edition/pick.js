@@ -23,7 +23,7 @@
  *   node scripts/edition/pick.js --json cand.json     # write the candidates for gather.js
  *   node scripts/edition/pick.js --hours 48           # how far back a story may be (default 36)
  */
-const fs=require('fs'),https=require('https'),{openApp}=require('./app');
+const fs=require('fs'),path=require('path'),https=require('https'),{openApp}=require('./app');
 
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const WIDE=process.argv.includes('--wide');/* read the swept publishers too - see the note in the catalogue read below */
@@ -467,10 +467,18 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   if(leftOut(g.link)){const m=g.more.shift();if(!m){groups.splice(i,1);continue}Object.assign(g,{title:m.t,link:m.l,feedId:m.f,img:m.img,summary:m.s,by:m.w||''})}}
  const outletOf={},siteFor={};for(const f of feeds){outletOf[f.id]=f.outlet;siteFor[f.id]=f.site}
  for(const g of groups)g.site=siteFor[g.feedId]||'';
+ /* WHOSE PHOTOGRAPHS USUALLY CLEAR (expert review x15): clear.js keeps a running tally per outlet. When another
+    outlet on the same desk carried the same story with a picture, and that outlet's pictures clear clearly more
+    often (a quarter more, each seen at least four times), its copy is printed: the same story, a likelier photograph. */
+ let PT={};try{PT=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../.github/edition/photo-tally.json'),'utf8'))}catch(e){}
+ const rate=o=>{const t=PT[o];return t&&t[0]>=4?t[1]/t[0]:null};
+ const asLead=(g,m)=>({...g,title:m.t,link:m.l,feedId:m.f,img:m.img||'',summary:m.s||'',by:m.w||'',outlet:outletOf[m.f],site:siteFor[m.f]||'',
+   more:[{f:g.feedId,l:g.link,t:g.title,img:g.img||'',s:g.summary||'',w:g.by||''},...g.more.filter(x=>x!==m)]});
+ const likelier=(d,g)=>{const r=rate(g.outlet);if(r===null)return g;let best=null,br=r+.25;
+  for(const m of g.more){const o=outletOf[m.f];if(!m.l||!m.img||!o||o===g.outlet||!d.from.has(o))continue;const x=rate(o);if(x!==null&&x>=br){best=m;br=x}}
+  return best?asLead(g,best):g};
  /* an American desk and a story led by a foreign newsroom: the same story as an American newsroom told it, or null (USPLACE above) */
- const ourLead=(d,g)=>{if(d.from.has(g.outlet))return g;if(!d.us)return null;const m=g.more.find(x=>x.l&&d.from.has(outletOf[x.f]));if(!m)return null;
-  return{...g,title:m.t,link:m.l,feedId:m.f,img:m.img||'',summary:m.s||'',by:m.w||'',outlet:outletOf[m.f],site:siteFor[m.f]||'',
-   more:[{f:g.feedId,l:g.link,t:g.title,img:g.img||'',s:g.summary||'',w:g.by||''},...g.more.filter(x=>x!==m)]}};
+ const ourLead=(d,g)=>{if(d.from.has(g.outlet))return likelier(d,g);if(!d.us)return null;const m=g.more.find(x=>x.l&&d.from.has(outletOf[x.f]));if(!m)return null;return likelier(d,asLead(g,m))};
  /* HOW MANY SEPARATE NEWSROOMS REPORTED IT - which is not the same as how many mastheads carried it.
     Two feeds of one outlet (NPR and NPR Health) are one voice. And a story that arrives under four mastheads
     with the SAME HEADLINE, word for word, is one newsroom's copy syndicated four times: the wire. Counting it

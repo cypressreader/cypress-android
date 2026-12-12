@@ -92,7 +92,7 @@ for (const e of (d.editions || [d])) for (const s of (e.sections || [])) for (co
 let cleared = 0, refused = 0, skipped = 0;
 /* the pictures inside a story are collected first and written as one list, so a second run replaces that
    list rather than adding the same picture to it again */
-const inside = new Map();
+const inside = new Map(), okNo = new Set(), goneNo = new Set();
 for (const [no, c] of cands) {
   const v = vs[no] || vs[String(no)];
   const name = '#' + no + ' ' + String(c.title || '').slice(0, 44);
@@ -114,7 +114,7 @@ for (const [no, c] of cands) {
   if (!String(c.credit || '').trim()) { refused++; console.log('  --  ' + name + ': cleared, but it has no credit, so the app would refuse it'); continue }
   if (Math.max(+c.w || 0, +c.h || 0) < SM) { refused++; console.log('  --  ' + name + ': cleared, but it is only ' + c.w + 'x' + c.h); continue }
   const sts = byLink.get(c.link);
-  if (!sts || !sts.length) { skipped++; console.log('  ??  ' + name + ': its story is not in the edition any more'); continue }
+  if (!sts || !sts.length) { skipped++; goneNo.add(no); console.log('  ??  ' + name + ': its story is not in the edition any more'); continue }
   const photo = { url: c.url, credit: String(c.credit).trim(), w: +c.w, h: +c.h, clear: MARKS.slice(), by: BY };
   if (v.people === false) photo.people = false;
   /* the eye's score and its word on the cover (photos.js, 'THE SCORE AND THE COVER'); cover.js reads both */
@@ -132,7 +132,7 @@ for (const [no, c] of cands) {
     if (!inside.has(c.link)) inside.set(c.link, []);
     inside.get(c.link).push(photo);
   } else sts.forEach(st => { st.photo = photo });
-  cleared++;
+  cleared++; okNo.add(no);
   console.log('  ok  ' + name + (c.kind === 'inline' ? '  (inside the story, after paragraph ' + photo.after + ')' : '')
     + (v.people === false ? '  (nobody identifiable)' : ''));
 }
@@ -140,6 +140,20 @@ for (const [no, c] of cands) {
 for (const [link, list] of inside) (byLink.get(link) || []).forEach(st => { st.inline = list });
 
 console.log('\n' + cleared + ' cleared, ' + refused + ' not cleared' + (skipped ? ', ' + skipped + ' whose story has gone' : ''));
+/* EACH OUTLET'S RUNNING TALLY (expert review x15, 12 Dec 2026): of the pictures looked at, how many cleared. pick.js
+   reads it: when two outlets on the same desk carry the same story, the one whose photographs usually clear is
+   printed, so fewer pages end up drawn. Halved once an outlet passes 40 looks, so it follows a newsroom that changes. */
+const TALLY = arg('--tally') || path.resolve(__dirname, '../../.github/edition/photo-tally.json');
+let tally = {}; try { tally = JSON.parse(fs.readFileSync(TALLY, 'utf8')) } catch (e) {}
+for (const [no, c] of cands) {
+  const o = String(c.outlet || c.o || '').trim();
+  if (!o || goneNo.has(no) || !(vs[no] || vs[String(no)])) continue;
+  const t = tally[o] || (tally[o] = [0, 0]);
+  t[0]++; if (okNo.has(no)) t[1]++;
+  if (t[0] > 40) { t[0] = Math.round(t[0] / 2); t[1] = Math.round(t[1] / 2) }
+}
+if (WRITE && (!GIVEN || arg('--tally'))) { try { fs.writeFileSync(TALLY, JSON.stringify(tally, null, 0).replace(/\],/g, '],\n')) } catch (e) { console.log('could not write the photo tally (' + e.message + ')') } }
+
 if (!WRITE) { console.log('nothing written (pass --write)'); process.exit(0) }
 if (!cleared) { console.log('nothing to write'); process.exit(0) }
 /* the rev stamp, or the correction never travels to a phone that already holds today's issue */
