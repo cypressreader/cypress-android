@@ -36,9 +36,9 @@ Last updated: 2026-12-12 10:07 AM PT (see top of Active state). Do NOT push HAND
   STYLEBOOK 2.3 World row says so. Not run end to end (needs the full feed read) - first real proof is the next edition build.
   (c) edit.js `prune()`: after verdicts (and --drop-section) brief + desk3 entries for unprinted stories come off; a briefing under 4
   lines is deleted (brief.js's floor) and the log says to rerun brief.js --write. Selfcheck +2 cases, all pass.
-  Live No. 18 cleaned on branch: desk3 6 dead picks removed; briefing rewritten (6 lines via brief.js --reply, gate passed) - asked
-  David whether to put that on main now (a push to main starts a phone build) or let tonight's issue replace it.
-  **NEXT 3 TASKS:** (1) David's answer on publishing the No. 18 fix to main. (2) Watch the next edition build's picks: Home should take
+  Live No. 18 cleaned on branch: desk3 6 dead picks removed; briefing rewritten (6 lines via brief.js --reply, gate passed) - David:
+  'Let tonight's issue replace it' - so the No. 18 file fix stays on the branch only; the script changes go to main with the next build.
+  **NEXT 3 TASKS:** (1) Merge the edition-script changes with the next build (they must be on main before the edition runs use them). (2) Watch the next edition build's picks: Home should take
   US events led by foreign feeds; no agency photos on the sheet. (3) His phone checks of 1.489-1.494 (TESTING.md); green check contrast.
 
 - **12 Dec 2026, 4:32 AM Pacific - WORLD EDITION No. 18 (second run, build 2026-12-12T11:39:11Z) REVIEWED AND PUBLISHED on main (09de1b2d).**
