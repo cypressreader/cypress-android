@@ -3425,3 +3425,8 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - TalkBack: Undo stays 15 s and waits while focused.
 - 130% text: bottom bar labels shorten instead of wrapping; Daily cover ears stack.
 - Site long-press menu: Color picker changes the site's color.
+
+## 1.496 (self-check leftovers)
+- Story first page: the big first letter sits close to the rest of the word in every theme and font (no "O fficials" gap); round letters (O, C) a hair from the text, straight ones a little further.
+- Fold, story open beside the list: the site name in the story bar shows in full on page 1.
+- Fold, All Stories: the cover story picture in the left column is wide (3:2), not square.
