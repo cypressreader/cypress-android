@@ -62,7 +62,7 @@ const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
   /* TWO COVERS: the Fold's spread, and the phone's (12 Dec 2026, 1.493: the phone photo now runs edge to edge
      behind the masthead and melts into a blurred wash, so its type sits on the picture too). */
   for (const phone of [false, true]) {
-  const where = phone ? 'phone: ' : 'Fold: ', CV = phone ? '.we-cv.we-melt' : '.we-cv.we-csp';
+  const where = phone ? 'phone: ' : 'Fold: ', CV = phone ? '.we-cv.we-np' : '.we-cv.we-csp';
   const app = await openApp({ viewport: phone ? { width: 412, height: 915 } : { width: 859, height: 847 }, wake: false });
   const p = app.page;
   /* the phone's melt is drawn FROM the photograph (the blurred wash is the picture itself), so painting a frame
@@ -97,8 +97,9 @@ const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
       }
       /* the subject placed high, where the melt always finds room (a low one can fall back to the framed cover, which proves nothing here) */
       const n = await p.evaluate(() => { const f = document.querySelector('.we-cv .we-cf img'); if (!f || !f.naturalWidth) return 0;
-        f.dataset.weos = f.style.cssText = 'object-position:50% 30%'; weMelt(f.closest('.we-cv')); return document.querySelectorAll('.we-cv.we-melt .we-mh img').length });
-      if (!n) throw new Error('no melted phone cover on screen, so this proves nothing');
+        /* 13 Dec 2026: the phone cover no longer melts through weMelt - the picture runs to the top edge (.we-np) and the type sits on its lower part */
+        return document.querySelectorAll('.we-cv.we-np:not(.we-sq) .we-cf img').length });
+      if (!n) throw new Error('no picture cover (.we-np) on the phone, so this proves nothing');
       await p.waitForTimeout(800);
     }
     else {
