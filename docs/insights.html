@@ -6,20 +6,18 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>CyPress Insights</title>
-<link rel="manifest" href="/insights.webmanifest"><meta name="theme-color" content="#123524"><link rel="apple-touch-icon" href="/insights-192.png"><link rel="icon" href="/insights-192.png">
+<link rel="manifest" href="/insights.webmanifest"><meta name="theme-color" content="#0b1020"><link rel="apple-touch-icon" href="/insights-192.png"><link rel="icon" href="/insights-192.png">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{--bg:#f3ecdc;--pn:#fbf7ee;--ink:#123524;--mut:#5b6b60;--ln:#e2d8c2;--grid:#ebe2cf;--acc:#16804f;--gold:#b08d3e;--tipbg:#123524;--tipfg:#f3ecdc;
- --c1:#16804f;--c2:#d9822b;--c3:#2a78d6;--c4:#c9a227;--c5:#c2557e;--c6:#6250d6;--c0:#b9b2a2;--warn:#c2410c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c2619;--pn:#123524;--ink:#f3ecdc;--mut:#a9b8ad;--ln:#24503a;--grid:#1c4330;--acc:#199e70;--gold:#e2c27a;--tipbg:#f3ecdc;--tipfg:#123524;
- --c1:#199e70;--c2:#d95926;--c3:#3987e5;--c4:#c98500;--c5:#d55181;--c6:#9085e9;--c0:#4f6b5c;--warn:#fb923c}}
-:root[data-theme="dark"]{--bg:#0c2619;--pn:#123524;--ink:#f3ecdc;--mut:#a9b8ad;--ln:#24503a;--grid:#1c4330;--acc:#199e70;--gold:#e2c27a;--tipbg:#f3ecdc;--tipfg:#123524;
- --c1:#199e70;--c2:#d95926;--c3:#3987e5;--c4:#c98500;--c5:#d55181;--c6:#9085e9;--c0:#4f6b5c;--warn:#fb923c}
+/* THE CONTROL ROOM LOOK (David, 13 Dec 2026, choosing it from five: 'I like C'). One dark look, day and night: navy ground,
+   mint for healthy, amber for waiting. Numbers count up, lines draw themselves, bars grow, the status lights pulse. */
+:root{color-scheme:dark;--bg:#0b1020;--pn:rgba(19,26,49,.88);--ink:#eef1fb;--mut:#8f9bc0;--ln:#26304f;--grid:#1c2542;--acc:#3ee6a8;--gold:#ffb454;--tipbg:#eef1fb;--tipfg:#0b1020;
+ --c1:#3ee6a8;--c2:#ffb454;--c3:#7c8cff;--c4:#f5d76e;--c5:#ff7aa8;--c6:#5fd0ff;--c0:#3a4670;--warn:#ffb454}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg) radial-gradient(120% 70% at 85% -10%,#1b2550 0,rgba(11,16,32,0) 60%) no-repeat fixed;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:1180px;margin:0 auto;padding:32px 16px 72px}
-h1{font:600 clamp(2.2rem,6vw,3.4rem)/1 'Cormorant Garamond',Georgia,serif;margin:0;letter-spacing:-.01em}
-h2{font:600 1.3rem/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 2px}
+h1{font:700 clamp(1.9rem,5.5vw,2.8rem)/1.05 Inter,system-ui,sans-serif;margin:0;letter-spacing:-.03em}
+h2{font:600 1.02rem/1.25 Inter,system-ui,sans-serif;margin:0 0 2px;letter-spacing:-.01em}
 .eyebrow{font:600 .72rem/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:40px 0 14px;display:flex;align-items:center;gap:12px}
 .eyebrow::after{content:"";flex:1;height:1px;background:var(--ln)}
 .sub{color:var(--mut);margin:8px 0 0;max-width:62ch}
@@ -37,7 +35,7 @@ a.btn{text-decoration:none}.btn.ghost{background:none;color:var(--ink);border-co
 .g2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
 .kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin-top:26px}
 .kpi{padding-bottom:10px}
-.kpi b{display:block;font:600 2.6rem/1 'Cormorant Garamond',Georgia,serif;margin:8px 0 2px}
+.kpi b{display:block;font:700 2.5rem/1 Inter,system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:8px 0 2px}
 .kpi .k{color:var(--mut);font-size:.8rem}
 .kpi svg{display:block;width:100%;height:34px;margin-top:8px}
 .up{color:var(--acc)}.down{color:var(--warn)}
@@ -55,7 +53,7 @@ a.btn{text-decoration:none}.btn.ghost{background:none;color:var(--ink);border-co
 .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .donut{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center}
 .donut svg{width:132px;height:132px}
-.donut .ctr{font:600 26px 'Cormorant Garamond',Georgia,serif;fill:var(--ink)}
+.donut .ctr{font:700 22px Inter,system-ui,sans-serif;fill:var(--ink)}
 .donut .ctr2{font-size:10px;fill:var(--mut)}
 .donut ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.88rem}
 .donut li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
@@ -84,7 +82,7 @@ a.btn{text-decoration:none}.btn.ghost{background:none;color:var(--ink);border-co
 .fx{border-top:1px solid var(--ln);padding:12px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px}
 .fx input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc)}
 .fx b{font-weight:600;overflow-wrap:anywhere}.fx .note,.fx details,.fx .fxa{grid-column:2}
-.fx .back{color:#b3261e;font-weight:600}
+.fx .back{color:#ff8a7a;font-weight:600}
 .fxa{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.fxa .btn{min-height:36px;padding:6px 14px;font-size:.85rem}
 #tip{position:fixed;pointer-events:none;background:var(--tipbg);color:var(--tipfg);font-size:.8rem;line-height:1.35;padding:6px 10px;border-radius:8px;z-index:9;opacity:0;transition:opacity .12s;max-width:260px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
 #tip.on{opacity:1}
@@ -98,7 +96,24 @@ details.tbl{margin-top:10px;font-size:.82rem;overflow-x:auto;max-width:100%}
 details.tbl summary{cursor:pointer;color:var(--mut)}
 details.tbl table{border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
 details.tbl td,details.tbl th{padding:2px 12px 2px 0;text-align:left;border-bottom:1px solid var(--ln)}
-@media (prefers-reduced-motion:reduce){.bars .tr i{transition:none}}
+.kpi .k,.card>h2+.note{letter-spacing:.01em}.kpi .k{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem}
+.live{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.live i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--acc);margin-right:8px;animation:pu 1.8s infinite}
+.live .w i{background:var(--warn);animation-name:pw}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(62,230,168,.6)}70%{box-shadow:0 0 0 9px rgba(62,230,168,0)}100%{box-shadow:0 0 0 0 rgba(62,230,168,0)}}
+@keyframes pw{0%{box-shadow:0 0 0 0 rgba(255,180,84,.6)}70%{box-shadow:0 0 0 9px rgba(255,180,84,0)}100%{box-shadow:0 0 0 0 rgba(255,180,84,0)}}
+.ln{stroke-dasharray:3000;animation:dr 1.6s ease-out}
+@keyframes dr{from{stroke-dashoffset:3000}}
+.bars .tr i{background:linear-gradient(90deg,var(--c3),var(--acc));transform-origin:left;animation:gx .9s ease-out backwards}
+.bars li:nth-child(2) .tr i{animation-delay:.08s}.bars li:nth-child(3) .tr i{animation-delay:.16s}.bars li:nth-child(4) .tr i{animation-delay:.24s}.bars li:nth-child(n+5) .tr i{animation-delay:.32s}
+@keyframes gx{from{transform:scaleX(0)}}
+.hist i{transform-origin:bottom;animation:gy .8s ease-out backwards}
+@keyframes gy{from{transform:scaleY(0)}}
+.donut svg{animation:spin .9s ease-out}
+@keyframes spin{from{transform:rotate(-90deg);opacity:0}}
+.card{animation:rise .45s ease-out backwards;backdrop-filter:blur(6px)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.bars .tr i{transition:none}}
 @media (max-width:420px){.donut{grid-template-columns:104px minmax(0,1fr)}.donut svg{width:104px;height:104px}}
 </style>
 </head>
@@ -117,7 +132,7 @@ details.tbl td,details.tbl th{padding:2px 12px 2px 0;text-align:left;border-bott
 </section>
 <section id="dash" hidden>
  <header>
-  <div><h1>CyPress Insights</h1><p class="sub" id="basis"></p></div>
+  <div><h1>CyPress Insights</h1><p class="sub" id="basis"></p><div class="live" id="live"></div></div>
   <div class="row" style="margin:0">
    <div class="seg" role="group" aria-label="Time range" id="rng"><button data-w="4" aria-pressed="false">4 weeks</button><button data-w="12" aria-pressed="true">12 weeks</button><button data-w="52" aria-pressed="false">1 year</button></div>
    <button class="btn ghost" id="rf">Refresh</button> <button class="btn ghost" id="out">Forget key</button>
@@ -167,7 +182,7 @@ function palette(k){const top=count(DATA.stats,k).slice(0,6).map(x=>x[0]),m={};t
 function nice5(m){const t=Math.max(1,m/4),p=Math.pow(10,Math.floor(Math.log10(t))),f=t/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p*4}
 function spark(vals,color,w,h){w=w||160;h=h||34;if(!vals.length)return'';const mx=Math.max(1e-9,...vals),n=vals.length,X=i=>n<2?w/2:i/(n-1)*w,Y=v=>h-2-(v/mx)*(h-6);
  const d=vals.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(''),id='s'+Math.random().toString(36).slice(2,7);
- return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${w} ${h}L0 ${h}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${w} ${h}L0 ${h}Z" fill="url(#${id})"/><path class="ln" d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
 /* area chart with crosshair: one hit column per week, each focusable and carrying its own tooltip */
 function area(W,weeks,vals,opt){opt=opt||{};const H=opt.h||220,L=34,R=8,T=12,B=26,iw=Math.max(40,W-L-R),ih=H-T-B,n=weeks.length,mx=nice5(Math.max(1,...vals)),col=opt.color||'var(--acc)';
  const X=i=>L+(n<2?iw/2:i/(n-1)*iw),Y=v=>T+ih-(v/mx)*ih,id='a'+Math.random().toString(36).slice(2,7);
@@ -178,7 +193,7 @@ function area(W,weeks,vals,opt){opt=opt||{};const H=opt.h||220,L=34,R=8,T=12,B=2
  weeks.forEach((w,i)=>{const tip=`Week of ${fmtW(w)}${i===n-1?' (so far)':''}: <b>${opt.pct?vals[i].toFixed(1)+'%':vals[i]}</b> ${opt.unit||''}`;
   hx+=`<g class="hx" tabindex="0" data-tip="${esc(tip)}" aria-label="${esc(tip.replace(/<[^>]+>/g,''))}"><rect x="${X(i)-cw/2}" y="${T}" width="${cw}" height="${ih}" fill="transparent"/><line class="gd" x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${T+ih}" stroke="var(--mut)" stroke-dasharray="3 3"/><circle class="dt" cx="${X(i)}" cy="${Y(vals[i])}" r="5" fill="${col}" stroke="var(--pn)" stroke-width="2"/></g>`});
  const last=n?`<circle cx="${X(n-1)}" cy="${Y(vals[n-1])}" r="4" fill="${col}" stroke="var(--pn)" stroke-width="2"/>`:'';
- return `<div class="chart"><svg width="${W}" height="${H}" role="img" aria-label="${esc(opt.label||'')}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".32"/><stop offset="1" stop-color="${col}" stop-opacity=".02"/></linearGradient></defs>${g}<path d="${d}L${X(n-1)} ${T+ih}L${X(0)} ${T+ih}Z" fill="url(#${id})"/><path d="${dS}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="${dE}" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/>${last}${xl}${hx}</svg></div>`}
+ return `<div class="chart"><svg width="${W}" height="${H}" role="img" aria-label="${esc(opt.label||'')}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".32"/><stop offset="1" stop-color="${col}" stop-opacity=".02"/></linearGradient></defs>${g}<path d="${d}L${X(n-1)} ${T+ih}L${X(0)} ${T+ih}Z" fill="url(#${id})"/><path class="ln" d="${dS}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="${dE}" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="4 5" stroke-linecap="round"/>${last}${xl}${hx}</svg></div>`}
 /* 100% stacked area: share of each version, week by week */
 function stack(W,weeks,keys,mat,colorOf){const H=230,L=34,R=8,T=12,B=26,iw=Math.max(40,W-L-R),ih=H-T-B,n=weeks.length,X=i=>L+(n<2?iw/2:i/(n-1)*iw),Y=v=>T+ih-v*ih;
  let g='';for(let k=0;k<=4;k++){const y=Y(k/4);g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y}" y2="${y}"/><text class="ax" x="${L-8}" y="${y+4}" text-anchor="end">${k*25}%</text>`}
@@ -249,6 +264,11 @@ function show(){$('#gate').hidden=true;$('#dash').hidden=false;
   ['Check-ins with errors',pct(withE,rows.length),'lower is better',eW,'var(--c2)'],
   ['Problem reports',reps.length,'written by people',rW,'var(--c5)']
  ].map(([a,b,c,s,col])=>`<div class="card kpi"><span class="k">${a}</span><b>${esc(b)}</b><span class="note">${c}</span>${spark(s,col)}</div>`).join('');
+ /* the status lights: the box answered (or this page would not be showing), and how many reports are not marked fixed */
+ const waiting=DATA.reports.filter(r=>r.st!=='fixed').length;
+ $('#live').innerHTML=`<span><i></i>Reports box up</span><span class="${waiting?'w':''}"><i></i>${waiting?waiting+' report'+(waiting===1?'':'s')+' waiting':'No reports waiting'}</span><span>Read ${new Date(AT).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</span>`;
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.kpi b').forEach(n=>{const m=n.textContent.match(/^(\d[\d,]*)(%?)$/);if(!m)return;const to=+m[1].replace(/,/g,''),t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/900);n.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString()+m[2];if(k<1)requestAnimationFrame(f)})(t0)});
  const body=$('#body'),bw=body.clientWidth,W=bw-38,half=bw>1000?(bw-14)/2-38:W;
  let h='<div class="eyebrow">Growth</div>';
  h+=card('Devices checking in each week','Each week counts every device that sent its weekly counts. The newest week is still filling up.',area(W,weeks,dev,{label:'Devices per week',unit:'devices'})+tbl(['Week of','Devices'],weeks.map((w,i)=>[fmtW(w),dev[i]])),'wide');
