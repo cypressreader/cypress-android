@@ -3431,3 +3431,8 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - Fold, story open beside the list: the site name in the story bar shows in full on page 1.
 - Fold, All Stories: the cover story picture in the left column is wide (3:2), not square.
 - Usage counts on: after installing 1.496 over 1.495 nothing extra is sent (first run records the version); after the NEXT update, Insights shows a check-in for the old version marked as an update. Settings > the usage counts preview lists "Sites that could not be reached".
+
+## 1.497 (buttons under the phone's bars, edge-to-edge)
+- [ ] Fold unfolded: side list - Settings and "Add a site" are above the navigation bar and tap normally.
+- [ ] Fold + phone: World Edition cover - "‹ Contents" and the photo credit sit below the status bar; Contents taps.
+- [ ] Phone: open the side menu - the "Your sites" close button is below the status bar.
