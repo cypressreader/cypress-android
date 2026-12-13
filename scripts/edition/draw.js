@@ -127,26 +127,50 @@ const STYLE='Gouache editorial painting in the manner of a classic literary maga
    lake at dawn, a recorder on a cliff under stars - so the brief now asks for that: one subject a reader ties to
    the story at once, in a specific place, with the light and time of day that give the painting its colour.
    Every prohibition on what may appear is unchanged. */
-const BRIEF='You are a magazine picture editor briefing a painter. You are given a headline and a '
- +'standfirst. Reply with ONE sentence of at most 34 words: name a single concrete inanimate subject that a '
- +'reader connects to the story the moment they read the headline, the specific place it is in (a room, a '
- +'harbour, a field, a street at night, a shoreline, a rooftop, a station platform, a garden - never a desk, '
- +'a table or a workbench unless the story is about one, and never a void), and the light and time of day (dawn mist, warm lamplight, a blue winter dusk, noon sun) that give '
- +'the painting its colour. Vary the place and the light from story to story. The subject must be close and '
- +'dominant, seen whole and the right way up. Never a person, a face, a body part, an animal, a crowd, a '
- +'weapon, a flag or a logo - AND NEVER AN OBJECT THAT DEPICTS ONE: no statue, no carving, no portrait, no '
- +'figurine, no award statuette, because a painter paints the living thing and not the trinket. Never the emblem of a film, a '
- +'team or a company. Never anything carrying writing, and nothing that is normally PRINTED ON: no sign, no '
- +'book cover, no screen showing text, no newspaper, no label, no ticket, no receipt, no card, no poster, '
- +'no banknote - a painter hands those back covered in invented lettering. Never the literal event. '
- +'THE SUBJECT SHOWS WHAT THE STORY IS ABOUT, never a vague symbol: no prism, sphere, cube, crystal, '
- +'orb or abstract shape. Three examples of the kind of answer wanted. A seabird\'s call recorded on a remote '
- +'island: "A single small field recorder rests on a rocky cliff edge above the Pacific under a deep starry '
- +'sky at blue dusk." A crypto exchange moving billions: "A single heavy steel bank vault door stands half '
- +'open in a dim stone room, cold light spilling across the floor at night." A film review site being bought: '
- +'"A single vintage film projector throws a warm beam across a dark living room toward a glowing screen, '
- +'under lamplight at night." '
+/* CLOSER TO THE STORY (David, 13 Dec 2026: 'make sure it's relevant to the story. Closer to the story than what we
+   currently have. I've seen a lock more times than anything almost every issue'). Three causes, three changes:
+   - the brief writer saw only the headline and the standfirst, and half the stories have no standfirst, so it
+     reached for a symbol of the TOPIC (security, a ban, a deal -> a padlock). It is now handed the section, the
+     summary, the tags, the other newsrooms' headlines and the story so far (`facts`), and must take its subject
+     and its place FROM those: a thing the story names, or one physically part of what happened, where it happened;
+   - one of the three examples was a bank vault door, which taught the lock. Gone; the examples now show a subject
+     lifted from the story's own facts;
+   - the stock symbols are named and refused (`STOCK`), in the brief and again on the answer: one more go, then no
+     drawing, unless the story itself is about such a thing. */
+const BRIEF='You are a magazine picture editor briefing a painter. You are given a story: its section, headline, '
+ +'standfirst, summary and tags. Reply with ONE sentence of at most 36 words naming a single concrete inanimate '
+ +'subject, the specific place it is in, and the light. '
+ +'THE SUBJECT COMES FROM THIS STORY AND NO OTHER: a physical thing the story names, or one that is plainly part '
+ +'of what happened - the spacecraft\'s dish antenna, the grain silo behind the tariff, the for-sale house, the '
+ +'herb itself, the studio stage. Ask yourself: shown this painting beside five other headlines, would a reader '
+ +'pick this one? If the same picture could sit on any story about the same topic, choose again. '
+ +'THE PLACE IS THE STORY\'S OWN: the city, country, building or landscape it happens in, made recognisable by its '
+ +'architecture, terrain or weather (a Tokyo zoo gate, the Capitol dome beyond, a California feedlot valley, a '
+ +'Miami waterfront) - never a generic room, never a desk, a table or a workbench unless the story is about one, '
+ +'never a void. '
+ +'NEVER A STOCK SYMBOL OR A METAPHOR FOR THE TOPIC: no lock, padlock, key, keyhole, chain, vault, safe, shield, '
+ +'hourglass, scales, gavel, chess piece, lightbulb, compass, maze, crossroads, bridge, tightrope, domino, '
+ +'puzzle piece, broken or unplugged cable, door left ajar, empty chair, prism, sphere, cube, crystal, orb or '
+ +'abstract shape - unless that very object is what the story is about. '
+ +'The subject must be close and dominant, seen whole and the right way up. Never a person, a face, a body part, '
+ +'an animal, a crowd, a weapon, a flag or a logo - AND NEVER AN OBJECT THAT DEPICTS ONE: no statue, no carving, '
+ +'no portrait, no figurine, no award statuette, because a painter paints the living thing and not the trinket. '
+ +'Never the emblem of a film, a team or a company. Never anything carrying writing, and nothing that is normally '
+ +'PRINTED ON: no sign, no book cover, no screen showing text, no newspaper, no label, no ticket, no receipt, no '
+ +'card, no poster, no banknote - a painter hands those back covered in invented lettering. Never the literal '
+ +'event itself. Three examples of the kind of answer wanted. A seabird\'s call recorded on a remote Pacific '
+ +'island: "A single small field recorder rests on a rocky cliff edge above the Pacific under a deep starry sky '
+ +'at blue dusk." Two countries agree lower tariffs on lentils and wheat: "A single red grain elevator stands '
+ +'beside a rail siding on the flat Saskatchewan prairie, wheat stubble running to the horizon in late-afternoon '
+ +'gold." An agency disconnects state computer systems after a hack: "A single rack of server cabinets stands '
+ +'dark in a government data hall, one aisle lit by a pale overcast morning through high windows." '
  +'Begin with "A single". No preamble, no quotation marks, no explanation.';
+const STOCK=/\b(pad)?locks?\b|\blocked\b|\bkeys?\b|keyhole|\bchain(s|ed)?\b|\bvault|\bsafe\b|hourglass|\bscales\b|gavel|chess|light ?bulb|\bcompass\b|\bmaze\b|crossroads|tightrope|domino|puzzle|\bprism|\bsphere|\bcube\b|crystal\b|\borb\b/i;
+/* everything the issue knows about the story, for the brief writer */
+const facts=(st,sec)=>[sec&&sec!=='Cover'?'Section: '+sec:'','Headline: '+String(st.t||st.h||''),st.dek?'Standfirst: '+st.dek:'',
+ st.sum?'Summary: '+st.sum:'',st.why?'Why it is in the magazine: '+st.why:'',(st.tags||[]).length?'Tags: '+st.tags.join(', '):'',
+ (st.also||[]).length?'Other newsrooms\' headlines: '+st.also.slice(0,3).join(' | '):'',(st.sofar||[]).length?'The story so far: '+st.sofar.slice(0,2).join(' '):'']
+ .filter(Boolean).join('\n').slice(0,1600);
 /* THE BRIEF AND THE STYLE USED TO CONTRADICT EACH OTHER (fixed 30 Nov 2026, the first thing the real
    pipeline showed). The brief was asked for an object and nothing else, and the style forbade any setting at
    all - so when the brief wrote "a rusted iron key abandoned on a cracked stone table in the middle of a vast
@@ -176,7 +200,8 @@ const LIGHT=['misty dawn','pale overcast morning','bright winter noon','late-aft
    empty rocking chair that came next: 'there should still be some relevance to the story itself or else it just
    looks completely out of place'): the memorial is set in the story's own place - the shop where it happened,
    the courthouse where it is being tried - so a reader can tell which story the picture belongs to. */
-const GRAVE=/\b(kill(s|ed|ing)?|dead|death|deaths|died|dies|murder\w*|shoot(ing|ings)?|shot|massacre|gunman|victims?|funeral|mourn\w*|war|bomb\w*|attack(s|ed)?|crash(ed)?|disaster|earthquake|flood(s|ing)?|wildfire)\b/i;
+/* 'war' alone left this list on 13 Dec 2026: 'Trump says Ukraine war needs to end' (talks, not a death) was briefed as a cenotaph with candles */
+const GRAVE=/\b(kill(s|ed|ing)?|dead|death|deaths|died|dies|murder\w*|shoot(ing|ings)?|shot|massacre|gunman|victims?|funeral|mourn\w*|bomb\w*|attack(s|ed)?|crash(ed)?|disaster|earthquake|flood(s|ing)?|wildfire)\b/i;
 const GRAVE_NOTE='This is a grave story about loss of life. The painting must be quiet and respectful AND plainly about '
  +'THIS story: set it in the story\'s own place - where it happened (the kind of shop, street, school, shore or '
  +'town) or where the news is today (courthouse steps for a trial, a hospital entrance, a harbour for a rescue) - '
@@ -204,10 +229,12 @@ async function askCap(st,buf){
  let t=String(((((r.json||{}).choices||[])[0]||{}).message||{}).content||'').replace(/\s+/g,' ').trim().replace(/^["\u201c']+|["\u201d']+$/g,'');
  return /^[^:]{12,90}[.!?]?$/.test(t)&&t.split(' ').length<=12&&!/\b(depicts|symboli[sz]es|this painting)\b/i.test(t)?t:'';
 }
-async function askIdea(st){
+async function askIdea(st,sec,again){
+ const F=facts(st,sec);
  const r=await post(WORDS_URL,{model:WORDS,max_tokens:90,temperature:.6,
   messages:[{role:'system',content:BRIEF},
-   {role:'user',content:'Headline: '+String(st.t||'')+'\nStandfirst: '+String(st.dek||'')+(GRAVE.test(st.t+' '+(st.dek||''))?'\n'+GRAVE_NOTE:'\nLight for this one: '+LIGHT[parseInt(key(st.l||st.t),36)%LIGHT.length])}]});
+   {role:'user',content:F+(GRAVE.test(st.t+' '+(st.dek||''))?'\n'+GRAVE_NOTE:'\nLight for this one: '+LIGHT[parseInt(key(st.l||st.t),36)%LIGHT.length])
+    +(again?'\nYour last answer was "'+again+'" - a stock symbol, not this story. Name a physical thing from the facts above instead.':'')}]});
  if(r.code!==200||!r.json||r.json.error||!r.json.choices){
   const why=(r.json&&r.json.error&&r.json.error.message)||r.raw||('HTTP '+r.code);
   return{err:why};
@@ -216,6 +243,9 @@ async function askIdea(st){
  t=t.replace(/^["\u201c\u2018']+|["\u201d\u2019']+$/g,'').trim();
  const m=t.match(/^(.{10,300}?[.!?])(\s|$)/);if(m)t=m[1];/* one sentence was asked for; hold it to one */
  if(!/^A single/i.test(t)||t.length<12)return{err:'the brief came back in a shape I did not ask for: '+t.slice(0,70)};
+ /* a stock symbol the story never mentions: asked once more, then no drawing (a bare page beats another padlock) */
+ const sym=(t.match(STOCK)||[])[0];
+ if(sym&&!new RegExp('\\b'+sym.replace(/s$/,''),'i').test(F))return again?{err:'the brief kept to a stock symbol ('+sym+'): '+t.slice(0,70)}:askIdea(st,sec,t);
  return{idea:t};
 }
 
@@ -357,7 +387,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
   let ok=0;
   for(const j of pick){
    console.log('\n['+j.section+'] '+j.st.t.slice(0,62));
-   const bb=await askIdea(j.st);
+   const bb=await askIdea(j.st,j.section);
    if(bb.err){console.log('  no brief - '+bb.err.slice(0,90));continue}
    console.log('  brief: '+bb.idea);
    const r=await drawTwice(STYLE+' '+bb.idea,j.big?MODEL_BIG:MODEL);
@@ -372,8 +402,13 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
   process.exit(ok?0:1);
  }
 
+ /* --briefs : the brief for every page, nothing drawn - for judging the brief writer by reading (with --redraw, pages already painted too) */
+ if(process.argv.includes('--briefs')){const seen=new Set();
+  for(const j of jobs){const k=j.st.l||j.st.t;if(seen.has(k))continue;seen.add(k);const b=await askIdea(j.st,j.section);
+   console.log('\n['+j.section+'] '+j.st.t.slice(0,70)+'\n  '+(b.idea||'NO BRIEF - '+b.err))}
+  process.exit(0)}
  if(!WRITE){
-  const b=await askIdea(jobs[0].st);
+  const b=await askIdea(jobs[0].st,jobs[0].section);
   console.log('\nthe brief for the first one: '+(b.idea||'REFUSED - '+b.err));
   console.log('\nnothing drawn. Pass --write.');
   process.exit(0);
@@ -392,7 +427,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
   const kk=(j.cover?'c:':'s:')+(j.st.l||j.st.t);
   if(done.has(kk)){const a=done.get(kk);if(j.cover)j.cover.cover.draw={...a};else j.st.art={...a};continue}
   let idea=j.st.idea;
-  if(!idea){const b=await askIdea(j.st);if(b.err){failed++;why=why||b.err;process.stdout.write('b');continue}idea=b.idea}
+  if(!idea){const b=await askIdea(j.st,j.section);if(b.err){failed++;why=why||b.err;process.stdout.write('b');continue}idea=b.idea}
   briefs.push(j.section+': '+idea);
   const r=await drawTwice(STYLE+' '+idea,j.big?MODEL_BIG:MODEL);
   if(r.err){failed++;why=why||r.err;process.stdout.write('x');continue}
