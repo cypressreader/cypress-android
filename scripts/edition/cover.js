@@ -199,6 +199,9 @@ async function tintAll(f){let br=null,tab=null;
  for(const e of f.editions||[]){const c=e.cover||{},u=(c.photo&&c.photo.url)||(c.draw&&c.draw.url)||'';delete c.tint;
   if(u){const b=await bytesOf(u);
    if(!b)console.log((e.name||e.id)+': the cover picture could not be read, so it keeps the house green');
+   /* A SOFT PICTURE (David, 13 Dec 2026: a blurred video frame, 1350x1080 in 14 KB, stretched across the cover). A photograph that small
+      for its size has no detail to enlarge: under 0.035 bytes a pixel the app sets it as a small square instead (.we-sq / .we-csq). */
+   if(b&&c.photo){const px=(+c.photo.w||0)*(+c.photo.h||0);if(px&&b.length/px<.035){c.photo.soft=true;console.log((e.name||e.id)+': the cover photograph is soft ('+Math.round(b.length/1024)+' KB for '+c.photo.w+'x'+c.photo.h+'), so it prints small')}else delete c.photo.soft}
    else{const t=await read(b);delete (t||{}).in;
     if(t){c.tint=t;console.log((e.name||e.id)+': page '+t.g+', accent '+t.a+' (from the picture)')}
     else console.log((e.name||e.id)+': the picture has no colour to match, so it keeps the house green')}}

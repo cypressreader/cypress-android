@@ -3436,3 +3436,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Fold unfolded: side list - Settings and "Add a site" are above the navigation bar and tap normally.
 - [ ] Fold + phone: World Edition cover - "‹ Contents" and the photo credit sit below the status bar; Contents taps.
 - [ ] Phone: open the side menu - the "Your sites" close button is below the status bar.
+- [ ] Phone: World Edition cover - photo runs to the top edge and fades into its color; "Contents" and "Photo: ..." readable over it; CyPress name under the photo; at most two "inside" lines (one under a long headline); nothing under the bottom bar.
+- [ ] Fold: cover - "Contents" and the credit are plain words (credit top right), no page numbers 1/2, the two columns end on one line.
+- [ ] Small-photo day (first issue after this build that says "soft" in its edition log): phone shows a rounded square with the name under it; Fold shows the square on the left page, lead and Inside this issue on the right. Look at the Fold spacing - drawn only in the cloud.
+- [ ] Small phone / larger text: cover headline and "Swipe to open" still fit (the inside lines drop away on short screens).
