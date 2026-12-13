@@ -3430,3 +3430,4 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - Story first page: the big first letter sits close to the rest of the word in every theme and font (no "O fficials" gap); round letters (O, C) a hair from the text, straight ones a little further.
 - Fold, story open beside the list: the site name in the story bar shows in full on page 1.
 - Fold, All Stories: the cover story picture in the left column is wide (3:2), not square.
+- Usage counts on: after installing 1.496 over 1.495 nothing extra is sent (first run records the version); after the NEXT update, Insights shows a check-in for the old version marked as an update. Settings > the usage counts preview lists "Sites that could not be reached".
