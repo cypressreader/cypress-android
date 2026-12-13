@@ -3417,3 +3417,11 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - x18 (unfolded Fold, a long story in two-page view): the footer shows only a page number at each outer corner (1 ... 2), lined up with the text; no site name, section or cut-off headline.
 - x23 (first run, welcome screen): the three example stories sit inside a thin, slightly tilted phone outline with "Examples" above it, so they read as a picture; Get started is still on screen without scrolling on a small phone.
 - x16 (Capacitor 8, edge to edge, Android 15/16): the app now draws under the status bar and gesture bar. Check on the phone: (1) The Daily, All Stories, Saved, Search - the header sits below the status bar, and when it slides away while scrolling, a strip of page color stays behind the clock/battery; (2) open a story - Back/Listen/Aa sit below the status bar; (3) side menu - the crest is below the status bar; (4) World Edition cover - the photo runs right to the top under the clock, with the text clear of it; (5) the tab bar sits above the gesture bar and nothing is hidden behind it; (6) type in Search or Add a site - the keyboard pushes the page up, nothing covered; (7) first-run welcome screen; (8) Fold unfolded, the same. Also: the app still installs over the previous version (same signature), and widgets, Listen and notifications still work.
+
+## 1.495 (expert review x1-x26, 2026.12.12g) - phone checks
+- Edge to edge (Capacitor 8): page draws under status/nav bars on WebView 140+, nothing hidden behind them (emulator proved only the padded fallback).
+- Back on the first screen shows Android's home preview; Back with a story/sheet open closes it.
+- Launch screen color: Cypress paper by day, dark green at night; first frame = your theme.
+- TalkBack: Undo stays 15 s and waits while focused.
+- 130% text: bottom bar labels shorten instead of wrapping; Daily cover ears stack.
+- Site long-press menu: Color picker changes the site's color.
