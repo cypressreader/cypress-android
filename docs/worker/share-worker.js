@@ -8,7 +8,8 @@
 //   POST /api/stats  opt-in weekly anonymous counts from the app (needs the STATS binding, see docs/worker/INSIGHTS.md)
 //   POST /api/report a problem report the person wrote and sent from Settings (same STATS binding)
 //   GET /api/insights everything above, for cypressreader.com/insights; needs the INSIGHTS_KEY secret as a Bearer token
-//   POST /api/insights {t, st} marks one report new / working / fixed (same key)
+//   POST /api/insights {t, st} marks one report new / ask (sent to Claude) / working / fixed (same key); {g:[{c, st, v, note, title}]} does the same for a grouped error
+//   POST /api/built    no key: a phone build finished - the worker reads the build's public marks.txt and marks fixed the reports and errors it names
 //   email to hello@ (Cloudflare Email Routing -> this worker): kept as a report {kind:'email'}, then forwarded to MAIL_TO
 //   the web app, only for family and friends: served at the secret path FAMILY_PATH (a secret, so it is not in this public file),
 //   behind the FAMILY_CODE password; /<path>/?invite=<code> lets a browser in for a year. /app/ then goes to the home page. /feed needs the same pass.
@@ -347,7 +348,17 @@ async function insights(req, env) {
   // POST {t, st}: mark one problem report New, Working or Fixed (kept inside the report itself), or st 'delete' removes it
   if (req.method === 'POST') {
     let o; try { o = JSON.parse(await req.text()); } catch (e) { return jres({ error: 'Bad data' }, 400); }
-    if (!o || !/^\d{10,15}$/.test(String(o.t)) || !['new', 'working', 'fixed', 'delete'].includes(o.st)) return jres({ error: 'Bad data' }, 400);
+    // POST {g: [{c, st, v, note, title}]}: the state of a grouped error on the Insights page's "To fix" list, by its short code.
+    // st: ask (sent to Claude) / working / fixed (v = the version that fixed it) / new (forget it). Kept in one small entry so every browser and Claude see the same marks.
+    if (o && Array.isArray(o.g)) {
+      const G = await groupState(env);
+      for (const x of o.g.slice(0, 60)) { if (!x || !/^[a-z0-9]{4,8}$/.test(String(x.c)) || !['ask', 'working', 'fixed', 'new'].includes(x.st)) continue;
+        if (x.st === 'new') { delete G[x.c]; continue; }
+        const was = G[x.c] || {}; G[x.c] = { st: x.st, at: Date.now(), v: word(x.v != null ? x.v : was.v, 12), note: String(x.note != null ? x.note : was.note || '').replace(/[<>]/g, '').slice(0, 240), title: String(x.title != null ? x.title : was.title || '').replace(/https?:\/\/\S+/g, '<link>').replace(/[<>]/g, ' ').slice(0, 140) }; }
+      await env.STATS.put('g:state', JSON.stringify(G), { expirationTtl: KEEP });
+      return jres({ ok: true, g: G }, 200);
+    }
+    if (!o || !/^\d{10,15}$/.test(String(o.t)) || !['new', 'ask', 'working', 'fixed', 'delete'].includes(o.st)) return jres({ error: 'Bad data' }, 400);
     const k = (await env.STATS.list({ prefix: 'r:' + o.t + ':', limit: 1 })).keys[0];
     if (!k) return jres({ error: 'No such report' }, 404);
     if (o.st === 'delete') { await env.STATS.delete(k.name); await env.STATS.delete('c:' + k.name.slice(2)); return jres({ ok: true }, 200); }
@@ -375,7 +386,30 @@ async function insights(req, env) {
   }
   const rk = (await listAll(env.STATS, 'r:', 20000)).sort((x, y) => (x.name < y.name ? 1 : -1)).slice(0, 60);
   const reports = await Promise.all(rk.map(async k => { try { return Object.assign({ t: +k.name.split(':')[1] }, JSON.parse(await env.STATS.get(k.name))); } catch (e) { return null; } }));
-  return jres({ stats: st.map(k => Object.assign({ d: k.name.split(':')[1] }, k.metadata || {})), reports: reports.filter(Boolean) });
+  return jres({ stats: st.map(k => Object.assign({ d: k.name.split(':')[1] }, k.metadata || {})), reports: reports.filter(Boolean), g: await groupState(env) });
+}
+async function groupState(env) { try { return JSON.parse(await env.STATS.get('g:state') || '{}') || {}; } catch (e) { return {}; } }
+// POST /api/built (no key): "a phone build just finished". The worker itself reads one PUBLIC file the build writes, marks.txt on the repository's
+// `build-marks` branch: lines "<version> Reports: <t numbers>" and "<version> Fixes: <codes>", taken by the build from the commits it contains.
+// Those reports, and those grouped errors, are marked fixed in that version. Nothing the caller sends is used, so calling it can only record what a
+// build really published. (GitHub's API refuses Cloudflare's shared addresses, so this reads the plain file instead.)
+async function built(req, env) {
+  if (req.method !== 'POST') return jres({ error: 'POST only' }, 405);
+  if (!env.STATS) return jres({ error: 'Insights are not set up' }, 501);
+  if (limited(req, 'blt', 6)) return tooMany();
+  let txt = '';
+  try { const r = await fetch('https://raw.githubusercontent.com/cypressreader/cypress-android/build-marks/marks.txt?' + Date.now(), { headers: { 'user-agent': 'cypress-share-worker' } }); if (!r.ok) throw new Error('the marks file answered ' + r.status); txt = (await r.text()).slice(0, 60000); } catch (e) { return jres({ error: String(e.message || e) }, 503); }
+  const ts = new Map(), codes = new Map(); let ver = '';
+  for (const l of txt.split('\n')) { const m = /^(\d+\.\d+) (Reports|Fixes):([ a-z0-9,]+)$/.exec(l.trim()); if (!m) continue; ver = m[1];
+    if (m[2] === 'Reports') for (const t of m[3].match(/\d{10,15}/g) || []) ts.set(t, m[1]);
+    else for (const k of m[3].match(/[a-z0-9]{4,8}/g) || []) codes.set(k, m[1]); }
+  let nr = 0, ng = 0;
+  for (const [t, v] of [...ts].slice(-80)) { const k = (await env.STATS.list({ prefix: 'r:' + t + ':', limit: 1 })).keys[0]; if (!k) continue;
+    const r = JSON.parse(await env.STATS.get(k.name) || '{}'); if (r.st === 'fixed') continue; r.st = 'fixed'; r.stT = Date.now(); r.stV = v; await env.STATS.put(k.name, JSON.stringify(r), { expirationTtl: KEEP }); nr++; }
+  if (codes.size) { const G = await groupState(env);
+    for (const [c, v] of codes) { if (G[c] && G[c].st === 'fixed') continue; G[c] = Object.assign({ title: '', note: '' }, G[c], { st: 'fixed', v, at: Date.now() }); ng++; }
+    if (ng) await env.STATS.put('g:state', JSON.stringify(G), { expirationTtl: KEEP }); }
+  return jres({ ok: true, version: ver, reports: nr, errors: ng }, 200);
 }
 
 // ---- Family access to the web app (CyPress is an Android app; the web version is only for family and friends)
@@ -507,6 +541,7 @@ export default {
     if (u.pathname === '/api/stats') return intake(req, env, 'stats');
     if (u.pathname === '/api/report') return intake(req, env, 'report');
     if (u.pathname === '/api/insights') return insights(req, env);
+    if (u.pathname === '/api/built') return built(req, env);
     const sp = u.pathname.match(/^\/api\/short\/([A-Za-z0-9_-]{6,12})$/);
     if (sp) return shortPayload(req, env, sp[1]);
     // a short link: /s/<6 to 12 letters or digits>, looked up in storage

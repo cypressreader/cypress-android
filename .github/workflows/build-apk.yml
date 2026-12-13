@@ -511,3 +511,25 @@ jobs:
               echo "Download link for phones: https://github.com/${GITHUB_REPOSITORY}/releases/latest"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # WHAT THIS BUILD FIXED IS MARKED FIXED BY THE BUILD (David, 13 Dec 2026: 'when you fix something it automatically marks as fixed').
+      # A fix's commit ends with "Reports: <report numbers>" and/or "Fixes: <error codes from the Insights page>". Those lines, from every commit
+      # since the release before this one, are added to marks.txt on the `build-marks` branch (numbers and codes only, nothing anyone typed), and
+      # the site is told a build finished: it reads that public file itself and marks those reports and errors fixed. It holds no key and nothing
+      # here can fail the build; the 7:04 AM daily check does the same marking if this step could not.
+      - name: Mark what this build fixed
+        if: ${{ success() && env.PREVIEW_BUILD != '1' && env.EXTRAS_FAILED != '1' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PREV=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-pre-releases --limit 2 --json tagName --jq '.[1].tagName' || true)
+          : > msgs.txt
+          if [ -n "$PREV" ]; then gh api "repos/$GITHUB_REPOSITORY/compare/$PREV...$GITHUB_SHA" --jq '.commits[].commit.message' > msgs.txt || true; fi
+          mkdir marks && cd marks && git init -q -b build-marks
+          curl -sf -m 20 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/build-marks/marks.txt" -o old.txt || : > old.txt
+          { cat old.txt; grep -E '^(Reports:[ 0-9,]+|Fixes:[ a-z0-9,]+)$' ../msgs.txt | sed "s/^/${APP_LABEL} /"; } | grep -E '^[0-9]+\.[0-9]+ (Reports|Fixes):' | tail -n 300 > marks.txt || true
+          rm -f old.txt
+          git add marks.txt && git -c user.name="cypress-build" -c user.email="build@users.noreply.github.com" commit -q -m "Marks after ${APP_LABEL}" || true
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" build-marks || true
+          for i in 1 2 3; do sleep 20; curl -s -m 30 -X POST https://cypressreader.com/api/built && break; done; echo
