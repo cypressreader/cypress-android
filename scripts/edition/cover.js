@@ -9,8 +9,11 @@
  * cleared photographs inside it. This step is the going back. It runs LAST, after clear.js and draw.js.
  *
  * THE ORDER, and each step is tried only when the one above found nothing:
- *   1. NEAR, BIG    the lead story, or one within 3 newsrooms of it, with a cover-size photograph (1,600px).
- *                   Printed full-bleed. This is compose.js's own rule, run now that it can succeed.
+ *   1. BEST         the best-scored cover-size photograph (1,600px) on the lead story, a story within 3 newsrooms
+ *                   of it, or any story in the news sections. Printed full-bleed. The lead keeps the cover on a
+ *                   tie; a better picture elsewhere in the news pages takes it and the cover story MOVES to it
+ *                   (David, 13 Dec 2026: 'Yes, use the best photo in the issue'). A soft picture counts last.
+ *                   A story far from the lead needs a good picture (scored 4 or 5) to do that.
  *   2. NEAR, FRAMED the same stories with a photograph of 1,000px or more. Too small to fill the page, so it
  *                   is set as a framed picture above the headline (`frame: true`), which is how print runs a
  *                   photograph it cannot bleed.
@@ -90,8 +93,16 @@ function choose(e){
  if(!all.length)return{step:'type',why:'the edition has no story that may lead'};
  all.sort((a,b)=>b.n-a.n);
  const top=all[0],near=all.filter(p=>p.n>=top.n-3);
- let l=widest(near.filter(p=>usable(p.st,BIG)));
- if(l.length)return{step:'near-big',pick:l[0],top,frame:false};
+ /* THE BEST PHOTOGRAPH IN THE NEWS PAGES (David, 13 Dec 2026, after a blurred video frame took the cover because it was the
+    lead's: 'Yes, use the best photo in the issue'). The eye's score decides; the lead and its near neighbours win a tie, then
+    the most-reported story. News sections only - 'the cover of a news magazine is a news story' (below) still holds. A picture
+    already found soft (tintAll) counts below every other. */
+ const S=p=>p.st.photo.soft?0:Q(p);
+ /* a story further from the lead needs a GOOD picture (4 or 5) to take the cover - an ordinary one does not outrank the lead's smaller
+    photograph or its drawing - unless the lead's own turned out soft */
+ const nb=widest(near.filter(p=>usable(p.st,BIG))),softLead=nb.length&&nb.every(p=>p.st.photo.soft);
+ let l=nb.concat(best(all.filter(p=>!near.includes(p)&&FRONT.includes(p.sec)&&usable(p.st,BIG)&&!p.st.photo.soft&&(Q(p)>=4||softLead)))).sort((a,b)=>S(b)-S(a));
+ if(l.length)return{step:near.includes(l[0])?'near-big':'best',pick:l[0],top,frame:false};
  l=widest(near.filter(p=>usable(p.st,FRAMED)));
  if(l.length)return{step:'near-framed',pick:l[0],top,frame:true};
  l=best(all.filter(p=>p.n>=Math.max(2,Math.ceil(top.n/2))&&usable(p.st,FRAMED)));
@@ -115,6 +126,7 @@ function choose(e){
 const NOTE={
  'near-big':()=>'The lead story’s own photograph, looked at before it was printed.',
  'near-framed':()=>'The lead story’s own photograph, looked at before it was printed.',
+ best:r=>'The cover carries the best photograph in the news pages: '+r.pick.sec+', a story reported by '+r.pick.n+' newsroom'+(r.pick.n===1?'':'s')+'. The most reported story of the day had '+r.top.n+'.',
  strong:r=>'The most reported story of the day had no photograph that could be printed, so the cover carries the next one that did: reported by '+r.pick.n+' newsrooms against '+r.top.n+'.',
  front:r=>'The most reported stories of the day had no photograph that could be printed, so the cover carries the best one from the news pages: '+r.pick.sec+', reported by '+r.pick.n+' newsroom'+(r.pick.n===1?'':'s')+'.',
  drawn:()=>'No photograph of the lead story could be printed, so the cover carries a drawing made for it by a machine and looked at before it was printed.',
@@ -142,6 +154,10 @@ if(process.argv.includes('--selfcheck')){
   ['the lead has a cover-size photograph',iss([{t:'Lead',n:12,photo:ph(2400,1350)},{t:'Other',n:10}]),'near-big',[0,0],false],
   ['a story within three of the lead has one',iss([{t:'Lead',n:12},{t:'Close',n:9,photo:ph(1920,1080)}]),'near-big',[0,0],false],
   ['a weak picture on the lead is passed over for a good one close by',iss([{t:'Lead',n:12,photo:ph(2400,1350,{q:2})},{t:'Close',n:10,photo:ph(1920,1080,{q:4})}]),'near-big',[0,1],false],
+  ['a better picture elsewhere in the news pages takes the cover',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(2400,1350,{q:3})}]},{name:'Tech',stories:[{t:'Rocket',n:2,photo:ph(1920,1080,{q:5})}]},{name:'Food',stories:[{t:'Mac and cheese',n:1,photo:ph(2560,1440,{q:5})}]}]},'best',[1,0],false],
+  ['an equal picture elsewhere does not take it from the lead',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(2400,1350,{q:4})}]},{name:'Tech',stories:[{t:'Rocket',n:2,photo:ph(3000,1600,{q:4})}]}]},'near-big',[0,0],false],
+  ['a soft picture on the lead gives way to a sharp one',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(2400,1350,{q:4,soft:true})}]},{name:'World',stories:[{t:'Flood',n:3,photo:ph(1920,1080,{q:3})}]}]},'best',[1,0],false],
+  ['a good picture in the news pages beats the lead\'s smaller one',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(1200,675)}]},{name:'World',stories:[{t:'Flood',n:3,photo:ph(1920,1080,{q:5})}]}]},'best',[1,0],false],
   ['a picture the eye kept off the cover is passed over',iss([{t:'Lead',n:12,photo:ph(2400,1350,{cover:false})},{t:'Close',n:10,photo:ph(1920,1080)}]),'near-big',[0,1],false],
   ['the lead has only a smaller photograph',iss([{t:'Lead',n:12,photo:ph(1200,675)},{t:'Other',n:2,photo:ph(3000,1500)}]),'near-framed',[0,0],true],
   ['nothing near, a strong story has one (issue No. 4)',iss([{t:'Lead',n:12},{t:'Second',n:10},{t:'Hack',n:8,photo:ph(1500,999)},{t:'Kitchen',n:1,photo:ph(2560,1440)}]),'strong',[0,0],true],
@@ -197,12 +213,18 @@ async function tintAll(f){let br=null,tab=null;
  const bytesOf=u=>/^https:\/\//.test(u)?fetchBytes(u):(()=>{try{return fs.readFileSync(path.resolve(__dirname,'../../docs/app',u))}catch(x){return null}})(),
   read=async b=>{if(!tab){br=await require('playwright').chromium.launch();tab=await br.newPage()}return readTint(tab,b).catch(()=>null)};
  for(const e of f.editions||[]){const c=e.cover||{},u=(c.photo&&c.photo.url)||(c.draw&&c.draw.url)||'';delete c.tint;
-  if(u){const b=await bytesOf(u);
+  if(u){let b=await bytesOf(u);
    if(!b)console.log((e.name||e.id)+': the cover picture could not be read, so it keeps the house green');
    /* A SOFT PICTURE (David, 13 Dec 2026: a blurred video frame, 1350x1080 in 14 KB, stretched across the cover). A photograph that small
       for its size has no detail to enlarge: under 0.035 bytes a pixel the app sets it as a small square instead (.we-sq / .we-csq). */
-   if(b&&c.photo){const px=(+c.photo.w||0)*(+c.photo.h||0);if(px&&b.length/px<.035){c.photo.soft=true;console.log((e.name||e.id)+': the cover photograph is soft ('+Math.round(b.length/1024)+' KB for '+c.photo.w+'x'+c.photo.h+'), so it prints small')}else delete c.photo.soft}
-   else{const t=await read(b);delete (t||{}).in;
+   /* a soft cover picture: choose again, since `choose` now counts it last - up to 4 times, then the last one stands and prints small */
+   for(let i=0;b&&c.photo;i++){const px=(+c.photo.w||0)*(+c.photo.h||0);
+    if(!(px&&b.length/px<.035)){delete c.photo.soft;break}
+    c.photo.soft=true;console.log((e.name||e.id)+': the cover photograph is soft ('+Math.round(b.length/1024)+' KB for '+c.photo.w+'x'+c.photo.h+')');
+    const was=c.photo;if(i<4)apply(e);
+    if(c.photo===was||!c.photo){console.log('   no sharper one to take its place, so it prints small');break}
+    console.log('   the cover moves to a sharper one: '+String((e.sections[c.lead[0]].stories[c.lead[1]]||{}).h||'').slice(0,64));b=await bytesOf(c.photo.url)}
+   if(b){const t=await read(b);delete (t||{}).in;
     if(t){c.tint=t;console.log((e.name||e.id)+': page '+t.g+', accent '+t.a+' (from the picture)')}
     else console.log((e.name||e.id)+': the picture has no colour to match, so it keeps the house green')}}
   /* each section's accent comes from its first picture - a painting first, since that is what was made for the page */
@@ -215,7 +237,7 @@ const f=JSON.parse(fs.readFileSync(EDITION,'utf8'));
 let bare=0;
 for(const e of f.editions||[]){
  const r=apply(e),st=r.pick?r.pick.st:(r.top&&r.top.st);
- console.log((e.name||e.id)+': '+({'near-big':'a full-page photograph','near-framed':'a framed photograph',strong:'a photograph from a strong story',front:'the best photograph on the news pages',drawn:'a drawing for the lead',any:'the best photograph in the issue',type:'NO PICTURE'})[r.step]
+ console.log((e.name||e.id)+': '+({'near-big':'a full-page photograph',best:'the best photograph in the news pages','near-framed':'a framed photograph',strong:'a photograph from a strong story',front:'the best photograph on the news pages',drawn:'a drawing for the lead',any:'the best photograph in the issue',type:'NO PICTURE'})[r.step]
   +(st?'  -  '+String(st.h||st.t||'').slice(0,64)+' ('+(r.pick?r.pick.n:r.top.n)+' newsroom'+((r.pick?r.pick.n:r.top.n)===1?'':'s')+')':'')
   +(r.pick?'  '+r.pick.st.photo.w+'x'+r.pick.st.photo.h+(e.cover.frame?', framed':', full page')+', '+r.pick.st.photo.credit:'')
   +(r.moved?'  [the cover story moved]':'')+(r.why?'  - '+r.why:'')+(r.opened?'\n   '+r.opened+' section'+(r.opened===1?' now opens':'s now open')+' on a pictured story':''));

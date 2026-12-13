@@ -328,7 +328,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
     other, and the app labels it "CyPress Studio · Made with AI". */
  if(process.argv.includes('--cover')){const{choose}=require('./cover');
   for(const e of f.editions||[]){const had=e.cover&&e.cover.draw;if(had)delete e.cover.draw;const r=choose(e);if(had)e.cover.draw=had;
-   if(!r.top||['near-big','near-framed','strong'].includes(r.step))continue;
+   if(!r.top||['near-big','best','near-framed','strong'].includes(r.step))continue;
    if(had&&had.url&&!REDRAW)continue;
    jobs.push({e:e.id,section:'Cover',st:r.top.st,cover:e,big:true})}}
  console.log('pages that may carry an illustration and have no photograph: '+jobs.length);
