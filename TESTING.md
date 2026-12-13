@@ -3440,3 +3440,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Fold: cover - "Contents" and the credit are plain words (credit top right), no page numbers 1/2, the two columns end on one line.
 - [ ] Small-photo day (first issue after this build that says "soft" in its edition log): phone shows a rounded square with the name under it; Fold shows the square on the left page, lead and Inside this issue on the right. Look at the Fold spacing - drawn only in the cloud.
 - [ ] Small phone / larger text: cover headline and "Swipe to open" still fit (the inside lines drop away on short screens).
+
+## 1.498 (more usage counts) - needs a phone
+- With "Share anonymous usage counts" on: Settings > "See what is sent" lists the new lines after using them - Daily shown, All Stories shown, magazine opened, magazine pages turned, read to the last page, magazine stories opened (painting / photo / no picture), podcast episodes started, videos played, opened from a widget button, opened from a link or shortcut. Checked in a browser copy: the three tabs and a widget button. NOT checked anywhere: page turns, last page, podcast, video (need real swipes and real playback).
+- A week later (or after the next update) cypressreader.com/insights shows the new cards "How far people read the magazine" and "Daily, All Stories or the magazine".
