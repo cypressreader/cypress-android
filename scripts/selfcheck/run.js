@@ -76,7 +76,7 @@ function measure(){
 
 (async()=>{
  fs.rmSync(OUT,{recursive:true,force:true});fs.mkdirSync(OUT,{recursive:true});
- const srv=await serve(),url='http://localhost:'+srv.address().port+'/index.html',b=await chromium.launch(),shots=[];
+ const srv=await serve(),url='http://localhost:'+srv.address().port+'/index.html',b=await chromium.launch({args:['--font-render-hinting=none']}),shots=[];/* 12 Dec 2026: the GitHub machine snapped letters to whole pixels ('storie s', bolder labels, 'Harb…'); a phone places them smoothly, and so does this */
  for(const s of SITS){
   if(process.env.ONLY&&+process.env.ONLY!==s.n)continue;
   ZOOM=s.zoom;const [,w,h,dsf]=s.screen,t0=Date.now();
