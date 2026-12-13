@@ -6308,6 +6308,42 @@ body>aside .logo{padding-top:calc(16px + env(safe-area-inset-top,0px))}
 body:not(.narrow)>aside .logo{padding-top:env(safe-area-inset-top,0px);height:calc(var(--hdr) + env(safe-area-inset-top,0px))}
 #sheet{padding-top:env(safe-area-inset-top,0px)}
 #ob{padding-top:env(safe-area-inset-top,0px)}
+/* THE COVER AS A NOW-PLAYING SCREEN (David, 13 Dec 2026, from a music player and the Fold cover of No. 18). Phone, any cover with a
+   picture: the picture runs to the top edge and both sides and melts into its own color; Contents and the credit are plain small
+   words over it; the name sits low and left beside the story; at most two lines of other stories (one under a long headline).
+   .we-sq is the stand-in for a picture too small or soft to fill the screen: a sharp rounded square, the same order under it. */
+.we .we-cv.we-np .we-ci{display:flex;flex-direction:column;height:100%;min-height:0;padding:0 6.8cqw calc(7cqw + env(safe-area-inset-bottom,0px));text-align:left;position:relative;z-index:2}
+.we .we-cv.we-np .we-mid{flex:1 1 0;min-height:26%;margin:0 -6.8cqw;position:relative;z-index:0;display:block}
+.we .we-cv.we-np .we-cf{position:absolute;inset:0 0 -22cqw;margin:0;padding:0;width:auto;height:auto;max-height:none;aspect-ratio:auto;background:none;border:0;border-radius:0;display:block;overflow:hidden}
+.we .we-cv.we-np .we-cf img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;visibility:visible;border-radius:0;aspect-ratio:auto}
+.we .we-cv.we-np .we-cf::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--cvg,#071a11) 55%,transparent) 42%,var(--cvg,#071a11) 78%);pointer-events:none}
+.we .we-cv.we-np .we-cf::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:calc(16cqw + env(safe-area-inset-top,0px));background:linear-gradient(180deg,rgba(0,0,0,.42),transparent);pointer-events:none}
+.we.we .we-cv.we-np .we-cf figcaption{position:absolute;z-index:2;top:calc(3.4cqw + env(safe-area-inset-top,0px) + 12px);right:6.8cqw;left:auto;bottom:auto;max-width:52%;margin:0;padding:0;background:none;width:auto;text-align:right;font:700 max(11px,calc(2.5cqw*var(--wfs,1)))/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.92;text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.we.we .we-cv.we-np .we-ex{position:absolute;z-index:3;left:calc(6.8cqw - 8px);top:calc(3.4cqw + env(safe-area-inset-top,0px));margin:0;padding:12px 8px;width:auto;background:none;border:0;color:#fff;opacity:1;font:700 max(11px,calc(2.5cqw*var(--wfs,1)))/1 system-ui,sans-serif;letter-spacing:.14em;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.we .we-cv.we-np .we-top{position:relative;z-index:2;margin:0;padding:0;text-align:left;display:block}
+.we .we-cv.we-np .we-top h2.we-m{font-size:clamp(44px,14cqw,84px);line-height:.9;margin:0;text-align:left;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+.we .we-cv.we-np .we-top h2.we-m small{display:block;position:static;margin:2.6cqw 0 0;text-align:left;font-size:max(11px,calc(2.7cqw*var(--wfs,1)));letter-spacing:.3em;opacity:1}
+.we .we-cv.we-np .we-top .we-dl{justify-content:flex-start;flex-wrap:wrap;white-space:normal;margin:2cqw 0 0;padding:0;border:0;width:auto;font-size:max(11px,calc(2.4cqw*var(--wfs,1)));opacity:.72}
+.we .we-cv.we-np .we-pc{display:none}
+.we .we-cv.we-np .we-lead{position:relative;z-index:2;margin:5cqw 0 0;padding:0;text-align:left}
+.we .we-cv.we-np .we-lead .we-k{font-size:max(11px,calc(2.6cqw*var(--wfs,1)));margin:0 0 2.6cqw;padding:0 0 2.2cqw;border:0;border-bottom:2px solid var(--cva,var(--wa));color:var(--cva,var(--wa))}
+.we .we-cv.we-np .we-h{font-size:clamp(26px,7.8cqw,52px);line-height:1.04;text-wrap:balance;margin:0}
+.we .we-cv.we-np .we-o{margin-top:2.6cqw;opacity:.75}
+.we .we-cv.we-np .we-cls{position:relative;z-index:2;margin:3.4cqw 0 0;padding:0;background:none;text-align:left}
+.we .we-cv.we-np .we-cls li:nth-child(n+3),.we .we-cv.we-np.we-l1 .we-cls li:nth-child(n+2){display:none}
+.we .we-cv.we-np .we-sw{position:relative;z-index:2;margin:3.6cqw 0 0;padding:0;text-align:left;opacity:.9}
+.we .we-cv.we-np .we-shp,.we .we-cv.we-np>.we-fo,.we.we .we-cv.we-np::before,.we.we .we-cv.we-np::after{display:none}
+.we.we .we-cv.we-np.we-sq{background:radial-gradient(ellipse 90% 50% at 70% 80%,color-mix(in srgb,var(--cva,#c9a24a) 26%,transparent),transparent 70%),var(--cvg,#14120f)}
+.we .we-cv.we-np.we-sq .we-ci{padding-top:calc(15cqw + env(safe-area-inset-top,0px))}
+.we .we-cv.we-np.we-sq .we-mid{flex:1 1 0;min-height:22%;max-height:80cqw;margin:0;position:static}
+.we .we-cv.we-np.we-sq .we-cf{position:static;height:100%;overflow:visible}
+.we .we-cv.we-np.we-sq .we-cf img{position:static;display:block;border-radius:4cqw;box-shadow:0 4cqw 10cqw rgba(0,0,0,.5)}
+.we .we-cv.we-np.we-sq .we-cf::after,.we .we-cv.we-np.we-sq .we-cf::before{display:none}
+.we.we .we-cv.we-np.we-sq .we-cf figcaption,.we.we .we-cv.we-np.we-sq .we-ex{color:inherit;text-shadow:none}
+.we.we .we-cv.we-np.we-sq .we-cf figcaption{opacity:.7}
+.we .we-cv.we-np.we-sq .we-top{margin-top:5cqw}
+.we .we-cv.we-np.we-sq .we-top h2.we-m{text-shadow:none}
+.we .we-cv.we-np.we-sq .we-lead{margin-top:auto;padding-top:5cqw}
 /* 1.497 (David on the Fold, 13 Dec 2026): the side list ran under the phone's own bottom bar (Settings could not be tapped), and its "Your sites" close button sat under the status bar */
 body>aside{padding-bottom:env(safe-area-inset-bottom,0px)}
 body.sideshow #sidehdr{padding-top:calc(14px + env(safe-area-inset-top,0px))}
@@ -18118,7 +18154,7 @@ const weFa=p=>{const f=Array.isArray(p&&p.faces)?p.faces.filter(b=>Array.isArray
 let WEM=0;const WEMQ=new Set();function weMeltSoon(cv){if(!cv||!cv.nodeType)return;WEMQ.add(cv);if(WEM)return;WEM=requestAnimationFrame(()=>{WEM=0;const q=[...WEMQ];WEMQ.clear();for(const c of q)try{weMelt(c)}catch(e){elog&&elog('weMelt',e)}})}/* every cover asked for in this frame, not just the last */
 addEventListener('resize',()=>{clearTimeout(weMeltSoon.t);weMeltSoon.t=setTimeout(()=>document.querySelectorAll('.we-cv.we-cf-host,.we-cv.we-cs1').forEach(weMeltSoon),300)});
 function weMelt(cv){
- if(!cv||!cv.isConnected)return;
+ if(!cv||!cv.isConnected||cv.classList.contains('we-np'))return;
  const fold=cv.classList.contains('we-cs');
  const pages=fold?[cv.classList.contains('we-cs1')?cv:cv.previousElementSibling,null]:[cv];if(fold)pages[1]=pages[0]&&pages[0].nextElementSibling;
  if(pages.some(x=>!x||!x.isConnected))return;
@@ -19129,11 +19165,11 @@ function renderWE(){
     smaller than a full page wants, and `draw` when it had a drawing made for the lead instead. Both are
     still held to the same gates as any other picture on a page. */
  const okFull=wePhotoOk(c.photo,heavy,lead.t,1),
-  fph=!okFull&&!c.art&&wePhotoOk(c.photo,heavy,lead.t)?c.photo:null,
+  fph=(!okFull||innerWidth<600)&&!c.art&&wePhotoOk(c.photo,heavy,lead.t)?c.photo:null,
   fdr=!okFull&&!c.art&&!fph&&c.draw&&!heavy&&!WE.lite&&/^https:\/\//.test(weArtUrl(c.draw.url)||'')&&Math.max(+c.draw.w||0,+c.draw.h||0)>=WE_SM?c.draw:null,
   cvf=fph?`<figure class="we-fg we-ok we-cf" data-wepl="${esc(lead.l)}" style="--ar:${Math.max(1.2,Math.min(2.2,(+fph.w||3)/(+fph.h||2))).toFixed(3)}"><img alt="" referrerpolicy="no-referrer" data-wep src="${esc(fph.url)}"${weFa(fph)}${Array.isArray(fph.focus)?` style="object-position:${+fph.focus[0]||50}% ${+fph.focus[1]||50}%"`:''}><figcaption>Photo: <span class="we-cr">${esc(weCred(fph.credit))}</span></figcaption></figure>`
    :fdr?`<figure class="we-fg we-ok we-ill we-cf" style="--ar:${Math.max(1,Math.min(2.2,(+fdr.w||5)/(+fdr.h||3))).toFixed(3)}"><img alt="" referrerpolicy="no-referrer" data-wep src="${esc(weArtUrl(fdr.url))}"><figcaption>CyPress Studio · Made with AI</figcaption></figure>`:'';
- const ok=okFull,art=!ok&&!cvf/* a cover with no photograph is always drawn now (David, 30 Nov: no empty space); it used to wait for the file to ask (c.art). `&&!cvf`: when the cover's own story is not in the book its picture is dropped and an alternative photograph is FRAMED instead (`cvf`) - that IS a photograph on the cover, so the drawn artwork must not be laid behind it and the line must not say the cover was drawn (David, 1 Dec: a globe showing through behind the picture, and 'it says drawn... while showing an actual picture') */,ls=e.sections.find(s=>s.stories.includes(lead));
+ const ok=okFull&&!fph,art=!ok&&!cvf/* a cover with no photograph is always drawn now (David, 30 Nov: no empty space); it used to wait for the file to ask (c.art). `&&!cvf`: when the cover's own story is not in the book its picture is dropped and an alternative photograph is FRAMED instead (`cvf`) - that IS a photograph on the cover, so the drawn artwork must not be laid behind it and the line must not say the cover was drawn (David, 1 Dec: a globe showing through behind the picture, and 'it says drawn... while showing an actual picture') */,ls=e.sections.find(s=>s.stories.includes(lead));
  const pic=(ph,k)=>`<img class="${k}" alt="" referrerpolicy="no-referrer"${k?'':' data-wep'} src="${esc(ph.url)}"${weFa(ph)}${Array.isArray(ph.focus)?` style="object-position:${+ph.focus[0]||50}% ${+ph.focus[1]||50}%"`:''}>`;/* the crop is the art director's: the focal point comes from the file, never a center-crop guess */
  const lg=({corner:'corner',ghost:'ghost'})[c.logo]||'top';
  const FO='<i class="we-fo" aria-hidden="true"></i>',EX='<button type="button" class="we-ex" data-wex><span aria-hidden="true">&#8249;</span> Close</button>',
@@ -19240,7 +19276,7 @@ function renderWE(){
   CVPIC?`<section class="we-pg we-cv we-cvb" aria-label="Cover, continued"><div class="we-ci">${(()=>{const o=secs.filter(x=>x.s.stories[0]!==lead);const pick=[o[0],o[Math.floor(o.length/2)],o[o.length-1]].filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,3);
   return pick.length?`<ul class="we-cls">${pick.map(x=>{const st=x.s.stories[0];return `<li><b>${esc(x.s.name)}</b><span><a href="${esc(st.l)}" data-wecl>${esc(st.h||st.t)}</a></span></li>`}).join('')}</ul>`:''})()}<div class="we-lead"><div class="we-k">Lead story${ls?' &middot; '+esc(ls.name):''}</div><h3 class="we-h">${A(lead)}</h3><div class="we-o">${esc(lead.o)}</div></div><div class="we-sw">Swipe to open <span aria-hidden="true">&#8250;</span></div></div>${FO}</section>`
    :`<section class="we-pg we-cv we-cvb we-cvb1" aria-label="Cover, continued"><div class="we-ci"><div class="we-lead"><div class="we-k">Lead story${ls?' &middot; '+esc(ls.name):''}</div><h3 class="we-h">${A(lead)}</h3><div class="we-o">${esc(lead.o)}</div></div><div class="we-sw">Swipe to open <span aria-hidden="true">&#8250;</span></div></div>${FO}</section>`]
-  :[`<section class="we-pg we-cv we-lg-${lg}${art?' we-on we-ag':''}${!ok&&!art&&!cvf?' we-ty':''}${cvf?' we-fr':''}${(ok||cvf)&&cvTn?' we-tn':''}"${(ok||cvf)?cvTn:''} aria-label="Cover"><div class="we-ci">${EC}<div class="we-top"><h2 class="we-m">CyPress<small>World Edition</small></h2><div class="we-dl"><select class="we-ed" aria-label="Edition: ${esc(e.name)}. Change edition">${d.editions.map(x=>`<option value="${esc(x.id)}"${x===e?' selected':''}>${esc(x.name)}</option>`).join('')}</select><i aria-hidden="true">&mdash;</i><span>${esc(date)}</span><i aria-hidden="true">&mdash;</i><span>No. ${+d.issue||1}</span></div>${ok?`<small class="we-pc">Photo: ${esc(c.photo.credit)}</small>`:''}</div><div class="we-mid">${cvf}</div>${!heavy&&!art&&WE_SHAPES[c.shape]?`<svg class="we-shp" viewBox="0 0 100 100" aria-hidden="true">${WE_SHAPES[c.shape].replace(/<path /g,'<path pathLength="1" ')}</svg>`:''}${cvf?cvLd:''}${(()=>{const o=secs.filter(x=>x.s.stories[0]!==lead);const pick=[o[0],o[Math.floor(o.length/2)],o[o.length-1]].filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,3);
+  :[`<section class="we-pg we-cv we-lg-${lg}${art?' we-on we-ag':''}${!ok&&!art&&!cvf?' we-ty':''}${cvf?' we-fr we-np'+(fph&&(fph.soft||Math.min(+fph.w||0,+fph.h||0)<900)?' we-sq':'')+(String(lead.h||lead.t||'').length>44?' we-l1':''):''}${(ok||cvf)&&cvTn?' we-tn':''}"${(ok||cvf)?cvTn:''} aria-label="Cover"><div class="we-ci">${EC}${cvf?`<div class="we-mid">${cvf}</div>`:''}<div class="we-top"><h2 class="we-m">CyPress<small>World Edition</small></h2><div class="we-dl"><select class="we-ed" aria-label="Edition: ${esc(e.name)}. Change edition">${d.editions.map(x=>`<option value="${esc(x.id)}"${x===e?' selected':''}>${esc(x.name)}</option>`).join('')}</select><i aria-hidden="true">&mdash;</i><span>${esc(date)}</span><i aria-hidden="true">&mdash;</i><span>No. ${+d.issue||1}</span></div>${ok?`<small class="we-pc">Photo: ${esc(c.photo.credit)}</small>`:''}</div>${cvf?'':'<div class="we-mid"></div>'}${!heavy&&!art&&WE_SHAPES[c.shape]?`<svg class="we-shp" viewBox="0 0 100 100" aria-hidden="true">${WE_SHAPES[c.shape].replace(/<path /g,'<path pathLength="1" ')}</svg>`:''}${cvf?cvLd:''}${(()=>{const o=secs.filter(x=>x.s.stories[0]!==lead);const pick=[o[0],o[Math.floor(o.length/2)],o[o.length-1]].filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,3);
   return pick.length?`<ul class="we-cls">${pick.map(x=>{const st=x.s.stories[0];return `<li><b>${esc(x.s.name)}</b><span><a href="${esc(st.l)}" data-wecl>${esc(st.h||st.t)}</a></span></li>`}).join('')}</ul>`:''})()}${cvf?'':cvLd}<div class="we-sw">Swipe to open <span aria-hidden="true">&#8250;</span></div></div>${ok?pic(c.photo,'we-ph'):''}${FO}</section>`]).concat([
   ...(()=>{/* MORE SECTIONS, THE SAME CONTENTS (David, 2026-11-29, adding four feature pages: 'in a way it doesn't make
      the contents just longer as it fits well on the fold and the font size is good'). Past twelve sections the
