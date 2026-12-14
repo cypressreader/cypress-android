@@ -1235,7 +1235,8 @@ body.split .card.act{outline:3px solid var(--logo);outline-offset:2px}
 .spe-li:hover,.spe-li:focus-visible{background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .spe-li i{font:700 11px/1.2 var(--sans);color:var(--b,var(--a1));font-style:normal;opacity:.85}
 .spe-li small{display:block;font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
-.spe-li b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:500 13.5px/1.22 var(--disp,var(--serif));color:var(--ink)}
+.spe-li span{min-width:0}/* a long single word ran into the next column (self-check, Fold at 130%) */
+.spe-li b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font:500 13.5px/1.22 var(--disp,var(--serif));color:var(--ink)}
 #rd.flex .sheet{height:var(--segtop)}
 #fpad{display:none}
 #rd.flex #fpad{display:flex;position:fixed;left:0;right:0;top:var(--segbot);bottom:0;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--pn);border-top:1px solid var(--ln);padding:16px}
