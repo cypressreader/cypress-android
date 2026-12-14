@@ -465,7 +465,8 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     const why = JSON.stringify((diag.log || []).slice(0, 6));
     if (!ready.green) throw new Error('the ready line never went green in ' + ready.series.length * 10 + 's (' + ready.series.slice(-1) + '). Tries: ' + why);
     if (story.story && story.story.paras < 2) throw new Error('the story opened with no body on the device. Tries: ' + why);
-    if (!diag.flips) throw new Error('no page turn drew a curl (no .we-tn appeared in ' + (turned.i - cover.i) + ' turns)');
+    /* the curl is drawn by the phone itself now, not as a `.we-tn` element in the page (that name is the tinted cover): the 'curl' step photographs it. Here the question is only whether the swipes turned pages. */
+    if (!(turned.i > cover.i)) throw new Error('the swipes turned no page (from ' + cover.i + ' to ' + turned.i + ')');
     if (rapid.i - b4.i < (b4.two ? 4 : 2)) throw new Error('two quick swipes moved ' + (rapid.i - b4.i) + ' page(s), not two');
     return out;
   });
