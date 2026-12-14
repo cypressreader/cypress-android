@@ -3460,7 +3460,6 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] TalkBack on, World Edition: "Previous page" and "Next page" buttons are announced and turn the page.
 - [ ] Site sheet (long-press a site > settings): the four switches flip and stick; "Open stories in" offers "Same as my setting".
 - [ ] Reader, Literata: italic words are a true italic, not a slanted regular.
-- [ ] Reader with the dyslexia-friendly font: still loads and shows (a stricter loading rule went in).
 - [ ] Newsprint theme: toasts, switches, tab bar and picture corners are square.
 - [ ] Restore from a backup file, then Settings > "Undo last restore" within a day: the earlier library comes back.
 - [ ] Mouse or keyboard (tablet/Chromebook): wheel, Page Up/Down, Space, Home, End turn pages in the reader and the magazine.

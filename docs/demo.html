@@ -8787,7 +8787,7 @@ function cardGrow(){
  if(CGQ)return;CGQ=requestAnimationFrame(()=>{CGQ=0;try{
   const cs=[...document.querySelectorAll('#grid .card:is(.nr-hero,.nr-lead,.nr-wide,.nr-tall,.nr-sp,.nr-sm2,.nr-hs)')];if(!cs.length)return;
   cs.forEach(c=>c.style.removeProperty('min-height'));
-  const rd=cs.map(c=>{const t=c.querySelector(':scope>.tx');return t?[c,t.offsetHeight,c.offsetHeight]:null}).filter(Boolean);
+  const rd=cs.map(c=>{const t=c.querySelector(':scope>.tx');return t?[c,/* a text block squeezed by its card's fixed shape reports the squeezed height: its content height is the truth (the lead card's long headline lost its last 2px and its whole footer on a phone) */Math.max(t.offsetHeight,t.scrollHeight+(t.offsetHeight-t.clientHeight)),c.offsetHeight]:null}).filter(Boolean);
   rd.forEach(([c,th,ch])=>{if(th>ch+1)c.style.setProperty('min-height',th+'px','important')});/* important: a min-height:0!important tile rule was beating it, so Headlines photo tiles on a phone still cut their text */
  }catch(e){}});
 }

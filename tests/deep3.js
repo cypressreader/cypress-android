@@ -117,8 +117,8 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  // card sizes
  const H={};/* a phone shows one card across at any size: judge Large against Medium, not a fixed height */
  for(const c of ['large','compact','medium']){await E(c=>{S.cards=c;S.sel='all';render()},c);await W(150);
-  const r=await E(()=>{const cs=[...document.querySelectorAll('#grid .card')];/* the feed now opens with a mix of card shapes: judge the tallest of the first six */const a=cs.slice(0,6).map(x=>x.getBoundingClientRect()).sort((p,q)=>q.height-p.height)[0];return{w:a.width,h:a.height,cols:new Set(cs.slice(0,6).filter(x=>!x.classList.contains('nr-row')).map(x=>Math.round(x.getBoundingClientRect().left))).size,hs:document.documentElement.scrollWidth<=innerWidth+1}});
-  H[c]=r.h;if(c==='large')ck(vp,'large cards one or two across',w<500?r.w>=w-40:r.cols<=2,JSON.stringify(r));
+  const r=await E(()=>{const cs=[...document.querySelectorAll('#grid .card')];/* the feed now opens with a mix of card shapes: judge the tallest of the first six */const a=cs.slice(0,6).map(x=>x.getBoundingClientRect()).sort((p,q)=>q.height-p.height)[0];return{ww:Math.max(...cs.slice(0,6).map(x=>x.getBoundingClientRect().width)),w:a.width,h:a.height,cols:new Set(cs.slice(0,6).filter(x=>!x.classList.contains('nr-row')).map(x=>Math.round(x.getBoundingClientRect().left))).size,hs:document.documentElement.scrollWidth<=innerWidth+1}});
+  H[c]=r.h;if(c==='large')ck(vp,'large cards one or two across',/* on a phone: full-width cards, and a pair of halves at most. The tallest card used to have to be a full-width one, which only held while a picture story happened to lead; now that the test's video site is kept (its links point at another site) the first six can be text cards and one pair */w<500?r.ww>=w-40&&r.cols<=2:r.cols<=2,JSON.stringify(r));
   if(c==='medium')ck(vp,'large cards bigger than medium',H.large>r.h,JSON.stringify(H));
   if(c==='compact')ck(vp,'compact cards short',r.h<140,JSON.stringify(r));
   ck(vp,c+' no h-scroll',r.hs);
