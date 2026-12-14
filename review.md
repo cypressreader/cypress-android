@@ -1,6 +1,12 @@
 # A second look at the app change
 
-Read Dec 13, 5:47 PM Pacific, against `origin/main` (50,475 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 13, 6:07 PM Pacific, against `origin/main` (50,763 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** A piece cancelled deliberately (ok not 1, never started, e.g. user skip or rate change) counts as an engine failure and can stop reading with an error message.  
-  `if(ok!==1&&!t0){TTS.bad=(TTS.bad||0)+1;if(TTS.bad>=2||last){try{ttsStop()}catch(e){}`
+- **Likely wrong:** The write helper is used as a promise (.then) but the old code called idbTx without using a return value; if idbTx returns undefined this throws a TypeError and the save path breaks.  
+  `if(ok===null&&AC[l]===e){delete AC[l];document.querySelectorAll('#grid .card.rdp')`
+- **Likely wrong:** The app's rule is that state uses aria-pressed; this replaces aria-pressed with role=switch/aria-checked on the toggle buttons.  
+  `fb.setAttribute('role','switch');fb.setAttribute('aria-checked',String(fo));fb.textContent=fo?'On':'Off'`
+- **Likely wrong:** State is expressed with aria-checked instead of the required aria-pressed.  
+  `sp.setAttribute('role','switch');sp.setAttribute('aria-checked',String(so));sp.textContent=so?'On':'Off';`
+- **Likely wrong:** The new site-sheet switches use role=switch/aria-checked rather than aria-pressed, breaking the state rule.  
+  `b.setAttribute('role','switch');const lb=s.closest('.line')&&s.closest('.line').querySelector('.lb');`
