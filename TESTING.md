@@ -3471,3 +3471,6 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Older Pixel: during a refresh, slide the All Stories chip row (For you / Top stories / Quick reads...): it no longer jumps back and forth.
 - [ ] Phone: the bottom bar sits on the bottom edge, full width, buttons above the gesture strip; no story shows below it while scrolling. Mini player and toasts sit just above it.
 - [ ] World Edition phone cover: the date line reads 'International Edition · Mon, Dec 14, 2026' with no 'No. 20'; 'Swipe to open' sits at the right.
+
+## Unreleased (after 1.500) - site view on a bot-checked site
+- [ ] Open an AP News story, switch to site view: it shows the story, or the line 'This page isn't loading right now' with Open in browser - never a blank white page.

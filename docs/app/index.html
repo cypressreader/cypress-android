@@ -6687,6 +6687,8 @@ async function fetchText(url,ok,lg){
  }
 }
 const FTR=[];let NFL=0;
+/* David 14 Dec 2026 (AP site view blank): a bot-check page - Cloudflare's 'Just a moment', DataDome, PerimeterX - is not the page asked for. Without its scripts it draws nothing, so it is treated as a failed download, never shown as the story */
+const botPage=t=>{const h=String(t||'').slice(0,30000);return /<title>\s*(just a moment|attention required!?|checking your browser|access denied|please wait|one more step)[.…\s]*(\|\s*cloudflare\s*)?<\/title>/i.test(h)||/window\._cf_chl_opt|\/cdn-cgi\/challenge-platform\/|captcha-delivery\.com|px-captcha|Enable JavaScript and cookies to continue/i.test(h)};
 async function fetchText1(url,ok,lg,sl){
  if(S.offline)return Promise.reject(new Error('Offline mode'));
  /* Tries the best route first and only starts the next one if it is slow or fails,
@@ -6738,6 +6740,7 @@ async function fetchText1(url,ok,lg,sl){
     }let t=bt||await readText(r);
     if(p.j){try{t=JSON.parse(t).contents}catch(e){t=''}}
     if(!t)throw 'empty reply';
+    if(botPage(t))throw 'the site answered with a bot check instead of the story';
     if(ok&&!ok(t))throw 'no readable article in reply ('+t.length+' chars)';
     /* a background download with a usable body has won: stop the other routes now (not after the quiet wait), so a story goes to one relay, not all of them */
     if(lg&&lg.bg&&lg.bg()&&!dead){clearTimeout(to);if(won)throw 'stopped';won=true;timers.forEach(clearTimeout);ctls.forEach(x=>{if(x!==c)try{x.abort()}catch(e){}});await bgGate();if(over)throw 'stopped'}
@@ -11663,7 +11666,7 @@ async function loadWeb(){
  wl.retry=1;try{html=await fetchText(url,t=>/<body/i.test(t),wl)}catch(e){}
  let burl=url;
  if(!html&&!dead()){const lu=liteUrl(url);if(lu){say('Loading site… trying the lite version');try{html=await fetchText(lu,t=>/<body/i.test(t),{push:m=>wl.push('lite site via '+m),sig:ctl.signal});burl=lu}catch(e){}}}
- if(!html&&!dead()&&!noReader(url)){say('Loading site… trying a reader service');try{const r=await fetch('https://r.jina.ai/'+url,{headers:{'X-Return-Format':'html'},signal:AbortSignal.timeout(14000)});const t=await r.text();if(r.ok&&/<body/i.test(t)&&t.length>1500)html=t;else wl.push('jina reader (html): '+(r.ok?'page too short':'HTTP '+r.status))}catch(e){wl.push('jina reader (html): blocked or timed out')}}
+ if(!html&&!dead()&&!noReader(url)){say('Loading site… trying a reader service');try{const r=await fetch('https://r.jina.ai/'+url,{headers:{'X-Return-Format':'html'},signal:AbortSignal.timeout(14000)});const t=await r.text();if(r.ok&&/<body/i.test(t)&&t.length>1500&&!botPage(t))html=t;else wl.push('jina reader (html): '+(r.ok?botPage(t)?'bot check page':'page too short':'HTTP '+r.status))}catch(e){wl.push('jina reader (html): blocked or timed out')}}
  if(html){
   try{rd=tidy(extract(html,url))}catch(e){}
   const d=new DOMParser().parseFromString(html,'text/html');
@@ -11674,7 +11677,7 @@ async function loadWeb(){
   try{
    const r=await fetch('https://r.jina.ai/'+url,{signal:AbortSignal.timeout(14000)});const t=await r.text();
    if(!r.ok||t.length<=800)wl.push('jina reader (text): '+(r.ok?'page too short':'HTTP '+r.status));
-   if(r.ok&&t.length>800){const tmp=document.createElement('div');const mf=md(t,url);if(t.length>1500)rd=tidy(mf.cloneNode(true));tmp.append(mf);doc='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank"><body style="font:17px/1.6 Georgia,serif;max-width:720px;margin:24px auto;padding:0 18px;color:#222">'+tmp.innerHTML}
+   if(r.ok&&t.length>800&&!botPage(t)){const tmp=document.createElement('div');const mf=md(t,url);if(t.length>1500)rd=tidy(mf.cloneNode(true));tmp.append(mf);doc='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank"><body style="font:17px/1.6 Georgia,serif;max-width:720px;margin:24px auto;padding:0 18px;color:#222">'+tmp.innerHTML}
   }catch(e){wl.push('jina reader (text): blocked or timed out')}
  }
  clearTimeout(stop);w.classList.remove('ld');if(wld)wld.textContent='Loading site…';
