@@ -63,7 +63,7 @@ for(const [nm,w,h,mob] of [['setup-phone',380,820,true],['setup-fold',884,1060,f
 /* ---------- 2. IndexedDB storage + migration ---------- */
 {const p=await mk(b,{seedData:seed(['Alpha'])});
  await p.E(()=>{localStorage.setItem('folio-art',JSON.stringify({'https://old.test/a':{h:'<p>old cached</p>',t:1}}))});await W(600);
- await p.reload();await W(1200);
+ await p.reload();await W(1200);/* wait for the saved copies to finish loading, not a fixed time: on a busy machine 1.2 s was sometimes too soon */await p.E(()=>Promise.race([acReady,new Promise(r=>setTimeout(r,8000))]));
  const mg=await p.E(()=>({g:acGet('https://old.test/a'),ls:(localStorage.getItem('folio-art')||'').slice(0,80),ok:IDB.ok,n:Object.keys(AC).length}));ck('idb','old cache migrated',mg.g==='<p>old cached</p>'&&!mg.ls,JSON.stringify(mg));
  await p.E(()=>{for(let i=0;i<60;i++)acPut('https://big.test/'+i,'<p>'+'x'.repeat(60000)+'</p>')});await W(500);
  await p.reload();await W(1500);
