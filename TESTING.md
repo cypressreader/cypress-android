@@ -3444,3 +3444,23 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 ## 1.498 (more usage counts) - needs a phone
 - With "Share anonymous usage counts" on: Settings > "See what is sent" lists the new lines after using them - Daily shown, All Stories shown, magazine opened, magazine pages turned, read to the last page, magazine stories opened (painting / photo / no picture), podcast episodes started, videos played, opened from a widget button, opened from a link or shortcut. Checked in a browser copy: the three tabs and a widget button. NOT checked anywhere: page turns, last page, podcast, video (need real swipes and real playback).
 - A week later (or after the next update) cypressreader.com/insights shows the new cards "How far people read the magazine" and "Daily, All Stories or the magazine".
+
+## Audit fixes (after 1.498, not built yet) - needs a phone
+- [ ] Listening: start a story being read aloud, lock the phone for 10+ minutes - it keeps reading and moves to the next story; the lock-screen controls still answer.
+- [ ] Sleep timer while a podcast plays: "5 more minutes" adds time to the podcast (not to read-aloud); the timer button steps on from the value it shows; the last-minute fade does not restart the episode.
+- [ ] World Edition on larger text (phone Settings > Font size large): no headline runs off the page; after reading a story and changing text size, the pages re-fit when you come back.
+- [ ] First launch on Wi-Fi: only a couple of stories download ahead at a time; on mobile data none do just because you touched a card.
+- [ ] Add a site > scan a code: the camera opens (the permission prompt appears the first time).
+- [ ] Notifications and widgets: a NEW notification or widget story tap opens that story. (Ones that were already on the screen before the update open the app only - expected.)
+- [ ] Another app trying to hand CyPress a web address through its private door is ignored (nothing opens).
+- [ ] Edge swipes: swiping in from the very edge is the phone's Back; a little further in opens the side menu; in a scrolling story the same holds.
+- [ ] Settings > Notifications: turning on the edition notification with the edition off turns the edition on and says so; the permission prompt appears.
+- [ ] End of the Daily: "Remind me" turns on the next-edition notification and says when it will come.
+- [ ] Widget "Save" while the app is closed for a few hours: the story is in Saved when the app opens.
+- [ ] TalkBack on, World Edition: "Previous page" and "Next page" buttons are announced and turn the page.
+- [ ] Site sheet (long-press a site > settings): the four switches flip and stick; "Open stories in" offers "Same as my setting".
+- [ ] Reader, Literata: italic words are a true italic, not a slanted regular.
+- [ ] Reader with the dyslexia-friendly font: still loads and shows (a stricter loading rule went in).
+- [ ] Newsprint theme: toasts, switches, tab bar and picture corners are square.
+- [ ] Restore from a backup file, then Settings > "Undo last restore" within a day: the earlier library comes back.
+- [ ] Mouse or keyboard (tablet/Chromebook): wheel, Page Up/Down, Space, Home, End turn pages in the reader and the magazine.

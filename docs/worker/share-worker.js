@@ -71,6 +71,12 @@ function limited(req, bucket, max) {
   if (RL.size > 5000) { for (const [key, v] of RL) if (now - v.t > win) RL.delete(key); if (RL.size > 5000) RL.clear(); }
   return e.n > max;
 }
+// A limit every copy shares, when the Worker has a rate-limit binding named RATE (Cloudflare's own counter; no storage is used).
+// Without the binding this answers false and only the per-copy count above applies.
+async function sharedLimit(req, env, bucket) {
+  if (!env.RATE || !env.RATE.limit) return false;
+  try { const r = await env.RATE.limit({ key: bucket + '|' + (req.headers.get('cf-connecting-ip') || 'unknown') }); return !r.success; } catch (e) { return false; }
+}
 const tooMany = () => new Response('Too many requests. Try again in a minute.', { status: 429, headers: { 'content-type': 'text/plain; charset=utf-8', 'retry-after': '60', 'x-content-type-options': 'nosniff' } });
 
 // An address the fetcher may go to: http(s), a public host name or IPv4 address, the normal ports, no user name, not this site.
@@ -182,9 +188,11 @@ async function shorten(req, env) {
   return out(500, { error: 'Try again' });
 }
 
+const ERR = Symbol('storage error');
 async function lookup(env, code) {
   if (!env || !env.SHORT) return null;
-  try { return await env.SHORT.get(code); } catch (e) { return null; }
+  // a storage error is not 'no such link': it answers ERR, and the caller says 'try again', not 'expired'
+  try { return await env.SHORT.get(code); } catch (e) { return ERR; }
 }
 
 // GET /api/short/<code>: the payload behind a short link, so the Android app can open a shared story itself.
@@ -198,14 +206,17 @@ async function shortPayload(req, env, code) {
   if (req.method !== 'GET') return new Response(JSON.stringify({ error: 'GET only' }), { status: 405, headers: h });
   if (origin && !okOrigin) return new Response(JSON.stringify({ error: 'Not allowed' }), { status: 403, headers: h });
   const p = await lookup(env, code);
-  if (!p || !/^[zp][A-Za-z0-9_-]{1,4000}$/.test(p)) return new Response(JSON.stringify({ error: 'Not found' }), { status: 404, headers: h });
+  // only a found link may be kept by the phone: a new link can take up to a minute to show in every region, and a kept 404 made it look expired for five more
+  const h0 = Object.assign({}, h, { 'cache-control': 'no-store' });
+  if (p === ERR) return new Response(JSON.stringify({ error: 'Try again in a moment' }), { status: 503, headers: h0 });
+  if (!p || !/^[zp][A-Za-z0-9_-]{1,4000}$/.test(p)) return new Response(JSON.stringify({ error: 'Not found' }), { status: 404, headers: h0 });
   return new Response(JSON.stringify({ p }), { status: 200, headers: h });
 }
 
 async function story(u, payload) {
   let o = null;
   try { o = await decode(payload); } catch (e) { o = null; }
-  const page = await fetch(PAGES + 's.html', { cf: { cacheTtl: 300, cacheEverything: true } });
+  const page = await fetch(PAGES + 's.html', { cf: { cacheTtl: 300, cacheEverything: true }, signal: AbortSignal.timeout(6000) });
   if (!page.ok) return new Response('Try again in a moment', { status: 502 });
   let html = await page.text();
 
@@ -266,7 +277,8 @@ async function site(req, u) {
   let p = u.pathname;
   if (p === '/app') return Response.redirect(u.origin + '/app/', 301);
   if (/^\/worker(\/|$)/.test(p) || p.indexOf('..') >= 0) return new Response('Not found', { status: 404 });
-  const r = await fetch(PAGES + p.replace(/^\//, ''), { redirect: 'manual', cf: { cacheTtl: 60, cacheEverything: true } });
+  // a hung answer becomes an error after 6 s, so the magazine's spare copy (edition()) is reached when Pages is slow, not only when it is down
+  const r = await fetch(PAGES + p.replace(/^\//, ''), { redirect: 'manual', cf: { cacheTtl: 60, cacheEverything: true }, signal: AbortSignal.timeout(6000) });
   if (r.status >= 300 && r.status < 400) {
     const l = r.headers.get('location') || '';
     const m = l.match(/\/cypress-android(\/.*)$/);
@@ -312,7 +324,10 @@ async function intake(req, env, kind) {
     return jres({ st }, 200, h);
   }
   if (req.method !== 'POST') return jres({ error: 'POST only' }, 405, h);
-  if (limited(req, kind, kind === 'report' ? 5 : 10)) return tooMany();
+  if (limited(req, kind, kind === 'report' ? 5 : 10) || await sharedLimit(req, env, kind)) return tooMany();
+  // the size is refused from the header first, before the body is read into memory
+  const big = kind === 'report' ? 3000000 : 8000;
+  if (+(req.headers.get('content-length') || 0) > big * 1.02) return jres({ error: 'Too big' }, 413, h);
   const t = await req.text();
   // a tester's 'Send a messy story' carries the page and what the app kept (cl), so reports may be up to 3 MB (HTML grows when packed; the big parts are cut to size below); anything else stays small
   if (t.length > (kind === 'report' ? 3000000 : 8000)) return jres({ error: 'Too big' }, 413, h);
@@ -320,6 +335,9 @@ async function intake(req, env, kind) {
   if (!o || typeof o !== 'object') return jres({ error: 'Bad data' }, 400, h);
   if (!o.cl && t.length > 20000) return jres({ error: 'Too big' }, 413, h);
   const day = new Date().toISOString().slice(0, 10);
+  try {
+  // the large form (a whole page) is rare from real phones: more than 25 in about three hours is not a reader, and is turned away (ids start with the time)
+  if (o.cl && (await env.STATS.list({ prefix: 'c:' + String(Date.now()).slice(0, 6), limit: 26 })).keys.length > 25) return tooMany();
   if (kind === 'stats') await env.STATS.put('s:' + day + ':' + rid(), '1', { expirationTtl: KEEP, metadata: cleanStats(o) });
   else {
     const msg = String(o.msg || '').slice(0, 2000).trim();
@@ -331,12 +349,21 @@ async function intake(req, env, kind) {
     if (cl) await env.STATS.put('c:' + id, JSON.stringify({ u: String(o.cl.u || '').slice(0, 2000), t: String(o.cl.t || '').slice(0, 500), raw: String(o.cl.raw || '').slice(0, 1000000), kept: String(o.cl.kept || '').slice(0, 300000), lg: Array.isArray(o.cl.lg) ? o.cl.lg.slice(-60).map(x => String(x).slice(0, 300)) : [] }), { expirationTtl: KEEP });
     return jres({ ok: true, id }, 200, h);
   }
+  } catch (e) { return jres({ error: 'Storage is busy. Try again later.' }, 503, h); }
   return jres({ ok: true }, 200, h);
 }
 async function listAll(kv, prefix, cap) {
   const out = []; let cursor;
   do { const r = await kv.list({ prefix, cursor, limit: 1000 }); out.push(...r.keys); cursor = r.list_complete ? null : r.cursor; } while (cursor && out.length < cap);
   return out;
+}
+// The counts, newest month first: when the store grows past the cap it is the oldest days that fall outside it, not the newest.
+async function listStats(kv, cap, months) {
+  const out = [], d = new Date(); let empty = 0;
+  for (let i = 0; i < (months || 14) && out.length < cap && empty < 2; i++) {
+    const m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - i, 1)).toISOString().slice(0, 7);
+    const l = await listAll(kv, 's:' + m, cap - out.length); empty = l.length ? 0 : empty + 1; out.push(...l); }
+  return out.sort((a, b) => (a.name < b.name ? -1 : 1));
 }
 async function insights(req, env) {
   const key = env.INSIGHTS_KEY || '', got = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
@@ -366,7 +393,8 @@ async function insights(req, env) {
     await env.STATS.put(k.name, JSON.stringify(r), { expirationTtl: KEEP });
     return jres({ ok: true }, 200);
   }
-  const st = await listAll(env.STATS, 's:', 20000);
+  const sum = !!new URL(req.url).searchParams.get('sum');
+  const st = await listStats(env.STATS, 20000, sum ? 3 : 14); // the daily summary reads about the last 60 days
   // ?messy=<t>: one tester-sent messy story in full (page, kept text, fetch log); ?messy=list lists them
   const ms = new URL(req.url).searchParams.get('messy');
   if (ms === 'list') return jres({ messy: (await listAll(env.STATS, 'c:', 2000)).map(k => +k.name.split(':')[1]).sort((x, y) => y - x) });
@@ -381,7 +409,7 @@ async function insights(req, env) {
       add(b.ef, m.ef); add(b.cf, m.cf); add(b.g, m.g); for (const e of m.em || []) { const c = String(e).split(' ')[0]; if (!b.efx[c]) b.efx[c] = String(e).slice(c.length + 1); } }
     for (const v in by) { const b = by[v]; b.t1 = med(b.t1); b.tr = med(b.tr); b.lt = med(b.lt); b.fzRate = +(b.fz / b.n).toFixed(2); b.errRate = +(b.err / b.n).toFixed(2); b.nfRate = +(b.nf / b.n).toFixed(2); }
     const rs = (await listAll(env.STATS, 'r:', 20000)), newer = [];
-    for (const k of rs.sort((x, y) => (x.name < y.name ? 1 : -1)).slice(0, 30)) { try { const r = JSON.parse(await env.STATS.get(k.name)); if (!r.st || r.st === 'new') newer.push({ t: +k.name.split(':')[1], v: r.v, kind: r.kind || 'app', msg: String(r.msg).slice(0, 300) }); } catch (e) {} }
+    for (const k of rs.sort((x, y) => (x.name < y.name ? 1 : -1)).slice(0, 20)) { try { const r = JSON.parse(await env.STATS.get(k.name)); if (!r.st || r.st === 'new') newer.push({ t: +k.name.split(':')[1], v: r.v, kind: r.kind || 'app', msg: String(r.msg).slice(0, 300) }); } catch (e) {} }
     return jres({ versions: by, newReports: newer });
   }
   const rk = (await listAll(env.STATS, 'r:', 20000)).sort((x, y) => (x.name < y.name ? 1 : -1)).slice(0, 60);
@@ -393,29 +421,39 @@ async function groupState(env) { try { return JSON.parse(await env.STATS.get('g:
 // `build-marks` branch: lines "<version> Reports: <t numbers>" and "<version> Fixes: <codes>", taken by the build from the commits it contains.
 // Those reports, and those grouped errors, are marked fixed in that version. Nothing the caller sends is used, so calling it can only record what a
 // build really published. (GitHub's API refuses Cloudflare's shared addresses, so this reads the plain file instead.)
+let BUILT_LAST = '';
 async function built(req, env) {
   if (req.method !== 'POST') return jres({ error: 'POST only' }, 405);
   if (!env.STATS) return jres({ error: 'Insights are not set up' }, 501);
-  if (limited(req, 'blt', 6)) return tooMany();
+  if (limited(req, 'blt', 6) || await sharedLimit(req, env, 'blt')) return tooMany();
   let txt = '';
-  try { const r = await fetch('https://raw.githubusercontent.com/cypressreader/cypress-android/build-marks/marks.txt?' + Date.now(), { headers: { 'user-agent': 'cypress-share-worker' } }); if (!r.ok) throw new Error('the marks file answered ' + r.status); txt = (await r.text()).slice(0, 60000); } catch (e) { return jres({ error: String(e.message || e) }, 503); }
+  try { const r = await fetch('https://raw.githubusercontent.com/cypressreader/cypress-android/build-marks/marks.txt?' + Date.now(), { headers: { 'user-agent': 'cypress-share-worker' }, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error('the marks file answered ' + r.status); txt = (await r.text()).slice(0, 60000); } catch (e) { return jres({ error: String(e.message || e) }, 503); }
   const ts = new Map(), codes = new Map(); let ver = '';
   for (const l of txt.split('\n')) { const m = /^(\d+\.\d+) (Reports|Fixes):([ a-z0-9,]+)$/.exec(l.trim()); if (!m) continue; ver = m[1];
     if (m[2] === 'Reports') for (const t of m[3].match(/\d{10,15}/g) || []) ts.set(t, m[1]);
     else for (const k of m[3].match(/[a-z0-9]{4,8}/g) || []) codes.set(k, m[1]); }
+  // A call that brings nothing new costs one read: the numbers and codes already handled are remembered under one key (b:done), and this
+  // copy remembers the last file it finished. At most 12 reports a call, newest first, so one call stays far below the storage operations
+  // a single request may make; `more` says there is a rest, and the next call (the daily check makes one) takes it.
+  if (txt === BUILT_LAST) return jres({ ok: true, version: ver, reports: 0, errors: 0, same: true }, 200);
+  let seen; try { seen = new Set(JSON.parse(await env.STATS.get('b:done') || '[]')); } catch (e) { seen = new Set(); }
+  const todoT = [...ts].filter(([t]) => !seen.has(t)), todoC = [...codes].filter(([c]) => !seen.has(c));
+  if (!todoT.length && !todoC.length) { BUILT_LAST = txt; return jres({ ok: true, version: ver, reports: 0, errors: 0, same: true }, 200); }
   let nr = 0, ng = 0;
-  for (const [t, v] of [...ts].slice(-80)) { const k = (await env.STATS.list({ prefix: 'r:' + t + ':', limit: 1 })).keys[0]; if (!k) continue;
+  for (const [t, v] of todoT.slice(-12).reverse()) { const k = (await env.STATS.list({ prefix: 'r:' + t + ':', limit: 1 })).keys[0]; seen.add(t); if (!k) continue;
     const r = JSON.parse(await env.STATS.get(k.name) || '{}'); if (r.st === 'fixed') continue; r.st = 'fixed'; r.stT = Date.now(); r.stV = v; await env.STATS.put(k.name, JSON.stringify(r), { expirationTtl: KEEP }); nr++; }
-  if (codes.size) { const G = await groupState(env);
-    for (const [c, v] of codes) { if (G[c] && G[c].st === 'fixed') continue; G[c] = Object.assign({ title: '', note: '' }, G[c], { st: 'fixed', v, at: Date.now() }); ng++; }
+  if (todoC.length) { const G = await groupState(env);
+    for (const [c, v] of todoC) { seen.add(c); if (G[c] && G[c].st === 'fixed') continue; G[c] = Object.assign({ title: '', note: '' }, G[c], { st: 'fixed', v, at: Date.now() }); ng++; }
     if (ng) await env.STATS.put('g:state', JSON.stringify(G), { expirationTtl: KEEP }); }
-  return jres({ ok: true, version: ver, reports: nr, errors: ng }, 200);
+  await env.STATS.put('b:done', JSON.stringify([...seen].slice(-600)), { expirationTtl: KEEP });
+  const more = todoT.length > 12; if (!more) BUILT_LAST = txt;
+  return jres({ ok: true, version: ver, reports: nr, errors: ng, ...(more ? { more: true } : {}) }, 200);
 }
 
 // ---- Family access to the web app (CyPress is an Android app; the web version is only for family and friends)
 async function famToken(code) { const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('cyfam:' + code))); return Array.from(d, b => b.toString(16).padStart(2, '0')).join(''); }
-async function familyOk(req, env) {
-  if (!env.FAMILY_CODE) return true; // not set up: the web app stays open
+async function familyOk(req, env, strict) {
+  if (!env.FAMILY_CODE) return !strict; // not set up: the web app's pages stay open, but the fetcher (strict) stays shut, so a lost secret never turns it into an open relay
   const m = (req.headers.get('cookie') || '').match(/(?:^|;\s*)cyfam=([0-9a-f]{64})/);
   return !!m && m[1] === await famToken(env.FAMILY_CODE);
 }
@@ -532,7 +570,7 @@ export default {
       }
       if (/^\/app(\/|$)/.test(u.pathname)) return Response.redirect(u.origin + '/', 302);
     } else if (/^\/app(\/|$)/.test(u.pathname) && !(await familyOk(req, env))) return familyGate(req, env, u, '/app/');
-    if (u.pathname === '/feed') return (await familyOk(req, env)) ? feed(req, u) : new Response('Family access only', { status: 403 });
+    if (u.pathname === '/feed') return (await familyOk(req, env, true)) ? feed(req, u) : new Response('Family access only', { status: 403 });
     if (u.pathname === '/get') return Response.redirect(APK, 302);
     if (u.pathname === '/api/short') {
       if (req.method === 'POST' && limited(req, 'short', 30)) return tooMany();
@@ -548,8 +586,9 @@ export default {
     const sc = u.pathname.match(/^\/s\/([A-Za-z0-9_-]{6,12})$/);
     if (sc) {
       const p = await lookup(env, sc[1]);
+      if (p === ERR) return new Response('This link could not be looked up just now. Try again in a moment.', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '5' } });
       if (p && /^[zp][A-Za-z0-9_-]{1,4000}$/.test(p)) return story(u, p);
-      return new Response('This short link has expired or was never created. Ask whoever sent it to share the story again.', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+      return new Response('This short link has expired or was never created. If it was shared a moment ago, try again in a minute. Otherwise ask whoever sent it to share the story again.', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
     }
     const m = u.pathname.match(/^\/s\/([zp][A-Za-z0-9_-]{1,4000})$/);
     if (m) return story(u, m[1]);

@@ -104,7 +104,7 @@ public class MainActivity extends BridgeActivity {
         // Only on a fresh start: after a rotation/recreate the same intent would be replayed.
         if (savedInstanceState == null) {
             CyExtras.handleFile(this, getIntent());
-            CyExtras.handleIntent(getIntent());
+            CyExtras.handleIntent(getIntent(), this);
         }
     }
 
@@ -189,7 +189,7 @@ public class MainActivity extends BridgeActivity {
         try {
             setIntent(intent);
             CyExtras.handleFile(this, intent);
-            CyExtras.handleIntent(intent);
+            CyExtras.handleIntent(intent, this);
         } catch (Throwable t) {
             Log.w(TAG, "onNewIntent failed: " + t);
         }

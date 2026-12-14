@@ -200,7 +200,12 @@ public final class CyExtras {
     }
 
     /** Reads a share (ACTION_SEND text) and/or a notification/widget tap (cy_open_url) from an intent. */
-    static void handleIntent(Intent intent) {
+    static void handleIntent(Intent intent) { handleIntent(intent, null); }
+
+    /** from != null: the intent reached the main screen from outside this process (a launcher, another app, a notification or widget tap).
+     *  A web address in cy_open_url is then honored only with this install's own secret, which the app's notifications and widgets carry
+     *  and no other app can know; the fixed internal markers, shares and tapped links are unchanged. */
+    static void handleIntent(Intent intent, Context from) {
         try {
             if (intent == null) return;
             if ((intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
@@ -227,6 +232,7 @@ public final class CyExtras {
 
             String url = intent.getStringExtra(EXTRA_OPEN_URL);
             if (url != null && url.length() > 0) intent.removeExtra(EXTRA_OPEN_URL);
+            if (from != null && url != null && (isHttpUrl(url) || url.startsWith(LISTEN_MARK)) && !CyWidgets.tokOk(from, intent)) url = null;
             // "Hey Google, play The Daily on CyPress Reader" (the phone's Assistant opens the app with the words)
             if ((url == null || url.length() == 0) && "android.media.action.MEDIA_PLAY_FROM_SEARCH".equals(intent.getAction())) {
                 url = searchMarker(intent.getStringExtra(android.app.SearchManager.QUERY));
@@ -387,7 +393,7 @@ public final class CyExtras {
     static PendingIntent openIntent(Context c, String url, int requestCode) {
         Intent i = new Intent(c, MainActivity.class);
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        if (url != null && url.length() > 0) i.putExtra(EXTRA_OPEN_URL, url);
+        if (url != null && url.length() > 0) { i.putExtra(EXTRA_OPEN_URL, url); i.putExtra("t", CyWidgets.tok(c)); }
         return PendingIntent.getActivity(c, requestCode, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
@@ -395,6 +401,7 @@ public final class CyExtras {
     static PendingIntent openTemplateIntent(Context c, int requestCode) {
         Intent i = new Intent(c, MainActivity.class);
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        i.putExtra("t", CyWidgets.tok(c)); // the rows' fill-in intents add the address; the secret rides on the template
         int flags = PendingIntent.FLAG_UPDATE_CURRENT;
         if (Build.VERSION.SDK_INT >= 31) flags |= PendingIntent.FLAG_MUTABLE;
         return PendingIntent.getActivity(c, requestCode, i, flags);

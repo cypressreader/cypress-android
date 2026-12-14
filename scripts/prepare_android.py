@@ -393,6 +393,12 @@ def apply_extras():
     for rel in res:
         copy(os.path.join(XDIR, 'res', rel), os.path.join(RES, rel))
     copy(os.path.join(XDIR, 'AndroidManifest.extras.xml'), os.path.join(APP, 'src', 'release', 'AndroidManifest.xml'))
+    # the extras manifest REPLACES the core release one, so anything the core declares must be in it too
+    # (the camera for "Move to a new phone" was lost this way: the box could never open the camera)
+    core = set(re.findall(r'<uses-(?:permission|feature)[^>]*android:name="([^"]+)"', open(os.path.join(NATIVE, 'AndroidManifest.release.xml'), encoding='utf-8').read()))
+    got = set(re.findall(r'<uses-(?:permission|feature)[^>]*android:name="([^"]+)"', open(os.path.join(XDIR, 'AndroidManifest.extras.xml'), encoding='utf-8').read()))
+    if core - got:
+        xdie('native/extras/AndroidManifest.extras.xml is missing what the core manifest declares: %s' % ', '.join(sorted(core - got)))
     say('added %d extras code files and %d resource files' % (len(java), len(res)))
 
     install_extra_icons()

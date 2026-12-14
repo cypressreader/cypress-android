@@ -28,6 +28,8 @@ const pull = (r, k0) => caches.open(V).then(async c => {
       if (old) { try { changed = (await old.clone().text()) !== y; } catch (e) {} }
     }
     await c.put(k0, fresh).catch(() => {});
+    /* the magazine's drawings: about three issues' worth are kept (the oldest saved go first); they used to pile up until the next app version */
+    if (/\/we-art\//.test(k0.url)) { try { const ks = (await c.keys()).filter(q => /\/we-art\//.test(q.url)); for (const q of ks.slice(0, Math.max(0, ks.length - 72))) await c.delete(q); } catch (e) {} }
     if (v) await c.put(VER, new Response(v)).catch(() => {});
     if (changed) self.clients.matchAll({ type: 'window' }).then(cs => cs.forEach(w => w.postMessage({ type: 'update-ready', v })));
     return res;
@@ -50,6 +52,12 @@ self.addEventListener('fetch', e => {
      (the app no longer asks Google for site icons, so that cache is gone; the old one is deleted on activate) */
   if (r.method === 'GET' && u.origin === location.origin && u.pathname.startsWith(base + 'fonts/')) {
     e.respondWith(caches.open(V).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok) c.put(r, res.clone()).catch(() => {}); return res; }))));
+    return;
+  }
+  /* the magazine's drawings have unique names and never change: the saved copy answers and the network is not asked again (the saved set is trimmed in pull()) */
+  if (r.method === 'GET' && u.origin === location.origin && u.pathname.startsWith(base + 'we-art/')) {
+    const k = new Request(u.origin + u.pathname);
+    e.respondWith(caches.open(V).then(c => c.match(k).then(m => m || pull(r, k))).catch(() => fetch(r)));
     return;
   }
   if (r.method !== 'GET' || u.origin !== location.origin || !u.pathname.startsWith(base)) return;
