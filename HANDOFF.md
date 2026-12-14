@@ -97,6 +97,8 @@ OLD NEXT 3 (13 Dec 1:00 PM PT): (1) Confirm phone build 1.497 went green (run 49
 
 ## 4. Active state
 
+- **14 Dec 10:52 AM PT - weekly check-up fixes on branch claude/fix-checkup-20261214 (NOT on main, waiting for David's build).** Settings: (a) Newsprint / Black & White draw the Settings groups flat, so the 14px gap before Motion & battery read as a missing line (3 nights) - `.sgl+.sgl` gets one hairline, no gap, in press/eink without High Contrast; (b) "Everything stays on this phone" (`.seal`) had padding 0, so two lines at 130% sat on the rule above (2 nights) - padding 8px 0 (one-line height still 48). Re-photographed situations 2,3,5,8 of day 20801. css-keys also keyed one old rule. syntax 0 FAIL.
+
 - **12 Dec 2026, 10:23 AM Pacific - offline check contrast on painted picture-less cards FIXED on branch (not built).** `#grid .card.noimg:not(.nr) .rdy` and
   mag-view `.nr-row/.nr-late` noimg: color-mix(#2f8a55 25%, currentColor) + drop-shadow; was 2.3-2.9:1, now 5.0-6.4:1 in every theme (measured with a
   selfcheck PROBE). Daily paper cards unchanged (same green). ready_mark 0, st2 87/0, deep 280/0. TESTING row 'Unreleased ... offline check'.
