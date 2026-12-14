@@ -3463,3 +3463,6 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Newsprint theme: toasts, switches, tab bar and picture corners are square.
 - [ ] Restore from a backup file, then Settings > "Undo last restore" within a day: the earlier library comes back.
 - [ ] Mouse or keyboard (tablet/Chromebook): wheel, Page Up/Down, Space, Home, End turn pages in the reader and the magazine.
+
+## Unreleased (after 1.499) - pull-to-refresh tree
+- [ ] Phone, list at the top: pull down to refresh. The tree and its falling leaf sit fully inside the bar, under the status bar, with nothing cut off at the top. Also check on the Fold.
