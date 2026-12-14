@@ -1,0 +1,989 @@
+{
+ "sha": "af24db0ff013e237b9d314dc4ffae51d8bb189d9",
+ "branch": "claude/dreamy-pascal-k1dygt",
+ "app": "2026.12.13c",
+ "android": "16",
+ "sdk": "36",
+ "model": "sdk_gphone64_x86_64",
+ "steps": [
+  {
+   "name": "first-run",
+   "ok": true,
+   "shots": [
+    "01-first-run.jpg"
+   ],
+   "info": {
+    "w": 412,
+    "h": 842,
+    "dpr": 2.625,
+    "sideways": false,
+    "cards": 0,
+    "theme": "halcyon",
+    "reader": false,
+    "native": true
+   },
+   "ms": 25523,
+   "errors": [],
+   "stalls": [
+    287
+   ]
+  },
+  {
+   "name": "feed",
+   "ok": true,
+   "shots": [
+    "02-feed.jpg"
+   ],
+   "info": {
+    "w": 412,
+    "h": 842,
+    "dpr": 2.625,
+    "sideways": false,
+    "cards": 32,
+    "theme": "halcyon",
+    "reader": false,
+    "firstCardMs": 16835
+   },
+   "ms": 28915,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ],
+   "stalls": [
+    457,
+    306,
+    275,
+    240,
+    318,
+    600,
+    219,
+    211,
+    747,
+    233,
+    334,
+    459,
+    259,
+    330
+   ]
+  },
+  {
+   "name": "curl",
+   "ok": true,
+   "shots": [
+    "03-curl-before.jpg",
+    "04-curl-fwd-30.jpg",
+    "05-curl-fwd-55.jpg",
+    "06-curl-fwd-80.jpg",
+    "07-curl-fwd-landed.jpg",
+    "08-curl-back-30.jpg",
+    "09-curl-back-55.jpg",
+    "10-curl-back-80.jpg",
+    "11-curl-back-landed.jpg",
+    "12-curl-cover-before.jpg",
+    "13-curl-cover-30.jpg",
+    "14-curl-cover-55.jpg",
+    "15-curl-cover-80.jpg",
+    "16-curl-cover-landed.jpg",
+    "17-curl-cover-later.jpg",
+    "18-curl-cover2-30.jpg",
+    "19-curl-cover2-55.jpg",
+    "20-curl-cover2-80.jpg",
+    "21-curl-cover2-landed.jpg",
+    "22-curl-cover2-later.jpg",
+    "23-curl-cover3-30.jpg",
+    "24-curl-cover3-55.jpg",
+    "25-curl-cover3-80.jpg",
+    "26-curl-cover3-landed.jpg",
+    "27-curl-cover3-later.jpg",
+    "28-curl-cover4-30.jpg",
+    "29-curl-cover4-55.jpg",
+    "30-curl-cover4-80.jpg",
+    "31-curl-cover4-landed.jpg",
+    "32-curl-cover4-later.jpg",
+    "33-curl-cover5-30.jpg",
+    "34-curl-cover5-55.jpg",
+    "35-curl-cover5-80.jpg",
+    "36-curl-cover5-landed.jpg",
+    "37-curl-cover5-later.jpg",
+    "38-curl-coverapp1-landed.jpg",
+    "39-curl-coverapp2-landed.jpg",
+    "40-curl-coverapp3-landed.jpg",
+    "41-curl-coverapp4-landed.jpg",
+    "42-curl-coverapp5-landed.jpg",
+    "43-curl-after-finger.jpg"
+   ],
+   "info": {
+    "screen": {
+     "w": 412,
+     "h": 842,
+     "dpr": 2.625,
+     "two": false,
+     "pages": 23
+    },
+    "forward": {
+     "from": 4,
+     "begin": {
+      "how": "copy",
+      "ms": 124
+     },
+     "run": {
+      "frames": 10,
+      "worst": 96
+     },
+     "at": 5,
+     "scroll": [
+      2060,
+      412,
+      5
+     ]
+    },
+    "back": {
+     "from": 5,
+     "begin": {
+      "how": "copy",
+      "ms": 23
+     },
+     "target": {
+      "ms": 138,
+      "tries": 1
+     },
+     "run": {
+      "frames": 7,
+      "worst": 174
+     },
+     "at": 4,
+     "scroll": [
+      1648,
+      412,
+      4
+     ]
+    },
+    "cover": {
+     "from": 0,
+     "begin": {
+      "how": "copy",
+      "ms": 269
+     },
+     "run": {
+      "frames": 9,
+      "worst": 104
+     },
+     "at": 1,
+     "scroll": [
+      412,
+      412,
+      1
+     ],
+     "scrollLater": 412
+    },
+    "coverAgain": [
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 25
+      },
+      "run": {
+       "frames": 8,
+       "worst": 113
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 27
+      },
+      "run": {
+       "frames": 11,
+       "worst": 72
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 25
+      },
+      "run": {
+       "frames": 11,
+       "worst": 74
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 45
+      },
+      "run": {
+       "frames": 10,
+       "worst": 92
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     }
+    ],
+    "coverApp": [
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 20,
+       "wait": 0,
+       "frames": 10,
+       "worst": 127
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 32,
+       "wait": 0,
+       "frames": 10,
+       "worst": 131
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 26,
+       "wait": 0,
+       "frames": 9,
+       "worst": 136
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 23,
+       "wait": 0,
+       "frames": 9,
+       "worst": 129
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 25,
+       "wait": 0,
+       "frames": 10,
+       "worst": 120
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     }
+    ],
+    "appTurn": {
+     "pg": 2,
+     "last": {
+      "how": "copy",
+      "begin": 24,
+      "wait": 0,
+      "frames": 11,
+      "worst": 100
+     },
+     "why": null,
+     "left": 0
+    },
+    "appBack": {
+     "pg": 1,
+     "last": {
+      "how": "copy",
+      "begin": 24,
+      "target": 56,
+      "tries": 1,
+      "wait": 0,
+      "frames": 9,
+      "worst": 102
+     },
+     "why": null
+    },
+    "finger": {
+     "pg": 2,
+     "last": {
+      "how": "copy",
+      "begin": 30,
+      "wait": 367,
+      "frames": 9,
+      "worst": 123
+     },
+     "why": null
+    }
+   },
+   "ms": 150916,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Refused to load the script 'https://s.yimg.com/du/benji/benji-2.3.551.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/du/ay/wnsrvbjmeprtfrnfx.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://securepubads.g.doubleclick.net/tag/js/gpt.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/aaq/prebid/prebid-current.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/aaq/f10d509c/d3lm64ch1c76ug.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/ss/analytics-3.90.0.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/entry/start.D0TVLwci.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/96.CwH4200B.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/keyboard_arrow_up.CNj2_uvT.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/assignment_turned_in.B6UncP4G.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is us",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/entry/app.CQANTPPz.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/nightlife.DEYU8hwz.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fal",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/people_alt.6uYn-Jvi.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fa",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/99.DEYMDsMM.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/nimbusAppState.4_Ql3JqX.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/articleRoutes.CgeU7a_D.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/197.Bt0iX6sI.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/partnerHubRoutes.DVTpEXF7.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/nodes/0.BFmz0ifI.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/move_down.C5GVcqZc.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fal",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/nodes/2.DaHgCK70.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/PageProgressBar.DdhZisaE.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/PrivacyBanner.C2QVELj-.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/virtual_pwa-register.ZmWqO_Vc.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is us",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/LiveEarningsAudioPlayer.BiMdn_LG.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/placementI13n.DVq96-WK.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/Banner.0U6o8IK3.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallba",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/LayoutHeader.CPiavOwd.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/Header.DsaaVaMl.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallba",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/Logo.B9bBlaTN.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/airport_shuttle.C2oBtNHs.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/money_off.BBIhdXCN.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fal",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/NotificationPanel.BxLgc3tW.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/ThemedImage.iTdZ0qut.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a f",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/shopping_cart.CULhgnga.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/checklistContent.CHhTWk_5.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/SubscriptionTierTag.PFwnmr_L.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is use",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/FeatureEngagementSlot.fN0Md-Sv.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is u",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadMortgageCalcWidgetData.BkKgRbsj.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src'",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/FeatureCue.I4NSSLg5.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fa",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadTickerAnalysisForSymbol.CoKX5F4n.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/updateLazy.C41qJxPl.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fa",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/TopAnalystLazy.DzZNRSLm.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/fab.Bsi9utSK.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/9.ClEaFYMd.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/nodes/31.e16ppAHX.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/nodes/32.BQN6qDP3.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/32.gMaLze4c.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/PremiumTierPaywall.DarheD4m.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/showProviderDisclosure.BKQ9Wfth.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/catalogResolver.D0esAg-g.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/checkoutController.sokIVrVj.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/PrivacyLinks.B1o9Uy2x.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/security.BjnnDAal.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fall",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/nodes/154.HfsPra22.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadPolarisPfReadMoreStream.Cjn5LfBg.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/HyperlinkInteractiveWrapper.BSUQqfJ6.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/utils.DRYYryof.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallbac",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadAIInsights.DL1mu2fZ.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/room_service.DFCclChZ.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/ymp-comments.es-US.D1ykOYCg.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/support_agent.D4vnHhl8.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/articleUtil.Dbzd1ypD.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a f",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/support.CvhigRAB.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallb",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/UserBlockSkeleton.BCEa8R5K.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/payments.DcF49d8c.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fall",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/TextCell.D1ScIrE5.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fall",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/StoryStream.BaY5U6HB.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a f",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/StoryStreamSkeleton.8mjl2Xb_.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is use",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/handyman.Danfdawl.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fall",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/CurrentQuoteContext.f9AjU704.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is use",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/DynamicDisplayAd.D6lWRnv-.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/DisplayAd.DV_Umwva.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fal",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadModularBlocks.D920Wid6.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/isResolvedEmpty.Bi_UC4yw.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadTickerNews.CDvcJPEN.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/SectionHeader.CFg2MziR.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/VideoPlayer.BfGt_3RO.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a f",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/DynamicAdClientLayoutDebug.Cn94b-M9.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src'",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/AlphaspaceCTA.h_m-fudV.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/QuoteChartV2.D590ZKc5.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/alphaSpaceChartEmbed.pFQO7TgA.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is us",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/CmeSignInLink.DzeuYP7H.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/QuoteTitle.DWjJ2AMb.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fa",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/Fireplace.x4bzsoCU.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fal",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/DataTablev2.uk69sirk.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a f",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadSECFilings.BUZhJGnv.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/SparklineCell.DyjwDoip.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/SectionWithSidebar.CsxU1foo.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadPageArticleData.CftVqRuE.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is use",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/CdsMetadata.DPnba8ue.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a f",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadCCombinedData.ChSAxkE_.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/initializeDock.BLnVUTlA.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadMarketTime.CNRlwThe.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/RelatedContent.DnOa6fel.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/Dock.i4DMBoDf.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/MenuItem.ANUM7eXn.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fall",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/feedback.Bedp1W8g.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fall",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/DisclosureInfoIcon.CRzrTj7Q.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/ScoutLoadingSpinner.ChiUoyuG.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is use",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/sources.BUod13oW.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallb",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/MarkdownRenderer.CXtEVZVQ.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/scoutFeedback.CqG__T_N.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadVisualization.OJgixd1A.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/researchUtil.QA2M3Ww6.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadQuoteSummary.BBc-o4rs.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadTranscriptAIInsights.CNaXi8ak.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' i",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/Wrapper.xX4VSVuQ.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallb",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/CopyToClipboard.CuNVGLlD.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/UserFeedback.Tl4ICxHG.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/AnimatedSparkle.T1e2aIJz.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/SourcesAccordion.DugP1pCD.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/MarketTime.C3iX7EJj.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fa",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/SymbolBlock.7YOnhLZ4.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a f",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadNewsStream.BM6Fwsd7.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/download.CJ2d-RNB.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fall",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/print.BzU1luv6.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallbac",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/loadLookup.CtjeCACB.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fa",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/StockStoryLogo.BJl11wgz.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/FeatureBarNeo.BCVprduz.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/Layout.DkY8zeFO.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallba",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/FooterV2.HJ-G5Kk7.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fall",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/Toast.Dsdz2QVG.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallbac",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/FeatureEngagementSpotlightAlphaspaceOverlayTemplate.CPv7x6f4.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explic",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/Tag.BWt533Yv.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/NewsStream.CHfH_Etz.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fa",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/Pagination.59rVNSnH.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fa",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/PaywallLowerThird.v-XIwDr1.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/bestOfPageArticleLoad.BC-8y_Oc.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is u",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/getFollowPreferences.Cu0EfHtE.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is us",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/GetUserPosts.gql.DxYf5A0c.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used a",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/CreditCardCompareEntry.Dl9CMxPT.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/CreditCardSelectionDialog.bG8JjlNt.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' ",
+    "console: Refused to load the script 'https://s.yimg.com/uc/finance/nimbus/_app/immutable/chunks/BrandedBannerLayout.KFB063NN.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is use",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ],
+   "stalls": [
+    598,
+    674,
+    614,
+    534,
+    338,
+    263,
+    276,
+    212,
+    313,
+    282,
+    203,
+    210,
+    229,
+    396,
+    261,
+    213,
+    221
+   ]
+  },
+  {
+   "name": "theme-speed",
+   "ok": true,
+   "shots": [
+    "44-theme-speed-cypress1.jpg",
+    "45-theme-speed-dynamic1.jpg",
+    "46-theme-speed-nofade1.jpg"
+   ],
+   "info": {
+    "cypress1": {
+     "theme": "halcyon+dynx face:undefined measured:100",
+     "scroll": {
+      "frames": 989,
+      "over34": 36,
+      "over50": 28,
+      "worst": 650
+     },
+     "split": {
+      "moving": 13,
+      "still": 15
+     },
+     "during": {
+      "run": 0,
+      "fo": 0,
+      "apply": 0,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W298M M299 W637M M637 W4320M M4320 W4621M M4621 W8569M M8570 W8917M M8917 W12804M M12804 W13241M M13241 W17109M M17110 W17761M M17761"
+     },
+     "tintChanges": 0,
+     "openMs": 1212,
+     "open": {
+      "frames": 106,
+      "over34": 23,
+      "over50": 21,
+      "worst": 333
+     },
+     "turns": {
+      "frames": 594,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "dynamic1": {
+     "theme": "dynamic+dynx face:undefined measured:101",
+     "scroll": {
+      "frames": 869,
+      "over34": 102,
+      "over50": 71,
+      "worst": 567
+     },
+     "split": {
+      "moving": 19,
+      "still": 52
+     },
+     "during": {
+      "run": 4,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W280M M280 W614M M614 A1513/sc-900 W4301M M4301 W4543M M4543 W4872M M4872 W8565M M8566 W9137M M9137 A10038/sc-900 W12889M M12889 W13398M M13398 W17166M M17166 W17577M M17577"
+     },
+     "tintChanges": 1797216630761,
+     "openMs": 1056,
+     "open": {
+      "frames": 134,
+      "over34": 17,
+      "over50": 12,
+      "worst": 333
+     },
+     "turns": {
+      "frames": 593,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "nofade1": {
+     "theme": "dynamic+dynx face:undefined measured:101",
+     "scroll": {
+      "frames": 1073,
+      "over34": 42,
+      "over50": 32,
+      "worst": 350
+     },
+     "split": {
+      "moving": 24,
+      "still": 8
+     },
+     "during": {
+      "run": 0,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W421M M421 A1322/sc-901 W4395M M4395 W4876M M4876 W8727M M8727 W8884M M8884 W9051M M9052 W12999M M12999 W13182M M13182 W13525M M13525 A14426/sc-901 W17260M M17260 W17446M M17447 W17801M M17801"
+     },
+     "tintChanges": 1797216680005,
+     "openMs": 810,
+     "open": {
+      "frames": 127,
+      "over34": 17,
+      "over50": 11,
+      "worst": 233
+     },
+     "turns": {
+      "frames": 593,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "cypress2": {
+     "theme": "halcyon+dynx face:undefined measured:101",
+     "scroll": {
+      "frames": 1000,
+      "over34": 39,
+      "over50": 29,
+      "worst": 650
+     },
+     "split": {
+      "moving": 21,
+      "still": 8
+     },
+     "during": {
+      "run": 0,
+      "fo": 0,
+      "apply": 0,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "M280 W543M M544 W4247M M4247 W4564M M4564 W8561M M8561 W9242M M9242 W9467M M9468 W9778M M9778 W12946M M12946 W13099M M13100 W13513M M13513 W17178M M17179 W18165M M18166"
+     },
+     "tintChanges": 1797216680005,
+     "openMs": 1095,
+     "open": {
+      "frames": 136,
+      "over34": 16,
+      "over50": 14,
+      "worst": 200
+     },
+     "turns": {
+      "frames": 593,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "dynamic2": {
+     "theme": "dynamic+dynx face:undefined measured:101",
+     "scroll": {
+      "frames": 864,
+      "over34": 101,
+      "over50": 58,
+      "worst": 417
+     },
+     "split": {
+      "moving": 17,
+      "still": 41
+     },
+     "during": {
+      "run": 4,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W241M M241 W598M M598 A1498/sc-900 W4270M M4270 W4731M M4732 W8466M M8467 W8690M M8690 W8981M M8981 W12717M M12717 W13167M M13167 A14067/sc-900 W17048M M17048 W17434M M17434 W17691M M17695 W17886M M17886"
+     },
+     "tintChanges": 1797216767756,
+     "openMs": 1116,
+     "open": {
+      "frames": 141,
+      "over34": 12,
+      "over50": 9,
+      "worst": 300
+     },
+     "turns": {
+      "frames": 593,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "nofade2": {
+     "theme": "dynamic+dynx face:undefined measured:101",
+     "scroll": {
+      "frames": 1043,
+      "over34": 36,
+      "over50": 25,
+      "worst": 650
+     },
+     "split": {
+      "moving": 20,
+      "still": 5
+     },
+     "during": {
+      "run": 0,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W325M M325 W512M M512 A1412/sc-900 W4356M M4356 W4904M M4904 W8573M M8573 W8794M M8794 W9100M M9100 W12879M M12879 W13115M M13116 W13273M M13273 A14173/sc-900 W17140M M17140 W17795M M17795"
+     },
+     "tintChanges": 1797216811006,
+     "openMs": 889,
+     "open": {
+      "frames": 136,
+      "over34": 16,
+      "over50": 9,
+      "worst": 200
+     },
+     "turns": {
+      "frames": 593,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "cypress3": {
+     "theme": "halcyon+dynx face:undefined measured:101",
+     "scroll": {
+      "frames": 1006,
+      "over34": 45,
+      "over50": 30,
+      "worst": 450
+     },
+     "split": {
+      "moving": 19,
+      "still": 11
+     },
+     "during": {
+      "run": 0,
+      "fo": 0,
+      "apply": 0,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W515M M515 W4269M M4269 W8466M M8466 W8675M M8675 W8966M M8966 W12721M M12722 W12946M M12946 W13458M M13458 W13762M M13762 W16903M M16903 W17096M M17096 W17336M M17336"
+     },
+     "tintChanges": 1797216811006,
+     "openMs": 1023,
+     "open": {
+      "frames": 135,
+      "over34": 17,
+      "over50": 14,
+      "worst": 167
+     },
+     "turns": {
+      "frames": 592,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "dynamic3": {
+     "theme": "dynamic+dynx face:undefined measured:101",
+     "scroll": {
+      "frames": 854,
+      "over34": 99,
+      "over50": 63,
+      "worst": 567
+     },
+     "split": {
+      "moving": 20,
+      "still": 43
+     },
+     "during": {
+      "run": 4,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W312M M312 W605M M605 A1509/sc-904 W4351M M4351 W4579M M4579 W4942M M4942 W8566M M8566 W9132M M9132 A10033/sc-900 W12866M M12866 W13024M M13024 W13176M M13176 W17135M M17135 W17324M M17324 W17647M M17647"
+     },
+     "tintChanges": 1797216892822,
+     "openMs": 903,
+     "open": {
+      "frames": 133,
+      "over34": 18,
+      "over50": 11,
+      "worst": 250
+     },
+     "turns": {
+      "frames": 592,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "nofade3": {
+     "theme": "dynamic+dynx face:undefined measured:101",
+     "scroll": {
+      "frames": 1080,
+      "over34": 35,
+      "over50": 25,
+      "worst": 350
+     },
+     "split": {
+      "moving": 19,
+      "still": 6
+     },
+     "during": {
+      "run": 0,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W305M M305 A1291/sc-900 W4318M M4318 W4555M M4555 W4903M M4903 W8663M M8663 W9091M M9092 A9991/sc-900 W12953M M12953 W13212M M13212 W13488M M13488 W17153M M17153 W17310M M17310 W17502M M17502"
+     },
+     "tintChanges": 1797216935647,
+     "openMs": 1112,
+     "open": {
+      "frames": 145,
+      "over34": 17,
+      "over50": 11,
+      "worst": 183
+     },
+     "turns": {
+      "frames": 593,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "verdict": {
+     "movingHitches": {
+      "cypress": 53,
+      "dynamic": 56,
+      "nofade": 63
+     },
+     "stillHitches": {
+      "cypress": 34,
+      "dynamic": 136,
+      "nofade": 19
+     },
+     "scrollHitches": {
+      "cypress": 87,
+      "dynamic": 192,
+      "nofade": 82
+     },
+     "scrollFrames": {
+      "cypress": 2995,
+      "dynamic": 2587,
+      "nofade": 3196
+     },
+     "openHitches": {
+      "cypress": 49,
+      "dynamic": 32,
+      "nofade": 31
+     },
+     "turnHitches": {
+      "cypress": 0,
+      "dynamic": 0,
+      "nofade": 0
+     },
+     "openMs": {
+      "cypress": 1665,
+      "dynamic": 1537.5,
+      "nofade": 1405.5
+     }
+    }
+   },
+   "ms": 393145,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ],
+   "stalls": [
+    283,
+    243,
+    312,
+    279,
+    246,
+    262,
+    227,
+    243,
+    251,
+    288
+   ]
+  }
+ ],
+ "webview": "Chrome/133.0.6943.137",
+ "crashes": []
+}

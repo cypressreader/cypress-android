@@ -1,0 +1,681 @@
+{
+ "sha": "af24db0ff013e237b9d314dc4ffae51d8bb189d9",
+ "branch": "claude/dreamy-pascal-k1dygt",
+ "app": "2026.12.13c",
+ "android": "16",
+ "sdk": "36",
+ "model": "sdk_gphone64_x86_64",
+ "steps": [
+  {
+   "name": "first-run",
+   "ok": true,
+   "shots": [
+    "01-first-run.jpg"
+   ],
+   "info": {
+    "w": 1280,
+    "h": 744,
+    "dpr": 2,
+    "sideways": false,
+    "cards": 0,
+    "theme": "halcyon",
+    "reader": false,
+    "native": true
+   },
+   "ms": 32185,
+   "errors": [],
+   "stalls": []
+  },
+  {
+   "name": "feed",
+   "ok": true,
+   "shots": [
+    "02-feed.jpg"
+   ],
+   "info": {
+    "w": 1280,
+    "h": 744,
+    "dpr": 2,
+    "sideways": false,
+    "cards": 32,
+    "theme": "dynamic",
+    "reader": false,
+    "firstCardMs": 24791
+   },
+   "ms": 36900,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Refused to load the script 'https://mps.nbcuni.com/fetch/ext/load-nbcnews-bento.js?nowrite=jq' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n"
+   ],
+   "stalls": [
+    2567,
+    504,
+    301,
+    219,
+    284,
+    324,
+    2451,
+    228,
+    342,
+    210,
+    263,
+    253,
+    389,
+    342,
+    2150,
+    210,
+    1088,
+    233
+   ]
+  },
+  {
+   "name": "curl",
+   "ok": true,
+   "shots": [
+    "03-curl-before.jpg",
+    "04-curl-fwd-30.jpg",
+    "05-curl-fwd-55.jpg",
+    "06-curl-fwd-80.jpg",
+    "07-curl-fwd-landed.jpg",
+    "08-curl-back-30.jpg",
+    "09-curl-back-55.jpg",
+    "10-curl-back-80.jpg",
+    "11-curl-back-landed.jpg",
+    "12-curl-cover-before.jpg",
+    "13-curl-cover-30.jpg",
+    "14-curl-cover-55.jpg",
+    "15-curl-cover-80.jpg",
+    "16-curl-cover-landed.jpg",
+    "17-curl-cover-later.jpg",
+    "18-curl-cover2-30.jpg",
+    "19-curl-cover2-55.jpg",
+    "20-curl-cover2-80.jpg",
+    "21-curl-cover2-landed.jpg",
+    "22-curl-cover2-later.jpg",
+    "23-curl-cover3-30.jpg",
+    "24-curl-cover3-55.jpg",
+    "25-curl-cover3-80.jpg",
+    "26-curl-cover3-landed.jpg",
+    "27-curl-cover3-later.jpg",
+    "28-curl-cover4-30.jpg",
+    "29-curl-cover4-55.jpg",
+    "30-curl-cover4-80.jpg",
+    "31-curl-cover4-landed.jpg",
+    "32-curl-cover4-later.jpg",
+    "33-curl-cover5-30.jpg",
+    "34-curl-cover5-55.jpg",
+    "35-curl-cover5-80.jpg",
+    "36-curl-cover5-landed.jpg",
+    "37-curl-cover5-later.jpg",
+    "38-curl-coverapp1-landed.jpg",
+    "39-curl-coverapp2-landed.jpg",
+    "40-curl-coverapp3-landed.jpg",
+    "41-curl-coverapp4-landed.jpg",
+    "42-curl-coverapp5-landed.jpg",
+    "43-curl-after-finger.jpg"
+   ],
+   "info": {
+    "screen": {
+     "w": 1280,
+     "h": 744,
+     "dpr": 2,
+     "two": true,
+     "pages": 30
+    },
+    "forward": {
+     "from": 4,
+     "begin": {
+      "how": "copy",
+      "ms": 97
+     },
+     "target": {
+      "ms": 240,
+      "tries": 1
+     },
+     "run": {
+      "frames": 5,
+      "worst": 327
+     },
+     "at": 6,
+     "scroll": [
+      3840,
+      1280,
+      6
+     ]
+    },
+    "back": {
+     "from": 6,
+     "begin": {
+      "how": "copy",
+      "ms": 165
+     },
+     "target": {
+      "ms": 367,
+      "tries": 1
+     },
+     "run": {
+      "frames": 4,
+      "worst": 264
+     },
+     "at": 4,
+     "scroll": [
+      2560,
+      1280,
+      4
+     ]
+    },
+    "cover": {
+     "from": 0,
+     "begin": {
+      "how": "copy",
+      "ms": 86
+     },
+     "target": {
+      "ms": 599,
+      "tries": 2
+     },
+     "run": {
+      "frames": 3,
+      "worst": 297
+     },
+     "at": 2,
+     "scroll": [
+      1280,
+      1280,
+      2
+     ],
+     "scrollLater": 1280
+    },
+    "coverAgain": [
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 56
+      },
+      "target": {
+       "ms": 58,
+       "tries": 1
+      },
+      "run": {
+       "frames": 4,
+       "worst": 204
+      },
+      "at": 2,
+      "scroll": [
+       1280,
+       1280,
+       2
+      ],
+      "scrollLater": 1280
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 35
+      },
+      "target": {
+       "ms": 328,
+       "tries": 2
+      },
+      "run": {
+       "frames": 5,
+       "worst": 238
+      },
+      "at": 2,
+      "scroll": [
+       1280,
+       1280,
+       2
+      ],
+      "scrollLater": 1280
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 29
+      },
+      "target": {
+       "ms": 155,
+       "tries": 1
+      },
+      "run": {
+       "frames": 5,
+       "worst": 315
+      },
+      "at": 2,
+      "scroll": [
+       1280,
+       1280,
+       2
+      ],
+      "scrollLater": 1280
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 31
+      },
+      "target": {
+       "ms": 128,
+       "tries": 1
+      },
+      "run": {
+       "frames": 5,
+       "worst": 222
+      },
+      "at": 2,
+      "scroll": [
+       1280,
+       1280,
+       2
+      ],
+      "scrollLater": 1280
+     }
+    ],
+    "coverApp": [
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 34,
+       "target": 39,
+       "tries": 1,
+       "wait": 0,
+       "frames": 5,
+       "worst": 308
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     },
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 32,
+       "target": 75,
+       "tries": 1,
+       "wait": 0,
+       "frames": 5,
+       "worst": 196
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     },
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 35,
+       "target": 168,
+       "tries": 1,
+       "wait": 0,
+       "frames": 4,
+       "worst": 322
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     },
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 35,
+       "target": 77,
+       "tries": 1,
+       "wait": 0,
+       "frames": 4,
+       "worst": 197
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     },
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 34,
+       "target": 118,
+       "tries": 1,
+       "wait": 0,
+       "frames": 4,
+       "worst": 233
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     }
+    ],
+    "appTurn": {
+     "pg": 4,
+     "last": {
+      "how": "copy",
+      "begin": 38,
+      "target": 123,
+      "tries": 1,
+      "wait": 0,
+      "frames": 4,
+      "worst": 222
+     },
+     "why": null,
+     "left": 0
+    },
+    "appBack": {
+     "pg": 2,
+     "last": {
+      "how": "copy",
+      "begin": 44,
+      "target": 120,
+      "tries": 1,
+      "wait": 0,
+      "frames": 4,
+      "worst": 224
+     },
+     "why": null
+    },
+    "finger": {
+     "pg": 4,
+     "last": {
+      "how": "copy",
+      "begin": 37,
+      "target": 131,
+      "tries": 1,
+      "wait": 642,
+      "frames": 2,
+      "worst": 199
+     },
+     "why": null
+    }
+   },
+   "ms": 180022,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Refused to load the script 'https://mps.nbcuni.com/fetch/ext/load-nbcnews-bento.js?nowrite=jq' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Refused to load the script 'https://emp.bbci.co.uk/emp/bump-4/bump-4.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://static.files.bbci.co.uk/iplayer-web/react/19.0.0/react.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://emp.bbci.co.uk/emp/bump-4/bump-4.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://static.files.bbci.co.uk/iplayer-web/react/19.0.0/react.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "root.elementsFromPoint is not a function",
+    "root.elementsFromPoint is not a function"
+   ],
+   "stalls": [
+    602,
+    1774,
+    483,
+    204,
+    410,
+    290,
+    385,
+    250,
+    823,
+    794,
+    385,
+    200,
+    261,
+    282,
+    325,
+    220,
+    208,
+    356,
+    322,
+    218,
+    579,
+    225,
+    220,
+    205,
+    259,
+    204,
+    281,
+    459,
+    276,
+    331,
+    563,
+    243,
+    360
+   ]
+  },
+  {
+   "name": "world",
+   "ok": false,
+   "shots": [
+    "44-world-cover.jpg",
+    "45-world-ready.jpg",
+    "46-world-contents.jpg",
+    "47-world-section.jpg",
+    "48-world-story.jpg",
+    "49-world-turn1.jpg",
+    "50-world-turn2.jpg",
+    "51-world-rapid.jpg",
+    "52-world-back.jpg",
+    "53-world-FAILED.jpg"
+   ],
+   "error": "two quick swipes moved -2 page(s), not two",
+   "ms": 48708,
+   "errors": [
+    "root.elementsFromPoint is not a function",
+    "root.elementsFromPoint is not a function",
+    "root.elementsFromPoint is not a function",
+    "root.elementsFromPoint is not a function",
+    "root.elementsFromPoint is not a function",
+    "root.elementsFromPoint is not a function",
+    "root.elementsFromPoint is not a function",
+    "root.elementsFromPoint is not a function",
+    "root.elementsFromPoint is not a function",
+    "root.elementsFromPoint is not a function"
+   ],
+   "stalls": [
+    393,
+    234,
+    225,
+    388,
+    203
+   ]
+  },
+  {
+   "name": "we-widths",
+   "ok": true,
+   "shots": [
+    "54-we-widths-w1280.jpg",
+    "55-we-widths-w1365.jpg",
+    "56-we-widths-w1919.jpg",
+    "57-we-widths-w1921.jpg"
+   ],
+   "info": {
+    "1280-Tech": {
+     "before": 12,
+     "after": 12,
+     "off": 0,
+     "pw": 640,
+     "left": "Tech",
+     "right": "Tech, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1280-World": {
+     "before": 6,
+     "after": 6,
+     "off": 0,
+     "pw": 640,
+     "left": "World",
+     "right": "World, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1280-Sport": "no section page",
+    "1365-Tech": {
+     "before": 12,
+     "after": 12,
+     "off": 0,
+     "pw": 682.5,
+     "left": "Tech",
+     "right": "Tech, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1365-World": {
+     "before": 6,
+     "after": 6,
+     "off": 0,
+     "pw": 682.5,
+     "left": "World",
+     "right": "World, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1365-Sport": "no section page",
+    "1919-Tech": {
+     "before": 12,
+     "after": 12,
+     "off": 0,
+     "pw": 959.5,
+     "left": "Tech",
+     "right": "Tech, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1919-World": {
+     "before": 6,
+     "after": 6,
+     "off": 0,
+     "pw": 959.5,
+     "left": "World",
+     "right": "World, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1919-Sport": "no section page",
+    "1921-Tech": {
+     "before": 12,
+     "after": 12,
+     "off": 0,
+     "pw": 960.5,
+     "left": "Tech",
+     "right": "Tech, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1921-World": {
+     "before": 6,
+     "after": 6,
+     "off": 0,
+     "pw": 960.5,
+     "left": "World",
+     "right": "World, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1921-Sport": "no section page"
+   },
+   "ms": 107975,
+   "errors": [],
+   "stalls": [
+    991,
+    2234,
+    1938,
+    455,
+    680,
+    770,
+    218,
+    1243,
+    225,
+    285,
+    510,
+    501,
+    544,
+    242,
+    326,
+    737,
+    549,
+    468,
+    1053,
+    212,
+    601,
+    605,
+    465,
+    348,
+    877,
+    590,
+    585,
+    296,
+    845,
+    1175,
+    254,
+    268
+   ]
+  }
+ ],
+ "webview": "Chrome/133.0.6943.137",
+ "crashes": []
+}
