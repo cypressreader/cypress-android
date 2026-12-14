@@ -3470,3 +3470,4 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] This week ("Seven long reads") and All Stories > Quick reads / Deep reads: the title is centered under its small label.
 - [ ] Older Pixel: during a refresh, slide the All Stories chip row (For you / Top stories / Quick reads...): it no longer jumps back and forth.
 - [ ] Phone: the bottom bar sits on the bottom edge, full width, buttons above the gesture strip; no story shows below it while scrolling. Mini player and toasts sit just above it.
+- [ ] World Edition phone cover: the date line reads 'International Edition · Mon, Dec 14, 2026' with no 'No. 20'; 'Swipe to open' sits at the right.
