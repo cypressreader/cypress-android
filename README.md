@@ -2,38 +2,34 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**The week so far:** 7 nights checked, 406 screens photographed. **0 broken, 24 that look wrong, 80 small details**. Looking at the photographs has cost about $1.66 this week.
+**The week so far:** 7 nights checked, 406 screens photographed. **0 broken, 21 that look wrong, 81 small details**. Looking at the photographs has cost about $1.67 this week.
 
 ## Sunday, December 13 - app 1.498
 
-- **Looks wrong** - The Daily, a screen or two down. In the left column, the "Most since you last looked" heading sits tight under the Today/This week tabs, nearly touching the tab underline, so it looks cramped.  
-  Seen on the unfolded Fold, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-13/02-daily-lower.jpg)
-- **Looks wrong** - A story, first page. The "All Stories" title in the left column wraps onto two lines and is squeezed beside the icons, so the header looks cramped.  
-  Seen on the unfolded Fold, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-13/02-story.jpg)
-- **Looks wrong** - All Stories. The 'Coffee' headline under the cover picture is set in a much smaller, lighter style than the picture above it. The 'Mark read' label and its dropdown button also sit unevenly against the 'Last hour' heading. The 'Last hour' header block looks misaligned.  
-  Seen on a phone, text at 130%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-13/06-all.jpg)
-- **Small detail** - All Stories. The cover story's headline "Coffee" has a large empty gap below it before the "2 earlier updates" box, and the headline sits close to the meta line above. This spacing looks slightly uneven, but everything is readable.  
-  Seen on a small phone, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-13/01-all.jpg)
-- **Small detail** - The Daily, a screen or two down. In the Ledger card, the summary text is a lighter grey than the other text, so it is faint against the background, even though High Contrast promises nothing faded.  
-  Seen on the unfolded Fold, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-13/02-daily-lower.jpg)
-- **Small detail** - All Stories. At the bottom of the left column, the "6 STORIES" label sits crowded right on top of the "Last hour" heading, and "Mark read" is not lined up with the heading.  
-  Seen on the unfolded Fold, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-13/02-all.jpg)
-- **Small detail** - A story, first page. The drop cap "O" in the article is set apart from the rest of the word "fficials", so the first word reads as "O fficials".  
-  Seen on the unfolded Fold, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-13/02-story.jpg)
-- **Small detail** - A story, first page. The drop-cap "O" at the start of the article is much larger than the text beside it, and the first line ("fficials said the plan would move ahead despite") runs right up to the screen's right edge, with less margin than the lines below it.  
-  Seen on a phone, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-13/03-story.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top of the list, the headline of the story scrolling under the header is chopped, and its leftover top edge shows through just below the Today/This week tabs. This is a normal scroll cut, but the clipped letters look a bit messy.  
-  Seen on a small phone, normal text, night, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-13/04-daily-lower.jpg)
-- **Small detail** - The Daily, a screen or two down. On the left page, the first story's meta line ('26 min ago · 2-min read') sits right under the Today/This week tabs, and a faint gradient or blur band cuts across it. The row looks smudged where it slides under the header.  
-  Seen on the unfolded Fold, normal text, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-13/05-daily-lower.jpg)
-- **Small detail** - A story, first page. On the left page, the 'IN BRIEF' list is cut off at the bottom, with the last entry's headline ('Rain') chopped. This is just the page continuing past the edge, so it barely matters.  
-  Seen on the unfolded Fold, normal text, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-13/05-story.jpg)
-- **Small detail** - A story opened with no connection. The first paragraph has a large drop-cap 'O' with the rest of the word 'fficials' beside it. The cap sits oddly and the first lines of text are indented. This is a minor typographic detail, and the second paragraph shows no such cap.  
-  Seen on a phone, text at 130%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-13/06-story.jpg)
-- **Small detail** - The Daily, at the top. The small chevron next to "14 stories 28 min" is tiny and sits far from the text, so it is a very small tap target and looks detached.  
-  Seen on a small phone, text at 115%, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-13/07-daily.jpg)
-- **Small detail** - A story, first page. The picture runs slightly wider than the text column. Its right edge sits closer to the screen edge than the headline margin, so it does not line up with the text.  
-  Seen on a small phone, text at 115%, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-13/07-story.jpg)
+- **Small detail** - The Daily, a screen or two down. At the top of the left list, the first story's small site label is cut off under the tab bar, so it shows only a faint smear above "Schools to close early on Friday".  
+  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-13/01-daily-lower.jpg)
+- **Small detail** - A story, first page. The drop cap "O" in the first paragraph is oversized and sits low. Its top does not line up with the first line, and it leaves an awkward gap before "fficials", so the word reads as split.  
+  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-13/01-story.jpg)
+- **Small detail** - Settings. The gap between the "Sites & backup" row and the "Motion & battery" row is noticeably larger than the gaps between the other rows, so the list spacing looks uneven.  
+  Seen on a phone, normal text, day, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-13/02-settings.jpg)
+- **Small detail** - Settings. In the header block, the row "Everything stays on this phone" sits tight under the divider line and the first line of text almost touches that line, so it feels cramped compared with the spacing around it.  
+  Seen on a small phone, text at 130%, night, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-13/03-settings.jpg)
+- **Small detail** - All Stories. At the bottom of the left list, the "Last hour" heading is clipped, and the "Mark read" label and its dropdown button are cut off at the edge. This is likely just scroll position.  
+  Seen on the unfolded Fold, text at 115%, night, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-13/04-all.jpg)
+- **Small detail** - A story, first page. In the story, the large drop-cap "O" is bigger than the first line and sits slightly apart from the rest of the word "Officials", so the first word reads as "O fficials".  
+  Seen on the unfolded Fold, text at 115%, night, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-13/04-story.jpg)
+- **Small detail** - A story, first page. The drop cap 'O' at the start of the first paragraph is much larger than the line and sits low, so the first line reads 'fficials' with a gap. The big letter is not lined up with the text beside it.  
+  Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-13/05-story.jpg)
+- **Small detail** - Search, looking for "council". The search field's underline is not centered. The field is pushed off to the left of the search icon, and the text 'council' is not aligned with the left margin of the page.  
+  Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-13/05-search.jpg)
+- **Small detail** - All Stories. The 'Quick reads' chip is cut off at the right edge, but this is a sliding row, so it is not a fault. The top-of-screen thin green progress line is also fine.  
+  Seen on a small phone, normal text, day, Cypress theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-13/06-all.jpg)
+- **Small detail** - A story opened with no connection. The story is opened with no connection, yet nothing on this screen tells the reader they are offline, unlike the other offline screens, which show an 'Offline' pill.  
+  Seen on a small phone, normal text, day, Cypress theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-13/06-story.jpg)
+- **Small detail** - The Daily, at the top. On the left Daily cover, the 'CyPress' title is clipped on its right side by the moon graphic, and the headline lines are packed so tightly that the descenders of one line touch the tops of the next.  
+  Seen on the unfolded Fold, text at 130%, night, Newsprint theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-13/07-daily.jpg)
+- **Small detail** - A story, first page. In the left column, the 'Mark read' label and its round button sit far to the right of the 'Last hour' and 'This morning' section titles, so they look misaligned. The 'This morning' header also drops onto a second row, which leaves the layout loose.  
+  Seen on the unfolded Fold, text at 130%, night, Newsprint theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-13/07-story.jpg)
 
 ## Saturday, December 12 - app 1.494
 
