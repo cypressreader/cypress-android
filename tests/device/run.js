@@ -435,7 +435,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       left: lab(pg), right: two ? lab(nx) : null, folio: fo(pg), folioRight: two ? fo(nx) : null,
       ready: rdy ? rdy.textContent : '', green: !!(rdy && rdy.classList.contains('we-all')),
       photos: document.querySelectorAll('.we-fg.we-ok').length, figures: document.querySelectorAll('.we-fg').length,
-      story: sp ? { paras: sp.querySelectorAll('.we-bd > *').length, text: (sp.querySelector('.we-bd') || {}).textContent ? sp.querySelector('.we-bd').textContent.replace(/\s+/g, ' ').trim().slice(0, 90) : '',
+      story: sp ? { /* the whole story, not its first page: an opener that is all headline and picture has its body on the facing page (run of 13 Dec failed on exactly that, with the story plainly readable in the shot) */ paras: document.querySelectorAll('.we-sp .we-bd > *').length, text: (sp.querySelector('.we-bd') || {}).textContent ? [...document.querySelectorAll('.we-sp .we-bd')].map(x => x.textContent).join(' ').replace(/\s+/g, ' ').trim().slice(0, 90) : '',
         by: (sp.querySelector('.we-by') || {}).textContent || '', deck: !!sp.querySelector('.we-ss'), quote: !!sp.querySelector('.we-pq2'), drop: !!sp.querySelector('.we-dc') } : null };
   });
   /* a story opens by a real tap on its headline; the wait is for the body, not for the page */
