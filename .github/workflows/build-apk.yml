@@ -93,10 +93,10 @@ jobs:
     outputs:
       rows: ${{ steps.list.outputs.rows }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
       - id: list
@@ -113,10 +113,10 @@ jobs:
           - row: guards
           - row: speed
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
       - name: Install Playwright and Chromium
@@ -156,7 +156,7 @@ jobs:
         run: node tests/layout/grid.js --row "${{ matrix.row }}" --jobs 1
       - name: Keep the screenshots of a failed row
         if: ${{ failure() && matrix.row != 'guards' && matrix.row != 'speed' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: grid-${{ matrix.row }}
           path: layout-out
@@ -170,7 +170,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Get the files
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
@@ -211,7 +211,7 @@ jobs:
           fi
 
       - name: Set up Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
           cache: npm
@@ -282,14 +282,14 @@ jobs:
       - name: Write the split context files (css, html, js and a symbol map)
         run: node scripts/export-context.js context
       - name: Keep the context files with the build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: cypress-context
           path: context/
           retention-days: 30
 
       - name: Set up Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: "21"
@@ -424,7 +424,7 @@ jobs:
 
       - name: Keep the Play Store bundle
         if: env.AAB_OK == '1'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: cypress-play-bundle-${{ env.APP_LABEL }}
           path: cypress.aab
@@ -432,7 +432,7 @@ jobs:
 
       - name: Keep the signed app with the build
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: cypress-apk-${{ env.BUILD_NUMBER }}
           path: cypress.apk

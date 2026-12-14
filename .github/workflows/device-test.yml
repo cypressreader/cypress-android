@@ -45,24 +45,24 @@ jobs:
     timeout-minutes: 80
     steps:
       - name: Get the files
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
 
       - name: Set up Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
 
       - name: Set up Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: "21"
 
       # 11 Dec 2026: Maven Central answered 'too many requests' (429) three tries running, twice in one evening; keep Gradle's downloads between runs
       - name: Keep Gradle's downloads between runs
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             ~/.gradle/caches
@@ -105,7 +105,7 @@ jobs:
       # WELITE=1 here draws the edition with no cover art and no photographs (run 62/63's crash hunt).
       # It is OFF: run 63 showed the emulator survives the cover, and the run must see the pictures.
       - name: Run the app on the emulator
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
           api-level: 36
           target: google_apis
@@ -126,7 +126,7 @@ jobs:
         # always(): a failed step on the phone image used to skip this one, and the spread was never looked at (run 77, 6 Dec 2026)
         if: ${{ always() && (github.event_name != 'workflow_dispatch' || inputs.tablet) }}
         continue-on-error: true
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
           api-level: 36
           target: google_apis
