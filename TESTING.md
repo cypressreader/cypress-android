@@ -3466,3 +3466,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 
 ## Unreleased (after 1.499) - pull-to-refresh tree
 - [ ] Phone, list at the top: pull down to refresh. The tree and its falling leaf sit fully inside the bar, under the status bar, with nothing cut off at the top. Also check on the Fold.
+- [ ] Daily: every section top (02, 03...) looks like The Front Page: ornament, number centered between two rules, same title type, centered line under it - in Cypress, Newsprint, Sepia Rosewood, Black & White.
+- [ ] This week ("Seven long reads") and All Stories > Quick reads / Deep reads: the title is centered under its small label.
+- [ ] Older Pixel: during a refresh, slide the All Stories chip row (For you / Top stories / Quick reads...): it no longer jumps back and forth.
+- [ ] Phone: the bottom bar sits on the bottom edge, full width, buttons above the gesture strip; no story shows below it while scrolling. Mini player and toasts sit just above it.
