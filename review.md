@@ -1,6 +1,6 @@
 # A second look at the app change
 
-Read Dec 13, 11:39 PM Pacific, against `origin/main` (2,724 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 13, 11:42 PM Pacific, against `origin/main` (3,378 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** The deferred render re-enters this same check and can be deferred again while the chips keep being touched, and it happens before render.t is set, so the redraw can be starved or loop.  
-  `if(S.sel===_lastSel&&Date.now()-CHS<1200&&Date.now()-UACT>800){clearTimeout(render.cw);render.cw=setTimeout(render,1300);return}`
+- **Likely wrong:** This hides the last two children of the date line, which may remove the date itself rather than only the issue number, so the date line can lose real content.  
+  `.we .we-cv.we-np .we-dl>:nth-last-child(-n+2){display:none}`
