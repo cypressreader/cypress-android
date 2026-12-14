@@ -66,6 +66,7 @@ public class MainActivity extends BridgeActivity {
             Log.w(TAG, "page curl plugin not registered: " + t);
         }
         super.onCreate(savedInstanceState);
+        self = new java.lang.ref.WeakReference<>(this);
 
         // EDGE TO EDGE (expert review x16, Capacitor 8). The page draws under the status bar and the gesture bar, and
         // Capacitor's System Bars feature (capacitor.config.json) hands their sizes to the page as env(safe-area-inset-*),
@@ -116,6 +117,33 @@ public class MainActivity extends BridgeActivity {
      * stops it is told the truth again.
      */
     private boolean stopped = false, keptVisible = false;
+    private static java.lang.ref.WeakReference<MainActivity> self = new java.lang.ref.WeakReference<>(null);
+
+    /**
+     * Audit E05-3: Play from the lock screen, a headset, a car or the widget is a message to the page,
+     * and after a pause the page has been told it is hidden - a few minutes later Android freezes it and
+     * the message sits unanswered. Before any such message the page is told it is visible again and its
+     * timers resumed; if playback does not start, the keepAwake loop below hides it again within 15 s.
+     */
+    static void wake() {
+        final MainActivity a = self.get();
+        if (a == null) return;
+        a.handler.post(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (!a.stopped) return;
+                    WebView web = a.getBridge() != null ? a.getBridge().getWebView() : null;
+                    if (web == null) return;
+                    web.dispatchWindowVisibilityChanged(View.VISIBLE);
+                    web.resumeTimers();
+                    a.keptVisible = true;
+                } catch (Throwable t) {
+                    Log.w(TAG, "wake failed: " + t);
+                }
+            }
+        });
+    }
     private final Runnable keepAwake = new Runnable() {
         @Override
         public void run() {

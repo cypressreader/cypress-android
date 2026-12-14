@@ -100,6 +100,8 @@ public final class CyExtras {
 
     static void emitMediaAction(String action, long posMs) {
         try {
+            // audit E05-3: anything but pause/stop may have to reach a page Android has put to sleep
+            if (!"pause".equals(action) && !"stop".equals(action)) MainActivity.wake();
             JSObject o = new JSObject();
             o.put("action", action);
             if (posMs >= 0) o.put("pos", posMs);

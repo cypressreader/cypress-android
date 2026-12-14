@@ -4162,7 +4162,7 @@ body.narrow .dcov{min-height:max(400px,calc(100svh - 215px - env(safe-area-inset
 @media(max-width:699px){.dmeta details[open]::details-content{order:3;flex:1 1 100%}}
 .dmeta .dmb>.dwhy,.dmeta .dmb>nav,.dmeta .dmb>section,.dmeta .dmb>div:not(.dexp){flex:1 1 100%}
 .cols .body s,#rd .body s{text-decoration:line-through;text-decoration-thickness:1px;opacity:.78}
-.cols .body a,#rd .body a{color:inherit;text-decoration-line:underline;text-decoration-style:solid;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 38%,transparent);text-underline-offset:.2em;text-decoration-skip-ink:auto}
+.cols .body a,#rd .body a{color:inherit;text-decoration-line:underline;text-decoration-style:solid;text-decoration-thickness:1.5px;text-decoration-color:color-mix(in srgb,currentColor 75%,transparent);text-underline-offset:.2em;text-decoration-skip-ink:auto}/* audit E01-1: the underline is the only mark of a link, so it must reach 3:1 against the page (38% at 1px measured 2.3-3.0) */
 .cols .body a:hover,.cols .body a:focus-visible,#rd .body a:hover{text-decoration-color:currentColor}
 /* R-01: raised and lowered characters (10⁶, CO₂, footnote marks) stay small and never stretch the line; a footnote mark gets a 24px+ tap area without moving the text */
 .cols .body sup,.cols .body sub{font-size:.7em;line-height:0}
@@ -6872,7 +6872,8 @@ async function fetchText1(url,ok,lg,sl){
 /* one finishing step for every parser: web links only, no repeats */
 /* the same story listed twice by one site (different addresses, same headline) shows once */
 function tkey(t){return String(t||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
-function noTwins(list){const s=new Set();return list.filter(a=>{const k=tkey(a.title);if(k.length<12)return true;if(s.has(k))return false;s.add(k);return true})}
+/* audit E04-3: the same headline twice is a twin only when the two are within 36 hours of each other (or undated), or one address begins with the other - 'Morning Briefing' every day, or a weekly thread, is a different story each time */
+function noTwins(list){const s=new Map();return list.filter(a=>{const k=tkey(a.title);if(k.length<12)return true;const p=s.get(k);if(p&&p.some(b=>!(a.date>0&&b.date>0&&Math.abs(a.date-b.date)>1296e5)||String(a.link||'').startsWith(b.link||'\0')||String(b.link||'').startsWith(a.link||'\0')))return false;if(p)p.push(a);else s.set(k,[a]);return true})}
 /* B3: the same story with different tracking tags (utm_…, fbclid, a #fragment) is one story; only the known tracking keys are dropped, every other part of the address stays */
 const TRK1=/^(utm_[\w.-]*|fbclid|gclid|dclid|msclkid|mc_cid|mc_eid|ref|ref_src|cmpid|ocid|smid|_hsenc|_hsmi)$/i;
 function cleanLink(u){const m=String(u||'').match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);if(!m)return u;let q=m[2]||'',hs=m[3]||'';
@@ -6881,7 +6882,7 @@ function cleanLink(u){const m=String(u||'').match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
  if(hs&&!/^#[!/]/.test(hs))hs='';return m[1]+q+hs}
 /* type review 2, Dec 2026: many feeds start the summary with the headline again ('Schools to close early on Friday. Schools to close early on Friday. A short...'). Cut that echo; a summary that was only the headline becomes none. */
 function unEcho(t,s){s=String(s||'');const k=x=>String(x||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,''),kt=k(t);if(kt.length<12||!k(s).startsWith(kt))return s;let n=0,i=0;for(;i<s.length&&n<kt.length;i++)if(/[\p{L}\p{N}]/u.test(s[i]))n++;const r=s.slice(i).replace(/^[\s.,:;!?…'"”’)\]\-–—|]+/,'');return r.length<20?'':r}
-function finishList(list){const out=[],seen=new Set();for(const a of list){if(!a||!a.title)continue;if(a.summary)a.summary=unEcho(a.title,a.summary);const l=webUrl(cleanLink(webUrl(a.link)));if(!l||seen.has(l))continue;a.link=l;if(a.img&&/^\s*(javascript|data|vbscript):/i.test(a.img))a.img='';seen.add(l);out.push(a)}return noTwins(out)}
+function finishList(list){const out=[],seen=new Set();for(const a of list){if(!a||!a.title)continue;if(a.summary)a.summary=unEcho(a.title,a.summary);let l=webUrl(cleanLink(webUrl(a.link)));/* audit E04-3: a list whose stories differ only by #anchor (a changelog: page#v2.3, page#v2.4) keeps each one - the anchor is carried as a route, which cleanLink leaves alone */if(l&&seen.has(l)){const h=String(a.link||'').match(/#([^#!\/][^#]*)$/);if(h)l=l+'#/'+h[1]}if(!l||seen.has(l))continue;a.link=l;if(a.img&&/^\s*(javascript|data|vbscript):/i.test(a.img))a.img='';seen.add(l);out.push(a)}return noTwins(out)}
 const TZ={EST:'-0500',EDT:'-0400',CST:'-0600',CDT:'-0500',MST:'-0700',MDT:'-0600',PST:'-0800',PDT:'-0700',CET:'+0100',CEST:'+0200',BST:'+0100',IST:'+0530',EET:'+0200',EEST:'+0300',AEST:'+1000',AEDT:'+1100',JST:'+0900',KST:'+0900',HKT:'+0800',SGT:'+0800',NZST:'+1200',NZDT:'+1300',MSK:'+0300',WET:'+0000',WEST:'+0100',ET:'-0500',PT:'-0800'};
 function pdate(v){
  v=String(v||'').trim();if(!v)return 0;
@@ -7272,7 +7273,9 @@ const CRED_TXT=/^(?:image credits?|photo credits?|credit)\s*:/i;
 const AFF_TXT=/\b(?:may (?:earn|receive) a (?:portion of sales|commission)|commission on purchases made from links|earn an affiliate commission|if you buy something (?:from|through) a .* link|independently selected by our editors)\b/i;
 function consentPurge(d){
  let n=0;if(!d||!d.querySelectorAll)return n;
- d.querySelectorAll('[class*="cookie" i],[class*="consent" i],[class*="privacy-policy" i],[class*="gdpr" i],[class*="affiliate" i],[class*="buy-box" i],[class*="buybox" i],[class*="commerce-" i],[class*="product-callout" i],[data-testid*="commerce" i],[class*="sponsored-" i]').forEach(e=>{if(e.parentNode&&!/^(HTML|BODY)$/.test(e.tagName)){e.remove();n++}});
+ /* audit E04-1: the class test is a substring ('category-cookies' on a baking blog, 'tag-gdpr', 'woocommerce-'), so it could delete the article itself. Never the story: an article or main element, anything holding one, or a block with two real paragraphs. */
+ const story=e=>/^(ARTICLE|MAIN)$/.test(e.tagName)||e.querySelector('article,main,[itemprop=articleBody]')||[...e.querySelectorAll('p')].filter(p=>(p.textContent||'').trim().length>=120).length>=2;
+ d.querySelectorAll('[class*="cookie" i],[class*="consent" i],[class*="privacy-policy" i],[class*="gdpr" i],[class*="affiliate" i],[class*="buy-box" i],[class*="buybox" i],[class*="commerce-" i],[class*="product-callout" i],[data-testid*="commerce" i],[class*="sponsored-" i]').forEach(e=>{if(e.parentNode&&!/^(HTML|BODY)$/.test(e.tagName)&&!story(e)){e.remove();n++}});
  d.querySelectorAll('p,li,div,section,span,aside,small,h2,h3,h4,blockquote,figcaption').forEach(e=>{if(e.parentNode&&!e.querySelector('p,li,div,section,aside')&&(LEGAL_TXT.test(e.textContent||'')||((e.textContent||'').length<350&&AFF_TXT.test(e.textContent||''))||((e.textContent||'').trim().length<140&&CRED_TXT.test((e.textContent||'').trim())))){e.remove();n++}});
  return n;
 }
@@ -7485,6 +7488,8 @@ function parse(xml,f){
   /* one spare document is reused for every story (a new one per story was most of a refresh's work) */const td=window.__td||(window.__td=document.implementation.createHTMLDocument(''));td.body.innerHTML=html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>/gi,' ').replace(/<\/(p|div|li|h[1-6])>|<br\s*\/?>/gi,'$& ');const text=td.body.textContent.replace(/\s+/g,' ').trim();td.body.textContent='';
   const au=[...el.getElementsByTagName('enclosure'),...el.getElementsByTagName('media:content')].find(e=>/audio/.test(e.getAttribute('type')||'')||/\.(mp3|m4a|aac|ogg)(\?|$)/i.test(e.getAttribute('url')||''));
   if(au&&(!link||link.replace(/\/$/,'')===chl||LC[link.replace(/\/$/,'')]>1))link=(link||chl||(f&&f.url)||'')+'#/ep-'+encodeURIComponent((tx(el,'guid')||au.getAttribute('url')||'').trim()).slice(-48);
+  /* audit E04-3: the same for a story with no address of its own (an Atom entry with only an id), or a list where every story shares one address: its id makes it one */
+  else if(!au&&(!link||LC[link.replace(/\/$/,'')]>1)){const g=(tx(el,'guid')||tx(el,'id')||'').trim();if(g)link=(link||chl||(f&&f.url)||'')+'#/it-'+encodeURIComponent(g).slice(-48)}
   const yv=tx(el,'yt:videoId');
   const by=(tx(el,'dc:creator')||(el.getElementsByTagName('author')[0]?tx(el.getElementsByTagName('author')[0],'name'):'')||tx(el,'author')).replace(/^\S+@\S+\s*\((.*)\)$/,'$1').replace(/<[^>]*>/g,' ').replace(/https?:\/\/\S+/g,' ').replace(/\s+/g,' ').trim().slice(0,60);/* an Atom author holds a name and a web address: only the name is the byline */
   const cats=[...el.getElementsByTagName('category')].map(c=>(c.getAttribute('term')||c.textContent||'').trim().toLowerCase().slice(0,40)).filter(Boolean).slice(0,8),ce=!!tx(el,'content:encoded');const sec=(el.getElementsByTagName('category')[0]?(el.getElementsByTagName('category')[0].getAttribute('term')||el.getElementsByTagName('category')[0].textContent):'').trim().slice(0,30);
@@ -7512,8 +7517,10 @@ async function load0(f,fresh,sl){
  let got=null,cut=0;try{got=(await loadFeed(f,fresh,sl)).map(fixA);state[f.id]='ok'}catch(e){state[f.id]='err';(FLG[f.id]=FLG[f.id]||[]).err=String(e&&e.message||e);tip('health');/* David 2026-11-05: leaving the app mid-refresh cut every open connection at once and half the sites showed (offline) and then rested. A cut in the background is not the site's fault: keep its stories, count no failure, and ask again when the app is back */if((FLG[f.id]||{}).nb||document.hidden&&(FLG[f.id]||[]).length&&(FLG[f.id]||[]).every(x=>!/HTTP \d|timed out|bot check|no readable|empty reply|came back empty/.test(x))){cut=1;state[f.id]=(items[f.id]||[]).length?'ok':'wait';S.lastLoad=0}if(!(e&&e.message==='no site')&&navigator.onLine){/* why every route failed (timed out, HTTP 403...) and whether the app was in the background: only reasons, never sites, so the error counts can tell a broken feed from a dozing phone */const why=[...new Set(((FLG[f.id]||[]).join(' ').match(/timed out|HTTP \d+|blocked or offline|empty reply|bot check|no readable/g)||[]))].join(', ');elog('feed '+(f.title||'').slice(0,20),(e&&e.message||e)+(why?' ('+why+')':'')+(document.hidden?' in background':''));if(!document.hidden){const c=CATY.find(c=>c[2]===f.url);if(c)ux('cf',String(c[1]).replace(/[^\w ]/g,'').slice(0,14)+':'+((why.match(/HTTP \d+/)||[])[0]||(why||'x')[0]).replace('HTTP ',''))}}}
  if(!S.feeds.includes(f)){delete items[f.id];delete state[f.id];LP.f++;pfBar();return}
  if(got){got=noTwins(got).filter(a=>!isCouponSpam(a));/* B22: a feed's stories must be from its own site - drop strays from any aggregation path that skipped the onSite filter */
-  try{const sd=siteOf(f);if(sd){const n0=got.length;got=got.filter(a=>{if(a.os||a.audio/* a podcast's list lives on its host (megaphone, simplecast), its episodes link to the show's own site: never off-site */)return true;return onSite(host(a.link),sd)});if(n0>got.length)(FLG[f.id]=FLG[f.id]||[]).push('dropped '+(n0-got.length)+' off-site stories')}}catch(e){}
-  {const o=items[f.id],fut=Date.now()+3e6;if(o)got.forEach(a=>{if(a.date>fut){const p=o.find(x=>x.link===a.link);if(p&&p.date)a.date=p.date}})}
+  try{const sd=siteOf(f);/* audit E04-2: a link-sharing site (Hacker News, Lobsters) links to OTHER sites by design, and this filter left only its self posts. When more than half of a list points off-site that is what the site is, not strays: every story stays. */if(sd&&got.length>3&&got.filter(a=>!a.os&&!a.audio&&!onSite(host(a.link),sd)).length>got.length/2)got.forEach(a=>{a.os=1});if(sd){const n0=got.length;got=got.filter(a=>{if(a.os||a.audio/* a podcast's list lives on its host (megaphone, simplecast), its episodes link to the show's own site: never off-site */)return true;return onSite(host(a.link),sd)});if(n0>got.length)(FLG[f.id]=FLG[f.id]||[]).push('dropped '+(n0-got.length)+' off-site stories')}}catch(e){}
+  {const o=items[f.id],fut=Date.now()+3e6;if(o)got.forEach(a=>{if(a.date>fut){const p=o.find(x=>x.link===a.link);if(p&&p.date)a.date=p.date}})
+   /* audit E03-4: a story whose date is missing or unreadable (a French month name) counted as 1970 and its whole site sank below everything, for good. It gets the time it was first seen instead: the date it was given last time, else now, in list order - half a day back on a site's very first load, so thirty old stories do not arrive as breaking news. */
+   const t0=Date.now()-(o&&o.length?0:432e5);got.forEach((a,i)=>{if(!a.date){const p=o&&o.find(x=>x.link===a.link);a.date=p&&p.date?p.date:t0-i*6e4}})}
   /* David 2026-11-16: The Verge's feed lists only its 10 newest stories (8 after its shopping deals), while its homepage has dozens. Stories that dropped off a short feed in the last 2 days stay, up to 30 per site */
   {const o=items[f.id];if(o&&got.length<30){const have=new Set(got.map(a=>a.link)),t=Date.now()-1728e5;got=noTwins(got.concat(o.filter(a=>a.link&&!have.has(a.link)&&a.date>t))).slice(0,30)}}
   items[f.id]=got;dropGeneric(got);shortNote(f,got)}
@@ -7544,7 +7551,7 @@ let ONT=0,ONL=0,OFF0=navigator.onLine===false?Date.now():0;/* opened with no con
 /* B95: a feed that keeps failing is tried less and less often (15 min after the third failure in a row, then 30, 60 … up to a day) instead of on every refresh; pulling to refresh or the refresh button still tries everything */
 const deadWait=f=>{const h=S.health[f.id]||{},n=h.fn||0;/* a site that said "too many requests, come back in N" (HTTP 429 Retry-After) is left alone that long */if(h.fail&&h.ra>h.fail)return Math.min(864e5,h.ra-h.fail);if(n<3||!h.fail)return 0;return Math.min(864e5,9e5*Math.pow(2,n-3))};
 const rfDead=(f,fresh)=>{if(fresh===true){/* 2026-11-15: a pull or the refresh button still skips a site that asked to be left alone (429) or failed 3+ times in a row in the last 30 minutes; each one held a download slot through every fallback and stretched a refresh to ~35 s. The site on screen is always tried */const h=S.health[f.id]||{};return !inView(f)&&(h.ra>Date.now()||(h.fn||0)>=3&&Date.now()-(h.fail||0)<18e5)}const w=deadWait(f);return w>0&&Date.now()-(S.health[f.id].fail||0)<w};
-const loadAll0=(fresh,again,wake)=>{S.lastLoad=Date.now();const bf=!again&&S.follow&&S.follow.length?new Set(S.feeds.flatMap(f=>(items[f.id]||[]).map(a=>a.link))):null;const vw=inView,hs=habS()||{};/* David 2026-11-03: the site or folder on screen goes first in the six-at-a-time queue, the rest load behind it */const L=S.feeds.filter(f=>{if(!rfSkip(f,fresh)&&!rfDead(f,fresh))return true;/* a site skipped this round (fresh enough, or resting after failures) is not 'still loading': left unset, the feed showed placeholders and 'Setting the type… 74 of 127' forever */if(!state[f.id])state[f.id]='wait'}).sort((x,y)=>vw(y)-vw(x)||(hs[y.id]||0)-(hs[x.id]||0));/* after the site on screen, the sites you read most load first (habS) *//* David 2026-11-04: after the app wakes, ask one site first and start the rest once it answers (a failed answer waits 3 s): the phone's connection is often not back yet, and asking all at once filled the log with 'Could not fetch' *//* review L9: the whole round is counted at once, so the progress logo doesn't flash 'done' between batches */const nw=L.filter(f=>!INFL.has(f.id));nw.forEach(f=>LPC.add(f.id));LP.t+=nw.length;pfBar();const go=fs=>Promise.all(fs.map(f=>load(f,fresh===true).catch(()=>{})));return (wake&&L.length>1?go([L[0]]).then(a=>state[L[0].id]==='err'?new Promise(r=>setTimeout(r,3000)).then(()=>a):a).then(a=>go(L.slice(1)).then(b=>a.concat(b))):go(L)).then(r=>{nw.forEach(f=>{if(LPC.delete(f.id))LP.f++});if(LRT||LRW)loadFlush();pfKick();wireSettle();/* a round where most sites fail with network errors is the connection, not the sites: count no failures and say Offline for a minute */{const nf=L.filter(f=>{const x=FLG[f.id]||[],t=(x.err||'')+' '+x.join(' ');return state[f.id]==='err'&&/timed out|blocked or offline|Failed to fetch|NetworkError/i.test(t)&&!/HTTP \d/.test(t)});if(navigator.onLine&&L.length>=4&&nf.length>L.length*.6){nf.forEach(f=>{const h=S.health[f.id];if(h&&h.fn)h.fn--});saveSoon();document.body.classList.add('netoff');setTimeout(()=>{if(navigator.onLine!==false)document.body.classList.remove('netoff')},6e4)}}if(!again)loadRetry();if(bf)setTimeout(()=>followAlerts(bf),2600);return r})};
+const loadAll0=(fresh,again,wake)=>{S.lastLoad=Date.now();const bf=!again&&S.follow&&S.follow.length?new Set(S.feeds.flatMap(f=>(items[f.id]||[]).map(a=>a.link))):null;const vw=inView,hs=habS()||{};/* David 2026-11-03: the site or folder on screen goes first in the six-at-a-time queue, the rest load behind it */const L=S.feeds.filter(f=>{if(!rfSkip(f,fresh)&&!rfDead(f,fresh))return true;/* a site skipped this round (fresh enough, or resting after failures) is not 'still loading': left unset, the feed showed placeholders and 'Setting the type… 74 of 127' forever */if(!state[f.id])state[f.id]='wait'}).sort((x,y)=>vw(y)-vw(x)||(hs[y.id]||0)-(hs[x.id]||0));/* after the site on screen, the sites you read most load first (habS) *//* David 2026-11-04: after the app wakes, ask one site first and start the rest once it answers (a failed answer waits 3 s): the phone's connection is often not back yet, and asking all at once filled the log with 'Could not fetch' *//* review L9: the whole round is counted at once, so the progress logo doesn't flash 'done' between batches */const nw=L.filter(f=>!INFL.has(f.id));nw.forEach(f=>LPC.add(f.id));LP.t+=nw.length;pfBar();const go=fs=>Promise.all(fs.map(f=>load(f,fresh===true).catch(()=>{})));return (wake&&L.length>1?go([L[0]]).then(a=>state[L[0].id]==='err'?new Promise(r=>setTimeout(r,3000)).then(()=>a):a).then(a=>go(L.slice(1)).then(b=>a.concat(b))):go(L)).then(r=>{nw.forEach(f=>{if(LPC.delete(f.id))LP.f++});edReseed();if(LRT||LRW)loadFlush();pfKick();wireSettle();/* a round where most sites fail with network errors is the connection, not the sites: count no failures and say Offline for a minute */{const nf=L.filter(f=>{const x=FLG[f.id]||[],t=(x.err||'')+' '+x.join(' ');return state[f.id]==='err'&&/timed out|blocked or offline|Failed to fetch|NetworkError/i.test(t)&&!/HTTP \d/.test(t)});if(navigator.onLine&&L.length>=4&&nf.length>L.length*.6){nf.forEach(f=>{const h=S.health[f.id];if(h&&h.fn)h.fn--});saveSoon();document.body.classList.add('netoff');setTimeout(()=>{if(navigator.onLine!==false)document.body.classList.remove('netoff')},6e4)}}if(!again)loadRetry();if(bf)setTimeout(()=>followAlerts(bf),2600);return r})};
 /* how many refreshes are running: the 'new stories' pill waits until they have all finished */
 let LAN=0;const loadAll=(fresh,again,wake)=>{/* R3 A4: the stories held before this round, so a round that ends while you are scrolled down (no redraw) can still say how many are new */if(!LAN)loadAll.b=new Set(Object.values(items).flat().map(a=>a.link));LAN++;const t0=performance.now(),vis=!document.hidden;const done=()=>{LAN=Math.max(0,LAN-1);if(vis&&!document.hidden&&!again)ux('tr',0,(performance.now()-t0)/1000);if(!LAN&&WIRE.held){WIRE.held=false;try{renderSoon()}catch(e){}}else if(!LAN&&loadAll.b){/* R3 A4: scrolled down, the list was not redrawn: tell the top bar without touching the cards */const b=loadAll.b,m=$('main'),g=$('#grid'),hd=g&&[...g.querySelectorAll(':scope>header,:scope>.fm-s,:scope>.wmeta')].pop();loadAll.b=null;if(m&&hd&&m.scrollTop>500&&/^(all|s:|f:)/.test(S.sel||'')&&!(WIRE.pillT&&Date.now()-WIRE.pillT<30*6e4)){const on=new Set([...g.querySelectorAll('[data-href]')].map(c=>c.dataset.href)),nw=S.feeds.filter(f=>S.sel==='all'||S.sel==='s:'+f.id||S.sel==='f:'+f.folder).flatMap(f=>items[f.id]||[]).filter(a=>!b.has(a.link)&&!on.has(a.link)&&!S.read[a.link]);if(nw.length){const L=new Set(nw.map(a=>a.link));WIRE.pend=WIRE.pend.filter(a=>!L.has(a.link)).concat(nw);try{nnSync()}catch(e){}}}}};return loadAll0(fresh,again,wake).then(r=>{done();return r},e=>{done();throw e})};
 /* when a dozen feeds fail in the same refresh it is nearly always the phone's connection dropping for a moment (a Wi-Fi switch, waking up), not the sites: try those feeds once more after a short wait */
@@ -7629,12 +7636,14 @@ function group(list){let h=list.length;for(const a of list){const t=(a.link||'')
  /* the same stories in the same places, not only the same sum: a chance match would put the wrong stories together */if(G&&(group.L.length!==list.length||group.L.some((a,i)=>a!==list[i])))G=null;
  if(!G||group.k!==h||group.d!==d){group.L=list.slice();const ix=new Map(list.map((a,i)=>[a,i]));G=group0(list).map(o=>o.all.map(a=>ix.get(a)));group.G=G.some(g=>g.some(i=>i===undefined))?null:G;group.k=h;group.d=d;if(!group.G)return group0(list).map(GRP1)}
  return G.map(g=>GRP1({all:g.map(i=>list[i])}))}
-const GRP1=o=>{const lead=o.all.find(x=>x.img)||o.all[0];return{...lead,more:o.all.filter(x=>x!==lead).map(m=>({t:m.title,l:m.link,f:m.feedId}))}};
+const GRP1=o=>{/* audit E03-7: the card is one of the group's newest stories (within six hours of the newest), a picture preferred among those - not simply the first with a picture, which could be yesterday's */const nd=Math.max(0,...o.all.map(x=>x.date||0)),nw=o.all.filter(x=>(x.date||0)>=nd-216e5);const lead=nw.find(x=>x.img)||nw[0]||o.all[0];return{...lead,more:o.all.filter(x=>x!==lead).map(m=>({t:m.title,l:m.link,f:m.feedId}))}};
 function group0(list){
  const DM=deskSame(),dgi=new Map();
- const tk=a=>{let t=TKC.get(a);if(!t||t.ti!==a.title){t=new Set((a.title||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)));t.ti=a.title;TKC.set(a,t)}return t};/* each story's words are worked out once */
+ const tk=a=>{let t=TKC.get(a);if(!t||t.ti!==a.title){t=new Set((a.title||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)));t.ti=a.title;TKC.set(a,t)}return t};/* audit E03-3: letters of every alphabet count as words (a-z only threw away accented and non-Latin headlines whole) *//* each story's words are worked out once */
  /* same grouping as comparing every story with every earlier group, but only groups that share a word with the story are looked at (the Daily groups every story you have, so the full comparison got slow) */
- const out=[],seen=new Set(),idx=new Map();
+ const out=[],seen=new Set(),idx=new Map(),same=new Map();
+ /* audit E03-3 / E03-7: an identical headline of three words or more is one story even when it is too short for the three-shared-words rule ('Fed cuts rates'); and no story joins a group whose newest story is more than 36 hours from it (yesterday's 'Morning briefing' is not today's) */
+ const far=(a,o)=>a.date>0&&o.d>0&&Math.abs(a.date-o.d)>1296e5;
  list.forEach(a=>{
   /* the same address arriving through two feeds is one story, not a second source */
   if(seen.has(a.link))return;seen.add(a.link);
@@ -7642,10 +7651,11 @@ function group0(list){
   /* a group sharing 3 or more words must share at least one of the story's rarest words (all but its 2 most common), so only those word lists are read */
   if(t.size>=3){const ws=[...t].map(w=>[w,(idx.get(w)||[]).length]).sort((x,y)=>x[1]-y[1]).slice(0,t.size-2),cand=new Set();
    for(const[w]of ws){const l=idx.get(w);if(l)for(const gi of l)cand.add(gi)}
-   for(const gi of cand){if(best>=0&&gi>best)continue;const o=out[gi];if(o.fs.has(a.feedId))continue;let inter=0;for(const w of t)if(o.t.has(w))inter++;if(inter>=3&&inter/(t.size+o.t.size-inter)>=.45)best=gi}}
+   for(const gi of cand){if(best>=0&&gi>best)continue;const o=out[gi];if(o.fs.has(a.feedId)||far(a,o))continue;let inter=0;for(const w of t)if(o.t.has(w))inter++;if(inter>=3&&inter/(t.size+o.t.size-inter)>=.45)best=gi}}
+  const sk=tkey(a.title),sk3=sk.split(' ').length>=3;if(best<0&&sk3){const gi=same.get(sk);if(gi!=null&&!out[gi].fs.has(a.feedId)&&!far(a,out[gi]))best=gi}
   const dg=DM&&DM.size?(DM.get(a.link)||DM.get(a.title)):0;if(dg){const gi=dgi.get(dg);if(gi!=null&&!out[gi].fs.has(a.feedId))best=gi}
-  if(best>=0){const g=out[best];g.all.push(a);g.fs.add(a.feedId)}
-  else{const gi=out.length;out.push({t,all:[a],fs:new Set([a.feedId])});for(const w of t){let l=idx.get(w);if(!l)idx.set(w,l=[]);l.push(gi)}}
+  if(best>=0){const g=out[best];g.all.push(a);g.fs.add(a.feedId);if((a.date||0)>g.d)g.d=a.date}
+  else{const gi=out.length;out.push({t,all:[a],fs:new Set([a.feedId]),d:a.date||0});if(sk3&&!same.has(sk))same.set(sk,gi);for(const w of t){let l=idx.get(w);if(!l)idx.set(w,l=[]);l.push(gi)}}
   if(dg&&!dgi.has(dg))dgi.set(dg,best>=0?best:out.length-1);
  });
  return out;
@@ -7922,23 +7932,27 @@ function shrinkOff(b,w,h){
  if(!SHW){SHW=new Worker(URL.createObjectURL(new Blob(["onmessage=async e=>{const{i,b,w,h}=e.data;try{const bm=await createImageBitmap(b,{resizeWidth:w,resizeHeight:h,resizeQuality:'high'}),c=new OffscreenCanvas(bm.width,bm.height);c.getContext('2d').drawImage(bm,0,0);bm.close();postMessage({i,o:await c.convertToBlob({type:'image/jpeg',quality:.85})})}catch(x){postMessage({i})}}"],{type:'text/javascript'})));SHW.onmessage=e=>{const f=SHP.get(e.data.i);SHP.delete(e.data.i);if(f)f(e.data.o)}}
  return new Promise(f=>{const i=++SHN;SHP.set(i,f);SHW.postMessage({i,b,w,h})});
 }
+/* audit E07-1: a big card photo was fetched three times - by its picture tag, again to read its colors (imgPixels) and again to shrink it (shrinkImg). The page cannot read the pixels of the picture tag's own copy (the browser forbids it for another site's picture), so the tag's download stays, but the two readers now share ONE download (imgBlob: one request in flight per address, kept a few seconds for the second asker). And neither runs while the phone or the reader is saving data (imgLean, the same test as read-ahead): the photo then keeps its plain center crop. */
+const IFET=new Map();
+function imgBlob(u){let p=IFET.get(u);if(p)return p;p=fetch(u,NATIVE?{headers:NHDR,signal:AbortSignal.timeout(15000)}:{referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw 0;return r.blob()});IFET.set(u,p);if(IFET.size>12)IFET.delete(IFET.keys().next().value);p.then(()=>setTimeout(()=>{if(IFET.get(u)===p)IFET.delete(u)},8000),()=>{if(IFET.get(u)===p)IFET.delete(u)});return p}
+function imgLean(){try{const c=navigator.connection;return !!(DEV.powerSave||DEV.dataSaver||(c&&c.saveData)||(isOn('dsave')&&(onCell()||DEV.metered)))}catch(e){return false}}
 async function shrinkImg(im){
  const u=im.src;im._sm=1;im.style.visibility='hidden';
  try{
   let s=BIGM.get(u);
-  if(!s){const r=await fetch(u,NATIVE?{headers:NHDR,signal:AbortSignal.timeout(15000)}:{referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(15000)});if(!r.ok)throw 0;
-   const w=Math.min(1600,im.naturalWidth),o=await shrinkOff(await r.blob(),w,Math.max(1,Math.round(im.naturalHeight*w/im.naturalWidth)));if(!o)throw 0;
+  if(!s){const bl=await imgBlob(u);
+   const w=Math.min(1600,im.naturalWidth),o=await shrinkOff(bl,w,Math.max(1,Math.round(im.naturalHeight*w/im.naturalWidth)));if(!o)throw 0;
    s=URL.createObjectURL(o);BIGM.set(u,s);if(BIGM.size>80){const k=BIGM.keys().next().value;URL.revokeObjectURL(BIGM.get(k));BIGM.delete(k)}}
   if(im.src===u){im.dataset.big=u;im.decoding='sync';im.src=s}
  }catch(e){}
  im.style.visibility='';
 }
 /* 1.196: shrinking photos to the card's size (1.195) made them look less detailed on the Fold, so only photos over 1600 pixels are shrunk again */
-document.addEventListener('load',e=>{const im=e.target;if(!im||im.tagName!=='IMG'||!im.closest('#grid'))return;if(!im._sm&&/^https?:/.test(im.src)&&im.naturalWidth>1600&&typeof OffscreenCanvas==='function'&&window.createImageBitmap){shrinkImg(im);return}/* decoded now, before it scrolls in, so the first pass doesn't wait on it */if(im.decode)im.decode().catch(()=>{})},true);
+document.addEventListener('load',e=>{const im=e.target;if(!im||im.tagName!=='IMG'||!im.closest('#grid'))return;if(!im._sm&&/^https?:/.test(im.src)&&im.naturalWidth>1600&&typeof OffscreenCanvas==='function'&&window.createImageBitmap&&!imgLean()){shrinkImg(im);return}/* decoded now, before it scrolls in, so the first pass doesn't wait on it */if(im.decode)im.decode().catch(()=>{})},true);
 function imgPixels(url){return new Promise(async res=>{
  let done=false;const fin=v=>{if(!done){done=true;res(v)}};setTimeout(()=>fin(null),9000);
  /* decode the photo off the main thread, straight to a tiny bitmap, so scrolling never stalls on a full-size decode */
- if(typeof createImageBitmap==='function'){try{const r=await fetch(url,NATIVE?{headers:NHDR,signal:AbortSignal.timeout(15000)}:{referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(15000)});if(r.ok){const bl=await r.blob();IBLOB.set(url,bl);if(IBLOB.size>6)IBLOB.delete(IBLOB.keys().next().value);let bm;try{bm=await createImageBitmap(bl,{resizeWidth:40,resizeHeight:40,resizeQuality:'low'})}catch(e){bm=await createImageBitmap(bl)}fin(bm);return}}catch(e){}}
+ if(typeof createImageBitmap==='function'){try{const bl=await imgBlob(url);if(bl){IBLOB.set(url,bl);if(IBLOB.size>6)IBLOB.delete(IBLOB.keys().next().value);let bm;try{bm=await createImageBitmap(bl,{resizeWidth:40,resizeHeight:40,resizeQuality:'low'})}catch(e){bm=await createImageBitmap(bl)}fin(bm);return}}catch(e){}}
  const im=new Image();im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';im.onload=()=>fin(im);im.onerror=()=>fin(null);im.src=url});}
 function toTint(r,g,b){const mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255;let h=0,l=(mx+mn)/2,d=mx-mn,sat=d?d/(1-Math.abs(2*l-1)):0;
  if(d){if(mx===r/255)h=((g-b)/255/d)%6;else if(mx===g/255)h=(b-r)/255/d+2;else h=(r-g)/255/d+4;h*=60;if(h<0)h+=360}
@@ -7999,6 +8013,7 @@ function iiStore(){clearTimeout(iiSave);iiSave=setTimeout(()=>{try{localStorage.
 async function imgInfo(url){
  if(!url||!/^https?:/.test(url))return null;
  if(IIS[url]&&IIS[url].v>=5)return IIS[url];
+ if(imgLean()&&!IINFO.has(url))return null;
  if(!IINFO.has(url))IINFO.set(url,new Promise(res=>{
   if(IIQ.length>80){const d=IIQ.shift();d.cancel&&d.cancel()}
   const job=async()=>{try{const im=await imgPixels(url);if(!im){res(null);return}await iiIdle();const o=await faceAdjust(url,analyzePx(im));if(!o.face)o.py=Math.min(o.py,o.pt?30:35);/* no face found: the busiest spot is often a suit or a flag below the head, so the crop never aims below the upper third */IIS[url]=o;const k=Object.keys(IIS);if(k.length>600)delete IIS[k[0]];/* a list holds 300-600 cards: at 250 scrolling back redid the work */iiStore();res(o)}catch(e){res(null)}};
@@ -8441,12 +8456,17 @@ function wireThreads(list){
 }
 function wireTrending(list,multi){const BG={};
  const lim=Date.now()-24*36e5,c={};
- for(const a of list){
-  if(!a||!(a.date>=lim))continue;const f=a.feedId,seen=new Set(),L=String(a.title||'').replace(/[^A-Za-z]/g,'');
+ /* audit E03-3 / E03-6: names in any alphabet count ('José', 'Müller'); and a headline set in Title Case ('Best Deals This Weekend') capitalizes every word, so it cannot say which words are names - its words count only when a sentence-case headline has already shown them to be one. Common headline words are never names (TSTOP). */
+ const TSTOP=wireTrending.s||(wireTrending.s=new Set('best review reviews deals deal guide here heres first week weekend today tonight live watch update updates what when where which this that these those your with from more most new news top how why'.split(' ')));
+ const isTC=t=>{const ws=t.split(/\s+/).filter(w=>/^\p{L}/u.test(w));return ws.length>=4&&ws.filter(w=>/^\p{Lu}/u.test(w)).length>=ws.length*.7};
+ const fresh=list.filter(a=>a&&a.date>=lim),plain=fresh.filter(a=>!isTC(String(a.title||'')));
+ const run=(arr,only)=>{for(const a of arr){
+  const f=a.feedId,seen=new Set(),L=String(a.title||'').replace(/[^\p{L}]/gu,'');
   /* a shouted ALL-CAPS headline capitalizes every word, so its words say nothing about names */
-  if(L.length&&L.replace(/[^A-Z]/g,'').length>=L.length*.8)continue;
-  let pk='',pe=-9;for(const m of String(a.title||'').matchAll(/\b[A-Z][a-zA-Z'’-]{3,}\b/g)){const w=m[0].replace(/['’]s$/,''),k=w.toLowerCase(),adj=m.index===pe+1;pe=m.index+m[0].length;if(STOP.has(k)){pk='';continue}if(adj&&pk&&pk!==k)BG[pk+' '+k]=(BG[pk+' '+k]||0)+1;pk=k;if(seen.has(k))continue;seen.add(k);const e=c[k]||(c[k]={w,n:0,f:new Set()});e.n++;e.f.add(f)}
- }
+  if(L.length&&L.replace(/[^\p{Lu}]/gu,'').length>=L.length*.8)continue;
+  let pk='',pe=-9;for(const m of String(a.title||'').matchAll(/(?<![\p{L}\p{N}])\p{Lu}[\p{L}'’-]{3,}(?![\p{L}\p{N}])/gu)){const w=m[0].replace(/['’]s$/,''),k=w.toLowerCase(),adj=m.index===pe+1;pe=m.index+m[0].length;if(STOP.has(k)||TSTOP.has(k)||(only&&!c[k])){pk='';continue}if(adj&&pk&&pk!==k)BG[pk+' '+k]=(BG[pk+' '+k]||0)+1;pk=k;if(seen.has(k))continue;seen.add(k);const e=c[k]||(c[k]={w,n:0,f:new Set()});e.n++;e.f.add(f)}
+ }};
+ run(plain,false);run(fresh.filter(a=>isTC(String(a.title||''))),plain.length>0);
  /* 'Jensen' and 'Huang' in the same headlines are one person: when two names sit side by side in most of the headlines that carry either, they share a chip */
  for(const p in BG){const [x,y]=p.split(' '),X=c[x],Y=c[y];if(X&&Y&&BG[p]>=2&&BG[p]>=Math.min(X.n,Y.n)*.6){X.w=X.w+' '+Y.w;X.n=Math.max(X.n,Y.n);Y.f.forEach(f=>X.f.add(f));delete c[y]}}
  const all=Object.values(c),need=multi===false?1:2,pick=(n)=>all.filter(e=>e.n>=n&&e.f.size>=need).sort((x,y)=>y.n-x.n||y.f.size-x.f.size).slice(0,6);
@@ -9920,12 +9940,17 @@ const edKind=d=>{const h=(d||new Date()).getHours();return h>=5&&h<17?'m':'e'};
 const edKey=d=>{d=d||new Date();const x=new Date(d);if(d.getHours()<5)x.setDate(x.getDate()-1);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()+edKind(d)};
 const ED_N=40,HOLD={l:null,k:'',t0:0};
 /* the edition is fixed when it starts: the 40 best unread stories at that moment. Reading them doesn't bring new ones in; stories that arrive later only fill empty places */
+/* audit E03-2: a new edition is chosen on the first draw after 5 AM / 5 PM, and that draw comes before the launch refresh has landed - so a 7 AM Morning Edition was made of last night's stories and the overnight news could only take places that opened up. An edition chosen from stories more than two hours stale (rs) is chosen again, once, when that first refresh finishes; stories the reader has already opened keep their place. */
+function edReseed(){try{const e=S.edn;if(e&&e.rs){e.rs=0;e.l=(e.l||[]).filter(l=>S.read[l]);e.t=Date.now()}S.lastDone=Date.now()}catch(e){}}
 function dayEdition(pool){
  const k=edKey(),by=new Map(pool.map(a=>[a.link,a]));
- let ed;if(S.edn&&S.edn.k===k)ed=S.edn;else{if(S.edn&&S.edn.l&&S.edn.l.length&&S.edn.k)S.edprev=S.edn;ed=S.edn={k,l:[],t:Date.now(),cov:{},h:S.edprev?1:0}}
+ let ed;if(S.edn&&S.edn.k===k)ed=S.edn;else{if(S.edn&&S.edn.l&&S.edn.l.length&&S.edn.k)S.edprev=S.edn;ed=S.edn={k,l:[],t:Date.now(),cov:{},h:S.edprev?1:0,rs:Date.now()-(S.lastDone||0)>72e5?1:0}}
  if(ed.l.length<ED_N){
   const have=new Set(ed.l.concat(ed.x||[])),un=pool.filter(a=>!S.read[a.link]&&!have.has(a.link));
-  if(un.length){const add=dayOrder(un).slice(0,ED_N-ed.l.length).map(a=>a.link);ed.l=ed.l.concat(add);ed.cov=ed.cov||{};add.forEach(l=>{const a=by.get(l);if(a)ed.cov[l]=(a.more||[]).length});save()}
+  /* audit E03-1: the Daily skips the per-site cap, and 'never three in a row' still let one busy site take about 27 of the 40 places. Each site gets at most 5 places while other sites still have stories to offer; only what is left over is filled by the busy site, so a reader with three sites still gets a full edition. */
+  if(un.length){const cnt={},need=ED_N-ed.l.length,pick=[],over=[];ed.l.forEach(l=>{const a=by.get(l);if(a)cnt[a.feedId]=(cnt[a.feedId]||0)+1});
+   for(const a of dayOrder(un)){if((cnt[a.feedId]||0)<5){cnt[a.feedId]=(cnt[a.feedId]||0)+1;pick.push(a)}else over.push(a);if(pick.length>=need)break}
+   const add=pick.concat(over.slice(0,Math.max(0,need-pick.length))).map(a=>a.link);ed.l=ed.l.concat(add);ed.cov=ed.cov||{};add.forEach(l=>{const a=by.get(l);if(a)ed.cov[l]=(a.more||[]).length});save()}
  }
  const now=dayOrder(ed.l.map(l=>by.get(l)).filter(Boolean));HOLD.l=null;
  /* David 2026-12-04 (b3, 'hold'): like a paper landing on the doorstep, a new issue appears only once all of it is on the phone. Until then the issue before it stays up - for three minutes at most, and not at all when nothing can be downloaded (offline, Data Saver, Get stories off). Once shown it is never taken back (ed.h cleared). */
@@ -9949,7 +9974,7 @@ const ledeOf=a=>{const t=String((a&&a.summary)||'').replace(/<[^>]*>/g,' ').repl
 function royalHtml(a,ix){
  const f=fof(a),dl=wireDateline(a),lede=ledeOf(a),by=a.author?`<span class="droy-by">By ${esc(String(a.author).slice(0,60))}</span>`:'';
  return `<article class="droy" style="--b:${brand(f)}">${a.img?`<a class="cvlead droy-art" href="${esc(a.link)}" data-i="${ix}" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async"${imgWH(a.img)} referrerpolicy="no-referrer" alt="" src="${esc(a.img)}" onerror="this.parentNode.remove()"></a>`:''}`
-  +`<div class="droy-b"><p class="droy-k">The cover story</p><p class="droy-dl">${dl?esc(dl)+' —':esc(f.title)+' ·'} <time>${esc(ago(a.date))} ago</time></p>`
+  +`<div class="droy-b"><p class="droy-k">The cover story</p><p class="droy-dl">${dl?esc(dl)+' —':esc(f.title)+' ·'} ${ago(a.date)?`<time>${esc(ago(a.date))} ago</time>`:''}</p>`
   +`<h3><a class="cvlead" href="${esc(a.link)}" data-i="${ix}">${esc(a.title)}</a></h3>${by}${lede?`<p class="droy-lede">${esc(lede)}</p>`:''}<a class="cvlead droy-go" href="${esc(a.link)}" data-i="${ix}" aria-label="Read ${esc(a.title)}">Read the full story</a>${(()=>{const w=whyMatters(a);return w?`<p class="droy-fn"><sup aria-hidden="true">*</sup> ${esc(w)}.</p>`:''})()}</div></article>`;
 }
 function pullQuoteHtml(a){
@@ -10632,7 +10657,9 @@ const prepKey=()=>{const bk=$('.book');return bk?[tok,R.pg,R.step,R.np,R.cpv,bk.
 function edgeHide(bk,on){const e=bk&&bk.querySelector(':scope>.rdedge');if(e)e.style.opacity=on?'0':''}
 /* self-check 11-12 Dec: 'O fficials' - the gap after the big letter was the font's own side space plus a fixed margin, so it changed with every font (4 to 8 px of air, and a round O bows away further still). Set the margin from the letter's real ink edge: a round letter sits a hair from the text, a straight one a little further. Canvas measuring, no page layout. */
 let DCX;function dcTuck(){const c=[...document.querySelectorAll('#rd .cols .body p.dropcap .dcap')].find(x=>!x.closest('.tl,.tl-leaf'));if(!c)return;c.style.marginRight='';const cs=getComputedStyle(c);if(cs.float!=='left')return;DCX=DCX||document.createElement('canvas').getContext('2d');DCX.font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;const m=DCX.measureText(c.textContent);if(!m.width||!m.actualBoundingBoxRight)return;const bf=parseFloat(getComputedStyle(c.parentElement).fontSize)||16,air=(/[OCGQD]$/.test(c.textContent)?.12:.3)*bf;c.style.marginRight=(air-(m.width-m.actualBoundingBoxRight)-parseFloat(cs.paddingRight||0)).toFixed(1)+'px'}
-function prepDrop(){try{dcTuck()}catch(e){}if(RP){RP.T.els.forEach(e=>e.remove());RP=null}if(RB){RB.T.els.forEach(e=>e.remove());RB=null}}
+/* audit E01-3/E13-7: a story in another language is tagged with it, so the browser hyphenates by that language's rules and a screen reader picks its voice. Guessed once per text (textLang needs 25 words); English and unknown stay untagged; a book keeps its own a.lang */
+function rdLang(){const b=[...document.querySelectorAll('#rd .cols .body')].find(x=>!x.closest('.tl,.tl-leaf'));if(!b||(curA&&curA.book))return;const t=b.textContent||'',k=''+t.length;if(b.dataset.lg===k)return;b.dataset.lg=k;const l=textLang(t.slice(0,1400)),tt=b.parentNode&&b.parentNode.querySelector(':scope>.tt');for(const e of [b,tt])if(e){if(l&&l!=='en')e.lang=l;else e.removeAttribute('lang')}}
+function prepDrop(){try{dcTuck()}catch(e){}try{rdLang()}catch(e){}if(RP){RP.T.els.forEach(e=>e.remove());RP=null}if(RB){RB.T.els.forEach(e=>e.remove());RB=null}}
 function prepTurn(){
  if(RP&&RP.T.key===prepKey()){if(!RP.T.part)prepBack();return}prepDrop();
  if(!isOn('curl')||rdxPturn()!=='paper'||reduced()||R.busy||R.T||D||R.web||isVert()||!R.ready||R.pg+1>=R.np||!$('.book')||!$('#rd').classList.contains('on')){prepBack();return}/* the sliding cover's first turn is a slide, nothing to build ahead; the turn after it lifts the picture away, and its copy built ahead (the page without the picture) showed for one frame on the phone (David's recording, 1.316): that one turn is built when asked for */
@@ -11940,6 +11967,11 @@ const PLAY='<path d="M8 5.5v13l10-6.5z"/>',TUNE='<path d="M4 8h9M17 8h3M4 16h3M1
 const TTS={on:false,paused:false,id:0,words:[],sent:[],wi:0,timer:0};
 document.addEventListener('visibilitychange',()=>{TTS.vis=Date.now()});
 const ENDS=/[.!?]["')\]”’]*$/;
+/* audit E05-1: a word that ends in a period is not always the end of a sentence. Titles (Dr. Sen.) never are; 'No.', 'Jan.', 'Inc.', 'p.m.' and dotted initials (U.S.) are not when the next word carries on in lower case or a number, and initials are not before a capital either unless that capital is a word sentences start with. t = the word, n = the word after it. */
+const SEND_T=/^(mr|mrs|ms|dr|prof|sen|rep|gov|gen|col|lt|sgt|rev|st|vs)$/,SEND_A=/^(jr|sr|inc|corp|ltd|co|no|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec|a\.m|p\.m)$/,SEND_S=/^(the|he|she|it|they|we|but|and|in|a|an|this|that|there|i|on|at|as|if|when|after|his|her|its)$/i;
+function sEnd(t,n){t=String(t||'');if(!ENDS.test(t))return false;const c=t.replace(/["')\]”’]+$/,'');if(!c.endsWith('.'))return true;const k=c.slice(0,-1).replace(/^["'(\[“‘]+/,''),kl=k.toLowerCase();n=String(n||'').replace(/^["'(\[“‘]+/,'');if(!n)return true;
+ if(SEND_T.test(kl))return false;const low=/^[\p{Ll}\d]/u.test(n),ini=/^(\p{L}\.)+\p{L}$/u.test(k)||/^\p{Lu}$/u.test(k);
+ if(SEND_A.test(kl))return !low;if(ini)return !low&&SEND_S.test(n.replace(/[^\p{L}]+$/u,''));return true}
 function raBtn(){
  const aw=ttsAway(),run=TTS.on&&!TTS.paused&&!aw,b=$('#ra');
  if(b){const bl=b.querySelector('.bl');b.innerHTML=svg(run?PAUSE:TTS.on&&!aw?PLAY:SPK);if(bl)b.append(bl);/* the icon changes, the 'Listen' label under it stays */b.classList.toggle('on',run);b.title=run?'Pause':TTS.on?'Resume':curA&&curA.book?'Listen to this chapter':'Listen to story';b.classList.toggle('rwait',!!TTS.st);if(TTS.st){b.setAttribute('aria-pressed','true');b.title='Starting…';if(bl&&reduced())bl.textContent='Starting…'}else{b.removeAttribute('aria-pressed');if(bl)bl.textContent=b.dataset.lbl}}
@@ -12261,7 +12293,7 @@ function ttsCollect(){
   a.t+=b.t;a.n2=b.n2||b.n;a.e2=b.n2?b.e2:b.e;w.splice(i+1,1);
  }
  TTS.words=w;TTS.src=curA;TTS.sent=[];try{TTS.lang=textLang(w.slice(0,160).map(x=>x.t).join(' '))}catch(e){TTS.lang=''}
- w.forEach((x,i)=>{if(i===0||x.b!==w[i-1].b||ENDS.test(w[i-1].t))TTS.sent.push(i)});
+ w.forEach((x,i)=>{if(i===0||x.b!==w[i-1].b||sEnd(w[i-1].t,x.t))TTS.sent.push(i)});
 }
 function ttsChunk(a){
  const w=TTS.words;let b=a,len=0;
@@ -12271,7 +12303,7 @@ function ttsChunk(a){
   if(TTS.sm){if(TTS.ssn!==TTS.sent){TTS.ss=new Set(TTS.sent);TTS.ssn=TTS.sent}if(TTS.ss.has(b))break}
   if(w[b].b!==w[b-1].b)break;
   if(!!w[b].q!==!!w[b-1].q&&S.qvoice)break;
-  if(len>(TTS.nb?110:200)&&ENDS.test(w[b-1].t))break;
+  if(len>(TTS.nb?110:200)&&sEnd(w[b-1].t,w[b]&&w[b].t))break;
   if(len>(TTS.nb?200:320))break;
  }
  return b;
@@ -12325,10 +12357,12 @@ function ttsFrom(wi){
   let real=false,t0=0,early=0,tm1=null;const cps=()=>Math.max(5,Math.min(60,(TTS.cps||14)*ttsRate()));
   /* B24: the highlight is shown a few words early to cancel the delay between the phone's engine and the page. The delay is measured from the timestamp on each report (native) instead of guessed */
   const lead=()=>{if(S.hlead!=null)return +S.hlead;const nat=window.speechSynthesis&&window.speechSynthesis.native;if(!nat)return NATIVE?2:0;if(TTS.lag==null)return 1;return Math.max(0,Math.min(4,Math.round(TTS.lag/Math.max(120,5.5/cps()*1000))))};const at=(ci,tm)=>{let k=0;while(k+1<off.length&&off[k+1]<=ci)k++;TTS.sp=a+k;/* B85: where the voice really is, kept apart from the (earlier) highlighted word */k=Math.min(k+(tm?0:lead()),off.length-1);if(a+k!==TTS.wi||k===0)ttsMark(a+k)};
-  u.onstart=()=>{if(id!==TTS.id)return;if(TTS.st){TTS.st=0;raBtn()}t0=performance.now();ttsMark(a);if(!pre&&!TTS.sm)setTimeout(()=>{if(id!==TTS.id||real||TTS.sm)return;TTS.sm=1;TTS.nb=1;document.documentElement.classList.add('ttssm');try{const vv=bestVoice();S.tnbv=(vv&&vv.voiceURI)||'default';S.tnbt=Date.now();save()}catch(_){}try{ttsMark(TTS.wi)}catch(_){}},1800);clearInterval(TTS.timer);const tmr=tm1=TTS.timer=setInterval(()=>{if(id!==TTS.id||TTS.timer!==tmr){clearInterval(tmr);return}if(real&&!TTS.nb)return;at(Math.max(0,(performance.now()-t0)/1000-.15)*cps(),1)},90)};
+  u.onstart=()=>{if(id!==TTS.id)return;TTS.bad=0;if(TTS.st){TTS.st=0;raBtn()}t0=performance.now();ttsMark(a);if(!pre&&!TTS.sm)setTimeout(()=>{if(id!==TTS.id||real||TTS.sm)return;TTS.sm=1;TTS.nb=1;document.documentElement.classList.add('ttssm');try{const vv=bestVoice();S.tnbv=(vv&&vv.voiceURI)||'default';S.tnbt=Date.now();save()}catch(_){}try{ttsMark(TTS.wi)}catch(_){}},1800);clearInterval(TTS.timer);const tmr=tm1=TTS.timer=setInterval(()=>{if(id!==TTS.id||TTS.timer!==tmr){clearInterval(tmr);return}if(real&&!TTS.nb)return;at(Math.max(0,(performance.now()-t0)/1000-.15)*cps(),1)},90)};
   /* some Android speech engines report every word of a chunk up front; if reports run well ahead of real speech, ignore them and pace by the clock */
   u.onboundary=e=>{if(id!==TTS.id||TTS.nb)return;if(e.name&&e.name!=='word')return;const el=(performance.now()-t0)/1000;if(e.charIndex>el*cps()+(TTS.cps?30:70)&&!hid()&&++early>=2){TTS.nb=1;try{const vv=bestVoice();S.tnbv=(vv&&vv.voiceURI)||'default';S.tnbt=Date.now();save()}catch(_){}return}if(e.ts){const lg=Date.now()-e.ts;if(lg>=0&&lg<4000)TTS.lag=TTS.lag==null?lg:TTS.lag*.7+lg*.3}real=true;at(e.charIndex);t0=performance.now()-e.charIndex/Math.max(5,cps())*1000;};
-  const done=(ok)=>{if(id!==TTS.id)return;if(tm1)clearInterval(tm1);if(ok===1&&t0&&!hid()){const el=(performance.now()-t0)/1000-.25;if(el>1.5&&txt.length>40){const m=Math.max(5,Math.min(40,txt.length/el/ttsRate()));TTS.cps=TTS.cps?TTS.cps*.6+m*.4:m;S.tcps=Math.round(TTS.cps*10)/10}}if(last)next(b)};
+  const done=(ok)=>{if(id!==TTS.id)return;if(tm1)clearInterval(tm1);
+   /* audit E05-2: a piece that failed without ever starting is the speech engine dying, not the story finishing. Two in a row, or the story's last piece, stop the reading with a message - before, the error counted as a normal finish and the queue ran on in silence, marking each unspoken story read. */
+   if(ok!==1&&!t0){TTS.bad=(TTS.bad||0)+1;if(TTS.bad>=2||last){try{ttsStop()}catch(e){}toast(NATIVE?'The phone\u2019s speech engine stopped. Check Text-to-speech output in Android Settings.':'Reading aloud stopped: the voice isn\u2019t answering. Try again, or pick another voice.');return}}if(ok===1&&t0&&!hid()){const el=(performance.now()-t0)/1000-.25;if(el>1.5&&txt.length>40){const m=Math.max(5,Math.min(40,txt.length/el/ttsRate()));TTS.cps=TTS.cps?TTS.cps*.6+m*.4:m;S.tcps=Math.round(TTS.cps*10)/10}}if(last)next(b)};
   u.onend=()=>done(1);u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;done()};
   if(u.pauseMs&&!pre&&a!==wi){setTimeout(()=>{if(id===TTS.id)speechSynthesis.speak(u)},u.pauseMs)}else speechSynthesis.speak(u);return b;
  };
@@ -18841,11 +18875,13 @@ let said=!!q,who='';
  /* David's reading model (issue 33): on a phone the story is one page and reading scrolls; on a spread the body flows page to page and the reader turns them. */
  /* design review 16 (11 Dec 2026): the summary under the headline is left out when it is the story's own opening, which follows right below with the big letter */
  {const nm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,''),d=nm(weDek(a.wdek)).slice(0,60),p0=out.find(el=>el.tagName==='P');a.wssd=!!(d.length>=20&&p0&&nm(p0.textContent).startsWith(d))}
- const two=sc.clientWidth>=600;WE.two=two;/* the shape this story was cut for, so a fold can tell it is now wrong */
+ const two=sc.clientWidth>=600;WE.two=two;WE.bh=sc.clientHeight;/* the shape this story was cut for, so a fold can tell it is now wrong */
  let pg,bd,pages=[],cap,drop;
  /* the story is laid out at full size; if its last page would be mostly blank it is laid out again a step smaller (issue 47 item 3: a story never trails off into an empty page) */
  let held=null;
- const lay=sz=>{pages.forEach(p=>p.remove());pages=[];cap=0;drop=1;held=null;
+ /* audit E02-1: a long story stopped after 14 pages (cap<13) with 'End of the story' and the rest never printed. The cap is 60 pages now, and if text is ever still left over (wCut) the end mark says so and keeps the link to the original. */
+ let wCut=0;
+ const lay=sz=>{pages.forEach(p=>p.remove());pages=[];cap=0;drop=1;held=null;wCut=0;
   /* A PICTURE THAT WILL NOT FIT ON THE OPENING PAGE GOES TO THE TOP OF THE NEXT ONE (the grid, 28 Nov 2026: at 130%
      text on the fold's short screen four stories printed 'Photo: ...' in the byline and no photograph anywhere - the
      headline and summary filled the page and the picture was thrown away). It used to be removed; now it is held. */
@@ -18887,7 +18923,7 @@ let said=!!q,who='';
       if(fill<.8){el.remove();el.dataset.waited=(el.dataset.waited|0)+1;q.shift();q.unshift(el);q.unshift(q0);continue}
      }
     }
-    if(bd.children.length>1&&cap<13){
+    if(bd.children.length>1&&cap<60){
      /* A PARAGRAPH RUNS ON ACROSS THE BREAK rather than leaving a hole behind it. A story's first page is
         about 200px shorter than the rest, because it carries the headline, so it is the page where a block
         most often will not fit - and pushing the whole paragraph over left David looking at an opening page
@@ -18907,17 +18943,17 @@ let said=!!q,who='';
      bd.append(el);
      if(bd.scrollHeight<=bd.clientHeight+1)continue;
     }
-    const rest=cap<13?weCut(bd,el):null;
+    const rest=cap<60?weCut(bd,el):null;
     if(rest)q.unshift(rest);
     /* WHEN NOT ONE LINE OF THE STORY FITS UNDER ITS HEADLINE, THE STORY STARTS ON THE NEXT PAGE - IT DOES NOT STOP
        (the grid, 28 Nov 2026: at 130% text on the fold's short screen a long headline and summary filled the first
        page; the first paragraph could not be cut to fit, the loop gave up, and the reader got one overflowing
        paragraph and 'End of the story' with twenty-one paragraphs never printed). The opening page keeps its
        headline and the text begins overleaf. Tried once per paragraph, so a page that can hold nothing ends it. */
-    else if(cap<13&&bd.children.length===1&&!el.dataset.np){el.dataset.np=1;el.remove();pg.querySelector('.we-more').style.visibility='';
+    else if(cap<60&&bd.children.length===1&&!el.dataset.np){el.dataset.np=1;el.remove();pg.querySelector('.we-more').style.visibility='';
      pg=mk(0);sc.insertBefore(pg,pages[pages.length-1].nextSibling);pages.push(pg);bd=pg.querySelector('.we-bd');cap++;q.unshift(el)}
-    else break;
-   }}};
+    else{q.unshift(el);break}
+   }wCut=q.length?q[q.length-1]:0}};
  let curZ=1;lay(1);
  if(two){/* how full is the last page? under a third: the text steps down and is laid out again */
   const full=()=>{const k=bd.lastElementChild,h=bd.clientHeight;return pages.length<2||!k||!h?1:(k.getBoundingClientRect().bottom-bd.getBoundingClientRect().top)/h};
@@ -18950,7 +18986,7 @@ let said=!!q,who='';
   /* Keeping a story (David's choices sheet). It belongs at the end, where a reader has just decided what they
      think of it, and it is set as one more quiet line of furniture rather than a button competing with the
      next story. It is the shelf's own save, so a kept story behaves exactly like one kept anywhere else. */
-  fin.innerHTML=`<span class="we-mk" aria-hidden="true"></span><p>End of the story</p><button type="button" class="we-sv" data-wesv aria-pressed="${isSaved(a)}">${isSaved(a)?'Saved':'Save'}</button>${weSince(a)}${nx?`<a class="we-nu" href="${esc(nx.link)}" data-we="${ix+1}"><small>${nx.wsec!==a.wsec?'Next section &middot; '+esc(nx.wsec):'Next story'}</small><b>${esc(nx.title)}</b></a>`:''}`;
+  fin.innerHTML=`<span class="we-mk" aria-hidden="true"></span><p>${wCut?'The story continues at the publisher':'End of the story'}</p><button type="button" class="we-sv" data-wesv aria-pressed="${isSaved(a)}">${isSaved(a)?'Saved':'Save'}</button>${weSince(a)}${nx?`<a class="we-nu" href="${esc(nx.link)}" data-we="${ix+1}"><small>${nx.wsec!==a.wsec?'Next section &middot; '+esc(nx.wsec):'Next story'}</small><b>${esc(nx.title)}</b></a>`:''}`;
   fin.querySelector('[data-wesv]').addEventListener('click',e=>{
    e.preventDefault();e.stopPropagation();
    toggleSave(a);save();
@@ -18961,7 +18997,7 @@ let said=!!q,who='';
    return fin};
   /* THE MARK IS PART OF THE LAYOUT, NOT AN AFTERTHOUGHT. Placing it is its own step now, so it can be asked
      again after the story is re-laid: see the retry under it. */
-  const placeFin=()=>{mkFin();const nWas=pages.length;
+  const placeFin=()=>{mkFin();if(wCut&&wCut.classList&&wCut.classList.contains('we-ro'))fin.children[1].after(wCut.cloneNode(true));const nWas=pages.length;
   const last=pages[pages.length-1],lb=last.querySelector('.we-bd');
   /* a SHORT story never reaches a second page of text, so the picture held back from the first page had nowhere to go: it takes the closing page, above the end mark */
   if(held){const pH=wePage(a,false,!two);pH.className=last.className;{const z=last.style.getPropertyValue('--wsz');if(z)pH.style.setProperty('--wsz',z)}sc.insertBefore(pH,last.nextSibling);pages.push(pH);const bH=pH.querySelector('.we-bd');bH.append(held);held=null;bH.append(fin)}
@@ -20694,7 +20730,10 @@ function shapeFull(){try{rdFreeze(false)}catch(e){}shpLog('shape');const de=docu
  try{if(S.sel==='we'&&typeof WE==='object'&&WE&&WE.rd&&WE.two!=null&&Array.isArray(WE.cur)){
   const wsc=document.querySelector('.we-sc');
   if(wsc&&(wsc.clientWidth>=600)!==WE.two){const i=WE.cur.findIndex(x=>x&&x.link===WE.rd);
-   if(i>=0){shpLog('reread '+(wsc.clientWidth>=600?'spread':'single'));weRead(i)}}}}catch(e){}}
+   if(i>=0){shpLog('reread '+(wsc.clientWidth>=600?'spread':'single'));weRead(i)}}
+  /* audit E02-2: turning an unfolded Fold or a tablet keeps it two pages wide, so the test above saw nothing, yet the pages were cut for the old HEIGHT and the page body hides what overflows. A spread is cut again when its height has changed by more than a system bar; the reader's place is kept the way weFs keeps it. */
+  else if(wsc&&WE.two&&WE.bh&&Math.abs(wsc.clientHeight-WE.bh)>40&&!document.querySelector('.we-sp.we-sx')){const i=WE.cur.findIndex(x=>x&&x.link===WE.rd);
+   if(i>=0){shpLog('reread height');weRead(i,WE.at!=null?WE.at-1:-1)}}}}catch(e){}}
 addEventListener('resize',shapeChanged);
 /* keep your place on fold/unfold: whatever sat a third of the way down the list before the width changed is put back there (the list is not redrawn, so the element itself is kept). Recorded when scrolling stops, because by the time the resize is reported the page has already reflowed */
 let SHPA=null;function shpSave(){const m=$('main');if(!m||$('#rd').classList.contains('on')||performance.now()<(SHPA&&SHPA.h||0))return;/* not while shpHold is still putting it back: it would re-pick, and folding back would drift */const r=m.getBoundingClientRect();for(const x of [.5,.25,.75]){const e=document.elementsFromPoint(r.left+r.width*x,r.top+r.height/3).find(e=>e!==m&&m.contains(e)&&e.offsetHeight<r.height/2);if(e){SHPA={e,o:e.getBoundingClientRect().top-r.top,w:VW};return}}}
