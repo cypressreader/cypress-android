@@ -6687,6 +6687,8 @@ async function fetchText(url,ok,lg){
  }
 }
 const FTR=[];let NFL=0;
+/* David 14 Dec 2026 (AP site view blank): a bot-check page - Cloudflare's 'Just a moment', DataDome, PerimeterX - is not the page asked for. Without its scripts it draws nothing, so it is treated as a failed download, never shown as the story */
+const botPage=t=>{const h=String(t||'').slice(0,30000);return /<title>\s*(just a moment|attention required!?|checking your browser|access denied|please wait|one more step)[.…\s]*(\|\s*cloudflare\s*)?<\/title>/i.test(h)||/window\._cf_chl_opt|\/cdn-cgi\/challenge-platform\/|captcha-delivery\.com|px-captcha|Enable JavaScript and cookies to continue/i.test(h)};
 async function fetchText1(url,ok,lg,sl){
  if(S.offline)return Promise.reject(new Error('Offline mode'));
  /* Tries the best route first and only starts the next one if it is slow or fails,
@@ -6738,6 +6740,7 @@ async function fetchText1(url,ok,lg,sl){
     }let t=bt||await readText(r);
     if(p.j){try{t=JSON.parse(t).contents}catch(e){t=''}}
     if(!t)throw 'empty reply';
+    if(botPage(t))throw 'the site answered with a bot check instead of the story';
     if(ok&&!ok(t))throw 'no readable article in reply ('+t.length+' chars)';
     /* a background download with a usable body has won: stop the other routes now (not after the quiet wait), so a story goes to one relay, not all of them */
     if(lg&&lg.bg&&lg.bg()&&!dead){clearTimeout(to);if(won)throw 'stopped';won=true;timers.forEach(clearTimeout);ctls.forEach(x=>{if(x!==c)try{x.abort()}catch(e){}});await bgGate();if(over)throw 'stopped'}
@@ -9617,7 +9620,10 @@ function setBlocks(head,B,first,step){
       keepSet=new Set(F);/* the catch-up redraw itself never asks for another: what it leaves alone on screen (a clock line that ticked over meanwhile) waits for the next redraw that has news */const HL=F===O?O:O.slice(j1+1,j2);if(!SBGO){SBHOLD=HL;SBSEL=S.sel}for(let i=ch.length;i--;)if(!keepSet.has(ch[i]))ch.splice(i,1);
       /* a held card still opens its own story: its place in the list is taken from the same story's card in the new page */
       {const at=new Map();for(const n of N)if(n.querySelectorAll)for(const c of n.matches('[data-i]')?[n,...n.querySelectorAll('[data-i]')]:n.querySelectorAll('[data-i]')){const h=chref(c);if(h)at.set(h,c.dataset.i)}
-       for(const l of HL)for(const c of l.matches('[data-i]')?[l,...l.querySelectorAll('[data-i]')]:l.querySelectorAll('[data-i]')){const ix=at.get(chref(c));if(ix!==undefined&&c.dataset.i!==ix)c.dataset.i=ix}}
+       for(const l of HL)for(const c of l.matches('[data-i]')?[l,...l.querySelectorAll('[data-i]')]:l.querySelectorAll('[data-i]')){const h=chref(c);let ix=at.get(h);
+        /* a held card whose story is not among the new page's first pieces (it dropped out of the page, or sits further down than was drawn) still points at its own story, never at whatever now sits at its old number */
+        if(ix===undefined&&h&&(cur[+c.dataset.i]||{}).link!==h){let j=cur.findIndex(x=>x&&x.link===h);if(j<0){const a=Object.values(items).flat().find(x=>x&&x.link===h);if(a)j=cur.push(a)-1}if(j>=0)ix=String(j)}
+        if(ix!==undefined&&c.dataset.i!==ix)c.dataset.i=ix}}
       if(SBHOLD&&!SBT)SBT=setTimeout(sbFree,1500)}}}
    /* a tip on show stays where it is, beside the piece it sat under */
    {const tp=g.querySelector(':scope>[data-tip]'),pv=tp&&tp.previousElementSibling;if(pv&&keepSet.has(pv)&&!keepSet.has(tp)){F.splice(F.indexOf(pv)+1,0,tp);keepSet.add(tp)}}
@@ -11663,7 +11669,7 @@ async function loadWeb(){
  wl.retry=1;try{html=await fetchText(url,t=>/<body/i.test(t),wl)}catch(e){}
  let burl=url;
  if(!html&&!dead()){const lu=liteUrl(url);if(lu){say('Loading site… trying the lite version');try{html=await fetchText(lu,t=>/<body/i.test(t),{push:m=>wl.push('lite site via '+m),sig:ctl.signal});burl=lu}catch(e){}}}
- if(!html&&!dead()&&!noReader(url)){say('Loading site… trying a reader service');try{const r=await fetch('https://r.jina.ai/'+url,{headers:{'X-Return-Format':'html'},signal:AbortSignal.timeout(14000)});const t=await r.text();if(r.ok&&/<body/i.test(t)&&t.length>1500)html=t;else wl.push('jina reader (html): '+(r.ok?'page too short':'HTTP '+r.status))}catch(e){wl.push('jina reader (html): blocked or timed out')}}
+ if(!html&&!dead()&&!noReader(url)){say('Loading site… trying a reader service');try{const r=await fetch('https://r.jina.ai/'+url,{headers:{'X-Return-Format':'html'},signal:AbortSignal.timeout(14000)});const t=await r.text();if(r.ok&&/<body/i.test(t)&&t.length>1500&&!botPage(t))html=t;else wl.push('jina reader (html): '+(r.ok?botPage(t)?'bot check page':'page too short':'HTTP '+r.status))}catch(e){wl.push('jina reader (html): blocked or timed out')}}
  if(html){
   try{rd=tidy(extract(html,url))}catch(e){}
   const d=new DOMParser().parseFromString(html,'text/html');
@@ -11674,7 +11680,7 @@ async function loadWeb(){
   try{
    const r=await fetch('https://r.jina.ai/'+url,{signal:AbortSignal.timeout(14000)});const t=await r.text();
    if(!r.ok||t.length<=800)wl.push('jina reader (text): '+(r.ok?'page too short':'HTTP '+r.status));
-   if(r.ok&&t.length>800){const tmp=document.createElement('div');const mf=md(t,url);if(t.length>1500)rd=tidy(mf.cloneNode(true));tmp.append(mf);doc='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank"><body style="font:17px/1.6 Georgia,serif;max-width:720px;margin:24px auto;padding:0 18px;color:#222">'+tmp.innerHTML}
+   if(r.ok&&t.length>800&&!botPage(t)){const tmp=document.createElement('div');const mf=md(t,url);if(t.length>1500)rd=tidy(mf.cloneNode(true));tmp.append(mf);doc='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><base target="_blank"><body style="font:17px/1.6 Georgia,serif;max-width:720px;margin:24px auto;padding:0 18px;color:#222">'+tmp.innerHTML}
   }catch(e){wl.push('jina reader (text): blocked or timed out')}
  }
  clearTimeout(stop);w.classList.remove('ld');if(wld)wld.textContent='Loading site…';
@@ -12899,7 +12905,7 @@ $('#gear').onclick=()=>{$('#setpz').hidden=!(TTS.on&&!TTS.paused||EPA&&!EPA.paus
 $('#rate').oninput=e=>{S.rate=+e.target.value;$('#ratev').value=S.rate.toFixed(1)+'×';saveSoon()};
 $('#vol').oninput=e=>{S.vol=+e.target.value;$('#volv').value=Math.round(S.vol*100)+'%';saveSoon()};
 $('#voice').onchange=e=>{S.voice=e.target.value;save()};
-$('#grid').onclick=e=>{if(hlClick(e))return;if(weClick(e))return;{const bx=e.target.closest('[data-brkx]'),ba=e.target.closest('[data-brk]');if(bx){S.brkx=BRKL.concat(S.brkx||[]).slice(0,30);saveSoon();bx.parentNode.remove();return}if(ba){e.preventDefault();const a=findStory(ba.getAttribute('href'));if(a)openReader(a);return}}{const tx=e.target.closest('[data-tipx]');if(tx){tx.parentNode.remove();TIPQ.cur=null;TIPQ.shown=0;return}}{const mb=e.target.closest('[data-msnz]');if(mb){const f=S.feeds.find(x=>x.id===mb.dataset.msnz);if(f){const old=f.snz||0;f.snz=Date.now()+7*864e5;save();render();toast('Paused '+f.title+' for a week',()=>{f.snz=old;save();render()})}return}}if(e.target.closest('[data-five]')){fiveMin();return}if(e.target.closest('[data-endall]')){S.sel='all';save();render();return}const sb=e.target.closest('.sech button');if(sb){S.sel=sb.dataset.sel;save();return render()}const st=e.target.closest('.star');if(st){e.preventDefault();{const sa=cur[+st.dataset.star];toggleSave(sa);if(!cardMarks(sa))render()}return}const wy=e.target.closest('[data-why]');if(wy){e.preventDefault();e.stopPropagation();showWhy(cur[+wy.dataset.why],wy);return}
+$('#grid').onclick=e=>{if(hlClick(e))return;if(weClick(e))return;{const bx=e.target.closest('[data-brkx]'),ba=e.target.closest('[data-brk]');if(bx){S.brkx=BRKL.concat(S.brkx||[]).slice(0,30);saveSoon();bx.parentNode.remove();return}if(ba){e.preventDefault();const a=findStory(ba.getAttribute('href'));if(a)openReader(a);return}}{const tx=e.target.closest('[data-tipx]');if(tx){tx.parentNode.remove();TIPQ.cur=null;TIPQ.shown=0;return}}{const mb=e.target.closest('[data-msnz]');if(mb){const f=S.feeds.find(x=>x.id===mb.dataset.msnz);if(f){const old=f.snz||0;f.snz=Date.now()+7*864e5;save();render();toast('Paused '+f.title+' for a week',()=>{f.snz=old;save();render()})}return}}if(e.target.closest('[data-five]')){fiveMin();return}if(e.target.closest('[data-endall]')){S.sel='all';save();render();return}const sb=e.target.closest('.sech button');if(sb){S.sel=sb.dataset.sel;save();return render()}const st=e.target.closest('.star');if(st){e.preventDefault();{const sa=curAt(st,st.dataset.star);toggleSave(sa);if(!cardMarks(sa))render()}return}const wy=e.target.closest('[data-why]');if(wy){e.preventDefault();e.stopPropagation();showWhy(curAt(wy,wy.dataset.why),wy);return}
  const stg=e.target.closest('[data-stag]');if(stg){S.stag=stg.dataset.stag;save();render();return}
  if(e.target.closest('[data-sshare]')){shareSavedList();return}
  if(e.target.closest('[data-hexport]')){exportHighlights();return}
@@ -15713,7 +15719,8 @@ function galWire(g){
 /* ===================== swipe cards, pull to refresh ===================== */
 const SW={c:null};
 /* a card's story is found by its link, so a list that re-renders mid-gesture can't point an action at a different story */
-const cardStory=c=>{const l=chref(c);return (l&&cur.find(x=>x.link===l))||(c&&cur[+c.dataset.i])||null};
+/* a card with an address opens that story or nothing: its number is trusted only when it has no address */const cardStory=c=>{const l=chref(c);return l?cur.find(x=>x.link===l)||Object.values(items).flat().find(x=>x&&x.link===l)||null:(c&&cur[+c.dataset.i])||null};
+/* a button inside a card (star, why) names its story by number; the card's address wins when the list behind it was rebuilt */const curAt=(el,i)=>{const a=cur[+i],c=el&&el.closest&&el.closest('[data-href],a[href][data-i]'),l=chref(c);return l&&(!a||a.link!==l)?cardStory(c):a};
 function swEnd(){const c=SW.c,act=SW.act;SW.act=false;if(!c)return;SW.c=null;const lab=$('#swl');
  const w=c.offsetWidth,dx=SW.dx||0,hit=Math.abs(dx)>Math.min(110,w*.32);
  c.style.transition='transform .28s cubic-bezier(.2,.7,.2,1)';c.style.transform='';setTimeout(()=>{c.style.transition='';c.style.zIndex=''},300);
@@ -15790,7 +15797,8 @@ let DTAP={c:null,t:0,h:0};
 let RD_CONT=false;/* set only by the Continue reading row: every other way into a story starts on page 1 */
 function cardTap(c){
  if(c&&c.matches&&c.matches('.cr'))RD_CONT=true;
- const a=cur[+c.dataset.i];if(!a)return;
+ /* David 15 Dec 2026 (Fold video): a card kept opening another story - the list behind the cards had been rebuilt in the background and its number now pointed elsewhere. The card's own address decides; the number is only a fallback */
+ const a=cardStory(c);if(!a)return;
  if(!isOn('dtap')){openTx(c,a);return}
  const now=Date.now();
  if(DTAP.c===c&&now-DTAP.t<320){clearTimeout(DTAP.h);DTAP.c=null;toggleSave(a);toast(isSaved(a)?'Saved':'Removed from saved');if(!cardMarks(a))render();return}
@@ -16327,8 +16335,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.14b';const APP_LABEL='1.500';
-const CHANGES=["Every section of the Daily now opens the same way as The Front Page: the same ornament, number, title and line under it, in every theme.","The titles of This week and of Quick reads and Deep reads are centered again.","The row of buttons at the top of All Stories (For you, Top stories, Quick reads...) no longer jumps around while stories are still loading.","On a phone, the bar at the bottom of the screen now sits on the bottom edge, so stories no longer show through underneath it.","The pull-to-refresh tree is no longer cut off at the top.","On the magazine's phone cover, the date line no longer shows the issue number, and \"Swipe to open\" sits on the right."];
+const APP_VERSION='2026.12.15a';const APP_LABEL='1.501';
+const CHANGES=["Tapping a card always opens that card's story, even when new stories arrive while you are looking at the page.","Sites that check for robots before showing a page (like AP News) no longer show a blank site view."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
