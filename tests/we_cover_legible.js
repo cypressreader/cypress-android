@@ -86,11 +86,12 @@ const lum = (r, g, b) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
        nothing', and a phone build that had not touched the cover was refused). The check is about the full-bleed photograph, so when the issue on screen has
        none it is GIVEN one - the cover's own story, a stand-in photograph the app will print - and the real cover code lays it out. */
     if (phone) {
+      /* 16 Dec 2026: the stand-in is the size of the white picture actually served (1600x1100) - declared under 900px tall the app rightly frames it (.we-sq) and this threw 'proves nothing' on issue No. 22 */
       /* 12 Dec 2026: the issue in the checkout opened on a drawn cover, so the phone had no photograph to melt and this threw 'proves nothing' -
          given a stand-in photograph the same way as the Fold below (every outside picture is already served white) */
       if (!(await p.evaluate(() => { const f = document.querySelector('.we-cv .we-cf img'); return !!(f && f.naturalWidth) }))) {
         await p.evaluate(() => { const e = weEd(WE.d);
-          e.cover = Object.assign({}, e.cover, { photo: { url: 'https://cover.test/c.png', credit: 'A stand-in for the check', w: 1200, h: 825, clear: WE_CLEAR.slice(), people: false }, frame: 0, draw: null, art: null, mood: 'ordinary' });
+          e.cover = Object.assign({}, e.cover, { photo: { url: 'https://cover.test/c.png', credit: 'A stand-in for the check', w: 1600, h: 1100, clear: WE_CLEAR.slice(), people: false }, frame: 0, draw: null, art: null, mood: 'ordinary' });
           WE.cvl = null; WE.sig = ''; render() });
         await p.waitForFunction(() => { const f = document.querySelector('.we-cv .we-cf img'); return f && f.naturalWidth }, null, { timeout: 15000 }).catch(() => {});
         await p.waitForTimeout(1500);
