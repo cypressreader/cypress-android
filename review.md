@@ -1,6 +1,6 @@
 # A second look at the app change
 
-Read Dec 15, 6:14 PM Pacific, against `origin/main` (1,699 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 15, 6:50 PM Pacific, against `origin/main` (2,347 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** This line was added in a context where `t` may not be defined or may not hold the downloaded page text, so it could throw a ReferenceError or test the wrong value.  
-  `if(botPage(t))throw 'the site answered with a bot check instead of the story';`
+- **Likely wrong:** The first cur.find has no null guard (x.link) while later code guards x&&, so a null entry in cur throws.  
+  `cur.find(x=>x.link===l)||Object.values(items).flat().find(x=>x&&x.link===l)||null:(c&&cur[+c.dataset.i])||null};`
