@@ -3476,7 +3476,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Open an AP News story, switch to site view: it shows the story, or the line 'This page isn't loading right now' with Open in browser - never a blank white page.
 - [ ] Fold, All Stories, after a background refresh: tap several cards (and their stars) - each opens / saves the story shown on that card, never another one.
 
-## Unreleased (after 1.501) - four layout touches from the self-check
+## 1.502 - four layout touches from the self-check
 - Newsprint, Daily cover with a big type headline: lines no longer touch.
 - Search on a phone, a story with no picture: no tall empty dark band above the headline.
 - Fold, Daily cover: the two small stories side by side start their headlines level, even when one label wraps.
