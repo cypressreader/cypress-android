@@ -3474,3 +3474,4 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 
 ## Unreleased (after 1.500) - site view on a bot-checked site
 - [ ] Open an AP News story, switch to site view: it shows the story, or the line 'This page isn't loading right now' with Open in browser - never a blank white page.
+- [ ] Fold, All Stories, after a background refresh: tap several cards (and their stars) - each opens / saves the story shown on that card, never another one.

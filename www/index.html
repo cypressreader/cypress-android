@@ -12902,7 +12902,7 @@ $('#gear').onclick=()=>{$('#setpz').hidden=!(TTS.on&&!TTS.paused||EPA&&!EPA.paus
 $('#rate').oninput=e=>{S.rate=+e.target.value;$('#ratev').value=S.rate.toFixed(1)+'×';saveSoon()};
 $('#vol').oninput=e=>{S.vol=+e.target.value;$('#volv').value=Math.round(S.vol*100)+'%';saveSoon()};
 $('#voice').onchange=e=>{S.voice=e.target.value;save()};
-$('#grid').onclick=e=>{if(hlClick(e))return;if(weClick(e))return;{const bx=e.target.closest('[data-brkx]'),ba=e.target.closest('[data-brk]');if(bx){S.brkx=BRKL.concat(S.brkx||[]).slice(0,30);saveSoon();bx.parentNode.remove();return}if(ba){e.preventDefault();const a=findStory(ba.getAttribute('href'));if(a)openReader(a);return}}{const tx=e.target.closest('[data-tipx]');if(tx){tx.parentNode.remove();TIPQ.cur=null;TIPQ.shown=0;return}}{const mb=e.target.closest('[data-msnz]');if(mb){const f=S.feeds.find(x=>x.id===mb.dataset.msnz);if(f){const old=f.snz||0;f.snz=Date.now()+7*864e5;save();render();toast('Paused '+f.title+' for a week',()=>{f.snz=old;save();render()})}return}}if(e.target.closest('[data-five]')){fiveMin();return}if(e.target.closest('[data-endall]')){S.sel='all';save();render();return}const sb=e.target.closest('.sech button');if(sb){S.sel=sb.dataset.sel;save();return render()}const st=e.target.closest('.star');if(st){e.preventDefault();{const sa=cur[+st.dataset.star];toggleSave(sa);if(!cardMarks(sa))render()}return}const wy=e.target.closest('[data-why]');if(wy){e.preventDefault();e.stopPropagation();showWhy(cur[+wy.dataset.why],wy);return}
+$('#grid').onclick=e=>{if(hlClick(e))return;if(weClick(e))return;{const bx=e.target.closest('[data-brkx]'),ba=e.target.closest('[data-brk]');if(bx){S.brkx=BRKL.concat(S.brkx||[]).slice(0,30);saveSoon();bx.parentNode.remove();return}if(ba){e.preventDefault();const a=findStory(ba.getAttribute('href'));if(a)openReader(a);return}}{const tx=e.target.closest('[data-tipx]');if(tx){tx.parentNode.remove();TIPQ.cur=null;TIPQ.shown=0;return}}{const mb=e.target.closest('[data-msnz]');if(mb){const f=S.feeds.find(x=>x.id===mb.dataset.msnz);if(f){const old=f.snz||0;f.snz=Date.now()+7*864e5;save();render();toast('Paused '+f.title+' for a week',()=>{f.snz=old;save();render()})}return}}if(e.target.closest('[data-five]')){fiveMin();return}if(e.target.closest('[data-endall]')){S.sel='all';save();render();return}const sb=e.target.closest('.sech button');if(sb){S.sel=sb.dataset.sel;save();return render()}const st=e.target.closest('.star');if(st){e.preventDefault();{const sa=curAt(st,st.dataset.star);toggleSave(sa);if(!cardMarks(sa))render()}return}const wy=e.target.closest('[data-why]');if(wy){e.preventDefault();e.stopPropagation();showWhy(curAt(wy,wy.dataset.why),wy);return}
  const stg=e.target.closest('[data-stag]');if(stg){S.stag=stg.dataset.stag;save();render();return}
  if(e.target.closest('[data-sshare]')){shareSavedList();return}
  if(e.target.closest('[data-hexport]')){exportHighlights();return}
@@ -15717,6 +15717,7 @@ function galWire(g){
 const SW={c:null};
 /* a card's story is found by its link, so a list that re-renders mid-gesture can't point an action at a different story */
 const cardStory=c=>{const l=chref(c);return (l&&cur.find(x=>x.link===l))||(c&&cur[+c.dataset.i])||null};
+/* a button inside a card (star, why) names its story by number; the card's address wins when the list behind it was rebuilt */const curAt=(el,i)=>{const a=cur[+i],c=el&&el.closest&&el.closest('[data-href],a[href][data-i]'),l=chref(c);return l&&(!a||a.link!==l)?cardStory(c)||a:a};
 function swEnd(){const c=SW.c,act=SW.act;SW.act=false;if(!c)return;SW.c=null;const lab=$('#swl');
  const w=c.offsetWidth,dx=SW.dx||0,hit=Math.abs(dx)>Math.min(110,w*.32);
  c.style.transition='transform .28s cubic-bezier(.2,.7,.2,1)';c.style.transform='';setTimeout(()=>{c.style.transition='';c.style.zIndex=''},300);
@@ -15793,7 +15794,8 @@ let DTAP={c:null,t:0,h:0};
 let RD_CONT=false;/* set only by the Continue reading row: every other way into a story starts on page 1 */
 function cardTap(c){
  if(c&&c.matches&&c.matches('.cr'))RD_CONT=true;
- const a=cur[+c.dataset.i];if(!a)return;
+ /* David 15 Dec 2026 (Fold video): a card kept opening another story - the list behind the cards had been rebuilt in the background and its number now pointed elsewhere. The card's own address decides; the number is only a fallback */
+ const l=chref(c),a=(l&&(cur.find(x=>x.link===l)||Object.values(items).flat().find(x=>x&&x.link===l)))||cur[+c.dataset.i];if(!a)return;
  if(!isOn('dtap')){openTx(c,a);return}
  const now=Date.now();
  if(DTAP.c===c&&now-DTAP.t<320){clearTimeout(DTAP.h);DTAP.c=null;toggleSave(a);toast(isSaved(a)?'Saved':'Removed from saved');if(!cardMarks(a))render();return}
