@@ -2,7 +2,36 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**The week so far:** 7 nights checked, 406 screens photographed. **0 broken, 11 that look wrong, 80 small details**. Looking at the photographs has cost about $1.66 this week.
+**The week so far:** 7 nights checked, 406 screens photographed. **0 broken, 9 that look wrong, 83 small details**. Looking at the photographs has cost about $1.66 this week.
+
+## Wednesday, December 16 - app 1.502
+
+- **Small detail** - Settings. The 'Everything stays on this phone' line sits tight under the divider rule beneath the 'Newsprint · 15 sites' header. It has almost no gap above it, so it looks cramped next to the other rows.  
+  Seen on a small phone, text at 130%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-16/01-settings.jpg)
+- **Small detail** - Settings. The 'Settings' title at the top left is clipped at the bottom, so the descender of the 'g' is cut off.  
+  Seen on a small phone, text at 130%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-16/01-settings.jpg)
+- **Small detail** - The Daily, at the top. In the Daily cover's two small stories, the headline "Q&A: the engineer who rebuil…" is cut off with an ellipsis, while the one beside it shows in full. The "After dinner" and "From the margin" labels also sit at different heights, so the two columns don't line up.  
+  Seen on the unfolded Fold, text at 115%, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-16/02-daily.jpg)
+- **Small detail** - The Daily, a screen or two down. Under the "Today / This week" tabs, the first headline is cut off by the header strip, with a faint half-hidden line of text just beneath it. The "+13 more sites" text on the first card also sits lower and indented compared with the other cards.  
+  Seen on the unfolded Fold, text at 115%, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-16/02-daily-lower.jpg)
+- **Small detail** - Search, looking for "council". In the first result card, "+13 more sites" drops onto a second line, while the second card keeps it on one line next to the time. The two cards' footers don't match.  
+  Seen on the unfolded Fold, text at 115%, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-16/02-search.jpg)
+- **Small detail** - The Daily, a screen or two down. In the long headline card, the headline's line breaks are uneven. The third line, "its timetable for the third time", is short and leaves a ragged gap before the longer fourth line, so the headline looks oddly wrapped.  
+  Seen on a phone, normal text, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-16/03-daily-lower.jpg)
+- **Small detail** - A story, first page. The large drop-cap "O" at the start of the first paragraph is a different size and weight from the text beside it. It sits slightly low and leaves an awkward gap against the text lines next to it.  
+  Seen on a phone, normal text, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-16/03-story.jpg)
+- **Small detail** - A story, first page. The page-number label "1 OF 7" and its progress bar sit at the very bottom edge of the reading pane, and the bar looks cut off by the screen edge.  
+  Seen on the unfolded Fold, text at 130%, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-16/05-story.jpg)
+- **Small detail** - Settings. The close (X) button at the top right is drawn with a thick outline circle that sits very close to the screen's top and right edges, so it looks cramped.  
+  Seen on the unfolded Fold, text at 130%, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-16/05-settings.jpg)
+- **Small detail** - All Stories. The row of chips under the top bar (Sections, For you, Top stories, Quick reads) has a slightly different height and spacing from the Developing chips below it; the Quick reads chip is also squeezed against the edge. This is minor.  
+  Seen on a phone, text at 115%, day, Newsprint theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-16/06-all.jpg)
+- **Small detail** - The Daily, a screen or two down. The long headline breaks unevenly. The third line, "its timetable for the third time", stops well short of the right edge and leaves a ragged gap before the fourth line.  
+  Seen on a small phone, normal text, night, Black & White theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-16/07-daily-lower.jpg)
+- **Small detail** - All Stories. The "Quick reads" chip is clipped at the right edge. Its border is cut off and the text sits almost against the edge, so the chip looks squeezed.  
+  Seen on a small phone, normal text, night, Black & White theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-16/07-all.jpg)
+- **Small detail** - Settings. In the Look panel, the 'Easier to see' and 'Light, dark or Dynamic' headings and their text sit slightly further right than the preview card and rows above, so the left edges don't line up.  
+  Seen on the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-16/08-settings.jpg)
 
 ## Tuesday, December 15 - app 1.502
 
@@ -180,32 +209,5 @@ Every night the app is opened in eight awkward situations (small screens, larger
 - **Small detail** - The Daily, at the top. The World Edition tab in the bottom bar has no small square badge, while the same tab shows one on the other screens. The indicator is inconsistent.  
   Seen on a phone, text at 130%, night, High Contrast theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-10/08-daily.jpg)
 
-## Wednesday, December 9 - app 1.483
-
-- **Looks wrong** - The Daily, a screen or two down. The big 'Markets steady as talks continue in…' headline is cramped. Its last line is clipped at the bottom, where the tops of a few letters show beneath 'continue in…', and the line spacing is very tight.  
-  Seen on the unfolded Fold, normal text, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-09/02-daily-lower.jpg)
-- **Looks wrong** - The Daily, a screen or two down. In the last card (long Harbor headline), the first line of the summary runs right up to and past the card's right edge, so it is not inset like the other cards' text and the last word touches the border.  
-  Seen on a phone, normal text, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-09/06-daily-lower.jpg)
-- **Small detail** - The Daily, a screen or two down. In the Ledger card at the bottom, the summary text has uneven letter and word spacing ("summary the site wrote for its own list of stories."), so it looks loosely and irregularly set compared with the other text.  
-  Seen on a small phone, normal text, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-09/01-daily-lower.jpg)
-- **Small detail** - The Daily, a screen or two down. The top of the cover story's quote block is cut by the tab bar at the top, leaving a stray fragment of text just under the 'Today' underline. This looks like normal scrolling, so it is only a minor detail.  
-  Seen on a phone, text at 130%, night, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-09/03-daily-lower.jpg)
-- **Small detail** - All Stories. The 'Developing' chip row sits tight under the 'Sections' button and the filter chips, so the header area looks crowded, though nothing overlaps.  
-  Seen on a phone, text at 130%, night, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-09/03-all.jpg)
-- **Small detail** - The Daily, a screen or two down. Under the pinned tabs at the top, the boxed 'THE FRONT PAGE' heading is cut off, and its letters show through just below the tab underline. It looks like a clipped sliver of text.  
-  Seen on a small phone, text at 115%, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-09/04-daily-lower.jpg)
-- **Small detail** - All Stories. The filter chips row sits very close under the top bar and directly above the date heading. The chips are tightly packed against both, so the spacing looks cramped.  
-  Seen on a small phone, text at 115%, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-09/04-all.jpg)
-- **Small detail** - The Daily, at the top. At the bottom of the left column, the "INSIDE · DECEMBER 9 · 40 stories in this edition" line is cut off. The second line is half hidden at the screen edge.  
-  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-09/05-daily.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top of the left list, a large italic summary line is sliced in half by the tab bar, so only the bottom of its letters shows. It looks like clipped text, though it is only scrolling under the header.  
-  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-09/05-daily-lower.jpg)
-- **Small detail** - A story, first page. In the left column, the "2 earlier updates on this story" row is cut off by the header at the top. Only the lower half of its text shows.  
-  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-09/05-story.jpg)
-- **Small detail** - Settings. The gap between the 'Sites & backup' row and the 'Motion & battery' row below it is larger than the gaps between the other rows, so the list spacing is uneven.  
-  Seen on a phone, normal text, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-09/06-settings.jpg)
-- **Small detail** - All Stories. The purple banner for the site 'Harbor' is a bright blue-violet that clashes with the warm rosewood and sepia colors used everywhere else, so it looks like it belongs to another theme.  
-  Seen on a small phone, text at 130%, night, Sepia Rosewood theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-09/07-all.jpg)
-
 ---
-Tonight's photographs, all of them: [nights/2026-12-15](nights/2026-12-15). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
+Tonight's photographs, all of them: [nights/2026-12-16](nights/2026-12-16). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
