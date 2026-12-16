@@ -1167,7 +1167,7 @@ html:is([data-theme=dark],[data-theme=dynamic][data-dm=dark]) #rd .cols .body{co
 [data-cards="large"] .card{min-height:clamp(280px,32vw,380px)}
 [data-cards="large"] .card h3{font-size:clamp(19px,1.2vw + 12px,26px)}
 #grid[data-cards="compact"]{--csz:.9}#grid[data-cards="large"]{--csz:1.12}
-body.narrow #grid[data-cards="medium"]:not(.list){grid-template-columns:1fr!important}body.narrow #grid[data-cards="medium"]:not(.list) .card{min-height:224px}body.narrow #grid[data-cards="large"]:not(.list) .card{min-height:340px}body.narrow #grid[data-cards="large"]:not(.list) .card h3{font-size:24px}
+body.narrow #grid[data-cards="medium"]:not(.list){grid-template-columns:1fr!important}body.narrow #grid[data-cards="medium"]:not(.list) .card{min-height:224px}/* self-check 15 Dec 2026: a card with no picture is as tall as its words - the picture's height left a blank band above the headline that read as a picture that failed to load */body.narrow #grid[data-cards="medium"]:not(.list) .card.noimg:not(.nr){min-height:0}body.narrow #grid[data-cards="large"]:not(.list) .card{min-height:340px}body.narrow #grid[data-cards="large"]:not(.list) .card h3{font-size:24px}
 [data-cards="compact"],[data-cards="narrow"]{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))!important;gap:8px!important}
 [data-cards="compact"] .card,[data-cards="narrow"] .card{min-height:0;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-left:1px solid var(--ln);border-radius:12px}
 [data-cards="compact"] .card>img,[data-cards="compact"] .card>pf-i,[data-cards="compact"] .card .ov,[data-cards="narrow"] .card .ov{display:none}
@@ -3283,7 +3283,7 @@ html.rmo .tbi,html.lowp .tbi{transition:none}
 .dcov .dcv-lead h2{margin:0;font:700 clamp(28px,8.2vw,52px)/1.05 var(--serif,Georgia,serif);letter-spacing:-.005em;text-shadow:0 2px 14px rgba(0,0,0,.5);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;overflow-wrap:anywhere}
 .dcv-note{margin:12px 0 0;font:italic 400 15px/1.4 var(--serif,Georgia,serif);opacity:.94}
 .dcv-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:14px;margin-top:18px;padding-top:11px;border-top:1px solid rgba(255,255,255,.38)}
-.dcov .dcv-l{display:block;color:#fff;text-decoration:none;min-width:0;padding:0;background:none;border:0}
+.dcov .dcv-l{display:block;color:#fff;text-decoration:none;min-width:0;padding:0;background:none;border:0}/* self-check 15 Dec 2026 (Fold, 115%): side by side, a label that wraps ('From the margin') pushed its headline below its neighbor's. Where the stories sit side by side every label has room for two lines and sits at the foot of it, so the headlines start level (shared grid rows were tried: the cover's fitting squeezed them shut) */@media (min-width:521px),(max-height:779px){.dcov .dcv-lines .dcv-l small{display:flex;align-items:flex-end;min-height:2.4em}}
 .dcov .dcv-l small{display:block;font:600 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.78;margin-bottom:4px;text-shadow:none;background:none;padding:0}
 .dcov .dcv-l span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:500 13px/1.3 var(--serif,Georgia,serif);text-shadow:none}
 .dcv-prog{padding:0 16px 18px}.dcv-prog:empty{display:none}
@@ -4136,7 +4136,7 @@ body.narrow .dcov{min-height:max(400px,calc(100svh - 215px - env(safe-area-inset
 .dcv-q cite{display:block;margin-top:8px;font:600 11px var(--sans);font-style:normal;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
 .dcv-q.dcv-qd{border-left-color:#d1ad55}
 .dcov.dct-type .dcv-main,.dcov.dct-min .dcv-main,.dcov.dct-fb .dcv-main{margin-top:auto;margin-bottom:auto;padding-top:24px;padding-bottom:24px}
-.dcov.dct-type .dcv-lead h2,.dcov.dct-fb .dcv-lead h2{font-size:clamp(46px,14.5vw,118px);line-height:max(.9em,23px)}
+.dcov.dct-type .dcv-lead h2,.dcov.dct-fb .dcv-lead h2{font-size:clamp(46px,14.5vw,118px);line-height:max(.9em,23px)}/* self-check 15 Dec 2026: Newsprint's Playfair reaches further above and below its letters than the other themes' type, so at .9 one line's descenders touched the next line's capitals */html:is([data-theme=press],[data-theme=pressd]) .dcov:is(.dct-type,.dct-fb) .dcv-lead h2{line-height:1.06}
 .dcov.dct-type .dcv-lead.long h2,.dcov.dct-fb .dcv-lead.long h2{font-size:clamp(38px,11.2vw,88px)}
 .dcov.dct-min .dcv-lead h2{font-size:clamp(40px,12vw,96px)}
 .dcov.dct-type .dcv-num,.dcov.dct-fb .dcv-num,.dcov.dct-min .dcv-num{display:block;align-self:flex-end;position:relative;margin:14px calc(var(--gp,24px) + 14px) 0 0;z-index:0;font:400 clamp(110px,32vw,260px)/.8 var(--disp,Georgia,serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);pointer-events:none;user-select:none}
@@ -5095,7 +5095,7 @@ html.magx #grid.fed .wmom.fd-spl img{filter:none}
 #grid .card.card:is(.list-row,.nr-row,.nr-late).noimg::before{content:none!important;display:none!important}
 #grid .card.card.list-row.noimg{grid-template-columns:minmax(0,1fr) auto!important;border-left:3px solid color-mix(in srgb,var(--b,var(--a1)) 70%,transparent);padding-left:12px}
 #grid .card.card.list-row.noimg>.tx{grid-column:1!important}
-#grid:is(:not([data-w=mag]),.nrp) .card.card:is(.nr-row,.nr-late):not(.nr-m:where(#grid:not(.nrp) *)).noimg{grid-template-columns:minmax(0,1fr)!important;border-left:3px solid color-mix(in srgb,var(--b,var(--a1)) 70%,transparent);padding-left:12px!important}
+/* self-check 15 Dec 2026 (Fold, 130%): the colored bar this rule drew is switched off for these cards (border-left-width:0!important above), and the 12px gap that went with it indented them past the lead card for no reason */#grid:is(:not([data-w=mag]),.nrp) .card.card:is(.nr-row,.nr-late):not(.nr-m:where(#grid:not(.nrp) *)).noimg{grid-template-columns:minmax(0,1fr)!important;padding-left:0!important}
 /* High Contrast boxes every card in: a card with no picture keeps the same inset on the right as on the left, or its summary runs into the border */
 html.hc #grid:is(:not([data-w=mag]),.nrp) .card.card:is(.nr-row,.nr-late).noimg{padding-right:12px!important}
 #grid:is(:not([data-w=mag]),.nrp) .card.card:is(.nr-row,.nr-late):not(.nr-m:where(#grid:not(.nrp) *)).noimg>.tx{grid-column:1!important}
