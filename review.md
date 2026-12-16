@@ -1,10 +1,8 @@
 # A second look at the app change
 
-Read Dec 15, 9:15 PM Pacific, against `origin/main` (2,332 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 15, 9:17 PM Pacific, against `origin/main` (2,233 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** The CSS only changes narrow-body medium cards with .noimg:not(.nr), nothing search-specific, so this changelog line doesn't match the change and states a fix the code doesn't make.  
-  `A story with no picture no longer leaves an empty dark band above its headline in search.`
-- **Likely wrong:** No change in this diff touches the magazine cover or photo credit, so this changelog entry describes a fix that was not made.  
-  `On a small phone with large text, the photo credit on the magazine cover`
-- **Likely wrong:** The old rule is replaced by a rule that zeroes padding-left on every matching card, including in High Contrast, where the added rule says the 12px gap must be kept, so words touch the box there.  
+- **Likely wrong:** The comma makes this a media query list (OR), so the rule also applies on narrow but short screens, while the comment says it only applies where the stories sit side by side.  
+  `@media (min-width:521px),(max-height:779px){.dcov .dcv-lines .dcv-l small{display:flex;align-items:flex-end;min-height:2.4em}}`
+- **Likely wrong:** The rule that was meant to be restricted to non-High-Contrast now sets padding-left:0 with the grid-template-columns line removed, so the single-column override is lost for these cards and they may keep a multi-column layout.  
   `*)).noimg{padding-left:0!important}`
