@@ -9620,7 +9620,10 @@ function setBlocks(head,B,first,step){
       keepSet=new Set(F);/* the catch-up redraw itself never asks for another: what it leaves alone on screen (a clock line that ticked over meanwhile) waits for the next redraw that has news */const HL=F===O?O:O.slice(j1+1,j2);if(!SBGO){SBHOLD=HL;SBSEL=S.sel}for(let i=ch.length;i--;)if(!keepSet.has(ch[i]))ch.splice(i,1);
       /* a held card still opens its own story: its place in the list is taken from the same story's card in the new page */
       {const at=new Map();for(const n of N)if(n.querySelectorAll)for(const c of n.matches('[data-i]')?[n,...n.querySelectorAll('[data-i]')]:n.querySelectorAll('[data-i]')){const h=chref(c);if(h)at.set(h,c.dataset.i)}
-       for(const l of HL)for(const c of l.matches('[data-i]')?[l,...l.querySelectorAll('[data-i]')]:l.querySelectorAll('[data-i]')){const ix=at.get(chref(c));if(ix!==undefined&&c.dataset.i!==ix)c.dataset.i=ix}}
+       for(const l of HL)for(const c of l.matches('[data-i]')?[l,...l.querySelectorAll('[data-i]')]:l.querySelectorAll('[data-i]')){const h=chref(c);let ix=at.get(h);
+        /* a held card whose story is not among the new page's first pieces (it dropped out of the page, or sits further down than was drawn) still points at its own story, never at whatever now sits at its old number */
+        if(ix===undefined&&h&&(cur[+c.dataset.i]||{}).link!==h){let j=cur.findIndex(x=>x&&x.link===h);if(j<0){const a=Object.values(items).flat().find(x=>x&&x.link===h);if(a)j=cur.push(a)-1}if(j>=0)ix=String(j)}
+        if(ix!==undefined&&c.dataset.i!==ix)c.dataset.i=ix}}
       if(SBHOLD&&!SBT)SBT=setTimeout(sbFree,1500)}}}
    /* a tip on show stays where it is, beside the piece it sat under */
    {const tp=g.querySelector(':scope>[data-tip]'),pv=tp&&tp.previousElementSibling;if(pv&&keepSet.has(pv)&&!keepSet.has(tp)){F.splice(F.indexOf(pv)+1,0,tp);keepSet.add(tp)}}
@@ -15716,8 +15719,8 @@ function galWire(g){
 /* ===================== swipe cards, pull to refresh ===================== */
 const SW={c:null};
 /* a card's story is found by its link, so a list that re-renders mid-gesture can't point an action at a different story */
-const cardStory=c=>{const l=chref(c);return (l&&cur.find(x=>x.link===l))||(c&&cur[+c.dataset.i])||null};
-/* a button inside a card (star, why) names its story by number; the card's address wins when the list behind it was rebuilt */const curAt=(el,i)=>{const a=cur[+i],c=el&&el.closest&&el.closest('[data-href],a[href][data-i]'),l=chref(c);return l&&(!a||a.link!==l)?cardStory(c)||a:a};
+/* a card with an address opens that story or nothing: its number is trusted only when it has no address */const cardStory=c=>{const l=chref(c);return l?cur.find(x=>x.link===l)||Object.values(items).flat().find(x=>x&&x.link===l)||null:(c&&cur[+c.dataset.i])||null};
+/* a button inside a card (star, why) names its story by number; the card's address wins when the list behind it was rebuilt */const curAt=(el,i)=>{const a=cur[+i],c=el&&el.closest&&el.closest('[data-href],a[href][data-i]'),l=chref(c);return l&&(!a||a.link!==l)?cardStory(c):a};
 function swEnd(){const c=SW.c,act=SW.act;SW.act=false;if(!c)return;SW.c=null;const lab=$('#swl');
  const w=c.offsetWidth,dx=SW.dx||0,hit=Math.abs(dx)>Math.min(110,w*.32);
  c.style.transition='transform .28s cubic-bezier(.2,.7,.2,1)';c.style.transform='';setTimeout(()=>{c.style.transition='';c.style.zIndex=''},300);
@@ -15795,7 +15798,7 @@ let RD_CONT=false;/* set only by the Continue reading row: every other way into 
 function cardTap(c){
  if(c&&c.matches&&c.matches('.cr'))RD_CONT=true;
  /* David 15 Dec 2026 (Fold video): a card kept opening another story - the list behind the cards had been rebuilt in the background and its number now pointed elsewhere. The card's own address decides; the number is only a fallback */
- const l=chref(c),a=(l&&(cur.find(x=>x.link===l)||Object.values(items).flat().find(x=>x&&x.link===l)))||cur[+c.dataset.i];if(!a)return;
+ const a=cardStory(c);if(!a)return;
  if(!isOn('dtap')){openTx(c,a);return}
  const now=Date.now();
  if(DTAP.c===c&&now-DTAP.t<320){clearTimeout(DTAP.h);DTAP.c=null;toggleSave(a);toast(isSaved(a)?'Saved':'Removed from saved');if(!cardMarks(a))render();return}

@@ -50,7 +50,11 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
   S.sel='all';render();await wait();quiet();await wait();const tv=[...g.querySelectorAll('[data-href],a[href]')].find(c=>{const r=c.getBoundingClientRect();return r.width&&r.bottom>120&&r.top<innerHeight-120&&/w\.test/.test(chref(c))}),th=tv&&chref(tv);let ta=null;for(const f of S.feeds)for(const x of items[f.id]||[])if(x.link===th)ta=x;
   if(ta)ta.title='All Stories headline corrected under your eyes';quiet();await wait();const allHeld=!!ta&&tv.isConnected&&!g.textContent.includes('corrected under your eyes')&&!!SBHOLD;
   Object.defineProperty(document,'hidden',{get:()=>true,configurable:true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden;await wait();const allFreed=!SBHOLD&&g.textContent.includes('corrected under your eyes');
-  return {allHeld,allFreed,m2,heldCover,putAway,held,opens,freed,moved,top,eq2,diff2,cvA,cvB,other,d0,d2,n0,same1,gone1,n1:a1.length,same2,cover2,swapped,shows,same3,equal:patched===full,diff:at<0?'':patched.slice(Math.max(0,at-80),at+120)+'  ||  '+full.slice(Math.max(0,at-80),at+120),kept:SBKEPT}});
+  /* 7: while that stretch is held, its story drops out of the page and a newer one arrives above: every held card must still point at its own story (David 15 Dec 2026, Fold: a card opened its neighbor's story) */
+  let mis=null,heldN=0;{const tv2=[...g.querySelectorAll('[data-href],a[href]')].find(c=>{const r=c.getBoundingClientRect();return r.width&&r.bottom>120&&r.top<innerHeight-120&&/w\.test/.test(chref(c))});let tb=null;for(const f of S.feeds)for(const x of items[f.id]||[])if(x.link===chref(tv2))tb=x;if(tb){tb.title='Held again for step 7';quiet();await wait()}
+   if(SBHOLD&&tb){const ta=tb;for(const f of S.feeds){const L=items[f.id]||[],k=L.indexOf(ta);if(k>=0)L.splice(k,1)}const f0=S.feeds[0];(items[f0.id]=items[f0.id]||[]).unshift({...ta,link:ta.link+'-newer',title:'A newer story arrives above',date:Date.now()});quiet();await wait();
+   const hc=[...(SBHOLD||[])].flatMap(l=>l.matches('[data-i]')?[l,...l.querySelectorAll('[data-i]')]:[...l.querySelectorAll('[data-i]')]).filter(c=>c.isConnected&&chref(c));heldN=hc.length;/* a card whose story is gone from the app opens nothing, never a neighbor */mis=hc.filter(c=>{const s=cardStory(c),own=cur.find(x=>x.link===chref(c));return (s&&s.link!==chref(c))||(own&&cur[+c.dataset.i]!==own)}).map(chref)}}
+  return {allHeld,allFreed,m2,heldCover,putAway,held,opens,freed,moved,top,eq2,diff2,cvA,cvB,other,d0,d2,n0,same1,gone1,n1:a1.length,same2,cover2,swapped,shows,same3,equal:patched===full,diff:at<0?'':patched.slice(Math.max(0,at-80),at+120)+'  ||  '+full.slice(Math.max(0,at-80),at+120),kept:SBKEPT,mis,heldN}});
  ck(W+' a redraw with nothing new leaves every piece of the page in place',r.n0>5&&r.same1===r.n0&&r.n1===r.n0,JSON.stringify({n0:r.n0,same1:r.same1,n1:r.n1,swapped:r.gone1}));
  ck(W+' the cover is drawn once: redraws during and after its opening seconds leave it be',r.cvA&&r.cvB,JSON.stringify({during:r.cvA,after:r.cvB}));
  ck(W+' stories arriving for another site leave the cover in place',r.cover2&&r.same2>=r.n0-3,JSON.stringify({same2:r.same2,n0:r.n0,cover2:r.cover2,issue:[r.d0,r.d2]}));
@@ -64,6 +68,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
  ck(W+' All Stories keeps every piece on a redraw with nothing new, and is what a full redraw makes',r.other.all.n>3&&r.other.all.st>=r.other.all.n-1&&r.other.all.eq,JSON.stringify(r.other.all));
  ck(W+' a single site page is still written whole',r.other.site.st===0&&r.other.site.n>0,JSON.stringify(r.other.site));
  ck(W+' All Stories: a headline changing on screen is held back, and applied when the app is put away',r.allHeld&&r.allFreed,JSON.stringify({held:r.allHeld,freed:r.allFreed}));
+ ck(W+' All Stories: cards held on screen still point at their own story after the list behind them changes',r.mis&&r.heldN>0&&!r.mis.length,JSON.stringify({heldN:r.heldN,mis:r.mis}));
  ck(W+' no page errors',!errs.length,errs[0]);
  await b.close()}
  console.log('keep_redraw',bad?bad+' FAILED':'all passed');process.exit(bad?1:0);
