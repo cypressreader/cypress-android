@@ -20,7 +20,7 @@ const BODY = '<p>' + Array.from({ length: 14 }, (_, i) => 'The decision landed l
       await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.sel = 'we'; render() });
       await p.waitForSelector('.we-sc .we-pg', { timeout: 30000 }); await p.waitForTimeout(3000);
       const st = () => p.evaluate(() => { const sc = document.querySelector('.we-sc'), pg = sc.children[WE.pg | 0]; return { open: WE.sp != null, pages: document.querySelectorAll('.we-sp').length, on: (pg && pg.getAttribute('aria-label') || ''), n: sc.children.length } });
-      const sec = await p.evaluate(B => { const sc = document.querySelector('.we-sc'), from = [...sc.children].findIndex(x => x.id === 'we-s4'), link = sc.children[from].querySelector('a[data-we]'), i = +link.dataset.we; WE.go(from, 1); acPut(WE.cur[i].link, B); weRead(i, from); return sc.children[from].getAttribute('aria-label') }, BODY);
+      const sec = await p.evaluate(B => { const sc = document.querySelector('.we-sc'), /* any section with a story will do: an issue can go out without one section (20 Dec 2026 had no Technology, and this guard stopped the build) */ ks = [...sc.children], s4 = ks.findIndex(x => x.id === 'we-s4' && x.querySelector('a[data-we]')), from = s4 >= 0 ? s4 : ks.findIndex((x, n) => n > 2 && /^we-s\d/.test(x.id) && x.querySelector('a[data-we]')), link = sc.children[from].querySelector('a[data-we]'), i = +link.dataset.we; WE.go(from, 1); acPut(WE.cur[i].link, B); weRead(i, from); return sc.children[from].getAttribute('aria-label') }, BODY);
       await p.waitForTimeout(2500);
       const a = await st();
       if (!a.open || !a.pages) { bad(w.name + ': the story did not open, so nothing was tested'); await app.close(); continue }
