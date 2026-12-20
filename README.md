@@ -2,33 +2,29 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**The week so far:** 7 nights checked, 406 screens photographed. **0 broken, 5 that look wrong, 74 small details**. Looking at the photographs has cost about $1.64 this week.
+**The week so far:** 7 nights checked, 406 screens photographed. **0 broken, 4 that look wrong, 73 small details**. Looking at the photographs has cost about $1.64 this week.
 
-## Sunday, December 20 - app 1.502
+## Sunday, December 20 - app 1.503
 
-- **Looks wrong** - The Daily, at the top. In the Daily cover on the left, the 'Play Daily' button sits low in its box, leaving an empty gap under the '40 stories · 1 hr 32 min' line, so the card looks unbalanced and misaligned.  
-  Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-20/04-daily.jpg)
-- **Small detail** - The Daily, at the top. At the bottom of the left column, the "INSIDE · DECEMBER 20 · 40 stories" heading is cut off by the screen edge, and the second "Play Daily" box looks cramped, with the button sitting tight against the card's right and bottom borders.  
-  Seen on the unfolded Fold, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-20/01-daily.jpg)
-- **Small detail** - A story, first page. In the story's opening paragraph on the right, the large drop-cap "O" is separated from the rest of its word, so it reads as "O fficials" with a visible gap.  
+- **Small detail** - A story, first page. In the left column the 'All Stories' title wraps onto two lines and crowds the top bar, so it looks cramped next to the other screens, where the header is a single line.  
   Seen on the unfolded Fold, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-20/01-story.jpg)
-- **Small detail** - A story, first page. The first paragraph runs right up to the edge of the screen, so 'despite' ends almost at the edge, past the right margin used by the heading and the picture.  
-  Seen on a phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-20/02-story.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The page behind the comic is a grayer, cooler beige than the warm cream of the other reading screens. It looks like a slightly different theme.  
-  Seen on a phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-20/02-comic.jpg)
-- **Small detail** - All Stories. The 'Mark read' label and the round arrow button at the bottom of the 'Last hour' heading sit lower than the heading text, so they do not line up with it.  
+- **Small detail** - Search, looking for "council". The search box outline is drawn with a doubled, offset line along its bottom edge, so the field looks slightly messy.  
+  Seen on the unfolded Fold, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-20/01-search.jpg)
+- **Small detail** - The Daily, a screen or two down. The first story in the list has no divider line below it, while the other stories do. The Ledger and Signal cards run together with no rule between them, so the spacing between cards looks uneven.  
+  Seen on a phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-20/02-daily-lower.jpg)
+- **Small detail** - The Daily, at the top. The Daily's cover stats are split into two small boxes that wrap awkwardly. "40 STORIES / 78 MINUTES" sits above "39 READY OFFLINE / NO. 354", each with its own rules, and the figures disagree with the "1 hr 21 min" shown in the player below.  
+  Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-20/04-daily.jpg)
+- **Small detail** - All Stories. The "Last hour" heading is cut off at the bottom edge of the screen, and the "Mark read" label sits low, out of line with the heading.  
   Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-20/04-all.jpg)
-- **Small detail** - A story, first page. The first paragraph's large drop-cap 'O' is separated from the rest of the word, so it reads as 'O fficials'. The drop-cap sits slightly too high and leaves a gap before the text.  
-  Seen on a phone, text at 130%, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-20/05-story.jpg)
-- **Small detail** - The Daily, a screen or two down. The "+13 more sites" line is indented a few pixels to the right of the "1 min ago" line above it. The two lines do not share a left edge.  
-  Seen on a small phone, text at 115%, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-20/06-daily-lower.jpg)
-- **Small detail** - Search, looking for "council". The "Offline · showing saved stories" label sits directly under the search box, almost touching its bottom border. It looks cramped, and it is off-center compared with the search box above it.  
+- **Small detail** - Search, looking for "council". The search result cards are inconsistent. The first has a lighter gradient background than the second, and the second has an uneven headline wrap that leaves a short orphan line.  
+  Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-20/04-search.jpg)
+- **Small detail** - Search, looking for "council". The black 'Offline · showing saved stories' label sits tight under the search box and is not centered on the screen. It looks squeezed in and slightly off from the header above it.  
   Seen on a small phone, text at 115%, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-20/06-search.jpg)
-- **Small detail** - A story, first page. The article's drop cap 'O' is separated from the rest of the word, so the first line reads 'fficials' and looks misaligned. The drop cap also doesn't sit neatly against the first two lines of text.  
-  Seen on the unfolded Fold, normal text, night, Sepia Rosewood theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-20/07-story.jpg)
-- **Small detail** - Search, looking for "council". In the 'Also in this edition' strip on the right, the headline 'Internationalization-heavy…' is broken mid-word as 'Internationalizat / ion-heavy…', which looks awkward.  
+- **Small detail** - The Daily, at the top. The 'Inside · December 20' chips at the bottom left are cut off, with the third chip's top edge peeking out below the first two. It looks like a half-hidden row.  
+  Seen on the unfolded Fold, normal text, night, Sepia Rosewood theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-20/07-daily.jpg)
+- **Small detail** - Search, looking for "council". In the 'Also in this edition' list on the right, the third entry's headline breaks in the middle of a word ('Internationalizat / ion-heavy…'). It looks like a clumsy break.  
   Seen on the unfolded Fold, normal text, night, Sepia Rosewood theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-20/07-search.jpg)
-- **Small detail** - Saved stories, with nothing saved. In the 'Also in this edition' strip on the right, the headline 'Internationalization-heavy…' is split mid-word as 'Internationalizat / ion-heavy…'.  
+- **Small detail** - Saved stories, with nothing saved. In the 'Also in this edition' list on the right, the third entry's headline breaks in the middle of a word ('Internationalizat / ion-heavy…'). It looks like a clumsy break.  
   Seen on the unfolded Fold, normal text, night, Sepia Rosewood theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-20/07-saved.jpg)
 
 ## Saturday, December 19 - app 1.502
