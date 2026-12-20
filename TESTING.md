@@ -3481,3 +3481,9 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - Search on a phone, a story with no picture: no tall empty dark band above the headline.
 - Fold, Daily cover: the two small stories side by side start their headlines level, even when one label wraps.
 - Fold, Daily list: cards with no picture line up with the lead card's left edge.
+
+## Unreleased (20 Dec 2026): Play Daily box, drop cap, Settings rows, replacement sources
+- [ ] Fold, Newsprint (also High Contrast at larger text): on the Daily cover the Play Daily button fills its own row under the "40 stories" line, no hole beside it. Phone: button still sits beside the words.
+- [ ] A story's first big letter sits tight against its word ("Officials", not "O fficials") in Black & White, Sepia Rosewood and Cypress, at normal and larger text.
+- [ ] Settings in Newsprint and Black & White: rows are evenly spaced; the privacy line has room at larger text.
+- [ ] Add a site > browse: the 16 suggested sites that had stopped loading now show stories.
