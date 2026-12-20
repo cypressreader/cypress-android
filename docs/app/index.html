@@ -16336,8 +16336,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.15b';const APP_LABEL='1.502';
-const CHANGES=["In the Newsprint theme, the lines of the big headline on the Daily cover no longer touch.","A story with no picture no longer leaves an empty dark band above its headline in search.","On a wide screen, the small stories side by side on the Daily cover start their headlines level.","On a wide screen, stories without pictures in the Daily line up with the story above them."];
+const APP_VERSION='2026.12.20a';const APP_LABEL='1.503';
+const CHANGES=["On a wide screen, the Play Daily button on the Daily cover fills its row instead of leaving an empty gap beside it.","The large first letter of a story now sits snug against its word.","In the Newsprint and Black & White themes, the rows in Settings are evenly spaced, and the privacy line has more room at larger text sizes.","Sixteen suggested sites that had stopped loading show their stories again."];
 const DEF_ON=new Set(['pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
