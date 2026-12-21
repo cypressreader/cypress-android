@@ -2,7 +2,32 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**The week so far:** 7 nights checked, 406 screens photographed. **0 broken, 4 that look wrong, 73 small details**. Looking at the photographs has cost about $1.64 this week.
+**The week so far:** 7 nights checked, 406 screens photographed. **0 broken, 6 that look wrong, 71 small details**. Looking at the photographs has cost about $1.63 this week.
+
+## Monday, December 21 - app 1.503
+
+- **Looks wrong** - The Daily, at the top. In the Daily cover's two small columns, the headline "Q&A: the engineer who rebuil…" is cut off with an ellipsis after three lines, while the neighbouring headline shows in full. The "FROM THE MARGIN" label wraps onto two lines, so the two columns do not line up.  
+  Seen on the unfolded Fold, text at 115%, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-21/03-daily.jpg)
+- **Looks wrong** - A story opened with no connection. In the left column the 'All Stories' title is pushed up so its top is cut off by the top edge, and the offline pill sits tight under it; the header is cramped and the title is clipped.  
+  Seen on the unfolded Fold, text at 130%, day, Newsprint theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-21/06-story.jpg)
+- **Small detail** - The Daily, a screen or two down. The headline "Why the price of bread moved twice in one month" runs right up to the right edge of the list and almost touches it, with no margin, unlike the other cards.  
+  Seen on a phone, normal text, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-21/01-daily-lower.jpg)
+- **Small detail** - The Daily, at the top. The 'Today' and 'This week' tab labels look faint and light against the page. The inactive 'This week' tab is the hardest to read.  
+  Seen on a small phone, text at 130%, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-21/02-daily.jpg)
+- **Small detail** - A comic strip opened (one picture and a caption; there is no article). In the open comic on the right, the picture is not centered in its column and there is a large empty area below the caption. The Panels story has no article text, so this is only a minor detail.  
+  Seen on the unfolded Fold, text at 115%, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-21/03-comic.jpg)
+- **Small detail** - All Stories. The Developing row is crowded. The red dot is pressed against the left edge, and the pill after 'Rain 17' is cut off at the right edge.  
+  Seen on a small phone, normal text, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-21/05-all.jpg)
+- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The page behind the comic is a cool grey-green, while the top bar and bottom strip are warm cream. The mismatch looks like a piece of a different color theme.  
+  Seen on a small phone, normal text, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-21/05-comic.jpg)
+- **Small detail** - Settings. The 'Settings' title at the top left is clipped along its bottom edge, so the descenders of the letters are cut off.  
+  Seen on the unfolded Fold, text at 130%, day, Newsprint theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-21/06-settings.jpg)
+- **Small detail** - Settings. The 'Downloads & offline' row at the bottom has its subtitle text cut off by the bottom edge of the screen.  
+  Seen on the unfolded Fold, text at 130%, day, Newsprint theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-21/06-settings.jpg)
+- **Small detail** - The Daily, a screen or two down. At the top of the list, the section label above "Next up" ("5 STORIES") is sliced in half by the header bar, so only the bottom of the letters shows.  
+  Seen on a phone, text at 115%, night, Black & White theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-21/07-daily-lower.jpg)
+- **Small detail** - The Daily, at the top. The Edition tab in the bottom bar has no small square badge, while the same tab shows one on the All and Saved screens, so the bar is inconsistent from screen to screen.  
+  Seen on a small phone, normal text, night, High Contrast theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-21/08-daily.jpg)
 
 ## Sunday, December 20 - app 1.503
 
@@ -154,30 +179,5 @@ Every night the app is opened in eight awkward situations (small screens, larger
 - **Small detail** - Settings. The left settings list and the right Look panel use different left edges. The 'Light, dark or Dynamic' heading and its description sit a few pixels further right than the 'Easier to see' heading and the settings rows above them.  
   Seen on the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-15/08-settings.jpg)
 
-## Monday, December 14 - app 1.500
-
-- **Small detail** - All Stories. The cover story card shows only the one-word title "Coffee" under a large bridge picture, leaving a wide empty gap before the divider line below it. The gap looks uneven next to the other spacing on the page.  
-  Seen on a phone, text at 115%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-14/01-all.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic page has a slightly different grey background from the white header and the white "1 OF 2" footer strip. The page looks patchy, with a visible tone change at the bottom.  
-  Seen on a phone, text at 115%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-14/01-comic.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top of the list, a headline is cut off by the header, so only the bottom of its first line shows as a sliver under the tab underline. It looks like clipped text, though it is only scrolling under the header.  
-  Seen on a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-14/02-daily-lower.jpg)
-- **Small detail** - A story, first page. In the story's first paragraph the large gold drop-cap "O" is followed by a gap, so it reads as "O fficials". The cap looks detached from the rest of the word.  
-  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-14/03-story.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). A gold vertical line runs down the edge between the list and the comic pane. It is not there on the story screen, so it looks like a stray divider.  
-  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-14/03-comic.jpg)
-- **Small detail** - The Daily, at the top. A large round grey touch-ripple blob sits over the right side of the cover, partly over the date line 'TUESDAY MORNING', making the red text harder to read. It looks like a stray overlay left on the screen.  
-  Seen on a phone, text at 130%, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-14/04-daily.jpg)
-- **Small detail** - All Stories. The first story card has a grey, washed-out background with a dim red 'H' letter. The headline sits tight against the bottom bar so the card looks cut off, but this is mostly the fixed bar covering it.  
-  Seen on a phone, text at 130%, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-14/04-all.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top of the scrolling list on the left, the previous card's text ("26 min ago · 2-min read") is sliced in half by the tab bar edge, so the line looks cut off.  
-  Seen on the unfolded Fold, normal text, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-14/06-daily-lower.jpg)
-- **Small detail** - A story opened with no connection. On the left list, the "Offline · showing saved stories" label sits right against the list below, and the "2 earlier updates on this story" box is clipped under the header line. This is a scrolled crop and looks cramped.  
-  Seen on the unfolded Fold, normal text, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-14/06-story.jpg)
-- **Small detail** - Settings. The "Bigger buttons" switch is drawn with a filled square at its left and a mostly empty box. It looks different from the other switch below it, so it is hard to tell whether it is on or off.  
-  Seen on the unfolded Fold, normal text, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-14/06-settings.jpg)
-- **Small detail** - Settings. The close (×) button at the top right has a thick gold ring that sits very close to the right and top edges of the screen. The small × inside looks tiny and off-balance next to the large ring, and the 'Settings' title is smaller and lighter than the headings on the other screens.  
-  Seen on a small phone, text at 130%, night, Cypress theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-14/08-settings.jpg)
-
 ---
-Tonight's photographs, all of them: [nights/2026-12-20](nights/2026-12-20). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
+Tonight's photographs, all of them: [nights/2026-12-21](nights/2026-12-21). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
