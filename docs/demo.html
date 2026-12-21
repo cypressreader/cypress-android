@@ -7249,7 +7249,7 @@ function genBest(d){
  return wrap.children.length>1?wrap:top;
 }
 /* a page that gives no story says what it is instead (a video, a gallery, a Google News link, a subscriber gate), so the log and the reader can explain it; nothing is made up for it */
-const XK=new Map();
+const XK=new Map(),BULW=new Set();/* BULW: stories written wholly as bullet points: short, but whole, so no other route is searched for 'the rest' */
 /* THE VIDEO ON A VIDEO PAGE (David, 2 Dec 2026: "We already have a video player in the app... we can put the video
    in so people can watch it"). A page with no article was classed `video` and short-circuited to a note saying so,
    which cost the reader a tap to be told there was nothing to read. The classifier already holds the page's HTML,
@@ -7363,6 +7363,11 @@ function extract0(html,base,MT){
     if(gl>=300&&(EXMODE==='gen'||!node||(gl>=700&&gl>=curLen*GENX))){try{gn.generic=true}catch(e){}node=gn}}
   }catch(e){}}
  }
+ /* a story written wholly as bullet points (the Independent's 'bulletin' pages, reported 17 Dec 2026) has no paragraphs for either finder to count: the longest list of full sentences is the story. Lists of links, comments and menus don't qualify */
+ if(!node)try{let bl=null,bn=299;d.querySelectorAll('ul,ol').forEach(u=>{if(u.closest('[class*="comment" i],[id*="comment" i],[class*="related" i],[hidden],[aria-hidden="true"]'))return;
+  const tx=[...u.children].filter(x=>x.tagName==='LI').map(x=>x.textContent.replace(/\s+/g,' ').trim()),n=tx.join('').length,k=[...u.querySelectorAll('a')].reduce((q,x)=>q+x.textContent.length,0);
+  if(n>bn&&k<n*.4&&tx.filter(t=>t.length>=50&&/[.!?…]["'”’)]*$/.test(t)).length>=Math.max(3,tx.length*.6)){bn=n;bl=u}});
+  if(bl){const w=d.createElement('div');w.append(bl.cloneNode(true));node=tidyFrag(clean(w,base));pruneJunk(node);if(BULW.size>300)BULW.clear();BULW.add(base)}}catch(e){}
  const keepImgs=(frag,paras)=>{
   const figs=node?[...node.querySelectorAll('figure,img')].filter(x=>x.tagName==='FIGURE'||!x.closest('figure')).slice(0,8):[];
   paras.forEach((x,i)=>{
@@ -11247,6 +11252,7 @@ const HYDRATED=/(^|\.)(reuters\.com|bloomberg\.com)$/i;
 /* how a finished story usually ends: a sign-off, a reporter tag, an end mark */
 const ENDMARK=/(reporting by|writing by|editing by|additional reporting|compiled by|contributed to this (report|story)|\(reuters\)|\(ap\)|all rights reserved|©\s*\d{4}|this (story|article) (was|has been) (updated|corrected|first published)|originally published|follow [^.]{2,40} on (x|twitter|facebook|instagram)|sign up for|subscribe to|the author is|read more:|^\W*(end|-30-|###)\W*$)/im;
 function looksIncomplete(text,url){
+ if(BULW.has(url))return false;
  const t=String(text||'').replace(/\s+/g,' ').trim(),words=t?t.split(' ').length:0;let h='';try{h=new URL(url).hostname}catch(e){}
  if(HYDRATED.test(h))return true;
  if(words>=500)return false;
@@ -11662,7 +11668,7 @@ function truncReason(n,url,own){
  if(!n)return 'no text';
  const t=String(n.textContent||'').replace(/\s+/g,' ').trim(),words=t?t.split(' ').length:0;
  /* a story the site's own page gave us in full (200 words or more, nothing else wrong below) is simply a short story: searching other routes for it only made the reader wait */
- if(words<500&&!(own&&words>=200))return 'under 500 words';
+ if(words<500&&!(own&&(words>=200||BULW.has(url))))return 'under 500 words';
  if(n.nofree)return 'the page marks the story as not free';
  const tail=t.slice(-400);
  for(const el of Array.from(n.children||[]).slice(-4)){
@@ -11925,7 +11931,7 @@ async function openReader(a){/* R3 P11: the phone's text size is measured before
   foldBoiler(body,a);
   if(n.gated_preview&&src===a.link)gatePreviewUi(body,a);
   /* an honest fallback: a result that is suspiciously short, or a page that was mostly promotions, says so and offers the real page */
-  if(!n.pw&&!(n.gated_preview&&src===a.link)){const wc=body.textContent.trim().split(/\s+/).filter(Boolean).length,adh=!!(typeof JK!=='undefined'&&JK.last&&JK.last[0]&&JK.last[0].r==='undone')||legalLeft(body)>=2;if(wc<140||adh){if(!note.isConnected&&body.parentNode)body.parentNode.insertBefore(note,body);note.hidden=false;note.innerHTML='<span class="sbadge">'+(adh?'Cluttered page':'Very short')+'</span>'+(adh?'This page was mostly promotions, so the text may be incomplete. ':'This may not be the whole story. ')+'<button type="button" class="lnk" data-web="1">View the site in the app</button>'}}
+  if(!n.pw&&!(n.gated_preview&&src===a.link)){const wc=body.textContent.trim().split(/\s+/).filter(Boolean).length,adh=!!(typeof JK!=='undefined'&&JK.last&&JK.last[0]&&JK.last[0].r==='undone')||legalLeft(body)>=2;if(wc<140&&!BULW.has(src)||adh){if(!note.isConnected&&body.parentNode)body.parentNode.insertBefore(note,body);note.hidden=false;note.innerHTML='<span class="sbadge">'+(adh?'Cluttered page':'Very short')+'</span>'+(adh?'This page was mostly promotions, so the text may be incomplete. ':'This may not be the whole story. ')+'<button type="button" class="lnk" data-web="1">View the site in the app</button>'}}
   if(/^Loading the full story/.test(note.textContent)||note.dataset.wd){note.textContent='';note.hidden=true;delete note.dataset.wd}
   if(S.autoReader&&R.web&&R.auto)toggleWeb();
  }else if(bodyFull(body)&&!gated){a.tier='feed';note.textContent='';note.hidden=true;markReady(a.link)
