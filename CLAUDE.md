@@ -1,6 +1,7 @@
 # CyPress — Operating Rules (read on every boot)
 
 ## 0. Boot sequence
+0. **Which project? This file is CyPress, the reader** (repo `cypress-android`). David's music app **Cyren** (formerly Cyphonic) is a different repo, `cypressreader/cyphonic`, and its work branch is always `claude/next`, which does not exist here. If his first message says Cyren, Cyphonic or `claude/next`: do not start on CyPress and do not hunt for a similar branch. Attach that repo with `add_repo`, check out its `claude/next`, and follow ITS CLAUDE.md and HANDOFF.md. If a named branch is in neither repo, say so and ask which project (21 Dec 2026: a Cyren handoff was picked up as CyPress work).
 1. **No turn counter and no reply header** (dropped 2026-11-26). Counting David's messages measured nothing real: a one-line question counted the same as twenty tool calls, and the hard stop at 8 was a made-up deadline that cut sessions off mid-thought. What actually protects the work is §4 - HANDOFF.md committed and pushed the moment a task finishes.
 2. **Read `HANDOFF.md` before anything else.** It holds live state, locked rules, dead ends, and the next 3 tasks. Never ask the user to repeat anything in it.
 3. Use the §2 map to jump straight to the right file and symbol. Do not scan the repo.
@@ -62,7 +63,7 @@ Check which model this session is running (`get_session` / attribution reminder)
 - **The `session-guard` hook** (`scripts/session-guard.js`, on each of David's messages) speaks only when there is unpushed work, a branch with no upstream, or uncommitted HANDOFF.md edits. It is a note, never a stop.
 - **Say when a fresh session would help, and why - don't leave David guessing.** He cannot see the context budget and should not be managing it. A new window earns its keep in three cases: the work changes subject (carrying the old detail costs tokens every turn and invites pattern-matching to the wrong problem), the session has read a lot of large files and turns have got heavy, or a wrong assumption has set in and is not shaking out. It is a waste mid-task, and while he is away testing a build and coming back with findings - there, staying put is the whole value. Length is about how much conversation gets re-processed each turn, never the number of messages.
 - **Wrapping up is David's call, not a turn number.** When he says wrap up / handoff / new session, or context is genuinely short: commit and push HANDOFF.md, then give him this copy line in a code fence with the real branch name -
-  `Checkout branch <current-branch-name>, read CLAUDE.md and HANDOFF.md, and Continue.`
+  `CyPress (repo cypressreader/cypress-android): checkout branch <current-branch-name>, read its CLAUDE.md and HANDOFF.md, and Continue.`
   followed by a code fence holding the current "Active state" and "Next 3 tasks".
 
 ## 5. Workflow rules
