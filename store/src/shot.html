@@ -24,6 +24,8 @@ p{font:400 37px/1.38 Inter;opacity:.82;margin:28px auto 0;max-width:860px}
 .trio .a{transform:translateX(-50%) translateX(-300px) rotate(-8deg) scale(.9);top:780px}
 .trio .c{transform:translateX(-50%) translateX(300px) rotate(8deg) scale(.9);top:780px}
 .trio .b{z-index:3}
+/* two screens of an open foldable, one below the other */
+.duo .ph{border-radius:44px;padding:14px}.duo .ph img{border-radius:32px;width:784px}.duo .ph::before{display:none}.duo .a{top:600px;z-index:2;left:46%}.duo .b{top:1330px;left:58%}
 /* feature graphic 1024x500 */
 .fg{--w:1024px;--h:500px}
 .fg .top{display:none}
@@ -56,5 +58,6 @@ const ph=(src,c)=>`<div class="ph ${c||''}"><img src="../raw/${src}" alt=""></di
 const st=document.getElementById('stage');
 if(document.body.classList.contains('fg'))st.innerHTML=`<div class="fgt"><img src="../../docs/logo-tree.png" alt=""><b>CyPress Reader</b><i>The art of staying informed.</i><span>Your sites, made into a beautiful daily magazine. Private by design.</span></div>`+ph(imgs[0],'p1')+ph(imgs[1],'p2');
 else if(imgs.length===3){document.body.classList.add('trio');st.innerHTML=ph(imgs[0],'a')+ph(imgs[2],'c')+ph(imgs[1],'b')}
+else if(imgs.length===2){document.body.classList.add('duo');st.innerHTML=ph(imgs[0],'a')+ph(imgs[1],'b')}
 else st.innerHTML=ph(imgs[0]);
 </script></body></html>
