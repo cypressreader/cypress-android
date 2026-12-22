@@ -20575,7 +20575,7 @@ async function shareCanvas(c,name,text,url,title,link){
 S.st=S.st||{d:{},src:{},tp:{},hr:Array(24).fill(0),fin:{}};
 /* sites, topics and reading hours are counted per year as well, so each year in review stands on its own; everything counted before 1.504 belongs to 2026 */
 if(!S.st.y)S.st.y={2026:{src:{...S.st.src},tp:{...S.st.tp},hr:(S.st.hr||[]).slice()}};
-const yrSt=(y=new Date().getFullYear())=>S.st.y[y]=S.st.y[y]||{src:{},tp:{},hr:Array(24).fill(0)};
+const yrSt=(y=new Date().getFullYear())=>(S.st.y=S.st.y||{})[y]=S.st.y[y]||{src:{},tp:{},hr:Array(24).fill(0)};
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const STAT={last:0,touch(){this.last=Date.now()},
  opened(a){const k=dayKey();/* a story counts as opened once a day, however many times it is reopened or redrawn */S.st.op=S.st.op||{};if(S.st.op[a.link]===k){this.touch();return}S.st.op[a.link]=k;{const ok=Object.keys(S.st.op);if(ok.length>1500)delete S.st.op[ok[0]]}const d=S.st.d[k]=S.st.d[k]||{m:0,n:0,f:0};d.n++;const f=fof(a),Y=yrSt();Y.src[f.title||'?']=(Y.src[f.title||'?']||0)+1;S.st.src[f.title||'?']=(S.st.src[f.title||'?']||0)+1;const fo=S.folders.find(x=>x.id===f.folder);if(fo){S.st.tp[fo.name]=(S.st.tp[fo.name]||0)+1;Y.tp[fo.name]=(Y.tp[fo.name]||0)+1}this.touch();const ks=Object.keys(S.st.d);if(ks.length>420)delete S.st.d[ks.sort()[0]]},
@@ -20707,7 +20707,7 @@ function renderStats(){
  const hbar=(n,v,m)=>`<div class="hrow"><span>${esc(n)}</span><b><i style="width:${Math.max(3,Math.round(v/m*100))}%"></i></b><em>${plu(v,'story','stories')}</em></div>`;
  const empty=!Object.keys(S.st.d).length;
  $('#grid').innerHTML=`<div class="stats">
- <div class="shead"><h2>Your reading</h2>${(()=>{const y=yirY(),now=new Date().getFullYear(),b=(k,c)=>`<button class="${c}" data-yir="${k}">Your ${k}${k===now?' so far':''}</button>`;return b(y,'go')+[...new Set([now,...Object.keys(S.st.y).map(Number)])].filter(k=>k!==y&&Object.keys(S.st.d).some(d=>d.startsWith(k+'-'))).sort((a,b)=>b-a).slice(0,3).map(k=>b(k,'tx2')).join('')})()}</div>
+ <div class="shead"><h2>Your reading</h2>${(()=>{const y=yirY(),now=new Date().getFullYear(),b=(k,c)=>`<button class="${c}" data-yir="${k}">Your ${k}${k===now?' so far':''}</button>`;return b(y,'go')+[...new Set([now,...Object.keys(S.st.y||{}).map(Number)])].filter(k=>k!==y&&Object.keys(S.st.d).some(d=>d.startsWith(k+'-'))).sort((a,b)=>b-a).slice(0,3).map(k=>b(k,'tx2')).join('')})()}</div>
  ${empty?'<p class="hint">Open a few stories and your stats will start filling in.</p>':''}
  <div class="tiles"><div class="tile"><b>${wn?fmtMin(wm):'0 min'}</b><small>read this week</small></div><div class="tile"><b>${wn}</b><small>stories opened</small></div><div class="tile"><b>${wf}</b><small>read to the end</small></div>${S.bkn||S.bkdone?`<div class="tile"><b>${Object.keys(S.bkdone||{}).length}</b><small>${Object.keys(S.bkdone||{}).length===1?'book':'books'} finished</small></div>`:''}${S.hideCount?'':`<div class="tile"><b>${sk.cur}<span>${sk.cur===1?' day':' days'}</span></b><small>in a row · best ${sk.best}</small></div>`}</div>
  <div class="sgc"><h3>Minutes each day</h3><div class="sbars">${days.map(x=>bar(x.v.m,mx,x.d.toLocaleDateString([],{weekday:'short'}),`${x.d.toLocaleDateString([],{weekday:'long'})}: ${fmtMin(x.v.m)}, ${plu(x.v.n,'story','stories')}`)).join('')}</div></div>
