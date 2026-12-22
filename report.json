@@ -1,0 +1,944 @@
+{
+ "sha": "f61ceeeb02b5b3795b775a075299a4b78bae1126",
+ "branch": "claude/zen-brown-hnvyxt",
+ "app": "2026.12.20b",
+ "android": "16",
+ "sdk": "36",
+ "model": "sdk_gphone64_x86_64",
+ "steps": [
+  {
+   "name": "first-run",
+   "ok": true,
+   "shots": [
+    "01-first-run.png"
+   ],
+   "info": {
+    "w": 412,
+    "h": 842,
+    "dpr": 2.625,
+    "sideways": false,
+    "cards": 0,
+    "theme": "halcyon",
+    "reader": false,
+    "native": true
+   },
+   "ms": 24305,
+   "errors": [],
+   "stalls": []
+  },
+  {
+   "name": "feed",
+   "ok": true,
+   "shots": [
+    "02-feed.png"
+   ],
+   "info": {
+    "w": 412,
+    "h": 842,
+    "dpr": 2.625,
+    "sideways": false,
+    "cards": 34,
+    "theme": "halcyon",
+    "reader": false,
+    "firstCardMs": 34578
+   },
+   "ms": 46073,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Refused to load the script 'https://mps.nbcuni.com/fetch/ext/load-nbcnews-bento.js?nowrite=jq' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ],
+   "stalls": [
+    1671,
+    244,
+    564,
+    1044,
+    553,
+    495,
+    258,
+    201
+   ]
+  },
+  {
+   "name": "curl",
+   "ok": true,
+   "shots": [
+    "03-curl-before.png",
+    "04-curl-fwd-30.png",
+    "05-curl-fwd-55.png",
+    "06-curl-fwd-80.png",
+    "07-curl-fwd-landed.png",
+    "08-curl-back-30.png",
+    "09-curl-back-55.png",
+    "10-curl-back-80.png",
+    "11-curl-back-landed.png",
+    "12-curl-cover-before.png",
+    "13-curl-cover-30.png",
+    "14-curl-cover-55.png",
+    "15-curl-cover-80.png",
+    "16-curl-cover-landed.png",
+    "17-curl-cover-later.png",
+    "18-curl-cover2-30.png",
+    "19-curl-cover2-55.png",
+    "20-curl-cover2-80.png",
+    "21-curl-cover2-landed.png",
+    "22-curl-cover2-later.png",
+    "23-curl-cover3-30.png",
+    "24-curl-cover3-55.png",
+    "25-curl-cover3-80.png",
+    "26-curl-cover3-landed.png",
+    "27-curl-cover3-later.png",
+    "28-curl-cover4-30.png",
+    "29-curl-cover4-55.png",
+    "30-curl-cover4-80.png",
+    "31-curl-cover4-landed.png",
+    "32-curl-cover4-later.png",
+    "33-curl-cover5-30.png",
+    "34-curl-cover5-55.png",
+    "35-curl-cover5-80.png",
+    "36-curl-cover5-landed.png",
+    "37-curl-cover5-later.png",
+    "38-curl-coverapp1-landed.png",
+    "39-curl-coverapp2-landed.png",
+    "40-curl-coverapp3-landed.png",
+    "41-curl-coverapp4-landed.png",
+    "42-curl-coverapp5-landed.png",
+    "43-curl-after-finger.png"
+   ],
+   "info": {
+    "screen": {
+     "w": 412,
+     "h": 842,
+     "dpr": 2.625,
+     "two": false,
+     "pages": 23
+    },
+    "forward": {
+     "from": 4,
+     "begin": {
+      "how": "copy",
+      "ms": 43
+     },
+     "run": {
+      "frames": 8,
+      "worst": 110
+     },
+     "at": 5,
+     "scroll": [
+      2060,
+      412,
+      5
+     ]
+    },
+    "back": {
+     "from": 5,
+     "begin": {
+      "how": "copy",
+      "ms": 32
+     },
+     "target": {
+      "ms": 167,
+      "tries": 1
+     },
+     "run": {
+      "frames": 6,
+      "worst": 144
+     },
+     "at": 4,
+     "scroll": [
+      1648,
+      412,
+      4
+     ]
+    },
+    "cover": {
+     "from": 0,
+     "begin": {
+      "how": "copy",
+      "ms": 30
+     },
+     "run": {
+      "frames": 6,
+      "worst": 133
+     },
+     "at": 1,
+     "scroll": [
+      412,
+      412,
+      1
+     ],
+     "scrollLater": 412
+    },
+    "coverAgain": [
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 40
+      },
+      "run": {
+       "frames": 6,
+       "worst": 163
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 20
+      },
+      "run": {
+       "frames": 6,
+       "worst": 177
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 22
+      },
+      "run": {
+       "frames": 7,
+       "worst": 172
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 365
+      },
+      "run": {
+       "frames": 7,
+       "worst": 139
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     }
+    ],
+    "coverApp": [
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 32,
+       "wait": 0,
+       "frames": 6,
+       "worst": 174
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 29,
+       "wait": 0,
+       "frames": 5,
+       "worst": 204
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 41,
+       "wait": 0,
+       "frames": 4,
+       "worst": 313
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 25,
+       "wait": 0,
+       "frames": 5,
+       "worst": 247
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 23,
+       "wait": 0,
+       "frames": 6,
+       "worst": 182
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     }
+    ],
+    "appTurn": {
+     "pg": 2,
+     "last": {
+      "how": "copy",
+      "begin": 28,
+      "wait": 0,
+      "frames": 6,
+      "worst": 188
+     },
+     "why": null,
+     "left": 0
+    },
+    "appBack": {
+     "pg": 1,
+     "last": {
+      "how": "copy",
+      "begin": 26,
+      "target": 49,
+      "tries": 1,
+      "wait": 0,
+      "frames": 6,
+      "worst": 242
+     },
+     "why": null
+    },
+    "finger": {
+     "pg": 2,
+     "last": {
+      "how": "copy",
+      "begin": 23,
+      "wait": 487,
+      "frames": 6,
+      "worst": 133
+     },
+     "why": null
+    }
+   },
+   "ms": 141833,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Refused to load the script 'https://www.historyextra.com/stitcher-assets/historyextra/ad-manager.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://www.historyextra.com/unified/wrapperMessagingWithoutDetection.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://cp.historyextra.com/now.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)"
+   ],
+   "stalls": [
+    619,
+    306,
+    304,
+    236,
+    383,
+    201,
+    227,
+    219
+   ]
+  },
+  {
+   "name": "theme-speed",
+   "ok": true,
+   "shots": [
+    "44-theme-speed-cypress1.png",
+    "45-theme-speed-dynamic1.png",
+    "46-theme-speed-nofade1.png"
+   ],
+   "info": {
+    "cypress1": {
+     "theme": "halcyon+dynx face:undefined measured:27",
+     "scroll": {
+      "frames": 937,
+      "over34": 46,
+      "over50": 43,
+      "worst": 600
+     },
+     "split": {
+      "moving": 14,
+      "still": 29
+     },
+     "during": {
+      "run": 0,
+      "fo": 0,
+      "apply": 0,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W431M M433 W620M M620 W1118M M1118 W4793M M4793 W5266M M5266 W9011M M9012 W9643M M9643 W13228M M13229 W13577M M13577 W17762M M17762 W17965M M17966"
+     },
+     "tintChanges": 0,
+     "openMs": 1332,
+     "open": {
+      "frames": 77,
+      "over34": 17,
+      "over50": 16,
+      "worst": 383
+     },
+     "turns": {
+      "frames": 600,
+      "over34": 5,
+      "over50": 1,
+      "worst": 67
+     }
+    },
+    "dynamic1": {
+     "theme": "dynamic+dynx face:undefined measured:28",
+     "scroll": {
+      "frames": 697,
+      "over34": 88,
+      "over50": 77,
+      "worst": 533
+     },
+     "split": {
+      "moving": 11,
+      "still": 66
+     },
+     "during": {
+      "run": 4,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W974M M974 W1378M M1378 A2281/sc-903 W5331M M5331 W5917M M5917 W9670M M9670 W10222M M10386 W13991M M13991 W14363M M14364 W18632M M18633 W19020M M19057 A19920/sc-900"
+     },
+     "tintChanges": 1797936493981,
+     "openMs": 669,
+     "open": {
+      "frames": 32,
+      "over34": 22,
+      "over50": 21,
+      "worst": 367
+     },
+     "turns": {
+      "frames": 589,
+      "over34": 3,
+      "over50": 2,
+      "worst": 83
+     }
+    },
+    "nofade1": {
+     "theme": "dynamic+dynx face:undefined measured:28",
+     "scroll": {
+      "frames": 913,
+      "over34": 53,
+      "over50": 42,
+      "worst": 650
+     },
+     "split": {
+      "moving": 12,
+      "still": 30
+     },
+     "during": {
+      "run": 0,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W830M M830 W4942M M4942 W5523M M5523 A6842/sc-1319 W9575M M9575 W10131M M10131 W13855M M13855 W14114M M14114 W14534M M14534 A15435/sc-901 W18285M M18286 W19056M M19056"
+     },
+     "tintChanges": 1797936536553,
+     "openMs": 1210,
+     "open": {
+      "frames": 134,
+      "over34": 12,
+      "over50": 11,
+      "worst": 250
+     },
+     "turns": {
+      "frames": 598,
+      "over34": 2,
+      "over50": 0,
+      "worst": 50
+     }
+    },
+    "cypress2": {
+     "theme": "halcyon+dynx face:undefined measured:28",
+     "scroll": {
+      "frames": 987,
+      "over34": 41,
+      "over50": 39,
+      "worst": 433
+     },
+     "split": {
+      "moving": 14,
+      "still": 25
+     },
+     "during": {
+      "run": 0,
+      "fo": 0,
+      "apply": 0,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W917M M918 W4805M M4805 W5108M M5108 W9120M M9120 W9364M M9364 W9754M M9754 W13392M M13393 W13855M M13855 W17717M M17717 W18137M M18137"
+     },
+     "tintChanges": 1797936548045,
+     "openMs": 882,
+     "open": {
+      "frames": 121,
+      "over34": 10,
+      "over50": 9,
+      "worst": 250
+     },
+     "turns": {
+      "frames": 592,
+      "over34": 1,
+      "over50": 1,
+      "worst": 50
+     }
+    },
+    "dynamic2": {
+     "theme": "dynamic+dynx face:undefined measured:28",
+     "scroll": {
+      "frames": 796,
+      "over34": 72,
+      "over50": 65,
+      "worst": 633
+     },
+     "split": {
+      "moving": 15,
+      "still": 50
+     },
+     "during": {
+      "run": 4,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W1089M M1090 W4761M M4761 W5128M M5128 A6029/sc-900 W9142M M9142 W9780M M9780 W13480M M13480 W13640M M13641 W14016M M14016 A14917/sc-900 W17740M M17740"
+     },
+     "tintChanges": 1797936626590,
+     "openMs": 1452,
+     "open": {
+      "frames": 54,
+      "over34": 24,
+      "over50": 23,
+      "worst": 233
+     },
+     "turns": {
+      "frames": 594,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "nofade2": {
+     "theme": "dynamic+dynx face:undefined measured:28",
+     "scroll": {
+      "frames": 1061,
+      "over34": 38,
+      "over50": 31,
+      "worst": 567
+     },
+     "split": {
+      "moving": 20,
+      "still": 11
+     },
+     "during": {
+      "run": 0,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W915M M915 A1815/sc-900 W4787M M4787 W5111M M5111 W9172M M9172 W9745M M9745 W13484M M13484 W13820M M13820 A14720/sc-900 W17763M M17763"
+     },
+     "tintChanges": 1797936671199,
+     "openMs": 691,
+     "open": {
+      "frames": 106,
+      "over34": 10,
+      "over50": 10,
+      "worst": 300
+     },
+     "turns": {
+      "frames": 593,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "cypress3": {
+     "theme": "halcyon+dynx face:undefined measured:28",
+     "scroll": {
+      "frames": 1038,
+      "over34": 39,
+      "over50": 33,
+      "worst": 417
+     },
+     "split": {
+      "moving": 18,
+      "still": 16
+     },
+     "during": {
+      "run": 0,
+      "fo": 0,
+      "apply": 0,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W920M M920 W1275M M1275 W5086M M5087 W5367M M5367 W9309M M9309 W9519M M9521 W9796M M9796 W13762M M13763 W13988M M13989 W18200M M18200 W18777M M18777"
+     },
+     "tintChanges": 1797936681167,
+     "openMs": 1342,
+     "open": {
+      "frames": 136,
+      "over34": 11,
+      "over50": 10,
+      "worst": 367
+     },
+     "turns": {
+      "frames": 601,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "dynamic3": {
+     "theme": "dynamic+dynx face:undefined measured:28",
+     "scroll": {
+      "frames": 784,
+      "over34": 77,
+      "over50": 68,
+      "worst": 350
+     },
+     "split": {
+      "moving": 14,
+      "still": 54
+     },
+     "during": {
+      "run": 4,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W788M M791 W4786M M4786 W4995M M4995 W5201M M5202 A6102/sc-901 W9201M M9201 W9496M M9519 W13560M M13560 W13877M M13878 W17830M M17830 W18439M M18440 A19339/sc-900"
+     },
+     "tintChanges": 1797936765044,
+     "openMs": 1017,
+     "open": {
+      "frames": 40,
+      "over34": 25,
+      "over50": 23,
+      "worst": 267
+     },
+     "turns": {
+      "frames": 602,
+      "over34": 0,
+      "over50": 0,
+      "worst": 33
+     }
+    },
+    "nofade3": {
+     "theme": "dynamic+dynx face:undefined measured:28",
+     "scroll": {
+      "frames": 1076,
+      "over34": 30,
+      "over50": 29,
+      "worst": 417
+     },
+     "split": {
+      "moving": 15,
+      "still": 14
+     },
+     "during": {
+      "run": 0,
+      "fo": 4,
+      "apply": 2,
+      "hurry": 0,
+      "layerAnims": "",
+      "tl": "W300M M300 W723M M723 A1624/sc-901 W4522M M4522 W4880M M4881 W8921M M8921 W9269M M9269 W13332M M13332 A14528/sc-900 W17749M M17749 W17995M M17996"
+     },
+     "tintChanges": 1797936805438,
+     "openMs": 1252,
+     "open": {
+      "frames": 143,
+      "over34": 11,
+      "over50": 11,
+      "worst": 217
+     },
+     "turns": {
+      "frames": 592,
+      "over34": 0,
+      "over50": 0,
+      "worst": 17
+     }
+    },
+    "verdict": {
+     "movingHitches": {
+      "cypress": 46,
+      "dynamic": 40,
+      "nofade": 47
+     },
+     "stillHitches": {
+      "cypress": 70,
+      "dynamic": 170,
+      "nofade": 55
+     },
+     "scrollHitches": {
+      "cypress": 115,
+      "dynamic": 210,
+      "nofade": 102
+     },
+     "scrollFrames": {
+      "cypress": 2962,
+      "dynamic": 2277,
+      "nofade": 3050
+     },
+     "openHitches": {
+      "cypress": 35,
+      "dynamic": 67,
+      "nofade": 32
+     },
+     "turnHitches": {
+      "cypress": 2,
+      "dynamic": 2,
+      "nofade": 0
+     },
+     "openMs": {
+      "cypress": 1778,
+      "dynamic": 1569,
+      "nofade": 1576.5
+     }
+    }
+   },
+   "ms": 408124,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)"
+   ],
+   "stalls": [
+    472,
+    314,
+    390,
+    225,
+    267,
+    233,
+    219,
+    357,
+    251,
+    207,
+    276,
+    227,
+    494,
+    226,
+    259,
+    298,
+    212
+   ]
+  }
+ ],
+ "webview": "Chrome/133.0.6943.137",
+ "crashes": []
+}

@@ -1,0 +1,1259 @@
+{
+ "sha": "f61ceeeb02b5b3795b775a075299a4b78bae1126",
+ "branch": "claude/zen-brown-hnvyxt",
+ "app": "2026.12.20b",
+ "android": "16",
+ "sdk": "36",
+ "model": "sdk_gphone64_x86_64",
+ "steps": [
+  {
+   "name": "first-run",
+   "ok": true,
+   "shots": [
+    "01-first-run.png"
+   ],
+   "info": {
+    "w": 1280,
+    "h": 744,
+    "dpr": 2,
+    "sideways": false,
+    "cards": 0,
+    "theme": "halcyon",
+    "reader": false,
+    "native": true
+   },
+   "ms": 30044,
+   "errors": [],
+   "stalls": []
+  },
+  {
+   "name": "feed",
+   "ok": true,
+   "shots": [
+    "02-feed.png"
+   ],
+   "info": {
+    "w": 1280,
+    "h": 744,
+    "dpr": 2,
+    "sideways": false,
+    "cards": 33,
+    "theme": "dynamic",
+    "reader": false,
+    "firstCardMs": 20008
+   },
+   "ms": 33885,
+   "errors": [
+    "console: Refused to load the script 'https://mps.nbcuni.com/fetch/ext/load-nbcnews-bento.js?nowrite=jq' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Refused to load the script 'https://mps.nbcuni.com/fetch/ext/load-nbcnews-bento.js?nowrite=jq' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ],
+   "stalls": [
+    1028,
+    331,
+    210,
+    218,
+    455,
+    259,
+    2523,
+    658,
+    813,
+    262,
+    243,
+    239,
+    292,
+    712,
+    394,
+    407
+   ]
+  },
+  {
+   "name": "curl",
+   "ok": true,
+   "shots": [
+    "03-curl-before.png",
+    "04-curl-fwd-30.png",
+    "05-curl-fwd-55.png",
+    "06-curl-fwd-80.png",
+    "07-curl-fwd-landed.png",
+    "08-curl-back-30.png",
+    "09-curl-back-55.png",
+    "10-curl-back-80.png",
+    "11-curl-back-landed.png",
+    "12-curl-cover-before.png",
+    "13-curl-cover-30.png",
+    "14-curl-cover-55.png",
+    "15-curl-cover-80.png",
+    "16-curl-cover-landed.png",
+    "17-curl-cover-later.png",
+    "18-curl-cover2-30.png",
+    "19-curl-cover2-55.png",
+    "20-curl-cover2-80.png",
+    "21-curl-cover2-landed.png",
+    "22-curl-cover2-later.png",
+    "23-curl-cover3-30.png",
+    "24-curl-cover3-55.png",
+    "25-curl-cover3-80.png",
+    "26-curl-cover3-landed.png",
+    "27-curl-cover3-later.png",
+    "28-curl-cover4-30.png",
+    "29-curl-cover4-55.png",
+    "30-curl-cover4-80.png",
+    "31-curl-cover4-landed.png",
+    "32-curl-cover4-later.png",
+    "33-curl-cover5-30.png",
+    "34-curl-cover5-55.png",
+    "35-curl-cover5-80.png",
+    "36-curl-cover5-landed.png",
+    "37-curl-cover5-later.png",
+    "38-curl-coverapp1-landed.png",
+    "39-curl-coverapp2-landed.png",
+    "40-curl-coverapp3-landed.png",
+    "41-curl-coverapp4-landed.png",
+    "42-curl-coverapp5-landed.png",
+    "43-curl-after-finger.png"
+   ],
+   "info": {
+    "screen": {
+     "w": 1280,
+     "h": 744,
+     "dpr": 2,
+     "two": true,
+     "pages": 30
+    },
+    "forward": {
+     "from": 4,
+     "begin": {
+      "how": "copy",
+      "ms": 141
+     },
+     "target": {
+      "ms": 631,
+      "tries": 2
+     },
+     "run": {
+      "frames": 5,
+      "worst": 238
+     },
+     "at": 6,
+     "scroll": [
+      3840,
+      1280,
+      6
+     ]
+    },
+    "back": {
+     "from": 6,
+     "begin": {
+      "how": "copy",
+      "ms": 53
+     },
+     "target": {
+      "ms": 150,
+      "tries": 1
+     },
+     "run": {
+      "frames": 5,
+      "worst": 202
+     },
+     "at": 4,
+     "scroll": [
+      2560,
+      1280,
+      4
+     ]
+    },
+    "cover": {
+     "from": 0,
+     "begin": {
+      "how": "copy",
+      "ms": 34
+     },
+     "target": {
+      "ms": 149,
+      "tries": 1
+     },
+     "run": {
+      "frames": 5,
+      "worst": 173
+     },
+     "at": 2,
+     "scroll": [
+      1280,
+      1280,
+      2
+     ],
+     "scrollLater": 1280
+    },
+    "coverAgain": [
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 34
+      },
+      "target": {
+       "ms": 77,
+       "tries": 1
+      },
+      "run": {
+       "frames": 6,
+       "worst": 171
+      },
+      "at": 2,
+      "scroll": [
+       1280,
+       1280,
+       2
+      ],
+      "scrollLater": 1280
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 33
+      },
+      "target": {
+       "ms": 49,
+       "tries": 1
+      },
+      "run": {
+       "frames": 5,
+       "worst": 238
+      },
+      "at": 2,
+      "scroll": [
+       1280,
+       1280,
+       2
+      ],
+      "scrollLater": 1280
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 27
+      },
+      "target": {
+       "ms": 146,
+       "tries": 1
+      },
+      "run": {
+       "frames": 6,
+       "worst": 245
+      },
+      "at": 2,
+      "scroll": [
+       1280,
+       1280,
+       2
+      ],
+      "scrollLater": 1280
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 28
+      },
+      "target": {
+       "ms": 105,
+       "tries": 1
+      },
+      "run": {
+       "frames": 6,
+       "worst": 178
+      },
+      "at": 2,
+      "scroll": [
+       1280,
+       1280,
+       2
+      ],
+      "scrollLater": 1280
+     }
+    ],
+    "coverApp": [
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 35,
+       "target": 34,
+       "tries": 1,
+       "wait": 0,
+       "frames": 4,
+       "worst": 176
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     },
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 31,
+       "target": 175,
+       "tries": 1,
+       "wait": 0,
+       "frames": 4,
+       "worst": 245
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     },
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 47,
+       "target": 59,
+       "tries": 1,
+       "wait": 0,
+       "frames": 4,
+       "worst": 211
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     },
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 31,
+       "target": 173,
+       "tries": 1,
+       "wait": 0,
+       "frames": 4,
+       "worst": 192
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     },
+     {
+      "pg": 2,
+      "last": {
+       "how": "copy",
+       "begin": 37,
+       "target": 84,
+       "tries": 1,
+       "wait": 0,
+       "frames": 4,
+       "worst": 213
+      },
+      "why": null,
+      "scroll": 1280,
+      "cur": 2
+     }
+    ],
+    "appTurn": {
+     "pg": 4,
+     "last": {
+      "how": "copy",
+      "begin": 51,
+      "target": 154,
+      "tries": 1,
+      "wait": 0,
+      "frames": 5,
+      "worst": 228
+     },
+     "why": null,
+     "left": 0
+    },
+    "appBack": {
+     "pg": 2,
+     "last": {
+      "how": "copy",
+      "begin": 48,
+      "target": 132,
+      "tries": 1,
+      "wait": 0,
+      "frames": 5,
+      "worst": 197
+     },
+     "why": null
+    },
+    "finger": {
+     "pg": 4,
+     "last": {
+      "how": "copy",
+      "begin": 37,
+      "target": 141,
+      "tries": 1,
+      "wait": 602,
+      "frames": 3,
+      "worst": 204
+     },
+     "why": null
+    }
+   },
+   "ms": 166415,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Refused to load the script 'https://www.historyextra.com/stitcher-assets/historyextra/ad-manager.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://www.historyextra.com/unified/wrapperMessagingWithoutDetection.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Refused to load the script 'https://cp.historyextra.com/now.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ],
+   "stalls": [
+    378,
+    513,
+    2720,
+    297,
+    742,
+    212,
+    250,
+    331,
+    314,
+    1184,
+    1282,
+    210,
+    236,
+    365,
+    225,
+    357,
+    215,
+    283,
+    277
+   ]
+  },
+  {
+   "name": "world",
+   "ok": true,
+   "shots": [
+    "44-world-cover.png",
+    "45-world-ready.png",
+    "46-world-contents.png",
+    "47-world-section.png",
+    "48-world-story.png",
+    "49-world-turn1.png",
+    "50-world-turn2.png",
+    "51-world-rapid.png",
+    "52-world-back.png"
+   ],
+   "info": {
+    "how": "drawer-click",
+    "jumped": true,
+    "ready": {
+     "green": true,
+     "series": [
+      "0s 43 stories · all ready to read"
+     ],
+     "diag": {
+      "log": [
+       {
+        "t": "US Congress passes bill to ban predictio",
+        "go": 1,
+        "ms": 2181,
+        "w": "stored"
+       },
+       {
+        "t": "Artificial light may be pushing bats to ",
+        "go": 1,
+        "ms": 2246,
+        "w": "stored"
+       },
+       {
+        "t": "BT BIG STORY | From a $7.3 bn valuation ",
+        "go": 1,
+        "ms": 2351,
+        "w": "stored"
+       },
+       {
+        "t": "Attacker mints two septillion fake DOGE ",
+        "go": 1,
+        "ms": 10857,
+        "w": "nothing came back"
+       },
+       {
+        "t": "Meet Roger, a 35-Year-Old chimpanzee who",
+        "go": 1,
+        "ms": 254,
+        "w": "stored"
+       },
+       {
+        "t": "Future Moon bases may look like ancient ",
+        "go": 1,
+        "ms": 364,
+        "w": "stored"
+       },
+       {
+        "t": "YouTube TV warns that multiview support ",
+        "go": 1,
+        "ms": 575,
+        "w": "stored"
+       },
+       {
+        "t": "Google's Antigravity lands on Android an",
+        "go": 1,
+        "ms": 772,
+        "w": "stored"
+       },
+       {
+        "t": "Samsung unveils 2027 soundbar lineup ahe",
+        "go": 1,
+        "ms": 194,
+        "w": "stored"
+       },
+       {
+        "t": "Exclusive: Hollyoaks star Isabelle Smith",
+        "go": 1,
+        "ms": 504,
+        "w": "stored"
+       },
+       {
+        "t": "Daniel Radcliffe says ‘I don’t want to b",
+        "go": 1,
+        "ms": 642,
+        "w": "stored"
+       },
+       {
+        "t": "Taika Waititi To direct Dungeon Crawler ",
+        "go": 1,
+        "ms": 685,
+        "w": "stored"
+       },
+       {
+        "t": "Dreaming of a white Christmas? What are ",
+        "go": 1,
+        "ms": 432,
+        "w": "stored"
+       },
+       {
+        "t": "New flying frog species discovered at a ",
+        "go": 1,
+        "ms": 593,
+        "w": "stored"
+       },
+       {
+        "t": "Data centers are coming to a Drought-Pro",
+        "go": 1,
+        "ms": 3499,
+        "w": "stored"
+       },
+       {
+        "t": "‘Mr. irrelevant’ review: David Corenswet",
+        "go": 1,
+        "ms": 31835,
+        "w": "nothing came back"
+       },
+       {
+        "t": "Did Nasa really fake the Moon landing? H",
+        "go": 1,
+        "ms": 136,
+        "w": "stored"
+       },
+       {
+        "t": "Four Seasons singer Frankie Valli dies a",
+        "go": 1,
+        "ms": 373,
+        "w": "stored"
+       },
+       {
+        "t": "Solar panels power Ohio water treatment ",
+        "go": 1,
+        "ms": 411,
+        "w": "stored"
+       },
+       {
+        "t": "Disproof of a flagship hypothesis leaves",
+        "go": 1,
+        "ms": 525,
+        "w": "stored"
+       },
+       {
+        "t": "US approves blood test to detect cancer",
+        "go": 1,
+        "ms": 301,
+        "w": "stored"
+       },
+       {
+        "t": "US immigration agent charged with murder",
+        "go": 1,
+        "ms": 477,
+        "w": "stored"
+       },
+       {
+        "t": "Russia and Ukraine begin largest prisone",
+        "go": 1,
+        "ms": 606,
+        "w": "stored"
+       },
+       {
+        "t": "New Epstein files bill becomes law after",
+        "go": 1,
+        "ms": 618,
+        "w": "stored"
+       },
+       {
+        "t": "US Senate passes new chip export control",
+        "go": 1,
+        "ms": 223,
+        "w": "stored"
+       },
+       {
+        "t": "Scientists discover first new land mamma",
+        "go": 1,
+        "ms": 397,
+        "w": "stored"
+       },
+       {
+        "t": "Sara Duterte ousted as Philippines Vice-",
+        "go": 1,
+        "ms": 434,
+        "w": "stored"
+       },
+       {
+        "t": "EU hits TikTok with record fine over add",
+        "go": 1,
+        "ms": 972,
+        "w": "stored"
+       },
+       {
+        "t": "China confirms first Mers virus cases si",
+        "go": 1,
+        "ms": 264,
+        "w": "stored"
+       },
+       {
+        "t": "Attacker mints two septillion fake DOGE ",
+        "go": 2,
+        "ms": 18912,
+        "w": "nothing came back"
+       },
+       {
+        "t": "‘Mr. irrelevant’ review: David Corenswet",
+        "go": 2,
+        "ms": 22595,
+        "w": "stored"
+       },
+       {
+        "t": "Attacker mints two septillion fake DOGE ",
+        "go": 3,
+        "ms": 2977,
+        "w": "stored"
+       }
+      ],
+      "tries": {
+       "https://www.theblock.co/news/defi/2026-12-20-attacker-mints-two-septillion-fake-doge-on-doge-gay-bridge-walks-off-with-5-million-456245": 3,
+       "https://cointelegraph.com/news/us-congress-passes-bill-to-ban-prediction-market-bets-war-death": 1,
+       "https://www.businesstoday.in/auto/story/bt-big-story-from-a-7-3-bn-valuation-to-default-days-whats-ailing-ola-consumer-574857-2026-12-22#/it-onsumer-574857-2026-12-22%3Futm_source%3Drssfeed": 1,
+       "https://www.earth.com/animals/artificial-light-may-be-pushing-bats-to-evolve-and-scientists-see-it-in-nearly-200-bats-from-19-sites/": 1,
+       "https://dailygalaxy.com/2026/12/future-moon-bases-look-like-pyramids/": 1,
+       "https://www.smithsonianmag.com/smart-news/meet-roger-a-35-year-old-chimpanzee-who-just-made-history-after-becoming-the-first-of-his-species-to-receive-a-pacemaker-180990092/": 1,
+       "https://www.androidauthority.com/youtube-tv-multiview-support-ending-2027-3748689/": 1,
+       "https://www.howtogeek.com/google-antigravity-android-ios-mobile-launch/": 1,
+       "https://www.engadget.com/2353144/samsung-unveils-2027-soundbar-lineup-ahead-of-ces/": 1,
+       "https://www.digitalspy.com/soaps/hollyoaks/a74757122/hollyoaks-spoilers-frankie-osborne-exit/": 1,
+       "https://www.empireonline.com/movies/news/taika-waititi-to-direct-dungeon-crawler-carl-movie-as-matt-dinniman-fantasy-franchise-expands/": 1,
+       "https://variety.com/2026/film/news/daniel-radcliffe-rejects-harry-potter-return-cursed-child-1236981863/": 1,
+       "https://theplaylist.net/mr-irrelevant-review-david-corenswet-20261221/": 2,
+       "https://earthsky.org/earth/dreaming-of-a-white-christmas-heres-the-likelihood-your-holiday-will-be-snowy/": 1,
+       "https://news.mongabay.com/2026/12/new-flying-frog-species-discovered-at-a-lake-high-in-sulawesis-rainforest-mountains/": 1,
+       "https://insideclimatenews.org/news/21122026/data-centers-are-coming-to-a-drought-prone-texas-county-how-much-water-will-they-need/": 1,
+       "https://www.historyextra.com/period/20th-century/did-nasa-fake-moon-landing-real-history-conspiracy/": 1,
+       "https://www.bbc.co.uk/news/articles/c3y00rpvzy8yo?at_medium=RSS&at_campaign=rss": 1,
+       "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/": 1,
+       "https://www.goodnewsnetwork.org/solar-panels-power-ohio-water-treatment-plant-while-floating-on-its-reservoir/": 1,
+       "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo": 1,
+       "https://www.bbc.co.uk/news/articles/cjx2r3pppwgwo": 1,
+       "https://www.semafor.com/article/12/15/2026/us-approves-blood-test-to-detect-cancer": 1,
+       "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo": 1,
+       "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o": 1,
+       "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/": 1,
+       "https://www.dw.com/en/eu-hits-tiktok-with-record-fine-over-addictive-design/a-80254730?maca=en-rss-en-all-1573-rdf": 1,
+       "https://www.theguardian.com/environment/2026/dec/18/new-shrew-species-discovered": 1,
+       "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death": 1
+      },
+      "flips": 0,
+      "stored": 43,
+      "slow": 0,
+      "on": false,
+      "online": true,
+      "conn": "wifi",
+      "save": false,
+      "dp": true
+     }
+    },
+    "cover": {
+     "w": 1280,
+     "two": true,
+     "pages": 30,
+     "base": 30,
+     "i": 4,
+     "pw": 640,
+     "off": 0,
+     "label": "US Edition, page 5 of 30",
+     "left": "Home",
+     "right": "Home, continued",
+     "folio": "5",
+     "folioRight": "6",
+     "ready": "43 stories · all ready to read",
+     "green": true,
+     "photos": 28,
+     "figures": 28,
+     "story": null
+    },
+    "contents": {
+     "w": 1280,
+     "two": true,
+     "pages": 30,
+     "base": 30,
+     "i": 6,
+     "pw": 640,
+     "off": 0,
+     "label": "US Edition, page 7 of 30",
+     "left": "World",
+     "right": "World, continued",
+     "folio": "7",
+     "folioRight": "8",
+     "ready": "43 stories · all ready to read",
+     "green": true,
+     "photos": 28,
+     "figures": 28,
+     "story": null
+    },
+    "section": {
+     "w": 1280,
+     "two": true,
+     "pages": 30,
+     "base": 30,
+     "i": 12,
+     "pw": 640,
+     "off": 0,
+     "label": "US Edition, page 13 of 30",
+     "left": "Tech",
+     "right": "Tech, continued",
+     "folio": "13",
+     "folioRight": "14",
+     "ready": "43 stories · all ready to read",
+     "green": true,
+     "photos": 28,
+     "figures": 28,
+     "story": null
+    },
+    "story": {
+     "w": 1280,
+     "two": true,
+     "pages": 40,
+     "base": 30,
+     "i": 6,
+     "pw": 640,
+     "off": 0,
+     "label": "US Edition, page 1 of 10 of 30",
+     "left": "US military acquired Chinese-made software with serious security flaw, researchers say",
+     "right": "US military acquired Chinese-made software with serious security flaw, researchers say, continued",
+     "folio": "1 of 10",
+     "folioRight": "2 of 10",
+     "ready": "43 stories · all ready to read",
+     "green": true,
+     "photos": 29,
+     "figures": 29,
+     "story": {
+      "paras": 33,
+      "text": "A silent vulnerability hidden in the heart of defense.CyPress Studio · Made with AI A vuln",
+      "by": "CNN · Dec 22, 2026",
+      "deck": false,
+      "quote": false,
+      "drop": false
+     }
+    },
+    "turned": {
+     "w": 1280,
+     "two": true,
+     "pages": 40,
+     "base": 30,
+     "i": 10,
+     "pw": 640,
+     "off": 0,
+     "label": "US Edition, page 5 of 10 of 30",
+     "left": "US military acquired Chinese-made software with serious security flaw, researchers say, continued",
+     "right": "US military acquired Chinese-made software with serious security flaw, researchers say, continued",
+     "folio": "5 of 10",
+     "folioRight": "6 of 10",
+     "ready": "43 stories · all ready to read",
+     "green": true,
+     "photos": 29,
+     "figures": 29,
+     "story": {
+      "paras": 33,
+      "text": "A silent vulnerability hidden in the heart of defense.CyPress Studio · Made with AI A vuln",
+      "by": "CNN · Dec 22, 2026",
+      "deck": false,
+      "quote": false,
+      "drop": false
+     }
+    },
+    "diag": {
+     "log": [
+      {
+       "t": "US Congress passes bill to ban predictio",
+       "go": 1,
+       "ms": 2181,
+       "w": "stored"
+      },
+      {
+       "t": "Artificial light may be pushing bats to ",
+       "go": 1,
+       "ms": 2246,
+       "w": "stored"
+      },
+      {
+       "t": "BT BIG STORY | From a $7.3 bn valuation ",
+       "go": 1,
+       "ms": 2351,
+       "w": "stored"
+      },
+      {
+       "t": "Attacker mints two septillion fake DOGE ",
+       "go": 1,
+       "ms": 10857,
+       "w": "nothing came back"
+      },
+      {
+       "t": "Meet Roger, a 35-Year-Old chimpanzee who",
+       "go": 1,
+       "ms": 254,
+       "w": "stored"
+      },
+      {
+       "t": "Future Moon bases may look like ancient ",
+       "go": 1,
+       "ms": 364,
+       "w": "stored"
+      },
+      {
+       "t": "YouTube TV warns that multiview support ",
+       "go": 1,
+       "ms": 575,
+       "w": "stored"
+      },
+      {
+       "t": "Google's Antigravity lands on Android an",
+       "go": 1,
+       "ms": 772,
+       "w": "stored"
+      },
+      {
+       "t": "Samsung unveils 2027 soundbar lineup ahe",
+       "go": 1,
+       "ms": 194,
+       "w": "stored"
+      },
+      {
+       "t": "Exclusive: Hollyoaks star Isabelle Smith",
+       "go": 1,
+       "ms": 504,
+       "w": "stored"
+      },
+      {
+       "t": "Daniel Radcliffe says ‘I don’t want to b",
+       "go": 1,
+       "ms": 642,
+       "w": "stored"
+      },
+      {
+       "t": "Taika Waititi To direct Dungeon Crawler ",
+       "go": 1,
+       "ms": 685,
+       "w": "stored"
+      },
+      {
+       "t": "Dreaming of a white Christmas? What are ",
+       "go": 1,
+       "ms": 432,
+       "w": "stored"
+      },
+      {
+       "t": "New flying frog species discovered at a ",
+       "go": 1,
+       "ms": 593,
+       "w": "stored"
+      },
+      {
+       "t": "Data centers are coming to a Drought-Pro",
+       "go": 1,
+       "ms": 3499,
+       "w": "stored"
+      },
+      {
+       "t": "‘Mr. irrelevant’ review: David Corenswet",
+       "go": 1,
+       "ms": 31835,
+       "w": "nothing came back"
+      },
+      {
+       "t": "Did Nasa really fake the Moon landing? H",
+       "go": 1,
+       "ms": 136,
+       "w": "stored"
+      },
+      {
+       "t": "Four Seasons singer Frankie Valli dies a",
+       "go": 1,
+       "ms": 373,
+       "w": "stored"
+      },
+      {
+       "t": "Solar panels power Ohio water treatment ",
+       "go": 1,
+       "ms": 411,
+       "w": "stored"
+      },
+      {
+       "t": "Disproof of a flagship hypothesis leaves",
+       "go": 1,
+       "ms": 525,
+       "w": "stored"
+      },
+      {
+       "t": "US approves blood test to detect cancer",
+       "go": 1,
+       "ms": 301,
+       "w": "stored"
+      },
+      {
+       "t": "US immigration agent charged with murder",
+       "go": 1,
+       "ms": 477,
+       "w": "stored"
+      },
+      {
+       "t": "Russia and Ukraine begin largest prisone",
+       "go": 1,
+       "ms": 606,
+       "w": "stored"
+      },
+      {
+       "t": "New Epstein files bill becomes law after",
+       "go": 1,
+       "ms": 618,
+       "w": "stored"
+      },
+      {
+       "t": "US Senate passes new chip export control",
+       "go": 1,
+       "ms": 223,
+       "w": "stored"
+      },
+      {
+       "t": "Scientists discover first new land mamma",
+       "go": 1,
+       "ms": 397,
+       "w": "stored"
+      },
+      {
+       "t": "Sara Duterte ousted as Philippines Vice-",
+       "go": 1,
+       "ms": 434,
+       "w": "stored"
+      },
+      {
+       "t": "EU hits TikTok with record fine over add",
+       "go": 1,
+       "ms": 972,
+       "w": "stored"
+      },
+      {
+       "t": "China confirms first Mers virus cases si",
+       "go": 1,
+       "ms": 264,
+       "w": "stored"
+      },
+      {
+       "t": "Attacker mints two septillion fake DOGE ",
+       "go": 2,
+       "ms": 18912,
+       "w": "nothing came back"
+      },
+      {
+       "t": "‘Mr. irrelevant’ review: David Corenswet",
+       "go": 2,
+       "ms": 22595,
+       "w": "stored"
+      },
+      {
+       "t": "Attacker mints two septillion fake DOGE ",
+       "go": 3,
+       "ms": 2977,
+       "w": "stored"
+      }
+     ],
+     "tries": {
+      "https://www.theblock.co/news/defi/2026-12-20-attacker-mints-two-septillion-fake-doge-on-doge-gay-bridge-walks-off-with-5-million-456245": 3,
+      "https://cointelegraph.com/news/us-congress-passes-bill-to-ban-prediction-market-bets-war-death": 1,
+      "https://www.businesstoday.in/auto/story/bt-big-story-from-a-7-3-bn-valuation-to-default-days-whats-ailing-ola-consumer-574857-2026-12-22#/it-onsumer-574857-2026-12-22%3Futm_source%3Drssfeed": 1,
+      "https://www.earth.com/animals/artificial-light-may-be-pushing-bats-to-evolve-and-scientists-see-it-in-nearly-200-bats-from-19-sites/": 1,
+      "https://dailygalaxy.com/2026/12/future-moon-bases-look-like-pyramids/": 1,
+      "https://www.smithsonianmag.com/smart-news/meet-roger-a-35-year-old-chimpanzee-who-just-made-history-after-becoming-the-first-of-his-species-to-receive-a-pacemaker-180990092/": 1,
+      "https://www.androidauthority.com/youtube-tv-multiview-support-ending-2027-3748689/": 1,
+      "https://www.howtogeek.com/google-antigravity-android-ios-mobile-launch/": 1,
+      "https://www.engadget.com/2353144/samsung-unveils-2027-soundbar-lineup-ahead-of-ces/": 1,
+      "https://www.digitalspy.com/soaps/hollyoaks/a74757122/hollyoaks-spoilers-frankie-osborne-exit/": 1,
+      "https://www.empireonline.com/movies/news/taika-waititi-to-direct-dungeon-crawler-carl-movie-as-matt-dinniman-fantasy-franchise-expands/": 1,
+      "https://variety.com/2026/film/news/daniel-radcliffe-rejects-harry-potter-return-cursed-child-1236981863/": 1,
+      "https://theplaylist.net/mr-irrelevant-review-david-corenswet-20261221/": 2,
+      "https://earthsky.org/earth/dreaming-of-a-white-christmas-heres-the-likelihood-your-holiday-will-be-snowy/": 1,
+      "https://news.mongabay.com/2026/12/new-flying-frog-species-discovered-at-a-lake-high-in-sulawesis-rainforest-mountains/": 1,
+      "https://insideclimatenews.org/news/21122026/data-centers-are-coming-to-a-drought-prone-texas-county-how-much-water-will-they-need/": 1,
+      "https://www.historyextra.com/period/20th-century/did-nasa-fake-moon-landing-real-history-conspiracy/": 1,
+      "https://www.bbc.co.uk/news/articles/c3y00rpvzy8yo?at_medium=RSS&at_campaign=rss": 1,
+      "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/": 1,
+      "https://www.goodnewsnetwork.org/solar-panels-power-ohio-water-treatment-plant-while-floating-on-its-reservoir/": 1,
+      "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo": 1,
+      "https://www.bbc.co.uk/news/articles/cjx2r3pppwgwo": 1,
+      "https://www.semafor.com/article/12/15/2026/us-approves-blood-test-to-detect-cancer": 1,
+      "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo": 1,
+      "https://www.bbc.co.uk/news/articles/ck9d77qdlw15o": 1,
+      "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/": 1,
+      "https://www.dw.com/en/eu-hits-tiktok-with-record-fine-over-addictive-design/a-80254730?maca=en-rss-en-all-1573-rdf": 1,
+      "https://www.theguardian.com/environment/2026/dec/18/new-shrew-species-discovered": 1,
+      "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death": 1
+     },
+     "flips": 0,
+     "stored": 43,
+     "slow": 0,
+     "on": false,
+     "online": true,
+     "conn": "wifi",
+     "save": false,
+     "dp": true
+    },
+    "rapid": {
+     "from": 10,
+     "to": 14,
+     "moved": 4
+    },
+    "after": {
+     "w": 1280,
+     "two": true,
+     "pages": 30,
+     "base": 30,
+     "i": 12,
+     "pw": 640,
+     "off": 0,
+     "label": "US Edition, page 13 of 30",
+     "left": "Tech",
+     "right": "Tech, continued",
+     "folio": "13",
+     "folioRight": "14",
+     "ready": "43 stories · all ready to read",
+     "green": true,
+     "photos": 28,
+     "figures": 28,
+     "story": null
+    }
+   },
+   "ms": 44868,
+   "errors": [],
+   "stalls": [
+    687,
+    322,
+    295
+   ]
+  },
+  {
+   "name": "we-widths",
+   "ok": true,
+   "shots": [
+    "53-we-widths-w1280.png",
+    "54-we-widths-w1365.png",
+    "55-we-widths-w1919.png",
+    "56-we-widths-w1921.png"
+   ],
+   "info": {
+    "1280-Tech": {
+     "before": 12,
+     "after": 12,
+     "off": 0,
+     "pw": 640,
+     "left": "Tech",
+     "right": "Tech, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1280-World": {
+     "before": 6,
+     "after": 6,
+     "off": 0,
+     "pw": 640,
+     "left": "World",
+     "right": "World, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1280-Sport": "no section page",
+    "1365-Tech": {
+     "before": 12,
+     "after": 12,
+     "off": 0,
+     "pw": 682.5,
+     "left": "Tech",
+     "right": "Tech, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1365-World": {
+     "before": 6,
+     "after": 6,
+     "off": 0,
+     "pw": 682.5,
+     "left": "World",
+     "right": "World, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1365-Sport": "no section page",
+    "1919-Tech": {
+     "before": 12,
+     "after": 12,
+     "off": 0,
+     "pw": 959.5,
+     "left": "Tech",
+     "right": "Tech, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1919-World": {
+     "before": 6,
+     "after": 6,
+     "off": 0,
+     "pw": 959.5,
+     "left": "World",
+     "right": "World, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1919-Sport": "no section page",
+    "1921-Tech": {
+     "before": 12,
+     "after": 12,
+     "off": 0,
+     "pw": 960.5,
+     "left": "Tech",
+     "right": "Tech, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1921-World": {
+     "before": 6,
+     "after": 6,
+     "off": 0,
+     "pw": 960.5,
+     "left": "World",
+     "right": "World, continued",
+     "okLanding": true,
+     "okPair": true,
+     "okSame": true
+    },
+    "1921-Sport": "no section page"
+   },
+   "ms": 115390,
+   "errors": [],
+   "stalls": [
+    286,
+    2541,
+    255,
+    682,
+    1493,
+    841,
+    983,
+    2376,
+    281,
+    290,
+    397,
+    212,
+    225,
+    212,
+    298,
+    401,
+    378,
+    312,
+    507,
+    244,
+    967,
+    665,
+    596,
+    555,
+    345,
+    1208,
+    346,
+    396,
+    214,
+    878,
+    802,
+    252,
+    1314,
+    238,
+    269,
+    413,
+    876,
+    758,
+    1576,
+    246,
+    1335,
+    883
+   ]
+  }
+ ],
+ "webview": "Chrome/133.0.6943.137",
+ "crashes": []
+}
