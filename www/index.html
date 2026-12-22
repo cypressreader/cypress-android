@@ -6794,10 +6794,22 @@ function pdate(v){
 }
 const isJsonFeed=t=>/^\s*\{/.test(t)&&/jsonfeed\.org\/version/i.test(t.slice(0,600));
 const isFeed=t=>/<(rss|feed|rdf:RDF|rdf)[\s>]/i.test(String(t).replace(/^[\uFEFF\s]+/,'').slice(0,8000))||isJsonFeed(t);
+/* the address each enlarged picture came from: when a site refuses the bigger one, the original is tried before giving up */
+const HIRAW=new Map();
+document.addEventListener('error',e=>{const im=e.target;if(!im||im.tagName!=='IMG'||im.dataset.hr)return;const o=HIRAW.get(im.currentSrc)||HIRAW.get(im.src);if(!o)return;im.dataset.hr='1';e.stopImmediatePropagation();im.src=o},true);
 const hi=u=>{
  if(!u)return '';
  if(typeof isOn==='function'&&isOn('dsave')&&typeof onCell==='function'&&onCell())return u;
+ /* a signed address (The Guardian) answers only exactly as it was sent: any other width is refused */
+ if(/[?&](s|sig|signature)=[0-9a-f]{16,}/i.test(u))return u;
+ const v=hi0(u);if(v!==u){if(HIRAW.size>4000)HIRAW.clear();HIRAW.set(v,u)}return v};
+/* a small copy (about 480 px) for the thumbnail rows, from services known to make one; '' when there is none */
+const loImg=u=>{const m=/ichef\.bbci\.co\.uk\/[^?]*?\/\d{3,4}\//.test(u)?u.replace(/(ichef\.bbci\.co\.uk\/[^?]*?\/)\d{3,4}\//,'$1480/'):/^https?:\/\/(www\.)?nasa\.gov\/wp-content\/|\/wp-content\/uploads\/[^?#]*\?[^#]*\b(strip|crop|w)=/i.test(u)?(/[?&]w=\d+/.test(u)?u.replace(/([?&]w=)\d+/,'$1480'):u+(u.includes('?')?'&':'?')+'w=480'):'';return m===u?'':m};
+const hi0=u=>{
  return u
+  /* NPR and NASA hand out the photographer's original (2 to 6 MB): the same picture services make a 1600 px copy */
+  .replace(/^(https?:\/\/npr\.brightspotcdn\.com\/.*?\/resize\/)(\d{4,5})x(\d{3,5})/i,(m,a,w,h)=>+w>1600?a+'1600x'+Math.round(h*1600/w):m)
+  .replace(/^(https?:\/\/(?:www\.)?nasa\.gov\/wp-content\/uploads\/[^?#]+\.(?:jpe?g|png|webp))$/i,'$1?w=1600')
   .replace(/(ichef\.bbci\.co\.uk\/[^?]*?\/)(\d{2,3})(\/)/,(m,a,n,c)=>a+(+n<976?'976':n)+c)
   /* audit E04-7: the '-300x200' ending is only cut where a full-size original is known to sit beside it (WordPress-style upload folders); on other sites the guessed address did not exist and a working picture became no picture */.replace(/-\d{2,3}x\d{2,3}(\.\w+)(\?|$)/,(m,a,b,i,s)=>/\/(wp-content|uploads|files|sites)\//i.test(s)?a+b:m)
   .replace(/([?&](?:w|width|maxwidth|resize)=)\d{2,3}\b/gi,'$11200')
@@ -6805,7 +6817,7 @@ const hi=u=>{
   .replace(/(substackcdn\.com\/image\/fetch\/[^/]*?w_)\d{2,3}([,/])/i,'$11200$2')
   .replace(/([?&]quality=)\d{1,2}\b/i,'$185')
   /* a picture service that hands out the camera original when no width is asked for (a 7008x4672 cover is 130 MB once opened: slow turns on a phone, and it killed the test emulator): ask for 2000 px */
-  .replace(/^(https?:\/\/[^?#]*\/wp-content\/uploads\/[^?#]*\?(?!(?:[^#]*&)?(?:w|resize|fit)=)[^#]*\b(?:strip|crop)=[^#]*)$/i,'$1&w=2000');
+  .replace(/^(https?:\/\/[^?#]*\/wp-content\/uploads\/[^?#]*\?(?!(?:[^#]*&)?(?:w|resize|fit)=)[^#]*\b(?:strip|crop)=[^#]*)$/i,'$1&w=1600');
 };
 function bestFromSrcset(ss){
  if(!ss)return '';
@@ -7031,8 +7043,31 @@ function pruneLegal(root){
 }
 /* how many blocks of privacy-choice legalese are still in the story after cleaning: the purity check that sends a mostly-notice page to the honest "Cluttered page" note */
 function legalLeft(root){try{return [...root.querySelectorAll('p,li,h2,h3,h4,div')].filter(e=>!e.querySelector('p,li,h2,h3,h4,div')&&LEGALJ.filter(r=>r.test(e.textContent)).length>=2).length}catch(e){return 0}}
+/* A site's closing appeal or price list, printed after the last line in the story's own type. One phrase alone could be the subject of a story, so an appeal is cut only where two different ones meet within a few blocks; everything after it is the site's too. */
+const APPEAL=[/\b(year-end|end-of-year) (fundraiser|appeal|campaign)\b/i,/^\W*\$[\d,.]+ of \$[\d,.]+ goal\b/i,/we hope you (appreciated|enjoyed) (reading )?this (article|story)/i,/before you (close this tab|go|move on),? (can|could|would|will) (we|you)/i,/please (contribute|consider (supporting|making|donating))/i,/great science journalism requires/i,/when you subscribe,? you are supporting|join(ing)? (us|our community) as a (subscriber|member)|subscriptions keep this/i,/(it('|’)s time to stand up for science|if you enjoyed this article, i('|’)d like to ask for your support)/i,/\bspare \d+ seconds\b/i,/jetzt (artikel )?freischalten/i,/jederzeit k(ü|ue)ndbar/i,/\d+ (wochen|monate) f(ü|ue)r \d/i,/bereits abonnent|haben sie bereits ein .{0,20}abo/i,/subscribe(rs)? (today|now) (and|to) support|a subscription helps/i];
+const PRICEDE=/jetzt (artikel )?freischalten|jederzeit k(ü|ue)ndbar/i;
+/* small leftovers under a story: other posts' comment counts, an ad's 'article continues' line, a list of keywords */
+const TAILJ=/^\W*(\d+ comments?|article continues (after|below) (this |the )?advertisement|keywords for this article.*|no comments( yet)?|share this (article|story|post)|never miss a hack|follow us|if you missed it|show more posts|contact us|this site uses akismet to reduce spam.{0,60}|learn how your comment data is processed\.?)\W*$/i;
+function cutAppeal(root){
+ if(!root||!root.querySelectorAll)return root;
+ try{const bl=[...root.querySelectorAll('p,li,h2,h3,h4,blockquote,div')].filter(e=>!e.querySelector('p,li,h2,h3,h4,blockquote,div')),tx=bl.map(e=>e.textContent.replace(/\s+/g,' ').trim()),sg=tx.map(t=>APPEAL.map((q,i)=>q.test(t)?i:-1).filter(i=>i>=0));
+  let c=0;const tot=tx.reduce((q,t)=>q+t.length,0)||1;
+  for(let i=0,acc=0;i<bl.length;acc+=tx[i].length,i++){if(!sg[i].length||acc<tot*.15)continue;const s=new Set();for(let k=i;k<Math.min(bl.length,i+5);k++)sg[k].forEach(x=>s.add(x));if(s.size<2)continue;
+   if(PRICEDE.test(tx.slice(i).join(' ')))root.priced=true;
+   let j=i;/* the appeal's own heading goes with it */while(j>1&&/^H[2-4]$/.test(bl[j-1].tagName))j--;bl.slice(j).forEach(e=>e.remove());c=1;break}
+  const L=c?bl.filter(e=>root.contains(e)):bl;for(let k=L.length-1;k>0;k--){const t=L[k].textContent.replace(/\s+/g,' ').trim();if(!t&&!L[k].querySelector('img,video,iframe,audio')||TAILJ.test(t)||/^H[2-4]$/.test(L[k].tagName)&&k>2&&!L[k].querySelector('img')&&!(L[k].nextElementSibling))L[k].remove();else break}
+  L.forEach(e=>{if(root.contains(e)&&/^\W*article continues (after|below) (this |the )?advertisement\W*$/i.test(e.textContent))e.remove()});
+  root.querySelectorAll('ul,ol').forEach(u=>{if(!u.textContent.trim()&&!u.querySelector('img'))u.remove()});
+ }catch(e){}
+ return root}
+/* NPR prints each photo's caption as an ordinary paragraph under it, ending in its player's own 'hide caption' button: the words belong under the photo, and never open the story */
+function capParas(root){
+ try{[...root.querySelectorAll('p')].forEach(p=>{if(!/\b(hide|toggle) caption\s*$/i.test(p.textContent))return;let f=p.previousElementSibling;if(f&&f.tagName!=='FIGURE'&&!f.matches('img'))f=f.querySelector&&f.textContent.trim().length<4&&f.querySelector('figure')||null;
+  const t=p.textContent.replace(/\s+/g,' ').replace(/\s*(hide|toggle) caption\s*$/i,'').trim();
+  if(f&&t){if(f.tagName==='IMG'){const g=document.createElement('figure');f.replaceWith(g);g.append(f);f=g}if(!f.querySelector('figcaption')||f.querySelector('figcaption').textContent.trim().length<t.length/2){const o=f.querySelector('figcaption');if(o)o.remove();const c=document.createElement('figcaption');c.textContent=t;f.append(c)}}
+  p.remove()})}catch(e){}return root}
 function pruneJunk(root){
- pruneConsent(root);pruneLegal(root);
+ cutAppeal(root);capParas(root);pruneConsent(root);pruneLegal(root);
  /* a lone photo credit ("vfhnb12/Shutterstock") and a short list of topic links ("Gaming, Xbox") at the very start or end are page furniture, not story text */
  try{const all=root.textContent.length||1;let seen=0;
   [...root.children].forEach(e=>{const t=e.textContent.replace(/\s+/g,' ').trim();const pos=seen/all;seen+=e.textContent.length;
@@ -7183,6 +7218,8 @@ function consentPurge(d){
  return n;
 }
 /* stored stories get the same scrub when they are opened: n = blocks removed, w = words left */
+/* a copy stored by an older version that is known to be wrong (another site's page behind a short story, an appeal inside it, or half a Quanta story): read again when there is a connection */
+function staleCopy(l,h){return /(^|>)[^<]{0,80}#{3}\s|min read ###|(year-end fundraiser|\$[\d,.]+ of \$[\d,.]+ goal)|\b(hide|toggle) caption\s*</i.test(h)||(String(h).match(/Copy link\s*</g)||[]).length>2||/\/\/(www\.)?quantamagazine\.org\//.test(l)&&!!AC[l]&&(AC[l].t||0)<Date.UTC(2026,11,23)}
 function legalClean(h){const t=document.createElement('template');t.innerHTML=h;const n=consentPurge(t.content);return{h:n?t.innerHTML:h,n,w:(t.content.textContent||'').trim().split(/\s+/).filter(Boolean).length}}
 function legalBody(b){try{return b?consentPurge(b):0}catch(e){return 0}}
 const RD_RF=new Set();
@@ -7227,13 +7264,18 @@ function extract0(html,base,MT){
  let best=null,max=0;sc.forEach((v,el)=>{if(v>max){max=v;best=el}});
  /* text split over same-class sibling blocks (figures/ads between them): the first block wins the vote and the rest is lost, so climb to their parent */
  {const pl=x=>[...x.querySelectorAll('p')].reduce((q,p)=>{const L=p.textContent.trim().length;return q+(L>=50?L:0)},0);
- const bc=best&&typeof best.className==='string'?best.className:'';
+ const bc=best&&typeof best.className==='string'?best.className:'',best0=best;
  for(let e=best,k=0;e&&k<3&&e.parentElement&&!/^(BODY|HTML)$/.test(e.parentElement.tagName)&&!/^(ARTICLE|UL|OL|TABLE|LI)$/.test(e.tagName);e=e.parentElement,k++){
-  if([...e.parentElement.children].some(x=>x!==e&&(x.tagName===e.tagName&&x.className===e.className||/* each part in its own differently named wrapper (Ars Technica, 2026-12-02: three 'post-content' blocks, only the last third of the story was kept): a neighbour that holds a block named exactly like the winner counts too */!!bc&&[...x.getElementsByTagName(best.tagName)].some(y=>y.className===bc))&&pl(x)>=150&&!x.querySelector('h1'))){best=e.parentElement;break}}}
+  if([...e.parentElement.children].some(x=>x!==e&&(x.tagName===e.tagName&&x.className===e.className||/* each part in its own differently named wrapper (Ars Technica, 2026-12-02: three 'post-content' blocks, only the last third of the story was kept): a neighbour that holds a block named exactly like the winner counts too */!!bc&&[...x.getElementsByTagName(best.tagName)].some(y=>y.className===bc))&&pl(x)>=150&&!x.querySelector('h1'))){best=e.parentElement;break}}
+ /* the same, however deeply the page nests its parts (Quanta, 22 Dec 2026: three 'post__content__section' blocks met only seven levels up, and half of every story was dropped): blocks named exactly like the winner, in the same article, holding real paragraphs and no headline between them, are joined in order with the pictures that sit between them */
+ if(best&&best===best0&&bc)try{const lp=x=>[...x.querySelectorAll('p')].filter(p=>p.textContent.trim().length>=80).length,art=best.closest('article'),bl=[...d.getElementsByTagName(best.tagName)].filter(x=>x===best||x.className===bc&&!x.contains(best)&&!best.contains(x)&&x.closest('article')===art&&lp(x)>=2&&!x.querySelector('h1')&&!x.closest('a,[class*="related" i],[class*="recommend" i],[class*="comment" i]'));
+  if(bl.length>1&&bl.length<=12){const a=bl[0],z=bl[bl.length-1],mid=x=>!!(a.compareDocumentPosition(x)&4)&&!!(x.compareDocumentPosition(z)&4);
+   if(![...d.querySelectorAll('h1')].some(mid)){const w=d.createElement('div'),pics=[...d.querySelectorAll('figure')].filter(x=>mid(x)&&!bl.some(b=>b.contains(x))&&!x.parentElement.closest('figure')&&!x.closest('a'));
+    [...bl,...pics].sort((x,y)=>x.compareDocumentPosition(y)&4?-1:1).forEach(x=>{if(bl.includes(x))w.append(...[...x.childNodes].map(n=>n.cloneNode(true)));else w.append(x.cloneNode(true))});best=w;}}}catch(e){}}
  /* the page names its story body: a find inside it widens to all of it (MakeUseOf split its story in two and only the second half was kept, 2026-11-17) */
  {const ab=best&&best.parentElement&&best.parentElement.closest('[itemprop="articleBody"]');if(ab&&!ab.querySelector('h1'))best=ab}
  let node=best&&max>=300?tidyFrag(clean(best,base)):null;
- if(node){const pre=node.textContent.replace(/\s+/g,' ').trim().length;pruneJunk(node);const post=node.textContent.replace(/\s+/g,' ').trim().length;/* only a page that was mostly menus and notices is thrown away; a genuinely short story is kept */if(post<120&&pre>=post*3)node=null}
+ if(node){const pre=node.textContent.replace(/\s+/g,' ').trim().length;pruneJunk(node);if(node.priced&&MT)MT.gate=true;const post=node.textContent.replace(/\s+/g,' ').trim().length;/* only a page that was mostly menus and notices is thrown away; a genuinely short story is kept */if(post<120&&pre>=post*3)node=null}
  /* B10: when the first finder found nothing, or clearly less than the page holds, the generic finder gets its turn; whatever it finds goes through the same cleaning */
  if(EXMODE!=='cur'){
   const curLen=node?node.textContent.replace(/\s+/g,' ').trim().length:0;
@@ -7350,19 +7392,22 @@ function parseJsonFeed(txt,f){
  const list=(Array.isArray(j.items)?j.items:[]).filter(it=>it&&typeof it==='object').map(it=>{
   let link=String(it.url||it.external_url||'').trim();if(link)link=abs(link,base)||link;
   const html=String(it.content_html||(it.content_text?'<p>'+esc(it.content_text).replace(/\n+/g,'</p><p>')+'</p>':'')||it.summary||'');
-  /* one spare document is reused for every story (a new one per story was most of a refresh's work) */const td=window.__td||(window.__td=document.implementation.createHTMLDocument(''));td.body.innerHTML=html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>/gi,' ').replace(/<\/(p|div|li|h[1-6])>|<br\s*\/?>/gi,'$& ');const text=td.body.textContent.replace(/\s+/g,' ').trim();td.body.textContent='';
+  /* one spare document is reused for every story (a new one per story was most of a refresh's work) */const td=window.__td||(window.__td=document.implementation.createHTMLDocument(''));td.body.innerHTML=html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>/gi,' ').replace(/<\/(p|div|li|h[1-6])>|<br\s*\/?>/gi,'$& ');const text=td.body.textContent.replace(/\s+/g,' ').trim(),dekT=feedDek(td,text);td.body.textContent='';
   let img=String(it.image||it.banner_image||''),imgs='';if(!img){img=firstImg(html,link);imgs=firstImg.s||''}img=img?hi(abs(img,link)):'';
   const au=(Array.isArray(it.attachments)?it.attachments:[]).find(a=>a&&(/audio/i.test(a.mime_type||'')||/\.(mp3|m4a|aac|ogg)(\?|$)/i.test(a.url||'')));
   let dur='';const ds=au&&+au.duration_in_seconds;if(ds)dur=ds>=3600?Math.floor(ds/3600)+' hr '+Math.round(ds%3600/60)+' min':Math.round(ds/60)+' min';
   const au1=(it.authors&&it.authors[0])||it.author||j.author||{};
   const title=cleanT(String(it.title||'')||text.slice(0,90));
-  return{feedId:f.id,by:String(au1.name||'').slice(0,60),sec:String((it.tags||[])[0]||'').slice(0,30),cats:(Array.isArray(it.tags)?it.tags:[]).map(t=>String(t&&t.name||t||'').trim().toLowerCase().slice(0,40)).filter(Boolean).slice(0,8),ce:!!(it.content_html||it.content_text),cm:'',audio:au?abs(au.url,link):'',yt:'',dur,th:'',title,link,date:pdate(it.date_published||it.date_modified||''),img,imgs,html,summary:(it.summary?String(it.summary).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim():text).slice(0,170),wc:text?text.split(' ').length:0};
+  return{feedId:f.id,by:String(au1.name||'').slice(0,60),sec:String((it.tags||[])[0]||'').slice(0,30),cats:(Array.isArray(it.tags)?it.tags:[]).map(t=>String(t&&t.name||t||'').trim().toLowerCase().slice(0,40)).filter(Boolean).slice(0,8),ce:!!(it.content_html||it.content_text),cm:'',audio:au?abs(au.url,link):'',yt:'',dur,th:'',title,link,date:pdate(it.date_published||it.date_modified||''),img,imgs,html,summary:(it.summary?String(it.summary).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim():trimWords(dekT,170)).slice(0,200),wc:text?text.split(' ').length:0};
  });
  return{title:String(j.title||'').trim(),list:finishList(list)};
 }
 const HENT={nbsp:160,copy:169,reg:174,trade:8482,mdash:8212,ndash:8211,hellip:8230,lsquo:8216,rsquo:8217,ldquo:8220,rdquo:8221,laquo:171,raquo:187,bull:8226,middot:183,euro:8364,pound:163,eacute:233,egrave:232,agrave:224,uuml:252,ouml:246,auml:228,ntilde:241,deg:176,times:215,rarr:8594,larr:8592};
 /* feeds with a stray & or an HTML-only entity (&nbsp;) are not valid XML; repair them outside CDATA so the site still loads directly */
 function fixXml(x){return String(x).split(/(<!\[CDATA\[[\s\S]*?\]\]>)/).map((t,i)=>i%2?t:t.replace(/&([A-Za-z][A-Za-z0-9]*);?|&(?!#)/g,(m,n)=>{if(n&&/^(amp|lt|gt|quot|apos)$/.test(n))return m.endsWith(';')?m:'&'+n+';';if(n&&HENT[n]&&m.endsWith(';'))return '&#'+HENT[n]+';';return '&amp;'+(n||'')+(m.endsWith(';')?';':'')})).join('')}
+/* the card's summary: the first real paragraph of what the site sent (one that is a sentence, not a menu, a caption or a credit); a site's one-line introduction and the first line of the story are never run together. Lists sent without paragraphs keep the plain text. */
+function feedDek(td,text){try{const T=e=>e.textContent.replace(/\s+/g,' ').trim(),ok=t=>/[.!?…]["'”’)\]]*$/.test(t)&&!isJunkText(t),ps=[...td.body.querySelectorAll('p')].filter(p=>!p.closest('figure,figcaption,nav,aside,button'));if(!ps.length)return td.body.querySelector('nav,button,figure')?((c=>{c.querySelectorAll('nav,button,figure,figcaption').forEach(x=>x.remove());return T(c)})(td.body.cloneNode(true))||text):text;
+ const l=ps.map(T),a=l.findIndex((t,i)=>t.length>=60&&(ok(t)||i===0&&l.length>1&&!isJunkText(t)));if(a>=0)return l[a];const j=l.filter(t=>t.length>=20&&!isJunkText(t)).slice(0,4).map(t=>/[.!?…:"'”’)]$/.test(t)?t:t+'.').join(' ');return j.length>=40?j:text}catch(e){return text}}
 function parse(xml,f){
  xml=String(xml).replace(/^[\uFEFF\s]+/,'')/* audit E04-6: one stray control character (pasted from Word or a PDF) stopped the reading there and hid every later story */.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'');
  /* a list cut off part-way (only its top was downloaded) is trimmed back to its last whole entry and closed */
@@ -7389,12 +7434,13 @@ function parse(xml,f){
   if(!img){const en=[...el.getElementsByTagName('enclosure')].find(e=>/image/.test(e.getAttribute('type')||''));img=en?.getAttribute('url')||''}
   let imgs='';if(!img){img=firstImg(html,link);imgs=firstImg.s||''}
   img=img?hi(abs(img,link)):'';
+  if(img&&!imgs)imgs=loImg(img)||(/^https:\/\/i\.guim\.co\.uk\//.test(img)&&[...el.getElementsByTagName('media:content')].find(m=>+m.getAttribute('width')>=400&&+m.getAttribute('width')<600)?.getAttribute('url'))||'';
   const thu=tnE?abs(tnE.getAttribute('url'),link):'';
   const pcr=cleanCr(tx(el,'media:credit')||tx(el,'media:copyright'));
   /* every photo the feed lists for the story (its own media and the pictures in its text), for the '+N photos' badge and the reader's photo viewer */
   const pics=(()=>{const m=new Map();[img,...[...el.getElementsByTagName('media:content')].filter(x=>(x.getAttribute('medium')||'image')==='image'&&!/video|audio|flash/.test(x.getAttribute('type')||'')).map(x=>x.getAttribute('url')),...[...String(html).matchAll(/<img\b[^>]*?\ssrc=["']([^"']+)/gi)].map(x=>x[1])].forEach(u=>{if(!u||/1x1|pixel|track|gravatar|emoji|feedburner|\.gif(\?|$)/i.test(u))return;const v=hi(abs(u.replace(/&amp;/g,'&'),link));if(v&&/^https?:/.test(v)&&!m.has(v.split('?')[0]))m.set(v.split('?')[0],v)});const l=[...m.values()].slice(0,12);return l.length>1?l:undefined})();
   const pcp=img?String(tx(el,'media:description')||tx(el,'media:title')).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,220):'';
-  /* one spare document is reused for every story (a new one per story was most of a refresh's work) */const td=window.__td||(window.__td=document.implementation.createHTMLDocument(''));td.body.innerHTML=html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>/gi,' ').replace(/<\/(p|div|li|h[1-6])>|<br\s*\/?>/gi,'$& ');const text=td.body.textContent.replace(/\s+/g,' ').trim();td.body.textContent='';
+  /* one spare document is reused for every story (a new one per story was most of a refresh's work) */const td=window.__td||(window.__td=document.implementation.createHTMLDocument(''));td.body.innerHTML=html.replace(/<(script|style|title)\b[\s\S]*?<\/\1>/gi,' ').replace(/<\/(p|div|li|h[1-6])>|<br\s*\/?>/gi,'$& ');const text=td.body.textContent.replace(/\s+/g,' ').trim(),dekT=feedDek(td,text);td.body.textContent='';
   const au=[...el.getElementsByTagName('enclosure'),...el.getElementsByTagName('media:content')].find(e=>/audio/.test(e.getAttribute('type')||'')||/\.(mp3|m4a|aac|ogg)(\?|$)/i.test(e.getAttribute('url')||''));
   if(au&&(!link||link.replace(/\/$/,'')===chl||LC[link.replace(/\/$/,'')]>1))link=(link||chl||(f&&f.url)||'')+'#/ep-'+encodeURIComponent((tx(el,'guid')||au.getAttribute('url')||'').trim()).slice(-48);
   /* audit E04-3: the same for a story with no address of its own (an Atom entry with only an id), or a list where every story shares one address: its id makes it one */
@@ -7406,7 +7452,7 @@ function parse(xml,f){
   let dur=tx(el,'itunes:duration');if(/^\d+$/.test(dur)){const n=+dur;dur=n>=3600?Math.floor(n/3600)+' hr '+Math.round(n%3600/60)+' min':Math.round(n/60)+' min'}else if(/^\d+:\d+(:\d+)?$/.test(dur)){const q=dur.split(':').map(Number);dur=q.length===3?(q[0]?q[0]+' hr ':'')+q[1]+' min':q[0]+' min'}else dur='';
   if(!img&&yv)img='https://i.ytimg.com/vi/'+yv+'/hqdefault.jpg';
   /* round two C1: an episode's chapters, either listed in the show's own file (start + title) or kept in a small chapters file the show points to */const chE=au&&el.getElementsByTagName('podcast:chapters')[0],chu=chE&&chE.getAttribute('url')?abs(chE.getAttribute('url'),link):'',chs=au?[...el.getElementsByTagName('psc:chapter')].map(c=>[String(c.getAttribute('start')||'').split(':').reduce((n,x)=>n*60+(parseFloat(x)||0),0),(c.getAttribute('title')||'').trim().slice(0,90)]).filter(c=>c[1]).slice(0,80):[];
-  return{feedId:f.id,by,sec,cats,ce,cm,epn:au&&+tx(el,'itunes:episode')||undefined,audio:au?abs(au.getAttribute('url'),link):'',chu:chu||undefined,chs:chs.length?chs:(au&&!chu?noteChs(html):undefined),yt:yv||'',dur,th:(thu&&thu!==img&&img)?thu:'',pcr,pcp,pics,title:cleanT(tx(el,'title')||trimWords(text,90)),/* B1: Mastodon/Bluesky posts have no headline: use the start of the post, as the JSON reader does */link,date:pdate(tx(el,'pubDate')||tx(el,'published')||tx(el,'updated')||tx(el,'dc:date')),img,imgs,html,summary:trimWords(text,170),wc:text?text.split(' ').length:0};
+  return{feedId:f.id,by,sec,cats,ce,cm,epn:au&&+tx(el,'itunes:episode')||undefined,audio:au?abs(au.getAttribute('url'),link):'',chu:chu||undefined,chs:chs.length?chs:(au&&!chu?noteChs(html):undefined),yt:yv||'',dur,th:(thu&&thu!==img&&img)?thu:'',pcr,pcp,pics,title:cleanT(tx(el,'title')||trimWords(text,90)),/* B1: Mastodon/Bluesky posts have no headline: use the start of the post, as the JSON reader does */link,date:pdate(tx(el,'pubDate')||tx(el,'published')||tx(el,'updated')||tx(el,'dc:date')),img,imgs,html,summary:trimWords(dekT,170),wc:text?text.split(' ').length:0};
  });
  return{title,list:finishList(list)};
 }
@@ -7844,7 +7890,7 @@ function shrinkOff(b,w,h){
 }
 /* audit E07-1: a big card photo was fetched three times - by its picture tag, again to read its colors (imgPixels) and again to shrink it (shrinkImg). The page cannot read the pixels of the picture tag's own copy (the browser forbids it for another site's picture), so the tag's download stays, but the two readers now share ONE download (imgBlob: one request in flight per address, kept a few seconds for the second asker). And neither runs while the phone or the reader is saving data (imgLean, the same test as read-ahead): the photo then keeps its plain center crop. */
 const IFET=new Map();
-function imgBlob(u){let p=IFET.get(u);if(p)return p;p=fetch(u,NATIVE?{headers:NHDR,signal:AbortSignal.timeout(15000)}:{referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw 0;return r.blob()});IFET.set(u,p);if(IFET.size>12)IFET.delete(IFET.keys().next().value);p.then(()=>setTimeout(()=>{if(IFET.get(u)===p)IFET.delete(u)},8000),()=>{if(IFET.get(u)===p)IFET.delete(u)});return p}
+function imgBlob(u){let p=IFET.get(u);if(p)return p;p=fetch(u,NATIVE?{headers:{...NHDR,Accept:IMGACC},signal:AbortSignal.timeout(15000)}:{referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw 0;return r.blob()});IFET.set(u,p);if(IFET.size>12)IFET.delete(IFET.keys().next().value);p.then(()=>setTimeout(()=>{if(IFET.get(u)===p)IFET.delete(u)},8000),()=>{if(IFET.get(u)===p)IFET.delete(u)});return p}
 function imgLean(){try{const c=navigator.connection;return !!(DEV.powerSave||DEV.dataSaver||(c&&c.saveData)||(isOn('dsave')&&(onCell()||DEV.metered)))}catch(e){return false}}
 async function shrinkImg(im){
  const u=im.src;im._sm=1;im.style.visibility='hidden';
@@ -11131,6 +11177,7 @@ const FILEX=/\.(pdf|docx?|xlsx?|pptx?|zip|csv|mp3|mp4|jpe?g|png|gif|webp|svg)(\?
 const HYDRATED=/(^|\.)(reuters\.com|bloomberg\.com)$/i;
 /* how a finished story usually ends: a sign-off, a reporter tag, an end mark */
 const ENDMARK=/(reporting by|writing by|editing by|additional reporting|compiled by|contributed to this (report|story)|\(reuters\)|\(ap\)|all rights reserved|©\s*\d{4}|this (story|article) (was|has been) (updated|corrected|first published)|originally published|follow [^.]{2,40} on (x|twitter|facebook|instagram)|sign up for|subscribe to|the author is|read more:|^\W*(end|-30-|###)\W*$)/im;
+const shortDone=(t,w)=>w>=80&&/[.!?](\s?\d{1,2})?["'”’)\]]*$/.test(t)&&!/(\.\.\.|…)["'”’)\]]*$/.test(t)&&!GATEMARK.test(t.slice(-400))&&!PWRE.test(t.slice(-400))&&!/\b(read more|keep reading|read the (full|rest))\b.{0,60}$/i.test(t);
 function looksIncomplete(text,url){
  if(BULW.has(url))return false;
  const t=String(text||'').replace(/\s+/g,' ').trim(),words=t?t.split(' ').length:0;let h='';try{h=new URL(url).hostname}catch(e){}
@@ -11138,6 +11185,8 @@ function looksIncomplete(text,url){
  if(words>=500)return false;
  const tail=t.slice(-500);
  if(ENDMARK.test(tail))return false;
+ /* 22 Dec 2026: a short story that ends in a finished sentence and asks for nothing IS the story (measured on 25 real ones: the hunt for a longer copy never found a word that belonged to them, and held the page for up to 12 seconds). quietMore() still looks afterwards, without holding anything back. */
+ if(shortDone(t,words))return false;
  /* a plain full stop is not proof by itself (a cut-off stub ends on one too), so it only counts for a story that is already long */
  if(words>=400&&/(?:[.!?…]["”’)\]]?|[)\]])$/.test(t))return false;
  return true;
@@ -11152,31 +11201,49 @@ async function jinaRead(url,ms){
 /* a page that gave only a stub is never accepted as it is: try the reader, keep the longest */
 const SROUTE=(()=>{try{return JSON.parse(localStorage.getItem('folio-sroute')||'{}')}catch(e){return{}}})();
 function saveSroute(h,r){if(!h)return;SROUTE[h]={...SROUTE[h],r,t:Date.now()};try{const k=Object.keys(SROUTE);if(k.length>200)delete SROUTE[k[0]];localStorage.setItem('folio-sroute',JSON.stringify(SROUTE))}catch(e){}}
+/* Is `cand` the same story, simply going on? Length alone was the old test, and on 22 Dec 2026 every one of 20 longer copies was the same short story with the site's menus, other stories or a fundraising appeal behind it. So: the last paragraph we already have must be in the copy, and real sentences must follow straight on from it. The copy comes back trimmed to the story, or null. */
+function contOf(cand,base){
+ if(!cand)return null;cutAppeal(cand);
+ const N=t=>String(t||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'').slice(0,60),T=e=>e.textContent.replace(/\s+/g,' ').trim(),bk=r=>[...r.querySelectorAll('p,li,h2,h3,h4,blockquote')].filter(e=>!e.querySelector('p,li,h2,h3,h4,blockquote'));
+ const junk=t=>/#{3}|!\[/.test(t)||/^\d+ min read\b/i.test(t)||/^(more from|related|read next|up next|most read|send us your feedback|copyright)\b/i.test(t),prose=e=>{const t=T(e);return e.tagName==='P'&&t.length>=60&&/[.!?:]["'”’)\]]*$/.test(t)&&!junk(t)};
+ const cb=bk(cand),bs=new Set(bk(base).map(e=>N(T(e))).filter(k=>k.length>=20));
+ if(!bs.size){/* nothing to compare with: a page of teasers is still refused */return cb.filter(e=>junk(T(e))).length>=2?null:cand}
+ const hit=cb.map(e=>bs.has(N(T(e)))),a=hit.indexOf(true),z=hit.lastIndexOf(true);if(a<0)return null;
+ let k=z+1,last=z,w=0;for(let miss=0;k<cb.length&&miss<2;k++){if(prose(cb[k])){w+=T(cb[k]).split(' ').length;last=k;miss=0}else if(junk(T(cb[k])))break;else if(last===z&&!/^H[2-4]$/.test(cb[k].tagName))break;else miss++}
+ if(w<60)return null;
+ cb.forEach((e,i)=>{if(i<a||i>last)e.remove()});return cand}
+/* the quiet look for more, after a short story is already open: only a true continuation counts, and it is offered, never swapped under the reader */
+async function quietMore(a,n){try{const w=wordsOf(n);if(w>=400||n.gate||n.nofree||n.gated_preview||S.offline||isOn('dsave')||netKind()==='cell'||SHUNT.has(a.link))return;SHUNT.add(a.link);
+ let hh='';try{hh=new URL(a.link).hostname.replace(/^www\./,'')}catch(e){}if(PAYRE.test(hh))return;
+ const c=contOf(await jinaRead(a.link,14000),n);if(!c)return;const f=tidy(c);try{junkClean(f,a.link)}catch(e){}if(!textQuality(f.textContent||'').ok)return;
+ saveSroute(hh,'j2');f.tier='reader';PFHOT.set(a.link,{n:f,t:Date.now()});acDrop(a.link);
+ if(curA===a&&$('#rd').classList.contains('on'))toast('The rest of this story has arrived.',()=>{if(curA===a)openReader(a)},'Show it')}catch(e){}}
+const SHUNT=new Set();
 async function upgradeStub(fr,url){
  if(S.offline||(isOn('dsave')&&onCell()))return fr;
  let hh='';try{hh=new URL(url).hostname.replace(/^www\./,'')}catch(e){}
  const w=x=>x?(x.textContent||'').trim().split(/\s+/).length:0;
- const known=SROUTE[hh]&&(Date.now()-SROUTE[hh].t<7*864e5)?SROUTE[hh].r:'';
+ const known=SROUTE[hh]&&SROUTE[hh].r==='j2'/* routes stored before 1.504 were won on length alone, so they no longer count */&&(Date.now()-SROUTE[hh].t<7*864e5)?'jina':'';
  /* a page that says it is for subscribers is shown as it is: no other route is tried to get past a paywall */
  if(fr&&(fr.gate||fr.nofree||PAYRE.test(hh)))return fr;
  const isGated=!fr||known||fr.querySelectorAll('figcaption').length<3&&looksIncomplete(fr.textContent,url);/* G13: a picture story (three or more captioned pictures) is whole with few words */
  if(!isGated)return fr;
  const baseW=w(fr);
- const check=cand=>(cand&&w(cand)>Math.max(120,baseW*1.25)&&!footerish(cand.textContent))?cand:null;
+ const check=cand=>{const c=contOf(cand,fr||document.createDocumentFragment());return c&&w(c)>Math.max(120,baseW*1.25)&&!footerish(c.textContent)?c:null};
  const jMs=HYDRATED.test(hh)||known==='jina'?6500:5000;
- const tasks=[jinaRead(url,jMs).then(r=>{const c=check(r);if(!c)throw 0;saveSroute(hh,'jina');c.rescued=true;return c})];
+ const tasks=[jinaRead(url,jMs).then(r=>{const c=check(r);if(!c)throw 0;saveSroute(hh,'j2');c.rescued=true;return c})];
  try{return await Promise.any(tasks)}catch(e){}
  if(fr&&looksIncomplete(fr.textContent,url))fr.incomplete=true;
  return fr;
 }
 async function getFull0(url,ctx){
  let hh='';try{hh=new URL(url).hostname.replace(/^www\./,'')}catch(e){}
- const known=SROUTE[hh]&&(Date.now()-SROUTE[hh].t<7*864e5)?SROUTE[hh].r:'';
+ const known=SROUTE[hh]&&SROUTE[hh].r==='j2'/* routes stored before 1.504 were won on length alone, so they no longer count */&&(Date.now()-SROUTE[hh].t<7*864e5)?'jina':'';
  if(known||HYDRATED.test(hh)){
   const [fr,up]=await Promise.all([getFull00(url,ctx).catch(()=>null),upgradeStub(null,url).catch(()=>null)]);
   const w=x=>x?(x.textContent||'').trim().split(/\s+/).length:0;
-  if(up&&w(up)>w(fr)*1.2)return up;
-  return fr||up;
+  if(!fr)return up;const more=up&&contOf(up,fr);if(more&&w(more)>w(fr)*1.2)return more;
+  return fr;
  }
  const fr=await getFull00(url,ctx);return await upgradeStub(fr,url);
 }
@@ -11248,7 +11315,7 @@ function getFull(url,light){if(/^book:/.test(url))return Promise.resolve(null);/
  return e.p.then(async n=>{
   if(!n)return null;
   if(light)await bgGate();
-  const f=tidy(n.cloneNode(true));try{junkClean(f,url)}catch(e){}const tx=f.textContent||'',q=textQuality(tx);f.tier=n.tier||'direct';f.meta=n.meta;if(n.incomplete)f.incomplete=true;if(n.gate)f.gate=true;if(n.nofree)f.nofree=true;if(gatedPreview(tx,n.gate,url))f.gated_preview=true;TIER[url]={tier:f.tier,meta:f.meta||null};
+  const f=capParas(cutAppeal(tidy(n.cloneNode(true))));if(f.priced)n.gate=true;try{junkClean(f,url);cutAppeal(f)}catch(e){}if(f.priced)n.gate=true;const tx=f.textContent||'',q=textQuality(tx);f.tier=n.tier||'direct';f.meta=n.meta;if(n.incomplete)f.incomplete=true;if(n.gate)f.gate=true;if(n.nofree)f.nofree=true;if(gatedPreview(tx,n.gate,url))f.gated_preview=true;TIER[url]={tier:f.tier,meta:f.meta||null};
   if(!q.ok){const lg=LG[url]||(LG[url]=[]);lg.push('The text looked garbled, so it was not used ('+q.why+')');return null}
   if(paywalled(tx)||paywalled(n.textContent))f.pw=true;
   return f;
@@ -11334,6 +11401,9 @@ function warmImgs(el,a){if(isOn('dsave'))return;const u=[...el.querySelectorAll(
 /* ---- photos kept for offline reading: the 100 newest unread stories, in the browser's Cache storage ---- */
 const OI={n:100,set:new Set(),blob:new Map(),bad:new Set(),t:0,busy:0,ready:null};
 const oiOn=()=>(isOn('offimg')||ISS.size>0)&&typeof caches!=='undefined';
+/* an address read out of stored HTML is written with entities (&amp;): it is decoded first, or the picture is fetched and filed under a name the story never asks for */
+const unEnt=u=>String(u).replace(/&(amp|#0?38|#x26);/gi,'&');
+const IMGACC='image/avif,image/webp,image/*,*/*;q=0.8';/* the compact formats an <img> asks for */
 const oiKey=u=>{try{return new URL(u,location.href).href}catch(e){return ''}};
 const oiOpen=()=>caches.open('cy-img');
 function oiLoad(){return OI.ready||(OI.ready=(async()=>{try{(await(await oiOpen()).keys()).forEach(r=>OI.set.add(r.url))}catch(e){}})())}
@@ -11360,7 +11430,7 @@ async function oiSync(force){
  if(!oiOn()||OI.busy||(!force&&Date.now()-OI.t<3e5)||!(pfAllowed()||ISS.size&&issOk()))return;
  OI.busy=1;OI.t=Date.now();
  try{
-  await oiLoad();const c=await oiOpen(),want=oiWanted();/* deep dive 3: pictures inside saved stories whose text is only in storage stay wanted */if(IDB.ok)for(const a of S.saved||[])if(AC[a.link]&&!AC[a.link].h){const v=await new Promise(r=>{try{const g=IDB.db.transaction('art','readonly').objectStore('art').get(a.link);g.onsuccess=()=>r(g.result);g.onerror=()=>r(null)}catch(e){r(null)}}),re=/<img[^>]+src=["']([^"']+)["']/gi;let m,n=0;while(n++<6&&(m=re.exec(v&&v.h||''))){const k=oiKey(m[1]);if(/^https?:/.test(k))want.add(k)}}
+  await oiLoad();const c=await oiOpen(),want=oiWanted();/* deep dive 3: pictures inside saved stories whose text is only in storage stay wanted */if(IDB.ok)for(const a of S.saved||[])if(AC[a.link]&&!AC[a.link].h){const v=await new Promise(r=>{try{const g=IDB.db.transaction('art','readonly').objectStore('art').get(a.link);g.onsuccess=()=>r(g.result);g.onerror=()=>r(null)}catch(e){r(null)}}),re=/<img[^>]+src=["']([^"']+)["']/gi;let m,n=0;while(n++<6&&(m=re.exec(v&&v.h||''))){const k=oiKey(unEnt(m[1]));if(/^https?:/.test(k))want.add(k)}}
   for(const u of [...OI.set])if(!want.has(u))await oiDrop(c,u);
   const todo=[...want].filter(u=>!OI.set.has(u)&&!OI.bad.has(u));let i=0;
   let full=false;try{const e=await navigator.storage.estimate();full=!!(e&&e.quota&&e.usage/e.quota>.8);if(full&&e.usage/e.quota>.9&&!window._stw){window._stw=1;toast('Storage is almost full. New stories may not stay offline.')}}catch(e){}
@@ -11368,8 +11438,8 @@ async function oiSync(force){
    while(i<todo.length&&!full&&(pfAllowed()||ISS.size&&issOk())){
     const u=todo[i++],ct=new AbortController(),to=setTimeout(()=>ct.abort(),15000);
     try{
-     const r=await fetch(u,{signal:ct.signal,referrerPolicy:'no-referrer'});
-     const ty=r.headers.get('content-type')||'';if(!r.ok||!/^image\//i.test(ty))throw 0;
+     const r=await fetch(u,{signal:ct.signal,referrerPolicy:'no-referrer',headers:{Accept:IMGACC}});
+     const ty=r.headers.get('content-type')||'';if(!r.ok||!/^image\//i.test(ty))throw 0;if(+r.headers.get('content-length')>4e6){ct.abort();throw 0}
      const b=await r.blob();if(b.size>4e6||!b.size)throw 0;
      await c.put(u,new Response(b,{headers:{'content-type':ty}}));OI.set.add(u);/* e3: an issue picture's main color is learned as it arrives, so its place on the page waits in that color */if(ISS.size&&!(IIS[u]&&IIS[u].v>=5))setTimeout(()=>{try{imgInfo(u)}catch(e){}},600);
     }catch(e){OI.bad.add(u)}finally{clearTimeout(to)}
@@ -11415,7 +11485,7 @@ const ISSH=new Map(),ISSL=[];
 const issHas=a=>{if(acHas(a.link)||a.ih)return true;let v=ISSH.get(a.link);if(v==null){try{v=fromHTML(a.html||'',a.link).textContent.length>=600}catch(e){v=false}ISSH.set(a.link,v)}return v};
 const issFree=a=>!!(a.audio||a.yt||a.book||/youtu\.?be|vimeo\.com/.test(a.link||''));
 const issWait=a=>!issHas(a)&&!issFree(a)&&!S.read[a.link]&&!(curA&&curA.link===a.link)&&!(a.date&&Date.now()-a.date>14*864e5);
-const oiOf=a=>{const u=[];if(a.img)u.push(a.img);const h=acGet(a.link)||a.html||'',re=/<img[^>]+src=["']([^"']+)["']/gi;let m;while(u.length<6&&(m=re.exec(h)))u.push(m[1]);return u.map(oiKey).filter(x=>/^https?:/.test(x))};
+const oiOf=a=>{const u=[];if(a.img)u.push(a.img);const h=acGet(a.link)||a.html||'',re=/<img[^>]+src=["']([^"']+)["']/gi;let m;while(u.length<6&&(m=re.exec(h)))u.push(unEnt(m[1]));return u.map(oiKey).filter(x=>/^https?:/.test(x))};
 /* how much of an issue is still to come: stories without their text, plus pictures neither kept nor known to be unobtainable */
 function issLeft(L){let n=0;const pics=typeof caches!=='undefined';for(const a of L){if(issWait(a))n++;else if(pics&&!issFree(a))for(const u of oiOf(a))if(!OI.set.has(u)&&!OI.bad.has(u))n++}return n}
 /* b4, 'out': a story whose full text cannot be fetched (subscriber wall, a site that blocks downloads) gives up its place in the issue to the next-best story; it stays in All Stories */
@@ -11548,7 +11618,7 @@ function truncReason(n,url,own){
  if(!n)return 'no text';
  const t=String(n.textContent||'').replace(/\s+/g,' ').trim(),words=t?t.split(' ').length:0;
  /* a story the site's own page gave us in full (200 words or more, nothing else wrong below) is simply a short story: searching other routes for it only made the reader wait */
- if(words<500&&!(own&&(words>=200||BULW.has(url))))return 'under 500 words';
+ if(words<500&&!(own&&(words>=200||BULW.has(url)||shortDone(t,words))))return 'under 500 words';
  if(n.nofree)return 'the page marks the story as not free';
  const tail=t.slice(-400);
  for(const el of Array.from(n.children||[]).slice(-4)){
@@ -11749,7 +11819,7 @@ async function openReader(a){/* R3 P11: the phone's text size is measured before
  const dt=rdWhen(a.date);
  {/* idea book N3: Newsprint opens the story with a newspaper dateline ("NOV. 19 —") */const d=a.date?new Date(a.date):null,m=d&&!isNaN(d)?d.toLocaleDateString('en-US',{month:'short'}):'';$('#rd').style.setProperty('--dl',m?'"'+(m+(m.length>3||m==='May'?' ':'. ')+d.getDate()).toUpperCase()+' — "':'""')}
  const cov=covOf(a).length?hubTeaser(a):'';
- sh.innerHTML=`<div class="bar"><button class="ib" id="cl" data-lbl="Back" aria-label="Back" title="Back">${svg('<path d="m14.5 5-7 7 7 7"/>')}</button><button class="ib" id="fdn" aria-label="Back to all sites" title="Back to all sites" tabindex="-1" aria-hidden="true" hidden>${svg('<path d="M4 6h16M4 12h10M4 18h13"/>')}</button><button type="button" class="bs" aria-label="${a.book?'Contents of ':'Go to '}${esc(f.title)}" title="${a.book?'Contents':'Go to '+esc(f.title)}"${a.book?' aria-haspopup="dialog"':f.id?'':' disabled'}>${esc(f.title)}</button><span id="pc"></span>${a.book?`<button class="ib" id="st" data-lbl="Bookmark" aria-label="Bookmark this page" title="Bookmark" aria-pressed="false">${svg(BKBM)}</button>`:`<button class="ib" id="st" data-lbl="Save" aria-label="Save story" aria-pressed="${isSaved(a)}" title="Save">${starSvg(isSaved(a))}</button>`}${'speechSynthesis' in window?`<button class="ib" id="ra" data-lbl="Listen" aria-label="Listen to story" title="Read aloud">${svg(SPK)}</button>`:''}${'speechSynthesis' in window?`<button class="ib" id="rp" aria-label="Playback settings" title="Playback settings" hidden>${svg(TUNE)}</button>`:''}<button class="ib" id="aab" data-lbl="Text" aria-label="Text and appearance" aria-haspopup="dialog" title="Text and appearance">${svg(RDX_AA)}</button><button class="ib" id="fau" data-lbl="Hands-free" aria-label="Hands-free reading" aria-pressed="false" title="Hands-free reading: the story moves on at your reading speed">${svg('<path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M8 5v14M16 5v14"/>')}</button><button class="ib" id="fcs" data-lbl="Focus" aria-label="Focus mode" aria-pressed="false" title="Focus: hide the controls and highlight the paragraph you are reading">${svg(FOCUSI)}</button><button class="ib" id="wb" aria-label="View the site in the app" title="View the site in the app" hidden>${svg(GLOBE)}</button><button class="ib" id="pv" aria-label="Previous page" title="Previous page" hidden>${svg('<path d="m14.5 6-6 6 6 6"/>')}</button><button class="ib" id="nx" aria-label="Next page" title="Next page" hidden>${svg('<path d="m9.5 6 6 6-6 6"/>')}</button><button class="ib" id="mo" data-lbl="More" aria-label="More" title="More">${svg('<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>')}</button></div>${'speechSynthesis' in window?pbMarkup():''}${mnMarkup()}<div class="book"><div class="view"><div class="cols">${(()=>{/* design review 9 (11 Dec 2026): the site's name is in the bar right above, so the label over the headline leaves it out (kept, hidden, for anything that reads the label); the label shows only when it has something else to say */const v=[weIn(a)?`<b class="wek">${esc(weIn(a).sec)}</b>`:'',a.sec&&a.sec.toLowerCase()!==(f.title||'').toLowerCase()?esc(secT(a.sec)):''].filter(Boolean).join(' · ');return `<div class="kick${v?'':' k0'}"><span class="ksn" hidden>${esc(f.title)}</span>${v}</div>`})()}<h2 class="tt${String(a.title||'').length>170?' ttl':''}">${esc(a.title)}</h2><div class="dt">${dtHtml(a,dt)}</div>${a.img&&!ytId(a)/* a video story: the player already shows the picture, no second copy above it */?`<img class="hero" decoding="sync" referrerpolicy="no-referrer" alt="" src="${esc(a.img)}"${heroAR(a)} onerror="const c=this.parentNode.querySelector('.hcap');c&&c.remove();this.remove()">${(a.pcp&&a.pcp!==a.title)||a.pcr||(a.pics&&a.pics.length>1)?`<p class="hcap">${a.pcp&&a.pcp!==a.title?esc(a.pcp)+(a.pcr?' · ':''):''}${a.pcr?`<span class="crd">${esc(a.pcr)}</span>`:''}${a.pics&&a.pics.length>1?`<button type="button" class="lnk" data-gal>See all ${a.pics.length} photos</button>`:''}</p>`:''}`:''}${mediaBlock(a)}<div class="note" data-loading>Loading the full story…</div><div class="body"></div>${cov}<a class="orig" target="_blank" rel="noopener noreferrer" href="${esc(a.link)}">Read original on ${esc(host(a.link))} ↗</a></div></div><div class="web" hidden><div class="webbar"><span>Site view. Pages look simpler here.</span><span class="wr"><button type="button" class="lnk" id="wsw" hidden>Reader view</button><a class="wo" target="_blank" rel="noopener" href="${esc(a.link)}">Open in browser</a></span></div><div class="wld">Loading site…</div><iframe title="Site view" referrerpolicy="no-referrer"></iframe><div class="wmsg" hidden><p class="wmp">This page can’t be shown inside the app.</p><div><button type="button" class="lnk" id="wtry">Try again</button> <a class="lnk" target="_blank" rel="noopener" href="${esc(a.link)}">Open in browser</a><button type="button" class="lnk" id="wrl">Set up your own service</button></div><details class="why" hidden><summary>Why?</summary><div class="wl"></div></details></div></div></div>`;
+ sh.innerHTML=`<div class="bar"><button class="ib" id="cl" data-lbl="Back" aria-label="Back" title="Back">${svg('<path d="m14.5 5-7 7 7 7"/>')}</button><button class="ib" id="fdn" aria-label="Back to all sites" title="Back to all sites" tabindex="-1" aria-hidden="true" hidden>${svg('<path d="M4 6h16M4 12h10M4 18h13"/>')}</button><button type="button" class="bs" aria-label="${a.book?'Contents of ':'Go to '}${esc(f.title)}" title="${a.book?'Contents':'Go to '+esc(f.title)}"${a.book?' aria-haspopup="dialog"':f.id?'':' disabled'}>${esc(f.title)}</button><span id="pc"></span>${a.book?`<button class="ib" id="st" data-lbl="Bookmark" aria-label="Bookmark this page" title="Bookmark" aria-pressed="false">${svg(BKBM)}</button>`:`<button class="ib" id="st" data-lbl="Save" aria-label="Save story" aria-pressed="${isSaved(a)}" title="Save">${starSvg(isSaved(a))}</button>`}${'speechSynthesis' in window?`<button class="ib" id="ra" data-lbl="Listen" aria-label="Listen to story" title="Read aloud">${svg(SPK)}</button>`:''}${'speechSynthesis' in window?`<button class="ib" id="rp" aria-label="Playback settings" title="Playback settings" hidden>${svg(TUNE)}</button>`:''}<button class="ib" id="aab" data-lbl="Text" aria-label="Text and appearance" aria-haspopup="dialog" title="Text and appearance">${svg(RDX_AA)}</button><button class="ib" id="fau" data-lbl="Hands-free" aria-label="Hands-free reading" aria-pressed="false" title="Hands-free reading: the story moves on at your reading speed">${svg('<path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M8 5v14M16 5v14"/>')}</button><button class="ib" id="fcs" data-lbl="Focus" aria-label="Focus mode" aria-pressed="false" title="Focus: hide the controls and highlight the paragraph you are reading">${svg(FOCUSI)}</button><button class="ib" id="wb" aria-label="View the site in the app" title="View the site in the app" hidden>${svg(GLOBE)}</button><button class="ib" id="pv" aria-label="Previous page" title="Previous page" hidden>${svg('<path d="m14.5 6-6 6 6 6"/>')}</button><button class="ib" id="nx" aria-label="Next page" title="Next page" hidden>${svg('<path d="m9.5 6 6 6-6 6"/>')}</button><button class="ib" id="mo" data-lbl="More" aria-label="More" title="More">${svg('<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>')}</button></div>${'speechSynthesis' in window?pbMarkup():''}${mnMarkup()}<div class="book"><div class="view"><div class="cols">${(()=>{/* design review 9 (11 Dec 2026): the site's name is in the bar right above, so the label over the headline leaves it out (kept, hidden, for anything that reads the label); the label shows only when it has something else to say */const v=[weIn(a)?`<b class="wek">${esc(weIn(a).sec)}</b>`:'',a.sec&&a.sec.toLowerCase()!==(f.title||'').toLowerCase()?esc(secT(a.sec)):''].filter(Boolean).join(' · ');return `<div class="kick${v?'':' k0'}"><span class="ksn" hidden>${esc(f.title)}</span>${v}</div>`})()}<h2 class="tt${String(a.title||'').length>170?' ttl':''}">${esc(a.title)}</h2><div class="dt">${dtHtml(a,dt)}</div>${a.img&&!ytId(a)/* a video story: the player already shows the picture, no second copy above it */?`<img class="hero" decoding="sync" referrerpolicy="no-referrer" alt="" src="${esc(a.img)}"${heroAR(a)} onerror="const c=(this.closest('.cols')||this.parentNode).querySelector('.hcap');c&&c.remove();this.remove()">${(a.pcp&&a.pcp!==a.title)||a.pcr||(a.pics&&a.pics.length>1)?`<p class="hcap">${a.pcp&&a.pcp!==a.title?esc(a.pcp)+(a.pcr?' · ':''):''}${a.pcr?`<span class="crd">${esc(a.pcr)}</span>`:''}${a.pics&&a.pics.length>1?`<button type="button" class="lnk" data-gal>See all ${a.pics.length} photos</button>`:''}</p>`:''}`:''}${mediaBlock(a)}<div class="note" data-loading>Loading the full story…</div><div class="body"></div>${cov}<a class="orig" target="_blank" rel="noopener noreferrer" href="${esc(a.link)}">Read original on ${esc(host(a.link))} ↗</a></div></div><div class="web" hidden><div class="webbar"><span>Site view. Pages look simpler here.</span><span class="wr"><button type="button" class="lnk" id="wsw" hidden>Reader view</button><a class="wo" target="_blank" rel="noopener" href="${esc(a.link)}">Open in browser</a></span></div><div class="wld">Loading site…</div><iframe title="Site view" referrerpolicy="no-referrer"></iframe><div class="wmsg" hidden><p class="wmp">This page can’t be shown inside the app.</p><div><button type="button" class="lnk" id="wtry">Try again</button> <a class="lnk" target="_blank" rel="noopener" href="${esc(a.link)}">Open in browser</a><button type="button" class="lnk" id="wrl">Set up your own service</button></div><details class="why" hidden><summary>Why?</summary><div class="wl"></div></details></div></div></div>`;
  try{syncUpNext()}catch(e){}/* R3 M5: the Listen panel's Up Next is filled as the page is built */
  /* the text stays hidden for the moment the page columns are being worked out, so the open never shows half-wrapped lines */
  {const rd=$('#rd');rd.classList.add('rdb');clearTimeout(rdbDone.t);rdbDone.t=setTimeout(rdbDone,420)}
@@ -11763,7 +11833,7 @@ async function openReader(a){/* R3 P11: the phone's text size is measured before
  R.heroEl=R.heroMark=null;
  /* a story that was got ready ahead of time goes straight onto the page: no network, no parsing of a page, no cleaning (that was all done when it was fetched) */
  $('#rd').classList.toggle('rbk',!!a.book);/* B4: book chapters start on the left page (stories keep the Fold opener) */
- let fastH=null;const tz=tzOn(a,f);if(tz){}else if(a.book){fastH=await bkHtml(a);if(my!==tok)return}else if(AC[a.link]&&AC[a.link].c&&!ytId(a)){fastH=acGet(a.link)||await acLoad(a.link);if(my!==tok)return;if(fastH){const lc=legalClean(fastH);if((lc.n||lc.w<150)&&!RD_RF.has(a.link)&&online()){RD_RF.add(a.link);acDrop(a.link);fastH=null}else if(lc.n)fastH=lc.h}}
+ let fastH=null;const tz=tzOn(a,f);if(tz){}else if(a.book){fastH=await bkHtml(a);if(my!==tok)return}else if(AC[a.link]&&AC[a.link].c&&!ytId(a)){fastH=acGet(a.link)||await acLoad(a.link);if(my!==tok)return;if(fastH){const lc=legalClean(fastH);if((lc.n||lc.w<80||staleCopy(a.link,fastH))&&!RD_RF.has(a.link)&&online()){RD_RF.add(a.link);acDrop(a.link);fastH=null}else if(lc.n)fastH=lc.h}}
  if(fastH){body.innerHTML=fastH;body.dataset.clean='1';if(a.book){if(a.lang)body.lang=a.lang;c.querySelectorAll(':scope>.orig').forEach(x=>x.remove());/* B4: a chapter that opens with its own heading shows its name once */const h=body.querySelector('h1,h2,h3'),tt=c.querySelector(':scope>.tt');if(h&&tt){const r=document.createRange();r.setStart(body,0);r.setEndBefore(h);if(!r.toString().trim())tt.style.display='none'}try{bkOpener(body,tt)}catch(e){}}}else{body.append(looseP(fromHTML(a.html,a.link)));foldBoiler(body,a);/* the feed's own text opens at once, with its drop cap and pale bars where the rest will go */try{const p=body.querySelector('p');if(p&&p.textContent.trim().length>40&&makeDropcap(p))p.classList.add('dropcap')}catch(e){}const sk=document.createElement('div');sk.className='skp';sk.setAttribute('aria-hidden','true');body.append(sk)}
  try{heroOnce()}catch(e){}
  c.addEventListener('load',e=>{const im=e.target;/* David 2026-11-22 (sluggish turns, side bar stutter on the inner screen): the next story's card on the last spread is rebuilt by every layout, and its picture arriving asked for another layout: a story on two pages laid itself out about five times a second for as long as it was open. That card sits over the page and never moves the story, so its picture asks for nothing */if(im&&im.closest&&im.closest('.nxl'))return;/* a logo or icon in a story keeps its own small size instead of being blown up blurry across the column */if(im&&im.tagName==='IMG'&&im.closest&&im.closest('.body')&&!im.classList.contains('hero')&&im.naturalWidth&&im.naturalWidth<220&&im.naturalHeight<220){im.classList.add('tiny');im.style.setProperty('--tw',im.naturalWidth+'px')}else if(im&&im.tagName==='IMG'&&im.closest&&im.closest('.body')&&im.naturalHeight>im.naturalWidth){/* a tall picture: its frame hugs it (see img.tallp) instead of a wide box with blank bars at the sides */im.classList.add('tallp')}else if(im&&im.classList&&im.classList.contains('hero')&&im.naturalWidth&&im.naturalWidth<400&&!im.closest('.hsf')){/* a small lead picture is shown at its own size, centered, not blown up blurry across the column */im.classList.add('tiny');im.style.setProperty('--tw',im.naturalWidth+'px')}imgRelayout(1)},true);c.addEventListener('error',e=>{if(e.target&&e.target.closest&&e.target.closest('.nxl'))return;imgRelayout(0)},true);
@@ -11777,7 +11847,7 @@ async function openReader(a){/* R3 P11: the phone's text size is measured before
  if(fastH){mzDone('ready',a);note.remove();ALT='';afterLoad();return}
  let cached=acGet(a.link)||await acLoad(a.link);
  if(my!==tok)return;
- if(cached&&!textQuality(cached.replace(/<[^>]*>/g,' ').replace(/&[a-z#0-9]+;/gi,' ')).ok)cached=null;if(cached&&footerish(cached.replace(/<[^>]*>/g,' ').replace(/&[a-z#0-9]+;/gi,' ')))cached=null;if(cached){const lc=legalClean(cached);if((lc.n||lc.w<150)&&!RD_RF.has(a.link)&&online()){RD_RF.add(a.link);acDrop(a.link);cached=null}else if(lc.n)cached=lc.h}
+ if(cached&&!textQuality(cached.replace(/<[^>]*>/g,' ').replace(/&[a-z#0-9]+;/gi,' ')).ok)cached=null;if(cached&&footerish(cached.replace(/<[^>]*>/g,' ').replace(/&[a-z#0-9]+;/gi,' ')))cached=null;if(cached){const lc=legalClean(cached);if((lc.n||lc.w<80||staleCopy(a.link,cached))&&!RD_RF.has(a.link)&&online()){RD_RF.add(a.link);acDrop(a.link);cached=null}else if(lc.n)cached=lc.h}
  if((f.web||(isPay(a)&&f.web!==false))&&!cached&&online())toggleWeb(true);
  if(cached){mzDone('stored',a);body.replaceChildren(dropTitle(tidy(fromHTML(cached,a.link)),a.title));foldBoiler(body,a);try{heroOnce()}catch(e){}note.remove();ALT='';afterLoad();return}
  if(!online()){mzDone('offline',a);note.textContent=S.offline?'Offline mode is on. Showing what’s stored on this device.':'You’re offline, and this story isn’t stored on this device yet. The full story loads by itself when you’re back online.';addEventListener('online',()=>{if(curA===a&&$('#rd').classList.contains('on'))openReader(a)},{once:true});afterLoad();return}
@@ -11806,7 +11876,7 @@ async function openReader(a){/* R3 P11: the phone's text size is measured before
   body.replaceChildren(dropTitle(n,a.title));try{heroOnce()}catch(e){}try{focusLine()}catch(e){}
   try{if(hold){const p1=[...body.querySelectorAll('p')].find(x=>cz(x.textContent).startsWith(hold.k));if(p1)hold.v.scrollTop+=p1.getBoundingClientRect().top-hold.y}if(body.animate&&!reduced()&&!document.documentElement.classList.contains('lowp'))body.animate([{opacity:.35},{opacity:1}],{duration:260,easing:'ease-out'})}catch(e){}
   if(n.pw&&src===a.link){a.pw=1;note.innerHTML='This looks like a preview, and the site may want a subscription for the rest. <button type="button" class="lnk" data-web="1">View the site in the app</button>';if(my===tok&&!R.web&&(S.autoWeb||isBing(f.url)||/news\.google\./.test(f.url||'')||/news\.google\./.test(a.link||'')))toggleWeb(true)}else if(n.gated_preview&&src===a.link)note.innerHTML='<span class="sbadge">Subscriber preview</span>The site is holding back the rest of this story.';else if(n.tier==='morss')note.textContent='Full story loaded through Morss.';else if(src!==a.link)note.textContent='Full story loaded from '+host(src)+'.';else if(n.incomplete&&looksIncomplete(n.textContent,src)&&/* a short story from its own page is only called partial when it visibly stops */(t=>t.split(' ').length<120||!/[.!?…”"')]$/.test(t)||/(\.\.\.|…)$/.test(t)||/(read more|continue reading|subscribe)\W*$/i.test(t))(body.textContent.replace(/\s+/g,' ').trim()))note.innerHTML='<span class="sbadge">Partial story</span>This may be only the start of the story. <a class="lnk" href="'+esc(a.link)+'" target="_blank" rel="noopener">Open the original story</a>';else note.remove();
-  legalBody(body);try{markRestricted(a,body.textContent,true)}catch(e){}if(!((n.incomplete&&looksIncomplete(n.textContent,src))||(n.gated_preview&&src===a.link)))acPut(a.link,body.innerHTML);markReady(a.link);
+  if(src===a.link&&n.tier!=='reader')setTimeout(()=>quietMore(a,n),1200);legalBody(body);try{markRestricted(a,body.textContent,true)}catch(e){}if(!((n.incomplete&&looksIncomplete(n.textContent,src))||(n.gated_preview&&src===a.link)))acPut(a.link,body.innerHTML);markReady(a.link);
   rtSet(a.link,body);saveSoon();
   foldBoiler(body,a);
   if(n.gated_preview&&src===a.link)gatePreviewUi(body,a);
@@ -16523,6 +16593,8 @@ function whyText(a,bd){/* the publisher's description, or '' when there is none 
  const nz=t=>String(t||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').toLowerCase().replace(/[…]|\.{3}/g,' ').replace(/[^\p{L}\p{N}\s]/gu,'').replace(/\s+/g,' ').trim();
  const raw=String(a.summary||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
  if(raw.length<30||isJunkText(raw))return'';
+ /* a stored summary that runs on into the story's own first words stops where they begin */
+ {const f1=[...bd.querySelectorAll(':scope>p')].map(p=>{const c=p.cloneNode(true);c.querySelectorAll('.rnref,sup').forEach(x=>x.remove());return c.textContent.replace(/\s+/g,' ').trim()}).find(t=>t.length>=40)||'',k=f1.split(' ').slice(0,6).join(' '),i=k.length>=20?raw.indexOf(k):-1;if(i===0)return'';if(i>0){const h=raw.slice(0,i).trim();return h.length>=30?h:''}}
  const d=nz(raw).slice(0,80),first=nz([...bd.querySelectorAll(':scope>p')].slice(0,2).map(p=>p.textContent).join(' '));
  if(d.length<20)return'';const k=Math.min(d.length,80);if(first.includes(d.slice(0,k))||d.includes(first.slice(0,Math.min(first.length,k)))&&first.length>=20)return'';return raw}
 function whyBox(){if(curA&&curA.book)return;
@@ -17180,12 +17252,19 @@ function trimWords(s,n){
 const DEKC=new Map();/* excerpts are cut once per story, not on every redraw: the stored text was parsed again for each card */
 function dekOf(a,n){
  n=n||150;const dk=a.link+'|'+n+'|'+(AC[a.link]?1:0)+'|'+(a.summary||'').length;if(DEKC.has(dk))return DEKC.get(dk);if(DEKC.size>3000)DEKC.clear();const r=dekOf0(a,n);DEKC.set(dk,r);return r}
+/* what a site prints above its first sentence (a repeated headline, '5 Min Read', photo credits, a menu) is not a summary */
+function dekClean(x,ti){x=String(x||'');const t=String(ti||'').replace(/\s+/g,' ').trim();x=x.replace(/^\W*\d+ min(ute)?s? read\b\W*/i,'');if(t.length>12&&x.toLowerCase().startsWith(t.toLowerCase()))x=x.slice(t.length).replace(/^[\s:|.–—-]+/,'');
+ x=x.replace(/^\W*\d+ min(ute)?s? read\b\W*/i,'').replace(/^(image |photo )?credits?: ?[A-Z][\w./-]*( [A-Z][\w./-]*){0,2} (?=[A-Z])/i,'');
+ if(/ \| (all )?(photos?|photo illustration|image|getty|credit)/i.test(x.slice(0,220))){const m=x.match(/^.*\| (?:all )?(?:photos?|photo illustration|image|getty|credit)[^|.]*?(?= (?:The|A|An|In|On|“|For|When|It|We|I|This|There)\b)/i);if(m)x=x.slice(m[0].length).trim();else return''}
+ /* a menu: a long run of capitalized words with no small word or full stop between them */
+ const w=x.split(' ').slice(0,14);if(w.length>=10&&!/[.!?]/.test(w.slice(0,-1).join(' ').replace(/\b[A-Z]\./g,''))&&w.filter(z=>/^[\p{Lu}\d]/u.test(z)).length>=w.length*.8)return'';
+ return x.trim()}
 function dekOf0(a,n){const strip=x=>unMd(String(x||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim());
  const c=[];
  try{const L=ledeOf(a);if(L)c.push(L)}catch(e){}
  c.push(strip(a.summary));
  try{const h=AC[a.link]&&AC[a.link].h;if(h){const d=new DOMParser().parseFromString('<body>'+h,'text/html');for(const p of d.body.querySelectorAll('p')){const t=strip(plainText(p));if(t.length>=60){c.push(t);if(c.length>5)break}}}}catch(e){}
- for(const x of c){if(x&&x.length>=30&&!isJunkText(x))return trimWords(x,n)}
+ for(const x0 of c){const x=dekClean(x0,a.title);if(x&&x.length>=30&&!isJunkText(x))return trimWords(x,n)}
  return '';
 }
 
