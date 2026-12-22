@@ -2,30 +2,28 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**The week so far:** 7 nights checked, 408 screens photographed. **0 broken, 6 that look wrong, 70 small details**. Looking at the photographs has cost about $1.64 this week.
+**The week so far:** 7 nights checked, 408 screens photographed. **0 broken, 6 that look wrong, 69 small details**. Looking at the photographs has cost about $1.63 this week.
 
-## Tuesday, December 22 - app 1.504
+## Tuesday, December 22 - app 1.506
 
-- **Small detail** - The Daily, a screen or two down. The headline at the top of the list is cut off by the tab bar, so the first line of 'Council approves' is sliced in half. It looks like it is running under the header, but this is a scrolling list so it is only a minor detail.  
+- **Small detail** - The Daily, a screen or two down. At the top of the scrolling list, the first headline ('Council approves...') is clipped by the tab bar and its top edge fades into it. This is normal for scrolled content, but the gold tab underline overlaps the headline text.  
   Seen on a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-22/01-daily-lower.jpg)
-- **Small detail** - A story in Arabic, which reads from right to left. In the byline the English word 'By' is drawn in small caps beside the Arabic author name, and it sits on the left of the name instead of the right as the right-to-left reading order requires. The byline order looks wrong for an Arabic page.  
-  Seen on a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-22/01-arabic.jpg)
-- **Small detail** - The Daily, a screen or two down. The scrolled list text slides under the header and tab strip, and the faded summary text has weak contrast against the beige background.  
+- **Small detail** - Search, looking for "council". The faint 'H' letter in the top right of each search result card is very low contrast. It looks like a stray mark, not a deliberate decoration.  
+  Seen on a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-22/01-search.jpg)
+- **Small detail** - The Daily, a screen or two down. At the top of the left column, faint headline text from the scrolled-away story shows through behind the header and tab bar, so it looks like ghosted text under The Daily title.  
   Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-22/02-daily-lower.jpg)
-- **Small detail** - A story, first page. In the open story, the first paragraph starts with a large drop cap 'O' that leaves a visible gap after it, and the line below it begins at the left edge, so the paragraph looks misaligned. The picture and the text also run closer to the right edge than the left.  
-  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-22/02-story.jpg)
-- **Small detail** - The Daily, at the top. The red 'TUESDAY EVENING' line over the grey cover picture is fairly low in contrast and looks a little muddy, though it can still be read.  
-  Seen on a phone, text at 130%, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-22/03-daily.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic page has a large empty area below the one-line caption. It is probably just because the strip is short, so only a minor point.  
+- **Small detail** - The Daily, a screen or two down. The headline at the top of the list is cut off by the header, which is normal for scrolling. However, the green read-check marks on the right are very small and sit far from the text, making them hard to tap.  
+  Seen on a phone, text at 130%, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-22/03-daily-lower.jpg)
+- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic's picture is the same image used in the story, but the page is otherwise fine. The caption sits close under the picture and the rest of the page is a large empty area.  
   Seen on a phone, text at 130%, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-22/03-comic.jpg)
-- **Small detail** - The Daily, a screen or two down. The summary text in the story cards is light grey on a near-white background. It is faint for a High Contrast theme that promises nothing faded.  
+- **Small detail** - The Daily, a screen or two down. At the top of the Daily list, the card's headline 'a night of debate' is cut off by the tab bar, so only the lower part of the first card is visible and it sits tight against the tabs.  
   Seen on the unfolded Fold, normal text, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-22/05-daily-lower.jpg)
-- **Small detail** - Settings. The selected Black & White theme tile is outlined in gold, which is a different color from the otherwise pure black-and-white High Contrast look.  
+- **Small detail** - Settings. The selected Black & White theme tile is outlined in gold/yellow, which belongs to a different colour scheme and does not match the pure black-and-white High Contrast look.  
   Seen on the unfolded Fold, normal text, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-22/05-settings.jpg)
-- **Small detail** - A story opened with no connection. The story page is drawn with a teal accent: the thin bar at the very top and the dot beside "Harbor" are teal. The rest of the app in this Sepia Rosewood theme uses rosewood and gold accents.  
+- **Small detail** - A story opened with no connection. The header bar and the green strip at the very top use a teal/green accent, while the rest of the story page is Rosewood and burgundy. This accent looks like it belongs to a different color theme.  
   Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-22/06-story.jpg)
-- **Small detail** - A story, first page. The gold drop-cap "O" at the start of the article is not lined up with the text beside it. It spans two lines, but the second line starts right against the letter and the first line is shifted up, so the opening word looks ragged.  
-  Seen on a small phone, text at 130%, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-22/07-story.jpg)
+- **Small detail** - The Daily, a screen or two down. The intro line 'The newest stories from your sites.' sits directly under the tab bar with almost no gap, and a faint shadow band runs across it, so it looks squeezed against the tabs.  
+  Seen on a small phone, text at 130%, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-22/07-daily-lower.jpg)
 
 ## Monday, December 21 - app 1.503
 
