@@ -81,10 +81,26 @@
     if (m && f.stories[+m[1]]) return new Response(articleHtml(f, +m[1]), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8' } });
     return new Response(feedXml(f, fi), { status: 200, headers: { 'content-type': 'application/rss+xml; charset=utf-8' } });
   }
+  /* the World Edition: the same made-up stories, as an issue of the magazine */
+  function editionJson() {
+    var day = new Date(NOW), p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    var ph = function (fi, i) { return { url: artUrl(pic(fi, i)), credit: 'sample picture', w: 1600, h: 1000, people: false, q: 5, focus: [50, 50], clear: ['logo', 'text', 'child', 'body', 'grief', 'mugshot'] }; };
+    var secs = D.edition.map(function (s) {
+      return { name: s[0], stories: s[1].map(function (r) {
+        var f = D.feeds[r[0]], st = f.stories[r[1]];
+        return { t: st.t, o: f.name, l: 'https://' + f.id + '.demo.invalid/a/' + r[1], dek: st.s, fmt: 'feature', photo: st.lead === false ? undefined : ph(r[0], r[1]) };
+      }) };
+    });
+    var c = D.edition[0][1][0];
+    return { format: 1, date: day.getFullYear() + '-' + p2(day.getMonth() + 1) + '-' + p2(day.getDate()), rev: 'demo', issue: 1, sampled: D.feeds.length, sample: true,
+      method: ['This is a sample issue. Its stories, names and pictures were all made up for the demo.', 'In the app, the World Edition is put together from real news twice a day.'],
+      editions: [{ id: 'us', name: 'Sample Edition', regions: ['US'], fallback: true, cover: { lead: [0, 0], mood: 'ordinary', shape: 'arc', accent: null, photo: ph(c[0], c[1]), logo: 'top' }, sections: secs }] };
+  }
   var realFetch = window.fetch ? window.fetch.bind(window) : null;
   window.fetch = function (input, init) {
     var u = typeof input === 'string' ? input : (input && input.url) || '';
     var d = u; try { d = decodeURIComponent(u); } catch (e) {}
+    if (/world-edition\.json/.test(d)) return Promise.resolve(new Response(JSON.stringify(editionJson()), { status: 200, headers: { 'content-type': 'application/json' } }));
     var m = d.match(/https?:\/\/([a-z]+)\.demo\.invalid\/([^\s&"]*)/);
     if (m) return Promise.resolve(respond(m[1], m[2]));
     if (realFetch && (u.charAt(0) === '/' || u.indexOf(location.origin) === 0 || u.indexOf('data:') === 0 || u.indexOf('blob:') === 0)) return realFetch(input, init);

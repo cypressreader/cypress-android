@@ -13,6 +13,7 @@
 :root{--grn:#123524;--grn2:#0c2619;--line:#2a4a38;--brass:#c9a24a;--brass2:#b08d3e;--acch:#d6b660;--onacc:#14231a;--em:#c9a24a;--cream:#f3ecdc;--ink:#1d1a12;--mut:#c9bd9f;--dim:#c2b697;--frame:#08130d;--paper:#f3ecdc;--paperink:#1d1a12;--paperacc:#7d5f14;--logo:none;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 /* site themes (the picker in "Make it yours"): same names and colors as the app */
 html[data-site=light]{--grn:#f3ecdc;--grn2:#ebe2cc;--line:#d6cab0;--brass:#123524;--brass2:#123524;--acch:#1d4a33;--onacc:#f3ecdc;--em:#7d5f14;--cream:#1d1a12;--mut:#4f4836;--dim:#5b5340;--frame:#123524;--paper:#fffdf6;--paperink:#1d1a12;--paperacc:#7d5f14;--logo:brightness(.25) sepia(1) hue-rotate(80deg) saturate(2)}
+html[data-site=eink]{--grn:#fff;--grn2:#f4f4f4;--line:#bbb;--brass:#000;--brass2:#333;--acch:#333;--onacc:#fff;--em:#000;--cream:#000;--mut:#333;--dim:#444;--frame:#000;--paper:#fff;--paperink:#000;--paperacc:#000;--logo:brightness(0)}
 html[data-site=rosewood]{--grn:#F4E4DC;--grn2:#EFD9CE;--line:#E0C6B9;--brass:#74313E;--brass2:#A67C2E;--acch:#8a3c4b;--onacc:#fff;--em:#74313E;--cream:#2F1E22;--mut:#5c4640;--dim:#6a524c;--frame:#2F1E22;--paper:#FBF3EC;--paperink:#2F1E22;--paperacc:#74313E;--logo:brightness(.3) sepia(1) hue-rotate(-30deg) saturate(2)}
 html[data-site=press]{--grn:#F2EFE9;--grn2:#E9E5DC;--line:#cfc8bb;--brass:#111111;--brass2:#111111;--acch:#333;--onacc:#fff;--em:#B42318;--cream:#111111;--mut:#444;--dim:#555;--frame:#111;--paper:#ffffff;--paperink:#111;--paperacc:#B42318;--logo:brightness(0)}
 html[data-site=black]{--grn:#000;--grn2:#0b0b0b;--line:#262626;--brass:#c9a24a;--brass2:#8a7236;--acch:#d6b660;--onacc:#111;--em:#c9a24a;--cream:#ededed;--mut:#bdbdbd;--dim:#a6a6a6;--frame:#000;--paper:#f3ecdc;--paperink:#1d1a12;--paperacc:#7d5f14;--logo:grayscale(1) brightness(1.2)}
@@ -128,7 +129,7 @@ em{font-style:italic;color:var(--em)}
 /* sections */
 section{padding:104px 0}
 .head{text-align:center;max-width:44rem;margin:0 auto 54px}
-.head h2{font-size:clamp(38px,5.4vw,64px);margin-top:18px}
+.head h2{text-wrap:balance;font-size:clamp(38px,5.4vw,64px);margin-top:18px}
 .head p{margin-top:18px;color:var(--mut);font-size:19px}
 .how{border-top:1px solid var(--line)}
 .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:980px;margin:0 auto;list-style:none}
@@ -247,6 +248,18 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  <p class="priv rv">No account. No tracking.<small>Your sites, settings and saved stories stay on your phone.</small></p>
 </div></section>
 
+<section class="how" id="world"><div class="w">
+ <div class="head rv"><span class="kick">The World Edition</span><h2>A world magazine, <em>twice a day.</em></h2><p>Every morning and evening, hundreds of news outlets are read and counted. The stories most of them report become a magazine, with a cover, a contents page, and sections from World to Science. It is chosen by counting, not by an algorithm guessing about you.</p></div>
+ <div class="show rv">
+  <figure><img src="shots/magazine-spread.jpg" width="1768" height="2000" alt="Two facing pages of the World Edition on an open foldable: a full-page picture opening the World section on the left, two more stories with pictures on the right" loading="lazy"><figcaption>On an open foldable or a tablet, two pages side by side</figcaption></figure>
+  <div class="phs">
+   <figure><img src="shots/magazine-cover.jpg" width="780" height="1688" alt="The cover of a World Edition on a phone: a sailing boat at dusk, the CyPress name and the lead headline" loading="lazy"><figcaption>The cover: the day’s lead story</figcaption></figure>
+   <figure><img src="shots/magazine-contents.jpg" width="780" height="1688" alt="The contents page: each section with its lead story, a small picture and a page number" loading="lazy"><figcaption>Contents: every section, with page numbers</figcaption></figure>
+  </div>
+ </div>
+ <p class="note">Sample issue. Its stories and pictures were made up for this page.</p>
+</div></section>
+
 <section class="listen" id="listen"><div class="w rv">
  <span class="kick">Read aloud</span>
  <h2>Let the news <em>read to you.</em></h2>
@@ -265,9 +278,10 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
   <button type="button" class="thb" role="radio" aria-checked="true" data-t="" style="--tb:#123524;--ti:#f3ecdc;--ta:#c9a24a"><span class="tn">Cypress</span><b>The slow return of the long read</b><i></i><span class="on">Showing</span></button>
   <button type="button" class="thb" role="radio" aria-checked="false" tabindex="-1" data-t="light" style="--tb:#f3ecdc;--ti:#1d1a12;--ta:#123524"><span class="tn">Cypress Light</span><b>The slow return of the long read</b><i></i><span class="on">Showing</span></button>
   <button type="button" class="thb" role="radio" aria-checked="false" tabindex="-1" data-t="rosewood" style="--tb:#F4E4DC;--ti:#2F1E22;--ta:#74313E"><span class="tn">Sepia Rosewood</span><b>The slow return of the long read</b><i></i><span class="on">Showing</span></button>
+  <button type="button" class="thb" role="radio" aria-checked="false" tabindex="-1" data-t="eink" style="--tb:#fff;--ti:#000;--ta:#000"><span class="tn">Black &amp; White</span><b>The slow return of the long read</b><i></i><span class="on">Showing</span></button>
   <button type="button" class="thb" role="radio" aria-checked="false" tabindex="-1" data-t="press" style="--tb:#F2EFE9;--ti:#111;--ta:#B42318"><span class="tn">Newsprint</span><b>The slow return of the long read</b><i></i><span class="on">Showing</span></button>
  </div>
- <p class="thnote rv">In the app there are a few more, from Coast to Aurora.</p>
+ <p class="thnote rv">These are the four in the app: Cypress, Newsprint, Sepia Rosewood, and Black &amp; White.</p>
 </div></section>
 
 <section class="shots" id="screens"><div class="w">
@@ -315,7 +329,7 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
 <section class="letter" id="letter"><div class="w"><div class="sheetl rv">
  <span class="kick">A note from the founder</span>
  <p>News apps are built to keep you scrolling. I wanted one that lets you read, and then lets you stop.</p>
- <p>You choose the sites. CyPress Reader lays them out like a magazine, reads them aloud when your hands are busy, and keeps everything on your device. It is still early, and I would like to hear what is missing. You can leave feedback through the Support link below.</p>
+ <p>You choose the sites. CyPress Reader lays them out like a magazine, reads them aloud when your hands are busy, and keeps everything on your device. It is still early, and I would like to hear what is missing. You can write to me from the Help page below.</p>
  <p class="sig">Cy<small>Founder, CyPress Reader</small></p>
 </div></div></section>
 
@@ -330,7 +344,7 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
 <div class="dock" id="dock" aria-hidden="true"><span><b>CyPress Reader</b> for Android</span><a href="https://cypressreader.com/get" tabindex="-1">Get the app</a></div>
 <footer>
  <img src="cypress-tree-badge.png" width="40" height="56" alt="">
- <div>© 2026 CyPress Reader, made by Cy · <a href="privacy.html">Privacy</a> · <a href="https://github.com/cypressreader/cypress-android/issues">Support</a></div>
+ <div>© 2026 CyPress Reader, made by Cy · <a href="privacy.html">Privacy</a> · <a href="help.html">Help</a></div>
  <div class="sl">The art of staying informed.</div>
  <p class="pub"><b>For publishers.</b> The World Edition links every story back to the site that published it. If you would rather your site were left out, email <a href="mailto:hello@cypressreader.com?subject=Leave%20my%20site%20out">hello@cypressreader.com</a> with its address, and it will be gone from the edition within a week.</p>
 </footer>

@@ -8,6 +8,12 @@
      anything else      a paragraph
    lead: the lead picture is docs/demo/art-<index>.svg (the story's position, 0 to 23) unless lead is false. */
 module.exports = {
+  /* the demo's own World Edition: which of the stories below stand in which section, as [site, story]; the first opens the section, and the first of all is the cover */
+  edition: [
+    ['Home', [[2, 5], [0, 4], [2, 1]]], ['World', [[2, 0], [2, 2], [3, 4]]], ['Business', []], ['Science & Health', [[1, 1], [1, 0], [1, 4]]], ['Tech', [[0, 1], [0, 3]]],
+    ['Culture', [[0, 0], [3, 5], [3, 3]]], ['Review', []], ['Explainer', [[3, 0]]], ['Sport', []], ['Food', []], ['Nature & Environment', [[1, 2], [2, 3]]], ['Life', [[0, 2]]],
+    ['In pictures', []], ['From the archive', []], ['Obituary', []], ['Long read', []], ['Ideas', [[3, 2]]], ['Back page', [[1, 5]]],
+  ],
   feeds: [
     {
       id: 'circuit', name: 'Circuit', cat: 'Technology',
