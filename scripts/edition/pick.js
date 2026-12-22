@@ -162,7 +162,7 @@ const DESK=[
     and chooses the cover, and that needs every newsroom, not only the ones this desk prints. Dropping the
     categories without it cut the lead from 12 newsrooms to 4 on a live run. */
  {name:'Home',find:USA,not:new RegExp(newsNot.source+'|'+COLLEGE.source,'i'),n:5,home:1,us:1,count:['News','Politics'],
-  outlets:['NPR','PBS NewsHour','NBC News','CBS News','AP News','Axios','The Hill','CNN','Fox News','Semafor','ProPublica','NPR Politics','The Hill Politics','Roll Call','Politico','The Intercept','FiveThirtyEight']},
+  outlets:['NPR','PBS NewsHour','NBC News','CBS News','AP News','Axios','The Hill','CNN','Fox News','Semafor','ProPublica','NPR Politics','The Hill Politics','Roll Call','Politico','The Intercept','ABC News Politics']},
  /* BBC News and Global News are DOMESTIC feeds - Britain's and Canada's - and filed a body found in a wood, a
     local sentencing and an ice hockey result under World on 28 November. The world feeds stay. */
  {name:'World',not:newsNot,n:5,abroad:1,

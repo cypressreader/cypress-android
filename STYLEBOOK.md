@@ -191,8 +191,20 @@ is worse than a bare page.
 
 **Captions under a drawing (David, 2026-12-11: "just the meaning of the photo not what it is").** One short line,
 ten words or fewer, saying why the picture is on the page. Never what it shows: the reader can see that.
-*The central bank's firm hand on the economy* - not *A heavy iron key rests on cold stone: ...*
+Tied to one fact in the story (22 Dec 2026): *No games until January 9* - not *A quiet field waits*. Never the words
+quiet, silent, fragile, whisper or echo, and never a claim the story does not make. Run `draw.js` with
+`--gathered got.json` so the caption is written from the story's opening, not only its headline.
 (`scripts/edition/draw.js`, `CAP`).
+
+**Credits (22 Dec 2026).** The credit is read under the picture on the publisher's own page (`scripts/edition/credit.js`).
+An agency named there (AP, AFP, EPA, Reuters, Getty...) means a painting instead. A photograph nobody is credited for
+may print inside, never on the cover.
+
+**In pictures** prints only with a real photograph; it is never given a painting.
+
+**Corrections.** Whenever a summary, a credit, a quotation or a headline is fixed after an edition has gone out, say so:
+`node scripts/edition/correct.js "The quotation on the last page was not Lincoln's." --write`. One plain sentence: what was
+wrong, and what is right. It prints on the 'How this edition was picked' page and carries into the next edition.
 
 ## 4b. Headlines are in sentence case
 

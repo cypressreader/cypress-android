@@ -194,13 +194,19 @@ const full=u=>{try{const x=new URL(u),q=x.searchParams,m=/^(\d+),(\d+)$/.exec(q.
    return out;/* the winner opens the story; the rest are what a long read can carry inside it */
   },keep)};
 
-  s.all=await measure(list);s.best=s.all[0]||null;
+  /* THE CREDIT UNDER IT, READ ON THE PAGE (credit.js, 22 Dec 2026: 59 of the last 138 printed photographs were an agency's,
+     unseen because only the site's name had come with them). An agency's goes; a real credit is printed; a picture nobody
+     credits may print inside, under the site's name, and never on the cover. */
+  const credited=async(ps,page)=>{if(!ps.length)return ps;const cs=await require('./credit').read(tab,page,ps.map(p=>p.src));
+   return ps.filter((p,i)=>{const c=cs[i];if(agency({credit:c.said,url:p.src})){agencyOut++;return false}
+    p.name=c.name;if(!c.name)p.uncredited=1;return true})};
+  s.all=await credited(await measure(list),s.link);s.best=s.all[0]||null;
   /* nothing printable of its own, or nothing big enough to open a section: ask the others who were there */
   if((!s.best||!s.best.cover)&&s.sibs.length){
    for(const sb of s.sibs.slice(0,2)){
     const got2=await fromSibling(sb.l);asked++;
     if(!got2.length)continue;
-    const b=(await measure(got2.map(p=>({...p,outlet:sb.o}))))[0];
+    const b=(await credited(await measure(got2.map(p=>({...p,outlet:sb.o}))),sb.l))[0];
     if(b&&(!s.best||b.long>s.best.long)){s.best={...b,outlet:sb.o,sib:sb.o};}
     if(s.best&&s.best.cover)break;
    }
@@ -272,7 +278,7 @@ const full=u=>{try{const x=new URL(u),q=x.searchParams,m=/^(\d+),(\d+)$/.exec(q.
    <figcaption><b>${no}. ${s.section}${kind==='inline'?' &middot; inside the story':''}</b>
     <span class="s">${p.sib?p.sib+' (for '+s.outlet+')':s.outlet} &middot; ${p.w}&times;${p.h}${p.cover?' &middot; cover size':''}${kind==='inline'?' &middot; after paragraph '+p.after:''}</span>
     <span class="c">${(s.title||'').replace(/[<&]/g,'')}</span>
-    <span class="s">${((p.cap||p.alt||'no caption')).replace(/[<&]/g,'').slice(0,120)}</span>
+    <span class="s">${p.uncredited?'no credit on the page: not for the cover':'credit: '+p.name.replace(/[<&]/g,'')} &middot; ${((p.cap||p.alt||'no caption')).replace(/[<&]/g,'').slice(0,120)}</span>
    </figcaption></figure>`).join('')}</div>`;
  fs.writeFileSync(path.join(OUT,'contact.html'),sheet);
  const sheetTab=tab;
@@ -284,7 +290,8 @@ const full=u=>{try{const x=new URL(u),q=x.searchParams,m=/^(\d+),(\d+)$/.exec(q.
  fs.writeFileSync(path.join(OUT,'photos.json'),JSON.stringify({made:new Date().toISOString(),
    photos:cards.map(({s,p,kind,no})=>({no,kind,link:s.link,title:s.title,outlet:s.outlet,section:s.section,
      url:p.src,w:p.w,h:p.h,cover:!!p.cover,from:p.sib||s.outlet,...(kind==='inline'?{after:p.after}:{}),
-     credit:(p.cap||'').trim()||(p.alt||'').trim()||p.sib||s.outlet}))},null,1));
+     ...(p.uncredited?{uncredited:1}:{}),
+     credit:kind==='inline'?(p.cap||'').trim()||p.name||s.outlet:p.name||p.sib||s.outlet}))},null,1));
  console.log('\nwritten: '+path.join(OUT,'photos.json')+' and '+path.join(OUT,'contact.png'));
  console.log('NOTHING IS CLEARED YET. Look at the sheet, then mark each one.');
  await app.close();

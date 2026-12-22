@@ -24,6 +24,7 @@ const CAND=arg('--candidates'),GOT=arg('--gathered'),WRITE=process.argv.includes
 const CLEARED=arg('--photos'),DROP=arg('--drop');
 /* what the editing desk (desk.js) wrote for each story, by address: its one line from several outlets, the kind of
    piece, topic tags and the story so far. No file, or a story it said nothing about, changes nothing. */
+const agency=require('./cover').agency;
 const DESK=(()=>{try{return JSON.parse(fs.readFileSync(arg('--desk'),'utf8')).byLink||{}}catch(e){return {}}})();
 const OUT=arg('--out')||path.join(ROOT,'world-edition.json');
 const DOCS=path.resolve(__dirname,'../../docs/app/world-edition.json');
@@ -98,6 +99,7 @@ function build(src){
   const stories=[],spare=[],want=asked||survived;
   for(const st of s.stories||[]){
    const r=read.get(st.l);if(!r)continue;            /* pass 1 dropped it: not read, too short, or gated */
+   if(s.name==='In pictures'&&!(r.pics||[]).some(p=>!agency({credit:(p.cap||'')+' '+(p.alt||''),url:p.src})))continue;/* a gallery with no photograph we may print is not a gallery (22 Dec 2026): the next one that day takes the place */
    if(MINW[s.name]&&(r.words||0)<MINW[s.name])continue; /* too short for the page it was offered */
    if(!english(st.t,r.text))continue;                  /* the edition is in English; a story in another language is not printed */
    if(drop.has(st.l))continue;
@@ -109,7 +111,7 @@ function build(src){
    /* THE WRITER IS CREDITED BESIDE THE SITE (David, 9 Dec 2026: 'We need to make sure we give both the site and the
       author credit'). The feed's author, else the page's own (gather.js); for a swapped story only the page that was
       read. A name that is only the site's own, a desk, or a web address is no byline. */
-   {let w=String((sw?r.by:(st.by||r.by))||'').replace(/\s+/g,' ').replace(/^by\s+/i,'').trim();
+   {let w=byline((sw?r.by:(st.by||r.by)),o.o);
     if(w&&w.length<=80&&!/^https?:|\/\//i.test(w)&&w.toLowerCase()!==String(o.o||'').toLowerCase()
      &&!/^(staff|staff writers?|editors?|editorial|admin(istrator)?|news ?desk|web ?desk|newsroom|guest|contributor)$/i.test(w))o.by=w}
    const ph=pics.get(st.l);
@@ -121,7 +123,7 @@ function build(src){
    /* The publisher's summary, with the feed's own furniture off the end: "Read more", "Continue reading",
       "The post ... appeared first on ...". Seen on the page: "Linux Mint 27 Beta is here with a set of new
       features, and you can download it right now. See what's new: Read more..." */
-   {const dk=DESK[st.l];if(dk)for(const k of ['sum','sumN','fmt','tags','sofar','sofarFrom'])if(dk[k]!=null)o[k]=dk[k]}
+   {const dk=DESK[st.l];if(dk)for(const k of ['sum','sumN','rep','fmt','tags','sofar','sofarFrom'])if(dk[k]!=null)o[k]=dk[k]}
    /* the other outlets' headlines for the SAME story (joined by the counting, and by the desk): the phone uses them to put a reader's own copies of this story together in All Stories and the Daily, where it only had shared words to go on. Headlines only, at most eight */
    {const al=[...new Set((st.sibs||[]).map(x=>String(x.t||'').replace(/\s+/g,' ').trim()).filter(t=>t&&t!==o.t))].slice(0,8);if(al.length)o.also=al}
    {const was=carried.get(o.l);if(was){for(const k of ['photo','art','plate','inline','note','noteBy'])if(was[k]&&!o[k])o[k]=was[k]}}
@@ -260,7 +262,18 @@ const dekFits=(head,dek,text)=>{const d=about(dek),h=about(head);for(const w of 
    but the page check cannot tell a house style from a clipped line and rightly refuses a headline that ends
    on an ellipsis, so the edition did not publish at all and the previous day's issue stayed live. It is
    punctuation, not words: the headline reads whole without it. A trailing dash goes the same way. */
+/* labels a site hangs on the FRONT say nothing the page does not (22 Dec 2026: 'PHOTO GALLERY: Cardinal...', a leading emoji);
+   'Interview:', 'Review:' and 'Opinion:' tell the reader what the piece is, so they stay */
+/* THE WRITERS' NAMES AND NOTHING ELSE: the site's own name off the front ('Cointelegraph by A B'), a photographer's credit
+   or the agency's name off the end, and a line the app had already cut at 60 letters loses the half word */
+const byline=(v,outlet)=>{let w=String(v||'').replace(/\s+/g,' ').trim();const cut=w.length===60,o=String(outlet||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ w=w.replace(/^by\s+/i,'');if(o)w=w.replace(new RegExp('^(?:the )?'+o+'\\s+(?:by|staff:?)\\s*','i'),'').replace(new RegExp('^(?:the )?'+o+'(?:\\s+(?:staff|team|desk|editors?|newsroom|reporters?))?$','i'),'');
+ w=w.replace(/[\s,;|.\u2013\u2014-]*\b(?:photos?|photographs?|pictures?|images?|video)\b(?:\s+by\b|:).*$/i,'').replace(/\s+(?:The )?(?:Associated Press|Assoc\w*|Reuters|AFP)\.?$/,'').replace(/\s+The$/,'');
+ if(cut&&w.length>=58){const i=Math.max(w.lastIndexOf(','),w.lastIndexOf(' and '),w.lastIndexOf(' And '));if(i>8)w=w.slice(0,i)}
+ return w.replace(/\s+And\s+/g,' and ').replace(/[\s,;|-]+$/,'').trim()};
+const FRONTL=/^(?:photo gallery|photos?|in pictures|in photos|gallery|video|watch|breaking(?: news)?|exclusive|just in|update[sd]?|live(?: updates?)?|news|big story|bt big story|must[- ]read|listen|podcast)\s*[:|\u2013\u2014]\s+/i;
 const tidyHead=(t,outlet)=>{let x=String(t||'').replace(/\s+/g,' ').trim();
+ for(let i=0;i<3;i++){const y=x.replace(/^(?:[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u25A0-\u25FF\u2022|]+\s*)+/u,'').replace(FRONTL,'').trim();if(y===x||y.split(' ').length<3)break;x=y}
  x=x.replace(/\s+[-–—|]\s+(explainer|analysis|opinion|review|video|watch|live|update[sd]?|exclusive|podcast)\s*$/i,'');
  x=x.replace(/\s*(?:\u2026|\.\s*\.\s*\.)\s*$/,'').replace(/\s*[-\u2013\u2014]\s*$/,'').trim();
  if(outlet){const o=String(outlet).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');x=x.replace(new RegExp('\\s+[-\\u2013\\u2014|]\\s+'+o+'\\s*$','i'),'')}
@@ -272,13 +285,27 @@ const tidyHead=(t,outlet)=>{let x=String(t||'').replace(/\s+/g,' ').trim();
    article itself capitalizes in the middle of a sentence (a name: Italian Space Agency, Cisco Secure Email Gateway),
    anything with a second capital or a digit (NASA, iPhone, F-35), the first word, and the word after a colon. With
    no article text nothing is changed: a name lowered by guesswork is worse than a capital too many. */
+const SMALL=/^(a|an|the|to|of|in|on|for|and|or|but|nor|at|by|as|is|are|be|with|from|into|its|it|so|if|than|that|vs)$/i;
 const sentenceCase=(t,text)=>{const w=String(t||'').split(' '),body=String(text||'').split(t).join(' ');
  const long=w.slice(1).filter(x=>/^[A-Za-zÀ-ɏ]{4,}/.test(x));
  if(body.length<200||long.length<3||long.filter(x=>/^[A-Z]/.test(x)).length/long.length<.8)return t;
- const keep=x=>{const c=x.replace(/^[^A-Za-zÀ-ɏ]+|[^A-Za-zÀ-ɏ]+$/g,'').replace(/['’]s$/,'');
-  if(!c||c.length<2||/[A-Z].*[A-Z]|\d/.test(x))return true;
-  const e=c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('[a-z\\u00e0-\\u024f,;]\\s+'+e+'(?![\\w\\u00c0-\\u024f])').test(body)};
- return w.map((x,i)=>i===0||/[:?!]$/.test(w[i-1])||!/^[A-Z]/.test(x)||keep(x)?x:x[0].toLowerCase()+x.slice(1)).join(' ')};
+ const bare=x=>x.replace(/^[^A-Za-zÀ-ɏ]+|[^A-Za-zÀ-ɏ]+$/g,'').replace(/['’]s$/,''),rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ /* capitalized by the article itself in the middle of a sentence: a name */
+ const named=s=>new RegExp('[a-z\\u00e0-\\u024f,;]\\s+'+rx(s)+'(?![\\w\\u00c0-\\u024f])').test(body);
+ const low=x=>x[0].toLowerCase()+x.slice(1);
+ /* inside quotation marks the words are a title or somebody's own: left as they are */
+ const q=[];{let close='';w.forEach((x,i)=>{const o=/^[("“‘']*?(["“‘'])(?=[A-Za-z0-9])/.exec(x);if(!close&&o){const c={'“':'”','‘':'’','"':'"',"'":"'"}[o[1]];if(w.slice(i).some(y=>y.replace(/[.,;:!?)]+$/,'').endsWith(c)&&(y!==x||y.length>2)))close=c}q[i]=!!close;if(close&&x.replace(/[.,;:!?)]+$/,'').endsWith(close))close=''})}
+ /* the word before ends a sentence, or is an initial or a title (Michael B. Jordan, Dr. King). U.S. and D.C. end nothing. */
+ const after=p=>/[:?!…]["”’)]?$/.test(p)||(/\.["”’)]?$/.test(p)&&!/^\W*([A-Za-z]\.){2,}\W*$/.test(p)&&!/^(vs|no|v)\.$/i.test(p));
+ return w.map((x,i)=>{
+  if(i===0||q[i]||after(w[i-1])||!/^([A-Z]|\d+-[A-Z])/.test(x)||/^(Mrs?|Ms|Mx|Dr|St|Sen|Gov|Rep|Prof|Gen|Sgt|Lt|Capt|Rev|Jr|Sr)\./.test(x))return x;
+  const c=bare(x);
+  if(SMALL.test(c)&&!/^(vitamin|plan|serie|grade|hepatitis|class|section|group|type|title)$/i.test(w[i-1])&&w[i+1])return named(x+' '+bare(w[i+1]))?x:low(x);
+  if(!c||c.length<2)return x;
+  if(/^[A-Z0-9][a-z0-9]*(-[A-Za-z0-9][a-z0-9]*)+$/.test(c)&&!named(c))/* Drought-Prone, 35-Year-Old; Merriam-Webster and the Belgium of Belgium-Sized are names */
+   return x.split('-').map(p=>/^[A-Z][a-z]/.test(p)&&!named(bare(p))?low(p):p).join('-');
+  if(/[A-Z].*[A-Z]|\d/.test(x)||named(c))return x;
+  return low(x)}).join(' ')};
 
 const srcEds=(cand.editions&&cand.editions.length)?cand.editions
  :[{id:'us',name:'US Edition',regions:['US'],fallback:true,sections:cand.sections||[]}];
@@ -319,17 +346,19 @@ const weH=l=>{let h=5381;for(const c of String(l))h=(h*33^c.charCodeAt(0))>>>0;r
 const slowN=new Set((cand.editions||[]).flatMap(e=>e.sections.filter(s=>s.slow).map(s=>s.name)));
 const seen=[...new Set([...built.flatMap(e=>e.sections.filter(s=>slowN.has(s.name)).flatMap(s=>s.stories.map(st=>weH(st.l)))),...(()=>{try{return JSON.parse(fs.readFileSync(DOCS,'utf8')).seen||[]}catch(e){return []}})()])].slice(0,300);
 /* the method page names the desk's line only in an issue that carries one (the app labels it and has a switch for it) */
+/* corrections (scripts/edition/correct.js) are printed for a day and a half: an edition lasts half a day, so one made late is carried into the next */
+const fixes=(()=>{try{return (JSON.parse(fs.readFileSync(DOCS,'utf8')).corrections||[]).filter(x=>x&&x.text&&Date.now()-Date.parse(x.at)<36*3600e3)}catch(e){return []}})();
 const hasSum=built.some(e=>e.sections.some(s=>s.stories.some(st=>st.sum)));
 const file={
- seen,format:1,date:DATE,issue,rev:new Date().toISOString(),sampled:cand.sampled||0,
+ ...(fixes.length?{corrections:fixes}:{}),seen,format:1,date:DATE,issue,rev:new Date().toISOString(),sampled:cand.sampled||0,
  method:[
-  'This edition was built by counting. The feeds of '+(cand.sampled||0)+' outlets were read, headlines about the same event were grouped, and a story is big when separate outlets report it. The cover story is the one reported by the most outlets. Nobody hand-picks it.',
+  'This edition was built by counting. The feeds of '+(cand.sampled||0)+' outlets were read, headlines about the same event were grouped, and a story is big when separate outlets report it. The cover goes to a big story of the day that has a photograph good enough to print, or to the biggest one with a painting made for it. What decided today’s cover is said below.',
   /* THIS PAGE DESCRIBED A MAGAZINE THAT NO LONGER EXISTED (review of 2026-11-28): "the same ten sections",
      "Home 4, World 4, Business 2...", "never borrows", "One edition a day". It is read by people deciding
      whether to trust the thing, so the section list is now taken from the edition actually built. */
   'Every edition has the same sections in the same order: '+(built[0]?built[0].sections.filter(x=>x.stories.length).map(x=>x.name).join(', '):'')+'. Each has a fixed number of places and a rule for what belongs in it. A section runs short on a quiet day, and its places may then go to a section with more to say. No outlet is printed more than twice in an edition.',
   'Every story was opened and read before it was printed. A story that could not be read, that is behind a paywall or a sign-in, or that has fewer than three paragraphs or 120 words was dropped and its place left empty rather than filled with a hollow page.',
-  'Every headline is the publisher’s own and opens the publisher’s story; only a label or the outlet’s name hung on the end is taken off. A summary line is the publisher’s own from its feed'+(hasSum?', unless it is marked Made with AI':'')+'. A photograph is the publisher’s, and each one is looked at before it is printed. '+(hasSum?'Four':'Three')+' things are made by a machine and each is labelled where it appears: '+(hasSum?'a one-line summary of a story several outlets reported, written only from their headlines and feed summaries, with every name and number checked against them, which Settings can switch off; ':'')+'the short note on the Obituary page saying who the person was, put together from that publisher’s obituary and Wikipedia’s summary; a drawing on a page with no photograph; and a figure or a line from the story set large, which is checked word for word against the story.',
+  'Every headline is the publisher’s own and opens the publisher’s story; only a label or the outlet’s name hung on it is taken off, and a headline sent With Every Word Capitalized is set like the others. A summary line is the publisher’s own from its feed'+(hasSum?', unless it is marked Made with AI':'')+'. A photograph is the publisher’s, and each one is looked at before it is printed. Some things are made by a machine, and each is labeled where it appears: '+(hasSum?'a one-line summary of a story several outlets reported, written only from their headlines and feed summaries, with every name and number checked against them, which Settings can switch off (tap the line under it to see the reports behind it); ':'')+'the spoken briefing; the key numbers and terms behind the Explain button; the short note on the Obituary page saying who the person was, put together from that publisher’s obituary and Wikipedia’s summary; and a painting on a page with no photograph, with the line under it. A figure or a line from the story set large is checked word for word against the story.',
   'One link per story, to an outlet that lets you read it. The app never goes past a paywall or meter and never keeps a publisher’s story on a server.',
   'Two editions a day, morning and evening. An edition is not changed after it is published except to add pictures once they have been looked at, or to correct it. No opinion columns, no games, no weather.'
  ],
