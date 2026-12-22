@@ -20,6 +20,7 @@ const ROWS = [
   { name: 'live-standard-day',  issue: 'live',     zoom: 1,    night: 0, widths: 'cover,phone,fold' },
   { name: 'live-large-night',   issue: 'live',     zoom: 1.15, night: 1, widths: 'phone,fold' },
   { name: 'live-xlarge-day',    issue: 'live',     zoom: 1.3,  night: 0, widths: 'phone,foldshort' },
+  { name: 'live-double-day',    issue: 'live',     zoom: 2,    night: 0, widths: 'phone' },/* the largest size Android offers (22 Dec 2026) */
   { name: 'thin-large-day',     issue: 'thin',     zoom: 1.15, night: 0, widths: 'cover,phone,fold,foldshort' },
   { name: 'bare-standard-night',issue: 'bare',     zoom: 1,    night: 1, widths: 'cover,fold' },
   { name: 'pictures-large-day', issue: 'pictures', zoom: 1.15, night: 0, widths: 'small,phone,fold' },

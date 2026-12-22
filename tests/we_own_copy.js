@@ -24,7 +24,7 @@ const WALL = `<!doctype html><html><head><title>Stand-in</title></head><body><ar
 const AMP = `<!doctype html><html><head><title>Stand-in</title></head><body><article><h1>Stand-in</h1>${Array.from({ length: 14 }, (_, i) => para(i + 1)).join('')}</article></body></html>`;
 (async () => {
   let fails = 0; const bad = m => { fails++; console.log('FAIL ' + m) }, ok = m => console.log('ok   ' + m);
-  for (const mode of ['amp answers', 'all refuse', 'long preview', 'short behind a wall']) {
+  const one = async mode => {
     const app = await openApp({ wake: false }); const p = app.page; let amp = 0, jina = 0;
     /* every story in the issue answers 'refused' from the very start: a real fetch the background download began before
        the stand-ins below were in place could land later and fill the saved copy with the real article */
@@ -34,10 +34,12 @@ const AMP = `<!doctype html><html><head><title>Stand-in</title></head><body><art
       await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.sel = 'we'; render() });
       await p.waitForSelector('.we-sc .we-pg', { timeout: 30000 }); await p.waitForTimeout(2500);
       const link = await p.evaluate(() => { const sc = document.querySelector('.we-sc'); for (let i = 0; i < sc.children.length; i++) { const a = sc.children[i].querySelector('a[data-we]'); if (a && sc.children[i].classList.contains('we-op')) { WE.go(i, 1); return a.getAttribute('href') } } });
-      if (!link) { bad(mode + ': no story page to open'); await app.close(); continue }
+      if (!link) { bad(mode + ': no story page to open'); await app.close(); return }
       const base = link.replace(/[?#].*$/, '').replace(/\/$/, '');
       await p.context().route(u => /allorigins|codetabs|corsproxy|morss|thingproxy/.test(u.href), r => r.abort());
       await p.context().route(u => /r\.jina\.ai/.test(u.href), r => { if (r.request().url().includes(base)) jina++; r.fulfill({ status: 403, body: 'no' }) });
+      /* the publisher's light site (lite.cnn.com and the like) refuses too: No. 28 opened on a CNN story and its real words came in */
+      const path = new URL(base).pathname; await p.context().route(u => !u.href.startsWith(base) && !/r\.jina\.ai/.test(u.href) && path.length > 12 && u.pathname.includes(path), r => r.fulfill({ status: 403, body: 'no' }));
       await p.context().route(u => u.href.startsWith(base), r => {
         const u = r.request().url();
         const isAmp = u === base + '/amp/' || /[?&]amp=1/.test(u);
@@ -59,6 +61,8 @@ const AMP = `<!doctype html><html><head><title>Stand-in</title></head><body><art
       if (jina) bad(mode + ': the outside reading service was asked ' + jina + 'x for a magazine story'); else ok(mode + ': the outside reading service was never asked');
     } catch (e) { bad(mode + ': threw ' + (e && e.message || e)) }
     await app.close();
-  }
+  };
+  /* two at a time: each waits 45 s for the story */
+  await Promise.all([['amp answers', 'all refuse'], ['long preview', 'short behind a wall']].map(async l => { for (const m of l) await one(m) }));
   console.log(fails ? '\n' + fails + ' FAIL' + (fails > 1 ? 'S' : '') : '\nall ok'); process.exit(fails ? 1 : 0);
 })();

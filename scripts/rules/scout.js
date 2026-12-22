@@ -81,7 +81,7 @@ async function findList(site){const tries=[];
   catch(e){console.log('scout: the newest stories could not be read ('+String(e.message||e).slice(0,100)+')')}}
  for(const c of ranked){const t=tally.sites[c.host];t.feed=c.feed;t.follow=c.follow;t.read=c.read||'';t.last=new Date().toISOString().slice(0,10)}
  if(TALLY)fs.writeFileSync(TALLY,JSON.stringify(tally,null,1));
- const good=ranked.filter(c=>c.follow==='yes'&&/^(OK|MIXED|LEFTOVERS)/.test(c.read||(process.argv.includes('--no-read')?'OK':''))),rest=ranked.filter(c=>!good.includes(c));
+ const good=ranked.filter(c=>c.follow==='yes'&&/^(OK|MIXED|LEFTOVERS|EXTRA)/.test(c.read||(process.argv.includes('--no-read')?'OK':''))),rest=ranked.filter(c=>!good.includes(c));
  const where=c=>Object.entries(c.topics).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]).join(', ');
  for(const c of good)console.log('PROPOSE  '+c.name.padEnd(28)+' seen '+c.n+'x in '+c.weeks+' wk  ('+where(c)+')  '+c.feed+'  ['+(c.read||'not read')+']');
  for(const c of rest)console.log('no       '+c.name.padEnd(28)+' seen '+c.n+'x  '+(c.follow!=='yes'?c.follow:'the app reads it badly: '+(c.read||'not read')));

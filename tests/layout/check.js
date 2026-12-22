@@ -134,7 +134,7 @@ function inPage(opts) {
       if (/(…|\.\.\.|-)$/.test(el.textContent.trim()) && !/^\W*$/.test(el.textContent)) fails.push({ kind: 'trunc', what: 'headline ends on an ellipsis or hyphen', el: el.tagName.toLowerCase(), text: el.textContent.trim().slice(0, 60) }) });
     /* cover lines against the data: what is printed must be the whole headline */
     if (pg.classList.contains('we-cv') && window.WE && WE.d) { const e = weEd(WE.d), want = [].concat(...e.sections.map(s => s.stories.slice(0, 1).map(st => (st.h || st.t))));
-      pg.querySelectorAll('.we-cls li span').forEach(s => { const got = s.textContent.trim(); if (!want.includes(got)) fails.push({ kind: 'trunc', what: 'cover line is not a whole headline from the edition data', text: got.slice(0, 80), el: 'we-cls span' }) }) }
+      pg.querySelectorAll('.we-cls li span').forEach(s => { const got = s.textContent.trim(), qf = x => String(x || '').replace(/[\u2018\u2019\u201c\u201d'"]/g, "'"); if (!want.some(w => qf(w) === qf(got))) fails.push({ kind: 'trunc', what: 'cover line is not a whole headline from the edition data', text: got.slice(0, 80), el: 'we-cls span' }) }) }
     /* 4a. NEXT SECTION leaf vs the section that actually follows */
     if (pg.classList.contains('we-pz')) { const lab = (pg.querySelector('.we-pzk') || {}).textContent || '', named = (pg.querySelector('.we-pzs') || {}).textContent || '';
       const nx = pages.slice(pi + 1).find(x => x.classList.contains('we-op')); const real = nx ? pname(nx) : '', no = nx && (nx.querySelector('.we-hd i') || {}).textContent;
@@ -157,7 +157,8 @@ function inPage(opts) {
     pg.querySelectorAll('.we-nu').forEach(u => { const order = [], seenL = new Set(); sc.querySelectorAll('.we-pg:not(.we-sp):not(.we-cp):not(.we-cv) a[data-we]').forEach(a => { const k = a.getAttribute('data-we'); if (!seenL.has(k)) { seenL.add(k); order.push(+k) } });
       const cur = WE.cur, here = cur.findIndex(x => x.link === WE.rd), want = order[order.indexOf(here) + 1], shown = u.querySelector('small').textContent.replace(/\s+/g, ' ').trim(), title = (u.querySelector('b') || {}).textContent;
       if (here < 0 || want == null) return; const nx = cur[want], exp = nx.wsec !== cur[here].wsec ? 'Next section \u00b7 ' + nx.wsec : 'Next story';
-      if (shown !== exp || title !== nx.title) fails.push({ kind: 'label', what: 'story ends with "' + shown + ' / ' + title + '" but the next story in the book is "' + exp + ' / ' + nx.title + '"', shown }) });
+      /* the magazine prints curly quote marks where the feed sent straight ones: same words, so not a wrong label */ const qf = s => String(s || '').replace(/[\u2018\u2019\u201c\u201d'"]/g, "'").replace(/\s+/g, ' ').trim();
+      if (qf(shown) !== qf(exp) || qf(title) !== qf(nx.title)) fails.push({ kind: 'label', what: 'story ends with "' + shown + ' / ' + title + '" but the next story in the book is "' + exp + ' / ' + nx.title + '"', shown }) });
     out.push(Object.assign(P, { fails }));
   });
   return out;
