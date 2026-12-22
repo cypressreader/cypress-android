@@ -4,9 +4,9 @@ Keep THIS file under ~8 KB: when it grows past that, move finished/dated items t
 
 Last updated: 2026-12-22 2:00 AM PT (section 0 is the live state). Do NOT push HANDOFF-only commits to main (every push to main starts an APK build).
 
-## 0. NOW: David's review picks of 21 Dec 2026 (all built on `claude/zen-brown-hnvyxt`, NOT on main)
+## 0. NOW: David's review picks of 21 Dec 2026 (all built on `claude/zen-brown-hnvyxt`, merged to main as 1.504)
 - Review page https://claude.ai/artifact/CZQTuiv19DMM6GPvcNgrjk : 113 cards, 110 Build, 3 with notes, 0 skip. ALL written: 1871e8e (batch 1), ae495ea (2-4), 4825a30 (5), 6998f25 (6: live reports `liveDoc`, local papers `localGo`, right-to-left `.cols.rtl`, checker MISSING/EXTRA), 07d8c2b (website, help page, store pictures: `node store/src/capture.js`), then batch 7 (Mute This Story `CyBgWorker.mute`, podcast downloads `CyEpisodes` + `epDl`/`epKeep`, Arabic story in the self-check, tests brought up to date).
-- **Ask David before touching main:** (a) the quote-list fix (`scripts/edition/quote.js`; doubtful Sagan 24 Dec, Feynman 25 Dec, Franklin 26 Dec) and the agency-photo fix, both wanted before the 24 Dec edition; (b) `build` of the whole branch as 1.504 (no version bump or whats-new written yet; `Reports: 1797543205458`).
+- **22 Dec: David said 'yes put the magazine fixes live, then build'.** Magazine fixes (scripts/edition, STYLEBOOK) went to main first as 0506b8c (no phone build: that folder is ignored). Then 1.504 / 2026.12.22a merged to main; watch 'Build CyPress APK' on main, then mark report 1797543205458 fixed if the build's last step did not. Local speed check misses its limits on the cloud machine only: 1.503 measured the same or slower beside it.
 - Reminder set for 29 Dec 9:12 AM PT: store signing key and data-safety answers (launch-4, launch-6). Do not touch a signing key without his OK.
 - GitHub: 27 old work notes closed; #55 stays open on purpose (the edition job reports a missed issue there).
 - Not proven: the local-paper search against live Google (this machine is refused at times); the checker's MISSING verdict on a real lost paragraph; everything under the newest TESTING.md heading needs the phone.

@@ -3488,7 +3488,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Settings in Newsprint and Black & White: rows are evenly spaced; the privacy line has room at larger text.
 - [ ] Add a site > browse: the 16 suggested sites that had stopped loading now show stories.
 
-## 22 Dec 2026, head-to-toe review (not built yet, next label 1.504) - needs a real phone
+## 22 Dec 2026, head-to-toe review (1.504) - needs a real phone
 - The Daily cover: a face in the photo is not covered by words; if the face cannot be avoided the photo hangs clean above the headline.
 - The days-in-a-row stamp: brass, a soft buzz when it lands; no dots or stars in the logo.
 - Play Daily: a short welcome, a pause works during it, "Play 10 / 20 minutes", speed kept per show, "Hear it" plays the voice sample.
