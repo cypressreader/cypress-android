@@ -51,7 +51,7 @@ const BIG=1600,FRAMED=1000;
 /* A NEWS AGENCY'S PHOTOGRAPH IS NEVER PRINTED (David, 8 Dec 2026: 'Yes, swap agency photos for paintings'). Agency
    pictures are licensed to the publisher's own site, not to the magazine; the story gets its painting instead. The
    app's WE_AGENCY says the same, and draw.js paints these stories as if they had no photograph. */
-const AGENCY={test:c=>/\b(AP|AFP|EFE|EPA-EFE)\b/.test(c)||/associated press|getty|reuters|agence france|shutterstock|alamy|bloomberg|xinhua|anadolu|\bpa (images|wire|media)\b|\bsipa\b|zuma|nurphoto|imagn|sopa images|kyodo|yonhap|jam press/i.test(c)};
+const AGENCY={test:c=>/\b(AP|AFP|EFE|EPA-EFE|EPA)\b/.test(c)||/associated press|getty|reuters|agence france|shutterstock|alamy|bloomberg|xinhua|anadolu|\bpa (images|wire|media)\b|\bsipa\b|zuma|nurphoto|imagn|sopa images|kyodo|yonhap|jam press|wireimage|press association|picture alliance|\bdpa\b|\/pa\b/i.test(c)};
 /* the 9 Dec 2026 desk: the publisher's own name in the credit hid Reuters, AP and Getty pictures - the photographer line and the file name are read too (the app's WE_AGFILE) */
 const AGFILE=/getty|reuters|(^|[^a-z])(rtr[a-z0-9]{4,}|rc2[a-z0-9]{6,}|ap\d{5,}|afp|epa[_-]?efe|jmp\d{4,})([^a-z]|$)|shutterstock|alamy|xinhua|anadolu|nurphoto|zuma|sipa[_-]|jam[_-]?press/i;
 const agency=p=>!!(p&&(AGENCY.test(String(p.credit||'')+' '+String(p.by||''))||AGFILE.test(String(p.url||'').split(/[?#]/)[0].split('/').pop())));
@@ -76,10 +76,12 @@ const widest=l=>l.slice().sort((a,b)=>(Q(b)-Q(a))||(b.st.photo.w*(b.st.photo.w/b
    story opens the section. The obituary page keeps its order; who is named first there is not a layout choice. */
 const pictured=st=>{const p=st&&st.photo;return !!(p&&/^https:\/\//.test(p.url||'')&&String(p.credit||'').trim()&&Math.max(+p.w||0,+p.h||0)>=600
   &&MARKS.every(k=>(p.clear||[]).includes(k))&&!(p.people!==false&&ACCUSE.test(String(st.h||st.t||''))))||!!(st&&st.art&&st.art.url)};
+/* a real photograph, not a painting: 59 of 163 sections opened on a painting while a good photograph sat further down (22 Dec 2026) */
+const shot=st=>pictured(st)&&!!(st.photo&&st.photo.url)&&!agency(st.photo);
 function openOnPicture(e){let moved=0;
- for(const s of e.sections||[]){const st=s.stories||[];if(st.length<2||s.name==='Obituary'||pictured(st[0]))continue;
+ for(const s of e.sections||[]){const st=s.stories||[];if(st.length<2||s.name==='Obituary'||shot(st[0]))continue;
   /* the best-scored picture opens the section; a weak one (q 1-2) stays where it is, small */
-  const strong=x=>pictured(x)&&(!x.photo||x.photo.q==null||+x.photo.q>=3),top=Math.max(0,...st.filter(strong).map(Q)),i=st.findIndex(x=>strong(x)&&Q(x)===top);if(i<1)continue;
+  const strong=x=>pictured(x)&&(!x.photo||x.photo.q==null||+x.photo.q>=3),good=st.filter(x=>strong(x)&&shot(x)),from=good.length?good:pictured(st[0])?[]:st.filter(strong),top=Math.max(0,...from.map(Q)),i=st.indexOf(from.find(x=>Q(x)===top));if(i<1)continue;
   const[x]=st.splice(i,1);st.unshift(x);moved++;
   /* the summary line was written for the story that used to open; it does not travel to another story */
  }
@@ -123,9 +125,11 @@ function choose(e){
  return{step:'type',top,why:'no photograph in this edition has been cleared at 1,000px or more, and no cover drawing was kept'};
 }
 
+const NEAR=r=>r.pick===r.top||r.pick.n>=r.top.n?'The cover is the most reported story of the day'+(r.pick.n>1?', carried by '+r.pick.n+' newsrooms':'')+', with a photograph looked at before it was printed.'
+ :'The cover is one of the most reported stories of the day, carried by '+r.pick.n+' newsroom'+(r.pick.n===1?'':'s')+' against '+r.top.n+' for the biggest, and it has a photograph good enough to print.';
 const NOTE={
- 'near-big':()=>'The lead story’s own photograph, looked at before it was printed.',
- 'near-framed':()=>'The lead story’s own photograph, looked at before it was printed.',
+ 'near-big':r=>NEAR(r),
+ 'near-framed':r=>NEAR(r),
  best:r=>'The cover carries the best photograph in the news pages: '+r.pick.sec+', a story reported by '+r.pick.n+' newsroom'+(r.pick.n===1?'':'s')+'. The most reported story of the day had '+r.top.n+'.',
  strong:r=>'The most reported story of the day had no photograph that could be printed, so the cover carries the next one that did: reported by '+r.pick.n+' newsrooms against '+r.top.n+'.',
  front:r=>'The most reported stories of the day had no photograph that could be printed, so the cover carries the best one from the news pages: '+r.pick.sec+', reported by '+r.pick.n+' newsroom'+(r.pick.n===1?'':'s')+'.',
@@ -138,6 +142,8 @@ function apply(e){
  const opened=openOnPicture(e);
  const r=choose(e);e.cover=e.cover||{};
  const same=r.pick&&e.cover.lead&&r.pick.lead[0]===e.cover.lead[0]&&r.pick.lead[1]===e.cover.lead[1];
+ /* the cover story opens its own section, on the same photograph */
+ if(r.pick&&r.pick.lead[1]>0){const st=e.sections[r.pick.lead[0]].stories,[x]=st.splice(r.pick.lead[1],1);st.unshift(x);r.pick.lead=[r.pick.lead[0],0]}
  if(r.pick){e.cover.lead=r.pick.lead;e.cover.photo=r.pick.st.photo;if(r.frame)e.cover.frame=true;else delete e.cover.frame}
  else{e.cover.photo=null;delete e.cover.frame;if(r.top)e.cover.lead=r.top.lead}
  e.cover.photoNote=NOTE[r.step](r);
@@ -153,12 +159,12 @@ if(process.argv.includes('--selfcheck')){
  const cases=[
   ['the lead has a cover-size photograph',iss([{t:'Lead',n:12,photo:ph(2400,1350)},{t:'Other',n:10}]),'near-big',[0,0],false],
   ['a story within three of the lead has one',iss([{t:'Lead',n:12},{t:'Close',n:9,photo:ph(1920,1080)}]),'near-big',[0,0],false],
-  ['a weak picture on the lead is passed over for a good one close by',iss([{t:'Lead',n:12,photo:ph(2400,1350,{q:2})},{t:'Close',n:10,photo:ph(1920,1080,{q:4})}]),'near-big',[0,1],false],
+  ['a weak picture on the lead is passed over for a good one close by',iss([{t:'Lead',n:12,photo:ph(2400,1350,{q:2})},{t:'Close',n:10,photo:ph(1920,1080,{q:4})}]),'near-big',[0,0],false],
   ['a better picture elsewhere in the news pages takes the cover',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(2400,1350,{q:3})}]},{name:'Tech',stories:[{t:'Rocket',n:2,photo:ph(1920,1080,{q:5})}]},{name:'Food',stories:[{t:'Mac and cheese',n:1,photo:ph(2560,1440,{q:5})}]}]},'best',[1,0],false],
   ['an equal picture elsewhere does not take it from the lead',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(2400,1350,{q:4})}]},{name:'Tech',stories:[{t:'Rocket',n:2,photo:ph(3000,1600,{q:4})}]}]},'near-big',[0,0],false],
   ['a soft picture on the lead gives way to a sharp one',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(2400,1350,{q:4,soft:true})}]},{name:'World',stories:[{t:'Flood',n:3,photo:ph(1920,1080,{q:3})}]}]},'best',[1,0],false],
   ['a good picture in the news pages beats the lead\'s smaller one',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(1200,675)}]},{name:'World',stories:[{t:'Flood',n:3,photo:ph(1920,1080,{q:5})}]}]},'best',[1,0],false],
-  ['a picture the eye kept off the cover is passed over',iss([{t:'Lead',n:12,photo:ph(2400,1350,{cover:false})},{t:'Close',n:10,photo:ph(1920,1080)}]),'near-big',[0,1],false],
+  ['a picture the eye kept off the cover is passed over',iss([{t:'Lead',n:12,photo:ph(2400,1350,{cover:false})},{t:'Close',n:10,photo:ph(1920,1080)}]),'near-big',[0,0],false],
   ['the lead has only a smaller photograph',iss([{t:'Lead',n:12,photo:ph(1200,675)},{t:'Other',n:2,photo:ph(3000,1500)}]),'near-framed',[0,0],true],
   ['nothing near, a strong story has one (issue No. 4)',iss([{t:'Lead',n:12},{t:'Second',n:10},{t:'Hack',n:8,photo:ph(1500,999)},{t:'Kitchen',n:1,photo:ph(2560,1440)}]),'strong',[0,0],true],
   ['nothing strong, a drawing was kept',iss([{t:'Lead',n:12},{t:'Kitchen',n:1,photo:ph(2560,1440)}],true),'drawn',[0,1],undefined],

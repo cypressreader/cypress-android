@@ -266,6 +266,16 @@ public class CyExtrasPlugin extends Plugin {
             // expert review x6: TalkBack (or any touch-exploration reader) is on - the page keeps an Undo up longer
             android.view.accessibility.AccessibilityManager am = (android.view.accessibility.AccessibilityManager) c.getSystemService(Context.ACCESSIBILITY_SERVICE);
             r.put("reader", am != null && am.isEnabled() && am.isTouchExplorationEnabled());
+            // a switch or a voice in place of touch: the page shows a visible menu button on each story. Only these services count, never a password manager
+            boolean ctl = false;
+            String on = android.provider.Settings.Secure.getString(c.getContentResolver(), "enabled_accessibility_services");
+            if (on != null) { String l = on.toLowerCase(java.util.Locale.ROOT); ctl = l.contains("switchaccess") || l.contains("voiceaccess") || l.contains("universalswitch"); }
+            r.put("control", ctl);
+            // Android's own "Time to take action": how long a message with a button stays
+            r.put("hold", am != null && Build.VERSION.SDK_INT >= 29 ? am.getRecommendedTimeoutMillis(6000,
+                android.view.accessibility.AccessibilityManager.FLAG_CONTENT_CONTROLS | android.view.accessibility.AccessibilityManager.FLAG_CONTENT_TEXT) : 0);
+            android.view.accessibility.CaptioningManager cap = (android.view.accessibility.CaptioningManager) c.getSystemService(Context.CAPTIONING_SERVICE);
+            r.put("captions", cap != null && cap.isEnabled());
             r.put("dataSaver", cm != null && Build.VERSION.SDK_INT >= 24
                 && cm.getRestrictBackgroundStatus() == android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED);
             // Wi-Fi or a cable: the WebView often leaves connection.type empty, so the page asks here

@@ -17,6 +17,19 @@
         </intent>
     </shortcut>
     <shortcut
+        android:shortcutId="cy_we"
+        android:enabled="true"
+        android:icon="@drawable/cy_sc_we"
+        android:shortcutShortLabel="@string/cy_sc_we_short"
+        android:shortcutLongLabel="@string/cy_sc_we_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.cypress.reader"
+            android:targetClass="com.cypress.reader.MainActivity">
+            <extra android:name="cy_open_url" android:value="cypress:view:we" />
+        </intent>
+    </shortcut>
+    <shortcut
         android:shortcutId="cy_saved"
         android:enabled="true"
         android:icon="@drawable/cy_sc_saved"

@@ -244,11 +244,15 @@ final class CyWidgets {
 
     // ---------------------------------------------------------------- Save from the Top Story
 
-    private static PendingIntent saveIntent(Context c, String link, int code) {
+    private static PendingIntent saveIntent(Context c, String link, int code) { return saveIntent(c, link, code, 0); }
+
+    /** The same from a story alert: note = the alert to take away once the story is saved. */
+    static PendingIntent saveIntent(Context c, String link, int code, int note) {
         Intent i = new Intent(c, CyWidgetProvider.class);
         i.setAction(ACT_SAVE);
         i.putExtra("t", tok(c));
         i.putExtra("link", link);
+        if (note != 0) i.putExtra("note", note);
         return PendingIntent.getBroadcast(c, code, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 

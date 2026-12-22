@@ -279,7 +279,7 @@ public final class CyExtras {
 
     /** Launcher shortcut markers (native/extras/res/xml/cy_shortcuts.xml); the web app routes them in handleOpen. */
     static final java.util.Set<String> SHORTCUT_URLS = new java.util.HashSet<>(java.util.Arrays.asList(
-        "cypress:view:listen", "cypress:view:saved", "cypress:view:search", "cypress:view:next", "cypress:view:today", "cypress:view:week"));
+        "cypress:view:listen", "cypress:view:saved", "cypress:view:search", "cypress:view:next", "cypress:view:today", "cypress:view:week", "cypress:view:we", "cypress:view:all"));
 
     /** The Top Story widget's Listen button: "cypress:listen:<story address>" opens the story and reads it aloud. */
     static final String LISTEN_MARK = "cypress:listen:";
@@ -433,6 +433,7 @@ public final class CyExtras {
                 b.setGroup(group);
                 if (summary) b.setGroupSummary(true);
             }
+            if (id == ID_MORE) b.setSilent(true);
             NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null) return false;
             nm.notify(id, b.build());
@@ -440,6 +441,47 @@ public final class CyExtras {
         } catch (Throwable t) {
             Log.w(TAG, "post failed: " + t);
             return false;
+        }
+    }
+
+    /** "And N more matching stories", its own quiet line in the group (a group header's words are hidden by Android). */
+    static final int ID_MORE = 7304;
+
+    /** A story alert: the picture when it is pulled open, Save for Later (without opening the app) and Listen. */
+    static boolean postStory(Context c, String channel, int id, String title, String text, String link, String group, String img) {
+        try {
+            if (!notificationsEnabled(c)) return false;
+            ensureChannels(c);
+            NotificationCompat.Builder b = new NotificationCompat.Builder(c, channel)
+                .setSmallIcon(R.drawable.cy_ic_notif)
+                .setColor(0xFF133A28)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setAutoCancel(true)
+                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .setContentIntent(openIntent(c, link, id))
+                .setGroup(group);
+            // no picture while Data Saver is on
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
+            boolean saver = cm != null && cm.getRestrictBackgroundStatus() == android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED;
+            android.graphics.Bitmap pic = !saver && img != null && img.startsWith("https://") ? CyWidgetProvider.picture(img) : null;
+            if (pic != null) {
+                b.setLargeIcon(pic).setStyle(new NotificationCompat.BigPictureStyle().bigPicture(pic)
+                    .bigLargeIcon((android.graphics.Bitmap) null).setBigContentTitle(title).setSummaryText(text.replace('\n', ' ')));
+            } else {
+                b.setStyle(new NotificationCompat.BigTextStyle().bigText(text));
+            }
+            if (isHttpUrl(link)) {
+                b.addAction(R.drawable.cy_ic_save, "Save for Later", CyWidgets.saveIntent(c, link, id, id));
+                b.addAction(R.drawable.cy_ic_play, "Listen", openIntent(c, LISTEN_MARK + link, id + 30000));
+            }
+            NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return false;
+            nm.notify(id, b.build());
+            return true;
+        } catch (Throwable t) {
+            Log.w(TAG, "postStory failed: " + t);
+            return post(c, channel, id, title, text, link, group, false);
         }
     }
 

@@ -92,6 +92,9 @@ public class CyWidgetProvider extends AppWidgetProvider {
                 CyWidgets.flip(context, -1);
             } else if (CyWidgets.ACT_SAVE.equals(a)) {
                 CyWidgets.saveFromWidget(context, intent.getStringExtra("link"));
+                int note = intent.getIntExtra("note", 0);
+                android.app.NotificationManager nm = (android.app.NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+                if (note != 0 && nm != null) nm.cancel(note);
             }
         } catch (Throwable t) {
             Log.w(TAG, "receive failed: " + t);

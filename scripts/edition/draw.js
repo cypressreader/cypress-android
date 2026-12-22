@@ -77,7 +77,7 @@ const DRAW_SIZE='1280x832';
    never name the literal event or any person, nothing living or lettered may be in it, every one is looked
    at by eye before it prints, and the page labels it 'CyPress Studio · Made with AI'. To narrow it again,
    name sections here. */
-const NEVER=new Set([]);
+const NEVER=new Set(['In pictures']);/* the pictures ARE the story there: a painting instead of them is an empty page (22 Dec 2026) */
 
 /* The style, word for word on every prompt. The negative half matters more than the positive half. */
 /* The style, word for word on every prompt. Tested 27 Nov: the model obeys the SHAPE instructions well and
@@ -218,16 +218,23 @@ const GRAVE_NOTE='This is a grave story about loss of life. The painting must be
    what it is'). The reader can see what is in the picture; the line says why it is there, in a few words. */
 const CAP='You write the caption under a painting in a print magazine. The painting illustrates a news story, and the '
  +'reader can already see what is in it. Write ONE short line, at most 10 words, saying only what the painting means '
- +'for the story - never what it shows. Example, for a story about a town library closing, under a painting of empty '
- +'shelves at dusk: The last evening of a room the town grew up in. Plain, warm, US spelling. No colon, no "this '
+ +'for the story - never what it shows. Tie it to ONE fact given to you: a date, a number, a place, what happens next. '
+ +'Examples: No games until January 9. / The town library closes after 84 years. / Rates stay where they are until spring. '
+ +'Claim nothing the facts do not say. Plain, US spelling. Never the words quiet, silent, silence, stillness, fragile, '
+ +'delicate, whisper, echoes, lingering. No colon, no "this '
  +'painting", "depicts", "symbolizes", no quotation marks, no names of real people unless the headline has them. '
  +'Never make light of loss of life.';
-async function askCap(st,buf){
+/* a fact, not a mood (22 Dec 2026: 'quiet' stood in 119 of 432 captions): worn words are refused, a number or a name must be in the facts, and no
+   two paintings in an issue say the same thing. Asked twice, then the page prints the credit alone. */
+const WORN=/\b(quiet(ly|er)?|silen(t|ce|tly)|still(ness)|fragil\w+|delicate|whisper\w*|echo(es|ing)?|linger\w*|solitary|hush\w*)\b/i,capSeen=new Set();
+const OPENING=(()=>{try{return new Map((JSON.parse(fs.readFileSync(arg('--gathered'),'utf8')).kept||[]).map(k=>[k.link,String(k.text||'').split(/\n\n+/).slice(0,4).join(' ').slice(0,1400)]))}catch(e){return new Map()}})();
+const capBad=(t,F)=>WORN.test(t)||capSeen.has(t.toLowerCase())||(t.match(/\d[\d,.]*\d|\d/g)||[]).some(n=>!F.includes(n))||t.split(' ').slice(1).some(w=>/^[A-Z][a-z]{2,}/.test(w)&&!F.toLowerCase().includes(w.replace(/[^A-Za-z]+.*$/,'').toLowerCase()));
+async function askCap(st,buf,again){const F='Headline: '+String(st.t||st.h||'')+(st.dek?'\nStandfirst: '+String(st.dek):'')+(st.sum?'\nSummary: '+String(st.sum):'')+(OPENING.get(st.l)?'\nHow the story opens: '+OPENING.get(st.l):'');
  const r=await post(WORDS_URL,{model:WORDS,max_tokens:40,temperature:.5,messages:[{role:'system',content:CAP},
-  {role:'user',content:[{type:'text',text:'Headline: '+String(st.t||st.h||'')+(st.dek?'\nStandfirst: '+String(st.dek):'')},
+  {role:'user',content:[{type:'text',text:F+(again?'\nNot this, it is a mood or a claim the facts do not make: '+again:'')},
    {type:'image_url',image_url:{url:'data:image/jpeg;base64,'+buf.toString('base64')}}]}]});
  let t=String(((((r.json||{}).choices||[])[0]||{}).message||{}).content||'').replace(/\s+/g,' ').trim().replace(/^["\u201c']+|["\u201d']+$/g,'');
- return /^[^:]{12,90}[.!?]?$/.test(t)&&t.split(' ').length<=12&&!/\b(depicts|symboli[sz]es|this painting)\b/i.test(t)?t:'';
+ return /^[^:]{12,90}[.!?]?$/.test(t)&&t.split(' ').length<=12&&!/\b(depicts|symboli[sz]es|this painting)\b/i.test(t)?(capBad(t,F)?(again?'':askCap(st,buf,t)):(capSeen.add(t.toLowerCase()),t)):'';
 }
 async function askIdea(st,sec,again){
  const F=facts(st,sec);

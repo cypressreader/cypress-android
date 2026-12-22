@@ -119,7 +119,7 @@ for (const [no, c] of cands) {
   if (v.people === false) photo.people = false;
   /* the eye's score and its word on the cover (photos.js, 'THE SCORE AND THE COVER'); cover.js reads both */
   if (Number.isInteger(v.q) && v.q >= 1 && v.q <= 5) photo.q = v.q;
-  if (v.cover === false) photo.cover = false;
+  if (v.cover === false || c.uncredited) photo.cover = false;/* nobody is named under it on the publisher's page (credit.js): it may print inside, never on the cover */
   /* where the subject is, in percent from the left and the top (photos.js, 'WHERE TO CROP'): the app crops around it; left out, it keeps the upper middle */
   if (Array.isArray(v.focus) && v.focus.length === 2 && v.focus.every(n => typeof n === 'number' && n >= 0 && n <= 100)) photo.focus = v.focus.map(Math.round);
   /* every face in the frame, as boxes in percent [left, top, right, bottom] (photos.js, 'EVERY FACE'): the cover melt keeps them all whole and clear of words, or keeps the framed cover. A bad box drops the lot rather than half of them, since a missing face is the one that ends up under a headline */

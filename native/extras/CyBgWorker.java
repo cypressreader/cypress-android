@@ -313,7 +313,7 @@ public class CyBgWorker extends Worker {
         if (pick.size() > 3) srcs.append(" and ").append(pick.size() - 3).append(pick.size() == 4 ? " other" : " others");
         String text = "Big story \u00b7 " + pick.size() + " of your sites are covering it: " + srcs;
         int id = 40000 + Math.abs(lead.link.hashCode() % 10000);
-        if (!CyExtras.post(ctx, CyExtras.CH_BIG, id, lead.title, text, lead.link, "cy_big_group", false)) return;
+        if (!CyExtras.postStory(ctx, CyExtras.CH_BIG, id, lead.title, text, lead.link, "cy_big_group", lead.img)) return;
         for (Item it : pick) told.add(it.link);
         JSONArray keep = new JSONArray();
         List<String> tl = new ArrayList<String>(told);
@@ -375,12 +375,13 @@ public class CyBgWorker extends Worker {
             int id = 20000 + (Math.abs(it.link.hashCode() % 20000));
             String text = it.feedTitle.length() > 0 ? it.feedTitle : "New article";
             if (it.summary.length() > 0) text = text + "\n" + it.summary;
-            if (CyExtras.post(ctx, CyExtras.CH_ALERTS, id, it.title, text, it.link, "cy_alerts_group", false)) shown++;
+            if (CyExtras.postStory(ctx, CyExtras.CH_ALERTS, id, it.title, text, it.link, "cy_alerts_group", it.img)) shown++;
         }
         int rest = hits.size() - shown;
         if (shown > 0 && rest > 0) {
-            CyExtras.post(ctx, CyExtras.CH_ALERTS, 7303, "CyPress alerts", "And " + rest + (rest == 1 ? " more matching story" : " more matching stories") + ". Open CyPress to see them.",
-                null, "cy_alerts_group", true);
+            String more = "And " + rest + (rest == 1 ? " more matching story" : " more matching stories");
+            CyExtras.post(ctx, CyExtras.CH_ALERTS, CyExtras.ID_MORE, more, "Open All Stories to see " + (rest == 1 ? "it." : "them."), "cypress:view:all", "cy_alerts_group", false);
+            CyExtras.post(ctx, CyExtras.CH_ALERTS, 7303, "CyPress alerts", more, "cypress:view:all", "cy_alerts_group", true); // the group's hidden header
         }
 
         for (Item it : fresh) if (it.link.length() > 0) seen.add(it.link);

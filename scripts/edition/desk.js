@@ -116,7 +116,11 @@ function gate(S,P,M,reply){
    const bad=voices.size<2?'only one outlet’s words were given, so its own line stands'
     :oneLine(line,8,40)||(src.some(x=>low(x).trim()===low(line))?'is a headline copied whole':'')
     ||(s=>s?'"'+s+'" is not in what the outlets said':'')(stray(line,SRC));
-   if(bad)no(r.id,'line',bad);else{o.sum=line;o.sumN=voices.size}
+   if(bad)no(r.id,'line',bad);else{o.sum=line;o.sumN=voices.size;
+    /* the reports behind the line, for a reader who wants to check it: outlet, its own headline, its link */
+    const rep=[],add=x=>{if(x&&x.o&&x.t&&/^https?:/.test(x.l||'')&&!rep.some(y=>low(y.o)===low(x.o)))rep.push({o:x.o,t:String(x.t).replace(/\s+/g,' ').trim().slice(0,160),l:x.l})};
+    for(const x of [a,...(folded[r.id]||[]).map(b=>S[b])]){add(x);(x.sibs||[]).forEach(add)}
+    if(rep.length>1)o.rep=rep.slice(0,8)}
   }
   if(FMT.includes(r.fmt))o.fmt=r.fmt;else if(r.fmt)no(r.id,'kind','"'+r.fmt+'" is not one of the kinds');
   const tags=[];

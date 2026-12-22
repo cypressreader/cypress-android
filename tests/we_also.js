@@ -56,7 +56,7 @@ const WIDTHS = [{ name: 'phone', width: 412, height: 915 }, { name: 'fold', widt
       /* the edition's own shape, read straight off the file the app rendered */
       const shape = await p.evaluate(() => {
         const e = (WE.d.editions || []).find(x => x.id === (WE.ed || (WE.d.editions[0] || {}).id)) || WE.d.editions[0];
-        return (e.sections || []).filter(s => (s.stories || []).length).map(s => ({
+        return (e.sections || []).filter(s => (s.stories || []).length && !(s.name === 'In pictures' && !s.stories.some(x => x.photo && !weAgency(x.photo))))/* a picture page with no photograph is not printed (22 Dec 2026) */.map(s => ({
           name: s.name, left: s.stories.length - 1,
           big: !!(wePhotoOk(s.stories[0].photo, false, s.stories[0].t) && weBigPic(s.stories[0].photo)),
           /* a one-story section runs its photograph across both pages only if it is big and the seam will not cut a face */
