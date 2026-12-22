@@ -3510,3 +3510,8 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - World Edition: Menu (top right) opens the side bar on any page; Back closes it; picking a site leaves the magazine.
 - 5-minute version: Back gesture returns to the Daily, not out of the app.
 - Side bar on the Fold: no empty band between "Your sites" and the logo.
+
+## Next build after 1.505 (22 Dec 2026): the audio player
+- [ ] Fold open and closed: tap the small player bar. The big player rises out of the bar in one smooth move, the cover picture travelling with it; closing (the x, a swipe down, Back) runs it backwards. No jump at the start, no picture catching up late.
+- [ ] The jump-back and jump-forward numbers sit inside their rings, in the bar and in the big player.
+- [ ] A story with a photo: the blurred photo behind the controls looks as before.
