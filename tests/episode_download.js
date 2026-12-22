@@ -1,0 +1,26 @@
+/* Podcast episodes kept on the phone: the button, waiting for Wi-Fi, progress, playing from the file, removal after hearing, and "keep the newest ready". The phone side is a stand-in; the real one is checked on a phone (TESTING.md). */
+const {APP}=require('./env');const {PW}=require('./mock');const {chromium}=require(PW);
+let bad=0;const ck=(n,c,x='')=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c?'':' '+JSON.stringify(x)))};
+(async()=>{const b=await chromium.launch(),ctx=await b.newContext({viewport:{width:412,height:915},hasTouch:true,isMobile:true}),p=await ctx.newPage();p.on('pageerror',e=>ck('no page error',false,e.message));
+ await ctx.route(/^https?:/,r=>r.abort());
+ await p.addInitScript(()=>{window.__L={};window.__C=[];const X={features:async()=>({features:['episodes','share']}),epSave:async a=>{__C.push(['save',a]);__L[a.link]={st:a.any?'load':'wait',pct:a.any?40:0}},epDrop:async a=>{__C.push(['drop',a.link]);delete __L[a.link]},epList:async()=>({list:Object.entries(__L).map(([link,o])=>({link,...o}))}),addListener(){return{remove(){}}},getPendingShare:async()=>({}),getPendingOpen:async()=>({}),notifStatus:async()=>({granted:true}),bgConfigure:async()=>{}};
+  window.Capacitor={isNativePlatform:()=>true,convertFileSrc:x=>'https://localhost/_capacitor_file_'+x,Plugins:{CyNative:{info:async()=>({versionCode:5,versionName:'1'}),setBars:async()=>{}},CyExtras:X}};
+  localStorage.setItem('folio',JSON.stringify({feeds:[{id:'p1',title:'Show',url:'https://show.test/rss',folder:''}],folders:[],sel:'s:p1',onboarded:1,intro:false,setall:1,tips:{}}))});
+ await p.goto('file://'+APP);await p.waitForTimeout(1800);
+ const E=(f,a)=>p.evaluate(f,a),L='https://show.test/e2';
+ await E(()=>{S.onboarded=1;document.querySelectorAll('dialog[open]').forEach(d=>d.close());const m=(n,d)=>({feedId:'p1',title:'Episode '+n,link:'https://show.test/e'+n,date:Date.now()-d*36e5,audio:'https://cdn.test/e'+n+'.mp3',html:'<p>Notes for the episode.</p>',summary:'Notes',img:''});items.p1=[m(2,1),m(1,30)];state.p1='ok';render();openReader(items.p1[0])});await p.waitForTimeout(1800);
+ const d='.cols [data-ap="dl"]',lab=()=>E(d=>document.querySelector(d)&&document.querySelector(d).getAttribute('aria-label'),d);
+ ck('the player has a download button',await lab()==='Download this episode',await lab());
+ await E(()=>{window.__w=netKind;netKind=()=>'cell'});await E(d=>document.querySelector(d).click(),d);await p.waitForTimeout(300);
+ ck('on mobile data it waits for Wi-Fi',(await E(()=>__C[0]))[1].any===false&&/Waiting for Wi-Fi/.test(await lab()),[await E(()=>__C),await lab()]);
+ await E(d=>document.querySelector(d).click(),d);await p.waitForTimeout(1200);
+ ck('a second tap uses mobile data, and the progress shows',(await E(()=>__C[1]))[1].any===true&&/40 percent/.test(await lab()),await lab());
+ await E(l=>{__L[l]={st:'ok',pct:100,path:'/data/episodes/x'}},L);await p.waitForTimeout(1900);
+ ck('done: the button offers removal',/^Downloaded/.test(await lab()),await lab());
+ await E(l=>epLoad(l,'https://cdn.test/e2.mp3'),L);ck('it plays from the phone',/_capacitor_file_\/data\/episodes\/x/.test(await E(()=>EPA.src)),await E(()=>EPA.src));
+ await E(()=>EPA.dispatchEvent(new Event('ended')));await p.waitForTimeout(300);ck('heard: the download goes',await E(()=>__C.some(c=>c[0]==='drop'))&&!await E(l=>epHas(l),L));
+ await E(()=>{closeRd();S.read={};const f=S.feeds[0];f.epk=true;epKeep(f)});await p.waitForTimeout(200);ck('keep the newest ready: on Wi-Fi only',(c=>c[0]==='save'&&c[1].link==='https://show.test/e2'&&c[1].any===false)(await E(()=>__C[__C.length-1])));
+ await E(()=>{const f=S.feeds[0];items.p1.unshift({...items.p1[0],link:'https://show.test/e3',date:Date.now(),audio:'https://cdn.test/e3.mp3'});S.apos={};EPL='';epKeep(f)});await p.waitForTimeout(200);
+ ck('a newer one replaces it',JSON.stringify((await E(()=>__C.slice(-2))).map(c=>c[0]+' '+(typeof c[1]==='string'?c[1]:c[1].link)))===JSON.stringify(['save https://show.test/e3','drop https://show.test/e2']),await E(()=>__C.slice(-2)));
+ await E(()=>openFset('p1'));ck('the switch is in the show’s settings',await E(()=>!document.querySelector('#fsepkrow').hidden&&document.querySelector('#fsepk').value==='1'));
+ console.log(bad?bad+' FAILED':'all ok');await b.close();process.exit(bad?1:0)})();

@@ -90,8 +90,9 @@ public class CyWidgetProvider extends AppWidgetProvider {
                 CyWidgets.flip(context, 1);
             } else if (CyWidgets.ACT_PREV.equals(a)) {
                 CyWidgets.flip(context, -1);
-            } else if (CyWidgets.ACT_SAVE.equals(a)) {
-                CyWidgets.saveFromWidget(context, intent.getStringExtra("link"));
+            } else if (CyWidgets.ACT_SAVE.equals(a) || CyWidgets.ACT_MUTE.equals(a)) {
+                if (CyWidgets.ACT_MUTE.equals(a)) CyBgWorker.mute(context, intent.getStringExtra("title"));
+                else CyWidgets.saveFromWidget(context, intent.getStringExtra("link"));
                 int note = intent.getIntExtra("note", 0);
                 android.app.NotificationManager nm = (android.app.NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
                 if (note != 0 && nm != null) nm.cancel(note);

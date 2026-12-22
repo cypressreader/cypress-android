@@ -108,6 +108,9 @@ function measure(){
    await step(()=>openSearch(true));await p.keyboard.type('council',{delay:30}).catch(()=>{});await shot('search','Search, looking for "council"');await step(()=>openSearch(false));
   }
   if(names.includes('Panels')&&!s.offline){await step(()=>{const a=Object.values(items).flat().find(a=>/panels\.test/.test(a.link));if(!a)throw new Error('no comic item');openReader(a)});await p.waitForTimeout(4500);await shot('comic','A comic strip opened (one picture and a caption; there is no article)');await step(()=>history.back());await p.waitForTimeout(900)}
+  if(names.length&&!s.offline&&s.n%4===1){/* a right-to-left story: letters joined, lines from the right, the picture and the byline where they belong */
+   await step(()=>{const b=Object.values(items).flat().find(a=>a.img&&!a.audio),p='<p>قال المتحدث باسم المجلس إن الاجتماع ناقش آخر التطورات في المدينة، وأكد ضرورة التوصل إلى اتفاق شامل يضمن حماية السكان وعودة الخدمات في أقرب وقت ممكن.</p>',a=Object.assign({},b,{link:'https://x.test/arabic',title:'مجلس المدينة يدعو إلى فتح الجسر القديم قبل نهاية العام',summary:'دعا المجلس في اجتماعه إلى تحرك عاجل لإصلاح الطريق.',by:'أحمد محمد',html:p.repeat(14)});acPut(a.link,a.html);items[a.feedId].unshift(a);openReader(a)});
+   await p.waitForTimeout(4500);await shot('arabic','A story in Arabic, which reads from right to left');await step(()=>history.back());await p.waitForTimeout(900)}
   await step(()=>{S.sel='saved';render();scrollTo(0,0)});await shot('saved','Saved stories, with nothing saved');
   await step(()=>document.querySelector('#gear').click());await shot('settings','Settings');
   s.errors=[...new Set(errs)];s.says=say(s);s.secs=Math.round((Date.now()-t0)/1000);

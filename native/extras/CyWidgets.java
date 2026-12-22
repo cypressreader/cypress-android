@@ -40,6 +40,7 @@ final class CyWidgets {
     static final String ACT_PREV = "com.cypress.reader.widget.PREV";
     static final String ACT_REFRESH = "com.cypress.reader.widget.REFRESH";
     static final String ACT_SAVE = "com.cypress.reader.widget.SAVE";
+    static final String ACT_MUTE = "com.cypress.reader.alert.MUTE";
     static final long STEP_MS = 15L * 60L * 1000L;
     static final int TOP_N = 5;
     static final int TICK_N = 5;
@@ -254,6 +255,16 @@ final class CyWidgets {
         i.putExtra("link", link);
         if (note != 0) i.putExtra("note", note);
         return PendingIntent.getBroadcast(c, code, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    }
+
+    /** "Mute This Story" on a big-story alert: later alerts about the same event stay quiet. */
+    static PendingIntent muteIntent(Context c, String title, int note) {
+        Intent i = new Intent(c, CyWidgetProvider.class);
+        i.setAction(ACT_MUTE);
+        i.putExtra("t", tok(c));
+        i.putExtra("title", title);
+        i.putExtra("note", note);
+        return PendingIntent.getBroadcast(c, note, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
     /** Stories saved from the widget that the app has not picked up yet (the app saves them the next time it opens). */

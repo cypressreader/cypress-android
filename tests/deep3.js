@@ -224,7 +224,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  await p.goto('http://localhost:8765/');await W(1200);/* x26: the offline helper answers the check, so it has to be running */await p.waitForFunction(()=>navigator.serviceWorker.controller,null,{timeout:10000}).catch(()=>{});ck('update','offline helper running',await p.evaluate(()=>!!navigator.serviceWorker.controller));
  ver='2026.10.01';await p.evaluate(()=>checkUpdate());await W(800);
  ck('update','new version banner',await p.evaluate(()=>!!$('#upd')));
- {let big=0;p.on('response',x=>{if(new URL(x.url()).pathname==='/'&&x.request().resourceType()!=='document')big++});await p.evaluate(()=>{$('#upd').remove()});ver='2026.10.01a';await p.evaluate(()=>checkUpdate());await W(800);ck('update','same version: no banner',await p.evaluate(()=>!$('#upd')));ck('update','the page itself never downloads the app',big===0,'page fetches '+big)}await p.screenshot({path:'/tmp/t/v3-upd.png',clip:{x:0,y:0,width:884,height:80}});
+ {let big=0;p.on('response',x=>{if(/^http:\/\/localhost:8765\/(\?|$)/.test(x.url())&&x.request().resourceType()!=='document')big++});await p.evaluate(()=>{$('#upd').remove()});ver='2026.10.01a';await p.evaluate(()=>checkUpdate());await W(800);ck('update','same version: no banner',await p.evaluate(()=>!$('#upd')));ck('update','the page itself never downloads the app',big===0,'page fetches '+big)}await p.screenshot({path:'/tmp/t/v3-upd.png',clip:{x:0,y:0,width:884,height:80}});
  srv.close();await ctx.close()}
 
 /* 48 narrow cover screen */

@@ -82,7 +82,7 @@ public class CyExtrasPlugin extends Plugin {
     @PluginMethod
     public void features(PluginCall call) {
         try {
-            call.resolve(CyExtras.obj("{\"features\":[\"share\",\"media\",\"alerts\",\"pack\",\"widget\",\"back\",\"tts\",\"ttsSleep\",\"dsave\",\"dataSaver\",\"haptic\"]}"));
+            call.resolve(CyExtras.obj("{\"features\":[\"share\",\"media\",\"alerts\",\"pack\",\"widget\",\"back\",\"tts\",\"ttsSleep\",\"dsave\",\"dataSaver\",\"haptic\",\"episodes\"]}"));
         } catch (Throwable t) {
             call.reject("features failed: " + msg(t));
         }
@@ -235,6 +235,7 @@ public class CyExtrasPlugin extends Plugin {
         try {
             Context c = getContext();
             CyExtras.schedule(c, new JSONObject());
+            CyEpisodes.dropAll(c);
             for (String n : new String[] { "cypress", "cy_ui", "cy_feedcache" }) c.getSharedPreferences(n, Context.MODE_PRIVATE).edit().clear().commit();
             CyExtras.prefs(c).edit().clear().commit();
             for (String n : new String[] { CyExtras.FILE_ITEMS, CyExtras.FILE_PACK, "bg_seen.json" }) new File(c.getFilesDir(), n).delete();
@@ -315,6 +316,27 @@ public class CyExtrasPlugin extends Plugin {
         } catch (Throwable t) {
             call.reject("packGet failed: " + msg(t));
         }
+    }
+
+    /** Podcast episodes kept on the phone (CyEpisodes): save one, remove one, and what is there. */
+    @PluginMethod
+    public void epSave(PluginCall call) {
+        String link = call.getString("link", ""), url = call.getString("url", "");
+        if (link.length() == 0 || !url.startsWith("http")) { call.reject("epSave: no address"); return; }
+        try { CyEpisodes.save(getContext(), link, url, Boolean.TRUE.equals(call.getBoolean("any", false))); call.resolve(); }
+        catch (Throwable t) { call.reject("epSave failed: " + msg(t)); }
+    }
+
+    @PluginMethod
+    public void epDrop(PluginCall call) {
+        try { CyEpisodes.drop(getContext(), call.getString("link", "")); call.resolve(); }
+        catch (Throwable t) { call.reject("epDrop failed: " + msg(t)); }
+    }
+
+    @PluginMethod
+    public void epList(PluginCall call) {
+        try { JSObject r = new JSObject(); r.put("list", CyEpisodes.list(getContext())); call.resolve(r); }
+        catch (Throwable t) { call.reject("epList failed: " + msg(t)); }
     }
 
     @PluginMethod

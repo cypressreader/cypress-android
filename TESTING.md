@@ -3495,3 +3495,12 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - Settings, The Daily: "Tell me when The Daily is ready" asks for Android's permission; the notice says "The Daily is ready" and opens The Daily at its cover; the weekly one opens This week. The headline on it is from this edition (or the story most of your sites are running), never yesterday's.
 - Search opens its own page; the Almanac (Stats, or the card in December) and its share picture.
 - A story saved hours ago shows "Updated since this was saved" when its page changed.
+- TalkBack: the first word on opening a story, how many stops a card makes, the "…" button under each card with a switch or voice control; messages stay up long enough; Undo.
+- Captions on videos follow the phone's caption setting; the dyslexia font works in airplane mode; 200% text (Daily, story, magazine last page); sideways screens; a half-open Fold.
+- Alerts: the picture, Save, Listen and Mute This Story buttons. Mute one big story, wait for the next hourly check: no more alerts about it for a week, other big stories still come. The quiet "more stories" notice makes no sound.
+- Quick settings tile (Play Daily) and the World Edition shortcut on a long press of the app icon.
+- Sharing: the same link shared twice, a page with no link in it.
+- Look up a word: the card shows a meaning, and closes without turning the page.
+- A live report (Guardian or BBC "live"): updates with their times, newest first, no "min left".
+- Near You: type a town, add a suggested local paper; its stories carry the paper's own name.
+- Podcast downloads: the arrow in the player on mobile data says it waits for Wi-Fi, a second tap downloads now, the percentage climbs with the app closed, airplane mode plays it, a jump forward works, it goes away once heard. Site settings, "Keep the newest episode ready": the next episode arrives on Wi-Fi by itself. Remove a download while it plays.

@@ -475,6 +475,7 @@ public final class CyExtras {
                 b.addAction(R.drawable.cy_ic_save, "Save for Later", CyWidgets.saveIntent(c, link, id, id));
                 b.addAction(R.drawable.cy_ic_play, "Listen", openIntent(c, LISTEN_MARK + link, id + 30000));
             }
+            if (CH_BIG.equals(channel)) b.addAction(R.drawable.cy_ic_stop, "Mute This Story", CyWidgets.muteIntent(c, title, id));
             NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null) return false;
             nm.notify(id, b.build());

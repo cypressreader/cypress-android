@@ -23,12 +23,13 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    if(bd)bd.click();await w(300);o.toast=(document.querySelector('.toast,#toast')||{}).textContent||'';o.opened=opened;window.openReader=oo;
    /* opening a long story and leaving at once is a bounce, not a read */
    items[f.id][3].html='<p>'+'Words for the story. '.repeat(2500)+'</p>';openReader(items[f.id][3]);await w(1800);closeRd();await w(400);o.bounce=!!S.read[links[3]];
+   const lk=links[0];o.say=/downloaded/.test(cardSay(findStory(lk),f));
    /* legend in the tips */
    openTips();await w(200);o.tips=document.querySelector('#tipslist').textContent;document.querySelector('#tips').close();
    return o});
   const t='['+W+'] ';
   ck(t+'the badge appears for a story saved for offline',r.badge,JSON.stringify(r));
-  ck(t+'it is named for what it is (offline), not "Ready" or "read"',/offline/i.test(r.label||'')&&/offline/i.test(r.title||'')&&!/\bread\b/i.test(r.label||''),JSON.stringify([r.label,r.title]));
+  ck(t+'it is named for what it is (offline), not "Ready" or "read"; screen readers hear "downloaded" in the story\u2019s own name',/offline/i.test(r.title||'')&&!r.label&&r.say,JSON.stringify([r.label,r.title,r.say]));
   ck(t+'it is not drawn as a tick',r.noTick);
   ck(t+'downloading a story does not mark it read',!r.readAfterDownload&&!r.readClass&&r.readAfterPreload===0,JSON.stringify([r.readAfterDownload,r.readClass,r.readAfterPreload]));
   ck(t+'tapping it explains it and does not open the story',/offline/i.test(r.toast)&&r.opened===false,JSON.stringify([r.toast,r.opened]));

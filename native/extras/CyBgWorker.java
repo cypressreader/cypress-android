@@ -252,6 +252,50 @@ public class CyBgWorker extends Worker {
         return t;
     }
 
+    private static final long MUTE_MS = 7L * 24 * 3600 * 1000;
+
+    /** Remembers the headline of a muted story for a week. */
+    static void mute(Context ctx, String title) {
+        if (title == null || title.length() == 0) return;
+        try {
+            long now = System.currentTimeMillis();
+            JSONArray old = new JSONArray(CyExtras.prefs(ctx).getString("big_mute", "[]")), keep = new JSONArray();
+            for (int i = Math.max(0, old.length() - 30); i < old.length(); i++) {
+                JSONObject o = old.optJSONObject(i);
+                if (o != null && now - o.optLong("t") < MUTE_MS) keep.put(o);
+            }
+            keep.put(new JSONObject().put("t", now).put("h", title));
+            CyExtras.prefs(ctx).edit().putString("big_mute", keep.toString()).apply();
+        } catch (Throwable t) {
+            Log.w(TAG, "mute failed: " + t);
+        }
+    }
+
+    /** The word sets of the stories muted in the last week. */
+    private static List<Set<String>> muted(Context ctx) {
+        List<Set<String>> out = new ArrayList<Set<String>>();
+        try {
+            JSONArray a = new JSONArray(CyExtras.prefs(ctx).getString("big_mute", "[]"));
+            for (int i = 0; i < a.length(); i++) {
+                JSONObject o = a.optJSONObject(i);
+                if (o != null && System.currentTimeMillis() - o.optLong("t") < MUTE_MS) out.add(bigWords(o.optString("h")));
+            }
+        } catch (Throwable t) { /* nothing muted */ }
+        return out;
+    }
+
+    /** The same event: three shared headline words and a third of all of them. Looser than one story's own copies, since the headline moves on with the news. */
+    private static boolean isMuted(List<Set<String>> muted, String title) {
+        if (muted.isEmpty()) return false;
+        Set<String> t = bigWords(title);
+        for (Set<String> m : muted) {
+            int inter = 0;
+            for (String w : t) if (m.contains(w)) inter++;
+            if (inter >= 3 && inter / (double) (t.size() + m.size() - inter) >= .3) return true;
+        }
+        return false;
+    }
+
     /**
      * A big story: three or more of the reader's sites run the same story within two hours (or two, when one
      * calls it breaking). "The same story" is the app's own rule (group() in index.html): 3+ shared headline
@@ -294,11 +338,12 @@ public class CyBgWorker extends Worker {
             }
         }
         List<Item> pick = null;
+        List<Set<String>> mut = muted(ctx);
         for (List<Item> g : groups) {
             boolean brk = false, old = false;
             for (Item it : g) {
                 if (BIG_BRK.matcher(it.title).find()) brk = true;
-                if (told.contains(it.link)) old = true;
+                if (told.contains(it.link) || isMuted(mut, it.title)) old = true;
             }
             if (old || g.size() < (brk ? 2 : 3)) continue;
             if (pick == null || g.size() > pick.size()) pick = g;
@@ -351,8 +396,9 @@ public class CyBgWorker extends Worker {
 
         long now = System.currentTimeMillis();
         List<Item> hits = new ArrayList<Item>();
+        List<Set<String>> mut = muted(ctx);
         for (Item it : fresh) {
-            if (it.link.length() == 0 || seen.contains(it.link)) continue;
+            if (it.link.length() == 0 || seen.contains(it.link) || isMuted(mut, it.title)) continue;
             if (it.date <= 0 || now - it.date > (quietOn ? QUIET_RECENT_MS : RECENT_MS)) continue;
             // An alert when the story is from a site picked for alerts, or when a keyword matches. Neither set: no alerts.
             boolean hit = scope != null && scope.contains(it.feedId);

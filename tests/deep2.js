@@ -152,7 +152,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  await W(2500);
  // brief
  await E(()=>{S.read={};S.brief=null;S.sel='brief';render()});await W(200);
- const bl=await E(()=>S.brief.links.length);ck(vp,'brief has up to 10 from mixed sources',bl===10&&await E(()=>new Set(S.brief.links.map(l=>findStory(l).feedId)).size>=4),'n '+bl);
+ const bl=await E(()=>S.brief.links.length);ck(vp,'the brief is about ten minutes, two stories from a site at most',await E(()=>{const L=S.brief.links.map(findStory),c={};let m=0;L.forEach(a=>{c[a.feedId]=(c[a.feedId]||0)+1;m+=readMin(a)||3});return L.length>=2&&L.length<=8&&m<=13&&Math.max(...Object.values(c))<=2}),'n '+bl);
  await p.screenshot({path:`/tmp/t/n-${vp}-brief.png`});
  await p.tap('[data-bstart]');await W(1500);
  ck(vp,'brief opens first story',await E(()=>R.inBrief&&curA.link===S.brief.links[0]));
@@ -196,7 +196,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  ck('sync','B gets A feeds and keeps its own',bs.feeds.length===3,JSON.stringify(bs));
  ck('sync','B gets saved + highlights',bs.saved===1&&bs.hl===1,JSON.stringify(bs));
  ck('sync','B gets newer settings',bs.theme==='rosewood');
- ck('sync','B loads new feeds',await B.E(()=>S.feeds.every(f=>state[f.id]==='ok')));
+ await B.waitForFunction(()=>S.feeds.every(f=>state[f.id]==='ok'),null,{timeout:10000}).catch(()=>{});ck('sync','B loads new feeds',await B.E(()=>S.feeds.every(f=>state[f.id]==='ok')));
  // B deletes a feed and unsaves; A adds a feed
  await B.E(()=>{S.feeds=S.feeds.filter(f=>!f.url.includes('beta'));S.saved=[];save()});
  await B.E(()=>syncNow(true));await W(2500);
