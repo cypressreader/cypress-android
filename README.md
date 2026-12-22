@@ -2,25 +2,29 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**The week so far:** 7 nights checked, 408 screens photographed. **0 broken, 7 that look wrong, 67 small details**. Looking at the photographs has cost about $1.63 this week.
+**The week so far:** 7 nights checked, 408 screens photographed. **0 broken, 6 that look wrong, 70 small details**. Looking at the photographs has cost about $1.64 this week.
 
 ## Tuesday, December 22 - app 1.504
 
-- **Looks wrong** - A comic strip opened (one picture and a caption; there is no article). The comic page uses a grayish-beige background that doesn't match the warm pink-cream of the other Sepia Rosewood screens, so it looks like it belongs to a different theme.  
-  Seen on a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-22/01-comic.jpg)
-- **Small detail** - A story, first page. In the open story, the large drop-cap 'O' is followed by a gap and the first lines sit tight beside it, so 'Officials' reads as 'O fficials'. The drop cap looks detached from the rest of the word.  
+- **Small detail** - The Daily, a screen or two down. The headline at the top of the list is cut off by the tab bar, so the first line of 'Council approves' is sliced in half. It looks like it is running under the header, but this is a scrolling list so it is only a minor detail.  
+  Seen on a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-22/01-daily-lower.jpg)
+- **Small detail** - A story in Arabic, which reads from right to left. In the byline the English word 'By' is drawn in small caps beside the Arabic author name, and it sits on the left of the name instead of the right as the right-to-left reading order requires. The byline order looks wrong for an Arabic page.  
+  Seen on a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-22/01-arabic.jpg)
+- **Small detail** - The Daily, a screen or two down. The scrolled list text slides under the header and tab strip, and the faded summary text has weak contrast against the beige background.  
+  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-22/02-daily-lower.jpg)
+- **Small detail** - A story, first page. In the open story, the first paragraph starts with a large drop cap 'O' that leaves a visible gap after it, and the line below it begins at the left edge, so the paragraph looks misaligned. The picture and the text also run closer to the right edge than the left.  
   Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-22/02-story.jpg)
-- **Small detail** - The Daily, at the top. The red 'TUESDAY MORNING' line on the cover is low in contrast against the grey picture behind it, and the 'DECEMBER 22' line under it is also faint, so both are harder to read than the rest of the cover.  
+- **Small detail** - The Daily, at the top. The red 'TUESDAY EVENING' line over the grey cover picture is fairly low in contrast and looks a little muddy, though it can still be read.  
   Seen on a phone, text at 130%, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-22/03-daily.jpg)
-- **Small detail** - The Daily, a screen or two down. The first card at the top of the list is cut off by the header, so its headline 'a night of debate' is clipped along the top edge and half the line shows.  
+- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic page has a large empty area below the one-line caption. It is probably just because the strip is short, so only a minor point.  
+  Seen on a phone, text at 130%, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-22/03-comic.jpg)
+- **Small detail** - The Daily, a screen or two down. The summary text in the story cards is light grey on a near-white background. It is faint for a High Contrast theme that promises nothing faded.  
   Seen on the unfolded Fold, normal text, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-22/05-daily-lower.jpg)
-- **Small detail** - Settings. In the Look preview, the tiny text on the cover thumbnail (the 'Thursday morning edition' line and the two story lines at the bottom) is too small to read.  
+- **Small detail** - Settings. The selected Black & White theme tile is outlined in gold, which is a different color from the otherwise pure black-and-white High Contrast look.  
   Seen on the unfolded Fold, normal text, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-22/05-settings.jpg)
-- **Small detail** - All Stories. The offline state is not shown on the All Stories screen, unlike the Search and Saved screens. This is a minor inconsistency.  
-  Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-22/06-all.jpg)
-- **Small detail** - A story opened with no connection. The story page has a teal bar across the top and a teal dot beside the site name, which look like they belong to a different color theme than the rosewood and sepia used elsewhere.  
+- **Small detail** - A story opened with no connection. The story page is drawn with a teal accent: the thin bar at the very top and the dot beside "Harbor" are teal. The rest of the app in this Sepia Rosewood theme uses rosewood and gold accents.  
   Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-22/06-story.jpg)
-- **Small detail** - A story, first page. The first line of the story text starts with a big gold drop-cap 'O' that spans two lines, but it sits slightly low and crowds the text next to it, so the 'O' and 'fficials' read as two separate pieces.  
+- **Small detail** - A story, first page. The gold drop-cap "O" at the start of the article is not lined up with the text beside it. It spans two lines, but the second line starts right against the letter and the first line is shifted up, so the opening word looks ragged.  
   Seen on a small phone, text at 130%, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-22/07-story.jpg)
 
 ## Monday, December 21 - app 1.503
