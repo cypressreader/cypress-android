@@ -3505,7 +3505,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - Near You: type a town, add a suggested local paper; its stories carry the paper's own name.
 - Podcast downloads: the arrow in the player on mobile data says it waits for Wi-Fi, a second tap downloads now, the percentage climbs with the app closed, airplane mode plays it, a jump forward works, it goes away once heard. Site settings, "Keep the newest episode ready": the next episode arrives on Wi-Fi by itself. Remove a download while it plays.
 
-## Next build after 1.504 (22 Dec 2026)
+## 1.505 (22 Dec 2026)
 - Fold, end of a story with the next story's cover on the right page: swipe left on the cover opens that story; a tap shows no blue flash.
 - World Edition: Menu (top right) opens the side bar on any page; Back closes it; picking a site leaves the magazine.
 - 5-minute version: Back gesture returns to the Daily, not out of the app.
