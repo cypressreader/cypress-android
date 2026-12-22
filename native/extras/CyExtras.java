@@ -53,6 +53,7 @@ public final class CyExtras {
     static final String EXTRA_OPEN_URL = "cy_open_url";
     static final String PACK_URL = "cypress:pack";
     static final String DIGEST_URL = "cypress:digest";
+    static final String WEEK_URL = "cypress:view:week";
     static final String WORK_NAME = "cy_bg_sync";
     static final String WORK_NOW = "cy_bg_sync_now";
     static final String FILE_ITEMS = "bg_items.json";
@@ -278,7 +279,7 @@ public final class CyExtras {
 
     /** Launcher shortcut markers (native/extras/res/xml/cy_shortcuts.xml); the web app routes them in handleOpen. */
     static final java.util.Set<String> SHORTCUT_URLS = new java.util.HashSet<>(java.util.Arrays.asList(
-        "cypress:view:listen", "cypress:view:saved", "cypress:view:search", "cypress:view:next", "cypress:view:today"));
+        "cypress:view:listen", "cypress:view:saved", "cypress:view:search", "cypress:view:next", "cypress:view:today", "cypress:view:week"));
 
     /** The Top Story widget's Listen button: "cypress:listen:<story address>" opens the story and reads it aloud. */
     static final String LISTEN_MARK = "cypress:listen:";

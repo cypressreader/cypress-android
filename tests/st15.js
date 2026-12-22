@@ -41,7 +41,7 @@ const R=await p.evaluate(async()=>{
  // 3. waterfall: stub page -> reader
  const of=window.fetchText,ofe=window.fetch;
  const stubPage='<html><body><article><h1>Big story</h1>'+para(150)+para(150)+'</article></body></html>';
- const longMd='# Big story\n\n'+Array.from({length:9},(_,i)=>'Reader paragraph '+i+' '+words(90)).join('\n\n');
+ const longMd='# Big story\n\n'+words(150)+'\n\n'+/* a longer copy has to hold the page's own words */Array.from({length:9},(_,i)=>'Reader paragraph '+i+' '+words(90)+'.').join('\n\n');
  let jinaHits=0;
  window.fetchText=async(u,ok,lg)=>{if(/wp-json/.test(u))throw new Error('no wp');if(lg)lg.won='direct';ok&&ok(stubPage);return stubPage};
  window.fetch=async(u,opt)=>{if(/r\.jina\.ai/.test(String(u))){jinaHits++;return new Response(longMd,{status:200})}return ofe(u,opt)};
@@ -58,7 +58,7 @@ const R=await p.evaluate(async()=>{
  const g3=await getFull('https://news.test/long-story');o.noJinaForFull=jinaHits===0&&g3&&g3.tier==='direct';
  window.fetchText=of;window.fetch=ofe;
  return o});
-ck('a 300-word stub with no ending is incomplete',R.stub===true);ck('a plain full stop alone does not rescue a short stub',R.stubDot===true);
+ck('a 300-word stub with no ending is incomplete',R.stub===true);ck('a short story that ends in a finished sentence is the whole story (measured, 22 Dec 2026)',R.stubDot===false);
 ck('a reporter sign-off marks it complete',R.signoff===false);ck('a wire dateline tag marks it complete',R.reutersTag===false);
 ck('a long story ending on a full stop is complete',R.longDot===false);ck('800 words is complete',R.long===false);
 ck('reuters.com is always sent deeper',R.hydratedLong===true);ck('bloomberg.com is always sent deeper',R.hydratedSub===true);

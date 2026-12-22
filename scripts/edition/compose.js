@@ -272,13 +272,27 @@ const tidyHead=(t,outlet)=>{let x=String(t||'').replace(/\s+/g,' ').trim();
    article itself capitalizes in the middle of a sentence (a name: Italian Space Agency, Cisco Secure Email Gateway),
    anything with a second capital or a digit (NASA, iPhone, F-35), the first word, and the word after a colon. With
    no article text nothing is changed: a name lowered by guesswork is worse than a capital too many. */
+const SMALL=/^(a|an|the|to|of|in|on|for|and|or|but|nor|at|by|as|is|are|be|with|from|into|its|it|so|if|than|that|vs)$/i;
 const sentenceCase=(t,text)=>{const w=String(t||'').split(' '),body=String(text||'').split(t).join(' ');
  const long=w.slice(1).filter(x=>/^[A-Za-zÀ-ɏ]{4,}/.test(x));
  if(body.length<200||long.length<3||long.filter(x=>/^[A-Z]/.test(x)).length/long.length<.8)return t;
- const keep=x=>{const c=x.replace(/^[^A-Za-zÀ-ɏ]+|[^A-Za-zÀ-ɏ]+$/g,'').replace(/['’]s$/,'');
-  if(!c||c.length<2||/[A-Z].*[A-Z]|\d/.test(x))return true;
-  const e=c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('[a-z\\u00e0-\\u024f,;]\\s+'+e+'(?![\\w\\u00c0-\\u024f])').test(body)};
- return w.map((x,i)=>i===0||/[:?!]$/.test(w[i-1])||!/^[A-Z]/.test(x)||keep(x)?x:x[0].toLowerCase()+x.slice(1)).join(' ')};
+ const bare=x=>x.replace(/^[^A-Za-zÀ-ɏ]+|[^A-Za-zÀ-ɏ]+$/g,'').replace(/['’]s$/,''),rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ /* capitalized by the article itself in the middle of a sentence: a name */
+ const named=s=>new RegExp('[a-z\\u00e0-\\u024f,;]\\s+'+rx(s)+'(?![\\w\\u00c0-\\u024f])').test(body);
+ const low=x=>x[0].toLowerCase()+x.slice(1);
+ /* inside quotation marks the words are a title or somebody's own: left as they are */
+ const q=[];{let close='';w.forEach((x,i)=>{const o=/^[("“‘']*?(["“‘'])(?=[A-Za-z0-9])/.exec(x);if(!close&&o){const c={'“':'”','‘':'’','"':'"',"'":"'"}[o[1]];if(w.slice(i).some(y=>y.replace(/[.,;:!?)]+$/,'').endsWith(c)&&(y!==x||y.length>2)))close=c}q[i]=!!close;if(close&&x.replace(/[.,;:!?)]+$/,'').endsWith(close))close=''})}
+ /* the word before ends a sentence, or is an initial or a title (Michael B. Jordan, Dr. King). U.S. and D.C. end nothing. */
+ const after=p=>/[:?!…]["”’)]?$/.test(p)||(/\.["”’)]?$/.test(p)&&!/^\W*([A-Za-z]\.){2,}\W*$/.test(p)&&!/^(vs|no|v)\.$/i.test(p));
+ return w.map((x,i)=>{
+  if(i===0||q[i]||after(w[i-1])||!/^([A-Z]|\d+-[A-Z])/.test(x)||/^(Mrs?|Ms|Mx|Dr|St|Sen|Gov|Rep|Prof|Gen|Sgt|Lt|Capt|Rev|Jr|Sr)\./.test(x))return x;
+  const c=bare(x);
+  if(SMALL.test(c)&&!/^(vitamin|plan|serie|grade|hepatitis|class|section|group|type|title)$/i.test(w[i-1])&&w[i+1])return named(x+' '+bare(w[i+1]))?x:low(x);
+  if(!c||c.length<2)return x;
+  if(/^[A-Z0-9][a-z0-9]*(-[A-Za-z0-9][a-z0-9]*)+$/.test(c)&&!named(c))/* Drought-Prone, 35-Year-Old; Merriam-Webster and the Belgium of Belgium-Sized are names */
+   return x.split('-').map(p=>/^[A-Z][a-z]/.test(p)&&!named(bare(p))?low(p):p).join('-');
+  if(/[A-Z].*[A-Z]|\d/.test(x)||named(c))return x;
+  return low(x)}).join(' ')};
 
 const srcEds=(cand.editions&&cand.editions.length)?cand.editions
  :[{id:'us',name:'US Edition',regions:['US'],fallback:true,sections:cand.sections||[]}];

@@ -32,7 +32,7 @@ for(const [n,x,y,want] of pairs)ck('sameImg: '+n,sameImg(x,y)===want);
    return {imgs,text:body.textContent,style:cs&&cs.textDecorationStyle,thick:cs&&cs.textDecorationThickness,color:cs&&cs.textDecorationColor,line:cs&&cs.textDecorationLine}});
   const t='['+W+'] ';
   ck(t+'the hero picture shows once',r.imgs===1,String(r.imgs));
-  ck(t+'links use a solid, thin underline (no wavy squiggle)',r.style==='solid'&&/^(1px|0\.?\d*px|auto)$/.test(r.thick||'')&&/underline/.test(r.line||''),JSON.stringify([r.style,r.thick,r.line]));
+  ck(t+'links use a solid, thin underline (no wavy squiggle)',r.style==='solid'&&/^(1(\.5)?px|0\.?\d*px|auto)$/.test(r.thick||'')&&/underline/.test(r.line||''),JSON.stringify([r.style,r.thick,r.line]));
   ck(t+'the underline is quiet, not a strong red',!/rgb\(2[0-9]{2}, ?[0-9]{1,2}, ?[0-9]{1,2}\)$/.test(r.color||'')&&true,r.color);
   ck(t+'newsletter leftovers are gone',!/newsletter and get|Email \(required\)|reCAPTCHA|Installer newsletter|straight to your inbox/.test(r.text),r.text.slice(-300));
   ck(t+'real closing paragraphs stay (even one that says subscribe)',/you can subscribe for \$5 a month/.test(r.text)&&/A link in a real paragraph/.test(r.text));

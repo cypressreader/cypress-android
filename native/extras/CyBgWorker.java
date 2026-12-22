@@ -437,6 +437,35 @@ public class CyBgWorker extends Worker {
      * Tells you when a digest is ready. The digest itself is put together in the app, from what is already stored,
      * so this only posts a short notice once per slot and day.
      */
+    /** The story from the last 14 hours that most of the reader's sites are running (at least two), or null. Same matching as doBig. */
+    private static Item topStory(List<Item> all) {
+        long since = System.currentTimeMillis() - 14L * 3600000L;
+        List<Item> l = new ArrayList<Item>();
+        List<Set<String>> w = new ArrayList<Set<String>>();
+        for (Item it : all) {
+            if (it.date < since || it.link.length() == 0) continue;
+            Set<String> t = bigWords(it.title);
+            if (t.size() < 3) continue;
+            l.add(it);
+            w.add(t);
+            if (l.size() >= 400) break;
+        }
+        Item best = null;
+        int bn = 1;
+        for (int i = 0; i < l.size(); i++) {
+            Set<String> sites = new HashSet<String>();
+            sites.add(l.get(i).feedId);
+            for (int j = 0; j < l.size(); j++) {
+                if (sites.contains(l.get(j).feedId)) continue;
+                int inter = 0;
+                for (String x : w.get(i)) if (w.get(j).contains(x)) inter++;
+                if (inter >= 3 && inter / (double) (w.get(i).size() + w.get(j).size() - inter) >= .45) sites.add(l.get(j).feedId);
+            }
+            if (sites.size() > bn) { bn = sites.size(); best = l.get(i); }
+        }
+        return best;
+    }
+
     private static void doDigest(Context ctx, JSONObject dg, List<Item> all, boolean packReady) {
         Calendar cal = Calendar.getInstance();
         int hour = cal.get(Calendar.HOUR_OF_DAY);
@@ -455,12 +484,12 @@ public class CyBgWorker extends Worker {
         } else if (("morning".equals(when) || "both".equals(when)) && hour >= mh && hour < mh + 5
             && !today.equals(CyExtras.prefs(ctx).getString("dg_m", ""))) {
             slot = "dg_m";
-            title = "Your morning digest is ready";
+            title = "The Daily is ready";
         } else if (("evening".equals(when) || "both".equals(when)) && hour >= eh && hour < eh + 5
             && !today.equals(CyExtras.prefs(ctx).getString("dg_e", ""))) {
             slot = "dg_e";
             nid = 7306;
-            title = "Your evening digest is ready";
+            title = "The Daily is ready";
         }
         if (slot == null) return;
         if ("dg_m".equals(slot) && !packReady) return; // wait until the overnight pack is built
@@ -472,20 +501,23 @@ public class CyBgWorker extends Worker {
         // The app records the day's cover headline in the digest settings; if it is fresh, the notice carries it.
         JSONObject cv = dg.optJSONObject("cover");
         String head = cv == null ? "" : cv.optString("t", "").trim();
-        boolean fresh = head.length() > 0 && System.currentTimeMillis() - cv.optLong("at", 0) < 36L * 3600000L;
-        if (fresh && !"dg_w".equals(slot)) {
-            int ec = cv.optInt("n", 0);
-            String edName = "dg_e".equals(slot) ? "The Evening Edition" : "The Morning Edition";
-            String src = cv.optString("f", "").trim();
+        // That cover counts only when it belongs to the edition being announced. Otherwise the notice carries the
+        // story most of the reader's sites are reporting now, and with no such story it is a plain notice.
+        boolean fresh = head.length() > 0 && (today + ("dg_e".equals(slot) ? "e" : "m")).equals(cv.optString("d", ""));
+        Item top = fresh || "dg_w".equals(slot) ? null : topStory(all);
+        if (fresh || top != null) {
+            if (top != null) head = top.title.trim();
+            int ec = top == null ? cv.optInt("n", 0) : 0;
+            String src = top == null ? cv.optString("f", "").trim() : top.feedTitle.trim();
             String big = head + (src.length() > 0 ? "\n" + src : "")
-                + "\n" + (ec > 0 ? ec + (ec == 1 ? " story" : " stories") + " in your edition." : n + " new " + (n == 1 ? "story" : "stories") + " to catch up on.");
+                + "\n" + (ec > 0 ? ec + (ec == 1 ? " story" : " stories") + " in your edition." : n + " new " + (n == 1 ? "story" : "stories") + ".");
             // The cover photograph, when the app recorded one (it leaves it out in data saver). A picture that cannot be fetched just means the text notice.
-            String img = cv.optString("i", "").trim();
+            String img = top == null ? cv.optString("i", "").trim() : dg.optBoolean("pics", true) ? top.img : "";
             android.graphics.Bitmap pic = img.startsWith("https://") ? CyWidgetProvider.picture(img) : null;
-            ok = CyExtras.postEdition(ctx, CyExtras.CH_DIGEST, nid, edName + " is ready", head, big, CyExtras.DIGEST_URL, dg.optBoolean("lock", true), pic);
+            ok = CyExtras.postEdition(ctx, CyExtras.CH_DIGEST, nid, title, head, big, CyExtras.DIGEST_URL, dg.optBoolean("lock", true), pic);
         } else {
             ok = CyExtras.post(ctx, CyExtras.CH_DIGEST, nid, title,
-                n + " new " + (n == 1 ? "story" : "stories") + " to catch up on", CyExtras.DIGEST_URL, null, false);
+                n + " new " + (n == 1 ? "story" : "stories"), "dg_w".equals(slot) ? CyExtras.WEEK_URL : CyExtras.DIGEST_URL, null, false);
         }
         if (ok) {
             android.content.SharedPreferences.Editor ed = CyExtras.prefs(ctx).edit().putString(slot, today);
