@@ -2,28 +2,26 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**The week so far:** 7 nights checked, 408 screens photographed. **0 broken, 6 that look wrong, 69 small details**. Looking at the photographs has cost about $1.63 this week.
+**The week so far:** 7 nights checked, 408 screens photographed. **0 broken, 7 that look wrong, 67 small details**. Looking at the photographs has cost about $1.63 this week.
 
-## Tuesday, December 22 - app 1.503
+## Tuesday, December 22 - app 1.504
 
-- **Small detail** - The Daily, a screen or two down. The large headline at the top is cut through by the tab bar while scrolling, so the first line 'Council approves' is half hidden and the gold tab underline runs into it. This is mostly an effect of scrolling under a header.  
-  Seen on a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-22/01-daily-lower.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic page background is a cooler grey-beige than the warm pink-cream of the other story pages, so it looks slightly off-theme.  
+- **Looks wrong** - A comic strip opened (one picture and a caption; there is no article). The comic page uses a grayish-beige background that doesn't match the warm pink-cream of the other Sepia Rosewood screens, so it looks like it belongs to a different theme.  
   Seen on a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-22/01-comic.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top of the left column, the faint text of the story scrolling under the header ("plan after a night of debate") shows through the header and the Today/This week tabs, so it looks like stray text sitting behind them.  
-  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-22/02-daily-lower.jpg)
-- **Small detail** - The Daily, at the top. The small gray 'DECEMBER 22' line sits on a busy, mid-tone photo and is somewhat low in contrast, though it is still readable.  
+- **Small detail** - A story, first page. In the open story, the large drop-cap 'O' is followed by a gap and the first lines sit tight beside it, so 'Officials' reads as 'O fficials'. The drop cap looks detached from the rest of the word.  
+  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-22/02-story.jpg)
+- **Small detail** - The Daily, at the top. The red 'TUESDAY MORNING' line on the cover is low in contrast against the grey picture behind it, and the 'DECEMBER 22' line under it is also faint, so both are harder to read than the rest of the cover.  
   Seen on a phone, text at 130%, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-22/03-daily.jpg)
-- **Small detail** - A story, first page. The large drop-cap 'O' at the start of the article sits apart from the rest of the word, so the text reads 'fficials' and the first line looks misaligned with the cap.  
-  Seen on a small phone, text at 115%, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-22/04-story.jpg)
-- **Small detail** - The Daily, a screen or two down. The first card at the top of the left list is clipped by the header, so its headline is cut off at the top. It also has a different look from the cards below, with no site label.  
+- **Small detail** - The Daily, a screen or two down. The first card at the top of the list is cut off by the header, so its headline 'a night of debate' is clipped along the top edge and half the line shows.  
   Seen on the unfolded Fold, normal text, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-22/05-daily-lower.jpg)
-- **Small detail** - Settings. The selected Black & White theme tile has a gold outline. Everything else is black and white in this high-contrast look, so the gold looks like it belongs to a different theme.  
+- **Small detail** - Settings. In the Look preview, the tiny text on the cover thumbnail (the 'Thursday morning edition' line and the two story lines at the bottom) is too small to read.  
   Seen on the unfolded Fold, normal text, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-22/05-settings.jpg)
-- **Small detail** - A story opened with no connection. The top bar and the thin line above it are teal/green, which belongs to a different color scheme than the rosewood and sepia theme used everywhere else.  
+- **Small detail** - All Stories. The offline state is not shown on the All Stories screen, unlike the Search and Saved screens. This is a minor inconsistency.  
+  Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-22/06-all.jpg)
+- **Small detail** - A story opened with no connection. The story page has a teal bar across the top and a teal dot beside the site name, which look like they belong to a different color theme than the rosewood and sepia used elsewhere.  
   Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-22/06-story.jpg)
-- **Small detail** - The Daily, a screen or two down. The summary under the 'Rain' headline ends in an ellipsis and the check mark at the right sits lower than the '47 min ago · 2-min read' line, so the two are not lined up.  
-  Seen on a small phone, text at 130%, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-22/07-daily-lower.jpg)
+- **Small detail** - A story, first page. The first line of the story text starts with a big gold drop-cap 'O' that spans two lines, but it sits slightly low and crowds the text next to it, so the 'O' and 'fficials' read as two separate pieces.  
+  Seen on a small phone, text at 130%, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-22/07-story.jpg)
 
 ## Monday, December 21 - app 1.503
 

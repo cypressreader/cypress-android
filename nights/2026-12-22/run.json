@@ -1,7 +1,7 @@
 {
- "at": "2026-12-22T09:56:12.916Z",
- "app": "1.503",
- "web": "2026.12.20b",
+ "at": "2026-12-22T16:56:50.791Z",
+ "app": "1.504",
+ "web": "2026.12.22a",
  "day": 20809,
  "situations": [
   {
@@ -58,12 +58,7 @@
    "situation": 1,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The large headline at the top is cut through by the tab bar while scrolling, so the first line 'Council approves' is half hidden and the gold tab underline runs into it. This is mostly an effect of scrolling under a header."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-all.jpg",
@@ -93,8 +88,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "The comic page background is a cooler grey-beige than the warm pink-cream of the other story pages, so it looks slightly off-theme."
+     "how_bad": "ugly",
+     "what": "The comic page uses a grayish-beige background that doesn't match the warm pink-cream of the other Sepia Rosewood screens, so it looks like it belongs to a different theme."
     }
    ]
   },
@@ -131,12 +126,7 @@
    "situation": 2,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "At the top of the left column, the faint text of the story scrolling under the header (\"plan after a night of debate\") shows through the header and the Today/This week tabs, so it looks like stray text sitting behind them."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "02-all.jpg",
@@ -150,7 +140,12 @@
    "situation": 2,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "In the open story, the large drop-cap 'O' is followed by a gap and the first lines sit tight beside it, so 'Officials' reads as 'O fficials'. The drop cap looks detached from the rest of the word."
+    }
+   ]
   },
   {
    "file": "02-search.jpg",
@@ -188,7 +183,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The small gray 'DECEMBER 22' line sits on a busy, mid-tone photo and is somewhat low in contrast, though it is still readable."
+     "what": "The red 'TUESDAY MORNING' line on the cover is low in contrast against the grey picture behind it, and the 'DECEMBER 22' line under it is also faint, so both are harder to read than the rest of the cover."
     }
    ]
   },
@@ -267,12 +262,7 @@
    "situation": 4,
    "screen": "A story, first page",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The large drop-cap 'O' at the start of the article sits apart from the rest of the word, so the text reads 'fficials' and the first line looks misaligned with the cap."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "04-search.jpg",
@@ -317,7 +307,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The first card at the top of the left list is clipped by the header, so its headline is cut off at the top. It also has a different look from the cards below, with no site label."
+     "what": "The first card at the top of the list is cut off by the header, so its headline 'a night of debate' is clipped along the top edge and half the line shows."
     }
    ]
   },
@@ -371,7 +361,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The selected Black & White theme tile has a gold outline. Everything else is black and white in this high-contrast look, so the gold looks like it belongs to a different theme."
+     "what": "In the Look preview, the tiny text on the cover thumbnail (the 'Thursday morning edition' line and the two story lines at the bottom) is too small to read."
     }
    ]
   },
@@ -394,7 +384,12 @@
    "situation": 6,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The offline state is not shown on the All Stories screen, unlike the Search and Saved screens. This is a minor inconsistency."
+    }
+   ]
   },
   {
    "file": "06-story.jpg",
@@ -404,7 +399,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The top bar and the thin line above it are teal/green, which belongs to a different color scheme than the rosewood and sepia theme used everywhere else."
+     "what": "The story page has a teal bar across the top and a teal dot beside the site name, which look like they belong to a different color theme than the rosewood and sepia used elsewhere."
     }
    ]
   },
@@ -441,12 +436,7 @@
    "situation": 7,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The summary under the 'Rain' headline ends in an ellipsis and the check mark at the right sits lower than the '47 min ago · 2-min read' line, so the two are not lined up."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "07-all.jpg",
@@ -460,7 +450,12 @@
    "situation": 7,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The first line of the story text starts with a big gold drop-cap 'O' that spans two lines, but it sits slightly low and crowds the text next to it, so the 'O' and 'fficials' read as two separate pieces."
+    }
+   ]
   },
   {
    "file": "07-search.jpg",
@@ -516,7 +511,7 @@
   "model": "claude-sonnet-5-5",
   "screens": 60,
   "read": 113261,
-  "wrote": 812,
+  "wrote": 753,
   "cost": 0.23
  }
 }
