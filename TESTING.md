@@ -3516,7 +3516,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] The jump-back and jump-forward numbers sit inside their rings, in the bar and in the big player.
 - [ ] A story with a photo: the blurred photo behind the controls looks as before.
 
-## After 1.506 (22 Dec 2026, not built yet): the open reports and the 14 errors
+## 1.507 (22 Dec 2026): the open reports and the page-turn errors
 - [ ] Fold, a story whose last spread has an empty left half: the page turns with the paper curl, not a jump.
 - [ ] An Android Authority story starts with the story, no "Get more Android Authority in Google / Add to favorites".
 - [ ] Open Culture and The Atlantic (when read through Google News): no entry that never loads because it is a sign-in page or a plug-in folder.
