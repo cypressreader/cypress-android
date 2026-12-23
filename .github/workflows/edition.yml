@@ -273,6 +273,8 @@ jobs:
           echo "::error title=Not published::main kept moving under the edition; nothing was published."
           exit 1
 
+      # NEVER add got.json here (David, 22 Dec 2026): it is the full text of about 80 publishers' stories, and this project is public,
+      # so anyone can download what a run saves. The page pictures are safe: the check fills them with stand-in text.
       - name: Keep the evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -284,7 +286,6 @@ jobs:
             ${{ runner.temp }}/cand.json
             ${{ runner.temp }}/desk.json
             ${{ runner.temp }}/desk.txt
-            ${{ runner.temp }}/got.json
           retention-days: 14
 
       - name: Say what went wrong
