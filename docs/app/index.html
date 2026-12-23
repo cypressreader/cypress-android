@@ -7318,6 +7318,7 @@ function extract0(html,base,MT){
  /* small blocks of related stories, promos and ad slots inside the article: their thumbnails are not the story's pictures (a block holding a real paragraph is never removed) */
  d.querySelectorAll('[class*="related" i],[class*="recommend" i],[class*="promo" i],[class*="trending" i],[class*="ad-slot" i],[class*="adslot" i],[class*="ad-container" i],[class*="ad-wrapper" i],[class*="most-popular" i],[class*="more-stories" i]').forEach(e=>{if(!e.isConnected||e.matches('html,body,article,main')||e.querySelector('article,main,h1'))return;if(e.textContent.length>700)return;if([...e.querySelectorAll('p')].some(p=>p.textContent.trim().length>=150))return;e.remove()});
  d.querySelectorAll('img').forEach(im=>{const u=(im.getAttribute('src')||'')+' '+(im.getAttribute('data-src')||'')+' '+(im.getAttribute('srcset')||''),al=im.getAttribute('alt')||'';if(GPROMO.test(u)||GALT.test(al)){const f=im.closest('figure,a,picture');(f&&f.textContent.trim().length<160?f:im).remove()}});
+ d.querySelectorAll('a[href*="preferredsource" i],a[aria-label$=" on google" i]').forEach(e=>{if(e.textContent.trim().length<60)e.remove()});/* the button under 'Get more Android Authority in Google' (reader report, 21 Dec) */
  d.querySelectorAll('p,figcaption,h2,h3,h4,div').forEach(e=>{if(!e.isConnected||e.children.length>6)return;const t=e.textContent.replace(/\s+/g,' ').trim();if(t.length&&t.length<140&&GTXT.test(t))e.remove()});
  d.querySelectorAll('[class*="author" i],[class*="byline" i],[class*="contributor" i],[class*="bio" i],[class*="popup" i],[class*="modal" i],[class*="tooltip" i],[class*="overlay" i],[role="dialog"],dialog').forEach(e=>{if(!e.isConnected||e.matches('html,body,article,main')||e.querySelector('article,main'))return;const t=e.textContent.replace(/\s+/g,' ').trim();if(t.length<900&&(AUTHJ.test(t)||t.length<240))e.remove()});
  d.querySelectorAll('button,a,span,p,li,h2,h3,h4,div').forEach(e=>{if(!e.isConnected||e.children.length>6)return;const t=e.textContent.replace(/\s+/g,' ').trim();if(t.length&&t.length<60&&JUNKT.test(t)){rmGap(e);e.remove()}});
@@ -7385,7 +7386,7 @@ function inline(t,base){
  }
  f.append(t.slice(i));return f;
 }
-const GPROMO=/(google[-_ ]?(g|logo|news|discover|preferred|source|icon)\b|preferred[-_ ]?source|add[-_ ]?us[-_ ]?on[-_ ]?google|google-news|googlediscover|gstatic\.com\/images\/branding|\/branding\/googlelogo)/i,GALT=/preferred source|add .{1,50} on google|google (news|discover) (logo|icon|badge)|follow us on google|google logo|google g\b/i,GTXT=/(preferred source|add .{1,50} on google|follow (us )?on google news|add us as a preferred source)/i;
+const GPROMO=/(google[-_ ]?(g|logo|news|discover|preferred|source|icon)\b|preferred[-_ ]?source|add[-_ ]?us[-_ ]?on[-_ ]?google|google-news|googlediscover|gstatic\.com\/images\/branding|\/branding\/googlelogo)/i,GALT=/preferred source|add .{1,50} on google|google (news|discover) (logo|icon|badge)|follow us on google|google logo|google g\b/i,GTXT=/(preferred source|get more .{1,50} (in|on) google$|add .{1,50} on google|follow (us )?on google news|add us as a preferred source)/i;
 const ALTICON=/\b(icon|logo|badge|check ?mark|arrow|chevron|verified)\b/i;
 const AUTHJ=/(follow on x\b|follow @\w+|multiple authors|^\s*close\b.*\b(am|pm) et\b|\b\d{1,2}:\d\d (am|pm) et\s*close\b|\b(am|pm) et\s+close\b)/i,JUNKT=/^(close|follow on x|follow on twitter|multiple authors|follow|share|copy link)$/i,ICONRE=/(\.svg\b|check(mark)?|tick|\bicon|badge|sprite|bullet|arrow|chevron|verified)/i;
 const ADRE=/^(Ad is Hidden|Paid Promoted|Promoted Stories|Sponsored|Advertisement|Newsletter\b|Politics News Alerts|Breaking news email alerts|View \d+ more stor|Sign up for|Subscribe to|Read more:|Related:|Up Next|Size Small Standard Large\b)|utm_source=(outbrain|taboola)|Please tell us why you hid/i;
@@ -7548,7 +7549,7 @@ async function load0(f,fresh,sl){
   items[f.id]=got;dropGeneric(got);shortNote(f,got);epKeep(f)}
  if(!cut){const pv=S.health[f.id]||{},now=Date.now();const lv=FLG[f.id]||{},vl=lv.val||{};S.health[f.id]=state[f.id]==='ok'?(vl.etag||vl.lm?{ok:now,etag:vl.etag,lm:vl.lm}:{ok:now}):(navigator.onLine?{...pv,fail:now,fn:(pv.fn||0)+1,ff:pv.ff||now,ra:lv.ra||0}:pv)}saveSoon();
  LP.f++;pfBar();
- if(state[f.id]==='ok')applyRules(f);loadRender();gnPrefetch(items[f.id]).then(()=>enrichLater(f.id)).catch(()=>{});if($('#mng').open)renderMng();
+ if(state[f.id]==='ok')applyRules(f);gnDrop(items[f.id]);loadRender();gnPrefetch(items[f.id]).then(n=>{if(n)loadRender();enrichLater(f.id)}).catch(()=>{});if($('#mng').open)renderMng();
 }
 let LEADK='';
 
@@ -10581,7 +10582,7 @@ function mkBox(pg,x0,pk,sd){
  {const ps=[c,c.querySelector(':scope>.body')];cutOf(pg,sd==='L').forEach((d,j)=>{const p=ps[j];if(p)d.forEach(i=>{const x=p.children[i];if(x)x.remove()})})}
  v.removeAttribute('id');v.setAttribute('aria-hidden','true');v.inert=true;/* a copy is only a picture of the page: screen readers and the Tab key skip it */v.style.cssText=`position:absolute;inset:auto;top:0;left:${-x0}px;width:${bk.clientWidth}px;height:${bk.clientHeight}px`;
  const P=preOf(pg,sd==='R');let sh=0;
- if(P){let p=c;P.path.forEach((i,d)=>{const ch=[...p.children];for(let j=0;j<i;j++)ch[j].remove();const K=ch[i];if(!K)throw new Error('mkBox: path gone');const st=K.style;st.marginTop='0';st.breakBefore='auto';
+ if(P){let p=c;P.path.some((i,d)=>{const ch=[...p.children];for(let j=0;j<i;j++)ch[j].remove();const K=ch[i];if(!K)return true;/* a blank half page (22 Dec 2026, 14 errors from a Fold): what comes next starts on the other half, so the cut above took it out already and nothing is left to show */const st=K.style;st.marginTop='0';st.breakBefore='auto';
   if(d<P.path.length-1){st.paddingTop='0';st.borderTopWidth='0'}else{const pv=ch[i-1],sp=pv&&!/^(IMG|BR|HR|SVG|PICTURE|VIDEO|IFRAME|TABLE)$/i.test(pv.tagName)?pv.cloneNode(false):document.createElement('div');sp.removeAttribute('id');sp.style.cssText=`display:block;visibility:hidden;height:${P.h}px;margin:0;padding:0;border:0;min-height:0;float:none;position:static;break-before:auto;break-after:auto`;K.before(sp);for(let x=K,z=0;z<(P.mz|0)&&(x=x.firstElementChild);z++)x.style.marginTop='0'}p=K});sh=P.dc*R.step/R.cpv}
  c.style.transform=`translateX(${-pg*R.step+sh}px)`;
  return v;
@@ -21169,10 +21170,14 @@ function gnResolve(link,bg){
   if(u){GNC[link]=u;gnSave();return u}GNF.set(link,Date.now());return link;
  })();
 }
+/* 22 Dec 2026, two 'never loaded' reports: a Google News search of one site also lists addresses that are no story (a plug-in folder, a university's sign-in page). Once the real address is known such an entry leaves the list */
+const gnJunk=u=>{try{const s=new URL(u).pathname.toLowerCase().split('/').filter(Boolean);return s.some(x=>/\*|^wp-(content|admin|includes|json|login)/.test(x))||/^([a-z0-9]+-)?(log-?in|sign-?in)$/.test(s[s.length-1]||'')}catch(e){return false}};
+function gnDrop(l){let n=0;for(let i=(l||[]).length;i--;)if(GNC[l[i].link]&&gnJunk(GNC[l[i].link])){l.splice(i,1);n++}return n}
 /* resolve the newest Google News links ahead of time so opening a story is instant */
 async function gnPrefetch(list){
  const q=(list||[]).filter(a=>a&&/news\.google\.com/.test(a.link||'')&&!GNC[a.link]).slice(0,6);
  for(const a of q){if(gnOff())break;try{await gnResolve(a.link,1)}catch(e){}}
+ return gnDrop(list);
 }
 const isGnews=u=>/news\.google\.com\/rss\/search/.test(u||'');
 const isHead=u=>isBing(u)||isGnews(u);
