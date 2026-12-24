@@ -33,16 +33,22 @@
  * site like any other picture, so it is NOT carried inside the app and the download does not grow.
  *
  *   node scripts/edition/draw.js --edition world-edition.json            # what it would draw, nothing written
- *   node scripts/edition/draw.js --edition world-edition.json --write    # draw them and write them in
+ *   node scripts/edition/draw.js --edition world-edition.json --write    # asks YOU for the picture ideas first (tmp-ideas.json), then
+ *                                                                       # --ideas tmp-ideas.json --write paints them and writes them in
  *   node scripts/edition/draw.js --sample 4 --out dir                    # draw 4, one per section, into dir;
  *                                                                       # the issue is NOT touched. For judging
  *                                                                       # a model or a prompt by eye first.
+ *   node scripts/edition/draw.js --edition f --cover --list ideas.json      # every page that will be painted, for the EDITOR to
+ *                                                                       # write the picture idea of (see THE EDITOR WRITES THE IDEA)
+ *   node scripts/edition/draw.js --edition f --cover --ideas ideas.json     # check those ideas; add --write to paint them
  *   node scripts/edition/draw.js --plate picture.jpg                     # ONLY the finishing step, on a picture
  *                                                                       # already on disk. No model, no allowance.
  */
 const fs=require('fs'),path=require('path'),https=require('https'),ED=require('./twin');
 
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
+function WRITE0(){return process.argv.includes('--write')&&!arg('--plate')&&!arg('--sample')}
+const NOED=process.argv.includes('--no-editor'),ASK=WRITE0()&&!arg('--ideas')&&!NOED,SHEET=arg('--list')||(ASK?path.resolve('tmp-ideas.json'):null),IDEAS=arg('--ideas');
 const EDITION=arg('--edition')||ED.live();
 const WRITE=process.argv.includes('--write');
 const SAMPLE=+arg('--sample')||0;
@@ -236,6 +242,18 @@ async function askCap(st,buf,again){const F='Headline: '+String(st.t||st.h||'')+
  let t=String(((((r.json||{}).choices||[])[0]||{}).message||{}).content||'').replace(/\s+/g,' ').trim().replace(/^["\u201c']+|["\u201d']+$/g,'');
  return /^[^:]{12,90}[.!?]?$/.test(t)&&t.split(' ').length<=12&&!/\b(depicts|symboli[sz]es|this painting)\b/i.test(t)?(capBad(t,F)?(again?'':askCap(st,buf,t)):(capSeen.add(t.toLowerCase()),t)):'';
 }
+/* THE EDITOR WRITES THE IDEA (David, 23 Dec 2026, shown six stories painted from both writers' ideas: 'Yes'). Claude's ideas were
+   closer to the story in five of six; the small model below wrote one lone container for a trade truce and an office chair for
+   Eurovision. The reviewer of each issue IS Claude and has just read every story, so it writes them: --list hands it the pages,
+   the facts and the rules, --ideas reads its answers back. An idea that breaks a rule is refused and named; a page left without
+   one still gets the small model's, so a missed line is never a bare page.
+   PEOPLE is new and came out of the same test: 'a child's tablet lies on a bed' was painted with a crying child beside it. A
+   painter adds whoever the sentence implies, so the words themselves are refused. */
+const PEOPLE=/\b(child(ren)?|kids?|bab(y|ies)|toddlers?|boys?|girls?|m[ae]n|wom[ae]n|persons?|people|crowds?|soldiers?|players?|workers?|famil(y|ies)|mothers?|fathers?|figures?|silhouettes?|faces?|hands?)\b/i;
+const light=st=>GRAVE.test(st.t+' '+(st.dek||''))?GRAVE_NOTE:'Light for this one: '+LIGHT[parseInt(key(st.l||st.t),36)%LIGHT.length];
+const ideaBad=(t,F)=>{t=String(t||'').trim();if(!t)return'no idea written';if(!/^A single/.test(t))return'must begin "A single"';if(t.split(/\s+/).length>40)return'longer than 36 words';
+ const w=(t.match(PEOPLE)||[])[0];if(w)return'names or implies a person ("'+w+'"), and the painter will add one';
+ const s=(t.match(STOCK)||[])[0];if(s&&!new RegExp('\\b'+s.replace(/s$/,''),'i').test(F))return'a stock symbol ("'+s+'") the story does not mention';return''};
 async function askIdea(st,sec,again){
  const F=facts(st,sec);
  const r=await post(WORDS_URL,{model:WORDS,max_tokens:90,temperature:.6,
@@ -370,6 +388,23 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
    jobs.push({e:e.id,section:'Cover',st:r.top.st,cover:e,big:true})}}
  console.log('pages that may carry an illustration and have no photograph: '+jobs.length);
  for(const j of jobs)console.log('  '+j.e+'  '+j.section.padEnd(17)+j.st.t.slice(0,54));
+ if(SHEET&&jobs.length){const seen=new Set(),pages=[];
+  for(const j of jobs){const l=j.st.l||j.st.t;if(seen.has(l)){if(j.cover)pages.find(p=>p.l===l).cover=true;continue}seen.add(l);
+   pages.push({l,...(j.cover?{cover:true}:{}),facts:facts(j.st,j.section),light:light(j.st),idea:''})}
+  fs.writeFileSync(SHEET,JSON.stringify({rules:BRIEF+' The painter adds whoever the sentence implies: never write child, bed, crowd, worker or any word for a person, and never an object being held, worn or slept in.',pages},null,1));
+  console.log(pages.length+' pages to write an idea for, in '+SHEET);
+  console.log((ASK?'\nNOTHING PAINTED YET. The editor writes the picture ideas, and that is you:':'\nNext:')
+   +'\n 1. Read the "rules" at the top of that file and hold to them, then write "idea" for EVERY page from its own facts. "light" is a'
+   +'\n    suggestion for variety; the respectful note is picked by a word list, so set it aside where the story is not about loss of life.'
+   +'\n 2. Check them:  node scripts/edition/draw.js --edition '+EDITION+(process.argv.includes('--cover')?' --cover':'')+' --ideas '+SHEET+'   and rewrite any it refuses.'
+   +'\n 3. Paint them:  the same command with --write. It paints one after another, about 12 seconds each: run it in the background or with a ten-minute limit, and if it is cut off run step 3 again. The file is deleted afterwards.'
+   +'\n (--no-editor paints from the small model\'s ideas instead: only if you cannot write them.)');
+  process.exit(ASK?4:0)}
+ if(IDEAS){const by=new Map(JSON.parse(fs.readFileSync(IDEAS,'utf8')).pages.map(p=>[p.l,p.idea])),told=new Set();let good=0;
+  for(const j of jobs){const l=j.st.l||j.st.t,t=by.get(l),bad=ideaBad(t,facts(j.st,j.section));if(!bad)j.idea=String(t).trim();
+   if(!told.has(l)){told.add(l);if(bad)console.log('  REFUSED '+j.st.t.slice(0,60)+' - '+bad);else good++}}
+  console.log(good+' of '+told.size+' ideas are the editor\'s; the rest will be written by the small model');
+  if(!WRITE)process.exit(0)}
  const noCap=()=>(f.editions||[]).some(e=>(e.sections||[]).some(sc=>(sc.stories||[]).some(st=>st.art&&st.art.url&&!st.art.cap))||(e.cover&&e.cover.draw&&e.cover.draw.url&&!e.cover.draw.cap));
  if(!jobs.length&&!noCap())process.exit(0);/* nothing to draw - but a painting printed before captions still gets its line */
 
@@ -433,7 +468,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
      picture made for the second. A story already drawn in this run is given the same picture. */
   const kk=(j.cover?'c:':'s:')+(j.st.l||j.st.t);
   if(done.has(kk)){const a=done.get(kk);if(j.cover)j.cover.cover.draw={...a};else j.st.art={...a};continue}
-  let idea=j.st.idea;
+  let idea=j.idea;
   if(!idea){const b=await askIdea(j.st,j.section);if(b.err){failed++;why=why||b.err;process.stdout.write('b');continue}idea=b.idea}
   briefs.push(j.section+': '+idea);
   const r=await drawTwice(STYLE+' '+idea,j.big?MODEL_BIG:MODEL);
@@ -474,6 +509,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
   ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
  }
  for(const b of briefs)console.log('  '+b);
+ if(IDEAS)try{fs.unlinkSync(IDEAS)}catch(e){}
  console.log(made+' drawn, '+failed+' not'+(why?' ('+why+')':''));
  if(failed&&/neurons|allocation/i.test(why))console.log('The account has spent its Workers AI allowance for today. It resets daily.');
  if(failed&&/auth/i.test(why))console.log('The Cloudflare token cannot run Workers AI. Add the "Workers AI" permission to it in the Cloudflare dashboard.');
