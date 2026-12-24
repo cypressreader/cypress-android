@@ -251,6 +251,13 @@ async function askCap(st,buf,again){const F='Headline: '+String(st.t||st.h||'')+
    painter adds whoever the sentence implies, so the words themselves are refused. */
 const PEOPLE=/\b(child(ren)?|kids?|bab(y|ies)|toddlers?|boys?|girls?|m[ae]n|wom[ae]n|persons?|people|crowds?|soldiers?|players?|workers?|famil(y|ies)|mothers?|fathers?|figures?|silhouettes?|faces?|hands?)\b/i;
 const light=st=>GRAVE.test(st.t+' '+(st.dek||''))?GRAVE_NOTE:'Light for this one: '+LIGHT[parseInt(key(st.l||st.t),36)%LIGHT.length];
+/* ...AND THE LINE UNDER THE PAINTING (David, 24 Dec 2026: 'Yes'). The small model's lines said things the stories did not: one had the
+   government's case against Roblox 'target children'. The editor has read the story. A refused or missing line prints the credit alone. */
+const CAPRULE='"cap" is the line printed under the painting: at most 10 words, plain US spelling, ending in a full stop. Say one useful fact the '
+ +'headline does not already say - a date, a number, a place, what happens next - and claim nothing "facts" does not say. Never describe the painting. '
+ +'No colon, no quotation marks, no mood words (quiet, silent, fragile, echoes). Never light about loss of life. Leave it "" when there is no good line.';
+const capWhy=(t,F)=>{t=String(t||'').trim();return !t?'':!/^[^:"\u201c\u201d]{12,90}[.!?]$/.test(t)?'12 to 90 letters, no colon or quotation marks, ending in a full stop':t.split(/\s+/).length>12?'longer than 10 words'
+ :/\b(depicts|symboli[sz]es|this painting)\b/i.test(t)?'describes the painting':WORN.test(t)?'a mood word':capBad(t,F)?'a number or a name that is not in the facts, or a line already used':''};
 const ideaBad=(t,F)=>{t=String(t||'').trim();if(!t)return'no idea written';if(!/^A single/.test(t))return'must begin "A single"';if(t.split(/\s+/).length>40)return'longer than 36 words';
  const w=(t.match(PEOPLE)||[])[0];if(w)return'names or implies a person ("'+w+'"), and the painter will add one';
  const s=(t.match(STOCK)||[])[0];if(s&&!new RegExp('\\b'+s.replace(/s$/,''),'i').test(F))return'a stock symbol ("'+s+'") the story does not mention';return''};
@@ -390,20 +397,22 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
  for(const j of jobs)console.log('  '+j.e+'  '+j.section.padEnd(17)+j.st.t.slice(0,54));
  if(SHEET&&jobs.length){const seen=new Set(),pages=[];
   for(const j of jobs){const l=j.st.l||j.st.t;if(seen.has(l)){if(j.cover)pages.find(p=>p.l===l).cover=true;continue}seen.add(l);
-   pages.push({l,...(j.cover?{cover:true}:{}),facts:facts(j.st,j.section),light:light(j.st),idea:''})}
-  fs.writeFileSync(SHEET,JSON.stringify({rules:BRIEF+' The painter adds whoever the sentence implies: never write child, bed, crowd, worker or any word for a person, and never an object being held, worn or slept in.',pages},null,1));
-  console.log(pages.length+' pages to write an idea for, in '+SHEET);
-  console.log((ASK?'\nNOTHING PAINTED YET. The editor writes the picture ideas, and that is you:':'\nNext:')
-   +'\n 1. Read the "rules" at the top of that file and hold to them, then write "idea" for EVERY page from its own facts. "light" is a'
+   pages.push({l,...(j.cover?{cover:true}:{}),facts:facts(j.st,j.section),light:light(j.st),idea:'',cap:''})}
+  fs.writeFileSync(SHEET,JSON.stringify({rules:BRIEF+' The painter adds whoever the sentence implies: never write child, bed, crowd, worker or any word for a person, and never an object being held, worn or slept in.',captions:CAPRULE,pages},null,1));
+  console.log(pages.length+' pages to write an idea and a caption for, in '+SHEET);
+  console.log((ASK?'\nNOTHING PAINTED YET. The editor writes the picture ideas and the captions, and that is you:':'\nNext:')
+   +'\n 1. Read the "rules" at the top of that file and hold to them, then write "idea" for EVERY page from its own facts, and "cap" by the "captions" rule. "light" is a'
    +'\n    suggestion for variety; the respectful note is picked by a word list, so set it aside where the story is not about loss of life.'
    +'\n 2. Check them:  node scripts/edition/draw.js --edition '+EDITION+(process.argv.includes('--cover')?' --cover':'')+' --ideas '+SHEET+'   and rewrite any it refuses.'
    +'\n 3. Paint them:  the same command with --write. It paints one after another, about 12 seconds each: run it in the background or with a ten-minute limit, and if it is cut off run step 3 again. The file is deleted afterwards.'
    +'\n (--no-editor paints from the small model\'s ideas instead: only if you cannot write them.)');
   process.exit(ASK?4:0)}
- if(IDEAS){const by=new Map(JSON.parse(fs.readFileSync(IDEAS,'utf8')).pages.map(p=>[p.l,p.idea])),told=new Set();let good=0;
-  for(const j of jobs){const l=j.st.l||j.st.t,t=by.get(l),bad=ideaBad(t,facts(j.st,j.section));if(!bad)j.idea=String(t).trim();
-   if(!told.has(l)){told.add(l);if(bad)console.log('  REFUSED '+j.st.t.slice(0,60)+' - '+bad);else good++}}
-  console.log(good+' of '+told.size+' ideas are the editor\'s; the rest will be written by the small model');
+ if(IDEAS){const by=new Map(JSON.parse(fs.readFileSync(IDEAS,'utf8')).pages.map(p=>[p.l,p])),told=new Set();let good=0,caps=0;
+  for(const j of jobs){const l=j.st.l||j.st.t,p=by.get(l)||{},t=p.idea,F=facts(j.st,j.section),bad=ideaBad(t,F);if(!bad)j.idea=String(t).trim();
+   if(!told.has(l)){told.add(l);if(bad)console.log('  REFUSED '+j.st.t.slice(0,60)+' - '+bad);else good++;
+    const c=String(p.cap||'').trim(),cb=capWhy(c,F);if(cb){console.log('  CAPTION REFUSED '+j.st.t.slice(0,50)+' - '+cb);p.cap=''}else if(c){capSeen.add(c.toLowerCase());caps++}}
+   j.cap=String(p.cap||'').trim()}
+  console.log(good+' of '+told.size+' ideas are the editor\'s, the rest will be written by the small model; '+caps+' captions, the rest print the credit alone');
   if(!WRITE)process.exit(0)}
  const noCap=()=>(f.editions||[]).some(e=>(e.sections||[]).some(sc=>(sc.stories||[]).some(st=>st.art&&st.art.url&&!st.art.cap))||(e.cover&&e.cover.draw&&e.cover.draw.url&&!e.cover.draw.cap));
  if(!jobs.length&&!noCap())process.exit(0);/* nothing to draw - but a painting printed before captions still gets its line */
@@ -477,14 +486,14 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
   if(!jp){failed++;process.stdout.write('x');continue}
   const name=key(j.st.l||j.st.t)+(j.cover?'-c':'')+'.jpg';
   fs.writeFileSync(path.join(ART,name),jp.buf);
-  const art={url:'we-art/'+name,w:jp.w,h:jp.h};const cap=await askCap(j.cover?{t:j.st.t||j.st.h,dek:j.st.dek}:j.st,jp.buf);if(cap)art.cap=cap;done.set(kk,art);
+  const art={url:'we-art/'+name,w:jp.w,h:jp.h};const cap=IDEAS?j.cap:await askCap(j.cover?{t:j.st.t||j.st.h,dek:j.st.dek}:j.st,jp.buf);if(cap)art.cap=cap;done.set(kk,art);
   if(j.cover){j.cover.cover=j.cover.cover||{};j.cover.cover.draw={...art}}else j.st.art={...art};
   live.add(name);made++;process.stdout.write('.');
  }
  process.stdout.write('\n');
  /* paintings already printed, from the days before captions: each gets its line the first time it is seen */
  let capped=0;
- for(const e of f.editions||[]){
+ if(!IDEAS)for(const e of f.editions||[]){
   const ld=e.cover&&Array.isArray(e.cover.lead)?((e.sections||[])[e.cover.lead[0]]||{stories:[]}).stories[e.cover.lead[1]]:null;
   const all=[...(e.sections||[]).flatMap(sc=>(sc.stories||[]).map(st=>[st.art,st])),[e.cover&&e.cover.draw,ld]];
   for(const [a,st] of all){if(!a||a.cap||!a.url)continue;const fp=path.join(ART,String(a.url).replace(/^.*\//,''));if(!fs.existsSync(fp))continue;
