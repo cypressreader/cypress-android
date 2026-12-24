@@ -2,7 +2,32 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**The week so far:** 7 nights checked, 410 screens photographed. **0 broken, 13 that look wrong, 72 small details**. Looking at the photographs has cost about $1.69 this week.
+**The week so far:** 7 nights checked, 412 screens photographed. **0 broken, 11 that look wrong, 76 small details**. Looking at the photographs has cost about $1.69 this week.
+
+## Thursday, December 24 - app 1.506
+
+- **Looks wrong** - All Stories. The Harbor banner above the cover story is a bright lilac-purple block that clashes with the dark, warm Newsprint night palette around it.  
+  Seen on a phone, normal text, night, Newsprint theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-24/07-all.jpg)
+- **Small detail** - The Daily, a screen or two down. The top of the list is cut off right under the Today / This week tabs, so a half-visible line of text shows through. It looks like a faint smudge of text sitting under the tab bar.  
+  Seen on a phone, text at 130%, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-24/01-daily-lower.jpg)
+- **Small detail** - A story, first page. The large dark green drop cap 'O' at the start of the first paragraph is much taller than the text lines beside it. Its first line leaves an odd gap, and the opening word 'Officials' reads as 'fficials' next to the big letter.  
+  Seen on a phone, text at 130%, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-24/01-story.jpg)
+- **Small detail** - A story, first page. The story headline is set with very tight line spacing, so the lines nearly touch and the descenders of one line crowd the ascenders of the next.  
+  Seen on a small phone, text at 115%, day, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-24/02-story.jpg)
+- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The page background is a greyer, greenish tint than the warm cream Newsprint paper used on other screens, and the footer strip at the bottom is a different shade from the page.  
+  Seen on a small phone, text at 115%, day, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-24/02-comic.jpg)
+- **Small detail** - Settings. In the Theme picker, the Cypress and Sepia Rosewood thumbnails are drawn in green and brown colors, which clash with the Black & White look around them.  
+  Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-24/03-settings.jpg)
+- **Small detail** - A story in Arabic, which reads from right to left. The byline line mixes scripts. The English "By" is drawn in a small-caps serif next to the Arabic name and the English time, so it looks mismatched, and the order looks jumbled for right-to-left reading.  
+  Seen on a small phone, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-24/05-arabic.jpg)
+- **Small detail** - The Daily, a screen or two down. The headline of the previous card is cut off right under the Today/This week tabs, with half-hidden letters showing through the translucent header.  
+  Seen on the unfolded Fold, text at 115%, day, Cypress theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-24/06-daily-lower.jpg)
+- **Small detail** - A story opened with no connection. In the story, the large drop-cap "O" sits beside only the first lines and does not line up with the text, leaving "fficials" visibly separated from the O and the paragraph spacing uneven.  
+  Seen on the unfolded Fold, text at 115%, day, Cypress theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-24/06-story.jpg)
+- **Small detail** - A story opened with no connection. On the left, the "Offline · showing saved stories" pill overlaps the faded remains of a card behind it, and the "All Stories" title sits tight against the top icons, so the header looks crowded.  
+  Seen on the unfolded Fold, text at 115%, day, Cypress theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-24/06-story.jpg)
+- **Small detail** - The Daily, a screen or two down. The headline 'Why the price of bread moved twice in one month' runs right to the edge of the screen. It has no right margin, unlike the other rows.  
+  Seen on a phone, normal text, night, Newsprint theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-24/07-daily-lower.jpg)
 
 ## Wednesday, December 23 - app 1.506
 
@@ -174,26 +199,5 @@ Every night the app is opened in eight awkward situations (small screens, larger
 - **Small detail** - All Stories. The second headline card in the 'Last hour' row has an empty area at the top, with the text pushed down to the bottom. Its text starts lower than the first card's, so the two side-by-side cards do not line up.  
   Seen on a phone, text at 130%, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-18/07-all.jpg)
 
-## Thursday, December 17 - app 1.502
-
-- **Looks wrong** - A story, first page. The story's first line starts with a large drop-cap "O" that is separated from the rest of the word, so it reads "O fficials" with a visible gap.  
-  Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-17/04-story.jpg)
-- **Looks wrong** - The Daily, a screen or two down. The summary text on each card is light grey on a near-white background. It is faint for a High Contrast theme and hard to read.  
-  Seen on a phone, normal text, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-17/05-daily-lower.jpg)
-- **Looks wrong** - All Stories. In the first story card on the left, the long headline runs right up to the card's right edge, with the word "Bundesverfassungsgericht" touching it. The hyphen after "Internationalization" also looks cramped, so the headline appears squeezed.  
-  Seen on the unfolded Fold, text at 115%, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-17/07-all.jpg)
-- **Small detail** - A story, first page. In the story's opening paragraph the large drop-cap "O" sits apart from the rest of the word, so it reads "O fficials" with a visible gap. The first line also sits tight against the cap.  
-  Seen on the unfolded Fold, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-17/01-story.jpg)
-- **Small detail** - Settings. The round close (X) button at the top right is drawn with a thick outline ring that sits very close to the screen's right edge and looks nearly clipped.  
-  Seen on the unfolded Fold, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-17/01-settings.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The page background of the comic is a slightly cooler, greyer off-white than the cream used on the other reading screens, and the bottom strip with '1 OF 2' is a different shade from the page above it.  
-  Seen on a phone, text at 130%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-17/02-comic.jpg)
-- **Small detail** - The Daily, a screen or two down. Under the tabs, the headline of the story above is cut through at the top edge, so its first line is half hidden.  
-  Seen on a small phone, text at 115%, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-17/03-daily-lower.jpg)
-- **Small detail** - The Daily, at the top. On the left Daily cover, the "Play Daily" card has its button pushed to the right with a small gap and a tiny chevron; the card's content looks cramped and the progress ring and text sit off-balance. This is minor.  
-  Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-17/04-daily.jpg)
-- **Small detail** - A story, first page. The large gold drop cap "O" in the article text on the right sits apart from the rest of the first word. The line reads as "fficials", so the first word looks broken.  
-  Seen on the unfolded Fold, text at 115%, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-17/07-story.jpg)
-
 ---
-Tonight's photographs, all of them: [nights/2026-12-23](nights/2026-12-23). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
+Tonight's photographs, all of them: [nights/2026-12-24](nights/2026-12-24). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
