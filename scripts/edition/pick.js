@@ -534,7 +534,10 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   return n>=3&&n>=Math.min(A.size,B.size)*.5};
  const isRepeat=(accepted,cand)=>{
   if(accepted.some(x=>sameEvent(x.title,cand.title)))return Promise.resolve(true);
-  return accepted.length?page.evaluate(([a,c])=>group([...a,c]).length===group(a).length,
+  /* asked of the CANDIDATE - did it land in a group with another story - never by counting groups. group() reads the wording more closely from
+     30 stories up (22 Dec 2026), so two stories already accepted could merge on the 30th: the count then said 'repeat' to every candidate that
+     followed, and the 24 Dec issue was built from 29 stories instead of 84. Guard: tests/edition_repeat.js */
+  return accepted.length?page.evaluate(([a,c])=>group([...a,c]).some(g=>{const l=[g.link,...g.more.map(m=>m.l)];return l.length>1&&l.includes(c.link)}),
    [accepted,{title:cand.title,link:cand.link,feedId:cand.feedId}]):Promise.resolve(false)};
 
  /* a tab of its own for looking up relayed links: navigating the app's page away would take the app with it */
