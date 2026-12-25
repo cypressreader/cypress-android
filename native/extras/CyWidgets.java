@@ -433,7 +433,7 @@ final class CyWidgets {
 
     // The app's theme on the widgets (Android 12+): the app hands over its background, text, accent, quiet-text and line colors.
     // Nothing handed over (the Halcyon theme, or an older Android) = the widgets' own cream and green, as before.
-    private static final int T_BG = 0, T_INK = 1, T_ACC = 2, T_MUT = 3, T_LN = 4;
+    static final int T_BG = 0, T_INK = 1, T_ACC = 2, T_MUT = 3, T_LN = 4;
 
     static void saveTheme(Context c, JSONObject t) {
         try {
@@ -443,7 +443,7 @@ final class CyWidgets {
         }
     }
 
-    /** {background, text, accent, quiet text, line} or null for the widgets' own look. */
+    /** {background, text, accent, quiet text, line} by day and the same five by night, or null for the widgets' own look. */
     static int[] theme(Context c) {
         try {
             if (Build.VERSION.SDK_INT < 31) return null;
@@ -451,22 +451,49 @@ final class CyWidgets {
             if (s.length() == 0) return null;
             JSONObject o = new JSONObject(s);
             String[] k = {"bg", "ink", "a1", "mut", "ln"};
-            int[] out = new int[k.length];
-            for (int i = 0; i < k.length; i++) out[i] = android.graphics.Color.parseColor(o.getString(k[i])) | 0xFF000000;
+            int[] out = new int[k.length * 2];
+            JSONObject n = o.optJSONObject("n"); // the night set, sent when the app follows the phone: the widget then turns with it by itself
+            for (int i = 0; i < k.length; i++) {
+                out[i] = android.graphics.Color.parseColor(o.getString(k[i])) | 0xFF000000;
+                out[i + 5] = n == null ? out[i] : android.graphics.Color.parseColor(n.getString(k[i])) | 0xFF000000;
+            }
             return out;
         } catch (Throwable e) {
             return null;
         }
     }
 
-    /** Recolors a rounded card background, keeping its corners. Only called when theme() is not null (Android 12+). */
-    static void tintBg(RemoteViews rv, int id, int color) {
-        if (Build.VERSION.SDK_INT >= 31) rv.setColorStateList(id, "setBackgroundTintList", android.content.res.ColorStateList.valueOf(color));
+    /** Recolors a background, keeping its shape; with no theme it goes back to its own color (a home screen keeps the last tint). Android 12+. */
+    static void tintBg(RemoteViews rv, int id, int[] th, int k) {
+        if (Build.VERSION.SDK_INT < 31) return;
+        if (th == null) rv.setColorStateList(id, "setBackgroundTintList", (android.content.res.ColorStateList) null);
+        else tint(rv, id, "setBackgroundTintList", th[k], th[k + 5]);
     }
 
-    static int ink(Context c, int[] th) { return th != null ? th[T_INK] : col(c, R.color.cy_w_ink); }
-    static int kicker(Context c, int[] th) { return th != null ? th[T_ACC] : col(c, R.color.cy_w_kicker); }
-    static int muted(Context c, int[] th) { return th != null ? th[T_MUT] : col(c, R.color.cy_w_muted); }
+    static void tint(RemoteViews rv, int id, String m, int day, int night) {
+        if (Build.VERSION.SDK_INT >= 31) rv.setColorStateList(id, m, android.content.res.ColorStateList.valueOf(day), android.content.res.ColorStateList.valueOf(night));
+    }
+
+    /** A text or icon color from the theme, or the widgets' own when there is none; both follow the phone's day and night on Android 12+. */
+    static void paint(Context c, RemoteViews rv, int id, String m, int[] th, int k) {
+        int own = k == T_ACC ? R.color.cy_w_kicker : k == T_MUT ? R.color.cy_w_muted : k == T_LN ? R.color.cy_w_rule : k == T_BG ? R.color.cy_w_paper : R.color.cy_w_ink;
+        if (Build.VERSION.SDK_INT < 31) rv.setInt(id, m, col(c, own));
+        else if (th == null) rv.setColor(id, m, own);
+        else rv.setColorInt(id, m, th[k], th[k + 5]);
+    }
+
+    /** The bar that fills up: the ink for what is done, a pale gray of it for what is left. */
+    static void bar(RemoteViews rv, int id, int[] th) {
+        if (th == null) return;
+        tint(rv, id, "setProgressTintList", th[T_INK], th[T_INK + 5]);
+        tint(rv, id, "setProgressBackgroundTintList", pale(th, 0), pale(th, 5));
+    }
+
+    private static int pale(int[] th, int o) {
+        int a = th[T_INK + o], b = th[T_BG + o], r = 0xFF;
+        for (int s = 16; s >= 0; s -= 8) r = (r << 8) | Math.round((a >> s & 255) * 0.2f + (b >> s & 255) * 0.8f);
+        return r;
+    }
 
     /** A story the reader has not seen yet gets a small dot before its label, as in the app. */
     static CharSequence dot(String kick, JSONObject o, boolean quiet) {
@@ -529,8 +556,26 @@ final class CyWidgets {
      * Hero photo cropped to the card's shape.
      * Memory-safe downsampling and dimension bounds eliminate TransactionTooLargeException.
      */
+    /**
+     * The dark behind the words of a photo card: it starts just above the site's name and takes its color from the
+     * photo's own lower part, so as little of the picture as possible is covered.
+     */
+    private static Bitmap shade(Context c, Bitmap b, int hDp, int wDp, String title, float sp, int max) {
+        float fs = c.getResources().getConfiguration().fontScale, k = b.getHeight() / (float) hDp;
+        int lines = Math.max(1, Math.min(max, (int) Math.ceil(title.length() * sp * fs * 0.52f / Math.max(60, wDp - 36))));
+        float words = (18 + lines * sp * fs * 1.45f + 4 + 16 * fs + 9) * k, top = Math.max(0, b.getHeight() - words - 44 * k);
+        Bitmap one = Bitmap.createScaledBitmap(Bitmap.createBitmap(b, 0, b.getHeight() / 2, b.getWidth(), b.getHeight() - b.getHeight() / 2), 1, 1, true);
+        int p = one.getPixel(0, 0), r = p >> 16 & 255, g = p >> 8 & 255, u = p & 255;
+        float f = 34f / Math.max(34, Math.max(r, Math.max(g, u)));
+        int q = Math.round(r * f) << 16 | Math.round(g * f) << 8 | Math.round(u * f);
+        Paint pt = new Paint(Paint.DITHER_FLAG);
+        pt.setShader(new android.graphics.LinearGradient(0, top, 0, b.getHeight(), new int[]{q, 0xD6000000 | q, 0xEB000000 | q}, new float[]{0f, 44 * k / (words + 44 * k), 1f}, Shader.TileMode.CLAMP));
+        new Canvas(b).drawRect(0, top, b.getWidth(), b.getHeight(), pt);
+        return b;
+    }
+
     private static Bitmap hero(Context c, String url, int wDp, int hDp, boolean fullBleed) {
-        return hero(c, url, wDp, hDp, fullBleed, 480f);
+        return hero(c, url, wDp, hDp, fullBleed, 1000f);
     }
 
     private static Bitmap hero(Context c, String url, int wDp, int hDp, boolean fullBleed, float cap) {
@@ -646,9 +691,9 @@ final class CyWidgets {
             rv.setOnClickPendingIntent(R.id.cy_wt_next, flipIntent(c, 1));
 
             int[] th = theme(c);
+            tintBg(rv, android.R.id.background, th, T_BG);
             if (th != null) {
-                tintBg(rv, android.R.id.background, th[T_BG]);
-                rv.setInt(R.id.cy_wt_empty_t, "setTextColor", th[T_MUT]);
+                paint(c, rv, R.id.cy_wt_empty_t, "setTextColor", th, T_MUT);
             }
             // Simple ViewFlipper: pages are added directly. Every page carries its photo (later pages a little smaller);
             // a lower pics is the fallback for a phone that refuses the larger update.
@@ -722,12 +767,15 @@ final class CyWidgets {
             if (age.length() > 0) kick = kick.length() > 0 ? kick + "  ·  " + age : age;
             if (isStale(c)) kick = "TAP TO REFRESH";
 
-            Bitmap pic = hero(c, o.optString("img", ""), wDp, hDp, true, position == 0 ? 480f : 360f);
+            boolean compact = (hDp > 0 && hDp < 140) || (wDp > 0 && wDp < 200);
+            boolean expanded = hDp >= 220;
+            Bitmap pic = hero(c, o.optString("img", ""), wDp, hDp, true, 1000f);
+            if (pic != null) pic = shade(c, pic, hDp > 0 ? hDp : 170, wDp > 0 ? wDp : 260, o.optString("title", ""), compact ? 17.5f : (expanded ? 22f : 21f), compact ? (hDp >= 140 ? 3 : 2) : (hDp >= 320 ? 4 : 3));
             int[] th = theme(c);
             if (pic != null) {
                 card.setImageViewBitmap(R.id.cy_card_img, pic);
                 card.setViewVisibility(R.id.cy_card_img, View.VISIBLE);
-                card.setViewVisibility(R.id.cy_card_scrim, View.VISIBLE);
+                card.setViewVisibility(R.id.cy_card_scrim, View.GONE); // the shade is part of the picture, in the picture's own color
                 card.setViewVisibility(R.id.cy_card_fallback, View.GONE);
                 card.setInt(R.id.cy_card_src, "setTextColor", col(c, R.color.cy_w_brass));
                 card.setInt(R.id.cy_card_head, "setTextColor", col(c, R.color.cy_w_photo_text));
@@ -738,16 +786,14 @@ final class CyWidgets {
                 card.setInt(R.id.cy_card_src, "setTextColor", col(c, R.color.cy_w_brass));
                 card.setInt(R.id.cy_card_head, "setTextColor", col(c, R.color.cy_w_paper));
                 if (th != null) { // a story with no photo sits on the theme's own page color
-                    tintBg(card, R.id.cy_card_fallback, th[T_BG]);
-                    card.setInt(R.id.cy_card_src, "setTextColor", th[T_ACC]);
-                    card.setInt(R.id.cy_card_head, "setTextColor", th[T_INK]);
-                    card.setInt(R.id.cy_card_sun, "setColorFilter", th[T_ACC]);
-                    card.setInt(R.id.cy_card_bar, "setBackgroundColor", th[T_ACC]);
+                    tintBg(card, R.id.cy_card_fallback, th, T_BG);
+                    paint(c, card, R.id.cy_card_src, "setTextColor", th, T_ACC);
+                    paint(c, card, R.id.cy_card_head, "setTextColor", th, T_INK);
+                    paint(c, card, R.id.cy_card_sun, "setColorFilter", th, T_ACC);
+                    paint(c, card, R.id.cy_card_bar, "setBackgroundColor", th, T_ACC);
                 }
             }
 
-            boolean compact = (hDp > 0 && hDp < 140) || (wDp > 0 && wDp < 200);
-            boolean expanded = hDp >= 220;
             String link = o.optString("link", "");
             // Save and Listen sit left of the arrows on medium and large widgets; a narrower one shortens the page count to make room
             boolean acts = !compact && !inCollection && (wDp == 0 || wDp >= 320) && CyExtras.isHttpUrl(link) && !isStale(c);
@@ -760,13 +806,13 @@ final class CyWidgets {
                 card.setOnClickPendingIntent(R.id.cy_card_listen, CyExtras.openIntent(c, CyExtras.LISTEN_MARK + link, 330 + position));
             }
             String folio = (position + 1) + " / " + Math.max(1, total);
-            card.setTextViewText(R.id.cy_card_folio, acts && wDp > 0 && wDp < 320 ? folio : "CYPRESS  ·  " + folio);
+            card.setTextViewText(R.id.cy_card_folio, acts && wDp > 0 && wDp < 400 ? folio : "CYPRESS  ·  " + folio);
             card.setViewVisibility(R.id.cy_card_folio, compact || (wDp > 0 && wDp < 200) ? View.GONE : View.VISIBLE);
             card.setTextViewText(R.id.cy_card_src, kick);
             card.setViewVisibility(R.id.cy_card_src, kick.length() == 0 ? View.GONE : View.VISIBLE);
             card.setTextViewText(R.id.cy_card_head, o.optString("title", ""));
             card.setTextViewTextSize(R.id.cy_card_head, TypedValue.COMPLEX_UNIT_SP, compact ? 17.5f : (expanded ? 22f : 21f));
-            card.setInt(R.id.cy_card_head, "setMaxLines", compact ? (hDp >= 140 ? 3 : 2) : (expanded ? 4 : 3));
+            card.setInt(R.id.cy_card_head, "setMaxLines", compact ? (hDp >= 140 ? 3 : 2) : (hDp >= 320 ? 4 : 3));
 
             if (inCollection) {
                 card.setOnClickFillInIntent(R.id.cy_card_root, CyExtras.fillInOpenIntent(link));
@@ -807,10 +853,10 @@ final class CyWidgets {
         } else {
             rv.setViewVisibility(R.id.cy_wlw_img, View.GONE);
         }
-        rv.setInt(R.id.cy_wlw_src, "setTextColor", kicker(c, th));
-        rv.setInt(R.id.cy_wlw_head, "setTextColor", ink(c, th));
-        rv.setInt(R.id.cy_wlw_next, "setTextColor", muted(c, th));
-        if (th != null) tintBg(rv, android.R.id.background, th[T_BG]);
+        paint(c, rv, R.id.cy_wlw_src, "setTextColor", th, T_ACC);
+        paint(c, rv, R.id.cy_wlw_head, "setTextColor", th, T_INK);
+        paint(c, rv, R.id.cy_wlw_next, "setTextColor", th, T_MUT);
+        tintBg(rv, android.R.id.background, th, T_BG);
         ensurePics(c);
         PendingIntent open = stale ? refreshIntent(c, 391) : CyExtras.openIntent(c, lead.optString("link", ""), 401);
         rv.setOnClickPendingIntent(android.R.id.background, open);
@@ -837,12 +883,12 @@ final class CyWidgets {
         }
         boolean single = narrow || (heightDp > 0 && heightDp < 150);
         RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.cy_widget_list);
+        tintBg(rv, android.R.id.background, th, T_BG);
         if (th != null) {
-            tintBg(rv, android.R.id.background, th[T_BG]);
-            rv.setInt(R.id.cy_wsp_bottom, "setBackgroundColor", th[T_BG]);
-            rv.setInt(R.id.cy_wsp_hrule, "setBackgroundColor", th[T_LN]);
-            rv.setInt(R.id.cy_wsp_vrule, "setBackgroundColor", th[T_LN]);
-            rv.setInt(R.id.cy_wl_empty_t, "setTextColor", th[T_MUT]);
+            paint(c, rv, R.id.cy_wsp_bottom, "setBackgroundColor", th, T_BG);
+            paint(c, rv, R.id.cy_wsp_hrule, "setBackgroundColor", th, T_LN);
+            paint(c, rv, R.id.cy_wsp_vrule, "setBackgroundColor", th, T_LN);
+            paint(c, rv, R.id.cy_wl_empty_t, "setTextColor", th, T_MUT);
         }
         if (stories.isEmpty()) {
             rv.setViewVisibility(R.id.cy_wsp_hero, View.GONE);
@@ -897,10 +943,10 @@ final class CyWidgets {
             rv.setInt(R.id.cy_wsp_hero_src, "setTextColor", col(c, R.color.cy_w_brass));
             rv.setInt(R.id.cy_wsp_hero_head, "setTextColor", col(c, R.color.cy_w_paper));
             if (th != null) {
-                tintBg(rv, R.id.cy_wsp_hero_fallback, th[T_BG]);
-                rv.setInt(R.id.cy_wsp_hero_src, "setTextColor", th[T_ACC]);
-                rv.setInt(R.id.cy_wsp_hero_head, "setTextColor", th[T_INK]);
-                rv.setInt(R.id.cy_wsp_hero_sun, "setColorFilter", th[T_ACC]);
+                tintBg(rv, R.id.cy_wsp_hero_fallback, th, T_BG);
+                paint(c, rv, R.id.cy_wsp_hero_src, "setTextColor", th, T_ACC);
+                paint(c, rv, R.id.cy_wsp_hero_head, "setTextColor", th, T_INK);
+                paint(c, rv, R.id.cy_wsp_hero_sun, "setColorFilter", th, T_ACC);
             }
         }
         rv.setOnClickPendingIntent(R.id.cy_wsp_hero, stale ? refreshIntent(c, 391) : CyExtras.openIntent(c, lead.optString("link", ""), 401));
@@ -913,8 +959,8 @@ final class CyWidgets {
             String b1Kick = b1Age.length() > 0 ? (b1Src.length() > 0 ? b1Src + "  ·  " + b1Age : b1Age) : b1Src;
             rv.setTextViewText(R.id.cy_wsp_b1_src, dot(b1Kick, b1, upd || stale));
             rv.setTextViewText(R.id.cy_wsp_b1_head, b1.optString("title", ""));
-            rv.setInt(R.id.cy_wsp_b1_src, "setTextColor", kicker(c, th));
-            rv.setInt(R.id.cy_wsp_b1_head, "setTextColor", ink(c, th));
+            paint(c, rv, R.id.cy_wsp_b1_src, "setTextColor", th, T_ACC);
+            paint(c, rv, R.id.cy_wsp_b1_head, "setTextColor", th, T_INK);
             rv.setViewVisibility(R.id.cy_wsp_b1, View.VISIBLE);
             rv.setOnClickPendingIntent(R.id.cy_wsp_b1, stale ? refreshIntent(c, 391) : CyExtras.openIntent(c, b1.optString("link", ""), 402));
         } else {
@@ -929,8 +975,8 @@ final class CyWidgets {
             String b2Kick = b2Age.length() > 0 ? (b2Src.length() > 0 ? b2Src + "  ·  " + b2Age : b2Age) : b2Src;
             rv.setTextViewText(R.id.cy_wsp_b2_src, dot(b2Kick, b2, upd || stale));
             rv.setTextViewText(R.id.cy_wsp_b2_head, b2.optString("title", ""));
-            rv.setInt(R.id.cy_wsp_b2_src, "setTextColor", kicker(c, th));
-            rv.setInt(R.id.cy_wsp_b2_head, "setTextColor", ink(c, th));
+            paint(c, rv, R.id.cy_wsp_b2_src, "setTextColor", th, T_ACC);
+            paint(c, rv, R.id.cy_wsp_b2_head, "setTextColor", th, T_INK);
             rv.setViewVisibility(R.id.cy_wsp_b2, View.VISIBLE);
             rv.setViewVisibility(R.id.cy_wsp_vrule, View.VISIBLE);
             rv.setOnClickPendingIntent(R.id.cy_wsp_b2, stale ? refreshIntent(c, 391) : CyExtras.openIntent(c, b2.optString("link", ""), 403));
@@ -1032,9 +1078,9 @@ final class CyWidgets {
         boolean upd = isUpdating(c), stale = isStale(c);
         float dens = c.getResources().getDisplayMetrics().density;
         int[] th = theme(c);
+        tintBg(rv, android.R.id.background, th, T_BG);
         if (th != null) {
-            tintBg(rv, android.R.id.background, th[T_BG]);
-            rv.setInt(R.id.cy_wk_empty, "setTextColor", th[T_MUT]);
+            paint(c, rv, R.id.cy_wk_empty, "setTextColor", th, T_MUT);
         }
         rv.removeAllViews(R.id.cy_wk_flip);
         int pages = 0;
@@ -1059,9 +1105,9 @@ final class CyWidgets {
             } else {
                 pg.setTextViewText(R.id.cy_wq_src, dot(kick, o, stale || upd));
             }
-            pg.setInt(R.id.cy_wq_src, "setTextColor", kicker(c, th));
+            paint(c, pg, R.id.cy_wq_src, "setTextColor", th, T_ACC);
             pg.setTextViewText(R.id.cy_wq_head, o.optString("title", ""));
-            pg.setInt(R.id.cy_wq_head, "setTextColor", ink(c, th));
+            paint(c, pg, R.id.cy_wq_head, "setTextColor", th, T_INK);
             pg.setFloat(R.id.cy_wq_head, "setAlpha", upd ? 0.5f : (o.optBoolean("read", false) ? 0.6f : 1f));
             String link = o.optString("link", "");
             String img = o.optString("img", "");
@@ -1107,18 +1153,17 @@ final class CyWidgets {
     static RemoteViews buildDaily(Context c, int wDp, int hDp) {
         RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.cy_widget_daily);
         int[] th = theme(c);
+        tintBg(rv, android.R.id.background, th, T_BG);
         if (th != null) {
-            tintBg(rv, android.R.id.background, th[T_BG]);
-            tintBg(rv, R.id.cy_wd_go, th[T_INK]);
-            rv.setInt(R.id.cy_wd_go, "setTextColor", th[T_BG]);
-            rv.setColorStateList(R.id.cy_wd_prog, "setProgressTintList", android.content.res.ColorStateList.valueOf(th[T_INK]));
-            rv.setColorStateList(R.id.cy_wd_prog, "setProgressBackgroundTintList", android.content.res.ColorStateList.valueOf(th[T_LN]));
+            tintBg(rv, R.id.cy_wd_go, th, T_INK);
+            paint(c, rv, R.id.cy_wd_go, "setTextColor", th, T_BG);
+            bar(rv, R.id.cy_wd_prog, th);
         }
-        rv.setInt(R.id.cy_wd_name, "setTextColor", ink(c, th));
-        rv.setInt(R.id.cy_wd_head, "setTextColor", ink(c, th));
-        rv.setInt(R.id.cy_wd_cnt, "setTextColor", kicker(c, th));
-        rv.setInt(R.id.cy_wd_kick, "setTextColor", kicker(c, th));
-        rv.setInt(R.id.cy_wd_sub, "setTextColor", muted(c, th));
+        paint(c, rv, R.id.cy_wd_name, "setTextColor", th, T_INK);
+        paint(c, rv, R.id.cy_wd_head, "setTextColor", th, T_INK);
+        paint(c, rv, R.id.cy_wd_cnt, "setTextColor", th, T_ACC);
+        paint(c, rv, R.id.cy_wd_kick, "setTextColor", th, T_ACC);
+        paint(c, rv, R.id.cy_wd_sub, "setTextColor", th, T_MUT);
         // the headline takes the room the widget has: one line on a short 4x2, up to four on a tall one
         rv.setInt(R.id.cy_wd_head, "setMaxLines", hDp <= 0 ? 2 : hDp < 170 ? 1 : hDp < 200 ? 2 : hDp < 240 ? 3 : 4);
         rv.setTextViewTextSize(R.id.cy_wd_head, TypedValue.COMPLEX_UNIT_SP, hDp >= 200 ? 21f : 18f);

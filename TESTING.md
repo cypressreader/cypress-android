@@ -3584,3 +3584,4 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - Manage your sites: one row each, trouble first; a long press on a row picks several to move or remove.
 - A podcast (or a folder of only podcasts): cover, "Play latest", plain episode rows with a round play button that starts without opening the page. New counts only episodes since you followed the show.
 - An episode of Darknet Diaries: "Read this episode" sets the words as a story; while it plays the spoken line is marked and the page follows; a tap on a paragraph takes the sound there.
+- Widgets (Android 12+): with Newsprint, Sepia Rosewood or Black & White following the phone, the widgets turn dark at night while the app is closed. Photos look sharp on the open Fold; the page number is not covered by the buttons.

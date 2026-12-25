@@ -120,22 +120,28 @@ public class CyListenWidget extends AppWidgetProvider {
             rv.setInt(R.id.cy_wl_rew, "setColorFilter", c.getColor(R.color.cy_w_photo_text));
             rv.setInt(R.id.cy_wl_next, "setColorFilter", c.getColor(R.color.cy_w_photo_text));
             rv.setInt(R.id.cy_wl_play, "setBackgroundResource", R.drawable.cy_w_play_bg);
+            CyWidgets.tintBg(rv, R.id.cy_wl_play, null, 0);
             rv.setInt(R.id.cy_wl_play, "setColorFilter", c.getColor(R.color.cy_w_forest));
         } else {
             rv.setViewVisibility(R.id.cy_wl_bg, View.GONE);
             rv.setViewVisibility(R.id.cy_wl_veil, View.GONE);
             rv.setViewVisibility(R.id.cy_wl_art, View.VISIBLE);
             rv.setImageViewResource(R.id.cy_wl_art, R.drawable.cy_w_mark);
+            CyWidgets.tintBg(rv, android.R.id.background, th, CyWidgets.T_BG);
+            CyWidgets.tintBg(rv, R.id.cy_wl_play, th, CyWidgets.T_INK);
+            rv.setInt(R.id.cy_wl_play, "setBackgroundResource", R.drawable.cy_w_pill_bg);
+            if (th == null) rv.setInt(R.id.cy_wl_play, "setColorFilter", c.getColor(R.color.cy_w_brass));
+            else CyWidgets.paint(c, rv, R.id.cy_wl_play, "setColorFilter", th, CyWidgets.T_BG);
             if (th != null) { // the app's theme (Android 12+)
-                CyWidgets.tintBg(rv, android.R.id.background, th[0]);
-                rv.setInt(R.id.cy_wl_rew, "setColorFilter", CyWidgets.ink(c, th));
-                rv.setInt(R.id.cy_wl_next, "setColorFilter", CyWidgets.ink(c, th));
-                rv.setColorStateList(R.id.cy_wl_prog, "setProgressTintList", android.content.res.ColorStateList.valueOf(CyWidgets.ink(c, th)));
-                rv.setColorStateList(R.id.cy_wl_prog, "setProgressBackgroundTintList", android.content.res.ColorStateList.valueOf(th[4]));
+                CyWidgets.paint(c, rv, R.id.cy_wl_art, "setColorFilter", th, CyWidgets.T_ACC);
+                CyWidgets.tintBg(rv, R.id.cy_wl_art, th, CyWidgets.T_BG);
+                CyWidgets.bar(rv, R.id.cy_wl_prog, th);
+                CyWidgets.paint(c, rv, R.id.cy_wl_rew, "setColorFilter", th, CyWidgets.T_INK);
+                CyWidgets.paint(c, rv, R.id.cy_wl_next, "setColorFilter", th, CyWidgets.T_INK);
             }
-            rv.setInt(R.id.cy_wl_kick, "setTextColor", CyWidgets.kicker(c, th));
-            rv.setInt(R.id.cy_wl_title, "setTextColor", CyWidgets.ink(c, th));
-            rv.setInt(R.id.cy_wl_sub, "setTextColor", CyWidgets.muted(c, th));
+            CyWidgets.paint(c, rv, R.id.cy_wl_kick, "setTextColor", th, CyWidgets.T_ACC);
+            CyWidgets.paint(c, rv, R.id.cy_wl_title, "setTextColor", th, CyWidgets.T_INK);
+            CyWidgets.paint(c, rv, R.id.cy_wl_sub, "setTextColor", th, CyWidgets.T_MUT);
         }
         int bar = art != null ? R.id.cy_wl_prog2 : R.id.cy_wl_prog;
         rv.setViewVisibility(R.id.cy_wl_prog, View.GONE);
