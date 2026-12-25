@@ -1,7 +1,7 @@
 {
- "at": "2026-12-25T11:42:57.895Z",
- "app": "1.508",
- "web": "2026.12.25a",
+ "at": "2026-12-25T17:12:05.873Z",
+ "app": "1.509",
+ "web": "2026.12.25b",
  "day": 20812,
  "situations": [
   {
@@ -61,7 +61,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The first card's headline is clipped at the top, directly under the tab bar. This is probably just normal scrolling, but the top card has no border on top, so it looks cut off."
+     "what": "On the first story card the \"+13 more sites\" line is indented slightly further than the time line above it, so the two lines don't share a left edge."
     }
    ]
   },
@@ -70,7 +70,12 @@
    "situation": 1,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The \"Deadline\" cover story headline is set small, sitting alone under the big picture. There is a large empty gap below it before the divider line."
+    }
+   ]
   },
   {
    "file": "01-story.jpg",
@@ -84,19 +89,19 @@
    "situation": 1,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The result rows are misaligned. The source line, headline and snippet each start at a different left edge, and the \"9 hr ago\" time uses a different typeface from the neighbouring \"You read this\" text."
+    }
+   ]
   },
   {
    "file": "01-comic.jpg",
    "situation": 1,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The comic page background is a light grey, while the bars above and below are white. This leaves a visible mismatch in tone, and there is a large empty area under the caption."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-arabic.jpg",
@@ -152,7 +157,20 @@
    "situation": 2,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "broken",
+     "what": "In the left search pane the result headlines and summaries run off the right edge and are cut off mid-word (\"harb\", \"plan a\", \"(Ha\"), so the stories cannot be read in full."
+    },
+    {
+     "how_bad": "ugly",
+     "what": "The round chip next to \"2 stories · 2 new\" is sliced off at the pane edge and reads \"Follc\", so it looks broken and is hard to tap."
+    },
+    {
+     "how_bad": "small",
+     "what": "The \"9 hr ago\" time in the second result is in a typewriter-style font that does not match the other labels."
+    }
+   ]
   },
   {
    "file": "02-comic.jpg",
@@ -176,7 +194,7 @@
    "seen": [
     {
      "how_bad": "ugly",
-     "what": "In the Newsprint theme thumbnail under Paper, the word \"Today\" is too big for its small card and breaks onto two lines, leaving a lone \"y\" below. The other thumbnails show it on one line."
+     "what": "In the Newsprint theme tile the word \"Today\" wraps and breaks into \"Toda\" and \"y\", spilling out of its small preview."
     }
    ]
   },
@@ -206,12 +224,7 @@
    "situation": 3,
    "screen": "A story, first page",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The drop cap \"O\" at the start of the first paragraph is much bigger than the text beside it and sits low, so it looks detached from the word \"fficials\". Only the first two lines wrap beside it, so the opening word reads awkwardly."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "03-search.jpg",
@@ -248,8 +261,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "On the cover, the red 'FRIDAY MORNING' line and the grey 'DECEMBER 25' line below it sit almost touching, and the red text is fairly faint against the busy photo."
+     "how_bad": "ugly",
+     "what": "The date line 'FRIDAY EVENING DECEMBER 25' on the cover is thin, faint grey text over a busy, light part of the picture, so it is hard to read."
     }
    ]
   },
@@ -317,7 +330,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "At the top of the list, just under the tabs, a line of text is sliced in half by the header edge. This is the list scrolling under the header, but the header does not hide it cleanly."
+     "what": "The first story at the top of the left list is cramped. Its \"HARBOR\" label is pressed right against the tab bar line, and unlike the stories below it, it has no square marker."
     }
    ]
   },
@@ -340,7 +353,12 @@
    "situation": 5,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "broken",
+     "what": "On the left pane the search results are cut off at the pane's right edge. The headlines and snippets are chopped mid-word (\"night of deb\", \"nigh\"), and a filter button at the right is sliced to just an \"F\", so results cannot be fully read."
+    }
+   ]
   },
   {
    "file": "05-comic.jpg",
@@ -357,7 +375,7 @@
    "seen": [
     {
      "how_bad": "ugly",
-     "what": "The picture in the Arabic story is squashed into a wide, short strip. The tower and trees look flattened and cropped compared with the same picture in the other screens."
+     "what": "The story picture in the Arabic story is squashed into a short, wide strip, so the barn and combine are cropped and look distorted compared with the same picture elsewhere."
     }
    ]
   },
@@ -387,7 +405,16 @@
    "situation": 6,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The '+13 more sites' text on the first card is indented a little further than the 'min ago' line above it, so the left edges don't line up. The other cards keep these details on one line."
+    },
+    {
+     "how_bad": "small",
+     "what": "The first card (Courier) has no small square marker before its site name, while the Beacon, Ledger and Signal cards do. The label rows look misaligned between cards."
+    }
+   ]
   },
   {
    "file": "06-all.jpg",
@@ -410,8 +437,12 @@
    "found": [],
    "seen": [
     {
+     "how_bad": "ugly",
+     "what": "The black 'Offline · showing downloaded stories' label sits tight against the bottom of the search box, so it looks jammed into the field's border instead of sitting below it. The search field also sits crowded against the top of the screen."
+    },
+    {
      "how_bad": "small",
-     "what": "The \"Offline · showing saved stories\" label sits jammed against the bottom edge of the search box, almost touching it, so the two look crowded and misaligned."
+     "what": "In the second result, the 'HARBOR 9 hr ago' line uses a typewriter-style font, while the first result's 'You read this Dec 25' line uses the regular font. The two result rows look inconsistent."
     }
    ]
   },
@@ -451,7 +482,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The lead story's headline is cut off with an ellipsis after four lines, while the summary below is also cut off by the bottom bar. This is a design truncation, but the 'Harbor' banner is a flat purple that does not fit the rosewood theme."
+     "what": "The purple striped banner with the site name 'Harbor' is a bright violet that clashes with the warm rosewood and sepia palette around it."
     }
    ]
   },
@@ -467,7 +498,12 @@
    "situation": 7,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The '9 hr ago' time is set in a typewriter-style font, unlike the 'You read this Dec 25' label beside it on the first result. The two result rows look mismatched."
+    }
+   ]
   },
   {
    "file": "07-saved.jpg",
@@ -509,19 +545,14 @@
    "situation": 8,
    "screen": "Settings",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the Theme picker the Newsprint, Sepia Rosewood and Black & White previews are dark mini-screens, so they look like they belong to a different color theme than the light-paper names suggest. This is only a minor mismatch."
-    }
-   ]
+   "seen": []
   }
  ],
  "looked": {
   "model": "claude-sonnet-5-5",
   "screens": 60,
   "read": 113261,
-  "wrote": 972,
+  "wrote": 1492,
   "cost": 0.24
  }
 }
