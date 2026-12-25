@@ -152,10 +152,9 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  await p.evaluate(()=>{const r=document.querySelector('#rd');r&&r.classList.add('fpeek')}).then(()=>p.tap('#mo'))/* R-10 peek */;await p.tap('[data-act="upnext"]');await W(100);
  ck('listen','add to up next',await E(()=>S.lq.length===1));
  const nextLink=await E(()=>{const b=cur.find(a=>a.link.includes('beta'));S.lq=[b.link];save();return b.link});
- await p.evaluate(()=>document.querySelector('#rp').click());await W(200);ck('listen','up next listed in playback menu',await E(()=>document.querySelectorAll('#upn .upi').length===1));
- await p.selectOption('#slp','15');await W(100);ck('listen','sleep timer set',await E(()=>SLEEP.t&&/min left/.test($('#slpm').textContent)));
- await p.selectOption('#slp','0');
- await p.evaluate(()=>document.querySelector('#rp').click());
+ await p.evaluate(()=>document.querySelector('#rp').click());await W(600);ck('listen','the menu line opens the one full player, already playing',await E(()=>$('#tdr').open&&TTS.on&&!$('#pb')));
+ await E(()=>{tdr.fold('sl');document.querySelector('#tdr [data-g=sl] [data-v="15"]').click()});await W(100);ck('listen','sleep timer set',await E(()=>SLEEP.t&&SLEEP.min==15));
+ await E(()=>{setSleep('0');ttsStop();$('#tdr').close()});
  // quote voice
  await E(()=>{S.qvoice='auto';const b=$('.cols .body p');b.textContent='He said “this is a quoted line” and left.';ttsCollect()});
  ck('listen','quote words flagged',await E(()=>TTS.words.filter(w=>w.q).length===5),await E(()=>JSON.stringify(TTS.words.slice(0,9).map(w=>w.t+':'+!!w.q))));

@@ -9,11 +9,11 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'
   return r.fulfill({status:400,headers:h,contentType:'application/json',body:'{"error":"Bad link"}'})});
  await p.goto('file://'+APP);await p.waitForTimeout(1200);await p.click('text=Get started').catch(()=>{});
  const mk=id=>`({feedId:S.feeds[0].id,title:'A long headline about something that happened today '+${id},link:'https://s.test/story-${id}',date:Date.now(),summary:'s',img:'https://img.test/a.jpg'})`;
- /* C11 (2026-11-06): the unused shareUrl is gone; shareLink is what Share uses. No CyPress link means no "Read this in CyPress:" lead */
+ /* C11 (2026-11-06): the unused shareUrl is gone; shareLink is what Share uses. */
  let u=await p.evaluate(`shareLink(${mk(1)})`);ck('a short link when the worker answers',u==='https://cypressreader.com/s/abc1234',u);
  const c1=calls;u=await p.evaluate(`shareLink(${mk(1)})`);ck('the same story shared again needs no new request',u==='https://cypressreader.com/s/abc1234'&&calls===c1,u+' '+calls);
- ck('a CyPress link is led by "Read this in CyPress:"',await p.evaluate(`shareText(${mk(1)},'https://cypressreader.com/s/abc1234')`)==='Read this in CyPress: https://cypressreader.com/s/abc1234');
+ const lead=await p.evaluate(`shareText(${mk(1)},'https://cypressreader.com/s/abc1234')`);ck('the message is the headline in quotes, the site and the link, and never the app',/^“A long headline[^\n]*”\n[^\n]+\nhttps:\/\/cypressreader\.com\/s\/abc1234$/.test(lead)&&!/Read this/.test(lead),lead);
  mode='bad';u=await p.evaluate(`shareLink(${mk(3)})`);ck('when the worker refuses, the site\'s own address is used',u==='https://s.test/story-3',u);
- const tx=await p.evaluate(`shareText(${mk(3)},'https://s.test/story-3')`);ck('without a CyPress link the message is the headline and the address, no CyPress lead',!/CyPress/.test(tx)&&/^A long headline[^\n]*\nhttps:\/\/s\.test\/story-3$/.test(tx),tx);
+ const tx=await p.evaluate(`shareText(${mk(3)},'https://s.test/story-3')`);ck('without a CyPress link the message ends in the site\'s own address',/^“A long headline[^\n]*”\n[^\n]+\nhttps:\/\/s\.test\/story-3$/.test(tx),tx);
  ck('no page errors',!errs.length,errs[0]);
  await b.close();console.log('share_short',bad?bad+' FAILED':'all passed');process.exit(bad?1:0)})();

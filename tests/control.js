@@ -19,7 +19,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
   render();await w(500);const c=document.querySelector('#grid .card');qaOpen(c,100,200);out.qa=[...document.querySelectorAll('#qa button')].map(x=>x.textContent);qaClose&&qaClose();
   /* highlights */
   S.hl=[{q:'A sentence worth keeping from the story.',t:now,c:'y',art:{title:'Story title',link:'https://w.test/0',ft:'Source',fc:'#369',date:now}}];S.sel='notes';render();await w(400);
-  out.hlCards=document.querySelectorAll('#grid .hlc').length;out.exportBtns=document.querySelectorAll('#grid [data-hexport]').length;out.oldBtns=document.querySelectorAll('#grid [data-hcopy]').length;
+  out.hlCards=document.querySelectorAll('#grid .hlc').length;out.exportBtns=document.querySelectorAll('#grid [data-hexport]').length;out.oldBtns=document.querySelectorAll('#grid [data-hcopy="1"]').length;
   out.md=hlMarkdown();
   /* shelf */
   S.saved=items[f.id].slice(0,3).map(a=>({...a,st:now}));S.sel='saved';render();await w(500);out.shelfBtn=!!document.querySelector('[data-shelfplay]')||!('speechSynthesis' in window);

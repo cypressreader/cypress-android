@@ -87,8 +87,6 @@ if(touch){
  // settings from inside reader
  await tap('#mo');await p.waitForTimeout(200);ck(vp,'more menu opens',await E(()=>!$('#mn').hidden));
  await p.keyboard.press('Escape');await p.waitForTimeout(150);/* the More menu is a modal sheet now: close it with Escape */
- // playback menu
- if(await p.$('#rp')){await tap('#rp');await p.waitForTimeout(200);ck(vp,'playback menu opens',await E(()=>!$('#pb').hidden));await tap('#rp');await p.waitForTimeout(100)}
  // read aloud does not throw
  if(await p.$('#ra')){await tap('#ra');await p.waitForTimeout(400);await tap('#ra');await p.waitForTimeout(200);await E(()=>ttsStop())}
  // site view
