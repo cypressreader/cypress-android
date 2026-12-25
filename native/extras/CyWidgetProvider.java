@@ -66,6 +66,7 @@ public class CyWidgetProvider extends AppWidgetProvider {
     @Override
     public void onEnabled(Context context) {
         CyWidgets.arm(context, false);
+        CyExtras.widgetPlaced(context);
     }
 
     @Override

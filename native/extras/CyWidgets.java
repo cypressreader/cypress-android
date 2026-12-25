@@ -627,7 +627,8 @@ final class CyWidgets {
             if (pages == 0) {
                 rv.setViewVisibility(R.id.cy_flipper, View.GONE);
                 rv.setViewVisibility(R.id.cy_wt_empty, View.VISIBLE);
-                rv.setTextViewText(R.id.cy_wt_empty_t, upd ? "Updating…" : "Open CyPress to load your stories");
+                rv.setViewVisibility(R.id.cy_wt_controls, View.GONE);
+                rv.setTextViewText(R.id.cy_wt_empty_t, upd ? "Updating…" : CyExtras.emptyText(c));
                 PendingIntent open = CyExtras.openIntent(c, null, 300);
                 rv.setOnClickPendingIntent(android.R.id.background, open);
                 rv.setOnClickPendingIntent(R.id.cy_wt_empty, open);
@@ -677,7 +678,8 @@ final class CyWidgets {
             RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.cy_widget_top);
             rv.setViewVisibility(R.id.cy_flipper, View.GONE);
             rv.setViewVisibility(R.id.cy_wt_empty, View.VISIBLE);
-            rv.setTextViewText(R.id.cy_wt_empty_t, "Open CyPress to load your stories");
+            rv.setViewVisibility(R.id.cy_wt_controls, View.GONE);
+            rv.setTextViewText(R.id.cy_wt_empty_t, CyExtras.emptyText(c));
             PendingIntent open = CyExtras.openIntent(c, null, 300);
             rv.setOnClickPendingIntent(android.R.id.background, open);
             rv.setOnClickPendingIntent(R.id.cy_wt_empty, open);
@@ -847,7 +849,7 @@ final class CyWidgets {
             rv.setViewVisibility(R.id.cy_wsp_hrule, View.GONE);
             rv.setViewVisibility(R.id.cy_wsp_bottom, View.GONE);
             rv.setViewVisibility(R.id.cy_wl_empty, View.VISIBLE);
-            rv.setTextViewText(R.id.cy_wl_empty_t, upd ? "Updating…" : "Open CyPress to load headlines");
+            rv.setTextViewText(R.id.cy_wl_empty_t, upd ? "Updating…" : CyExtras.emptyText(c));
             PendingIntent open = stale ? refreshIntent(c, 391) : CyExtras.openIntent(c, null, 390);
             rv.setOnClickPendingIntent(android.R.id.background, open);
             rv.setOnClickPendingIntent(R.id.cy_wl_empty, open);
@@ -1091,7 +1093,7 @@ final class CyWidgets {
         if (pages == 0) {
             rv.setViewVisibility(R.id.cy_wk_flip, View.GONE);
             rv.setViewVisibility(R.id.cy_wk_empty, View.VISIBLE);
-            rv.setTextViewText(R.id.cy_wk_empty, upd ? "Updating…" : "Open CyPress to load headlines");
+            rv.setTextViewText(R.id.cy_wk_empty, upd ? "Updating…" : CyExtras.emptyText(c));
             rv.setOnClickPendingIntent(android.R.id.background, CyExtras.openIntent(c, null, 500));
         } else {
             rv.setViewVisibility(R.id.cy_wk_flip, View.VISIBLE);
