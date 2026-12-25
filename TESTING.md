@@ -3541,3 +3541,12 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] **On the phone (25 Dec 2026, picks Offline 1 to 3, Safety 2, Books 1):** in airplane mode after a full close, The Daily's pictures and the World Edition's paintings show; a book set to Pages never cuts its last line; a link opened from another app carries its own site's name. The shared-story page's preview card (the address instead of the sender's name) needs the site worker published once: David's call.
 
 - [ ] **On the phone (25 Dec 2026, picks Outside 1 to 3):** place any CyPress widget with the app never opened to Settings: it fills by itself in a minute or two ("Getting your stories" meanwhile); through the day the Headlines widget keeps the same six stories in the same order until the next edition, unless three of your sites report something new; tapping The Daily notice opens The Daily with that very story on the cover (or first on The Front Page when its picture is small); the big-news notice works again.
+
+## Picks rounds 2 to 4 (25 Dec 2026, after 1.508) - implemented, unverified on a phone
+- The Daily cover on the phone: the whole photo, one headline, and the smaller headlines standing just below the cover.
+- The magazine cover on the Fold: the whole picture shows, and its colors are its own.
+- Evening bars and pages in Cypress: no blue haze.
+- The Daily stops after its first stories: "Show N more from today" opens the rest and keeps your place.
+- After three days away: "While you were away" stands under the cover, with "Read these".
+- A fresh install: the first screen shows today's magazine cover and "Read today's issue".
+- A story's lead photo carries its caption and who took it, also after the story was saved for offline.
