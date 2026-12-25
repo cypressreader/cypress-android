@@ -787,7 +787,7 @@ html.rmo .card>.rib.ribnew,html.lowp .card>.rib.ribnew{animation:none}
 #grid .dq .card.dq-c{flex:0 0 min(78%,300px);scroll-snap-align:start;min-height:0;aspect-ratio:auto;padding:16px 18px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);display:flex;flex-direction:column;gap:8px}
 #grid .dq .card.dq-c{touch-action:pan-x pan-y}
 @media(min-width:700px){.dq{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));overflow:visible;scroll-snap-type:none}#grid .dq .card.dq-c{flex:none;min-width:0}}
-#grid .dq .card.dq-c img,#grid .dq .card.dq-c .ov,#grid .dq .card.dq-c .why,#grid .dq .card.dq-c .star{display:none}
+#grid .dq .card.dq-c img,.dq .card.dq-c>pf-i,#grid .dq .card.dq-c .ov,#grid .dq .card.dq-c .why,#grid .dq .card.dq-c .star{display:none}
 #grid .dq .card.dq-c,#grid .dq .card.dq-c h3,#grid .dq .card.dq-c p,#grid .dq .card.dq-c time,#grid .dq .card.dq-c .rt{color:var(--ink);text-shadow:none}
 #grid .dq .card.dq-c .src,#grid .dq .card.dq-c .also{color:var(--mut)}
 #grid .dq .card.dq-c h3{font-size:19px;line-height:1.2;margin:0}
@@ -3604,7 +3604,7 @@ html.rdx .cols.tplb img.hero{aspect-ratio:16/9;max-height:calc(var(--ih)*.42)}
 /* cluster F: genres */
 /* cluster 3: the data whispers */
 .dcv-prog{padding-bottom:26px;position:relative;z-index:1}/* z-index: the photograph's shading was drawn over its buttons (David's picture, 22 Dec 2026) *//* 7 Dec check-up: the gold frame is drawn 12px in (2px thick); at 14px the player bar sat on it */
-.dcov .dgp.qp{background:none;border:0;padding:0;gap:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.dcov .dgp.qp,#grid>.dgp.qp{background:none;border:0;padding:0;gap:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 .qp-l{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;padding:8px 2px;border-top:1px solid rgba(255,255,255,.2);font:italic 400 14px var(--serif,Georgia,serif);color:rgba(255,255,255,.88)}
 .qp-l:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .qp-s.qtk{animation:qtk .4s var(--ease-out)}.ckm{margin-left:6px;vertical-align:-1px;animation:ckin .4s var(--ease-out) both}@keyframes qtk{from{opacity:0;transform:translateY(6px)}}@keyframes ckin{from{opacity:0}}/* A8 */
@@ -4141,7 +4141,7 @@ body.narrow .dcov{min-height:max(400px,calc(100svh - 215px - env(safe-area-inset
 .dcov.dct-fb .dcv-art>svg{opacity:1}
 .dcov.dct-fb .dcv-art::after{background-image:var(--pat),linear-gradient(160deg,rgba(14,90,58,.35),rgba(8,40,28,.15) 45%,rgba(8,40,28,.45));background-size:96px 96px,auto;mix-blend-mode:normal;opacity:.9}
 .dcov.dct-fb .dcv-sh{background:linear-gradient(180deg,rgba(4,22,15,.42) 0%,rgba(4,22,15,.12) 30%,rgba(4,22,15,.5) 60%,rgba(3,18,12,.88) 100%)}
-.dcv-art>img.lo{filter:var(--cover-filter) blur(.4px)}
+.dcv-art>img.lo{filter:var(--cover-filter) blur(.4px)}.dcov .dcv-art>img.cvs.cvs{object-fit:contain;object-position:50% 34%!important;filter:var(--cover-filter)}.dcov .dcv-art>img.cvb{filter:blur(26px) brightness(.7);transform:scale(1.12)}
 @media(min-width:900px){.dcov.dct-type .dcv-lead h2,.dcov.dct-fb .dcv-lead h2{font-size:clamp(44px,6.6vw,92px)}.dcov.dct-type .dcv-lead.long h2,.dcov.dct-fb .dcv-lead.long h2{font-size:clamp(38px,5.4vw,76px)}.dcov.dct-min .dcv-lead h2{font-size:clamp(40px,6vw,84px)}.dcov.dct-min .dcv-lead.long h2{font-size:clamp(36px,4.8vw,68px)}}
 /* Sunday: the week panel fits its content instead of a big mostly-empty card */
 #grid.gen-sun .dg.wk .wkhero{padding:clamp(16px,3vw,22px) clamp(18px,3.4vw,28px)}
@@ -7586,13 +7586,15 @@ const INFL=new Map();
 /* B95: at most six feeds are read at the same time (the same six-slot pool the picture fetches use); the rest wait their turn, so a long list or an import never opens dozens of connections at once */
 const LDQ=[];let LDN=0;const inView=f=>S.sel==='s:'+f.id||(!!f.folder&&S.sel==='f:'+f.folder);/* the site or folder on screen jumps the queue whenever a slot frees up, even if you opened it after the refresh began *//* 1.312: ten sites at a time on Wi-Fi (six on mobile data, data saver or low power) */const onWifi=()=>{const k=netKind();return k==='wifi'||(k==='unknown'&&!(navigator.connection&&navigator.connection.saveData))},ldSlot=(f,front)=>LDN<(onWifi()&&!(()=>{try{return DEV.powerSave||DEV.dataSaver}catch(e){return false}})()?10:6)?(LDN++,Promise.resolve()):new Promise(r=>LDQ[front?'unshift':'push']({r,f}))/* deep dive 3: a site that already downloaded and gave its slot back while waiting goes to the FRONT when it takes one again, else nothing showed until almost every site was in (19 s with 128 sites; now about 1.5 s) */;const ldFree=()=>{const i=LDQ.findIndex(e=>inView(e.f)),e=LDQ.splice(i<0?0:i,1)[0];if(e)e.r();else LDN--};
 function load(f,fresh){/* FR15: nothing is downloaded on first run until setup is finished (the sample list behind the welcome screen is never fetched) */if(!S.onboarded)return Promise.resolve();if(INFL.has(f.id))return INFL.get(f.id);/* a refresh joins a download already running (a second forced fetch per site doubled the round on long lists and tripped Google News rate limits, 1.291) */const p=(async()=>{await ldSlot(f);/* David 2026-11-05: the slot is handed back while a downloaded feed waits for the scroll to stop (up to 60 s), so other sites keep downloading; it is taken again to parse */let held=true;const sl={free(){if(held){held=false;ldFree()}},async take(){if(!held){await ldSlot(f,1);held=true}}};try{if(!S.feeds.includes(f))return;return await load0(f,fresh,sl)}finally{sl.free()}})().finally(()=>INFL.delete(f.id));INFL.set(f.id,p);return p}
+/* a site whose list is not in time order has put its biggest story first: its top three count for more. A list by time gets nothing */
+function topMark(l){const d=l.map(a=>a.date).filter(Boolean);let n=0;for(let i=1;i<d.length;i++)if(d[i]>d[i-1])n++;const by=d.length>=8&&n/(d.length-1)>=.3;l.forEach((a,i)=>{if(by&&i<3)a.tp=i+1;else delete a.tp})}
 async function load0(f,fresh,sl){
  const pre=LPC.delete(f.id);if(S.offline){state[f.id]=(items[f.id]||[]).length?'ok':'err';if(pre)LP.f++;pfBar();loadRender();return}
  state[f.id]='load';if(!pre)LP.t++;pfBar();
  const cb=u=>u+(u.includes('?')?'&':'?')+'_cp='+Date.now();
  let got=null,cut=0;try{got=(await loadFeed(f,fresh,sl)).map(fixA);state[f.id]='ok'}catch(e){state[f.id]='err';(FLG[f.id]=FLG[f.id]||[]).err=String(e&&e.message||e);tip('health');/* David 2026-11-05: leaving the app mid-refresh cut every open connection at once and half the sites showed (offline) and then rested. A cut in the background is not the site's fault: keep its stories, count no failure, and ask again when the app is back */if((FLG[f.id]||{}).nb||document.hidden&&(FLG[f.id]||[]).length&&(FLG[f.id]||[]).every(x=>!/HTTP \d|timed out|bot check|no readable|empty reply|came back empty/.test(x))){cut=1;state[f.id]=(items[f.id]||[]).length?'ok':'wait';S.lastLoad=0}if(!(e&&e.message==='no site')&&navigator.onLine){/* why every route failed (timed out, HTTP 403...) and whether the app was in the background: only reasons, never sites, so the error counts can tell a broken feed from a dozing phone */const why=[...new Set(((FLG[f.id]||[]).join(' ').match(/timed out|HTTP \d+|blocked or offline|empty reply|bot check|no readable/g)||[]))].join(', ');elog('feed '+(f.title||'').slice(0,20),(e&&e.message||e)+(why?' ('+why+')':'')+(document.hidden?' in background':''));if(!document.hidden){const c=CATY.find(c=>c[2]===f.url);if(c)ux('cf',String(c[1]).replace(/[^\w ]/g,'').slice(0,14)+':'+((why.match(/HTTP \d+/)||[])[0]||(why||'x')[0]).replace('HTTP ',''))}}}
  if(!S.feeds.includes(f)){delete items[f.id];delete state[f.id];LP.f++;pfBar();return}
- if(got){got=noTwins(got).filter(a=>!isCouponSpam(a));/* B22: a feed's stories must be from its own site - drop strays from any aggregation path that skipped the onSite filter */
+ if(got){topMark(got);got=noTwins(got).filter(a=>!isCouponSpam(a));/* B22: a feed's stories must be from its own site - drop strays from any aggregation path that skipped the onSite filter */
   try{const sd=siteOf(f);/* audit E04-2: a link-sharing site (Hacker News, Lobsters) links to OTHER sites by design, and this filter left only its self posts. When more than half of a list points off-site that is what the site is, not strays: every story stays. */if(sd&&got.length>3&&got.filter(a=>!a.os&&!a.audio&&!onSite(host(a.link),sd)).length>got.length/2)got.forEach(a=>{a.os=1});if(sd){const n0=got.length;got=got.filter(a=>{if(a.os||a.audio/* a podcast's list lives on its host (megaphone, simplecast), its episodes link to the show's own site: never off-site */)return true;return onSite(host(a.link),sd)});if(n0>got.length)(FLG[f.id]=FLG[f.id]||[]).push('dropped '+(n0-got.length)+' off-site stories')}}catch(e){}
   {const o=items[f.id],fut=Date.now()+3e6;if(o)got.forEach(a=>{if(a.date>fut){const p=o.find(x=>x.link===a.link);if(p&&p.date)a.date=p.date}})
    /* audit E03-4: a story whose date is missing or unreadable (a French month name) counted as 1970 and its whole site sank below everything, for good. It gets the time it was first seen instead: the date it was given last time, else now, in list order - half a day back on a site's very first load, so thirty old stories do not arrive as breaking news. */
@@ -7600,7 +7602,7 @@ async function load0(f,fresh,sl){
   /* 22 Dec 2026: ESPN stamps its whole list with the minute the list was made, so nine stories arrived as 'just now' and filled the front page. Three or more stories with the very same time: a story seen before keeps its time, the others are spaced out by their place in the list, and only the first counts as new. */
   {const o=items[f.id]||[],by=new Map(o.map(x=>[x.link,x])),c={};got.forEach(a=>{if(a.date)(c[a.date]=c[a.date]||[]).push(a)});for(const k in c)if(c[k].length>=3)c[k].forEach((a,i)=>{const p=by.get(a.link);if(p&&p.date&&p.date<=a.date)a.date=p.date;else a.date-=i*27e5})}
   /* David 2026-11-16: The Verge's feed lists only its 10 newest stories (8 after its shopping deals), while its homepage has dozens. Stories that dropped off a short feed in the last 2 days stay, up to 30 per site */
-  {const o=items[f.id];if(o&&got.length<30){const have=new Set(got.map(a=>a.link)),t=Date.now()-1728e5;got=noTwins(got.concat(o.filter(a=>a.link&&!have.has(a.link)&&a.date>t))).slice(0,30)}}
+  {const o=items[f.id];if(o&&got.length<30){const have=new Set(got.map(a=>a.link)),t=Date.now()-1728e5;got=noTwins(got.concat(o.filter(a=>a.link&&!have.has(a.link)&&a.date>t).map(a=>{delete a.tp;return a}))).slice(0,30)}}
   items[f.id]=got;dropGeneric(got);shortNote(f,got);epKeep(f)}
  if(!cut){const pv=S.health[f.id]||{},now=Date.now();const lv=FLG[f.id]||{},vl=lv.val||{};S.health[f.id]=state[f.id]==='ok'?(vl.etag||vl.lm?{ok:now,etag:vl.etag,lm:vl.lm}:{ok:now}):(navigator.onLine?{...pv,fail:now,fn:(pv.fn||0)+1,ff:pv.ff||now,ra:lv.ra||0}:pv)}saveSoon();
  LP.f++;pfBar();
@@ -8319,7 +8321,7 @@ function render0(){
  if(S.group!==false&&S.sel!=='saved')cur=group(cur);
  /* design review 8 (11 Dec 2026): a search lists the stories whose HEADLINE has the words first (newest first within each), then the ones that matched only in their text */
  if(q){const h=a=>{const t=qN(a.title);return a.srk=a.rk?4:t.includes(QW.p)?0:QW.all(t)?1:qHay(a).includes(QW.p)?2:3};/* the exact words in the headline, then all of them in the headline, then the rest */cur=cur.map((a,i)=>[a,i]).sort((x,y)=>h(x[0])-h(y[0])||x[1]-y[1]).map(x=>x[0])}
- if(S.sel==='all'&&!q){if(wireOn())cur=wireList(cur);else if(smartOn()){cur=smartAll(cur);SMARTV=true}else cur=capList(cur)}
+ if(S.sel==='all'&&!q){if(wireOn())cur=wireList(cur);else if(smartOn()){cur=smartCap(cur);SMARTV=true}else cur=capList(cur)}
  else if(wireOn()&&wireSel()&&!q&&!inSaved)cur=wireList(cur);
  if(!cur.length){
   const busy=fs.some(f=>state[f.id]==='load'||!state[f.id]);
@@ -8520,7 +8522,7 @@ function nnTap(){const b=nnBtn(),m=$('main'),g=$('#grid');
 function wireLoad(){WIRE.pillT=Date.now();WIRE.fresh=new Set(WIRE.pend.map(a=>a.link));WIRE.order=null;WIRE.known=null;WIRE.anchor=null;WIRE.settled=true;render();markFresh();const m=$('main');if(m)m.scrollTop=0}
 /* the ranking is made once; later renders only re-use it. Returns the list to show; WIRE.pend holds stories that arrived since */
 function wireList(cur0){
- const rank=l=>S.sel!=='all'?l:smartOn()?smartAll(l):capList(l);
+ const rank=l=>S.sel!=='all'?l:smartOn()?smartCap(l):capList(l);
  /* changing how the list is sorted or limited is a deliberate request to rank again */
  {const sig=[S.sort,S.capn,S.group,S.hideRead].join('|');if(WIRE.sig!==sig){WIRE.sig=sig;WIRE.order=null;WIRE.known=null;WIRE.anchor=null}}
  if(!WIRE.order){
@@ -9533,7 +9535,7 @@ function whyMatters(a){
  return parts.length?parts.join(' · '):'';
 }
 /* 17 and 18: the edition report card, and the daily reading goal */
-const goalOf=()=>S.goal==null?15:Math.max(0,Math.min(240,+S.goal||0));
+const goalOf=()=>S.goal==null?(Object.values(S.st&&S.st.d||{}).filter(d=>d&&d.m>=15).length>2?15:0):Math.max(0,Math.min(240,+S.goal||0));
 const readToday=()=>{const d=S.st&&S.st.d&&S.st.d[edDay()];return d?d.m:0};
 function goalHtml(){
  const g=goalOf(),m=Math.round(readToday()*10)/10;
@@ -10088,6 +10090,7 @@ function dayScore(a,aff,now){
  if(age<12){const t=a.title||'';if(DAYK1.test(t)){s*=1.8;why='Flagged as breaking news.'}else if(DAYK2.test(t)){s*=1.3;why='Marked as live, updated or exclusive.'}}
  /* how many sites are on it counts for more than an hour or two of freshness: the front page is the day's biggest stories, not its newest */const n=(a.more||[]).length,dk=deskCov(a);if(n){s*=Math.min(3,1+.5*n);if(!why)why='Covered by '+(n+1)+' sites.'}
  if(dk){s*=Math.min(2.6,1+Math.log2(+dk.n)*.35);if(!why||/^Covered by/.test(why)&&+dk.n>n+1)why=dk.n+' outlets are on this story.'}
+ if(a.tp&&age<24){s*=[2,1.6,1.3][a.tp-1];if(!why)why='A top story at '+fof(a).title+'.'}
  if(!why&&lk>=4)why='Like stories you have given a thumbs up.';
  if(!why&&dayAffinity.fin&&dayAffinity.fin[a.feedId])why='You finish most stories from '+fof(a).title+'.';
  if(!why&&af>=1.15)why='You often read '+fof(a).title+'.';
@@ -10125,6 +10128,7 @@ function smartAll(cur){
  const r=dayRank(cur,cur,'all'),seen=new Set(r.map(a=>a.link));
  return mixBy(r.concat(cur.filter(a=>!seen.has(a.link))));
 }
+const smartCap=l=>S.capn==null?smartAll(l):capList(smartAll(l));/* Limit per site, once a number is picked, holds in Best first too */
 const smartOn=()=>!S.sort||S.sort==='smart';
 let SMARTV=false;/* true while a ranked list is being laid out: its sections are not in date order, so they get no "Yesterday" style headings */
 /* The Daily publishes twice a day: the Morning Edition from 5:00 AM to 4:59 PM and the Evening Edition from 5:00 PM to 4:59 AM */
@@ -10137,14 +10141,14 @@ const edUp=()=>HOLD.l?S.edprev:S.edn;/* the edition on screen */
 function edReseed(){try{const e=S.edn;if(e&&e.rs){e.rs=0;delete e.off;e.l=(e.l||[]).filter(l=>S.read[l]||l===e.ld);e.t=Date.now()}if(!LSKIP)S.lastDone=Date.now();LSKIP=0}catch(e){}}
 function dayEdition(pool){
  const k=edKey(),by=new Map(pool.map(a=>[a.link,a]));/* a story that has since been grouped under another site's report is still that story */pool.forEach(a=>(a.more||[]).forEach(m=>{if(!by.has(m.l))by.set(m.l,a)}));
- let ed;if(S.edn&&S.edn.k===k)ed=S.edn;else{if(S.edn&&S.edn.l&&S.edn.l.length&&S.edn.k)S.edprev=S.edn;ed=S.edn={k,l:[],t:Date.now(),cov:{},h:S.edprev?1:0,rs:Date.now()-(S.lastDone||0)>72e5?1:0}}
+ let ed;if(S.edn&&S.edn.k===k)ed=S.edn;else{if(S.edn&&S.edn.l&&S.edn.l.length&&S.edn.k)S.edprev=S.edn;ed=S.edn={k,n:S.edprev?(S.edprev.n||9)+1:1,l:[],t:Date.now(),cov:{},h:S.edprev?1:0,rs:Date.now()-(S.lastDone||0)>72e5?1:0}}
  /* once the sites have answered, the edition is closed: news that comes later waits in All Stories until the next one. It opens again only for a site added since, or when nearly everything in it is gone; a story that could not be fetched is still replaced. */const have0=ed.l.filter(l=>by.has(l)).length,CAP=ed.lk&&ed.fs===S.feeds.length&&have0>=6?ed.lk:ED_N;
  let grew=0;if(ed.l.length<CAP){
   const have=new Set(ed.l.concat(ed.x||[])),un0=pool.filter(a=>!S.read[a.link]&&!have.has(a.link)&&!(a.more||[]).some(m=>have.has(m.l))),un1=un0.filter(a=>!edSeen(a)),un2=un1.length+ed.l.length>=12?un1:un0,un=(l=>{/* no signal: chosen from the stories whose whole text is on the phone, when there are at least 20; the fresh issue is chosen as soon as the sites answer (ed.rs) */const pp=paperOn()&&PAPER.st.size;/* the morning paper: from the stories fetched for it */if(!pp&&(online()||ed.l.length))return l;const h=[];for(const a of dayOrder(l).slice(0,400)){if(pp&&PAPER.st.has(a.link)||issHas(a))h.push(a);if(h.length>=ED_N+20)break}if(h.length<20)return l;if(!pp){ed.off=S.lastDone||S.lastLoad||0;ed.rs=1}return h})(un2);/* scrolled past in the last edition: not printed again, even if this one is shorter for it */ed.sh=un.length<un0.length?1:0;
   /* audit E03-1: the Daily skips the per-site cap, and 'never three in a row' still let one busy site take about 27 of the 40 places. Each site gets at most 5 places while other sites still have stories to offer; only what is left over is filled by the busy site, so a reader with three sites still gets a full edition. */
   if(un.length){const cnt={},need=CAP-ed.l.length,pick=[],over=[];ed.l.forEach(l=>{const a=by.get(l);if(a)cnt[a.feedId]=(cnt[a.feedId]||0)+1});
-   for(const a of dayOrder(un)){if((cnt[a.feedId]||0)<5){cnt[a.feedId]=(cnt[a.feedId]||0)+1;pick.push(a)}else over.push(a);if(pick.length>=need)break}
-   const add=pick.concat(over.slice(0,Math.max(0,need-pick.length))).map(a=>a.link);ed.l=ed.l.concat(add);ed.cov=ed.cov||{};add.forEach(l=>{const a=by.get(l);if(a)ed.cov[l]=(a.more||[]).length});grew=add.length;save()}
+   for(const a of dayOrder(un)){if((cnt[a.feedId]||0)<(S.capn||5)){cnt[a.feedId]=(cnt[a.feedId]||0)+1;pick.push(a)}else over.push(a);if(pick.length>=need)break}
+   const add=pick.concat((S.capn?[]:over).slice(0,Math.max(0,need-pick.length))).map(a=>a.link);ed.l=ed.l.concat(add);ed.cov=ed.cov||{};add.forEach(l=>{const a=by.get(l);if(a)ed.cov[l]=(a.more||[]).length});grew=add.length;save()}
  }
  /* audit E03-5: the order is worked out when the edition changes (stories were added, or a story's coverage grew by two or more sites), and kept in ed.l between those moments. It used to be re-sorted on every draw, by a score that moves with the clock and with each story opened, so cards shifted under the thumb. */
  let now=[...new Set(ed.l.map(l=>by.get(l)).filter(Boolean))];
@@ -10323,7 +10327,7 @@ function daySections(list,mode){
  const brief=quick.length>=2;if(!brief)quick.forEach(a=>more.unshift(a));
  let n=0;const secs=[];
  const issue=issueNo();
- const sh=(id,t,sub,count,unit)=>{n++;const nn=String(n).padStart(2,'0');secs.push([id,nn,t,count,unit]);const nc=id==='front'?[lead,...front].filter(a=>a&&((a.more||[]).length||deskCov(a))).length:0,dk=id==='front'?(nc>=2?DAYDEK.front[1]:nc?DAYDEK.front[0]:'The newest stories from your sites.')/* the line says what the page really is */:(DAYDEK[id]||[])[peHash(edKey()+id)%2]||'';return `<div class="dhd" data-sn="${n%4}">${dayArch()}<div class="dfx"><span>${n===1?`Vol. ${String(edDate().getFullYear()).slice(-2)}`:''}</span><i></i><b>${nn}</b><i></i><span>${n===1?`No. ${issue}`:''}</span></div><h3 class="dsh" id="dsec-${id}" aria-level="2"${SECCOL[id]?` style="--sc:${SECCOL[id]}"`:''}><span>${t}</span></h3>${dk?`<p class="ddek">${dk}</p>`:''}</div>`};
+ const sh=(id,t,sub,count,unit)=>{n++;const nn=String(n).padStart(2,'0');secs.push([id,nn,t,count,unit]);const nc=id==='front'?[lead,...front].filter(a=>a&&((a.more||[]).length||deskCov(a))).length:0,dk=id==='front'?(nc>=2?DAYDEK.front[1]:nc&&!(S.edn&&S.edn.n<4)?DAYDEK.front[0]:'The newest stories from your sites.')/* the line says what the page really is */:(DAYDEK[id]||[])[peHash(edKey()+id)%2]||'';return `<div class="dhd" data-sn="${n%4}">${dayArch()}<div class="dfx"><span>${n===1?`Vol. ${String(edDate().getFullYear()).slice(-2)}`:''}</span><i></i><b>${nn}</b><i></i><span>${n===1?`No. ${issue}`:''}</span></div><h3 class="dsh" id="dsec-${id}" aria-level="2"${SECCOL[id]?` style="--sc:${SECCOL[id]}"`:''}><span>${t}</span></h3>${dk?`<p class="ddek">${dk}</p>`:''}</div>`};
  /* a pull quote after every fifth headline row, when that story has a line worth lifting */
  /* after three plain rows in a row, the next story with a picture opens a picture card with the next rows beside it (stacked on a phone), so no two screens of the issue look the same; Compact stays rows */
  const brk=!nrDense();let fl=0;
@@ -10347,7 +10351,7 @@ function daySections(list,mode){
  if(good)B.push(ritualHtml('good',good));
  if(brief)B.push(`<section class="dsec2" style="--cisw:${200+Math.ceil(quick.length/3)*170}px;--cisp:350px">${sh('brief','Quick Reads','Short reads, a few minutes each',quick.length,'short reads')}<div class="dq">${quick.map(a=>C(a,'nr dq-c')).join('')}</div></section>`);
  if(num)B.push(ritualHtml('num',num.a,num.n));
- if(deep.length)B.push(`<section class="dsec2 ddv" style="--cis:${200+deep.length*300}px">${sh('deep',wkd?'Weekend Reads':'Deep Dives','Settle in',deep.length,'long reads')}${/* one big feature, then a numbered reading list with the minutes set large: six identical cards read as a wall */deep.map((a,j)=>j?`<div class="ddl"><b class="ddl-n" aria-hidden="true">${minsOf(a)}<small>min</small></b>${C(a,'nr nr-row')}</div>`:`<div class="nr-color">${C(a,'nr nr-colr')}</div>`).join('')}</section>`);
+ if(deep.length)B.push(`<section class="dsec2 ddv" style="--cis:${200+deep.length*300}px">${sh('deep',wkd?'Weekend Reads':'Deep Dives','Settle in',deep.length,deep.length===1?'long read':'long reads')}${/* one big feature, then a numbered reading list with the minutes set large: six identical cards read as a wall */deep.map((a,j)=>j?`<div class="ddl"><b class="ddl-n" aria-hidden="true">${minsOf(a)}<small>min</small></b>${C(a,'nr nr-row')}</div>`:`<div class="nr-color">${C(a,'nr nr-colr')}</div>`).join('')}</section>`);
  if(quiet.length)B.push(`<section class="dsec2">${sh('quiet','From Quieter Sites','',quiet.length,'stories')}${rowsQ(quiet)}</section>`);
  /* stories whose site sends only a sentence or two have no reading time: they get their own short group instead of piling up at the end */const shortS=more.filter(a=>!minsOf(a)),fullS=more.filter(a=>minsOf(a));if(shortS.length>=3&&fullS.length>=3){more.length=0;more.push(...fullS);B.push(`<section class="dsec2">${sh('short','In Short','',shortS.length,'stories')}${rowsQ(shortS)}</section>`)}
  if(more.length){
@@ -10550,7 +10554,7 @@ function renderToday(tab0,pool0,seg0,ttl0){
   const shown=new Set(cur.map(a=>a.link));(lead.more||[]).forEach(m=>shown.add(m.l));
   list=ranked.filter(a=>!shown.has(a.link)).slice(0,ED_N);label='Top stories';
   DGL=cur.concat(list).slice(0,ED_N).map(a=>a.link);try{if(!HOLD.l)issueSnap(cur.concat(list).slice(0,ED_N))}catch(e){}clearTimeout(DPRE.t);DPRE.t=setTimeout(dayPreload,2500);
-  h+='<!--AWAY-->'+(HOLD.l&&`<p class="dwhy dtd">The ${EDWD.format(new Date(Date.now()-(new Date().getHours()<5?864e5:0)))} ${edKind()==='m'?'Morning':'Evening'} Edition is almost ready.</p>`||quietDay()||`<p class="dwhy dtd">${S.edn&&S.edn.sh&&DGL.length<ED_N?`A short one this ${edKind()==='m'?'morning':'evening'}${S.hideCount?'':': '+plu(DGL.length,'story','stories')}. `:''}Picked for this ${edKind()==='m'?'morning':'evening'} from what you read, what’s new and what’s breaking.</p>`)+(newCover?'':'<!--DGP-->')+fiveChip()+continueRow()+pickupHtml()+(ttl0?'':tidyCard()+almCard());
+  h+='<!--AWAY-->'+(HOLD.l&&`<p class="dwhy dtd">The ${EDWD.format(new Date(Date.now()-(new Date().getHours()<5?864e5:0)))} ${edKind()==='m'?'Morning':'Evening'} Edition is almost ready.</p>`||quietDay()||`<p class="dwhy dtd">${S.edn&&S.edn.sh&&DGL.length<ED_N?`A short one this ${edKind()==='m'?'morning':'evening'}${S.hideCount?'':': '+plu(DGL.length,'story','stories')}. `:''}${S.edn&&S.edn.n<4?`Your ${S.hideCount?'':DGL.length+' '}best stories for this ${edKind()==='m'?'morning':'evening'}, chosen from your sites.`:`Picked for this ${edKind()==='m'?'morning':'evening'} from what you read, what’s new and what’s breaking.`}</p>`)+(newCover?'':'<!--DGP-->')+fiveChip()+continueRow()+pickupHtml()+(ttl0?'':tidyCard()+almCard());
  }else{
   cur=[];
   const now=Date.now();
@@ -12897,7 +12901,7 @@ function syncSet(){dealSync();/* the issue's measured weight on this phone */try
  $('#fsv').textContent=fsLbl(sfs());document.querySelectorAll('#fgrid [data-fn]').forEach(b=>b.classList.toggle('on',b.dataset.fn===(S.font||'theme')));{const ab=document.querySelector('#fgrid [data-fn].on'),ad=ab&&ab.closest('details');if(ad&&!ad.open)ad.open=true}$('#ratev').value=(S.rate||1).toFixed(1)+'×';$('#volv').value=Math.round((S.vol==null?1:S.vol)*100)+'%';
  document.querySelectorAll('#tsz [data-ts]').forEach(b=>{const on=b.dataset.ts===(S.ts||'m');b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});document.querySelectorAll('#scs [data-sc]').forEach(b=>b.classList.toggle('on',b.dataset.sc===(S.scroll||'auto')));document.querySelectorAll('#cds [data-cd]').forEach(b=>{const on=b.dataset.cd===(S.cards||'medium');b.classList.toggle('on',on);b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});$('#nrw').value=S.narrow||'auto';$('#spm').value=splitMode();
  document.querySelectorAll('.tg').forEach(b=>{const k=b.dataset.tg,on=isOn(k);b.classList.toggle('on',on);b.textContent=on?'On':'Off'});fxPanel();
- $('#rate').value=S.rate||1;$('#vol').value=S.vol==null?1:S.vol;$('#fnt').value=S.font||'theme';$('#rlay').value=S.rl||'auto';$('#lhs').value=String(S.lh||1.68);$('#mgn').value=String(S.mg||1);$('#srt').value=S.sort||'smart';$('#fsrt').value=S.fsort||'';$('#arf').value=String(S.auto||0);$('#pfm').value=pfMode()==='off'?'off':String(pfN());pfLabel();$('#acmb').value=String(S.acMB||60);$('#capn').value=String(S.capn==null?8:S.capn);{const z=acSize();$('#acinfo').textContent=z.c+(z.c===1?' story':' stories')+', '+(z.n/1048576).toFixed(1)+' MB stored'}fillVoices();
+ $('#rate').value=S.rate||1;$('#vol').value=S.vol==null?1:S.vol;$('#fnt').value=S.font||'theme';$('#rlay').value=S.rl||'auto';$('#lhs').value=String(S.lh||1.68);$('#mgn').value=String(S.mg||1);$('#srt').value=S.sort||'smart';$('#fsrt').value=S.fsort||'';$('#arf').value=String(S.auto||0);$('#pfm').value=pfMode()==='off'?'off':String(pfN());pfLabel();$('#acmb').value=String(S.acMB||60);$('#capn').value=String(S.capn==null?(smartOn()?0:8):S.capn);{const z=acSize();$('#acinfo').textContent=z.c+(z.c===1?' story':' stories')+', '+(z.n/1048576).toFixed(1)+' MB stored'}fillVoices();
 }
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('#fgrid details')&&d.open)d.querySelectorAll('[data-fn]').forEach(b=>needFont(b.dataset.fn))},true);
 function fontPreviews(){['literata','garamond','source','lora','inter','lexend','dys','courierprime'].forEach(needFont)}
@@ -16721,7 +16725,7 @@ function almData(y){
 }
 function almCard(){
  if(!isOn('alm')||!almSeason())return '';const y=almYear();if(S.almX===y)return '';
- const D=almData(y);if(!D.f&&D.m<1)return '';
+ const D=almData(y);if(D.f<10)return '';
  return `<div class="almc" role="region" aria-label="Your ${y} Almanac"><p><small>Your ${y} Almanac</small>${stN(D.f)} finished, ${esc(fmtMin(D.m))} of reading.</p><div class="ab"><button type="button" class="tx2" data-alm aria-haspopup="dialog">See your year</button><button type="button" class="lnk" data-almx>Not now</button></div></div>`;
 }
 /* one year in review: the Almanac card, the Almanac row and the year buttons on Stats all open the same one */const almOpen=()=>openYir(yirY());
@@ -20728,7 +20732,7 @@ function pe(slot,extra,key,skip){
 /* The cover photo is shown whenever the story has one: only a picture too small to be a photo at all (an icon, a spacer) is dropped. A dropped or failed picture is logged and the cover switches to its designed fallback look, never a bare void. */
 /* David 2026-12-04: 'the magazine should always have a cover photo. If the main story doesn't have one then change the main story to one that does.' A picture is only trusted for the cover once it has really arrived, is at least 800 wide and is not banner- or logo-shaped. cvq(url): 1 good, .5 arrives but is below that bar (still better than no photo: used only when no story has a good one), 0 unusable, undefined not yet known. Good and wrong-shape verdicts are remembered; a picture that merely failed to arrive is only held against it until the app restarts (the network may have been the problem). */
 function cvq(u,v){const Q=cvq.Q||(cvq.Q=(()=>{try{return JSON.parse(localStorage.getItem('folio-cvq')||'{}')}catch(e){return{}}})()),M=cvq.M||(cvq.M={});if(v===undefined)return u?(Q[u]!==undefined?Q[u]:M[u]):undefined;if(!u)return;if(v==='gone'){M[u]=0;return}Q[u]=v;delete M[u];try{const k=Object.keys(Q);if(k.length>240)k.slice(0,k.length-240).forEach(x=>delete Q[x]);localStorage.setItem('folio-cvq',JSON.stringify(Q))}catch(e){}}
-function cvTest(u){const T=cvTest.T||(cvTest.T={});if(!u||cvq(u)!==undefined||T[u]||!online())return;T[u]=1;const im=new Image();im.referrerPolicy='no-referrer';im.decoding='async';const fin=v=>{delete T[u];if(cvq(u)===undefined)cvq(u,v);cvSettle()};/* a slow picture is not a bad one: there is no time limit */im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight;fin(w<240||h<160?0:w>=800&&h>=400&&w/h<=2.4&&h/w<=1.9?1:.5)};im.onerror=()=>fin('gone');im.src=u}
+function cvTest(u){const T=cvTest.T||(cvTest.T={});if(!u||cvq(u)!==undefined||T[u]||!online())return;T[u]=1;const im=new Image();im.referrerPolicy='no-referrer';im.decoding='async';const fin=v=>{delete T[u];if(cvq(u)===undefined)cvq(u,v);cvSettle()};/* a slow picture is not a bad one: there is no time limit */im.onload=()=>{const w=im.naturalWidth,h=im.naturalHeight;fin(w<240||h<160?0:w>=600&&h>=330&&w/h<=2.4&&h/w<=1.9?1:.5)};im.onerror=()=>fin('gone');im.src=u}
 /* the cover on screen never changes story: a photo that failed is only noted, and the next time The Daily is opened a story with a good photo takes the cover */
 function cvSettle(){try{const E=edUp(),a=E&&E.ld&&findStory(E.ld);if(a&&a.img&&cvq(a.img)===0&&!E.ldb){E.ldb=1;saveSoon()}}catch(e){}}
 function cvArtFail(im,why){
@@ -20749,7 +20753,7 @@ function cvAim(im){try{const u=im.getAttribute('src'),q=IIS[u],c=im.closest('.dc
 function cvJudge(im){
  /* the face check gets up to 1.2 s before the photo shows; a photo looked at before is known at once */
  {const u=im.getAttribute('src');if(!im.dataset.aim&&/^https?:/.test(u)&&!(IIS[u]&&IIS[u].v>=5)&&im.naturalWidth>=240){im.dataset.aim=1;let d=0;const go=()=>{if(!d){d=1;if(im.isConnected)cvJudge(im)}};setTimeout(go,1200);imgInfo(u).then(go,go);return}}
- try{const w=im.naturalWidth,h=im.naturalHeight;if(w<240||h<160){cvArtFail(im,'too small ('+w+'x'+h+')');return}if(w<700||h/w>1.25)im.classList.add('lo');if(h/w>1.25)im.style.objectPosition='50% 28%';cvAim(im);/* e7: at start-up the photo is simply there - the slow fade is for a cover that changes while you watch */if(performance.now()<8000)im.style.transition='none';im.classList.add('ok');try{const u=im.getAttribute('src');cvJudge.ok=u;if(/^https?:/.test(u)&&localStorage.getItem('cy-cov')!==u)localStorage.setItem('cy-cov',u)}catch(e){}}catch(e){}
+ try{const w=im.naturalWidth,h=im.naturalHeight;if(w<240||h<160){cvArtFail(im,'too small ('+w+'x'+h+')');return}if(w<700||h/w>1.25)im.classList.add('lo');if(h/w>1.25)im.style.objectPosition='50% 28%';cvAim(im);{/* too small to fill the frame sharply: printed crisp over a soft copy of itself */const c=im.closest('.dcov'),b=im.previousElementSibling;if(b&&b.classList.contains('cvb'))b.remove();im.classList.remove('cvs');if(c&&w<800&&!c.classList.contains('dcv-wide')&&Math.max(im.offsetWidth/w,im.offsetHeight/h)>1.2){const x=im.cloneNode();x.removeAttribute('onload');x.className='cvb ok';im.before(x);im.classList.add('cvs')}}/* e7: at start-up the photo is simply there - the slow fade is for a cover that changes while you watch */if(performance.now()<8000)im.style.transition='none';im.classList.add('ok');try{const u=im.getAttribute('src');cvJudge.ok=u;if(/^https?:/.test(u)&&localStorage.getItem('cy-cov')!==u)localStorage.setItem('cy-cov',u)}catch(e){}}catch(e){}
 }
 document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="cyduo" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values=".33 .59 .11 0 0 .33 .59 .11 0 0 .33 .59 .11 0 0 0 0 0 1 0" result="g"/><feComponentTransfer in="g" result="d"><feFuncR type="table" tableValues="0.04 0.93"/><feFuncG type="table" tableValues="0.16 0.88"/><feFuncB type="table" tableValues="0.11 0.78"/></feComponentTransfer><feComposite in="d" in2="SourceGraphic" operator="arithmetic" k1="0" k2=".6" k3=".4" k4="0"/></filter><filter id="cyduoD" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values=".33 .59 .11 0 0 .33 .59 .11 0 0 .33 .59 .11 0 0 0 0 0 1 0" result="g"/><feComponentTransfer in="g" result="d"><feFuncR type="table" tableValues="0.01 0.9"/><feFuncG type="table" tableValues="0.05 0.74"/><feFuncB type="table" tableValues="0.03 0.5"/></feComponentTransfer><feComposite in="d" in2="SourceGraphic" operator="arithmetic" k1="0" k2=".62" k3=".38" k4="0"/></filter><filter id="rwduo" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values=".33 .59 .11 0 0 .33 .59 .11 0 0 .33 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.2 0.62 0.97"/><feFuncG type="table" tableValues="0.08 0.42 0.9"/><feFuncB type="table" tableValues="0.14 0.3 0.78"/></feComponentTransfer></filter></svg>`);
 function edArtSvg(am,seed,wash){
@@ -23899,7 +23903,7 @@ function pickupHtml(){
 /* the page's admin chrome (date, counts, the four buttons, continue reading, pick-ups, the issue contents) folds into one quiet line under the cover */
 function metaApply(){
  const g=$('#grid');if(!g||S.sel!=='today')return;
- const cv=g.querySelector(':scope>.dcov');if(!cv||g.querySelector(':scope>.dmeta'))return;
+ const cv=g.querySelector(':scope>.dcov')||(!isOn('cover')&&g.querySelector(':scope>.card.lead'));if(!cv||g.querySelector(':scope>.dmeta'))return;const nc=!cv.classList.contains('dcov');/* the cover is off: the same one row under the lead story */
  const nodes=[];let n=cv.nextElementSibling;
  let lo=cv;/* the cover's own headlines (and what was missed while away) stay in the open, right under it */while(n&&!n.classList.contains('dsec2')){if(n.matches('.dcv-low,.dwel'))lo=n;else nodes.push(n);n=n.nextElementSibling}
  if(!nodes.length)return;
@@ -23908,11 +23912,11 @@ function metaApply(){
  const quiet=dw&&/^A quiet/.test(dw.textContent)?dw.textContent.trim():'',nn=(typeof DGL!=='undefined'?DGL.length:0);
  const line=`<b>${esc(date)}</b>${quiet?' · '+esc(quiet):g.querySelector('.dcov .dgp')||S.hideCount?'':' · '+plu(nn,'story','stories')+' in this edition'}`;/* polish pick 10: one count. The cover says it already */
  const m=document.createElement('div');m.className='dmeta';try{m._sb=sbKey(sbRun([...g.children]),1)}catch(e){}
- m.innerHTML=`<p class="dml">${line}</p><div class="dma" role="group" aria-label="Edition actions"></div><details><summary>More</summary><div class="dmb"></div></details>`;
+ m.innerHTML=`${nc?'':`<p class="dml">${line}</p>`}<div class="dma" role="group" aria-label="Edition actions"></div><details><summary>More</summary><div class="dmb"></div></details>`;
  const box=m.querySelector('.dmb'),acts=m.querySelector('.dma');
  /* the four edition actions stay on the line as small text links, always visible; the rest folds away */
  const keep=[];/* polish-2026-10 K3/K6/K7: the "I have 10 minutes" link joins the actions, and the tidy-up and almanac cards stay in view under the line */
- nodes.forEach(x=>{if(x===dl)return;if(x.classList.contains('dexp'))acts.appendChild(x);else if(x.matches('.tidyc,.almc,.weobj,.webey,[data-tip]'))keep.push(x);else box.appendChild(x)});
+ nodes.forEach(x=>{if(x===dl)return;if(x.classList.contains('dexp')&&!(nc&&x.matches('[data-edshare]')))acts.appendChild(x);else if(x.matches('.tidyc,.almc,.weobj,.webey,[data-tip]')||nc&&x.matches('.dgp'))keep.push(x);else if(nc&&x.matches('[data-edshare]'))x.remove();else box.appendChild(x)});
  {const tn=box.querySelector('[data-ten]');if(tn){const fv=tn.parentElement;tn.className='dexp';acts.appendChild(tn);if(fv&&fv.classList.contains('fivr')&&!fv.children.length)fv.remove()}}
  acts.querySelectorAll('[data-edshare],[data-ten],[data-surprise]').forEach(x=>box.prepend(x));/* polish pick 10: two actions on the line, the rest under More */
  if(!box.children.length)m.querySelector('details').remove();
