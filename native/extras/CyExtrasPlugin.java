@@ -82,7 +82,7 @@ public class CyExtrasPlugin extends Plugin {
     @PluginMethod
     public void features(PluginCall call) {
         try {
-            call.resolve(CyExtras.obj("{\"features\":[\"share\",\"media\",\"alerts\",\"pack\",\"widget\",\"back\",\"tts\",\"ttsSleep\",\"dsave\",\"dataSaver\",\"haptic\",\"episodes\",\"shsave\",\"wentf\",\"paper\"]}"));
+            call.resolve(CyExtras.obj("{\"features\":[\"share\",\"media\",\"alerts\",\"pack\",\"widget\",\"back\",\"tts\",\"ttsSleep\",\"dsave\",\"dataSaver\",\"haptic\",\"episodes\",\"shsave\",\"wentf\",\"paper\",\"lib\"]}"));
         } catch (Throwable t) {
             call.reject("features failed: " + msg(t));
         }
@@ -316,6 +316,27 @@ public class CyExtrasPlugin extends Plugin {
         } catch (Throwable t) {
             call.reject("packGet failed: " + msg(t));
         }
+    }
+
+    /** The library in one small file: the only thing Android's own backup may take along (scripts/prepare_android.py). */
+    @PluginMethod
+    public void libPut(PluginCall call) {
+        try {
+            File d = new File(getContext().getFilesDir(), "library");
+            d.mkdirs();
+            CyExtras.writeFile(new File(d, "library.json"), call.getString("t", ""));
+            call.resolve();
+        } catch (Throwable t) {
+            call.reject("libPut failed: " + msg(t));
+        }
+    }
+
+    @PluginMethod
+    public void libGet(PluginCall call) {
+        JSObject r = new JSObject();
+        String s = CyExtras.readFile(new File(getContext().getFilesDir(), "library/library.json"));
+        if (s != null) r.put("t", s);
+        call.resolve(r);
     }
 
     /** The morning paper made at night (CyPaper): what is in it and where its files are; empty when there is none. */

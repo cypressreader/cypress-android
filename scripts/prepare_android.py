@@ -609,15 +609,21 @@ else:
 
 # 5b. manifest tweak that applies to every build (done before the extras take their pristine manifest copy)
 patch_config_changes()
-# 5c. no Android backup: everything stays on the phone, as the privacy page says (the sync code lives in that data too)
+# 5c. Android's own backup takes ONE file along: files/library/library.json (sites, folders, saved stories, highlights, settings; CyExtrasPlugin.libPut).
+#     Naming one path leaves everything else out: the sync code, stories, pictures and books never go. The privacy page says the same.
+XMLD = os.path.join(RES, 'xml')
+os.makedirs(XMLD, exist_ok=True)
+ONE = '<include domain="file" path="library/" />'
+open(os.path.join(XMLD, 'cy_backup.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="utf-8"?>\n<full-backup-content>%s</full-backup-content>\n' % ONE)
+open(os.path.join(XMLD, 'cy_backup_rules.xml'), 'w', encoding='utf-8').write(
+    '<?xml version="1.0" encoding="utf-8"?>\n<data-extraction-rules><cloud-backup>%s</cloud-backup><device-transfer>%s</device-transfer></data-extraction-rules>\n' % (ONE, ONE))
 mf = open(MANIFEST, encoding='utf-8').read()
-mf2, n = re.subn(r'android:allowBackup\s*=\s*"true"', 'android:allowBackup="false"', mf)
-if not n and 'android:allowBackup' not in mf:
-    mf2, n = re.subn(r'<application\b', '<application android:allowBackup="false"', mf, count=1)
+mf2 = re.sub(r'\s+android:(?:allowBackup|fullBackupContent|dataExtractionRules)\s*=\s*"[^"]*"', '', mf)
+mf2, n = re.subn(r'<application\b', '<application android:allowBackup="true" android:fullBackupContent="@xml/cy_backup" android:dataExtractionRules="@xml/cy_backup_rules"', mf2, count=1)
 if not n:
-    die('Could not switch off Android backup in AndroidManifest.xml.')
+    die('Could not set the Android backup rules in AndroidManifest.xml.')
 open(MANIFEST, 'w', encoding='utf-8').write(mf2)
-say('Android backup switched off')
+say('Android backup: the library file only')
 
 # 6. optional extras. A problem with them stops the build, unless this is a manual run with ALLOW_DEGRADED on:
 #    then they are removed again and a core-only app is built (the workflow publishes that as a pre-release).
