@@ -22,4 +22,6 @@ let bad=0;const ck=(n,c,x='')=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c
  const pg=await p.evaluate(()=>R.pg);if(pg>0){await swipe(600,860,500);await p.waitForTimeout(1100);ck('a swipe the other way turns back a page',await p.evaluate(()=>R.pg)===pg-1&&await p.evaluate(()=>curA.link.endsWith('/0')),await p.evaluate(()=>[R.pg,curA.link]))}
  await open(n);await p.evaluate(()=>go(1));await p.waitForTimeout(900);ck('one page turn by key opens it',await p.evaluate(()=>curA.link.endsWith('/1')));
  await open(n);await p.touchscreen.tap(760,500);await p.waitForTimeout(900);ck('a tap still opens it',await p.evaluate(()=>curA.link.endsWith('/1')));
+ /* 22 Dec 2026, 14 errors from a Fold on 1.504 ('mkBox: path gone'): a spread whose left half is blank must still make its turning copies */
+ await open(14);const bl=await p.evaluate(()=>{const c=document.querySelector('.cols');c.querySelectorAll('.nxl').forEach(x=>x.remove());R.np++;const e=document.createElement('button');e.className='nxl';e.textContent='x';e.style.cssText=`left:${(R.np-1)*R.step+R.step/2}px;width:300px`;c.append(e);CUT={k:'',m:{}};try{const v=mkBox(R.np-1,0,0,'L');return v.querySelector('.nxl')?'shows the other half':'ok'}catch(x){return x.message}});ck('a blank half page turns too',bl==='ok',bl);
  console.log(bad?bad+' FAILED':'all ok');await b.close();process.exit(bad?1:0)})();

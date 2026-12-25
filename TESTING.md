@@ -3515,3 +3515,8 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Fold open and closed: tap the small player bar. The big player rises out of the bar in one smooth move, the cover picture travelling with it; closing (the x, a swipe down, Back) runs it backwards. No jump at the start, no picture catching up late.
 - [ ] The jump-back and jump-forward numbers sit inside their rings, in the bar and in the big player.
 - [ ] A story with a photo: the blurred photo behind the controls looks as before.
+
+## 1.507 (22 Dec 2026): the open reports and the page-turn errors
+- [ ] Fold, a story whose last spread has an empty left half: the page turns with the paper curl, not a jump.
+- [ ] An Android Authority story starts with the story, no "Get more Android Authority in Google / Add to favorites".
+- [ ] Open Culture and The Atlantic (when read through Google News): no entry that never loads because it is a sign-in page or a plug-in folder.

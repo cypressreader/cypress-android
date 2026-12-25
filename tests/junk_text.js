@@ -12,6 +12,8 @@ const P=k=>'<p>Oil prices fell sharply on Monday after the announcement, analyst
  ck('the real paragraphs of that story stay',(r.cn.match(/Oil prices fell/g)||[]).length===5,String((r.cn.match(/Oil prices fell/g)||[]).length));
  ck('live-blog stamps and Up next are gone',!/25m ago|15\.45 EDT|UP NEXT/i.test(r.lv),r.lv.slice(0,400));
  ck('a story about privacy law keeps its sentence',/opt out of targeted advertising/.test(r.pv),r.pv.slice(0,200));
+ const gg=await p.evaluate(h=>tidy(extract('<html><body><article><h1>T</h1>'+h+'</article></body></html>','https://x.test/a/b')).textContent,'<div><p>Get more <strong>Android Authority</strong> in Google</p><a href="https://andauth.co/AAGooglePreferredSource" aria-label="Add to favorites: Android Authority on Google">Add to favorites</a></div>'+P(1)+P(2)+'<p>You can get more out of Android with the tricks that Google added to its phones this year, and they are free.</p>'+P(3));
+ ck('the "Get more in Google" button is gone',!/Get more Android|Add to favorites/.test(gg),gg.slice(0,200));ck('a sentence that only mentions Google stays',/get more out of Android/.test(gg));
  const pw=await p.evaluate(()=>pdfWa('Hitchcock’s and… '+pdfWa('Hitchcock’s and…')));
  ck('a running head converted twice keeps apostrophe and ellipsis',!/\?/.test(pw),pw);
  ck('a cookie-consent sentence is never used as a story summary',await p.evaluate(()=>dekOf({summary:'store and/or access information on a device, personalised advertising and content, ad and content measurement',link:'x'})===''));
