@@ -5824,8 +5824,8 @@ html.lowp .we *,html.lowp .we *::before{animation:none!important;transition:none
    (position:absolute;inset:0;width:100%;height:100%), so a drawing wearing it covered the whole opener and
    buried the headline. HANDOFF has said never to reuse a `.we-*` class since issue 53. */
 .we-fg.we-ill figcaption{font-style:italic;letter-spacing:0;text-transform:none}.we-fg figcaption .we-acap{display:block;margin-bottom:3px;font:italic max(13px,3.4cqw)/1.35 var(--serif);letter-spacing:0;text-transform:none}
-/* the top-weighted crop above is for faces in a photograph; a drawing is composed around its centre */
-.we .we-ill img[data-wep]{object-position:50% 50%}
+/* a painting that must be cut keeps its upper part: that is where the painter is told to put the subject (25 Dec 2026: the cranes had lost their tops) */
+.we .we-ill img[data-wep]{object-position:50% 18%}
 
 .we-v1 .we-bd>.we-fst{margin:0 -6cqw 1.05em}.we-v1 .we-bd>.we-fst img{height:var(--wfh2,min(46svh,62cqw))}.we-v1 .we-bd>.we-fst figcaption{padding-left:6cqw;padding-right:6cqw}
 /* David, 2026-11-26: "Photo looks odd here. Should take up more space." This shape used to print the story's picture at 70% of the column, pushed to the right, which reads as an accident rather than a choice. It takes the full column now, and what makes this shape different from the others is where its quote falls, not a shrunken photograph. */.we-v2 .we-bd>.we-fst{width:100%;margin-left:0}.we-v2 .we-bd>.we-fst img,.we-v2 .we-bd>.we-fst svg{height:var(--wfh2,min(34svh,46cqw))}
@@ -18789,7 +18789,24 @@ function weNum(pg,b){const fo=pg.querySelector('.we-fo');if(!fo)return;fo.style.
  while((n=w.nextNode())){if(!n.nodeValue.trim()||fo.contains(n))continue;r.selectNodeContents(n);
   for(const q of r.getClientRects())if(q.bottom>f.top+1&&q.top<f.bottom-1&&q.right>f.left+f.width/2-18&&q.left<f.left+f.width/2+18){fo.style.visibility='hidden';return}}}
 function weDl(pg){pg.querySelectorAll('.we-dl>i').forEach(i=>{i.style.display='';const n=i.nextElementSibling;if(n&&i.offsetWidth&&n.getBoundingClientRect().top>i.getBoundingClientRect().bottom)i.style.display='none'})}/* a wrapped date line never ends on its dot */
-function weFitPg(pg){if(!pg)return;const b=pg.querySelector('.we-in');if(!b)return;pg.style.removeProperty('--wz');weWords(pg);weFoot(pg,b);
+/* PICTURES ON SECTION OPENERS (25 Dec 2026, David's pick). The picture takes the room the words leave, so it could end as a thin strip, and two that faced each other
+   on the Fold ended up to 200px apart. weHdFit: the headline and the pulled quote give way first, never under 25px and 18px, until the picture holds `want` px. */
+const weOpF=pg=>pg&&pg.matches('.we-op:not(.we-ng,.we-psc)')&&pg.querySelector(':scope>.we-in>.we-fg:not(:empty)'),weOpH=pg=>pg.querySelector('.we-ld h3');
+function weHdFit(pg,want){const f=weOpF(pg),h=weOpH(pg);if(!f||!h)return;const s=parseFloat(getComputedStyle(h).fontSize);
+ const q=pg.querySelector('.we-pq'),qs=q&&parseFloat(getComputedStyle(q).fontSize);
+ for(const k of [.92,.84,.76]){if(f.getBoundingClientRect().height>=want)break;if(q)q.style.fontSize=Math.max(18,qs*k)+'px';if(s*k>=25)h.style.fontSize=s*k+'px'}}
+/* two openers side by side: both pictures end at the same line, unless that would leave the page with fewer words standing empty at its foot */
+function weLevel(sc){const W=sc.clientWidth,P=[...sc.children];if(W<600)return;
+ P.forEach((a,i)=>{const b=P[i+1];if(!weOpF(a)||!weOpF(b)||a.offsetWidth>W*.75||Math.floor((a.offsetLeft+2)/W)!==Math.floor((b.offsetLeft+2)/W))return;
+  const hg=p=>weOpF(p).getBoundingClientRect().height,H=a.getBoundingClientRect().height,[lo,hi]=hg(a)<hg(b)?[a,b]:[b,a],top=hg(hi);if(top-hg(lo)<8)return;
+  const was=weOpH(lo).style.fontSize;weHdFit(lo,top);const t=Math.min(hg(lo),hg(hi)),inn=hi.querySelector('.we-in'),h3=weOpH(hi),s=parseFloat(getComputedStyle(h3).fontSize);
+  const cap=p=>{const z=+getComputedStyle(p.querySelector('.we-in')).zoom||1;weOpF(p).style.flex='0 0 '+t/z+'px';weOpF(p).style.minHeight='0'};cap(a);cap(b);
+  const full=()=>inn.scrollHeight>inn.clientHeight+1||hi.scrollHeight>hi.clientHeight+1;for(const k of [1.4,1.3,1.2,1.1,1]){h3.style.fontSize=k>1?s*k+'px':'';if(!full())break}
+  const bare=weOpH(hi).closest('.we-ld').parentNode,last=bare.lastElementChild.getBoundingClientRect().bottom,foot=hi.getBoundingClientRect().bottom-last;
+  if(foot>H*.16){for(const p of [a,b]){weOpF(p).style.flex=weOpF(p).style.minHeight=''}h3.style.fontSize='';weOpH(lo).style.fontSize=was}})}
+let weLvT=0;const weLvl=()=>{clearTimeout(weLvT);weLvT=setTimeout(()=>{const sc=$('.we-sc');if(sc)weLevel(sc)},60)};
+function weFitPg(pg){weFitP(pg);const f=weOpF(pg);if(f&&f.querySelector('img')){pg.style.removeProperty('--wfh');f.style.removeProperty('--wfh');weHdFit(pg,pg.getBoundingClientRect().height*.27);weLvl()}}
+function weFitP(pg){if(!pg)return;const b=pg.querySelector('.we-in');if(!b)return;pg.style.removeProperty('--wz');{const f=weOpF(pg),h=weOpH(pg);if(f){f.style.flex=f.style.minHeight='';if(h)h.style.fontSize='';const q=pg.querySelector('.we-pq');if(q)q.style.fontSize=''}}weWords(pg);weFoot(pg,b);
  /* a column of text can slide down into the room kept for the credit without the page ever reporting an overflow (found at 320 wide, 28 Nov), so on a full-picture page the test is the real one: does the text end above the credit */
  const fc0=b.querySelector(':scope>.we-fg>figcaption'),ar0=fc0&&getComputedStyle(fc0).position==='absolute'&&b.querySelector(':scope>article'),/* and a page whose column is allowed to grow (a phone page scrolls up and down) never reports an overflow from the column itself, so the PAGE is asked too: on the phone, at 130% text, an opener with a number block and a long headline ran its last 'Also in' line off the foot at full size because nothing was ever told it did not fit (the grid, 29 Nov 2026) */ov=()=>b.scrollHeight>b.clientHeight+1||(!pg.classList.contains('we-toc')&&pg.scrollHeight>pg.clientHeight+1)||(ar0&&ar0.getBoundingClientRect().bottom>fc0.getBoundingClientRect().top+1);
  /* MEASURE INSIDE THE ZOOM, NEVER ACROSS IT: --wz is a `zoom` on .we-in, and a zoomed element reports its own
@@ -18829,7 +18846,7 @@ function weFitPg(pg){if(!pg)return;const b=pg.querySelector('.we-in');if(!b)retu
      a number block, a long headline, a summary and two 'Also in' lines was 39px too tall at 58%, and its last line
      hung off the foot). The block is the one thing on the page that is decoration; the stories are not. It is
      taken off and the page is fitted again from full size. */
-  if(!toc&&!pg.classList.contains('we-psc')&&ov()){const tp=b.querySelector('.we-tp');if(tp){tp.remove();return weFitPg(pg)}}
+  if(!toc&&!pg.classList.contains('we-psc')&&ov()){const tp=b.querySelector('.we-tp');if(tp){tp.remove();return weFitP(pg)}}
   /* what could not be made to fit is written down, by the page's own name (see 'magazine pages' in the diagnostics) */
   {const k=(pg.getAttribute('aria-label')||'a page').slice(0,30);WE.bad=WE.bad||{};if(!toc&&!pg.classList.contains('we-psc')&&ov()&&!psc())WE.bad[k]='too full at the smallest size';else delete WE.bad[k]}}
  if(toc)weTocMore(pg);else weNum(pg,b)}
