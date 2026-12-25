@@ -3535,3 +3535,5 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - Backup: the file now carries the full text of saved stories; restore it on the other phone and open one with no connection.
 
 - [ ] **Listening, on the phone (25 Dec 2026, picks Listening 1 to 5):** Listen to this edition plays every story in order with the screen off and picks up where it stopped; a single story carries on from the sentence it stopped at; your own Up Next list is still there after Play Daily and plays after it; next and previous on the lock screen and headphones match the buttons in the player.
+
+- [ ] **On the phone (25 Dec 2026, picks Accessibility 1, 2 and Speed 1 to 4):** with TalkBack on, moving through a story turns the page to where the voice is, the two page buttons under a story and at the bottom right of the magazine work and say the page; opening the app on mobile data uses noticeably less data; All Stories and The Daily come back at once after a story is closed.

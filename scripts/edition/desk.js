@@ -120,7 +120,7 @@ function gate(S,P,M,reply){
     /* the reports behind the line, for a reader who wants to check it: outlet, its own headline, its link */
     const rep=[],add=x=>{if(x&&x.o&&x.t&&/^https?:/.test(x.l||'')&&!rep.some(y=>low(y.o)===low(x.o)))rep.push({o:x.o,t:String(x.t).replace(/\s+/g,' ').trim().slice(0,160),l:x.l})};
     for(const x of [a,...(folded[r.id]||[]).map(b=>S[b])]){add(x);(x.sibs||[]).forEach(add)}
-    if(rep.length>1)o.rep=rep.slice(0,8)}
+    if(rep.length>1)o.rep=rep.slice(0,24)}
   }
   if(FMT.includes(r.fmt))o.fmt=r.fmt;else if(r.fmt)no(r.id,'kind','"'+r.fmt+'" is not one of the kinds');
   const tags=[];

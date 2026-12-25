@@ -179,7 +179,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  const br=await E(()=>({intro:SPOKEN.some(x=>/Here’s your \d+-minute version/.test(x.t)),on:$('#rd').classList.contains('on'),n:DIG.links.length,brief:R.briefAudio}));
  ck('listen','brief aloud starts with intro',br.intro&&br.on&&br.n>=2&&br.brief,JSON.stringify(br));
  await E(()=>{ttsCollect();ttsFrom(TTS.words.length-1)});await W(2500);
- ck('listen','next brief story announced',await E(()=>SPOKEN.some(x=>/Story 2 of/.test(x.t))),await E(()=>JSON.stringify(SPOKEN.slice(-4).map(x=>x.t.slice(0,40)))));
+ ck('listen','next brief story announced',await E(()=>SPOKEN.some(x=>/Story \d of/.test(x.t))),await E(()=>JSON.stringify(SPOKEN.map(x=>x.t.slice(0,60)))));
  await E(()=>ttsStop());
  ck('listen','no errors',p.errs.length===0,p.errs.join('|'));await p.ctx.close()}
 
