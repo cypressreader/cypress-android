@@ -9976,7 +9976,7 @@ function sbFree(){clearTimeout(SBT);SBT=0;const H=SBHOLD;if(!H)return;const mn=$
   if(!wait){const mr=mn.getBoundingClientRect();wait=H.some(l=>{if(!l.isConnected)return false;const r=l.getBoundingClientRect();return r.height&&r.bottom>mr.top&&r.top<mr.bottom&&getComputedStyle(l).position!=='sticky'/* the row of tabs rides along at the top of the screen */})}
   if(wait){SBT=setTimeout(sbFree,1500);return}}
  else if(S.sel!==SBSEL||!H.some(l=>l.isConnected)){SBT=setTimeout(sbFree,5000);return}
- SBHOLD=null;BGR=Date.now();SBGO=SBQ=1;try{render()}finally{SBGO=SBQ=0}}
+ SBHOLD=null;BGR=Date.now();/* rebuilt cards above first stand at a guessed height: the card in view is held in place until they have their real one, as when a story closes */const pin=!document.hidden&&mn.scrollTop>40;if(pin)rdAnchorSave();SBGO=SBQ=1;try{render()}finally{SBGO=SBQ=0}if(pin)rdAnchorRestore()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&SBHOLD)sbFree()});
 let NRS=null;
 addEventListener('resize',()=>{clearTimeout(addEventListener._nt);addEventListener._nt=setTimeout(()=>{const v=nrMode();if(NRS!==null&&v!==NRS)shapeRender()},200)});
