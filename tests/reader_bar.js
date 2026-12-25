@@ -18,11 +18,11 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
   /* David 2026-12-12: Text was hidden at 760px+, so the Fold had no way to Pages or scroll; it is on every width now */
   ck(W+' '+mode+' primaries are back, more (Listen and Text on the bar everywhere, Save too on wide screens)',(W<760?['cl','ra','aab','mo']:['cl','st','ra','aab','mo']).every(i=>r.vis.includes(i)),JSON.stringify(r.vis));
   ck(W+' '+mode+' no hamburger, X or page arrows in the bar',!r.vis.includes('fdn')&&!r.vis.includes('pv')&&!r.vis.includes('nx')&&!r.vis.includes('rp')&&!r.vis.includes('wb'),JSON.stringify(r.vis));
-  ck(W+' '+mode+' focus eye only in scroll mode',mode==='vertical'?r.vis.includes('fcs'):!r.vis.includes('fcs'),JSON.stringify(r.vis));
+  ck(W+' '+mode+' focus button only in scroll mode on a wide screen; on a phone it is a line in the menu',mode==='vertical'&&W>=700?r.vis.includes('fcs'):!r.vis.includes('fcs'),JSON.stringify(r.vis));
   ck(W+' '+mode+' menu holds the rest',['Listening options','Share','Send to…','Something wrong?'].every(x=>r.menu.includes(x))/* FR16: Playback, Browser, PDF, Kindle and the two Report rows fold under one row each */&&!['Translate in browser','Full screen','Copy link','Show my feeds'].some(x=>r.menu.includes(x))&&r.menu.length<=21,JSON.stringify(r.menu));
   /* polish-2026-10 F1: the kicker is one brass line with no rule under it */
   ck(W+' '+mode+' kicker is a quiet line with no rule',r.kickRule==='none'&&r.kickColor!==r.ink,JSON.stringify(r));
-  if(W>=700)ck(W+' '+mode+' tablet labels under icons',/Save/.test(r.lbl),r.lbl);
+  ck(W+' '+mode+' labels under icons',/Save/.test(r.lbl),r.lbl);
   ck(W+' '+mode+' no page errors',!errs.length,errs[0]);await b.close();
  }
  console.log('reader_bar',bad?bad+' FAILED':'all passed');process.exit(bad?1:0);

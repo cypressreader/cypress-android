@@ -3552,3 +3552,15 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - A story's lead photo carries its caption and who took it, also after the story was saved for offline.
 - World Edition (rounds 4, needs the next real issue): a summary's "made with AI" line opens a box with the sentence from the story; the editor's page is a letter signed Cy with the rules under it; a painted animal only where the headline is about one; the evening issue has a Long read, From the archive and Ideas.
 - The spare page (code-3): implemented and tested in a browser; on a phone it needs one build broken on purpose. Look for "Opened the previous version while we fix this one." after the third start.
+
+## After 1.508: photo viewer, recipes, screen, night pictures, story buttons, line step (25 Dec 2026) - implemented, unverified on a phone
+- [ ] Photo viewer: pinch zooms at the fingers, double tap zooms where you tap, edges bounce softly, swiping shows the next photo beside this one; closing goes back to its place in the story.
+- [ ] A story that did not arrive says so in one line, with "Read it on [site]"; the same offline says it is not on this phone yet.
+- [ ] A recipe whose steps were missing now has them; "Cook" opens the steps large and the screen stays on.
+- [ ] Screen: set the phone's own screen timer to 30 seconds. An open story and the World Edition keep the screen on; ten minutes after the last touch the phone switches off by itself. A voice, a video, hands-free reading and Car mode keep it on.
+- [ ] At night a chart or a white picture in a story is dimmed to paper; a photo is not; a tap shows true colors. No picture may be seen to darken after it appears.
+- [ ] Phone: words under Back, Listen, Text, More. More > "Hide everything but the words"; its button brings them back.
+- [ ] Fold: lines on the two pages sit level, also past pictures and headings. Newsprint and Sepia Rosewood story text looks as large as Cypress.
+- [ ] Opening and closing a story: the picture grows out of its card and shrinks back into exactly its frame, no flash of a bare list, no stutter (phone and Fold). Pulling a story down shows the list behind it.
+- [ ] World Edition: a story grows out of its small picture and headline; Back runs it in reverse (phone and Fold).
+- [ ] First setup: every path ends on "Which is easiest to read?"; the sample sizes match the stories afterwards, also with the phone's own text size raised.
