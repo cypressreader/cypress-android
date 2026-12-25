@@ -1342,6 +1342,7 @@ body.split .card.act{outline:3px solid var(--logo);outline-offset:2px}
 #rd .cols .body .pullq{break-inside:avoid}
 .cine .body figure.cfr{position:relative;overflow:hidden;margin:1.7em var(--cfr,calc(-1*var(--bleed,20px))) 1.7em var(--cfl,calc(-1*var(--bleed,20px)));border-radius:0;background:color-mix(in srgb,var(--ink) 8%,transparent);break-inside:avoid}
 .cine .body figure.cfr>img,.cine .body figure.cfr>a>img{display:block;width:100%;height:auto;max-height:72vh;margin:0;border-radius:0;object-fit:cover;transform:translate3d(0,var(--cy,0px),0) scale(1.14);will-change:transform;/* the zoomed, sliding picture stays inside its own box, so it never covers the caption under it */clip-path:inset(calc(50% - (50% + var(--cy,0px))/1.14) 6.2% calc(50% - (50% - var(--cy,0px))/1.14))}
+.cine .body figure.cfr.cfw{background:none}.cine .body figure.cfr.cfw>img,.cine .body figure.cfr.cfw>a>img{transform:none;clip-path:none;max-height:none;object-fit:contain;will-change:auto}.cine .body figure.cfr.cfw figcaption{position:static;background:none;color:var(--mut);padding:10px 16px 0;pointer-events:auto}
 .cine .body figure.cfr .imgfb{display:flex;width:100%;max-height:72vh;border-radius:0;margin:0}/* a picture that fails to load shows the app's own "Picture unavailable, tap to try again" card inside its frame, never a hole */
 .cine .body figure.cfr figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(to top,rgba(0,0,0,.74),transparent);color:#fff;font-size:13px;line-height:1.35;border:0;margin:0;text-align:left;pointer-events:none}
 .cine .body figure.cfr figcaption.lcap{position:static;background:none;color:var(--mut);padding:10px 16px 0;pointer-events:auto}
@@ -3248,7 +3249,7 @@ html.rmo .tbi,html.lowp .tbi{transition:none}
 .bmseg.chips{gap:5px;flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;scrollbar-width:none;margin:2px 0 12px}
 .bmseg.chips::-webkit-scrollbar{display:none}
 .hlq{grid-column:1/-1;width:100%;min-height:44px;margin:0 0 14px;padding:0 14px;border:1px solid var(--ln);border-radius:99px;background:var(--pn);color:var(--ink);font:400 16px var(--sans)}
-#nite{position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:none}#rd.on~#nite{display:block}#nite i{position:absolute;inset:0;background:#ff9a3c;mix-blend-mode:multiply}.aarow input[type=range]{flex:1 1 140px;min-width:0;max-width:220px;height:44px;accent-color:var(--a1)}
+#nite{position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:none}#nitw{position:fixed;inset:0;z-index:2147482999;pointer-events:none;display:none;background:#ff9a3c;mix-blend-mode:multiply}/* a warm lamp only takes light away: the film multiplies with the page itself, so dark stays dark */#rd.on~#nite,#rd.on~#nitw,body.wefull>#nite,body.wefull>#nitw{display:block}.aarow input[type=range]{flex:1 1 140px;min-width:0;max-width:220px;height:44px;accent-color:var(--a1)}
 .byi{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:7px;border-radius:50%;background:var(--b,var(--a1));color:var(--bg);font:600 11px/1 var(--sans);font-style:normal;letter-spacing:.02em;vertical-align:middle}.byi:empty{display:none}
 /* Aurora keeps a serif story headline like the other themes (David 2026-11-11) */:root[data-theme=aurora] #rd .tt{font-family:var(--disp)}
 /* All Stories on a phone: only the lead of each group keeps a tall picture; the second card's picture is a short band, so two giant pictures never stack */@media(max-width:699px){#grid.wire[data-w="mag"]>.card.mid{min-height:0!important}#grid.wire[data-w="mag"]>.card.mid>img,#grid.wire[data-w="mag"]>.card.mid>pf-i{aspect-ratio:auto!important;flex:0 0 132px!important;height:132px!important;min-height:0!important;object-fit:cover}}
@@ -7292,7 +7293,7 @@ function liveDoc(d,base){
  [...d.body.childNodes].forEach(x=>{if(!(x.tagName==='SCRIPT'&&/ld\+json/.test(x.type||'')))x.remove()});d.body.append(out);
 }
 function extract0(html,base,MT){
- const d=typeof html==='string'?new DOMParser().parseFromString(html,'text/html'):html;if(isLive(base))try{liveDoc(d,base)}catch(e){}/* og() hands over the page it already parsed */try{consentPurge(d)}catch(e){}try{junkDom(d,base)}catch(e){}
+ const d=typeof html==='string'?new DOMParser().parseFromString(html,'text/html'):html;if(isLive(base))try{liveDoc(d,base)}catch(e){}/* og() hands over the page it already parsed */try{/* a photo inside a tap-to-enlarge button stays where it was */d.querySelectorAll('button').forEach(b=>{const im=[...b.querySelectorAll('img')].filter(i=>{const u=imgSrc(i);return u&&!/\.svg|icon|\/theme|share|favorite|avatar|logo/i.test(u)&&!/play video/i.test(i.alt||'')});if(im.length&&!b.closest('nav,header,footer,aside')){const w=d.createElement('div');w.append(...im);b.replaceWith(w)}})}catch(e){}try{consentPurge(d)}catch(e){}try{junkDom(d,base)}catch(e){}
  try{if(isOn('txo'))d.querySelectorAll('img,picture,video,iframe,source,amp-img,svg').forEach(e=>e.remove())}catch(e){}
  let ld='';let PL=null;try{PL=payloadOf(d)}catch(e){}
  /* a gate element only counts when it carries a gate message of its own: many pages ship "paywall" styling or markup without holding anything back */
@@ -9024,15 +9025,15 @@ function junkClean(root,url){
   if(e.querySelector('img,video,iframe')&&t.length>140)return;
   if(jkNarrative(e)&&!learned.has(jkNorm(t)))return;
   const lk=[...e.querySelectorAll('a')].reduce((q,a)=>q+(a.textContent||'').length,0),ld=lk/Math.max(1,t.length),tail=i>=N*.7;
-  let r='';
+  let r='';/* a linked title with a real paragraph about it underneath is a heading of a 'best of' story, not a 'read more' line */const nxp=(()=>{let n=e.nextElementSibling;for(let k=0;n&&k<2&&!(n.textContent||'').trim();k++)n=n.nextElementSibling;const nt=n&&n.tagName==='P'?(n.textContent||'').trim():'';return nt.length>=140&&[...n.querySelectorAll('a')].reduce((q,a)=>q+a.textContent.length,0)<nt.length*.5&&/[.!?]/.test(nt)})(),titled=nxp&&!/^(read|see|watch|listen|more|also|related|further|don['’]?t|up next|catch)\b/i.test(t);
   if(learned.has(jkNorm(t)))r='learned';
   /* a block made only of publisher topic codes (Dow Jones "fcode|i/bks", "djn|I/CFN" on MarketWatch, Barron's, WSJ pages) */
   else if(/^(?:\s*[a-z]{2,8}\|[a-z]{1,3}\/[\w.&-]{1,16}[,;]?)+\s*$/i.test(t))r='codes';
   else if(t.length<260&&txt.some(re=>re.test(t)))r='phrase';
   /* a short run of links with no sentence in it: related stories, share rows, tag clouds */
   else if(/^(UL|OL)$/.test(e.tagName)){const lis=[...e.children];if(lis.length>=3&&lis.every(li=>{const a=li.querySelector('a');return a&&(a.textContent||'').trim().length>=(li.textContent||'').trim().length*.8})&&(tail||/related|more|read|also|latest|trending|popular|recommended/i.test((e.previousElementSibling&&e.previousElementSibling.textContent||'').slice(0,60))))r='links'}
-  else if(t.length<220&&ld>.65&&!/[.!?]["”’)]*$/.test(t)&&(tail||/^(read( more| next| also)?|see( also| more)?|watch|listen|more( on| from)?|also( read)?|related|further reading|don['’]?t miss|catch up|inDepth|up next)\b/i.test(t)))r='link-line';
-  else if(t.length<160&&ld>.85&&e.querySelectorAll('a').length===1&&/^(p|div|blockquote|aside)$/i.test(e.tagName))r='inline-promo';
+  else if(!titled&&t.length<220&&ld>.65&&!/[.!?]["”’)]*$/.test(t)&&(tail||/^(read( more| next| also)?|see( also| more)?|watch|listen|more( on| from)?|also( read)?|related|further reading|don['’]?t miss|catch up|inDepth|up next)\b/i.test(t)))r='link-line';
+  else if(!titled&&t.length<160&&ld>.85&&e.querySelectorAll('a').length===1&&/^(p|div|blockquote|aside)$/i.test(e.tagName))r='inline-promo';
   if(r){kill.push(e);why.set(e,{r,t:t.slice(0,140)});
    /* the line under a newsletter sign-up ("Our morning email breaks down...") goes with it */
    if(r==='phrase'&&/newsletter|sign up|subscribe|inbox|e-?mail/i.test(t)){const nx=e.nextElementSibling;if(nx&&!kill.includes(nx)){const nt=(nx.textContent||'').replace(/\s+/g,' ').trim(),nl=[...nx.querySelectorAll('a')].reduce((q,a)=>q+(a.textContent||'').length,0);if(nt.length<320&&/(privacy (notice|policy)|unsubscribe|your inbox|newsletter|e-?mail|sign up)/i.test(nt)&&nl<nt.length*.6){kill.push(nx);why.set(nx,{r:'under-signup',t:nt.slice(0,140)})}}}}
@@ -9124,23 +9125,23 @@ function pqDraw(b){const r=document.documentElement;if(reduced()||!r.classList.c
   try{q.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:800,easing:E});q.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:900,easing:E,pseudoElement:'::after'})}catch(x){}}),{threshold:.15}));
  b.querySelectorAll('.pullq').forEach(q=>{if(seen.has(q.textContent))return;q.classList.add('pq0');io.observe(q)})}
 function pqWin(ps){const n=ps.map(rdWords),tot=n.reduce((a,b)=>a+b,0);let at=0;return ps.filter((p,i)=>{const a=at;at+=n[i];return a>=150&&at<=tot-150})}
-function pqEl(s,p){
- const NM='((?:[A-Z][\\w\'’-]+ ){0,3}[A-Z][\\w\'’-]+)',V='(?:said|says|wrote|added|told)',re=(a,b)=>new RegExp(a+'[”"],? '+b);
- let q=s,by='',m=s.match(re('^(.{40,}?)[,.]?',V+' '+NM))||s.match(re('^(.{40,}?)[,.]?',NM+' '+V+'\\b'));
- if(m){q=m[1];by=m[2]}
- else if(p){const t=p.textContent,i=t.indexOf(s);if(i>=0&&/[“"][^”"]*$/.test(t.slice(0,i))){const r=t.slice(i+s.length);m=r.match(re('^[^”"]{0,200}',V+' '+NM))||r.match(re('^[^”"]{0,200}',NM+' '+V+'\\b'));if(m)by=m[1]}}
- if(/^(He|She|They|It|The|A|An|One|I|We|You|That|This)$/.test(by))by='';
- const d=document.createElement('div');d.className='pullq';d.setAttribute('aria-hidden','true');d.textContent=q.replace(/^["“]|["”]$/g,'').trim();
- if(by){const c=document.createElement('cite');c.textContent='— '+by;d.append(c);d.classList.add('pqby')}
- return d;
+function pqEl(q,by){
+ const d=document.createElement('div');d.className='pullq pqby';d.setAttribute('aria-hidden','true');d.textContent=q;
+ const c=document.createElement('cite');c.textContent='— '+by;d.append(c);return d;
 }
+/* a large quote is only ever something a person said: the words stand in quotation marks in the story, end properly, and the story names who said them right there */
+const QNM='((?:[A-Z][\\w’\'-]+ ){0,3}[A-Z][\\w’\'-]+)',QV='(?:said|says|wrote|writes|added|told|explained|recalled)',QNO=/^(He|She|They|It|The|A|An|One|I|We|You|That|This|But|And|As|In|On|At|When|While|After|Before|Who|What|Then|Later|According|Mr|Mrs|Ms|Dr|President|Spokesperson|Officials?|Police)$/;
 function rdQuote(ps,lo,hi,skip){
  let best=null,bs=-1;
- ps.slice(Math.floor(ps.length*lo),Math.ceil(ps.length*hi)).forEach(p=>{
-  (p.textContent.match(/[^.!?]+[.!?]/g)||[]).forEach(s=>{s=s.trim();const L=s.length;if(L<60||L>170||/https?:|@|\d{4}/.test(s)||/^["“”']/.test(s)||skip.has(s))return;const sc=100-Math.abs(L-110)+(/\b(we|our|never|always|first|most|only|why|but)\b/i.test(s)?15:0);if(sc>bs){bs=sc;best=s}});
- });
+ ps.slice(Math.floor(ps.length*lo),Math.ceil(ps.length*hi)).forEach(p=>{const t=p.textContent.replace(/\s+/g,' ');
+  for(const m of t.matchAll(/[“"]([^“”"]{45,210})[”"]/g)){let q=m[1].trim();if(!/^[A-Z]/.test(q)||/https?:|@|\[|…|\.\.\./.test(q)||skip.has(q)||/\b(U\.\w?|Dr\.|Mr\.|Mrs\.|Ms\.)$/.test(q)||!/[.,!?]$/.test(q))continue;
+   const af=t.slice(m.index+m[0].length).split(/[“"]/)[0].slice(0,120),be=t.slice(0,m.index).slice(-110),w=(af.match(new RegExp('^,? ?'+QV+' '+QNM))||af.match(new RegExp('^,? ?'+QNM+' '+QV+'\\b'))||be.match(new RegExp(QNM+'(?:, [^,.]{3,60},)? '+QV+'[,:]? ?$'))||[])[1]||'';
+   const by=w.replace(/[’']s$/,'');if(!by||QNO.test(by)||QNO.test(by.split(' ')[0])&&by.split(' ').length<3)continue;
+   q=q.replace(/,$/,'.');const sc=100-Math.abs(q.length-110)+(by.includes(' ')?20:0);if(sc>bs){bs=sc;best={q,by,p}}}});
  return best;
 }
+/* where it goes: away from the paragraph it came from, and never straight under a heading */
+function pqPut(ps,at,x){const i0=ps.indexOf(x.p);for(const d of [0,1,-1,2,-2,3,-3,4,-4]){const i=Math.floor(ps.length*at)+d,p=ps[i];if(!p||i<2||Math.abs(i-i0)<3||p.previousElementSibling&&/^(H[2-5]|FIGURE|DIV)$/.test(p.previousElementSibling.tagName))continue;p.before(pqEl(x.q,x.by));return true}return false}
 const finLine=()=>cur[0]&&graveItem(cur[0])?'That is every story in this edition.':pe('finish',{},'end');
 const RELDW=/^(kill\w*|dead|death\w*|die[sd]?|shot|murder\w*|suicide|fatal\w*|deadly|christmas|family|two|three|four|five|six|seven|eight|nine|dozens)$/;
 function relatedFor(a){
@@ -9169,7 +9170,7 @@ function dayPos(a){const t=document.querySelector('.dtabs [aria-selected=true]')
 /* the author's initials in a small circle beside the byline (nothing is downloaded) */const byI=by=>'<i class="byi" aria-hidden="true">'+esc(String(by).replace(/^by\s+/i,'').split(/\s+/).filter(w=>/^\p{L}/u.test(w)).map(w=>w[0]).filter((_,i,A)=>!i||i===A.length-1).join('').toUpperCase())+'</i>';
 /* text size is named, not given in pixels: "Medium · 18" */const fsLbl=n=>(n<17?'Small':n<20?'Medium':n<23?'Large':'Extra large')+' · '+n;
 /* night comfort (Aa sheet): a dimmer and a warm tint over the story only, kept inside the app; one layer above the reader that never takes a tap */
-function nite(){let n=$('#nite');const d=+S.dimv||0,w=+S.warm||0;if(!d&&!w){if(n)n.remove();return}if(!n){n=document.createElement('div');n.id='nite';n.setAttribute('aria-hidden','true');n.innerHTML='<i></i>';document.body.append(n)}n.style.background='rgba(0,0,0,'+(d/100)+')';n.firstChild.style.opacity=w/130}
+function nite(){const put=(id,v,f)=>{let n=$('#'+id);if(!v){if(n)n.remove();return}if(!n){n=document.createElement('div');n.id=id;n.setAttribute('aria-hidden','true');document.body.append(n)}f(n,v)};put('nite',+S.dimv||0,(n,d)=>{n.style.background='rgba(0,0,0,'+(d/100)+')'});put('nitw',+S.warm||0,(n,w)=>{n.style.opacity=w/130})}
 document.addEventListener('input',e=>{const t=e.target;if(t&&(t.id==='aadim'||t.id==='aawarm')){S[t.id==='aadim'?'dimv':'warm']=+t.value;nite();saveSoon()}});setTimeout(()=>{try{nite()}catch(e){}},0);
 function readerFootHtml(a){
  const f=fof(a),nx=a.book?readerNext():nextAfter(a),rel=a.book?[]:relatedFor(a).filter(r=>!nx||r.link!==nx.link).slice(0,3),mm=n=>{const m=minsOf(n);return m?' · '+m+' min':''},sv=!!isSaved(a),/* the last page is filled: when fewer than three related reads match, unread stories from the same site make up the rest */mof=a.book?[]:(items[f.id]||[]).filter(b=>b.link!==a.link&&!S.read[b.link]&&(!nx||b.link!==nx.link)&&!rel.includes(b)).slice(0,3-rel.length);
@@ -9187,7 +9188,7 @@ function decorate14(){
  /* a second and third pull quote for a long article */
  if(isOn('mag')&&isOn('pqs')&&!(curA&&curA.book)&&($('.cols')||{}).dataset.rlook!=='essay'){
   const ps=[...b.querySelectorAll(':scope > p')].filter(p=>!p.classList.contains('endmark')),wd=rdWords(b),win=pqWin(ps),have=new Set([...b.querySelectorAll('.pullq')].map(q=>(q.firstChild||q).textContent));
-  const add=(lo,hi,at)=>{const s=rdQuote(win,lo,hi,have);if(!s)return;have.add(s);(ps[Math.floor(ps.length*at)]||ps[ps.length-1]).before(pqEl(s,win.find(x=>x.textContent.includes(s))))};
+  const add=(lo,hi,at)=>{const x=rdQuote(win,lo,hi,have);if(x&&pqPut(ps,at,x))have.add(x.q)};
   if(ps.length>=14&&wd>=1200)add(.6,.9,.75);
   if(ps.length>=24&&wd>=1800)add(.12,.35,.2);
  }
@@ -11000,12 +11001,14 @@ function tailFurn(el,t){
  return false;
 }
 /* the same picture twice in a row (a page that puts its lead photo in both a figure and the text) shows once: a later copy of a picture already shown in the opening part of the story is dropped, with its empty wrapper */
+/* inside a story two pictures are the same only when their address is, apart from the size asked for */
+const nkImg=u=>{try{const x=new URL(u,'https://x/'),q=[...x.searchParams].filter(([k])=>!/^(w|h|width|height|resize|fit|quality|q|strip|crop|zoom|ssl|auto|format|fm|dpr|itok|alias|ve|tl)$/i.test(k)).join();return x.pathname.replace(/[-_@]?\d{2,4}x\d{2,4}/g,'').replace(/\/w=\d+.*$/,'').replace(/[-_](scaled|large|medium|small|thumb|full|orig)(?=\.\w+$)/i,'').toLowerCase()+'|'+q}catch(e){return u}},nkEnd=u=>nkImg(u).split('|')[0].split('/').pop();
+const sameIn=(a,b)=>nkImg(a)===nkImg(b)||nkEnd(a)===nkEnd(b)&&nkEnd(a).length>=14&&!/^(hqdefault|maxresdefault|sddefault|mqdefault)\./.test(nkEnd(a))&&!/\?/.test(a+b);
 function dedupImgs(root){
- const seen=[];let n=0;
+ const seen=[];
  for(const im of [...root.querySelectorAll('img')]){
   const u=im.getAttribute('src')||im.getAttribute('data-src')||'';if(!u||im.closest('.pq,.rprev'))continue;
-  if(n++>12)break;
-  if(seen.some(x=>sameImg(x,u))){let w=im;while(w.parentElement&&w.parentElement!==root&&!(w.parentElement.textContent||'').trim()&&w.parentElement.querySelectorAll('img').length===1)w=w.parentElement;const cap=w.parentElement&&w.parentElement.tagName==='FIGURE'&&w.parentElement.querySelectorAll('img').length===1&&!(w.parentElement.textContent||'').trim()?w.parentElement:w;cap.remove()}
+  if(seen.some(x=>sameIn(x,u))){let w=im;while(w.parentElement&&w.parentElement!==root&&!(w.parentElement.textContent||'').trim()&&w.parentElement.querySelectorAll('img').length===1)w=w.parentElement;const cap=w.parentElement&&w.parentElement.tagName==='FIGURE'&&w.parentElement.querySelectorAll('img').length===1?w.parentElement:w;/* its caption goes with it */cap.remove()}
   else seen.push(u)
  }
 }
@@ -17089,14 +17092,11 @@ function decorate0(){
   else if(ps[0]===first&&makeDropcap(first))first.classList.add('dropcap')/* the large letter only ever opens the story: a short first paragraph starts plain */}
  if(bk)return;/* a book keeps its own words: no pull quotes */
  if(ps.length<8||rdWords(b)<600||LOOK==='essay'||b.querySelector('.intl'))return;
- const win=pqWin(ps);let best=null,bs=-1,bp=null;
- win.slice(Math.floor(win.length*.25),Math.ceil(win.length*.7)).forEach(p=>{
-  (p.textContent.match(/[^.!?]+[.!?]/g)||[]).forEach(s=>{s=s.trim();const L=s.length;if(L<60||L>170||/https?:|@|\d{4}/.test(s)||/^["“”']/.test(s))return;const sc=100-Math.abs(L-110)+(/\b(we|our|never|always|first|most|only|why)\b/i.test(s)?15:0);if(sc>bs){bs=sc;best=s;bp=p}});
- });
- if(!best)return;
+ const bq=rdQuote(pqWin(ps),.2,.75,new Set());
+ if(!bq)return;const best=bq.q,bp=bq.p;
  /* 1.314 marked passage: in Dynamic every other story highlights the sentence where it stands instead of repeating it large (only when it sits in one plain run of text) */
  if(dyn&&dyPick(2)){const tn=[...bp.childNodes].find(n=>n.nodeType===3&&n.nodeValue.includes(best));if(tn){const r=tn.splitText(tn.nodeValue.indexOf(best));r.splitText(best.length);const sp=document.createElement('span');sp.className='mkp';r.replaceWith(sp);sp.append(r);return}}
- ps[Math.floor(ps.length*.45)].before(pqEl(best,bp));
+ pqPut(ps,.45,bq);
 }
 /* a quiet sweep 300 ms after a story has loaded: short newsletter and promo boxes that a site injected into the text fade away, and "Related reading" lists become quiet callout cards. Only the page's own text is looked at (nothing is fetched, nothing behind a paywall is touched) and anything that reads like story text is left alone */
 const SWP_START=/^(sign up|subscribe|join (our|the|thousands)|get (our|the|the best of) (free |daily |weekly )?(newsletter|email)|receive (our|the)|enter your email|never miss|don[’']?t miss out|support (our|independent|quality)|become a (member|subscriber|supporter)|follow us on)\b/i;
@@ -17172,6 +17172,8 @@ function cineParallax(){
  const h=rd.querySelector('.cols>img.hero');if(h&&!calm){const r=h.getBoundingClientRect();if(r.bottom>vr.top-vh*.3&&r.top<vr.bottom+vh*.3)h.style.objectPosition='50% '+(50+pos(r)*20).toFixed(1)+'%'}
 }
 /* every full-width frame: a picture that sits in a figure (or alone in a paragraph) becomes one; tall pictures (phone screenshots) stay inline, and a picture that fails to load shows the app's own retry card inside its frame */
+/* a chart, map, diagram or screenshot: told by the kind of file sites save them in, or by what it is called. It is shown whole and still */
+const isChart=(im,fig)=>{let u=im.currentSrc||im.src||'';try{u=decodeURIComponent(u)}catch(e){}return /\.(png|svg|gif)(?=$|[?&#/])/i.test(u.replace(/\.(png|gif)\.webp/i,'.$1'))||/\b(charts?|graphs?|diagram|infographic|screen ?shot|map of|table)\b/i.test((im.alt||'')+' '+((fig&&fig.querySelector('figcaption')||{}).textContent||'').slice(0,120)+' '+u.split('/').pop().replace(/[-_]/g,' '))};
 function cineFrames(b){
  b.querySelectorAll('img:not(.tiny)').forEach(im=>{
   if(im.closest('.emb,.tbl,.tex,.pullq,.rfoot,.mnotes'))return;
@@ -17183,7 +17185,7 @@ function cineFrames(b){
    else if(solo&&par.tagName==='A'&&par.parentElement){par.replaceWith(fig);fig.append(par)}
    else{im.replaceWith(fig);fig.append(im)}
   }
-  const sort=()=>{const w=im.naturalWidth||+im.getAttribute('width')||0,h=im.naturalHeight||+im.getAttribute('height')||0;if(!w||!h)return false;fig.classList.toggle('cfr',w/h>=1.15&&w>=500);return true};
+  const sort=()=>{const w=im.naturalWidth||+im.getAttribute('width')||0,h=im.naturalHeight||+im.getAttribute('height')||0;if(!w||!h)return false;fig.classList.toggle('cfr',w/h>=1.15&&w>=500);fig.classList.toggle('cfw',isChart(im,fig));return true};
   if(!sort()&&!im._cf){im._cf=1;im.addEventListener('load',()=>{sort();cineScroll()},{once:true})}
  });
 }
@@ -20321,7 +20323,7 @@ dayCoverHtml.ran=0;function dayCoverHtml(lead,pool){covSeen();if(/^https?:/.test
  return `<div class="dcov ${am?'dcm':'dce'} dct-${tr==='photo'&&lead._cvfb?'fb':tr}"${sz?` data-sz="${sz[0]}"`:''} style="--b:${brand(fof(lead))}"><div class="dcv-art">${tr==='min'?'':edArtSvg(am)}${lead.img&&tr==='photo'&&!lead._cvfb?`<img fetchpriority="high" src="${esc(lead.img)}"${lead.img===cvJudge.ok?' class="ok" decoding="sync"':''/* David's recording, 6 Dec 2026 (1.463): 'Daily flashing the background sun every few seconds'. Each quiet redraw built this picture anew at opacity 0 and faded it in again over the drawn sunrise. A picture that has already been shown and judged comes back shown. */} alt="" referrerpolicy="no-referrer" onload="cvJudge(this)" onerror="cvArtFail(this,'did not load')">`:''}</div><div class="dcv-sh"></div><span class="dcv-num${dayCoverHtml.ran++?'':' cnt'}" aria-hidden="true" style="--n:${issue}"></span>`
   +`<header class="dcv-top"><span class="dcv-mast">CyPress</span>${(()=>{/* idea book N1: Newsprint nameplate ears, facts about this paper (shown by CSS in Newsprint only) */const ed=dayEdition(pool),m=new Set(ed.map(a=>a.feedId)).size,o=ed.filter(a=>acHas(a.link)).length;return `<span class="dcv-ears"><span class="dcv-ear dcv-earl">From ${plu(m,'site','sites')}</span><span class="dcv-ear dcv-earr">${o?o+' ready offline<br>':''}No. ${issue}</span></span>`})()}<span class="dcv-ed">${/* design review 6: "Friday evening, December 11" - the date and the time of day, not a third name for the front page */esc(edLine(d))}<span class="dcv-eds">, </span><span style="white-space:nowrap">${esc(d.toLocaleDateString([],{month:'long',day:'numeric'}))}</span></span></header>`
   +(lead.img&&tr!=='photo'?`<div class="dcv-band" aria-hidden="true"><img src="${esc(lead.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="if(this.naturalWidth<240||this.naturalHeight<160)this.parentNode.remove()" onerror="this.parentNode.remove()"></div>`:'')
-  +`<div class="dcv-main"><a class="cvlead dcv-lead${lead.title.length>72?' long':''}" href="${esc(lead.link)}" data-i="0"><small>${esc(fof(lead).title)}</small>${(()=>{/* the headline rises in word by word, the first time the Daily is opened each day */const d=new Date().toDateString(),now=Date.now();if(S.wrd!==d){S.wrd=d;saveSoon();dayCoverHtml.wt=now}const el=(now-(dayCoverHtml.wt||0))/1e3;if(el>2.5)return `<h2>${escT(lead.title)}</h2>`;return `<h2 class="wrv">${curl(lead.title).split(/\s+/).map((w,i)=>`<span><b style="--d:${(i*.09-el).toFixed(2)}s">${esc(w)}</b></span>`).join(' ')}</h2>`})()}</a>${(()=>{let q=null;try{q=nrQuoteText(lead)}catch(e){}const t=q&&q.q&&q.q.length>=40?q.q.replace(/[\s,;:–—-]+$/,'')+(/[.!?…]$/.test(q.q)?'':'…'):'';const dk=t?'':(()=>{try{return curl(ledeOf(lead))||dekOf(lead,190)}catch(e){return ''}})();return t?`<blockquote class="dcv-q"><span aria-hidden="true">“</span>${esc(t)}<cite>${esc(fof(lead).title)}</cite></blockquote>`:dk?`<p class="dcv-q dcv-qd">${esc(dk)}</p>`:''})()}${note?`<p class="dcv-note">${esc(note)}</p>`:''}${li?`<div class="dcv-lines">${li}</div>`:''}</div>`
+  +`<div class="dcv-main"><a class="cvlead dcv-lead${lead.title.length>72?' long':''}" href="${esc(lead.link)}" data-i="0"><small>${esc(fof(lead).title)}</small>${(()=>{/* the headline rises in word by word, the first time the Daily is opened each day */const d=new Date().toDateString(),now=Date.now();if(S.wrd!==d){S.wrd=d;saveSoon();dayCoverHtml.wt=now}const el=(now-(dayCoverHtml.wt||0))/1e3;if(el>2.5)return `<h2>${escT(lead.title)}</h2>`;return `<h2 class="wrv">${curl(lead.title).split(/\s+/).map((w,i)=>`<span><b style="--d:${(i*.09-el).toFixed(2)}s">${esc(w)}</b></span>`).join(' ')}</h2>`})()}</a>${(()=>{let q=null;try{q=nrQuoteText(lead)}catch(e){}const t=q&&q.real&&q.q&&q.q.length>=40?q.q.replace(/[\s,;:–—-]+$/,'')+(/[.!?…]$/.test(q.q)?'':'…'):'';const dk=t?'':(()=>{try{return curl(ledeOf(lead))||dekOf(lead,190)}catch(e){return ''}})();return t?`<blockquote class="dcv-q"><span aria-hidden="true">“</span>${esc(t)}<cite>${esc(fof(lead).title)}</cite></blockquote>`:dk?`<p class="dcv-q dcv-qd">${esc(dk)}</p>`:''})()}${note?`<p class="dcv-note">${esc(note)}</p>`:''}${li?`<div class="dcv-lines">${li}</div>`:''}</div>`
   +`<div class="dcv-prog"><!--DGP--></div><button type="button" class="dcv-rdy" hidden title="Ready offline" aria-label="Ready offline" onclick="event.stopPropagation();toast(\'Ready offline: every story and picture of this issue is on your phone.\')"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${WHY[lead.link]?'<button type="button" class="why cvwhy dcv-why" data-why="0" title="Why am I seeing this?" aria-label="Why am I seeing this?">i</button>':''}</div>`;
 }
 function coverHtml(lead,pool){covSeen();
