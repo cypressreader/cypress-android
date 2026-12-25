@@ -204,7 +204,7 @@ html.hli::highlight(mark-r){background-color:rgba(255,120,150,.42)}
 .card,.cvl,.cvlead{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #qa{position:fixed;z-index:70;min-width:210px;max-width:min(300px,calc(100vw - 20px));background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:6px;animation:qain .16s ease-out}
 @keyframes qain{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
-#qa[hidden]{display:none}
+#qa[hidden]{display:none}#qa#qa button.on{background:var(--logo);color:var(--pn)}
 #qa button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border-radius:10px;font:600 15px var(--sans);min-height:44px}
 #qa button:hover,#qa button:focus-visible{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 #qa .qar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0}#qa .qar button{flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;min-height:58px;font-size:11.5px;text-align:center;background:color-mix(in srgb,var(--ink) 7%,transparent)}#qa .qar svg{width:20px;height:20px}#qa hr{border:0;border-top:1px solid var(--ln);margin:4px 6px}
@@ -3710,6 +3710,7 @@ body:not(.narrow):not(.split).reading:not(.sideshow) #sideh{display:flex}#sideh{
 .rn-h{margin:10px 0 0;font:italic 400 13px var(--serif,Georgia,serif);color:var(--mut)}
 #rnh{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);z-index:60;padding:7px 14px;border-radius:999px;background:var(--ink);color:var(--pn);font:600 13px var(--sans);opacity:0;pointer-events:none;transition:opacity var(--dur-2),transform var(--dur-2)}#rnh.on{opacity:.94;transform:translate(-50%,0)}
 .rf-end[data-fin]::after{content:'';display:block;width:64px;height:2px;margin:7px auto 0;background:var(--a1,var(--logo));animation:fml .6s var(--ease-out) both;transform-origin:left}@keyframes fml{from{transform:scaleX(0)}}html.rmo .rf-end[data-fin]::after,html.lowp .rf-end[data-fin]::after{animation:none}
+#nxs{position:absolute;inset:0;z-index:58;background:var(--pn);color:var(--ink);transform:translateY(100%);will-change:transform;box-shadow:0 -10px 30px rgba(0,0,0,.18);overflow:hidden;display:flex;flex-direction:column;pointer-events:none}#nxs small{padding:calc(24px + env(safe-area-inset-top,0px)) 14px 0;font:600 13px var(--sans);color:var(--mut)}#nxs b{padding:16px 14px 20px;font:400 clamp(30px,8.6vw,52px)/1.08 var(--disp);font-synthesis:none;text-wrap:balance}#nxs img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%;flex:none}
 #rnh.pk{width:min(86vw,420px);border-radius:14px;padding:10px 16px;text-align:left;font-weight:500;transform:translate(-50%,0);right:auto}#rnh.pk b{display:block;font:600 16px/1.3 var(--serif);margin:3px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#rnh.pk small{display:block;font-size:12px;opacity:.8}
 @media(prefers-reduced-motion:no-preference){#rnh.pk{transform:translate(calc(-50% + 48px),0)}#rnh.pk.on{transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:no-preference){.rn-in .book{animation:rnIn .3s ease both}@keyframes rnIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}}
@@ -4869,7 +4870,7 @@ body.narrow #rd .bar #st[data-lbl="Save"]{display:none}
 /* c6 (4 Dec): one top bar. The main pages already share one bar (72 px, menu in the same place, the same title size). In the Cypress theme the
    title now uses the name-plate's own face, so the bar and the cover read as one publication; every other theme keeps its own headline face. */
 html:is([data-theme=halcyon],[data-theme=halcyond]) .top h1{font-family:Newsreader,Georgia,serif;letter-spacing:-.015em}
-#tmini{touch-action:pan-y}#tmini.sw{transition:transform var(--dur-1) var(--ease-out),opacity var(--dur-1)}
+#tmini,#tmini *{touch-action:none}/* the bar owns every swipe on it: with up-and-down moves left to the browser, the swipe down that puts it away was cancelled each time */#tmini.sw{transition:transform var(--dur-1) var(--ease-out),opacity var(--dur-1)}
 /* R3 M6: a phone on its side: no room for the artwork, so Speed / Sleep / Skip stay in view */@media(max-height:420px) and (orientation:landscape){#tdr .tdart{display:none}}
 @media(max-height:500px) and (orientation:landscape){#tdr .tdart{width:min(24vh,96px)}#tdr .tdcv{margin:4px 0 6px}}/* Car mode: full screen, just the headline, the time and big Previous / Play / Next buttons */
 #tdr.car{inset:0;transform:none;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;animation:none}
@@ -8231,7 +8232,7 @@ function openTx0(c,a){
      /* 6 Dec 2026: it flies on transform, which the phone's drawing part runs on its own, then fades over the real photo */
      flyTo(g,r0,r,h,420,()=>{h.style.visibility='';const f=g.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'}),rm=()=>g.remove();f.finished.then(rm,rm)});return}
    if(performance.now()-t0<260)setTimeout(look,16)};look();return}}
- if(!ok){if(!reduced()&&!root.classList.contains('lowp')){root.classList.add('rdrise');setTimeout(()=>root.classList.remove('rdrise'),400)}/* A11: no photo to grow, so the story fades and rises in */openReader(a);return}
+ if(!ok){if(!reduced()&&!root.classList.contains('lowp')){root.classList.add('rdrise');setTimeout(()=>root.classList.remove('rdrise'),400)}/* A11: no photo to grow, so the story fades and rises in */openReader(a);/* motion turned down: the list stays until the story is laid out, then one plain fade */if(reduced()&&!root.classList.contains('lowp')){const rd=$('#rd');if(!document.body.classList.contains('split')&&rd.animate){const h=rd.animate([{opacity:0},{opacity:0}],{duration:900}),t0=performance.now(),f=()=>{if(!R.ready&&performance.now()-t0<600)return setTimeout(f,16);h.cancel();calmIn(rd)};f()}}return}
  let ran=null;const run=()=>{if(ran)return ran;im.style.viewTransitionName='';openReader(a);
   /* the lead photo is placed a frame or two after the reader opens; wait for it briefly (max 260 ms), then let the new page be captured */
   ran=new Promise(res=>{const t0=performance.now();const look=()=>{const h=$('#sheet img.hero');if(h&&h.isConnected){h.style.viewTransitionName='hero';res();return}if(performance.now()-t0>260){res();return}setTimeout(look,16)};look()});return ran};
@@ -8524,11 +8525,13 @@ function nnSync(){const tt=$('#ttl'),g=$('#grid');if(!tt||!g)return;const b=nnBt
  NN.seen[k]=n;b.dataset.m='up';b.hidden=false;b.querySelector('b').textContent=n;{const l='Show '+n+' new '+(n===1?'story':'stories');b.setAttribute('aria-label',l);b.title=l}
  if(!old){b.classList.remove('dot','pls');nnSay(n+' new '+(n===1?'story':'stories'),'up');clearTimeout(NN.t2);NN.t2=setTimeout(()=>b.classList.add('dot'),13000)}
  else if(n>old){b.classList.remove('pls');void b.offsetWidth;b.classList.add('pls')}}
-function nnTap(){const b=nnBtn(),m=$('main'),g=$('#grid');
- if(b.dataset.m==='back'){const c=nnHere();nnOff();nnSay();if(c){c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});try{c.focus({preventScroll:true})}catch(e){}}return}
- const lim=$('.top').getBoundingClientRect().bottom+24,c=m.scrollTop>300&&[...g.querySelectorAll('[data-href]')].find(x=>x.getBoundingClientRect().bottom>lim);
- NN.here=c?c.dataset.href:'';NN.hsel=S.sel;wireLoad();
- if(NN.here&&nnHere()){b.dataset.m='back';b.hidden=false;b.setAttribute('aria-label','Back to where you were');b.title='Back to where you were';nnSay('Back to where you were','back');const off=()=>{if(b.matches(':focus-visible'))NN.t2=setTimeout(off,5000);else nnOff()};clearTimeout(NN.t2);NN.t2=setTimeout(off,13000)}}
+/* the story at the top of the screen, remembered as the place to come back to */
+function nnMark(){const m=$('main'),lim=$('.top').getBoundingClientRect().bottom+24,c=m.scrollTop>300&&[...$('#grid').querySelectorAll('[data-href]')].find(x=>x.getBoundingClientRect().bottom>lim);NN.here=c?c.dataset.href:'';NN.top=0}
+function nnOffer(){const b=nnBtn();b.dataset.m='back';b.hidden=false;b.setAttribute('aria-label','Back to where you were');b.title='Back to where you were';nnSay('Back to where you were','back');const off=()=>{if(b.matches(':focus-visible'))NN.t2=setTimeout(off,5000);else nnOff()};clearTimeout(NN.t2);NN.t2=setTimeout(off,13000)}
+function nnTap(){const b=nnBtn(),m=$('main');
+ if(b.dataset.m==='back'){const c=nnHere(),y=NN.top;NN.top=0;nnOff();nnSay();if(!c&&y)m.scrollTo({top:y,behavior:reduced()?'auto':'smooth'});if(c){c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});try{c.focus({preventScroll:true})}catch(e){}}return}
+ nnMark();NN.hsel=S.sel;wireLoad();
+ if(NN.here&&nnHere())nnOffer()}
 function wireLoad(){WIRE.pillT=Date.now();WIRE.fresh=new Set(WIRE.pend.map(a=>a.link));WIRE.order=null;WIRE.known=null;WIRE.anchor=null;WIRE.settled=true;render();markFresh();const m=$('main');if(m)m.scrollTop=0}
 /* the ranking is made once; later renders only re-use it. Returns the list to show; WIRE.pend holds stories that arrived since */
 function wireList(cur0){
@@ -10396,7 +10399,7 @@ function secMenu(){const g=$('#grid');const ss=g?[...g.querySelectorAll('.wsec')
  d.innerHTML=`<h3 id="secm-t">Jump to a section</h3><div class="secl">${ss.map((x,i)=>{const t=((x.querySelector('span')||x).textContent||'').trim(),c=((x.querySelector('small')||{}).textContent||'').trim();return `<button type="button" data-si="${i}"><span>${esc(t)}</span>${c?`<small>${esc(c)}</small>`:''}</button>`}).join('')}</div><div class="row"><button type="button" class="tx2" data-si="x">Close</button></div>`;
  document.body.append(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(!b)return;d.close();if(b.dataset.si!=='x'){let el=ss[+b.dataset.si];if(el&&!el.isConnected&&el._j!=null&&NRMORE===nx){nx(Math.max(1,el._j+4-(nx.k()-k0)));el=g.querySelector('.wsec[data-wk="'+CSS.escape(el.dataset.wk)+'"]')}if(el&&el.isConnected)jumpTop(el)}});d.addEventListener('close',()=>d.remove());d.showModal()}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-secm]'))secMenu()});
-function toTop(){const mn=$('main');if(mn)mn.scrollTo({top:0,behavior:reduced()?'auto':'smooth'})}
+function toTop(){const mn=$('main'),b=nnBtn();if(!mn)return;/* a second tap while the way back is offered goes back */if(b.dataset.m==='back'&&!b.hidden&&NN.top&&mn.scrollTop<mn.clientHeight)return nnTap();const y=mn.scrollTop;if(y>2*mn.clientHeight){nnMark();NN.top=y;NN.hsel=S.sel;nnHere();nnOffer()}mn.scrollTo({top:0,behavior:reduced()?'auto':'smooth'})}
 /* a small "back to top" arrow once you are a few screens down; watched by one observer, nothing runs while scrolling */
 {const mn=$('main');if(mn&&'IntersectionObserver' in window){const se=document.createElement('i');se.id='topsent';se.setAttribute('aria-hidden','true');mn.prepend(se);const b=document.createElement('button');b.type='button';b.id='totop';b.className='ib';b.setAttribute('aria-label','Back to top');b.hidden=true;b.innerHTML=svg('<path d="m6 14 6-6 6 6"/>');b.onclick=()=>{toTop();try{const f=mn.querySelector('#grid [tabindex],#grid a,#grid button');if(f)setTimeout(()=>f.focus({preventScroll:true}),400)}catch(e){}};document.body.append(b);new IntersectionObserver(es=>{b.hidden=es[es.length-1].isIntersecting},{root:mn,rootMargin:'1600px 0px 0px 0px'}).observe(se)}}
 document.addEventListener('click',e=>{const t=e.target.closest('.top');if(t&&!e.target.closest('button,a,input,select,textarea,[role=button]'))toTop()});
@@ -12468,11 +12471,15 @@ function tmini(){let e=$('#tmini');if(e)return e;
  {let x0=0,y0=0,dx=0,dy=0,on=0,ax='';const end=go=>{on=0;e.classList.add('sw');if(go){e.style.opacity='0'}else{e.style.transform=''}setTimeout(()=>{e.classList.remove('sw');e.style.transform='';e.style.opacity=''},220)};
   e.addEventListener('pointerdown',v=>{e.sw=0;if(v.pointerType==='mouse'||v.target.closest('.tmc,.tmx'))return;on=1;ax='';x0=v.clientX;y0=v.clientY;dx=dy=0},{passive:true});
   e.addEventListener('pointermove',v=>{if(!on)return;dx=v.clientX-x0;dy=v.clientY-y0;if(!ax&&Math.max(Math.abs(dx),Math.abs(dy))>12)ax=Math.abs(dx)>Math.abs(dy)?'x':dy>0?'y':'-';if(ax==='x'&&!e.querySelector('.tmnx').hidden)e.style.transform=`translateX(${dx*.6}px)`;else if(ax==='y')e.style.transform=`translateY(${Math.max(0,dy)*.8}px)`},{passive:true});
-  const up=()=>{if(!on)return;const multi=!e.querySelector('.tmnx').hidden;if(ax==='x'&&multi&&Math.abs(dx)>70){e.sw=1;end(0);dx<0?digNext():digPrev();setTimeout(tminiSync,60)}else if(ax==='y'&&dy>44){e.sw=1;end(1);setTimeout(()=>{e.sw=0;e.querySelector('.tmx').click()},200)}else{if(ax)e.sw=1;end(0)}};
+  const up=()=>{if(!on)return;const multi=!e.querySelector('.tmnx').hidden;if(ax==='x'&&multi&&Math.abs(dx)>70){e.sw=1;end(0);dx<0?digNext():digPrev();setTimeout(tminiSync,60)}else if(ax==='y'&&dy>44){e.sw=1;end(1);setTimeout(()=>{e.sw=0;const b=tmBack();e.querySelector('.tmx').click();toast('Stopped',b,'Carry on')},200)}else{if(ax)e.sw=1;end(0)}};
   e.addEventListener('pointerup',up);e.addEventListener('pointercancel',()=>{if(on)end(0)});
   e.addEventListener('click',v=>{if(e.sw){e.sw=0;v.stopPropagation();v.preventDefault()}},true)}
  return e;
 }
+/* a player swiped away can be brought back from the same place: the episode, the program, or the one story */
+function tmBack(){if(epOn())return ()=>{R.epDock=true;EPA.play().catch(()=>{});tminiSync()};const a=TTS.art;
+ if(DIG.on){let fr=0;try{if(TTS.words.length)fr=Math.min(.95,ttsPos()/TTS.words.length)}catch(e){}const l=DIG.links.slice(),i=DIG.i,fo=DIG.fo;return ()=>{digInit(l);DIG.fo=fo;digGo(i,{fr})}}
+ return a&&!a.book&&a.link?()=>{S.lq=[a.link,...S.lq.filter(x=>x!==a.link)];ttsEnd(true)}:undefined}
 function tminiToggle(){
  if(annTap())return;
  if(epOn())return void(EPS==='err'?epTry():EPA.paused?EPA.play().catch(()=>{}):EPA.pause());
@@ -12816,7 +12823,7 @@ function closeFly(){try{const root=document.documentElement;if(reduced()||root.c
   return()=>{try{let t=null;for(const c of document.querySelectorAll('#grid .card[data-href]'))if(c.dataset.href===l){t=c.querySelector(':scope>img,:scope>.cimg,img');break}if(!t){const cv=document.querySelector('#grid .dcov .dcv-art>img.ok');if(cv&&cv.getAttribute('src')===im0)t=cv}
    const w=t&&(t.closest('pf-i')||t),q=w&&w.getBoundingClientRect();if(!t||!t.complete||!t.naturalWidth||q.width<40||q.bottom<0||q.top>innerHeight){const f=g.animate([{opacity:1},{opacity:0}],{duration:160});f.onfinish=()=>g.remove();setTimeout(()=>g.remove(),400);return}
    t.style.visibility='hidden';flyTo(g,r,q,t,320,()=>{t.style.visibility='';g.remove()})}catch(e){g.remove()}}}catch(e){return null}}
-let RDT=0;const closeRd=fromPop=>{if(RDT&&Date.now()-RDT<3000)ux('g','q');RDT=0;rdMark(1);if(R.mile){R.mile=0;/* the milestone waits until the story is closed */setTimeout(()=>{if(!$('#rd').classList.contains('on'))mileCheck();else R.mile=1},700)}const fly=closeFly(),x=closeRd0(fromPop);if(fly)requestAnimationFrame(()=>requestAnimationFrame(fly));return x};
+let RDT=0;const closeRd=fromPop=>{if(RDT&&Date.now()-RDT<3000)ux('g','q');RDT=0;rdMark(1);if(R.mile){R.mile=0;/* the milestone waits until the story is closed */setTimeout(()=>{if(!$('#rd').classList.contains('on'))mileCheck();else R.mile=1},700)}const fly=closeFly(),x=closeRd0(fromPop);if(fly)requestAnimationFrame(()=>requestAnimationFrame(fly));else calmIn($('main'));return x};
 const closeRd0=fromPop=>{bkOff();prepDrop();try{raCancel()}catch(e){}try{if($('#rfind')&&!$('#rfind').hidden)closeFind()}catch(e){}try{closeHub()}catch(e){}if(AUTO.on)autoRd(false);/* R3 M2: a video playing on the story page goes on in the docked video bar, where it can be seen and closed */{const v=[...document.querySelectorAll('#rd .yt-live')].find(x=>!x.closest('.tl,.tl-leaf'));if(v){cytOff();v.classList.add('cyv');v.dataset.t=(curA&&curA.title)||'';v.dataset.c=curA?fof(curA).title||'':'';cyPB(v,v.dataset.ps||1);v.insertAdjacentHTML('beforeend','<button type="button" class="cyo" aria-label="Show the video larger" aria-pressed="false"></button><button type="button" class="cyn" aria-label="Make the video small again">\u25be</button><button type="button" class="cyx" aria-label="Close video">×</button>');const tb=$('#tabs');v.style.setProperty('--cyb',((tb&&getComputedStyle(tb).display!=='none'&&tb.offsetHeight)||0)+'px');cytOut(v)}}const was=curA,feedSel=/^(all|today|f:|s:|k:)/.test(S.sel||''),same=!!was&&RDSIG===rdSig(was)&&feedSel,soft=!same&&!!was&&feedSel&&rdBase(RDSIG)===rdBase(rdSig(was));$('#rd').classList.remove('focus');if(fromPop!==true){dropLayer('rdnav');dropLayer('reader')}else dropLayer('rdnav');const nv=$('#rdnav');if(nv){nv.classList.remove('on');nv.hidden=true}tok++;R.busy=false;/* read-aloud keeps going when you back out to the feed: the floating pill (#tmini) carries the controls */if(!(TTS.on&&('speechSynthesis' in window)))ttsStop();hlClear();$('#selbar').hidden=true;$('#rd').classList.remove('on','flex','vert');rdInert(false);try{/* a23 F4: if the list was redrawn while reading, focus the new card of the same story */let tg=RDTRIG&&RDTRIG.isConnected&&RDTRIG!==document.body?RDTRIG:null;const lk=was&&was.link,ref=()=>{const ae=document.activeElement;if(lk&&(!ae||ae===document.body)){const x=[...document.querySelectorAll('a.cl')].find(x=>x.getAttribute('href')===lk);if(x)x.focus({preventScroll:true})}};if(tg)tg.focus({preventScroll:true});else ref();setTimeout(ref,0);setTimeout(ref,500)}catch(e){};curA=null;try{tminiSync()}catch(e){}if(R.ttsPend){const p=R.ttsPend;R.ttsPend=null;if(!TTS.on&&TTS.art===p[0])setTimeout(()=>ttsEnd(p[1]),0)}applyFolderTheme();if(document.body.classList.contains('split'))splitEmpty();/* a theme change that waited while the story was open (renderSoon) gets its full redraw now */if((same||soft)&&!applyTheme.pend){try{side();dgProgUpdate();if(soft)patchProg(was)}catch(e){}}else render();applyTheme.pend=0;if(feedSel)rdAnchorRestore();/* A5: a brief ring marks the card you came back to */if(feedSel&&was)setTimeout(()=>{const c=[...document.querySelectorAll('#grid .card[data-href]')].find(x=>x.dataset.href===was.link);if(!c)return;const i=document.createElement('i');i.className='bk';i.setAttribute('aria-hidden','true');c.append(i);setTimeout(()=>i.remove(),950)},90)};
 /* going back to the feed: put the story that was at the top of the screen back at the same spot, even if the list moved while the story was open (pictures loading, a refresh) */
 /* while a story is open the feed is hidden behind it, but the sidebar column comes back and squeezes the feed to a sliver on mid-width windows; the whole list then re-wraps twice (open and close) and the scroll position jumps. Keep the feed at the width it had. */
@@ -16392,8 +16399,8 @@ const SW={c:null};
 /* a card's story is found by its link, so a list that re-renders mid-gesture can't point an action at a different story */
 /* a card with an address opens that story or nothing: its number is trusted only when it has no address */const cardStory=c=>{const l=chref(c);return l?cur.find(x=>x.link===l)||Object.values(items).flat().find(x=>x&&x.link===l)||null:(c&&cur[+c.dataset.i])||null};
 /* a button inside a card (star, why) names its story by number; the card's address wins when the list behind it was rebuilt */const curAt=(el,i)=>{const a=cur[+i],c=el&&el.closest&&el.closest('[data-href],a[href][data-i]'),l=chref(c);return l&&(!a||a.link!==l)?cardStory(c):a};
-function swEnd(){const c=SW.c,act=SW.act;SW.act=false;if(!c)return;SW.c=null;const lab=$('#swl');
- const w=c.offsetWidth,dx=SW.dx||0,hit=Math.abs(dx)>Math.min(110,w*.32);
+function swEnd(ev){const c=SW.c,act=SW.act;SW.act=false;if(!c)return;SW.c=null;const lab=$('#swl');
+ const w=c.offsetWidth,dx=SW.dx||0,hit=Math.abs(dx)>Math.min(110,w*.32)||/* a quick flick counts too: far enough, twice as far across as down, and still moving when the finger lifts */!!(ev&&ev.type==='pointerup'&&SW.v&&Math.abs(dx)>=64&&Math.abs(dx)>=2*Math.abs(ev.clientY-SW.y)&&ev.timeStamp-SW.v.t<90&&SW.v.v*Math.sign(dx)>.35);
  c.style.transition='transform .28s cubic-bezier(.2,.7,.2,1)';c.style.transform='';setTimeout(()=>{c.style.transition='';c.style.zIndex=''},300);
  if(lab){lab.classList.add('out');setTimeout(()=>lab.remove(),250)}
  if(!act)return;
@@ -16411,13 +16418,13 @@ $('#grid').addEventListener('pointerdown',e=>{
  if(e.pointerType==='mouse'||!e.isPrimary)return;if((S.swl||'save')==='off'&&(S.swr||'read')==='off')return;const c=e.target.closest('.card,.cr,.cvlead,.cvl,.wline,a[data-i]');if(!c||e.target.closest('.star,.dq,#grid.nrp :is(.nr-strip,.nr-mos)'))return;
  /* text stories (headline rows, columns, lead links) swipe just like picture cards; things that aren't a story (rules, labels) and horizontal strips don't */
  const st=cardStory(c);if(!st||(!c.matches('.card,.cr')&&c.closest('.strip,.crow')))return;
- SW.hit=false;SW.c=c;SW.a=st;SW.x=e.clientX;SW.y=e.clientY;SW.act=false;SW.dx=0;SW.id=e.pointerId;
+ SW.hit=false;SW.c=c;SW.a=st;SW.x=e.clientX;SW.y=e.clientY;SW.act=false;SW.dx=0;SW.q=[[e.timeStamp,0]];SW.v=null;SW.id=e.pointerId;
 });
 $('#grid').addEventListener('pointermove',e=>{
  const c=SW.c;if(!c||e.pointerId!==SW.id)return;const dx=e.clientX-SW.x,dy=e.clientY-SW.y;
  if(!SW.act){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){SW.c=null;return}if(Math.abs(dx)<14||Math.abs(dx)<Math.abs(dy)*1.4)return;SW.act=true;try{c.setPointerCapture(e.pointerId)}catch(_){}
   const r=c.getBoundingClientRect(),l=document.createElement('div');l.id='swl';l.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.append(l);c.style.zIndex=5;c.style.position='relative'}
- SW.dx=dx;const a=SW.a||cardStory(c),l=$('#swl'),w=c.offsetWidth,hit=Math.abs(dx)>Math.min(110,w*.32);
+ SW.dx=dx;{const q=SW.q;q.push([e.timeStamp,dx]);while(q.length>2&&e.timeStamp-q[0][0]>80)q.shift();SW.v={t:e.timeStamp,v:(dx-q[0][1])/Math.max(1,e.timeStamp-q[0][0])}}const a=SW.a||cardStory(c),l=$('#swl'),w=c.offsetWidth,hit=Math.abs(dx)>Math.min(110,w*.32);
  c.style.transform=`translateX(${dx*.92}px) rotate(${dx/w*2}deg)`;
  if(hit!==!!SW.hit){SW.hit=hit;if(hit)buzz('tick')}
  if(l&&a){const want=dx<0?(S.swl||'save'):(S.swr||'read');if(want==='off'){l.className='';l.innerHTML='';return}const save=want==='save';l.className=(save?'sv':'rdm')+(hit?' hit':'');l.innerHTML=save?`<span>${svg('<path d="M12 4.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.8l5-.7z"/>')}${isSaved(a)?'Unsave':'Save'}</span>`:`<span>${svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>')}${S.read[a.link]?'Unread':'Read'}</span>`}
@@ -16481,6 +16488,10 @@ function qaClose(back){const m=$('#qa');if(!m||m.hidden)return;const kb=!!m.quer
  /* back to the story the menu belonged to; hidden or redrawn, to the same story or the next one (22 Dec 2026: the focus landed on nothing). Only for a keyboard, a switch or a screen reader: a finger would see a ring flash */
  setTimeout(()=>{if(!m.hidden||document.querySelector('dialog[open]')||(document.activeElement&&document.activeElement!==document.body&&!m.contains(document.activeElement)))return;
   const l=h.dataset.href||h.getAttribute('href'),c=h.isConnected?h:[...document.querySelectorAll('#grid .card[data-href],#grid a.cvlead')].find(x=>(x.dataset.href||x.getAttribute('href'))===l)||(nx&&nx.isConnected?nx:document.querySelector('#grid .card')),t=c&&(c.querySelector('a.cl')||c);if(t)try{t.focus({preventScroll:true})}catch(e){}},60)}
+/* hold a story, slide onto a button, let go: while the finger that opened the menu is still down the list behind is held still (so nothing scrolls and the touch is not taken away) */
+function qaSlide(m,y0,x0){let on=null,far=0;const at=e=>{const t=e.touches[0]||e.changedTouches[0];if(!far&&Math.hypot(t.clientX-x0,t.clientY-y0)<12)return;far=1;const h=document.elementFromPoint(t.clientX,t.clientY),b=h&&h.closest('#qa [data-qa]');if(b!==on){if(on)on.classList.remove('on');on=b;if(b){b.classList.add('on');buzz('tick')}}},
+ mv=e=>{if(e.cancelable)e.preventDefault();at(e)},off=e=>{document.removeEventListener('touchmove',mv,{capture:true});document.removeEventListener('touchend',off,true);document.removeEventListener('touchcancel',off,true);const b=on;if(!b)return;b.classList.remove('on');if(e.type==='touchend'){QA.dn=0;b.click()}};
+ document.addEventListener('touchmove',mv,{passive:false,capture:true});document.addEventListener('touchend',off,true);document.addEventListener('touchcancel',off,true)}
 function qaOpen(c,x,y){
  if(Date.now()-QA.fired<700)return;
  const a=cardStory(c),i=cur.indexOf(a);if(!a)return;QA.fired=Date.now();QA.ret=c;QA.nx=c.nextElementSibling;if(SW.c){SW.c=null;SW.act=false}
@@ -16546,7 +16557,7 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-qmore]')
 $('#grid').addEventListener('contextmenu',e=>{const c=e.target.closest('.card,.cvl,.cvlead');if(!c)return;e.preventDefault();let x=e.clientX,y=e.clientY;if(!x&&!y){const r=c.getBoundingClientRect();x=r.left+r.width/2;y=r.top+Math.min(r.height/2,60)}/* the keyboard's context key has no pointer, so the menu sits on the card */qaOpen(c,x,y)});
 $('#grid').addEventListener('pointerdown',e=>{
  if(e.pointerType==='mouse'&&e.button)return;const c=e.target.closest('.card,.cvl,.cvlead');if(!c||e.target.closest('.star,.why'))return;
- QA.dn=1;clearTimeout(QA.t);QA.x=e.clientX;QA.y=e.clientY;QA.c=c;QA.t=setTimeout(()=>{if(QA.c)qaOpen(QA.c,QA.x,QA.y)},560);
+ QA.dn=1;clearTimeout(QA.t);QA.x=e.clientX;QA.y=e.clientY;QA.c=c;QA.t=setTimeout(()=>{if(QA.c){qaOpen(QA.c,QA.x,QA.y);const m=$('#qa');if(e.pointerType==='touch'&&m&&!m.hidden)qaSlide(m,QA.y,QA.x)}},560);
  /* idea book 8: the card gives a little under the finger while the hold counts down */
  qaRel();if(!reduced()&&document.documentElement.classList.contains('micro')&&!document.documentElement.classList.contains('lowp'))try{QA.an=c.animate([{scale:1},{scale:.965}],{duration:420,delay:130,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'})}catch(e){}
 });
@@ -19258,7 +19269,7 @@ function weSwipe(sc){
   const f=n=>{if(FL!==F)return;const k=Math.min(1,(n-t)/ms);F.set(p0+(goal-p0)*ez(k));if(k<1)raf=requestAnimationFrame(f);else F.end(F.commit)};
   raf=requestAnimationFrame(f);tm=setTimeout(()=>{if(FL===F)F.end(F.commit)},ms+200)};
  WE.slide=to=>{land();to=Math.max(0,Math.min(top(),two()?to-(to%2):to));const from=sc.scrollLeft,end=to*pw(),i=WE.pg|0;
-  if(rm.matches||Math.abs(end-from)<1){dest=to;return land()}
+  if(rm.matches||Math.abs(end-from)<1){dest=to;const r=land();if(Math.abs(end-from)>1)calmIn(sc);return r}
   /* one page (or one spread) on: the leaf. Further than that is a jump across the book, which slides as it always did */
   if(Math.abs(to-i)===st()&&Math.abs(from-i*pw())<1){const F=(useN()?nflip:flip)(to>i?1:-1);if(F)return F.native?nrun(F,1):run(F,1)}
   dest=to;sc.classList.add('we-mv');
@@ -22061,7 +22072,7 @@ addEventListener('popstate',()=>{
 let LASTHOME='all';
 function viewLayer(){const home=/^(all|today|digest)$/.test(S.sel);/* the 5 and 10-minute versions are a step inside the Daily: Back returns to it (David, 22 Dec 2026) */if(S.sel==='brief')LASTHOME='today';if(home)LASTHOME=S.sel;const i=LAYER.lastIndexOf('view');
  if(home&&!srch.classList.contains('open')){if(i>=0){const stale=POPSKIP&&i===LAYER.length-1;dropLayer('view');if(stale)history.back()}}else if(i<0&&!LAYER.length)pushLayer('view')}
-{const _rv=render;let ls=null;render=function(){const ch=ls!==null&&ls!==S.sel;ls=S.sel;const r=_rv.apply(this,arguments);try{viewLayer()}catch(e){}/* m3 (David, 5 Dec 2026: 'Nothing is instant'): going to another section, the new page fades up in 150 ms instead of snapping in. Opacity only, one element, not in battery saver or with Reduce motion. */if(ch)try{const g=$('#grid');if(g&&g.animate&&!reduced()&&!document.documentElement.classList.contains('lowp'))g.animate([{opacity:0},{opacity:1}],{duration:150,easing:'ease-out'})}catch(e){}return r}}
+{const _rv=render;let ls=null;render=function(){const ch=ls!==null&&ls!==S.sel;ls=S.sel;const r=_rv.apply(this,arguments);try{viewLayer()}catch(e){}/* m3 (David, 5 Dec 2026: 'Nothing is instant'): going to another section, the new page fades up in 150 ms instead of snapping in. Opacity only, one element, not in battery saver or with Reduce motion. */if(ch)try{const g=$('#grid');if(g&&g.animate&&!reduced()&&!document.documentElement.classList.contains('lowp'))g.animate([{opacity:0},{opacity:1}],{duration:150,easing:'ease-out'});else calmIn(g)}catch(e){}return r}}
 
 /* ---------- in-reader navigation panel ---------- */
 function rdNav(open,fromPop){
@@ -23509,16 +23520,27 @@ function rnHint(t,n){
  /* C3: past the last page, the next story's headline peeks in before the second turn opens it */
  h.classList.toggle('pk',!!n);if(n)h.innerHTML='<small>Up next · '+esc(fof(n).title||'')+'</small><b>'+escT(n.title)+'</b><small>'+esc(t)+'</small>';else h.textContent=t;h.classList.add('on');clearTimeout(h._t);h._t=setTimeout(()=>h.classList.remove('on'),2200);
 }
-function advanceNext(at){
- const n=readerNext();if(!n||R.adv)return;R.adv=true;
+/* the next story's opening (its photo and headline) waits under the edge and rises over the old page exactly with the finger; it is lifted away once the real page is there */
+function nxSheet(n){let e=$('#nxs');if(e&&e.dataset.l===n.link)return e;if(e)e.remove();e=document.createElement('div');e.id='nxs';e.dataset.l=n.link;e.setAttribute('aria-hidden','true');e.innerHTML=`<small>${esc(fof(n).title||n.ft||'')}</small><b>${escT(n.title)}</b>${n.img?`<img alt="" referrerpolicy="no-referrer" src="${esc(n.img)}" onerror="this.remove()">`:''}`;$('#rd').append(e);return e}
+/* motion turned down: the old page stays until the new story is ready, then one plain fade */
+function calmTx(go,l){const ok=()=>{const t0=performance.now();return new Promise(r=>{const f=()=>curA&&curA.link===l&&R.ready||performance.now()-t0>600?r():setTimeout(f,16);f()})};
+ if(!document.startViewTransition||document.documentElement.classList.contains('lowp'))return go();
+ let ran=0;const run=()=>{if(ran++)return;go();return ok()};try{const t=document.startViewTransition(run);t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{})}catch(e){run()}}
+const calmIn=(e,d)=>{if(e&&e.animate&&reduced()&&!document.documentElement.classList.contains('lowp'))e.animate([{opacity:0},{opacity:1}],{duration:d||120})};
+function rnHide(){const h=$('#rnh');if(h)h.classList.remove('on')}
+function advanceNext(at,up){
+ const n=readerNext();if(!n||R.adv)return;R.adv=true;rnHide();
  const bk=$('#rd .book'),fast=reduced();
- if(bk&&!fast){bk.style.transition='transform .2s ease,opacity .2s';bk.style.transform='translateY('+(-26-(+at||0))+'px)';bk.style.opacity='0'}
+ if(up){up.style.transition='transform .26s var(--ease-out)';up.style.transform='none'}
+ else if(bk&&!fast){bk.style.transition='transform .2s ease,opacity .2s';bk.style.transform='translateY('+(-26-(+at||0))+'px)';bk.style.opacity='0'}
  setTimeout(()=>{
   R.keepCtx=true;R.adv=false;R.nxt={to:n.link,from:curA};/* R3 R11: remembers where you came from, so going back returns there */
-  {const bad=e=>{elog('advanceNext',e);const b=$('.book');if(b)b.style.transition=b.style.transform=b.style.opacity=''};try{const r=openReader(n);if(r&&r.catch)r.catch(bad)}catch(e){bad(e)}}
-  const sh=$('#sheet');if(sh&&!fast){sh.classList.add('rn-in');setTimeout(()=>sh.classList.remove('rn-in'),420)}
-  const v=vView();if(v)v.scrollTop=0;
- },fast?0:200);
+  const go=()=>{const bad=e=>{elog('advanceNext',e);const b=$('.book');if(b)b.style.transition=b.style.transform=b.style.opacity=''};try{const r=openReader(n);if(r&&r.catch)r.catch(bad)}catch(e){bad(e)}
+  const sh=$('#sheet');if(sh&&!fast&&!up){sh.classList.add('rn-in');setTimeout(()=>sh.classList.remove('rn-in'),420)}
+  const v=vView();if(v)v.scrollTop=0};
+  fast?calmTx(go,n.link):go();
+  if(up){const t0=performance.now(),f=()=>{if(up.isConnected&&!(curA&&curA.link===n.link&&R.ready)&&performance.now()-t0<1200&&$('#rd').classList.contains('on'))return setTimeout(f,30);const a=up.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'});a.onfinish=()=>up.remove();setTimeout(()=>up.remove(),400)};setTimeout(f,60)}
+ },fast?0:up?270:200);
 }
 /* the story before this one in the list you came from (page mode: swipe back on the first page) */
 function readerPrev(){
@@ -23528,12 +23550,12 @@ function readerPrev(){
  return null;
 }
 function advanceTo(n,dir,end,at){
- if(!n||R.adv)return;R.adv=true;
+ if(!n||R.adv)return;R.adv=true;rnHide();
  const bk=$('#rd .book'),fast=reduced();
  if(bk&&!fast){bk.style.transition='transform .2s ease,opacity .2s';bk.style.transform='translateX('+((dir>0?-26:26)+(+at||0))+'px)';bk.style.opacity='0'}
  setTimeout(()=>{
   R.keepCtx=true;R.adv=false;if(dir>0)R.nxt={to:n.link,from:curA};
-  {const bad=e=>{elog('advanceTo',e);const b=$('.book');if(b)b.style.transition=b.style.transform=b.style.opacity=''};try{const r=openReader(n);if(r&&r.catch)r.catch(bad)}catch(e){bad(e)}}if(end){R.rf=1;R.navAt=Date.now()}/* back to the story you came from, on its last page */
+  const go=()=>{const bad=e=>{elog('advanceTo',e);const b=$('.book');if(b)b.style.transition=b.style.transform=b.style.opacity=''};try{const r=openReader(n);if(r&&r.catch)r.catch(bad)}catch(e){bad(e)}if(end){R.rf=1;R.navAt=Date.now()}};fast?calmTx(go,n.link):go();/* back to the story you came from, on its last page */
   const sh=$('#sheet');if(sh&&!fast){sh.classList.add('rn-in');setTimeout(()=>sh.classList.remove('rn-in'),420)}
  },fast?0:200);
 }
@@ -23582,12 +23604,15 @@ function rdNext(){
 /* only the bare "Up next" card (no story named on it) flows on to the next story; a card that names its own story (Next up, Related reads) is opened by the handler that reads that name */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rnext]');if(!b||b.dataset.rnext)return;e.preventDefault();e.stopPropagation();if(!R.noClick)advanceNext()},true);
 {
- let ov={can:false,y:0,acc:0},wh={acc:0,t:0};
+ let ov={can:false,y:0,acc:0,tk:false},wh={acc:0,t:0};
  const atBottom=()=>{const v=vView();return !!v&&v.scrollHeight>v.clientHeight+20&&v.scrollTop+v.clientHeight>=v.scrollHeight-3};
  const live=()=>isOn('cont')&&$('#rd')&&$('#rd').classList.contains('on')&&isVert()&&!R.web&&readerNext();
  document.addEventListener('touchstart',e=>{ov.can=!!(live()&&atBottom());ov.y=e.touches[0].clientY;ov.acc=0;if(ov.can&&!R.botAt)R.botAt=Date.now()},{passive:true,capture:true});
- document.addEventListener('touchmove',e=>{if(!ov.can)return;ov.acc=Math.max(0,ov.y-e.touches[0].clientY);/* m6: the page rides up with the pull (a third of the finger's travel) and thins out, so the next story feels pulled in */{const bk=$('#rd .book');if(bk&&!reduced()){ov.bk=bk;bk.style.transition='none';bk.style.transform=ov.acc?'translateY('+(-ov.acc*.33).toFixed(1)+'px)':'';bk.style.opacity=ov.acc?Math.max(.35,1-ov.acc/260).toFixed(2):''}}if(ov.acc>36)rnHint(ov.acc>=110?'Release for the next story':'Keep pulling for the next story')},{passive:true,capture:true});
- {const fin=e=>{const go=e.type==='touchend'&&ov.can&&ov.acc>=110&&atBottom();if(go)advanceNext(ov.acc*.33);else if(ov.bk&&ov.acc){const bk=ov.bk;bk.style.transition='transform var(--dur-2) var(--ease-out),opacity var(--dur-2)';bk.style.transform='';bk.style.opacity='';setTimeout(()=>{if(!R.adv)bk.style.transition=''},320)}ov.bk=null;ov.can=false;ov.acc=0};/* touchcancel too: a system gesture stealing the touch left the page raised and faded */document.addEventListener('touchend',fin,{passive:true,capture:true});document.addEventListener('touchcancel',fin,{passive:true,capture:true})}
+ const lim=()=>Math.max(110,innerHeight*.25);
+ document.addEventListener('touchmove',e=>{if(!ov.can||R.adv)return;ov.acc=Math.max(0,ov.y-e.touches[0].clientY);const n=ov.acc>8&&readerNext();if(n&&!reduced()){const x=ov.el=nxSheet(n);x.style.transition='none';x.style.transform=`translateY(calc(100% - ${ov.acc.toFixed(1)}px))`}
+  const t=ov.acc>=lim();if(t!==ov.tk){ov.tk=t;if(t)buzz('tick')}},{passive:true,capture:true});
+ /* past a quarter of the screen (one small tick) letting go sets the sheet in place; sooner, it slides back. touchcancel too: a system gesture can steal the touch */
+ {const fin=e=>{if(!ov.can)return;const go=e.type==='touchend'&&ov.acc>=lim()&&atBottom(),x=ov.el;if(go)advanceNext(0,x);else if(x){x.style.transition='transform var(--dur-2) var(--ease-out)';x.style.transform='translateY(100%)';setTimeout(()=>x.remove(),320)}ov.el=null;ov.tk=ov.can=false;ov.acc=0};document.addEventListener('touchend',fin,{passive:true,capture:true});document.addEventListener('touchcancel',fin,{passive:true,capture:true})}
  document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('view')){if(atBottom()){if(!R.botAt)R.botAt=Date.now()}else R.botAt=0}},{capture:true,passive:true});
  document.addEventListener('wheel',e=>{if(!live()||e.deltaY<=0||!atBottom()){wh.acc=0;if(!atBottom())R.botAt=0;return}
   if(!R.botAt)R.botAt=Date.now();if(Date.now()-R.botAt<700)return;
