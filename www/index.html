@@ -10530,7 +10530,7 @@ function layout(){prepDrop();try{$('#rd').classList.toggle('scp',isVert()&&inner
  try{fitWide(c,cw,gap)}catch(e){elog('fitWide',e)}try{ftpFit(c.querySelector(':scope>.hsf'))}catch(e){}
  try{if(fitWhy(c,cw,gap))fillVoids(c,cw,gap)}catch(e){elog('fitWhy',e)}
  try{origAlone(c)}catch(e){elog('origAlone',e)}
- try{foldPic(c,cw,gap)}catch(e){elog('foldPic',e)}
+ try{foldPic(c,cw,gap);if(c.querySelector('.m23'))fillVoids(c,cw,gap)/* the text after a picture across both pages has moved down: its columns are checked again */}catch(e){elog('foldPic',e)}
  R.np=Math.max(1,Math.ceil(Math.round((c.scrollWidth+gap)/(cw+gap))/R.cpv));
  try{trimBlankPages(c)}catch(e){elog('trimBlankPages',e)}
  try{nextLeaf(c,cw,gap)}catch(e){elog('nextLeaf',e)}
@@ -11013,8 +11013,10 @@ function dedupImgs(root){
  const seen=[];
  for(const im of [...root.querySelectorAll('img')]){
   const u=im.getAttribute('src')||im.getAttribute('data-src')||'';if(!u||im.closest('.pq,.rprev'))continue;
-  if(seen.some(x=>sameIn(x,u))){let w=im;while(w.parentElement&&w.parentElement!==root&&!(w.parentElement.textContent||'').trim()&&w.parentElement.querySelectorAll('img').length===1)w=w.parentElement;const cap=w.parentElement&&w.parentElement.tagName==='FIGURE'&&w.parentElement.querySelectorAll('img').length===1?w.parentElement:w;/* its caption goes with it */cap.remove()}
-  else seen.push(u)
+  /* the same address with a caption of its own stays: those are words the publisher wrote for this spot (tests/column_voids.js) */
+  const cp=(((im.closest('figure')||0).textContent)||'').replace(/\s+/g,' ').trim().toLowerCase(),tw=seen.filter(x=>sameIn(x[0],u));
+  if(tw.length&&(!cp||tw.some(x=>!x[1]||x[1].startsWith(cp)||cp.startsWith(x[1])))){let w=im;while(w.parentElement&&w.parentElement!==root&&!(w.parentElement.textContent||'').trim()&&w.parentElement.querySelectorAll('img').length===1)w=w.parentElement;const cap=w.parentElement&&w.parentElement.tagName==='FIGURE'&&w.parentElement.querySelectorAll('img').length===1?w.parentElement:w;/* its caption goes with it */cap.remove()}
+  else seen.push([u,cp])
  }
 }
 /* publisher furniture mined from 693 real stories (MJ's run, 2026-11-24): each rule matches one site's fixed wording, so it cannot touch story text */
@@ -23650,7 +23652,7 @@ function fillVoids(c,cw,gap){
     const after=nx.nextElementSibling;if(!after||after.classList.contains('endmark')||after.classList.contains('rtags')||after.classList.contains('rfoot'))continue;
     nx.after(f);f.dataset.mv='1';moved=true;break;
    }
-   if(!/^(FIGURE|TABLE|PRE|BLOCKQUOTE|UL|OL|IMG|DIV)$/.test(k.tagName)||k.classList.contains('rfoot')||k.classList.contains('rbrk'))continue;
+   if(!/^(FIGURE|TABLE|PRE|BLOCKQUOTE|UL|OL|IMG|DIV)$/.test(k.tagName)||k.classList.contains('rfoot')||k.classList.contains('rbrk')||k.classList.contains('m23'))continue;
    const q=k.getClientRects()[0];if(!q)continue;
    const ci=Math.floor((q.left-bl.left+2)/pitch);if(ci<1||ci>=endC)continue;
    if(q.top-bl.top>14)continue;               /* it opens its column */
