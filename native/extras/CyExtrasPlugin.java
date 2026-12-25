@@ -82,7 +82,7 @@ public class CyExtrasPlugin extends Plugin {
     @PluginMethod
     public void features(PluginCall call) {
         try {
-            call.resolve(CyExtras.obj("{\"features\":[\"share\",\"media\",\"alerts\",\"pack\",\"widget\",\"back\",\"tts\",\"ttsSleep\",\"dsave\",\"dataSaver\",\"haptic\",\"episodes\"]}"));
+            call.resolve(CyExtras.obj("{\"features\":[\"share\",\"media\",\"alerts\",\"pack\",\"widget\",\"back\",\"tts\",\"ttsSleep\",\"dsave\",\"dataSaver\",\"haptic\",\"episodes\",\"shsave\",\"wentf\"]}"));
         } catch (Throwable t) {
             call.reject("features failed: " + msg(t));
         }
@@ -382,6 +382,22 @@ public class CyExtrasPlugin extends Plugin {
             call.resolve(CyExtras.obj("{\"link\":\"" + (link == null ? "" : link.replace("\\", "\\\\").replace("\"", "\\\"")) + "\"}"));
         } catch (Throwable t) {
             call.reject("widgetSaved failed: " + msg(t));
+        }
+    }
+
+    /** Links saved from the phone's share list while the app was closed: {items:[{u,t}]}, handed over once. */
+    @PluginMethod
+    public void shareSaved(PluginCall call) {
+        try {
+            String q;
+            synchronized (CySaveActivity.class) {
+                android.content.SharedPreferences p = CyExtras.prefs(getContext());
+                q = p.getString("share_save", "[]");
+                p.edit().remove("share_save").apply();
+            }
+            call.resolve(CyExtras.obj("{\"items\":" + q + "}"));
+        } catch (Throwable t) {
+            call.reject("shareSaved failed: " + msg(t));
         }
     }
 

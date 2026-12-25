@@ -114,7 +114,7 @@ public final class CyExtras {
 
     // ---------------------------------------------------------------- incoming intents
 
-    private static final Pattern URL_RE = Pattern.compile("https?://[^\\s<>\"']+");
+    static final Pattern URL_RE = Pattern.compile("https?://[^\\s<>\"']+");
 
     /** Only web addresses may be opened or kept as story links. */
     static boolean isHttpUrl(String u) {
@@ -518,7 +518,7 @@ public final class CyExtras {
             if (pic != null) {
                 b.setLargeIcon(pic);
                 b.setStyle(new NotificationCompat.BigPictureStyle().bigPicture(pic).bigLargeIcon((android.graphics.Bitmap) null)
-                    .setBigContentTitle(title).setSummaryText(headline));
+                    .setBigContentTitle(title).setSummaryText(big.startsWith(headline + "\n") && channel.equals(CH_DIGEST) && openUrl.equals("cypress:view:we") ? big.replace('\n', '\u00b7').replace("\u00b7", "  \u00b7  ") : headline));
             }
             if (!showOnLock) b.setPublicVersion(pub.build());
             NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);

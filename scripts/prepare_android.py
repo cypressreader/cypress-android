@@ -99,7 +99,7 @@ def xdie(msg):
     raise ExtrasError(msg)
 
 
-SHARE_FILTER = """            <intent-filter>
+SHARE_FILTER = """            <intent-filter android:label="Open in CyPress">
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />

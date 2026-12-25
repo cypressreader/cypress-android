@@ -197,6 +197,14 @@ public class CyBgWorker extends Worker {
                 Log.w(TAG, "digest failed: " + t);
             }
         }
+        JSONObject we = digest == null ? null : digest.optJSONObject("we");
+        if (digestOn && we != null && !quiet) {
+            try {
+                doWorld(ctx, we, digest);
+            } catch (Throwable t) {
+                Log.w(TAG, "world edition failed: " + t);
+            }
+        }
         if (widgetOn) {
             try {
                 JSONArray h = editionStories(ctx, all);
@@ -672,6 +680,64 @@ public class CyBgWorker extends Worker {
             if ("dg_w".equals(slot)) ed.putString("dg_m", today); // the weekly issue replaces that day's morning notice
             ed.apply();
         }
+    }
+
+    /**
+     * "World Edition No. 32 is out": the issue's cover picture, its lead headline and two more, silently, and only when an issue newer
+     * than the last one opened or announced is really there. The first look only remembers what is out.
+     */
+    private static void doWorld(Context ctx, JSONObject we, JSONObject dg) throws Exception {
+        String base = we.optString("url", "");
+        if (!base.startsWith("https://")) return;
+        SharedPreferences p = CyExtras.prefs(ctx);
+        HttpURLConnection con = (HttpURLConnection) new URL(base).openConnection();
+        String raw;
+        try {
+            con.setConnectTimeout(8000);
+            con.setReadTimeout(12000);
+            String tag = p.getString("we_tag", "");
+            if (tag.length() > 0) con.setRequestProperty("If-None-Match", tag);
+            if (con.getResponseCode() != 200) return; // 304: the same issue as last time
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            java.io.InputStream in = con.getInputStream();
+            byte[] b = new byte[16384];
+            for (int r; (r = in.read(b)) > 0; ) {
+                bo.write(b, 0, r);
+                if (bo.size() > 3000000) return;
+            }
+            raw = bo.toString("UTF-8");
+            p.edit().putString("we_tag", String.valueOf(con.getHeaderField("ETag") == null ? "" : con.getHeaderField("ETag"))).apply();
+        } finally {
+            con.disconnect();
+        }
+        JSONObject d = new JSONObject(raw);
+        String key = d.optString("date", "") + " " + String.format(Locale.US, "%05d", d.optInt("issue", 0));
+        String last = p.getString("we_told", ""), saw = we.optString("saw", "");
+        if (last.length() == 0 && saw.length() == 0) {
+            p.edit().putString("we_told", key).apply();
+            return;
+        }
+        if (key.compareTo(last) <= 0 || key.compareTo(saw) <= 0) return;
+        JSONArray eds = d.getJSONArray("editions");
+        JSONObject e = eds.getJSONObject(0);
+        for (int i = 0; i < eds.length(); i++) if (eds.getJSONObject(i).optString("id", "").equals(we.optString("ed", ""))) e = eds.getJSONObject(i);
+        JSONObject cv = e.optJSONObject("cover");
+        JSONArray secs = e.getJSONArray("sections"), lead = cv == null ? null : cv.optJSONArray("lead");
+        int ls = lead == null ? 0 : lead.optInt(0, 0);
+        String head = secs.getJSONObject(ls).getJSONArray("stories").getJSONObject(lead == null ? 0 : lead.optInt(1, 0)).optString("t", ""), in = "";
+        for (int i = 0, n = 0; i < secs.length() && n < 2; i++) {
+            JSONArray st = secs.getJSONObject(i).optJSONArray("stories");
+            if (i == ls || st == null || st.length() == 0) continue;
+            in += "\n" + st.getJSONObject(0).optString("t", "");
+            n++;
+        }
+        JSONObject ph = cv == null ? null : cv.optJSONObject("photo");
+        if (ph == null && cv != null) ph = cv.optJSONObject("draw");
+        String img = ph == null || !dg.optBoolean("pics", true) ? "" : new URL(new URL(base), ph.optString("url", "")).toString();
+        android.graphics.Bitmap pic = img.startsWith("https://") ? CyWidgetProvider.picture(img) : null;
+        // one number for every issue: a new one replaces the last, so there is never more than one waiting
+        if (CyExtras.postEdition(ctx, CyExtras.CH_DIGEST, 7308, "World Edition No. " + d.optInt("issue", 0) + " is out", head, head + in, "cypress:view:we", dg.optBoolean("lock", false), pic))
+            p.edit().putString("we_told", key).apply();
     }
 
     // ------------------------------------------------------------------ morning pack

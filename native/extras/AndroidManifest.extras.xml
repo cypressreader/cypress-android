@@ -128,5 +128,20 @@
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
             </intent-filter>
         </service>
+        <!-- the second choice in the phone's share list: keeps the link and stays out of the way -->
+        <activity
+            android:name="com.cypress.reader.CySaveActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="Save to CyPress"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>
