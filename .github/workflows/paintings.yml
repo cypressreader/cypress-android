@@ -1,0 +1,26 @@
+
+# THE PAINTINGS' OWN HOME (25 Dec 2026). The magazine paints about 10 MB a day, and everything committed to main stays in the project's history for good.
+# This keeps the last two weeks of paintings on a branch of their own, `paintings`, published as one fresh commit each time, so it never piles up.
+# For the first week both homes hold them: an issue still points at the site, and the app tries this branch when a painting is gone from there.
+name: Paintings
+on:
+  push:
+    branches: [main]
+    paths: ["docs/app/we-art/**", ".github/workflows/paintings.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paintings
+jobs:
+  keep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Add today's, drop what is older than two weeks, publish as one commit
+        run: |
+          node scripts/edition/paintings.js "$RUNNER_TEMP/p"
+          cd "$RUNNER_TEMP/p" && git init -q -b paintings . && git add -A
+          git -c user.name="cypress" -c user.email="noreply@github.com" commit -qm "The last two weeks of paintings"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" paintings

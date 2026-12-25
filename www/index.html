@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <script>/* the web version is family-only behind cypressreader.com/app/; the public GitHub copy sends people there */if(!window.Capacitor&&/github\.io$/.test(location.hostname)&&/^\/cypress-android\/app\//.test(location.pathname))location.replace("https://cypressreader.com/")</script>
+<script>/* THE SPARE (25 Dec 2026, David's pick): every phone build carries the last release's page as last.html. A start that ends in a fault, or in an empty first screen, is counted for this
+ build (a reader who quits early is not); after two in a row the spare opens by itself, on the same sites and stories. The next update has another number and starts clean. */
+window.__CYB='';window.__cyBad=function(){if(!window.__CYB||window.__cyCounted)return;window.__cyCounted=1;try{var s=JSON.parse(localStorage.getItem('cy-boot')||'{}');localStorage.setItem('cy-boot',JSON.stringify({b:__CYB,n:(s.b===__CYB?s.n:0)+1}))}catch(e){}};
+if(window.__CYB)try{var cyS=JSON.parse(localStorage.getItem('cy-boot')||'{}');if(cyS.b===__CYB&&cyS.n>=2)location.replace('last.html'+location.search+location.hash)}catch(e){}</script>
 <!-- E2 Content Security Policy. The app is one file with inline script, styles and handlers, so script-src needs 'unsafe-inline' (no remote script host is used).
  Feeds, pictures, audio and the site view come from any publisher (http allowed by rule), so img/media/connect/style/font allow https: and http:.
  The key locks: no plugins (object-src), no <base> or form hijack, frames only for the YouTube player, and no remote scripts at all.
@@ -6402,7 +6406,7 @@ window.addEventListener('error',function(e){
  var m=String(e&&e.message||'');if(!/SyntaxError|ReferenceError|is not defined|Unexpected/.test(m)&&e&&e.filename&&!/cypress|index\.html|^$/.test(e.filename)&&e.filename!==location.href)return;
  var d=document.createElement('div');d.id='cyfail';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#111;color:#eee;font:16px/1.5 system-ui,sans-serif;padding:32px 24px;overflow:auto';
  d.innerHTML='<h2 style="margin:0 0 12px">CyPress couldn’t start</h2><p>Your sites and saved stories are safe on this device. This version has a fault. Getting the latest version usually fixes it.</p><p><a style="color:#8ab4ff" href="https://cypressreader.com/">Get the latest version</a></p><p style="opacity:.6;font-size:13px">'+m.replace(/[<>&]/g,'')+'</p>';
- document.body.appendChild(d)});
+ document.body.appendChild(d);__cyBad()});
 </script>
 <script>
 const $=s=>document.querySelector(s);
@@ -18576,6 +18580,9 @@ const WE_ART_NO=new Set([]);
 /* the drawing is published beside the edition file, so its address is read against the edition's own */
 /* kept as a plain pass-through: an issue's addresses are absolute before anything draws them */
 function weArtUrl(u){return String(u||'')}
+/* THE PAINTINGS' SECOND HOME (25 Dec 2026): the site holds only the live issue's paintings; a branch of their own keeps two weeks of them, so an earlier
+   issue keeps its pictures. A painting that is gone from the first is asked for once from the second, before the page takes its picture off. */
+addEventListener('error',e=>{const i=e.target;if(!i||i.tagName!=='IMG'||i._art2)return;const m=/^https:\/\/cypressreader\.com\/app\/we-art\/([\w.-]+)$/.exec(i.src);if(!m)return;i._art2=1;e.stopImmediatePropagation();i.src='https://raw.githubusercontent.com/cypressreader/cypress-android/paintings/'+m[1]},true);
 /* the cover's colors from its picture (cover.js `tint`): used only when they are a dark ground the cream type reads on at 7:1 or better, so a bad value can never make the cover hard to read - it falls back to the theme */
 function weTint(t){const hx=/^#[0-9a-f]{6}$/i;if(!t||!hx.test(t.g)||!hx.test(t.a))return '';const L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
  return (L('#f3ecdc')+.05)/(L(t.g)+.05)>=7&&(L(t.a)+.05)/(L(t.g)+.05)>=4.5?` style="--cvg:${t.g};--cva:${t.a}"`:''}
@@ -22235,7 +22242,6 @@ setTimeout(()=>{if(S.sync)syncNow()},2000);
 
 /* iPhone, in Safari: offer Add to Home Screen once, so the web app opens full-screen and keeps its saved stories */
 (function(){try{if(location.hostname!=='cypressreader.com')return;const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!ios||navigator.standalone||(matchMedia&&matchMedia('(display-mode: standalone)').matches))return;if(localStorage.getItem('cyhint'))return;setTimeout(async()=>{try{localStorage.setItem('cyhint','1')}catch(e){}try{await askBox({title:'Add CyPress to your Home Screen',text:'Tap the Share button in Safari, then “Add to Home Screen”. CyPress then opens full-screen like an app, and Safari is far less likely to clear your saved stories.',ok:'Got it',cancel:'Not now'})}catch(e){}},6000)}catch(e){}})();
-window.__CYBOOT=1;
 /* ---- cluster M glue: collect the edition, export it, and keep optional back issues ---- */
 /* text of an element with the word boundaries kept: <br> and block edges become spaces, so "NDAs<br>when" never fuses into "NDAswhen" */
 function plainText(el){
@@ -23790,6 +23796,8 @@ function tsApply(){
 }
 try{tsApply()}catch(e){}
 render();document.documentElement.classList.remove('boot');/* P3: the first draw, see the note at the start-up code */
+window.__CYBOOT=1;/* only now: a fault while the first screen was drawn left a blank page with no message (25 Dec 2026) */
+if(window.__CYB)setTimeout(()=>{if(document.hidden)return;const g=$('#grid');if(g&&!g.firstElementChild)__cyBad();else try{localStorage.removeItem('cy-boot')}catch(e){}},8000);
 /* the opening lifts when the page under it is whole: the cover's picture has arrived (or failed) and the type faces are in */
 {const op=$('#op');if(op){const t0=performance.timeOrigin,ready=()=>{const im=document.querySelector('#grid .dcov img');return (!im||im.complete)&&(!document.fonts||document.fonts.status==='loaded')},tick=()=>{const el=Date.now()-t0;if(el>=1500||(el>=400&&ready())){op.classList.add('go');setTimeout(()=>op.remove(),420)}else setTimeout(tick,50)};tick()}}
 </script></body></html>

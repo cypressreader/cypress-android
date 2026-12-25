@@ -470,7 +470,7 @@ if STRIP_ONLY:
 if PLAY_ONLY:
     # Play forbids apps that update themselves: no update source in the page, no install permission.
     n = 0
-    for f in glob.glob(os.path.join(MAIN, 'assets', 'public', 'index.html')):
+    for f in glob.glob(os.path.join(MAIN, 'assets', 'public', 'index.html')) + glob.glob(os.path.join(MAIN, 'assets', 'public', 'last.html')):
         h = open(f, encoding='utf-8').read()
         h2 = re.sub(r"const CP_REPO='[^']*';", "const CP_REPO='';", h, count=1)
         if h2 != h:
@@ -589,6 +589,21 @@ if REPO:
     h = h.replace("const CP_REPO='';", "const CP_REPO='%s';" % REPO, 1)
     open(index, 'w', encoding='utf-8').write(h)
     say('updates will be read from github.com/%s' % REPO)
+    # THE SPARE (25 Dec 2026): the last release's page goes along as last.html, for a new version that cannot start (see __CYB at the top of the page).
+    # A spare that cannot be fetched stops nothing: the build goes out without one, and the page never looks for it.
+    try:
+        import subprocess
+        spare = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'last-page.js')], cwd=ROOT, stdout=subprocess.PIPE, check=True, timeout=180).stdout.decode('utf-8')
+        if "const CP_REPO='';" not in spare or '</body>' not in spare or "window.__CYB='';" not in h:
+            raise ValueError('the last release does not look like the app')
+        spare = spare.replace("const CP_REPO='';", "const CP_REPO='%s';" % REPO, 1)
+        cut = spare.rindex('</body>')
+        spare = spare[:cut] + open(os.path.join(ROOT, 'scripts', 'spare-note.html'), encoding='utf-8').read() + spare[cut:]
+        open(os.path.join(ROOT, 'www', 'last.html'), 'w', encoding='utf-8').write(spare)
+        open(index, 'w', encoding='utf-8').write(h.replace("window.__CYB='';", "window.__CYB='%s';" % re.sub(r'[^0-9]', '', BUILD), 1))
+        say('the last release goes along as a spare page')
+    except Exception as e:
+        print('::warning::No spare page in this build: %s' % e)
 else:
     say('no repository name given, so in-app updates are off in this build')
 
