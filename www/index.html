@@ -21851,8 +21851,9 @@ function gnResolve(link,bg){
  })();
 }
 /* 22 Dec 2026, two 'never loaded' reports: a Google News search of one site also lists addresses that are no story (a plug-in folder, a university's sign-in page). Once the real address is known such an entry leaves the list */
-const gnJunk=u=>{try{const s=new URL(u).pathname.toLowerCase().split('/').filter(Boolean);return s.some(x=>/\*|^wp-(content|admin|includes|json|login)/.test(x))||/^([a-z0-9]+-)?(log-?in|sign-?in)$/.test(s[s.length-1]||'')}catch(e){return false}};
-function gnDrop(l){let n=0;for(let i=(l||[]).length;i--;)if(GNC[l[i].link]&&gnJunk(GNC[l[i].link])){l.splice(i,1);n++}return n}
+const gnJunk=u=>{try{const s=new URL(u).pathname.toLowerCase().split('/').filter(Boolean);return s.some(x=>/\*|^~|^wp-(content|admin|includes|json|login)/.test(x))||/^([a-z0-9]+-)?(log-?in|sign-?in)$/.test(s[s.length-1]||'')}catch(e){return false}};
+/* 25 Dec 2026, two more: a member's own page (slashdot.org/~name) and a page with no title of its own ('- Slashdot') */
+function gnDrop(l){let n=0;for(let i=(l||[]).length;i--;)if(/news\.google/.test(l[i].link)&&/^[-–—|]\s*[^ ]*$/.test(l[i].title||'')||GNC[l[i].link]&&gnJunk(GNC[l[i].link])){l.splice(i,1);n++}return n}
 /* resolve the newest Google News links ahead of time so opening a story is instant */
 async function gnPrefetch(list){
  const q=(list||[]).filter(a=>a&&/news\.google\.com/.test(a.link||'')&&!GNC[a.link]).slice(0,6);
