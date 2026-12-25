@@ -6082,7 +6082,7 @@ html.rdserif[data-theme=eink] #rd .cols .body{font-size:.89em}
 html body #grid .card .cfoot,html body #grid .card .src{column-gap:0!important;margin-left:-10px!important;clip-path:inset(-2em -2em -2em 10px)}
 html body #grid .card .cfoot>*,html body #grid .card .src>*{margin-left:10px!important;margin-right:0!important}
 html body #grid .card .cfoot>time::before,html body #grid .card .cfoot>.rt::before,html body #grid .card .cfoot>.pw::before,html body #grid .card .src>.cdot::before{content:'\00b7'!important;display:inline-block;width:10px;margin:0 0 0 -10px!important;padding:0!important;text-align:center;opacity:.55}
-html body #grid .card .cfoot>.cby+time::before{content:none!important}
+html body #grid .card .cfoot>.cby+time::before{content:none!important}html body #grid .card .cfoot>.cby+time{margin-left:10px!important}
 html body #grid .card .cfoot>.cby{margin-right:calc(.35em - 10px)!important}
 /* type review 1: the summary block in the Daily reads as an ordinary story, not a quote */
 html body .dpq.dpq-s,html body #grid.wire .dpq.dpq-s{border:0;padding:0;text-align:left;margin:4px 0 28px}
@@ -8475,7 +8475,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    change under the reader as feeds refresh. It is labelled on its page as not part of the counted edition; its pictures are the publishers' own, as on a card,
    and have not been looked at by the edition's editor - the `clear` list below only lets the page print them. */
 function weYours(k){try{if(!k)return [];if(S.weYp&&S.weYp.k===k)return S.weYp.ls;
- const lim=Date.now()-36*36e5,pool=Object.values(items).flat().filter(a=>a&&a.title&&a.link&&a.date>lim&&!S.read[a.link]&&!ytId(a)&&!junkItem(a)&&!dealItem(a)&&!promoItem(a)&&fof(a)&&!weIn(a)).sort((x,y)=>(!!y.img-!!x.img)||y.date-x.date),seen=new Set(),ls=[];
+ const lim=Date.now()-36*36e5,pool=Object.values(items).flat().filter(a=>a&&a.title&&a.link&&a.date>lim&&!S.read[a.link]&&!ytId(a)&&!junkItem(a)&&!noCover(a)&&fof(a)&&!weIn(a)).sort((x,y)=>(!!y.img-!!x.img)||y.date-x.date),seen=new Set(),ls=[];
  for(const a of pool){if(seen.has(a.feedId))continue;seen.add(a.feedId);const o=fof(a).title||host(fof(a).url);ls.push({t:a.title,o,l:a.link,dek:dekOf(a,200)||'',photo:a.img&&/^https:\/\//.test(a.img)?{url:a.img,credit:o,w:1200,h:800,clear:WE_CLEAR.slice(),people:false}:null});if(ls.length>=4)break}
  if(ls.length<2)return [];S.weYp={k,ls};saveSoon();return ls}catch(e){return []}}
 /* the issue as a thing on the Daily: its cover picture, its lead, how big it is, and where the reader stopped (S.wePg, written as the pages turn). One button: open, or continue */
@@ -9824,17 +9824,23 @@ const GRTITLE=[/\(\s*author of\b[^)]*\)\s*$/i,/\(\s*(?=[a-z0-9]*\d)[a-z0-9]{4,}\
 /* every story is checked against these filters many times per render: parse each link once */
 const UPARSE=new Map();const urlOf=l=>{let u=UPARSE.get(l);if(u===undefined){try{u=new URL(l)}catch(e){u=null}if(UPARSE.size>8000)UPARSE.clear();UPARSE.set(l,u)}return u};
 const memoItem=fn=>{const m=new WeakMap();return a=>{const k=a.title+'|'+a.link+'|'+a.feedId,e=m.get(a);if(e&&e.k===k)return e.v;const v=fn(a);m.set(a,{k,v});return v}};/* these checks only depend on the story itself, and run for every story many times per page */
-const junkItem=memoItem(a=>{try{const u=urlOf(a.link);if(!u)throw 0;for(const[h,ok]of JUNKFEEDS)if(h.test(u.hostname)&&!ok.test(u.pathname))return true}catch(e){}try{const f=fof(a),t=(a.title||'').trim();if(/goodreads\.com/i.test((f&&f.url)||'')&&GRTITLE.some(r=>r.test(t)))return true}catch(e){}return false});
-const DEALRX=[/\b\d{1,2}\s?% (off|discount)\b/i,/\bsave (up to )?(\$|£|€)\d+/i,/(\$|£|€)\d+(\.\d\d)? off\b/i,/\bup to \d+% (off|discount)/i,/\b(best|biggest|early|great|huge)\s+(\w+[\w\x27-]*\s+){0,3}deals?\b/i,/\bdeals? (of the day|alert|roundup|round-up)\b/i,/\b(prime day|prime big deal|black friday|cyber monday|boxing day sales?|labou?r day sales?|memorial day sales?|presidents.? day sales?|back[- ]to[- ]school sales?)\b/i,/\b(coupons?|promo codes?|discount codes?|voucher codes?)\b/i,/\bwhere to buy\b|\bbuying guide\b|\bworth buying\b/i,/\b(lowest|record[- ]low|all[- ]time low) price\b/i,/\b(is|are) on sale (at|for|now|today)\b|\bnow on sale at\b/i,/\b(deals?|sales?|discounts?)\b.{0,30}\b(at|from|on) (amazon|walmart|best buy|target|costco|ebay)\b/i,/^(sponsored|advertisement|advertorial|partner content|promoted|paid post)\s*[:|–—-]/i,/[|–—-]\s*(sponsored|advertisement|partner content|paid post)\s*\)?\s*$/i,/\((sponsored|advertisement|ad)\)/i],DEALURL=/\/(deals?|coupons?|sponsored|advertorial|promo-codes?|paid-content|shopping-deals)(\/|$)/i;
+const junkItem=memoItem(a=>{try{const u=urlOf(a.link);if(!u)throw 0;for(const[h,ok]of JUNKFEEDS)if(h.test(u.hostname)&&!ok.test(u.pathname))return true}catch(e){}try{const f=fof(a),t=(a.title||'').trim();if(/goodreads\.com/i.test((f&&f.url)||'')&&GRTITLE.some(r=>r.test(t)))return true;/* a line that is only the site's own name ('- CoinDesk'), or a tag page: not stories */if(/^tag: /i.test(t)||f&&f.title&&/^[-–—|]\s/.test(t)&&t.replace(/^[-–—|\s]+/,'').toLowerCase()===f.title.toLowerCase())return true}catch(e){}return false});
+const DEALRX=[/\b\d{1,2}\s?% (off|discount)\b/i,/\bsave (up to )?(\$|£|€)\d+/i,/(\$|£|€)\d+(\.\d\d)? off\b/i,/\bup to \d+% (off|discount)/i,/\b(best|biggest|early|great|huge)\s+(\w+[\w\x27-]*\s+){0,3}deals?\b/i,/\bdeals? (of the day|alert|roundup|round-up)\b/i,/\b(prime day|prime big deal|black friday|cyber monday|boxing day sales?|labou?r day sales?|memorial day sales?|presidents.? day sales?|back[- ]to[- ]school sales?)\b/i,/\b(coupons?|promo codes?|discount codes?|voucher codes?)\b/i,/\bwhere to buy\b|\bbuying guide\b|\bworth buying\b/i,/\b(lowest|record[- ]low|all[- ]time low) price\b/i,/\b(is|are) on sale (at|for|now|today)\b|\bnow on sale at\b/i,/\b(deals?|sales?|discounts?)\b.{0,30}\b(at|from|on) (amazon|walmart|best buy|target|costco|ebay)\b/i,/^(sponsored|advertisement|advertorial|partner content|promoted|paid post)\s*[:|–—-]/i,/[|–—-]\s*(sponsored|advertisement|partner content|paid post)\s*\)?\s*$/i,/\((sponsored|advertisement|ad)\)/i,/\bbonus (codes?|bets?)\b|\bfree bets?\b|\bbetting (promos?|sites?|apps?|offers?)\b|\b(sportsbook|draftkings|fanduel|betmgm|bet365)\b.{0,40}\b(promos?|codes?|offers?|bonus)\b|^save (up to )?\d+ ?(%|percent)/i],DEALURL=/\/(deals?|coupons?|sponsored|advertorial|promo-codes?|paid-content|shopping-deals)(\/|$)/i;
 const dealItem=memoItem(a=>{const t=(a.title||'').trim();if(DEALRX.some(r=>r.test(t)))return true;try{const u=urlOf(a.link);if(u&&(DEALURL.test(u.pathname)||/^(deals|coupons|shop)\./i.test(u.hostname)))return true}catch(e){}return false});
 /* an ad for an event or a sponsor is never a story: ticket pushes, 'N days to ...' countdowns, 'Sponsored' posts and partner content are kept out of every editorial surface (cover, lists, brief), not just re-styled */
 const PROMORX=[/\b(disrupt|techcrunch sessions|stagecraft|early[- ]bird|all stage)\b.{0,80}\b(tickets?|passes|pass|register|registration|save \$?\d|last chance|ends? (today|tonight|soon)|days? (left|to go))\b/i,/\b\d+ days?( left)? (to|until|before) .{0,50}\b(disrupt|summit|conference|expo|festival|event|sale ends)\b/i,/^\W*(sponsored|promoted|partner content|paid post|advertorial|presented by|brought to you by)\b/i,/\b(limited[- ]time|last chance|don.t miss)\b.{0,50}\b(tickets?|passes|offer|discount|save)\b/i,/^\W*(the number|by the numbers)\W{0,3}\$\d+/i];
 const PROMOURL=/\/(sponsored|partner-content|advertorial|promo(tions?)?|events?\/(register|tickets))(\/|$)|[?&](utm_medium=(sponsor|paid)|sponsored=)/i;
 const promoItem=memoItem(a=>{const t=(a.title||'').trim();if(PROMORX.some(r=>r.test(t)))return true;try{const u=urlOf(a.link);if(u&&PROMOURL.test(u.pathname+u.search))return true}catch(e){}return false});
+/* odds and picks are sports reading, so they stay in the lists; shopping lists are shopping. Neither is the day's news */
+const betItem=memoItem(a=>/\b(parlays?|best bets?|betting (odds|picks|lines?|preview)|against the spread|moneyline|prop bets?|player props|(odds|picks|predictions?)[,: ].{0,40}\b(odds|picks|spread|best bets?)|(dfs|daily fantasy)\b.{0,30}\b(picks|lineups?))\b/i.test(a.title||''));
+const shopItem=memoItem(a=>{const t=(a.title||'').trim();return !/\b(wasn|isn|don|didn)(.|&#0?39;)?t\b|\bI (was|am)\b/i.test(t)&&/\b(\d+|best|top|perfect|great|coolest)\b.{0,40}\bgifts?\b(?! (of|from|to (the|a) (nation|museum|charity)))|\bgifts? (for|that|guides?|ideas?)\b.{0,60}(?<!\?)$|\bgift guide\b|\bthe best\b.{0,60}\b(tested|reviewed|to buy|you can buy|we(.ve)? tested|for 20\d\d)\b|\bwe tested\b.{0,50}\b(best|these)\b|\b(things|products|finds|picks|pieces) (you|our editors|we) (can buy|love|need|are buying|swear by)\b/i.test(t)||/^(\d+|the \d+)\b.*\b(towels|sheets|candles|sofas|rugs|lamps|sneakers|boots|sweaters|mattresses|headphones|vacuums|air fryers|cookware|knives|toys|decorations|ornaments)\b/i.test(t)&&(a.cats||[]).some(c=>/shop|gift|product/i.test(c))});
+/* a site's own housekeeping: dated newsletters, its annual report, 'our most popular', rate tables that come back every day */
+const noticeItem=memoItem(a=>/\bnewsletter\b.{0,30}\b(\d{1,2}|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|\bour (most[- ](read|popular|shared)|best|biggest|top) (\w+ )?(stories|articles|posts|recipes)|\b(annual|impact) report\b.{0,12}$|\b(mortgage|refinance|savings|cd|heloc|money market)\b.{0,30}\brates? (today|for|on|this)\b|\bpodcast transcript\b|^(today.s |the )?(wordle|connections|strands|quordle|crossword)\b.{0,40}\b(hints?|answers?|clues?)\b/i.test(a.title||''));
+const dayOut=a=>dealItem(a)&&!/\bspending|\bsales (rose|fell|jump|drop|slump|climb|hit)|\bshoppers\b/i.test(a.title||'')||promoItem(a)||shopItem(a);
 const dealHide=a=>(!!S.hideDeals&&dealItem(a))||promoItem(a);
 /* B6/B7 ad-blindness: commerce/promo is never a cover story, never styled as an
    editorial card, and demoted or labeled everywhere else — one coherent rule */
-const noCover=a=>dealItem(a)||promoItem(a);
+const noCover=a=>dayOut(a)||betItem(a)||noticeItem(a);
 /* the sunset setting is gone: anyone who had it on now follows the phone's light or dark setting, and the Dynamic theme's daylight option does the same */
 if((S.night&&S.night!=='off')||S.autodark){if(!S.sch||S.sch==='theme')S.sch='sys'}delete S.night;delete S.autodark;delete S.geo;delete S.wx;if(S.dynm==='time'||!S.dmv){S.dynm='sys';S.dmv=1}/* once: an old Light or Dark pick for Dynamic goes back to matching the phone; picks made after this stick (David) */
 /* a muted single word matches whole words only ("ai" does not hide "said"); a muted phrase matches as text */
@@ -10063,7 +10069,7 @@ function pickNumber(pool,skip){
  for(const a of pool){
   if(a.date<lim||S.read[a.link]||skip.has(a.link)||noCover(a))continue;
   const m=a.title.match(NUMRE);if(!m)continue;
-  const n=m[1].trim();if(!/[$%]|percent|per cent|illion|bn/i.test(n)||NUMBAD.test(n))continue;
+  const n=m[1].trim();if(!/[$%]|percent|per cent|illion|bn/i.test(n)||NUMBAD.test(n)||!(a.more||[]).length/* one site alone, and it may be an advert */||/^\$\s?[\d,.]+$/.test(n)&&+n.replace(/[^\d.]/g,'')<1e4/* the price of a thing */||/\b(contract|signs?|re-?signs?|extension|\d-year deal)\b/i.test(a.title)||BADRE.test(a.title))continue;
   const sc=(a.more||[]).length*3+(/[$]/.test(n)?2:1)+(a.date-lim)/(72*36e5);
   if(sc>bs){bs=sc;best={a,n}}
  }
@@ -10150,7 +10156,7 @@ function dayErrorHtml(){
 function daySections(list,mode){
  const ix=a=>cur.indexOf(a),C=(a,k)=>card(a,ix(a),k),B=[],base=list.length?ix(list[0]):cur.length;
  const lead=cur[0],pool=DAYPOOL||[];
- const front=list.slice(0,6);
+ list=list.filter(a=>!betItem(a)&&!noticeItem(a)).concat(list.filter(a=>betItem(a)||noticeItem(a)));/* odds and housekeeping sit after the news, never on the Front Page */const front=list.slice(0,6);
  /* the two rituals may borrow a story from further down the issue; it is then shown there and not again in the lists */
  const skip=new Set(front.map(a=>a.link));if(lead)skip.add(lead.link);
  cur.slice(0,base).forEach(a=>{if(a&&a.link)skip.add(a.link)}); /* the cover lines are shown once: not again in The Well or a ritual */
@@ -10367,7 +10373,7 @@ const FWC=new WeakMap();function feedWhole(a,w){let v=FWC.get(a);if(v===undefine
 const minsOf=a=>{if(a.audio||isLive(a))return 0;/* an episode is listened to: its length is on its badge */if(a.rmin)return a.rmin;const m=S.rt[a.link];if(m)return m;const w=+a.wc||0;return w>=120&&feedWhole(a,w)?Math.max(1,Math.round(w/(S.wpm||230))/* your own measured pace once the app has learned it */):0};/* polish-2026-10 R-13: one reading time: the body's word count once the story is open (a.rmin), else the count saved from an earlier read, else the feed's */
 function renderToday(tab0,pool0,seg0,ttl0){
  const g=$('#grid');const tab=tab0||'latest';g.classList.toggle('paper',tab==='latest');$('#ttl').textContent=ttl0||'The Daily',SEG=seg0||bmSeg('front');if(!seg0)tip('catch','today|front');
- const pool1=pool0||(tab==='latest'?topOf(S.feeds,400,new Set(),null,true):topOf(S.feeds,200,new Set())),edx=tab==='latest'&&!ttl0&&S.edn&&S.edn.k===edKey()&&S.edn.x&&S.edn.x.length?new Set(S.edn.x):null,pool2a=edx?pool1.filter(a=>!edx.has(a.link)):pool1,pool2=tab==='latest'&&!pool0?pool2a.filter(a=>!deskFill(a)):pool2a,pool=pool2.length?pool2:pool1;/* stories that gave up their place in this issue (b4) stay off the whole Daily page; they are still in All Stories */
+ const pool1=pool0||(tab==='latest'?topOf(S.feeds,400,new Set(),null,true):topOf(S.feeds,200,new Set())),edx=tab==='latest'&&!ttl0&&S.edn&&S.edn.k===edKey()&&S.edn.x&&S.edn.x.length?new Set(S.edn.x):null,pool2a=edx?pool1.filter(a=>!edx.has(a.link)):pool1,pool2=tab==='latest'&&!pool0?pool2a.filter(a=>!deskFill(a)&&!dayOut(a)):pool2a,pool=pool2.length?pool2:pool1;/* stories that gave up their place in this issue (b4) stay off the whole Daily page; they are still in All Stories */
  if(!pool.length){
   const busy=S.feeds.some(f=>state[f.id]==='load'||!state[f.id]);
   cur=[];g.innerHTML=SEG+(busy?skel(6):(S.feeds.length?empNoStories():emp('No sites yet','Add a few sites you like and their latest stories show up here.',EA('ad','sp'))));return;
@@ -18173,10 +18179,10 @@ PEB.sunday=[
 ];
 PE_NEUTRAL.sunday='A few things worth sitting down for.';
 function sundayPick(wkS,lo){
- const pool=S.feeds.filter(inDaily).flatMap(f=>items[f.id]||[]).filter(a=>a.date>=wkS&&!muted(a)&&a.title);
+ const pool=S.feeds.filter(inDaily).flatMap(f=>items[f.id]||[]).filter(a=>a.date>=wkS&&!muted(a)&&a.title&&!noCover(a)&&!a.audio&&!/\/podcasts?\//i.test(a.link||''));
  const seen=new Set(),min=lo?0:Math.min(DEEPMIN,6);
  const sc=a=>(a.img?3:0)+Math.min(minsOf(a),30)/6+((a.more||[]).length)*1.5+(S.read[a.link]?-2:0);
- return pool.filter(a=>{if(seen.has(a.link))return false;seen.add(a.link);return minsOf(a)>=min}).sort((a,b)=>sc(b)-sc(a)).slice(0,7);
+ return pool.filter(a=>{if(seen.has(a.link))return false;seen.add(a.link);return minsOf(a)>=min}).sort((a,b)=>sc(b)-sc(a)).filter((n=>a=>(n[a.feedId]=(n[a.feedId]||0)+1)<=2)({})).slice(0,7);
 }
 /* one long read as a big art-directed item: the cover is full width, the rest alternate picture and text */
 function longformItem(a,i,ix,cover,why){
@@ -20291,7 +20297,7 @@ dayCoverHtml.ran=0;function dayCoverHtml(lead,pool){covSeen();if(/^https?:/.test
  const lines=[],seen=new Set([lead.feedId]),usedCL=new Set();
  /* David 2026-11-07: the three story boxes prefer headlines of 45 characters or fewer (three lines in the narrowest box, ~103px at 17px), so the 3-line clamp is only a safety net; long ones fill in when short ones run out, and the boxes keep the pool's order */
  const imp=(()=>{const af=dayAffinity(),nw=Date.now(),m=new Map(pool.map(a=>[a,dayScore(a,af,nw).s]));return pool.slice().sort((x,y)=>m.get(y)-m.get(x))})();/* 22 Dec 2026: the most important story of each site, not its newest (a quiz show stood on the cover over the chip bill) */
- for(const [n,mx] of [[14,45],[40,45],[99,70],[99,999]])for(const a of imp.slice(0,n)){if(lines.length>=3)break;if(a===lead||seen.has(a.feedId)||S.read[a.link]||(a.title||'').length>mx)continue;seen.add(a.feedId);lines.push(a)}
+ for(const [n,mx] of [[14,45],[40,45],[99,70],[99,999]])for(const a of imp.slice(0,n)){if(lines.length>=3)break;if(a===lead||seen.has(a.feedId)||S.read[a.link]||noCover(a)||(a.title||'').length>mx||mx<999&&(a.title||'').trim().split(/\s+/).length<4)continue;seen.add(a.feedId);lines.push(a)}
  lines.sort((x,y)=>pool.indexOf(x)-pool.indexOf(y));
  cur=[lead];WHY[lead.link]=whyLead(lead);
  const li=lines.map(a=>{cur.push(a);WHY[a.link]='Cover line: a top unread story from '+fof(a).title+', one per site';return `<a class="cvl dcv-l" href="${esc(a.link)}" data-i="${cur.length-1}"><small style="--b:${brand(fof(a))}">${esc(pe('coverline',{},'cl'+cur.length,usedCL))}</small><span>${escT(a.title)}</span><em class="xsrc">${esc(fof(a).title)}</em></a>`}).join('');
