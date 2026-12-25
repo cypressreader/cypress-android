@@ -80,12 +80,21 @@ em{font-style:italic;color:var(--em)}
 .try{display:none;position:absolute;left:50%;bottom:34px;transform:translateX(-50%);min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid var(--brass);background:var(--brass);color:var(--onacc);font:600 15px var(--sans);letter-spacing:.04em;cursor:pointer;box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}
 .js .try{display:block}.try:hover{background:var(--acch)}
 .try.busy{opacity:.8;cursor:progress}
-.players{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:44px;justify-content:center;margin-top:52px;text-align:left}
+.players{display:grid;grid-template-columns:minmax(0,300px);gap:44px;justify-content:center;margin-top:52px;text-align:left}
+.players.two{grid-template-columns:repeat(2,minmax(0,300px));margin-top:0}
 .players .pimg{border-radius:34px;overflow:hidden}.players .phone img{border-radius:0}
 .players figcaption{margin-top:20px;font-size:16px;color:var(--mut);line-height:1.55;text-align:center}
 .players figcaption b{display:block;font:600 26px/1.2 var(--serif);color:var(--cream);margin-bottom:6px}
 .tabletlink{display:none;font-size:15px;color:var(--mut);text-align:center}.tabletlink a{color:var(--cream);font-weight:600}
 @media(max-width:759px){.tabletlink{display:block}}
+.iosn{display:none}.ios .iosn{display:block}
+dialog{border:0;margin:auto;color:var(--cream)}
+#getd{width:min(420px,calc(100vw - 32px));padding:34px 30px 30px;border-radius:18px;background:var(--grn2);border:1px solid var(--line);text-align:center}#getd::backdrop{background:rgba(0,0,0,.6)}
+#getd h2{font-size:32px}#getd p{margin-top:12px;font-size:16.5px;color:var(--mut)}#getd b{color:var(--cream)}#getd img{display:block;width:200px;height:200px;margin:22px auto 0;border-radius:10px}#getd a{color:var(--cream)}#getd .closedemo{margin-top:22px}
+/* on a phone the demo takes the whole screen, at its true size */
+#full{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;background:var(--grn);overflow:hidden}#full[open]{display:flex;flex-direction:column}
+#full div{flex:none;display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 6px 0 16px;font:600 14px var(--sans);color:var(--cream)}#full button{all:unset;box-sizing:border-box;min-height:44px;padding:0 14px;display:flex;align-items:center;cursor:pointer;font:600 14px var(--sans);color:var(--brass)}#full button:focus-visible{outline:2px solid var(--brass);outline-offset:-4px;border-radius:10px}
+#full iframe{flex:1;width:100%;border:0;background:#0a1a10}
 .demonote{font-size:15.5px;color:var(--mut);text-align:center}
 .closedemo{background:none;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:10px 20px;font:500 14px var(--sans);cursor:pointer}.closedemo:hover{color:var(--cream);border-color:var(--brass)}
 
@@ -159,7 +168,7 @@ figcaption{margin-top:14px;font-size:16px;color:var(--mut);text-align:center}
 .steps .s{display:block;color:var(--mut);font-size:16.5px;line-height:1.55}
 .card .btns{justify-content:flex-start;margin-top:24px}
 .card .small{margin-top:18px;font-size:16px;color:var(--mut)}
-.card .small a{color:var(--cream)}
+.card .small a{color:var(--cream)}.card .small summary{cursor:pointer;color:var(--cream);font-weight:600;min-height:44px;display:flex;align-items:center}
 .qrrow{display:flex;gap:18px;align-items:center;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
 .qrrow img{width:104px;height:104px;border-radius:8px;flex:none}
 .qrrow p{font-size:16px;color:var(--mut)}
@@ -192,15 +201,17 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
 /* reveal: only when scripts run and motion is welcome */
 @media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.js .rv.in{opacity:1;transform:none}}
 @media(max-width:860px){
- .players{grid-template-columns:minmax(0,300px);gap:36px}
+ .players{grid-template-columns:minmax(0,260px);gap:28px}.players.two{grid-template-columns:repeat(2,minmax(0,300px));gap:14px}
+ .listen .phone{width:auto}.two .phone{width:auto;padding:5px;border-width:1px;border-radius:26px}.two .pimg{border-radius:20px}.players.two figcaption{margin-top:14px;font-size:15px}.players.two figcaption b{font-size:21px}
  .bar nav,.bar>.w>.pill{display:none}
  .menu{display:block}
- section{padding:76px 0}
+ section{padding:42px 0}
+ .hero .badge{width:70px;height:100px;margin-bottom:16px}.head{margin-bottom:26px}.head p{margin-top:12px;font-size:17.5px}.steps3{gap:16px}.steps3 li{padding-top:14px}.steps3 h3{font-size:26px;margin:2px 0 4px}.steps3 p,.listen p{font-size:17px}.stage{padding:26px 0 14px}.themes .thb,.themes .thb:last-child{min-height:96px;padding:13px 14px}.faq summary{padding:9px 0;font-size:22px}.sheetl{padding:36px 24px}.sheetl p{font-size:21px;line-height:1.55}.priv{margin-top:36px}.show{gap:26px}.players{margin-top:34px}.btns{margin-top:24px}
  .steps3,.inst{grid-template-columns:1fr}
- .phs{grid-template-columns:minmax(0,300px)}
+ .phs{gap:14px}.phs img{border-radius:18px}figcaption{margin-top:9px;font-size:15px}
  .qrrow{display:none}
  .sheetl{transform:none}
- .hero{padding-top:52px}
+ .hero{padding-top:34px}
  .card{padding:28px 24px}
 }
 </style></head>
@@ -208,10 +219,10 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
 <a class="skip" href="#top">Skip to content</a>
 <header class="bar"><div class="w">
  <a class="brand" href="#top"><img src="cypress-tree-badge.png" width="30" height="42" alt="">CyPress Reader</a>
- <nav aria-label="Main"><a href="#features">Features</a><a href="#themes">Themes</a><a href="#screens">Screenshots</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
- <a class="pill" href="#install">Get the app</a>
+ <nav aria-label="Main"><a href="#features">Features</a><a href="#reading">Reading</a><a href="#themes">Themes</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
+ <a class="pill" data-get href="#install">Get the app</a>
  <details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-  <div class="sheet"><a href="#features">Features</a><a href="#themes">Themes</a><a href="#screens">Screenshots</a><a href="#install">Install</a><a href="#faq">Questions</a><a href="https://cypressreader.com/get">Download for Android</a></div></details>
+  <div class="sheet"><a href="#features">Features</a><a href="#reading">Reading</a><a href="#themes">Themes</a><a href="#install">Install</a><a href="#faq">Questions</a><a href="https://cypressreader.com/get">Download for Android</a></div></details>
 </div></header>
 
 <main id="top">
@@ -222,7 +233,8 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  <h1>CyPress <em>Reader</em></h1>
  <p class="tag">News, laid out like a magazine.</p>
  <p class="lede">Add the sites you follow and CyPress Reader gathers them into one front page: big photos, clear headlines, and an ending, so you can read, finish, and get on with your day.</p>
- <div class="btns"><a class="btn" href="https://cypressreader.com/get">Get CyPress Reader for Android</a></div>
+ <div class="btns"><a class="btn" data-get href="https://cypressreader.com/get">Get CyPress Reader for Android</a></div>
+ <p class="small iosn">Made for Android. No iPhone version yet.</p>
  </div>
  <div class="stage"><div class="demo" data-dev="phone">
   <div class="devsw" id="devSw" role="radiogroup" aria-label="Try it on"><button type="button" role="radio" aria-checked="true" data-d="phone">Phone</button><button type="button" role="radio" aria-checked="false" data-d="tablet" tabindex="-1">Tablet</button></div>
@@ -248,6 +260,16 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  <p class="priv rv">No account. No tracking.<small>Your sites, settings and saved stories stay on your phone.</small></p>
 </div></section>
 
+<section class="how" id="reading"><div class="w">
+ <div class="head rv"><span class="kick">Reading</span><h2>Made for reading. <em>And for stopping.</em></h2></div>
+ <div class="players two">
+  <figure class="rv"><div class="phone"><div class="pimg"><img src="shots/phone-story.jpg" width="780" height="1688" alt="A story open on a phone: the headline, its summary, a large picture and the text, which begins with a big first letter" loading="lazy"></div></div>
+   <figcaption><b>A page to read</b>Every story opens as a clean page in good type, one swipe at a time.</figcaption></figure>
+  <figure class="rv"><div class="phone"><div class="pimg"><img src="shots/phone-end.jpg" width="780" height="1688" alt="The end of The Daily on a phone. It says: That’s the Morning Edition. The afternoon is yours again" loading="lazy"></div></div>
+   <figcaption><b>A place to stop</b>The Daily has a last page. When you reach it, you are caught up.</figcaption></figure>
+ </div>
+</div></section>
+
 <section class="how" id="world"><div class="w">
  <div class="head rv"><span class="kick">The World Edition</span><h2>A world magazine, <em>twice a day.</em></h2><p>Every morning and evening, hundreds of news outlets are read and counted. The stories most of them report become a magazine, with a cover, a contents page, and sections from World to Science. It is chosen by counting, not by an algorithm guessing about you.</p></div>
  <div class="show rv">
@@ -256,6 +278,7 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
    <figure><img src="shots/magazine-cover.jpg" width="780" height="1688" alt="The cover of a World Edition on a phone: a sailing boat at dusk, the CyPress name and the lead headline" loading="lazy"><figcaption>The cover: the day’s lead story</figcaption></figure>
    <figure><img src="shots/magazine-contents.jpg" width="780" height="1688" alt="The contents page: each section with its lead story, a small picture and a page number" loading="lazy"><figcaption>Contents: every section, with page numbers</figcaption></figure>
   </div>
+  <figure><img src="shots/tablet-daily.jpg" width="1536" height="1152" alt="The Daily on a tablet: the cover on the left, the top story and its picture on the right" loading="lazy"><figcaption>The Daily on a tablet</figcaption></figure>
  </div>
  <p class="note">Sample issue. Its stories and pictures were made up for this page.</p>
 </div></section>
@@ -265,8 +288,6 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  <h2>Let the news <em>read to you.</em></h2>
  <p>Tap Play Daily and CyPress Reader reads the day’s stories one after another, like a podcast, using the voices built into your phone. On Android it keeps playing with the screen off, and you can pause or skip from your lock screen or your Bluetooth buttons.</p>
  <div class="players">
-  <figure class="rv"><div class="phone"><div class="pimg"><img src="shots/player-mini.jpg" width="780" height="1688" alt="The small read-aloud player docked at the bottom of The Daily: a picture of the story, its headline, back 15 seconds, previous, pause and next" loading="lazy"></div></div>
-   <figcaption><b>Docked while you read</b>A small player stays with you as you browse. Pause, skip a story, or go back 15 seconds.</figcaption></figure>
   <figure class="rv"><div class="phone"><div class="pimg"><img src="shots/player-now-playing.jpg" width="780" height="1688" alt="The full Now Playing screen: a large cover picture, the headline, a scrubber with a tick where each story starts, speed choices from 1 times to 2 times, and the list of stories in the queue" loading="lazy"></div></div>
    <figcaption><b>Now Playing</b>Open it for the whole queue, a scrubber with a tick where each story starts, and speeds from 1× to 2×.</figcaption></figure>
  </div>
@@ -284,19 +305,6 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  <p class="thnote rv">These are the four in the app: Cypress, Newsprint, Sepia Rosewood, and Black &amp; White.</p>
 </div></section>
 
-<section class="shots" id="screens"><div class="w">
- <div class="head rv"><span class="kick">Screenshots</span><h2>A front page, <em>not a list of links.</em></h2><p>The layout adapts to your screen, from a phone to a laptop.</p></div>
- <div class="show rv">
-  <figure><img src="shots/laptop.jpg" width="1360" height="850" alt="CyPress Reader on a laptop: a deep green sidebar of sections, and The Daily with the top story in large white type" loading="lazy"><figcaption>On a laptop or tablet: a sidebar for your sites, and The Daily front page</figcaption></figure>
-  <div class="phs">
-   <figure><img src="shots/phone-daily-light.jpg" width="780" height="1688" alt="The Daily on a phone in light mode: a large headline, a short pull quote and the next stories on a deep green cover" loading="lazy"><figcaption>The Daily: one page from all your sites</figcaption></figure>
-   <figure><img src="shots/phone-feed.jpg" width="780" height="1688" alt="A list of stories on a phone in dark mode, as cards with big pictures" loading="lazy"><figcaption>Your stories as picture cards. Light or dark, it follows your phone.</figcaption></figure>
-  
-  </div>
- </div>
- <p class="note">Sample stories and pictures. Highlights and notes, saved stories, reading history and offline reading for stories you have already loaded are all built in.</p>
-</div></section>
-
 <section id="install"><div class="w">
  <div class="head rv"><span class="kick">Get started</span><h2>Get CyPress Reader</h2><p>CyPress Reader is an Android app for phones, tablets and foldables. You install it directly, in three taps.</p></div>
  <div class="inst rv">
@@ -306,10 +314,10 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
     <li><span class="nn">2</span><div><b>Open the file.</b><span class="s">If Android asks, allow your browser to install apps from this source. If Play Protect offers to scan the app, choose Scan app. That is normal for apps outside the Play Store.</span></div></li>
     <li><span class="nn">3</span><div><b>Tap Install, then open CyPress Reader.</b></div></li>
    </ol>
-   <div class="btns"><a class="btn" href="https://cypressreader.com/get">Download for Android</a></div>
+   <div class="btns"><a class="btn" data-get href="https://cypressreader.com/get">Download for Android</a></div>
    <p class="small">Updates arrive inside the app; you don’t need to come back here.</p>
    <div class="qrrow"><img src="qr-get.svg" width="104" height="104" alt="QR code that opens the CyPress Reader download"><p><b style="color:var(--cream)">On a computer?</b> Scan this with your Android phone to download CyPress Reader.</p></div>
-   <p class="small"><b>Check your download (optional).</b> Each <a href="https://github.com/cypressreader/cypress-android/releases/latest">release</a> lists the app’s signing fingerprint, a long code of letters and numbers. On your phone, an app-inspector app shows the signing fingerprint (SHA-256) of the installed CyPress Reader. It should match the one in the release.</p>
+   <details class="small"><summary>Check your download (optional)</summary><p>Each <a href="https://github.com/cypressreader/cypress-android/releases/latest">release</a> lists the app’s signing fingerprint, a long code of letters and numbers. On your phone, an app-inspector app shows the signing fingerprint (SHA-256) of the installed CyPress Reader. It should match the one in the release.</p></details>
   </div>
  </div>
 </div></section>
@@ -333,15 +341,12 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  <p class="sig">Cy<small>Founder, CyPress Reader</small></p>
 </div></div></section>
 
-<section class="cta"><div class="w rv">
- <span class="kick">Begin</span>
- <h2>Start reading, <em>slowly.</em></h2>
- <p>Pick your sites. CyPress Reader does the layout.</p>
- <div class="btns"><a class="btn" href="https://cypressreader.com/get">Get CyPress Reader for Android</a></div>
-</div></section>
 </main>
 
-<div class="dock" id="dock" aria-hidden="true"><span><b>CyPress Reader</b> for Android</span><a href="https://cypressreader.com/get" tabindex="-1">Get the app</a></div>
+<dialog id="getd" aria-labelledby="getdt"><h2 id="getdt">Get it on your Android phone</h2><p>Point your phone’s camera at this code.</p><img src="qr-get.svg" width="200" height="200" alt="Code that opens the CyPress Reader download on your phone"><p>Or open <b>cypressreader.com/get</b> on the phone.</p><p><a href="https://cypressreader.com/get">Download the file</a></p><button type="button" class="closedemo" data-x>Close</button></dialog>
+<dialog id="full" aria-label="Live demo, with sample stories"><div><span>Sample stories</span><button type="button">Close</button></div></dialog>
+
+<div class="dock" id="dock" aria-hidden="true"><span><b>CyPress Reader</b> for Android</span><a data-get href="https://cypressreader.com/get" tabindex="-1">Get the app</a></div>
 <footer>
  <img src="cypress-tree-badge.png" width="40" height="56" alt="">
  <div>© 2026 CyPress Reader, made by Cy · <a href="privacy.html">Privacy</a> · <a href="help.html">Help</a></div>
@@ -370,6 +375,7 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  sw.addEventListener('keydown',function(e){var k=e.key;if(k!=='ArrowRight'&&k!=='ArrowLeft'&&k!=='ArrowDown'&&k!=='ArrowUp')return;e.preventDefault();var n=cur==='phone'?'tablet':'phone';setDev(n);sw.querySelector('[data-d='+n+']').focus()});
  window.addEventListener('resize',fit);fit();
  btn.addEventListener('click',function(){
+  if(window.innerWidth<760)return window.cyFull(btn);
   btn.classList.add('busy');btn.firstChild.textContent='Opening…';running=true;
   fr.onload=function(){po.classList.add('off');btn.style.display='none';nt.textContent='A working copy of CyPress Reader. The stories are invented for the demo and are not real news.';cl.hidden=false;try{fr.focus()}catch(e){}};
   fr.hidden=false;fr.src='demo.html';
@@ -377,6 +383,25 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  cl.addEventListener('click',function(){
   fr.onload=null;fr.src='about:blank';fr.hidden=true;running=false;po.classList.remove('off');po.src=DEV[cur].poster;po.alt=DEV[cur].alt;btn.style.display='';btn.classList.remove('busy');btn.firstChild.textContent='Try it live';nt.textContent=idle;cl.hidden=true;btn.focus();
  });
+})();
+
+(function(){/* the demo over the whole phone screen. Its own screens are steps in the same history, so Back leaves those first and the demo last; Close leaves it at once */
+ var d=document.getElementById('full'),fr=null,from=null;
+ function shut(){if(!fr)return;fr.remove();fr=null;if(d.open)d.close();if(from)from.focus({preventScroll:true})}
+ window.cyFull=function(b){if(fr)return;from=b||null;fr=document.createElement('iframe');fr.title='CyPress Reader live demo, with made-up sample stories';fr.setAttribute('sandbox','allow-scripts');fr.src='demo.html';d.append(fr);d.showModal();history.pushState({cyDemo:1},'')};
+ d.querySelector('button').addEventListener('click',function(){shut();if(history.state&&history.state.cyDemo)history.back()});
+ d.addEventListener('cancel',function(e){e.preventDefault();shut();if(history.state&&history.state.cyDemo)history.back()});
+ addEventListener('popstate',function(){if(!(history.state&&history.state.cyDemo))shut()});
+})();
+
+(function(){/* what the buttons do: an Android phone downloads, an iPhone tries the demo, a computer gets a code for the phone */
+ var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,g=document.getElementById('getd');
+ if(/Android/i.test(ua))return;
+ document.documentElement.classList.add(ios?'ios':'pc');
+ [].forEach.call(document.querySelectorAll('[data-get]'),function(a){var hero=a.closest('.hero'),card=a.closest('.card');
+  a.textContent=ios?'Try it live':hero||card?'Get it on your Android phone':'Get the app';a.setAttribute('role','button');
+  a.addEventListener('click',function(e){e.preventDefault();if(!ios)return g.showModal();if(window.innerWidth<760)return window.cyFull(a);document.querySelector('.demo').scrollIntoView({block:'center'});document.getElementById('tryBtn').click()})});
+ g.querySelector('[data-x]').addEventListener('click',function(){g.close()});g.addEventListener('click',function(e){if(e.target===g)g.close()});
 })();
 
 (function(){/* theme picker: recolor the whole page with a slow fade; remembered on this device only */
@@ -393,10 +418,10 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
 })();
 
 (function(){/* phone download bar: shows once the top buttons scroll away, hides at the Install section */
- var d=document.getElementById('dock'),top=document.querySelector('.hero .btns'),ins=document.getElementById('install'),cta=document.querySelector('.cta');if(!d||!top||!('IntersectionObserver' in window))return;
+ var d=document.getElementById('dock'),top=document.querySelector('.hero .btns'),ins=document.getElementById('install');if(!d||!top||!('IntersectionObserver' in window))return;
  var past=false,near=false;function up(){d.classList.toggle('up',past&&!near)}
  new IntersectionObserver(function(es){past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;up()}).observe(top);
- var vis=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});near=vis.size>0;up()});io.observe(ins);if(cta)io.observe(cta);
+ var vis=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});near=vis.size>0;up()});io.observe(ins);
 })();
 </script>
 </body></html>
