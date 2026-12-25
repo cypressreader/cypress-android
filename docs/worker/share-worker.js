@@ -221,7 +221,9 @@ async function story(u, payload) {
   let html = await page.text();
 
   const title = (o && typeof o.t === 'string' && o.t.trim()) ? o.t.trim().slice(0, 160) : 'A story shared from CyPress Reader';
-  const source = (o && typeof o.s === 'string') ? o.s.slice(0, 60) : '';
+  /* the real address of the link, never the name the sender wrote */
+  let source = '';
+  try { source = new URL(okUrl(o && o.l)).hostname.replace(/^www\./, ''); } catch (e) {}
   const desc = (o && typeof o.x === 'string' && o.x.trim())
     ? o.x.trim().slice(0, 200)
     : 'Open it to read, and see how news looks in CyPress.';
@@ -293,6 +295,8 @@ async function site(req, u) {
 
 // ---- Insights (opt-in counts and problem reports). Counts and app reports store no address or ID; an email kept as a report carries its sender so the owner can reply.
 const KEEP = 60 * 60 * 24 * 400; // kept about 13 months, then Cloudflare deletes it
+// a report keeps its first date: changing its status leaves it only the time it had left (the arrival time is in its name, r:<time>:<code>)
+const until = name => ({ expiration: Math.max(Math.floor(Date.now() / 1000) + 120, Math.floor(+name.split(':')[1] / 1000) + KEEP) });
 const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(36)).join('');
 const jres = (o, st, h) => new Response(JSON.stringify(o), { status: st || 200, headers: Object.assign({ 'content-type': 'application/json', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' }, h || {}) });
 const word = (v, n) => String(v == null ? '' : v).replace(/[^\w .:+-]/g, '').slice(0, n || 24);
@@ -302,9 +306,11 @@ function cleanStats(o) {
   for (const k of ['v', 'p', 'os', 'dev', 'lang', 'th', 'sch', 'sz', 'vw', 'cv', 'fn', 'sp', 'nv', 'fd', 'sv', 'fo', 'fz', 'fu', 't1', 'tr', 'lt', 'rg', 'rt', 'nf', 'why']) if (o[k] != null && o[k] !== '') m[k] = word(o[k], 16);
   if (o.f && typeof o.f === 'object') { m.f = {}; for (const k of Object.keys(o.f).slice(0, 24)) { const n = Math.min(9999, Math.max(0, Math.round(+o.f[k] || 0))); if (n) m.f[word(k, 8)] = n; } }
   const obj = (k, n, kl, num) => { if (o[k] && typeof o[k] === 'object') { const r = {}; for (const x of Object.keys(o[k]).slice(0, n)) { const v = Math.min(9999, Math.max(0, Math.round(+o[k][x] || 0))); if (v) r[word(x, kl)] = v; } if (Object.keys(r).length) m[k] = r; } };
-  obj('ef', 6, 6); obj('cf', 6, 20); obj('g', 4, 2);
+  obj('ef', 6, 6); obj('cf', 6, 20); obj('g', 4, 2); obj('did', 12, 8);
   m.e = Math.min(9999, Math.max(0, Math.round(+o.e || 0)));
+  if (o.tp) m.tp = String(o.tp).split(' | ').slice(0, 5).map(x => x.replace(/https?:\/\/\S+/g, '<link>').slice(0, 60)); // the slowest taps: button, screen, time
   if (Array.isArray(o.em)) m.em = o.em.slice(0, 3).map(x => String(x).replace(/https?:\/\/\S+/g, '<link>').slice(0, 80));
+  while (JSON.stringify(m).length > 1000 && m.tp && m.tp.length) m.tp.pop();
   while (JSON.stringify(m).length > 1000 && m.em && m.em.length) m.em.pop();
   if (JSON.stringify(m).length > 1000) delete m.rt;
   if (JSON.stringify(m).length > 1000) delete m.cf;
@@ -390,7 +396,7 @@ async function insights(req, env) {
     if (!k) return jres({ error: 'No such report' }, 404);
     if (o.st === 'delete') { await env.STATS.delete(k.name); await env.STATS.delete('c:' + k.name.slice(2)); return jres({ ok: true }, 200); }
     const r = JSON.parse(await env.STATS.get(k.name) || '{}'); r.st = o.st; r.stT = Date.now();
-    await env.STATS.put(k.name, JSON.stringify(r), { expirationTtl: KEEP });
+    await env.STATS.put(k.name, JSON.stringify(r), until(k.name));
     return jres({ ok: true }, 200);
   }
   const sum = !!new URL(req.url).searchParams.get('sum');
@@ -441,7 +447,7 @@ async function built(req, env) {
   if (!todoT.length && !todoC.length) { BUILT_LAST = txt; return jres({ ok: true, version: ver, reports: 0, errors: 0, same: true }, 200); }
   let nr = 0, ng = 0;
   for (const [t, v] of todoT.slice(-12).reverse()) { const k = (await env.STATS.list({ prefix: 'r:' + t + ':', limit: 1 })).keys[0]; seen.add(t); if (!k) continue;
-    const r = JSON.parse(await env.STATS.get(k.name) || '{}'); if (r.st === 'fixed') continue; r.st = 'fixed'; r.stT = Date.now(); r.stV = v; await env.STATS.put(k.name, JSON.stringify(r), { expirationTtl: KEEP }); nr++; }
+    const r = JSON.parse(await env.STATS.get(k.name) || '{}'); if (r.st === 'fixed') continue; r.st = 'fixed'; r.stT = Date.now(); r.stV = v; await env.STATS.put(k.name, JSON.stringify(r), until(k.name)); nr++; }
   if (todoC.length) { const G = await groupState(env);
     for (const [c, v] of todoC) { seen.add(c); if (G[c] && G[c].st === 'fixed') continue; G[c] = Object.assign({ title: '', note: '' }, G[c], { st: 'fixed', v, at: Date.now() }); ng++; }
     if (ng) await env.STATS.put('g:state', JSON.stringify(G), { expirationTtl: KEEP }); }

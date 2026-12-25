@@ -128,6 +128,12 @@ The line under the headline is the publisher's own, from its feed. **Drop the li
 
 ### 2.6 Is the desk's line true to the story?
 
+**Every line a machine wrote needs its proof (25 Dec 2026, David's pick).** The sheet prints the whole story for these. For the
+desk's line, the spoken line and each key number, copy the one sentence of the story that says the same thing, word for word:
+`"proof":{"sum":"...","say":"...","nums":["...",""]}`. Check who did it, when, how many and in what order. If no sentence says it, or
+the story says it less surely (could, likely, police said), leave it empty: the line comes off and the publisher's own line stands.
+The sheet also lists the reports that were counted: `"notsame":[2]` takes out one that is about a different event.
+
 Some stories also carry **the desk's line**: one sentence written by the editing desk (a Claude call in the
 build, `scripts/edition/desk.js`) from the headlines and feed summaries of several outlets. It is the only
 sentence in the magazine that no publisher wrote, so it is held to the hardest test, and you are the only one
@@ -179,7 +185,7 @@ The full rules live beside the code that uses them, and they are part of this st
 - **Photographs** — `scripts/edition/photos.js`, top of file: the one question before the six marks (*is it
   a photograph of this story?*), the six marks (logo, text, child, body, grief, mugshot), and *what is not
   a reason to refuse*.
-- **Drawings** — `scripts/edition/draw.js`, top of file: no people, no lettering, nothing that does not say
+- **Drawings** — `scripts/edition/draw.js`, top of file: no people, no lettering, an animal only when the headline is about it (25 Dec 2026), nothing that does not say
   what the story says. Only on the pages named there **(David)**.
 - **The cover** — `scripts/edition/cover.js`, top of file: every edition carries a cover picture
   **(David, 2026-11-28)**, chosen in a fixed order. The editor checks it; the editor does not choose it.
@@ -245,6 +251,8 @@ One line of JSON per story number on the reading sheet:
 - `rule` is the section of this stylebook the story fails, so a refusal can be checked afterwards.
 - `why` is one plain sentence a reader could understand.
 - `dek: false` drops the summary line and keeps the story.
+- `head` is the printed headline again with only its capitals put right: `"head": "How RFK Jr. spent his time"`. Send it
+  whenever a word is wrongly large or small. The letters must be the same, or it is ignored.
 - `sum: false` drops the desk's line (2.6) and keeps the story; `sofar: false` drops the story so far.
 
 Say in your note how many stories you read, how many you refused and under which rule, and name any you
@@ -252,12 +260,37 @@ were unsure about. David would rather hear about a story you nearly printed than
 
 ---
 
+## 6b. Picked by David, 25 December 2026
+
+- **A piece is printed once.** Every story on every page is remembered (`seen` in the issue file, written by `edit.js`),
+  and a death by the person's name. Refuse a repeat that slips through.
+- **The Back page never teases.** A headline that hides its own subject is refused. One site at most twice in seven days.
+- **Around the world** carries at most one story about America's own affairs, and never opens with it unless it is the most
+  reported story of the day. In Explainer, Obituary, Long read and Life, the International Edition takes a story that only
+  matters inside one country only when there is no other good one.
+- **A publisher's `Analysis` or `Opinion` label** is taken off the headline and printed beside its name (`kind`). A story
+  marked `Opinion` belongs only in Review and Ideas; refuse it anywhere else.
+
 ## 7. Changing this book
 
 When David says something should or should not be printed, write it here in his words with the date, in
 the section it belongs to. A rule that lives only in a session's instructions, or only in a regular
 expression in `pick.js`, will be forgotten or contradicted. The word-matching in `pick.js` is a first
 sieve that saves the reader's time; **this book is the standard, and the reading pass is what enforces it.**
+
+## 7b. An issue that is far too thin waits
+
+Picked by David, 25 December 2026. Readers once woke to 15 stories, and once to pages with one picture. An
+issue is **held back** when either edition has under **20 stories**, or fewer than **half the pictures** the last
+seven issues usually had. `cover.js` measures this at its end and prints `HOLD THIS ISSUE BACK` (exit code 4).
+
+When it does, on the last run of `cover.js` before publishing:
+
+1. Publish nothing. Put the two edition files back (`git checkout -- docs/app/world-edition.json
+   www/world-edition.json`). The full issue already up stays up.
+2. Send David one short notification (the PushNotification tool): what is short, and why, in plain words. For
+   example: "World Edition held back: 15 stories instead of 30, because the duplicate check refused too many."
+3. Do not start another build. The two-hour check tries once more by itself, and the next regular issue comes as usual.
 
 ## 8. The voice: how the issue is said
 

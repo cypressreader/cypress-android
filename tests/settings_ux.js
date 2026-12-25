@@ -39,10 +39,10 @@ const P=k=>'<p>'+('Paragraph '+k+' of the story with enough ordinary words to ma
   ck(t+'"More reading settings…" opens Settings on the Reading page',mo.set&&mo.pg==='read',JSON.stringify(mo));
   /* settings: the live sample passage */
   const pv=await p.evaluate(async()=>{const el=document.getElementById('rprev');const inPage=!!el&&!!el.closest('#sp-read');const cs=()=>{const x=el.querySelector('.rprev-p');const c=getComputedStyle(x);return {fs:c.fontSize,lh:c.lineHeight,ff:c.fontFamily.slice(0,30),ta:c.textAlign}};
-   const a=cs();S.fs=22;S.lh=1.9;S.font='garamond';save();applyFs(true);syncSet();const b2=cs();S.just=false;syncReadPrev();const c2=cs();return {inPage,a,b2,c2}});
+   const st=()=>{const c=getComputedStyle(document.querySelector('#rd .cols .body>p'));return {fs:c.fontSize,lh:c.lineHeight,ff:c.fontFamily.slice(0,30),ta:c.textAlign}},a=cs(),near=(x,y)=>Math.abs(parseFloat(x)-parseFloat(y))<.6;S.fs=22;if(S.wfs)S.wfs=22;S.lh=1.9;S.font='garamond';save();applyFs(true);syncSet();const b2=cs(),s2=st(),same=near(b2.fs,s2.fs)&&near(b2.lh,s2.lh)&&b2.ff===s2.ff&&b2.fs!==a.fs;S.just=false;applyFs(true);syncReadPrev();const c2=cs();return {inPage,a,b2,s2,c2,same}});
   ck(t+'the sample passage sits on the Reading page',pv.inPage);
-  ck(t+'the sample follows size, spacing and font ('+pv.b2.fs+', '+pv.b2.ff+')',pv.b2.fs==='22px'&&parseFloat(pv.b2.lh)>pv.b2.fs.replace('px','')*1.85&&/Garamond/i.test(pv.b2.ff),JSON.stringify(pv));
-  ck(t+'the sample follows alignment',pv.c2.ta==='left'&&pv.a.ta==='justify',JSON.stringify([pv.a.ta,pv.c2.ta]));
+  ck(t+'the sample follows size, spacing and font ('+pv.b2.fs+', '+pv.b2.ff+')',pv.same&&/Garamond/i.test(pv.b2.ff),JSON.stringify(pv));
+  ck(t+'the sample follows alignment',/^(left|start)$/.test(pv.c2.ta)&&pv.a.ta===(W<640?'start':'justify'),JSON.stringify([pv.a.ta,pv.c2.ta]));
   /* diagnostics folded away */
   await p.evaluate(()=>{setShow('about')});await p.waitForTimeout(300);
   const dv=await p.evaluate(()=>{const d=[...document.querySelectorAll('#sp-about details.sdev')].find(x=>/Diagnostics/.test(x.querySelector('summary').textContent))/* Keyboard and Diagnostics are separate folded groups now */;const ids=['diagb','schkb'].map(i=>{const e=document.getElementById(i);return !!e&&!!e.closest('details.sdev')});return {has:!!d,open:d&&d.open,sum:d&&d.querySelector('summary').textContent.trim(),ids,sup:(()=>{const e=document.getElementById('diagb');return e&&e.getBoundingClientRect().width>0})()}});

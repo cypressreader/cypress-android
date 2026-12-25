@@ -1,4 +1,4 @@
-/* Every story link in every list view opens in the app's own reader (never the publisher's site in the browser), and opens the story that was tapped. Includes the Brief tab ("Three to know"). */
+/* Every story link in every list view opens in the app's own reader (never the publisher's site in the browser), and opens the story that was tapped. Includes the Brief tab ("Also today"). */
 const {APP}=require('./env');const {mock,PW}=require('./mock');const {chromium}=require(PW);
 let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'':x)}else console.log('ok',n)};
 (async()=>{

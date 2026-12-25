@@ -13,4 +13,7 @@ const RULES=[
  ['a promise we do not make',/(?<![-\w])free(?!\s+(of|from|up)\b|[-\w])|\bad-?free\b|\bno ads\b|\bwithout ads\b/i],
  ['the product name',/\bhalcyon reader\b/i]];
 let bad=0;for(const s of ALL?secs:secs.slice(-1))for(const l of s.lines)for(const[k,re]of RULES){const m=l.match(re);if(m&&!(k==='British spelling'&&/^colou?red$/i.test(m[0])&&!/colour/i.test(m[0]))){bad++;console.log('FAIL '+s.v+': '+k+' - "'+m[0]+'" in: '+l.trim().slice(0,110))}}
+/* every 'Settings, Page' direction in the app names a page that exists (25 Dec 2026: a tip sent people to one that was gone) */
+{const app=fs.readFileSync(path.resolve(__dirname,'../www/index.html'),'utf8').replace(/&amp;/g,'&'),pages=[...app.matchAll(/\{id:'[a-z]+',t:'([^']+)'|M\.t='([^']+)'/g)].map(m=>m[1]||m[2]);
+ for(const m of app.matchAll(/Settings, ([A-Z][A-Za-z]+(?: & [a-z]+)?)/g))if(!pages.includes(m[1])){bad++;console.log('FAIL Settings has no page called '+m[1])}}
 console.log(bad?'copy-check: '+bad+' to reword':'copy-check: the notes for '+(ALL?secs.length+' versions':secs.length?secs[secs.length-1].v:'?')+' read plainly');process.exit(bad&&!ALL?1:0);

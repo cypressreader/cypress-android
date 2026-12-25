@@ -58,7 +58,7 @@ for(const [vp,w,h,touch] of VPS){
  ck(vp,'per-site cap in All',per<=3,String(per));
  await E(()=>{S.capn=0;S.sort='smart';render()});
  // like ranking
- const rk=await E(()=>{const f=S.feeds[2].id,a=items[f][8];const b=likeScore(a);likeA(a,1);const c=likeScore(a);likeA(a,1);likeA(a,1);return [b,c,likeScore(a)]});
+ const rk=await E(()=>{const f=S.feeds[2].id,a=items[f][8];const b=likeScore(a);likeA(a,1);const c=likeScore(a);const n=items[f].find(x=>x!==a&&toks(x).some(w=>toks(a).includes(w)&&!comW().has(w)));if(n)likeA(n,1);likeA(a,1);return [b,c,likeScore(a)]});
  ck(vp,'more like this raises score',rk[1]>rk[0]&&rk[2]>rk[1],JSON.stringify(rk));
  /* one message at a time: clear the three waiting ones, then like once more so the Undo on screen belongs to that last like */
  await E(()=>{const t=document.querySelector('#toast');if(t)t.classList.remove('show','act');if(toast.q)toast.q.length=0;likeA(items[S.feeds[2].id][8],1)});

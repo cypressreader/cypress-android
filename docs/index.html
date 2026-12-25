@@ -53,14 +53,17 @@ em{font-style:italic;color:var(--em)}
 .btn:hover{background:var(--acch);transform:translateY(-2px)}
 .btn.alt{background:transparent;color:var(--cream)}
 .btn.alt:hover{background:rgba(201,162,74,.14)}
+/* the opening: the painting runs edge to edge and melts into the page's own green at its foot, where the name stands */
+.opener{padding:0;text-align:center}.oc{position:relative;height:min(64svh,680px);overflow:hidden;background:var(--grn2)}
+.oc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border:0;border-radius:0;transition:opacity .9s}
+.oc::after{content:"";position:absolute;inset:36% 0 -1px;background:linear-gradient(transparent,color-mix(in srgb,var(--grn) 74%,transparent) 48%,var(--grn) 92%)}
+.oc figcaption{position:absolute;z-index:1;left:20px;right:20px;bottom:10px;margin:0;color:var(--cream);text-align:center}
+.oc h1{font-size:clamp(76px,13vw,168px);line-height:.95;letter-spacing:-.01em}.ocw{margin-top:clamp(12px,2.2vw,30px);font:600 13px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase}.oc small{display:block;margin-top:8px;font:400 13px var(--sans);color:var(--mut)}
+.ocb{padding:14px 20px 0}.ocb .tag{font:italic 500 clamp(24px,3vw,32px)/1.3 var(--serif);color:var(--mut)}.ocb .btns{margin-top:18px}.ocb .small{margin-top:16px;font-size:14.5px;color:var(--mut)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* hero */
 .hero{text-align:center;padding:76px 0 24px}
-.hero .badge{width:104px;height:148px;margin:0 auto 26px;filter:var(--logo) drop-shadow(0 16px 26px rgba(0,0,0,.35))}
-.hero h1{font-size:clamp(54px,9vw,112px);line-height:1.02;margin-top:18px;letter-spacing:.01em}
-.hero .tag{font:italic 500 clamp(24px,3vw,30px)/1.3 var(--serif);color:var(--mut);margin-top:14px}
-.hero .lede{max-width:35em;margin:22px auto 0;font-size:19px;color:var(--mut)}
-.hero .small{margin-top:20px;font-size:14.5px;color:var(--dim)}
-.hero .small a{color:var(--cream)}
+.hero .lede{max-width:24em;margin:0 auto;font:500 clamp(22px,2.6vw,34px)/1.4 var(--serif);color:var(--cream)}
 .stage{display:flex;justify-content:center;padding:52px 0 90px}
 .phone{width:min(300px,calc(100vw - 48px));background:var(--frame);border:2px solid var(--line);border-radius:44px;padding:11px;box-shadow:0 60px 110px -30px rgba(0,0,0,.75)}
 .phone img{display:block;width:100%;height:auto;border-radius:34px}
@@ -80,27 +83,31 @@ em{font-style:italic;color:var(--em)}
 .try{display:none;position:absolute;left:50%;bottom:34px;transform:translateX(-50%);min-height:48px;padding:12px 26px;border-radius:999px;border:1px solid var(--brass);background:var(--brass);color:var(--onacc);font:600 15px var(--sans);letter-spacing:.04em;cursor:pointer;box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}
 .js .try{display:block}.try:hover{background:var(--acch)}
 .try.busy{opacity:.8;cursor:progress}
-.players{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:44px;justify-content:center;margin-top:52px;text-align:left}
+.players{display:grid;grid-template-columns:minmax(0,300px);gap:44px;justify-content:center;margin-top:52px;text-align:left}
+.players.two{grid-template-columns:repeat(2,minmax(0,300px));margin-top:0}
 .players .pimg{border-radius:34px;overflow:hidden}.players .phone img{border-radius:0}
 .players figcaption{margin-top:20px;font-size:16px;color:var(--mut);line-height:1.55;text-align:center}
 .players figcaption b{display:block;font:600 26px/1.2 var(--serif);color:var(--cream);margin-bottom:6px}
 .tabletlink{display:none;font-size:15px;color:var(--mut);text-align:center}.tabletlink a{color:var(--cream);font-weight:600}
 @media(max-width:759px){.tabletlink{display:block}}
+.iosn{display:none}.ios .iosn{display:block}
+dialog{border:0;margin:auto;color:var(--cream)}
+#getd{width:min(420px,calc(100vw - 32px));padding:34px 30px 30px;border-radius:18px;background:var(--grn2);border:1px solid var(--line);text-align:center}#getd::backdrop{background:rgba(0,0,0,.6)}
+#getd h2{font-size:32px}#getd p{margin-top:12px;font-size:16.5px;color:var(--mut)}#getd b{color:var(--cream)}#getd img{display:block;width:200px;height:200px;margin:22px auto 0;border-radius:10px}#getd a{color:var(--cream)}#getd .closedemo{margin-top:22px}
+/* on a phone the demo takes the whole screen, at its true size */
+#full{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;margin:0;padding:0;background:var(--grn);overflow:hidden}#full[open]{display:flex;flex-direction:column}
+#full div{flex:none;display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 6px 0 16px;font:600 14px var(--sans);color:var(--cream)}#full button{all:unset;box-sizing:border-box;min-height:44px;padding:0 14px;display:flex;align-items:center;cursor:pointer;font:600 14px var(--sans);color:var(--brass)}#full button:focus-visible{outline:2px solid var(--brass);outline-offset:-4px;border-radius:10px}
+#full iframe{flex:1;width:100%;border:0;background:#0a1a10}
 .demonote{font-size:15.5px;color:var(--mut);text-align:center}
 .closedemo{background:none;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:10px 20px;font:500 14px var(--sans);cursor:pointer}.closedemo:hover{color:var(--cream);border-color:var(--brass)}
 
 /* hero beside the phone on laptops (stacks again for the wide tablet demo) */
 @media(min-width:1000px){
  .hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:40px;text-align:left}
- .hero .hcopy .badge{margin:0 0 22px;width:78px;height:111px}
- .hero h1{font-size:clamp(64px,7vw,104px)}
  .hero .lede{margin-left:0}
- .hero .btns{justify-content:flex-start}
  .hero .stage{padding:20px 0 60px}
  .hero:has(.demo[data-dev=tablet]) .w{grid-template-columns:1fr;text-align:center}
- .hero:has(.demo[data-dev=tablet]) .hcopy .badge{margin:0 auto 22px}
  .hero:has(.demo[data-dev=tablet]) .lede{margin-left:auto}
- .hero:has(.demo[data-dev=tablet]) .btns{justify-content:center}
 }
 .priv{max-width:44rem;margin:54px auto 0;text-align:center;font:italic 500 clamp(24px,3vw,30px)/1.35 var(--serif);color:var(--cream)}
 .priv small{display:block;margin-top:8px;font:400 17px/1.6 var(--sans);font-style:normal;color:var(--mut)}
@@ -108,6 +115,8 @@ em{font-style:italic;color:var(--em)}
 .themes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;max-width:980px;margin:0 auto}
 .thb{all:unset;box-sizing:border-box;cursor:pointer;border-radius:14px;padding:16px 16px 14px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:var(--tb);color:var(--ti);border:1px solid rgba(128,128,128,.35);box-shadow:0 18px 40px -24px rgba(0,0,0,.6);transition:transform .25s,box-shadow .25s}
 .thb:hover{transform:translateY(-3px)}
+.thw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:44px;align-items:center;max-width:860px;margin:0 auto}.thw .themes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.thp .phone{width:min(250px,62vw);margin:0 auto;box-shadow:0 22px 44px -26px rgba(0,0,0,.6)}#thShot{position:relative;border-radius:30px;overflow:hidden}#thShot img{border-radius:0}#thShot img+img{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}#thShot img+img.in{opacity:1}
 .thb:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
 .thb[aria-checked=true]{box-shadow:0 0 0 3px var(--brass),0 18px 40px -24px rgba(0,0,0,.6)}
 .thb .tn{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ta)}
@@ -122,8 +131,9 @@ em{font-style:italic;color:var(--em)}
  .dock.up{transform:none}
  .dock b{color:var(--cream);font-weight:600}
  .dock a{margin-left:auto;flex:none;font:600 14px var(--sans);text-decoration:none;background:var(--brass);color:var(--onacc);padding:11px 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
- .themes{grid-template-columns:repeat(2,minmax(0,1fr))}
- .themes .thb:last-child{grid-column:1/-1;min-height:110px}
+ /* one row of small color buttons, the phone right under them: both in one look */
+ .thw{grid-template-columns:minmax(0,1fr);gap:20px;max-width:420px}.thw .themes{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ .themes .thb,.themes .thb:last-child{min-height:64px;padding:8px 4px;align-items:center;justify-content:center;text-align:center;gap:6px;border-radius:12px}.thb b,.thb .on{display:none}.thb .tn{font-size:11px;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--ti)}.thb i{width:22px}
 }
 @media(prefers-reduced-motion:reduce){.dock{transition:none}}
 /* sections */
@@ -159,7 +169,7 @@ figcaption{margin-top:14px;font-size:16px;color:var(--mut);text-align:center}
 .steps .s{display:block;color:var(--mut);font-size:16.5px;line-height:1.55}
 .card .btns{justify-content:flex-start;margin-top:24px}
 .card .small{margin-top:18px;font-size:16px;color:var(--mut)}
-.card .small a{color:var(--cream)}
+.card .small a{color:var(--cream)}.card .small summary{cursor:pointer;color:var(--cream);font-weight:600;min-height:44px;display:flex;align-items:center}
 .qrrow{display:flex;gap:18px;align-items:center;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
 .qrrow img{width:104px;height:104px;border-radius:8px;flex:none}
 .qrrow p{font-size:16px;color:var(--mut)}
@@ -192,15 +202,17 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
 /* reveal: only when scripts run and motion is welcome */
 @media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.js .rv.in{opacity:1;transform:none}}
 @media(max-width:860px){
- .players{grid-template-columns:minmax(0,300px);gap:36px}
+ .players{grid-template-columns:minmax(0,260px);gap:28px}.players.two{grid-template-columns:repeat(2,minmax(0,300px));gap:14px}
+ .listen .phone{width:auto}.two .phone{width:auto;padding:5px;border-width:1px;border-radius:26px}.two .pimg{border-radius:20px}.players.two figcaption{margin-top:14px;font-size:15px}.players.two figcaption b{font-size:21px}
  .bar nav,.bar>.w>.pill{display:none}
  .menu{display:block}
- section{padding:76px 0}
+ section{padding:42px 0}
+ .head{margin-bottom:26px}.head p{margin-top:12px;font-size:17.5px}.steps3{gap:16px}.steps3 li{padding-top:14px}.steps3 h3{font-size:26px;margin:2px 0 4px}.steps3 p,.listen p{font-size:17px}.stage{padding:26px 0 14px}.faq summary{padding:9px 0;font-size:22px}.sheetl{padding:36px 24px}.sheetl p{font-size:21px;line-height:1.55}.priv{margin-top:36px}.show{gap:26px}.players{margin-top:34px}.btns{margin-top:24px}
  .steps3,.inst{grid-template-columns:1fr}
- .phs{grid-template-columns:minmax(0,300px)}
+ .phs{gap:14px}.phs img{border-radius:18px}figcaption{margin-top:9px;font-size:15px}
  .qrrow{display:none}
  .sheetl{transform:none}
- .hero{padding-top:52px}
+ .hero{padding-top:34px}
  .card{padding:28px 24px}
 }
 </style></head>
@@ -208,21 +220,26 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
 <a class="skip" href="#top">Skip to content</a>
 <header class="bar"><div class="w">
  <a class="brand" href="#top"><img src="cypress-tree-badge.png" width="30" height="42" alt="">CyPress Reader</a>
- <nav aria-label="Main"><a href="#features">Features</a><a href="#themes">Themes</a><a href="#screens">Screenshots</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
- <a class="pill" href="#install">Get the app</a>
+ <nav aria-label="Main"><a href="#features">Features</a><a href="#reading">Reading</a><a href="#themes">Themes</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
+ <a class="pill" data-get href="#install">Get the app</a>
  <details class="menu"><summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-  <div class="sheet"><a href="#features">Features</a><a href="#themes">Themes</a><a href="#screens">Screenshots</a><a href="#install">Install</a><a href="#faq">Questions</a><a href="https://cypressreader.com/get">Download for Android</a></div></details>
+  <div class="sheet"><a href="#features">Features</a><a href="#reading">Reading</a><a href="#themes">Themes</a><a href="#install">Install</a><a href="#faq">Questions</a><a href="https://cypressreader.com/get">Download for Android</a></div></details>
 </div></header>
 
 <main id="top">
+<!-- The opening: a World Edition cover with no headline. The painting below is the fixed, calm one. A script puts a fresh painting from the latest issue in its place when that issue has a safe one
+     (Culture, Science or Nature, never the lead story, nothing grave in its headline). To keep the fixed one whatever the issue holds, add data-fixed to the next line. -->
+<section class="opener" id="opener">
+ <figure class="oc"><img id="ocImg" src="shots/cover-calm.jpg" srcset="shots/cover-calm-900.jpg 900w, shots/cover-calm.jpg 1200w" sizes="100vw" width="1200" height="720" fetchpriority="high" alt="A painting: a full moon over a quiet village after snow">
+  <figcaption><h1>CyPress<span class="vh"> Reader</span></h1><p class="ocw">World Edition<span id="ocDate"></span></p><small>CyPress Studio &middot; Made with AI</small></figcaption></figure>
+ <div class="ocb"><p class="tag">News, laid out like a magazine.</p>
+ <div class="btns"><a class="btn" data-get href="https://cypressreader.com/get">Get CyPress Reader for Android</a></div>
+ <p class="small iosn">Made for Android. No iPhone version yet.</p></div>
+</section>
+
 <section class="hero" style="padding-bottom:24px"><div class="w rv">
  <div class="hcopy">
- <img class="badge" src="cypress-tree-badge.png" width="104" height="148" alt="CyPress Reader tree badge">
- <span class="kick">The art of staying informed.</span>
- <h1>CyPress <em>Reader</em></h1>
- <p class="tag">News, laid out like a magazine.</p>
  <p class="lede">Add the sites you follow and CyPress Reader gathers them into one front page: big photos, clear headlines, and an ending, so you can read, finish, and get on with your day.</p>
- <div class="btns"><a class="btn" href="https://cypressreader.com/get">Get CyPress Reader for Android</a></div>
  </div>
  <div class="stage"><div class="demo" data-dev="phone">
   <div class="devsw" id="devSw" role="radiogroup" aria-label="Try it on"><button type="button" role="radio" aria-checked="true" data-d="phone">Phone</button><button type="button" role="radio" aria-checked="false" data-d="tablet" tabindex="-1">Tablet</button></div>
@@ -248,14 +265,25 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  <p class="priv rv">No account. No tracking.<small>Your sites, settings and saved stories stay on your phone.</small></p>
 </div></section>
 
+<section class="how" id="reading"><div class="w">
+ <div class="head rv"><span class="kick">Reading</span><h2>Made for reading. <em>And for stopping.</em></h2></div>
+ <div class="players two">
+  <figure class="rv"><div class="phone"><div class="pimg"><img src="shots/phone-story.jpg" width="780" height="1688" alt="A story open on a phone: the headline, its summary, a large picture and the text, which begins with a big first letter" loading="lazy"></div></div>
+   <figcaption><b>A page to read</b>Every story opens as a clean page in good type, one swipe at a time.</figcaption></figure>
+  <figure class="rv"><div class="phone"><div class="pimg"><img src="shots/phone-end.jpg" width="780" height="1688" alt="The end of The Daily on a phone. It says: That’s the Morning Edition. The afternoon is yours again" loading="lazy"></div></div>
+   <figcaption><b>A place to stop</b>The Daily has a last page. When you reach it, you are caught up.</figcaption></figure>
+ </div>
+</div></section>
+
 <section class="how" id="world"><div class="w">
  <div class="head rv"><span class="kick">The World Edition</span><h2>A world magazine, <em>twice a day.</em></h2><p>Every morning and evening, hundreds of news outlets are read and counted. The stories most of them report become a magazine, with a cover, a contents page, and sections from World to Science. It is chosen by counting, not by an algorithm guessing about you.</p></div>
  <div class="show rv">
   <figure><img src="shots/magazine-spread.jpg" width="1768" height="2000" alt="Two facing pages of the World Edition on an open foldable: a full-page picture opening the World section on the left, two more stories with pictures on the right" loading="lazy"><figcaption>On an open foldable or a tablet, two pages side by side</figcaption></figure>
   <div class="phs">
-   <figure><img src="shots/magazine-cover.jpg" width="780" height="1688" alt="The cover of a World Edition on a phone: a sailing boat at dusk, the CyPress name and the lead headline" loading="lazy"><figcaption>The cover: the day’s lead story</figcaption></figure>
+   <figure><img src="shots/magazine-cover.jpg" width="780" height="1688" alt="The cover of a World Edition on a phone: library shelves in evening light, the CyPress name and the lead headline" loading="lazy"><figcaption>The cover: the day’s lead story</figcaption></figure>
    <figure><img src="shots/magazine-contents.jpg" width="780" height="1688" alt="The contents page: each section with its lead story, a small picture and a page number" loading="lazy"><figcaption>Contents: every section, with page numbers</figcaption></figure>
   </div>
+  <figure><img src="shots/tablet-daily.jpg" width="1536" height="1152" alt="The Daily on a tablet: the cover on the left, the top story and its picture on the right" loading="lazy"><figcaption>The Daily on a tablet</figcaption></figure>
  </div>
  <p class="note">Sample issue. Its stories and pictures were made up for this page.</p>
 </div></section>
@@ -263,10 +291,8 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
 <section class="listen" id="listen"><div class="w rv">
  <span class="kick">Read aloud</span>
  <h2>Let the news <em>read to you.</em></h2>
- <p>Tap Play Daily and CyPress Reader reads the day’s stories one after another, like a podcast, using the voices built into your phone. On Android it keeps playing with the screen off, and you can pause or skip from your lock screen or your Bluetooth buttons.</p>
+ <p>Tap Play Daily and CyPress Reader reads the day’s stories one after another, like a podcast, using the voices built into your phone. Or download a natural voice that runs entirely on your phone. On Android it keeps playing with the screen off, and you can pause or skip from your lock screen or your Bluetooth buttons.</p>
  <div class="players">
-  <figure class="rv"><div class="phone"><div class="pimg"><img src="shots/player-mini.jpg" width="780" height="1688" alt="The small read-aloud player docked at the bottom of The Daily: a picture of the story, its headline, back 15 seconds, previous, pause and next" loading="lazy"></div></div>
-   <figcaption><b>Docked while you read</b>A small player stays with you as you browse. Pause, skip a story, or go back 15 seconds.</figcaption></figure>
   <figure class="rv"><div class="phone"><div class="pimg"><img src="shots/player-now-playing.jpg" width="780" height="1688" alt="The full Now Playing screen: a large cover picture, the headline, a scrubber with a tick where each story starts, speed choices from 1 times to 2 times, and the list of stories in the queue" loading="lazy"></div></div>
    <figcaption><b>Now Playing</b>Open it for the whole queue, a scrubber with a tick where each story starts, and speeds from 1× to 2×.</figcaption></figure>
  </div>
@@ -274,6 +300,7 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
 
 <section id="themes"><div class="w">
  <div class="head rv"><span class="kick">Make it yours</span><h2>A handful of hand-made themes. <em>Try one here.</em></h2><p>Each theme has a light and a dark version, and The Daily has a choice of cover styles. Tap a theme to see this page in it.</p></div>
+ <div class="thw">
  <div class="themes rv" role="radiogroup" aria-label="See this page in a theme" id="thPick">
   <button type="button" class="thb" role="radio" aria-checked="true" data-t="" style="--tb:#123524;--ti:#f3ecdc;--ta:#c9a24a"><span class="tn">Cypress</span><b>The slow return of the long read</b><i></i><span class="on">Showing</span></button>
   <button type="button" class="thb" role="radio" aria-checked="false" tabindex="-1" data-t="light" style="--tb:#f3ecdc;--ti:#1d1a12;--ta:#123524"><span class="tn">Cypress Light</span><b>The slow return of the long read</b><i></i><span class="on">Showing</span></button>
@@ -281,20 +308,9 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
   <button type="button" class="thb" role="radio" aria-checked="false" tabindex="-1" data-t="eink" style="--tb:#fff;--ti:#000;--ta:#000"><span class="tn">Black &amp; White</span><b>The slow return of the long read</b><i></i><span class="on">Showing</span></button>
   <button type="button" class="thb" role="radio" aria-checked="false" tabindex="-1" data-t="press" style="--tb:#F2EFE9;--ti:#111;--ta:#B42318"><span class="tn">Newsprint</span><b>The slow return of the long read</b><i></i><span class="on">Showing</span></button>
  </div>
- <p class="thnote rv">These are the four in the app: Cypress, Newsprint, Sepia Rosewood, and Black &amp; White.</p>
-</div></section>
-
-<section class="shots" id="screens"><div class="w">
- <div class="head rv"><span class="kick">Screenshots</span><h2>A front page, <em>not a list of links.</em></h2><p>The layout adapts to your screen, from a phone to a laptop.</p></div>
- <div class="show rv">
-  <figure><img src="shots/laptop.jpg" width="1360" height="850" alt="CyPress Reader on a laptop: a deep green sidebar of sections, and The Daily with the top story in large white type" loading="lazy"><figcaption>On a laptop or tablet: a sidebar for your sites, and The Daily front page</figcaption></figure>
-  <div class="phs">
-   <figure><img src="shots/phone-daily-light.jpg" width="780" height="1688" alt="The Daily on a phone in light mode: a large headline, a short pull quote and the next stories on a deep green cover" loading="lazy"><figcaption>The Daily: one page from all your sites</figcaption></figure>
-   <figure><img src="shots/phone-feed.jpg" width="780" height="1688" alt="A list of stories on a phone in dark mode, as cards with big pictures" loading="lazy"><figcaption>Your stories as picture cards. Light or dark, it follows your phone.</figcaption></figure>
-  
-  </div>
+ <div class="thp"><div class="phone"><div class="pimg" id="thShot"><img src="shots/phone-daily.jpg" width="780" height="1688" alt="The Daily on a phone, in the theme you picked" loading="lazy"></div></div></div>
  </div>
- <p class="note">Sample stories and pictures. Highlights and notes, saved stories, reading history and offline reading for stories you have already loaded are all built in.</p>
+ <p class="thnote rv">These are the four in the app: Cypress, Newsprint, Sepia Rosewood, and Black &amp; White.</p>
 </div></section>
 
 <section id="install"><div class="w">
@@ -306,10 +322,11 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
     <li><span class="nn">2</span><div><b>Open the file.</b><span class="s">If Android asks, allow your browser to install apps from this source. If Play Protect offers to scan the app, choose Scan app. That is normal for apps outside the Play Store.</span></div></li>
     <li><span class="nn">3</span><div><b>Tap Install, then open CyPress Reader.</b></div></li>
    </ol>
-   <div class="btns"><a class="btn" href="https://cypressreader.com/get">Download for Android</a></div>
+   <div class="btns"><a class="btn" data-get href="https://cypressreader.com/get">Download for Android</a></div>
+   <p class="small"><!--V-->Version 1.508, December 25. <a href="whats-new.html">See what’s new</a>.<!--/V--></p>
    <p class="small">Updates arrive inside the app; you don’t need to come back here.</p>
    <div class="qrrow"><img src="qr-get.svg" width="104" height="104" alt="QR code that opens the CyPress Reader download"><p><b style="color:var(--cream)">On a computer?</b> Scan this with your Android phone to download CyPress Reader.</p></div>
-   <p class="small"><b>Check your download (optional).</b> Each <a href="https://github.com/cypressreader/cypress-android/releases/latest">release</a> lists the app’s signing fingerprint, a long code of letters and numbers. On your phone, an app-inspector app shows the signing fingerprint (SHA-256) of the installed CyPress Reader. It should match the one in the release.</p>
+   <details class="small"><summary>Check your download (optional)</summary><p>Each <a href="https://github.com/cypressreader/cypress-android/releases/latest">release</a> lists the app’s signing fingerprint, a long code of letters and numbers. On your phone, an app-inspector app shows the signing fingerprint (SHA-256) of the installed CyPress Reader. It should match the one in the release.</p></details>
   </div>
  </div>
 </div></section>
@@ -333,18 +350,15 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  <p class="sig">Cy<small>Founder, CyPress Reader</small></p>
 </div></div></section>
 
-<section class="cta"><div class="w rv">
- <span class="kick">Begin</span>
- <h2>Start reading, <em>slowly.</em></h2>
- <p>Pick your sites. CyPress Reader does the layout.</p>
- <div class="btns"><a class="btn" href="https://cypressreader.com/get">Get CyPress Reader for Android</a></div>
-</div></section>
 </main>
 
-<div class="dock" id="dock" aria-hidden="true"><span><b>CyPress Reader</b> for Android</span><a href="https://cypressreader.com/get" tabindex="-1">Get the app</a></div>
+<dialog id="getd" aria-labelledby="getdt"><h2 id="getdt">Get it on your Android phone</h2><p>Point your phone’s camera at this code.</p><img src="qr-get.svg" width="200" height="200" alt="Code that opens the CyPress Reader download on your phone"><p>Or open <b>cypressreader.com/get</b> on the phone.</p><p><a href="https://cypressreader.com/get">Download the file</a></p><button type="button" class="closedemo" data-x>Close</button></dialog>
+<dialog id="full" aria-label="Live demo, with sample stories"><div><span>Sample stories</span><button type="button">Close</button></div></dialog>
+
+<div class="dock" id="dock" aria-hidden="true"><span><b>CyPress Reader</b> for Android</span><a data-get href="https://cypressreader.com/get" tabindex="-1">Get the app</a></div>
 <footer>
  <img src="cypress-tree-badge.png" width="40" height="56" alt="">
- <div>© 2026 CyPress Reader, made by Cy · <a href="privacy.html">Privacy</a> · <a href="help.html">Help</a></div>
+ <div>© 2026 CyPress Reader, made by Cy · <a href="privacy.html">Privacy</a> · <a href="help.html">Help</a> · <a href="whats-new.html">What’s New</a></div>
  <div class="sl">The art of staying informed.</div>
  <p class="pub"><b>For publishers.</b> The World Edition links every story back to the site that published it. If you would rather your site were left out, email <a href="mailto:hello@cypressreader.com?subject=Leave%20my%20site%20out">hello@cypressreader.com</a> with its address, and it will be gone from the edition within a week.</p>
 </footer>
@@ -370,6 +384,7 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  sw.addEventListener('keydown',function(e){var k=e.key;if(k!=='ArrowRight'&&k!=='ArrowLeft'&&k!=='ArrowDown'&&k!=='ArrowUp')return;e.preventDefault();var n=cur==='phone'?'tablet':'phone';setDev(n);sw.querySelector('[data-d='+n+']').focus()});
  window.addEventListener('resize',fit);fit();
  btn.addEventListener('click',function(){
+  if(window.innerWidth<760)return window.cyFull(btn);
   btn.classList.add('busy');btn.firstChild.textContent='Opening…';running=true;
   fr.onload=function(){po.classList.add('off');btn.style.display='none';nt.textContent='A working copy of CyPress Reader. The stories are invented for the demo and are not real news.';cl.hidden=false;try{fr.focus()}catch(e){}};
   fr.hidden=false;fr.src='demo.html';
@@ -379,12 +394,46 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  });
 })();
 
+(function(){/* the demo over the whole phone screen. Its own screens are steps in the same history, so Back leaves those first and the demo last; Close leaves it at once */
+ var d=document.getElementById('full'),fr=null,from=null;
+ function shut(){if(!fr)return;fr.remove();fr=null;if(d.open)d.close();if(from)from.focus({preventScroll:true})}
+ window.cyFull=function(b){if(fr)return;from=b||null;fr=document.createElement('iframe');fr.title='CyPress Reader live demo, with made-up sample stories';fr.setAttribute('sandbox','allow-scripts');fr.src='demo.html';d.append(fr);d.showModal();history.pushState({cyDemo:1},'')};
+ d.querySelector('button').addEventListener('click',function(){shut();if(history.state&&history.state.cyDemo)history.back()});
+ d.addEventListener('cancel',function(e){e.preventDefault();shut();if(history.state&&history.state.cyDemo)history.back()});
+ addEventListener('popstate',function(){if(!(history.state&&history.state.cyDemo))shut()});
+})();
+
+(function(){/* what the buttons do: an Android phone downloads, an iPhone tries the demo, a computer gets a code for the phone */
+ var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,g=document.getElementById('getd');
+ if(/Android/i.test(ua))return;
+ document.documentElement.classList.add(ios?'ios':'pc');
+ [].forEach.call(document.querySelectorAll('[data-get]'),function(a){var hero=a.closest('.ocb'),card=a.closest('.card');
+  a.textContent=ios?'Try it live':hero||card?'Get it on your Android phone':'Get the app';a.setAttribute('role','button');
+  a.addEventListener('click',function(e){e.preventDefault();if(!ios)return g.showModal();if(window.innerWidth<760)return window.cyFull(a);document.querySelector('.demo').scrollIntoView({block:'center'});document.getElementById('tryBtn').click()})});
+ g.querySelector('[data-x]').addEventListener('click',function(){g.close()});g.addEventListener('click',function(e){if(e.target===g)g.close()});
+})();
+
+(function(){/* today's date on the cover, and a fresh painting from the latest issue when it has a safe one */
+ var o=document.getElementById('opener'),im=document.getElementById('ocImg'),d=document.getElementById('ocDate'),say=function(x){d.textContent=' \u00b7 '+x.toLocaleDateString('en-US',{month:'long',day:'numeric'})};say(new Date());
+ if(o.hasAttribute('data-fixed')||!window.fetch||(navigator.connection||{}).saveData)return;
+ var OKS=/^(culture|science|science & health|nature|nature & environment)$/i,GRAVE=/\b(kill\w*|dead\w*|deaths?|die[sd]?|dying|murder\w*|shoot\w*|shot|attack\w*|war|bomb\w*|strikes?|crash\w*|disaster\w*|flood\w*|fires?|wildfires?|quake\w*|storm\w*|hurricane\w*|emergency|victims?|rape\w*|abus\w*|assault\w*|suicid\w*|cancer\w*|disease\w*|outbreak\w*|virus\w*|flu|drugs?|overdos\w*|addict\w*|depress\w*|autism|obituary|mourn\w*|grie\w*|funeral|extinct\w*|endanger\w*|bleaching|crisis|sue[sd]?|suing|lawsuit\w*|court|judge|jail\w*|prison\w*|charged|arrest\w*|alleg\w*|trial|police|trump\w*|epstein|congress|senate|weapon\w*|hostage\w*|refugee\w*|famine|hunger|slave\w*|nazi\w*|racis\w*|sex\w*|nude|vaccin\w*|rabies|poison\w*|toxic|layoffs?|scandal\w*|stroke|paraly\w*|tumou?rs?|dementia|alzheimer\w*)\b/i;
+ var go=function(){fetch('app/world-edition.json').then(function(r){return r.json()}).then(function(w){
+  if(Date.now()-Date.parse(w.rev||w.date)>3*864e5)return;var e=w.editions[0],L=(e.cover||{}).lead||[],pick=null;
+  e.sections.forEach(function(s,i){if(OKS.test(s.name))s.stories.forEach(function(x,k){if(!pick&&x.art&&x.art.url&&!(L[0]===i&&L[1]===k)&&!GRAVE.test([x.t,x.h,x.sum,x.art.cap,(x.also||[]).join(' ')].join(' ')))pick=x.art})});
+  if(!pick)return;var n=new Image();n.onload=function(){if(n.naturalWidth<900||scrollY>innerHeight)return;n.alt='A painting from the latest World Edition';n.style.opacity=0;im.after(n);requestAnimationFrame(function(){requestAnimationFrame(function(){n.style.opacity=1})});im.alt='';say(new Date(w.rev||w.date))};n.src='app/'+pick.url}).catch(function(){})};
+ if(document.readyState==='complete')setTimeout(go,1200);else addEventListener('load',function(){setTimeout(go,1200)});
+})();
+
 (function(){/* theme picker: recolor the whole page with a slow fade; remembered on this device only */
  var g=document.getElementById('thPick'),root=document.documentElement,meta=document.querySelector('meta[name=theme-color]');if(!g)return;
  var bs=[].slice.call(g.querySelectorAll('.thb')),tm;
  function mark(t){bs.forEach(function(b){var on=b.getAttribute('data-t')===t;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1})}
+ /* the phone beside the tiles shows the front page in the picked theme, fading at the page's own pace */
+ var box=document.getElementById('thShot'),last='';
+ function shot(t,fade){if(!box||t===last)return;last=t;var im=new Image();im.alt='The Daily on a phone, in the theme you picked';im.width=780;im.height=1688;im.onload=function(){if(last!==t)return;var old=[].slice.call(box.querySelectorAll('img'));box.append(im);if(!fade)im.style.transition='none';requestAnimationFrame(function(){requestAnimationFrame(function(){im.className='in'})});setTimeout(function(){old.forEach(function(o){o.remove()})},fade?900:50)};im.src='shots/phone-daily'+(t?'-'+t:'')+'.jpg'}
  function set(t,fade){if(fade){root.classList.add('tt');clearTimeout(tm);tm=setTimeout(function(){root.classList.remove('tt')},800)}
   if(t)root.setAttribute('data-site',t);else root.removeAttribute('data-site');mark(t);
+  shot(t,fade);
   if(meta)meta.content=getComputedStyle(root).getPropertyValue('--grn').trim()||'#123524';
   try{t?localStorage.setItem('cy-site-theme',t):localStorage.removeItem('cy-site-theme')}catch(e){}}
  set(root.getAttribute('data-site')||'',false);
@@ -393,10 +442,10 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
 })();
 
 (function(){/* phone download bar: shows once the top buttons scroll away, hides at the Install section */
- var d=document.getElementById('dock'),top=document.querySelector('.hero .btns'),ins=document.getElementById('install'),cta=document.querySelector('.cta');if(!d||!top||!('IntersectionObserver' in window))return;
+ var d=document.getElementById('dock'),top=document.querySelector('.ocb .btns'),ins=document.getElementById('install');if(!d||!top||!('IntersectionObserver' in window))return;
  var past=false,near=false;function up(){d.classList.toggle('up',past&&!near)}
  new IntersectionObserver(function(es){past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;up()}).observe(top);
- var vis=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});near=vis.size>0;up()});io.observe(ins);if(cta)io.observe(cta);
+ var vis=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});near=vis.size>0;up()});io.observe(ins);
 })();
 </script>
 </body></html>

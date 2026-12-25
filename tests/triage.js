@@ -1,4 +1,4 @@
-/* Triage + e-ink: Catch me up, Send to Kindle, Calm preset, sidebar time labels. */
+/* Triage + e-ink: While you were away, Send to Kindle, Calm preset, sidebar time labels. */
 const {APP}=require('./env');const {mock,PW}=require('./mock');const {chromium}=require(PW);
 let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else console.log('ok',n)};
 (async()=>{
@@ -13,10 +13,12 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
   render();await w(500);{const row=document.querySelector('.fr[data-sel="s:'+f.id+'"]');o.count=((row&&row.querySelector('u'))||{}).textContent||'';o.mins=!!(row&&/\bmin\b/.test(row.textContent))}S.hideCount=true;render();await w(300);o.hidden=!/\d/.test((document.querySelector('.fr[data-sel="s:'+f.id+'"] u')||{}).textContent||'');S.hideCount=false;render();
   /* catch me up */
   S.sel='today';render();await w(800);o.btns=[...document.querySelectorAll('#grid .dexp')].map(x=>x.textContent);
-  const cu=document.querySelector('[data-catchup]');cu&&cu.click();await w(1200);
+  /* back after five days: one headline a day under the cover, and one button that reads them */
+  const keep=items[f.id];items[f.id]=Array.from({length:70},(_,i)=>({...keep[0],title:'Tale '+['river','mountain','engine','garden','harbor'][i%5]+' chapter '+i,link:'https://w.test/a'+i,date:Date.now()-(1+i%4)*864e5}));S.away={f:Date.now()-6*864e5,t:Date.now()};DGL=[];S.edn=null;for(const k in state)state[k]='ok';render();await w(800);
+  const nv=document.querySelector('.dawy');o.away=nv?nv.innerText:'';const cu=document.querySelector('[data-awr]');cu&&cu.click();await w(1200);o.gone=!S.away;
   o.reader=!!document.querySelector('#rd.on');o.ctx=(R.ctx||[]).length;o.ctxMin=(R.ctx||[]).reduce((n,a)=>n+(minsOf(a)||2),0);
   closeRd&&closeRd();await w(300);
-  /* kindle */
+  items[f.id]=keep;/* kindle */
   let got=null;const sv=saveFile;saveFile=async(n,bl,x)=>{got={n,x};return true};
   S.kindle='me@kindle.com';DGL=items[f.id].slice(0,3).map(a=>a.link);
   await exKindle([findStory(DGL[0])]);o.kindle=got;saveFile=sv;
@@ -25,8 +27,8 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
   document.querySelector('#tpre [data-tp="editorial"]').click();await w(300);o.calmOff=!document.documentElement.classList.contains('calm');
   return o});
  ck('a site row shows its new-story count and no minutes',r.count==='12'&&!r.mins,JSON.stringify(r));ck('the number goes with counts hidden',r.hidden);
- ck('Catch me up button on Today',r.btns.some(t=>/Catch me up/.test(t)),JSON.stringify(r.btns));ck('catch up opens the reader',r.reader);
- ck('catch up is about five minutes',r.ctx>=2&&r.ctx<=8&&r.ctxMin<=9,JSON.stringify(r));
+ ck('While you were away stands under the cover',/^While you were away/.test(r.away),r.away+' '+JSON.stringify(r.btns));ck('its button opens the reader and the block goes',r.reader&&r.gone);
+ ck('two to seven stories, one for each day where possible',r.ctx>=2&&r.ctx<=7,JSON.stringify(r));
  ck('Kindle send passes the address',r.kindle&&r.kindle.x&&r.kindle.x.email==='me@kindle.com',JSON.stringify(r.kindle));
  ck('Calm preset sets Atkinson + class',r.calm&&r.font==='hyper');ck('switching away clears Calm',r.calmOff);
  ck('no page errors',errs.length===0,errs.join('|'));

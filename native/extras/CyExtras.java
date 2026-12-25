@@ -114,7 +114,7 @@ public final class CyExtras {
 
     // ---------------------------------------------------------------- incoming intents
 
-    private static final Pattern URL_RE = Pattern.compile("https?://[^\\s<>\"']+");
+    static final Pattern URL_RE = Pattern.compile("https?://[^\\s<>\"']+");
 
     /** Only web addresses may be opened or kept as story links. */
     static boolean isHttpUrl(String u) {
@@ -168,6 +168,28 @@ public final class CyExtras {
                 if (!ok) { f.delete(); return; }
                 JSObject d = new JSObject();
                 d.put("book", f.getAbsolutePath());
+                synchronized (LOCK) {
+                    pendingShare = d;
+                }
+                emit("sharedContent", d, true);
+                intent.setData(null);
+                return;
+            }
+            // a CyPress backup (one JSON object): kept as a file, since saved stories' text can make it large; the app checks it and asks
+            if (hs.trim().startsWith("{")) {
+                java.io.File f = new java.io.File(c.getCacheDir(), "share/open-backup.json");
+                f.getParentFile().mkdirs();
+                long total = 0;
+                try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) {
+                    byte[] bb = new byte[65536];
+                    int k;
+                    while ((k = in.read(bb)) > 0 && (total += k) <= 100L * 1024 * 1024) o.write(bb, 0, k);
+                } finally {
+                    in.close();
+                }
+                if (total > 100L * 1024 * 1024) { f.delete(); return; }
+                JSObject d = new JSObject();
+                d.put("backup", f.getAbsolutePath());
                 synchronized (LOCK) {
                     pendingShare = d;
                 }
@@ -252,7 +274,7 @@ public final class CyExtras {
             }
             if (url != null && url.length() > 0) {
                 // The internal pack/digest/shortcut markers and web addresses are fine; anything else (file:, intent:, javascript:) is dropped.
-                boolean ok = PACK_URL.equals(url) || DIGEST_URL.equals(url) || SHORTCUT_URLS.contains(url) || url.startsWith(PLAY_MARK) || isHttpUrl(url)
+                boolean ok = PACK_URL.equals(url) || DIGEST_URL.equals(url) || url.startsWith(DIGEST_URL + "?s=") || SHORTCUT_URLS.contains(url) || url.startsWith(PLAY_MARK) || isHttpUrl(url)
                     || (url.startsWith(LISTEN_MARK) && isHttpUrl(url.substring(LISTEN_MARK.length())));
                 boolean dup = false;
                 if (ok) {
@@ -518,7 +540,7 @@ public final class CyExtras {
             if (pic != null) {
                 b.setLargeIcon(pic);
                 b.setStyle(new NotificationCompat.BigPictureStyle().bigPicture(pic).bigLargeIcon((android.graphics.Bitmap) null)
-                    .setBigContentTitle(title).setSummaryText(headline));
+                    .setBigContentTitle(title).setSummaryText(big.startsWith(headline + "\n") && channel.equals(CH_DIGEST) && openUrl.equals("cypress:view:we") ? big.replace('\n', '\u00b7').replace("\u00b7", "  \u00b7  ") : headline));
             }
             if (!showOnLock) b.setPublicVersion(pub.build());
             NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -610,6 +632,10 @@ public final class CyExtras {
         }
         out.put("feeds", feeds);
 
+        JSONArray mute = new JSONArray(), inMute = in.optJSONArray("mute");
+        if (inMute != null) for (int i = 0; i < inMute.length() && mute.length() < 200; i++) mute.put(inMute.optString(i, ""));
+        out.put("mute", mute);
+
         JSONObject a = in.optJSONObject("alerts");
         JSONObject ao = new JSONObject();
         ao.put("enabled", a != null && a.optBoolean("enabled", false));
@@ -643,8 +669,11 @@ public final class CyExtras {
 
         JSONObject w = in.optJSONObject("widget");
         JSONObject wo = new JSONObject();
-        wo.put("enabled", w != null && w.optBoolean("enabled", false));
+        wo.put("enabled", w == null || w.optBoolean("enabled", true)); // a placed widget is the switch: on unless turned off
         out.put("widget", wo);
+
+        JSONObject bs = in.optJSONObject("big");
+        out.put("big", new JSONObject().put("enabled", bs != null && bs.optBoolean("enabled", false)));
 
         // Digest notice: when and how often (the worker reads these exact keys).
         JSONObject d = in.optJSONObject("digest");
@@ -658,6 +687,8 @@ public final class CyExtras {
         dout.put("morningHour", clampInt(d == null ? 7 : d.optInt("morningHour", 7), 0, 23));
         dout.put("eveningHour", clampInt(d == null ? 18 : d.optInt("eveningHour", 18), 0, 23));
         dout.put("lock", d == null || d.optBoolean("lock", true));
+        dout.put("open", d == null ? "" : d.optString("open", ""));
+        dout.put("pics", d == null || d.optBoolean("pics", true));
         // The day's cover headline (kept short), so the edition notice can show it.
         JSONObject cvIn = d == null ? null : d.optJSONObject("cover");
         if (cvIn != null && cvIn.optString("t", "").trim().length() > 0) {
@@ -666,6 +697,8 @@ public final class CyExtras {
             cvOut.put("f", cvIn.optString("f", "").trim());
             cvOut.put("n", clampInt(cvIn.optInt("n", 0), 0, 99));
             cvOut.put("at", cvIn.optLong("at", System.currentTimeMillis()));
+            cvOut.put("i", cvIn.optString("i", "").trim());
+            cvOut.put("d", cvIn.optString("d", "").trim());
             dout.put("cover", cvOut);
         }
         out.put("digest", dout);
@@ -698,7 +731,12 @@ public final class CyExtras {
         }
     }
 
-    static boolean anyEnabled(JSONObject cfg) {
+    static boolean anyEnabled(Context c, JSONObject cfg) {
+        return anyBut(c, cfg) || CyPaper.enabled(cfg);
+    }
+
+    /** Anything besides the morning paper that needs the hourly look. */
+    static boolean anyBut(Context c, JSONObject cfg) {
         if (cfg == null) return false;
         JSONArray feeds = cfg.optJSONArray("feeds");
         if (feeds == null || feeds.length() == 0) return false;
@@ -711,13 +749,13 @@ public final class CyExtras {
             || (bg != null && bg.optBoolean("enabled", false))
             || (a != null && a.optBoolean("enabled", false))
             || (p != null && p.optBoolean("enabled", false))
-            || (w != null && w.optBoolean("enabled", false));
+            || ((w == null || w.optBoolean("enabled", true)) && hasWidgets(c));
     }
 
     /** (Re)schedules the hourly sync, or cancels it when nothing needs it. */
     static void schedule(Context c, JSONObject cfg) {
         WorkManager wm = WorkManager.getInstance(c);
-        if (!anyEnabled(cfg)) {
+        if (!anyEnabled(c, cfg)) {
             wm.cancelUniqueWork(WORK_NAME);
             return;
         }
@@ -771,7 +809,7 @@ public final class CyExtras {
                 if (h.optBoolean("sv", false)) o.put("sv", true); // saved: the Top Story's Save button shows it
                 out.put(o);
             }
-            prefs(c).edit().putString("widget_headlines", out.toString()).apply();
+            prefs(c).edit().putString("widget_headlines", out.toString()).putString("widget_edk", editionKey()).apply();
             CyWidgets.onNewStories(c, out);
             final Context app = c.getApplicationContext();
             if (!hasWidgets(app)) return; // nothing on a home screen: no pictures to fetch
@@ -796,6 +834,37 @@ public final class CyExtras {
         } catch (Throwable t) {
             Log.w(TAG, "saveHeadlines failed: " + t);
         }
+    }
+
+    /** A widget was just placed: that is the switch. Stories are fetched at once, and kept coming from then on. */
+    static void widgetPlaced(Context c) {
+        try {
+            JSONObject cfg = readConfig(c);
+            JSONArray f = cfg == null ? null : cfg.optJSONArray("feeds");
+            if (f == null || f.length() == 0) return; // the app has not been opened yet
+            JSONObject w = cfg.optJSONObject("widget");
+            if (w != null && !w.optBoolean("enabled", true)) return;
+            schedule(c, cfg);
+            runNow(c);
+        } catch (Throwable t) {
+            Log.w(TAG, "widgetPlaced failed: " + t);
+        }
+    }
+
+    /** What an empty widget says: the stories are on their way, or the app has to be opened once first. */
+    static String emptyText(Context c) {
+        JSONObject cfg = readConfig(c);
+        JSONArray f = cfg == null ? null : cfg.optJSONArray("feeds");
+        JSONObject w = cfg == null ? null : cfg.optJSONObject("widget");
+        return f != null && f.length() > 0 && (w == null || w.optBoolean("enabled", true)) ? "Getting your stories" : "Open CyPress to load your stories";
+    }
+
+    /** The edition the clock is in, as the app counts it: morning from 5, evening from 17 (before 5 it is still yesterday's evening). */
+    static String editionKey() {
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        int h = cal.get(java.util.Calendar.HOUR_OF_DAY);
+        if (h < 5) cal.add(java.util.Calendar.DAY_OF_MONTH, -1);
+        return cal.get(java.util.Calendar.YEAR) + "-" + cal.get(java.util.Calendar.DAY_OF_YEAR) + (h >= 5 && h < 17 ? "m" : "e");
     }
 
     static boolean hasWidgets(Context c) {

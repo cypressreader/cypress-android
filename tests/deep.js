@@ -87,8 +87,6 @@ if(touch){
  // settings from inside reader
  await tap('#mo');await p.waitForTimeout(200);ck(vp,'more menu opens',await E(()=>!$('#mn').hidden));
  await p.keyboard.press('Escape');await p.waitForTimeout(150);/* the More menu is a modal sheet now: close it with Escape */
- // playback menu
- if(await p.$('#rp')){await tap('#rp');await p.waitForTimeout(200);ck(vp,'playback menu opens',await E(()=>!$('#pb').hidden));await tap('#rp');await p.waitForTimeout(100)}
  // read aloud does not throw
  if(await p.$('#ra')){await tap('#ra');await p.waitForTimeout(400);await tap('#ra');await p.waitForTimeout(200);await E(()=>ttsStop())}
  // site view
@@ -166,7 +164,7 @@ ck(vp,'read-state sane after open',await E(()=>typeof S.read==='object'));
  await p.addInitScript(s=>{try{localStorage.setItem('folio',JSON.stringify(s))}catch(e){}},seed(['Alpha']));await p.goto(('file://'+APP));await p.waitForTimeout(1200);
  await p.evaluate(()=>{S.sel='all';render();openReader(cur[0])});await p.waitForTimeout(6500);
  const n=await p.evaluate(()=>({note:$('.cols .note').innerText,why:!!$('.cols .note .why')}));
- ck('fail','failure note + Why',/Partial story/i.test(n.note)&&/Open on site/.test(n.note)&&n.why/* W-03: badge + one reason line + Open on site */,JSON.stringify(n));
+ ck('fail','failure note + Why',/Partial story/i.test(n.note)&&/Read it on /.test(n.note)&&n.why/* W-03: badge + one reason line + Read it on (site) */,JSON.stringify(n));
  await p.evaluate(()=>toggleWeb(true))/* W-03 dropped the in-note site button; the site view itself is what's checked */;await p.waitForTimeout(2500);ck('fail','site view fallback msg',await p.evaluate(()=>!$('.web').hidden));
  await p.screenshot({path:'/tmp/t/deep-fail.png'});
  ck('fail','no errors',errs.length===0,errs.join('|'));await ctx.close()}

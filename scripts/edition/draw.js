@@ -11,8 +11,10 @@
  *
  * EVERYTHING THE OLD RULE RESTED ON NOW RESTS ON THESE, so do not quietly weaken one of them:
  *   - a drawing is made ONLY where there is no photograph, and a photograph always wins;
- *   - the brief may never name the literal event, a person, a face, a body part, a crowd or an animal;
- *   - nothing living and no lettering may appear in the picture;
+ *   - the brief may never name the literal event, a person, a face, a body part or a crowd;
+ *   - no person and no lettering may appear in the picture. ONE REAL ANIMAL may, since 25 Dec 2026 (David picked it on
+ *     the review page): only when the story's own headline is about that animal, seen whole, calm and unhurt, and the
+ *     finished painting is compared with the headline before it is kept (`looksRight`);
  *   - EVERY drawing is looked at by eye before it prints, and rejecting all of them is a correct outcome;
  *   - the page labels it "CyPress Studio · Made with AI" - David's wording, 2026-12-09 (was "CyPress Studio · Made with AI", 2026-11-27).
  * The Obituary is the page where this is thinnest: a drawn object beside a named person who has just died.
@@ -25,7 +27,7 @@
  * sight, and that would be worse than a bare page. Since 8 Dec 2026 it is a GOUACHE PAINTING in the manner of a
  * literary magazine (David, choosing it over the flat two-colour print and a woodcut: 'I like painting because
  * colors are limitless' - each picture brings its own colours, which the cover's colour match is made from).
- * Still no faces, no living thing, no lettering.
+ * Still no faces, no people, no lettering.
  *
  * Every one of them is labelled on the page: "CyPress Studio · Made with AI" - David's wording, 2026-12-09 (was "CyPress Studio · Made with AI", 2026-11-27).
  *
@@ -93,11 +95,18 @@ const NEVER=new Set(['In pictures']);/* the pictures ARE the story there: a pain
 const STYLE='Gouache editorial painting in the manner of a classic literary magazine illustration: visible '
  +'brush strokes, rich colour chosen to suit the scene, soft natural light, painterly, calm and thoughtful. '
  +'ONE subject, seen whole and drawn large, in a simple everyday setting. No clutter, no many small objects. '
- +'Composition: the main subject sits in the UPPER HALF of the picture; the lower third is a quiet, fully '
+ +'Never leave bare paper or an unfinished edge. Square corners, full bleed, the painting runs to all four edges. '
+ +'Absolutely no people, no human figures, no faces, no hands, no crowds, '
+ +'no text, no letters, no numbers, no logos, no watermark, no signature, no border, no frame, no margin. ';
+const NOLIFE='NO LIVING THING in it whatsoever, no animals. ';
+const ALIVE='The animal is the only living thing: one, seen whole from nose to tail, true to its kind, calm, unhurt, in its own place. ';
+/* only a cover sets type over its painting, so only a cover's subject is pushed up over an empty lower third (25 Dec 2026) */
+const COVERCOMP='Composition: the main subject sits in the UPPER HALF of the picture; the lower third is a quiet, fully '
  +'painted continuation of the scene - floor, water, ground or shadow - with no important detail, because the '
- +'page sets type over it. Never leave bare paper or an unfinished edge. Square corners, full bleed, the painting runs to all four edges. '
- +'NO LIVING THING in it whatsoever. Absolutely no people, no human figures, no faces, no hands, no crowds, '
- +'no animals, no text, no letters, no numbers, no logos, no watermark, no signature, no border, no frame, no margin.';
+ +'page sets type over it. ';
+/* ...and every other painting is handed a view, the next one along each time, so two neighbors never look alike (about ten lone
+   buildings among 30 paintings on 24 Dec) */
+const VIEW=['seen at street level, from where a person would stand','seen from high above, looking down','seen very close, filling the picture','seen from far away, small in a wide scene','seen through a window or a doorway'];
 /* WHY 'UPPER HALF': on the Fold and tablet cover the picture runs the full height and the lower part sits under
    the type. The first painting tried had its microphone low in the frame and it vanished under the headline;
    asked for the subject up top, the second kept it. */
@@ -144,7 +153,7 @@ const STYLE='Gouache editorial painting in the manner of a classic literary maga
    - the stock symbols are named and refused (`STOCK`), in the brief and again on the answer: one more go, then no
      drawing, unless the story itself is about such a thing. */
 const BRIEF='You are a magazine picture editor briefing a painter. You are given a story: its section, headline, '
- +'standfirst, summary and tags. Reply with ONE sentence of at most 36 words naming a single concrete inanimate '
+ +'standfirst, summary and tags. Reply with ONE sentence of at most 36 words naming a single concrete '
  +'subject, the specific place it is in, and the light. '
  +'THE SUBJECT COMES FROM THIS STORY AND NO OTHER: a physical thing the story names, or one that is plainly part '
  +'of what happened - the spacecraft\'s dish antenna, the grain silo behind the tariff, the for-sale house, the '
@@ -159,8 +168,10 @@ const BRIEF='You are a magazine picture editor briefing a painter. You are given
  +'puzzle piece, broken or unplugged cable, door left ajar, empty chair, prism, sphere, cube, crystal, orb or '
  +'abstract shape - unless that very object is what the story is about. '
  +'The subject must be close and dominant, seen whole and the right way up. Never a person, a face, a body part, '
- +'an animal, a crowd, a weapon, a flag or a logo - AND NEVER AN OBJECT THAT DEPICTS ONE: no statue, no carving, '
+ +'a crowd, a weapon, a flag or a logo - AND NEVER AN OBJECT THAT DEPICTS ONE: no statue, no carving, '
  +'no portrait, no figurine, no award statuette, because a painter paints the living thing and not the trinket. '
+ +'AN ANIMAL ONLY WHEN THE HEADLINE IS TRULY ABOUT THAT REAL ANIMAL (a zoo\'s tiger, a stranded whale) - never for a '
+ +'team, a market, a nickname or a figure of speech: then it is one animal, alive, calm and unhurt, seen whole in its own place. '
  +'Never the emblem of a film, a team or a company. Never anything carrying writing, and nothing that is normally '
  +'PRINTED ON: no sign, no book cover, no screen showing text, no newspaper, no label, no ticket, no receipt, no '
  +'card, no poster, no banknote - a painter hands those back covered in invented lettering. Never the literal '
@@ -208,13 +219,24 @@ const LIGHT=['misty dawn','pale overcast morning','bright winter noon','late-aft
    the courthouse where it is being tried - so a reader can tell which story the picture belongs to. */
 /* 'war' alone left this list on 13 Dec 2026: 'Trump says Ukraine war needs to end' (talks, not a death) was briefed as a cenotaph with candles */
 const GRAVE=/\b(kill(s|ed|ing)?|dead|death|deaths|died|dies|murder\w*|shoot(ing|ings)?|shot|massacre|gunman|victims?|funeral|mourn\w*|bomb\w*|attack(s|ed)?|crash(ed)?|disaster|earthquake|flood(s|ing)?|wildfire)\b/i;
+/* 25 Dec 2026: 18 of 26 grave paintings were flowers and candles, and once the editor wrote the ideas they became scenery instead: a canoe under a
+   blue sky for a flood that killed 115. So a grave story is shown by the mark it left on ordinary life, as the miners' empty boots did. */
 const GRAVE_NOTE='This is a grave story about loss of life. The painting must be quiet and respectful AND plainly about '
- +'THIS story: set it in the story\'s own place - where it happened (the kind of shop, street, school, shore or '
- +'town) or where the news is today (courthouse steps for a trial, a hospital entrance, a harbour for a rescue) - '
- +'and show remembrance there: flowers and candles laid at that entrance, a wreath on those steps. A reader '
- +'must be able to tell from the picture which story it belongs to. Soft, gentle light (a still overcast '
- +'morning or a calm dusk), muted colour. No sign or lettering on the building. Never the event, a weapon, '
- +'damage, police tape, a lock or chain, or any symbol that makes a point about it.';
+ +'THIS story: set it in the story\'s own place - where it happened, or where the news is today - and show the mark it '
+ +'left on ordinary life there: a brown waterline on a house wall after a flood, a road that stops under earth after a '
+ +'landslide, a row of empty boots at a mine, a shop with its shutter down. A reader must be able to tell from the '
+ +'picture which story it belongs to. Gray, even light under an overcast sky and muted color: no blue sky, no sunlight, '
+ +'no pretty view. Ask yourself: could this picture sell a vacation? If so, choose again. Flowers, wreaths or candles on '
+ +'at most ONE page of the whole issue. No sign or lettering on the building. Never the event as it happens, a weapon, '
+ +'blood, police tape, a lock or chain, or any symbol that makes a point about it.';
+const FLOWERS=/\b(flowers?|bouquets?|wreaths?|candles?)\b/i;let flowered=0;/* one page an issue */
+/* A REAL ANIMAL: the word must stand in the story's own headline as well as in the idea, never on a sports page */
+const CREATURE=/\b(tigers?|lions?|leopards?|cheetahs?|jaguars?|elephants?|rhinos?|hippos?|giraffes?|zebras?|bears?|pandas?|wol(?:f|ves)|fox(?:es)?|deer|moose|elk|bison|horses?|cows?|cattle|sheep|goats?|pigs?|dogs?|puppy|puppies|cats?|kittens?|rabbits?|squirrels?|beavers?|otters?|seals?|walrus(?:es)?|whales?|orcas?|dolphins?|sharks?|octopus(?:es)?|fish|salmon|eels?|crabs?|turtles?|tortoises?|crocodiles?|alligators?|lizards?|snakes?|frogs?|toads?|birds?|eagles?|hawks?|falcons?|owls?|crows?|ravens?|parrots?|penguins?|geese|goose|ducks?|swans?|chickens?|hens?|gulls?|seabirds?|storks?|flamingos?|monkeys?|apes?|gorillas?|chimpanzees?|orangutans?|lemurs?|koalas?|kangaroos?|camels?|llamas?|bats?|bees?|butterfl(?:y|ies)|moths?|beetles?|ants?|spiders?|snails?)\b/ig;
+const root1=w=>w.toLowerCase().replace(/ves$/,'f').replace(/ies$/,'y').replace(/s$/,'');
+const creatures=t=>(String(t||'').match(CREATURE)||[]).map(root1);
+const HURT=/\b(dead|dying|wounded|injured|bleeding|blood\w*|carcass|caged|chained|skeleton|slaughter\w*)\b/i;
+/* what the painter is told beside the idea: living or not, and where it is seen from */
+let turn=0;const orders=(idea,cover)=>STYLE+(creatures(idea).length?ALIVE:NOLIFE)+(cover?COVERCOMP:'The scene is '+VIEW[turn++%VIEW.length]+'. ')+idea;
 /* THE CAPTION (David, 9 Dec 2026: 'Some of them I understand what they mean. Others like this I have no idea. Would
    an artistic description of the picture and why it was chosen make sense?'). A model LOOKS at the finished painting -
    not the brief, which the painter does not always follow - and writes one line: what it shows, a colon, why it fits
@@ -260,13 +282,23 @@ const capWhy=(t,F)=>{t=String(t||'').trim();return !t?'':!/^[^:"\u201c\u201d]{12
  :/\b(depicts|symboli[sz]es|this painting)\b/i.test(t)?'describes the painting':WORN.test(t)?'a mood word':capBad(t,F)?'a number or a name that is not in the facts, or a line already used':''};
 const ideaBad=(t,F)=>{t=String(t||'').trim();if(!t)return'no idea written';if(!/^A single/.test(t))return'must begin "A single"';if(t.split(/\s+/).length>40)return'longer than 36 words';
  const w=(t.match(PEOPLE)||[])[0];if(w)return'names or implies a person ("'+w+'"), and the painter will add one';
- const s=(t.match(STOCK)||[])[0];if(s&&!new RegExp('\\b'+s.replace(/s$/,''),'i').test(F))return'a stock symbol ("'+s+'") the story does not mention';return''};
+ const s=(t.match(STOCK)||[])[0];if(s&&!new RegExp('\\b'+s.replace(/s$/,''),'i').test(F))return'a stock symbol ("'+s+'") the story does not mention';
+ const c=creatures(t),hl=creatures((F.match(/^Headline: (.*)$/m)||[])[1]);if(c.length&&(/^Section: Sport/m.test(F)||c.some(x=>!hl.includes(x))))return'an animal ("'+c[0]+'") the headline is not about';
+ if(c.length&&HURT.test(t))return'a hurt animal';return''};
+/* THE FINISHED PAINTING IS LOOKED AT where a mistake would be worst: an animal painted as the wrong one, a disaster painted as a holiday.
+   A small model answers one question; anything but a plain yes means it is painted once more, then the page is left to its type. */
+async function looksRight(st,idea,buf){const c=creatures(idea),g=GRAVE.test(st.t+' '+(st.dek||''));if(!c.length&&!g)return true;
+ const q=(c.length?'Is the animal in this painting plainly a '+c[0]+', the one this headline is about, whole, with the right number of legs, and unhurt?':'')
+  +(g?' Is it free of anything that could sell a vacation (blue sky, sunshine, a pretty view), and quiet enough to stand beside this news of a death?':'');
+ const r=await post(WORDS_URL,{model:WORDS,max_tokens:12,temperature:0,messages:[{role:'user',content:[{type:'text',text:'Headline: '+String(st.t||st.h||'')+'\n'+q.trim()+' Answer with one word, yes or no. If you are not sure, answer no.'},
+  {type:'image_url',image_url:{url:'data:image/jpeg;base64,'+buf.toString('base64')}}]}]});
+ return /^\W*yes\b/i.test(String((((((r.json||{}).choices||[])[0]||{}).message||{}).content)||''))}
 async function askIdea(st,sec,again){
  const F=facts(st,sec);
  const r=await post(WORDS_URL,{model:WORDS,max_tokens:90,temperature:.6,
   messages:[{role:'system',content:BRIEF},
    {role:'user',content:F+(GRAVE.test(st.t+' '+(st.dek||''))?'\n'+GRAVE_NOTE:'\nLight for this one: '+LIGHT[parseInt(key(st.l||st.t),36)%LIGHT.length])
-    +(again?'\nYour last answer was "'+again+'" - a stock symbol, not this story. Name a physical thing from the facts above instead.':'')}]});
+    +(again?'\nYour last answer was "'+again+'" - not allowed (a stock symbol, a person, an animal the headline is not about, or flowers again). Name a physical thing from the facts above instead.':'')}]});
  if(r.code!==200||!r.json||r.json.error||!r.json.choices){
   const why=(r.json&&r.json.error&&r.json.error.message)||r.raw||('HTTP '+r.code);
   return{err:why};
@@ -275,9 +307,9 @@ async function askIdea(st,sec,again){
  t=t.replace(/^["\u201c\u2018']+|["\u201d\u2019']+$/g,'').trim();
  const m=t.match(/^(.{10,300}?[.!?])(\s|$)/);if(m)t=m[1];/* one sentence was asked for; hold it to one */
  if(!/^A single/i.test(t)||t.length<12)return{err:'the brief came back in a shape I did not ask for: '+t.slice(0,70)};
- /* a stock symbol the story never mentions: asked once more, then no drawing (a bare page beats another padlock) */
- const sym=(t.match(STOCK)||[])[0];
- if(sym&&!new RegExp('\\b'+sym.replace(/s$/,''),'i').test(F))return again?{err:'the brief kept to a stock symbol ('+sym+'): '+t.slice(0,70)}:askIdea(st,sec,t);
+ /* a stock symbol, a person or the wrong animal: asked once more, then no drawing (a bare page beats another padlock) */
+ const bad=ideaBad(t,F);if(bad)return again?{err:bad+': '+t.slice(0,70)}:askIdea(st,sec,t);
+ if(FLOWERS.test(t)&&flowered)return again?{err:'a second page of flowers: '+t.slice(0,70)}:askIdea(st,sec,t);
  return{idea:t};
 }
 
@@ -408,7 +440,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
    +'\n (--no-editor paints from the small model\'s ideas instead: only if you cannot write them.)');
   process.exit(ASK?4:0)}
  if(IDEAS){const by=new Map(JSON.parse(fs.readFileSync(IDEAS,'utf8')).pages.map(p=>[p.l,p])),told=new Set();let good=0,caps=0;
-  for(const j of jobs){const l=j.st.l||j.st.t,p=by.get(l)||{},t=p.idea,F=facts(j.st,j.section),bad=ideaBad(t,F);if(!bad)j.idea=String(t).trim();
+  for(const j of jobs){const l=j.st.l||j.st.t,p=by.get(l)||{},t=p.idea,F=facts(j.st,j.section),bad=ideaBad(t,F)||(FLOWERS.test(t)&&!told.has(l)&&flowered++?'a second page of flowers or candles':'');if(!bad)j.idea=String(t).trim();
    if(!told.has(l)){told.add(l);if(bad)console.log('  REFUSED '+j.st.t.slice(0,60)+' - '+bad);else good++;
     const c=String(p.cap||'').trim(),cb=capWhy(c,F);if(cb){console.log('  CAPTION REFUSED '+j.st.t.slice(0,50)+' - '+cb);p.cap=''}else if(c){capSeen.add(c.toLowerCase());caps++}}
    j.cap=String(p.cap||'').trim()}
@@ -441,7 +473,7 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
    const bb=await askIdea(j.st,j.section);
    if(bb.err){console.log('  no brief - '+bb.err.slice(0,90));continue}
    console.log('  brief: '+bb.idea);
-   const r=await drawTwice(STYLE+' '+bb.idea,j.big?MODEL_BIG:MODEL);
+   const r=await drawTwice(orders(bb.idea,!!j.cover),j.big?MODEL_BIG:MODEL);
    if(r.err){console.log('  not drawn - '+String(r.err).slice(0,90));continue}
    const jp=await finish(tab,r.png);
    if(!jp){console.log('  the finishing step could not read it');continue}
@@ -480,10 +512,11 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
   let idea=j.idea;
   if(!idea){const b=await askIdea(j.st,j.section);if(b.err){failed++;why=why||b.err;process.stdout.write('b');continue}idea=b.idea}
   briefs.push(j.section+': '+idea);
-  const r=await drawTwice(STYLE+' '+idea,j.big?MODEL_BIG:MODEL);
-  if(r.err){failed++;why=why||r.err;process.stdout.write('x');continue}
-  const jp=await finish(tab,r.png);
-  if(!jp){failed++;process.stdout.write('x');continue}
+  if(!j.idea&&FLOWERS.test(idea))flowered++;
+  const say=orders(idea,!!j.cover);let jp=null,no='';
+  for(let go=0;go<2&&!jp;go++){const r=await drawTwice(say,j.big?MODEL_BIG:MODEL);if(r.err){no=r.err;break}
+   jp=await finish(tab,r.png);if(jp&&!await looksRight(j.st,idea,jp.buf)){jp=null;no='the painting did not fit the headline'}}
+  if(!jp){failed++;why=why||no;process.stdout.write('x');continue}
   const name=key(j.st.l||j.st.t)+(j.cover?'-c':'')+'.jpg';
   fs.writeFileSync(path.join(ART,name),jp.buf);
   const art={url:'we-art/'+name,w:jp.w,h:jp.h};const cap=IDEAS?j.cap:await askCap(j.cover?{t:j.st.t||j.st.h,dek:j.st.dek}:j.st,jp.buf);if(cap)art.cap=cap;done.set(kk,art);

@@ -90,7 +90,7 @@
  * gets no mark, and a picture with no marks does not print. Never guess in favour of printing.
  * ---------------------------------------------------------------------------------------------------------
  */
-const fs=require('fs'),path=require('path'),{openApp}=require('./app'),{agency}=require('./cover');
+const fs=require('fs'),path=require('path'),{openApp}=require('./app'),{nasa}=require('./nasa'),{agency}=require('./cover');
 let agencyOut=0;
 
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
@@ -118,7 +118,7 @@ const full=u=>{try{const x=new URL(u),q=x.searchParams,m=/^(\d+),(\d+)$/.exec(q.
 (async()=>{
  const app=await openApp(),page=app.page;
 
- const stories=(got.kept||[]).map(k=>({link:k.link,title:k.title,outlet:k.outlet,section:k.section,
+ const stories=(got.kept||[]).map(k=>({link:k.link,title:k.title,outlet:k.outlet,section:k.section,text:String(k.summary||k.text||k.dek||'').slice(0,1500),
    sibs:sibs[k.link]||[],
    pics:[...(feedPic[k.link]?[{src:feedPic[k.link],cap:'',alt:'',fromFeed:1}]:[]),...(k.pics||[])].map(x=>Object.assign({},x,{src:full(x.src)}))}));
 
@@ -211,6 +211,9 @@ const full=u=>{try{const x=new URL(u),q=x.searchParams,m=/^(\d+),(\d+)$/.exec(q.
     if(s.best&&s.best.cover)break;
    }
   }
+  /* a space story nobody has a printable picture for: NASA's own photograph of the thing it names, dated (nasa.js) */
+  if(!s.best&&/^(Science & Health|Nature & Environment|Explainer|Tech)$/.test(s.section||'')){
+   const b=(await measure(await nasa(s.title,s.text)))[0];if(b)s.best={...b,sib:'NASA',outlet:'NASA'}}
   process.stdout.write(s.best?(s.best.sib?'s':'.'):'x');n++;
  }
  process.stdout.write('\n');

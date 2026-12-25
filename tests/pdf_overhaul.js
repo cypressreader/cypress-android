@@ -7,6 +7,7 @@ const a=html.indexOf('const PDFW={'),b=html.indexOf('\n}\n',html.indexOf('return
 /* the typesetter slice below uses constants declared earlier in the app (the slogan on the colophon) */
 const SLOGAN=(html.match(/const SLOGAN='([^']*)'/)||[])[1]||'';
 /* B3: the issue tag counts from the shared edition date (rolls at 5 AM); those two helpers live outside the slice */
+const HOLD={l:null};/* no earlier edition is being kept up */
 eval(['edDate','issueNo'].map(n=>(html.match(new RegExp('\\nfunction '+n+'\\(.*'))||[''])[0]).join('\n'));
 eval(html.slice(a,b)+';globalThis.pdfIssue=pdfIssue;');
 const JPG=Buffer.from('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/yQALCAABAAEBAREA/8wABgAQEAX/2gAIAQEAAD8A0s8g/9k=','base64');

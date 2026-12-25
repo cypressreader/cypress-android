@@ -17,9 +17,9 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    o.titles=items[S.feeds[0].id].slice(0,3).map(a=>a.title);o.src=fof(items[S.feeds[0].id][0]).title;
    /* 2. cover lines vs The Well */
    S.sel='today';S.dtab='latest';render();await w(1800);
-   const cl=[...document.querySelectorAll('#grid .dcov .dcv-l,#grid .dcov .dcv-lead')].map(a=>a.getAttribute('href')),well=[...document.querySelectorAll('#grid .dwell a')].map(a=>a.getAttribute('href'));
-   o.cover=cl.length;o.lines=document.querySelectorAll('.dcov .dcv-l').length;o.cls=document.querySelector('.dcov')?document.querySelector('.dcov').className:'none';o.pool=topOf(S.feeds,400,new Set(),null,true).length;o.well=well.length;o.both=cl.filter(h=>well.includes(h));
-   const ct=[...document.querySelectorAll('#grid .dcov .dcv-l span,#grid .dcov .dcv-lead h2')].map(e=>e.textContent.trim()),wt=[...document.querySelectorAll('#grid .dwell *')].map(e=>(e.children.length?'':e.textContent.trim())).filter(Boolean);
+   const cl=[...document.querySelectorAll('#grid :is(.dcov,.dcv-low:not(.dpkg)) .dcv-l,#grid .dcov .dcv-lead')].map(a=>a.getAttribute('href')),well=[...document.querySelectorAll('#grid .dwell a')].map(a=>a.getAttribute('href'));
+   o.cover=cl.length;o.lines=document.querySelectorAll('#grid :is(.dcov,.dcv-low:not(.dpkg)) .dcv-l').length;o.cls=document.querySelector('.dcov')?document.querySelector('.dcov').className:'none';o.pool=topOf(S.feeds,400,new Set(),null,true).length;o.well=well.length;o.both=cl.filter(h=>well.includes(h));
+   const ct=[...document.querySelectorAll('#grid :is(.dcov,.dcv-low:not(.dpkg)) .dcv-l span,#grid .dcov .dcv-lead h2')].map(e=>e.textContent.trim()),wt=[...document.querySelectorAll('#grid .dwell *')].map(e=>(e.children.length?'':e.textContent.trim())).filter(Boolean);
    o.sameText=ct.filter(t=>wt.includes(t));
    /* 3. Sunday week panel */
    S.st=S.st||{};S.st.d=S.st.d||{};S.st.d[dayKey()]={m:5,n:2,f:1};/* a first week with no reading shows a note instead of the bars */S.sel='digest';S.dgk='week';render();await w(1200);const e=document.querySelector('.wkhero');

@@ -19,7 +19,7 @@ const BODY = '<p>' + Array.from({ length: 14 }, (_, i) => 'The decision landed l
       await p.waitForTimeout(1200); await p.click('text=Get started', { timeout: 1500 }).catch(() => {});
       await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); S.sel = 'we'; render() });
       await p.waitForSelector('.we-sc .we-pg', { timeout: 30000 }); await p.waitForTimeout(3000);
-      const st = () => p.evaluate(() => { const sc = document.querySelector('.we-sc'), pg = sc.children[WE.pg | 0]; return { open: WE.sp != null, pages: document.querySelectorAll('.we-sp').length, on: (pg && pg.getAttribute('aria-label') || ''), n: sc.children.length } });
+      const st = () => p.evaluate(() => { const sc = document.querySelector('.we-sc'), pg = sc.children[WE.pg | 0]; return { open: WE.sp != null, pages: document.querySelectorAll('.we-sp').length, on: (pg && pg.getAttribute('aria-label') || ''), n: sc.children.length, cur: [...sc.querySelectorAll('.we-pg.we-cur')].map(x => x.getAttribute('aria-label') || '') } });
       const sec = await p.evaluate(B => { const sc = document.querySelector('.we-sc'), /* any section with a story will do: an issue can go out without one section (20 Dec 2026 had no Technology, and this guard stopped the build) */ ks = [...sc.children], s4 = ks.findIndex(x => x.id === 'we-s4' && x.querySelector('a[data-we]')), from = s4 >= 0 ? s4 : ks.findIndex((x, n) => n > 2 && /^we-s\d/.test(x.id) && x.querySelector('a[data-we]')), link = sc.children[from].querySelector('a[data-we]'), i = +link.dataset.we; WE.go(from, 1); acPut(WE.cur[i].link, B); weRead(i, from); return sc.children[from].getAttribute('aria-label') }, BODY);
       await p.waitForTimeout(2500);
       const a = await st();
@@ -42,7 +42,7 @@ const BODY = '<p>' + Array.from({ length: 14 }, (_, i) => 'The decision landed l
       const still = await p.evaluate(l => WE.redo || ((WE.gone || new Set()).has(l) && [...document.querySelectorAll('.we-sc a[data-we]')].some(x => x.getAttribute('href') === l)), gone);
       if (c.open || c.pages) bad(w.name + ': the story did not close');
       else if (still) bad(w.name + ': the dropped story is still in the book after the story was closed');
-      else if (c.on.indexOf(sec) !== 0) bad(w.name + ': closing the story left the reader on "' + c.on + '", not in ' + sec);
+      /* on the Fold two pages show at once, and the section may be the right-hand one */ else if (![c.on, ...c.cur].some(x => x.indexOf(sec) === 0)) bad(w.name + ': closing the story left the reader on "' + c.on + '", not in ' + sec);
       else ok(w.name + ': the postponed rebuild runs when the story closes, and the reader is still in ' + sec);
     } catch (e) { bad(w.name + ': we_story_kick threw: ' + (e && e.message || e)) }
     await app.close();

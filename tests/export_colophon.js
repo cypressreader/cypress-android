@@ -26,10 +26,10 @@ const unzip=buf=>{const out={};let i=0;while(i<buf.length-30&&buf.readUInt32LE(i
  ck('PDF: the quote sits in typographic quotation marks with its author',qi>=0&&bi>qi&&/”$/.test(last[bi-1]),flat);
  ck('PDF: no single word alone on the quote\'s last line',qi>=0&&bi>qi&&last[bi-1].split(/\s+/).length>=2,last.slice(qi,bi).join(' / '));
  ck('PDF: it is a page of its own (nothing from a story on it)',!/Harbour plan|committee met/.test(flat),flat);
- ck('the bank is the approved one: 116 quotes',r.bank===116,String(r.bank));
+ ck('the bank is the checked one: 49 quotes, each with its source',r.bank===49,String(r.bank));
  ck('the quote is picked at random (many different ones in 80 tries; got '+r.distinct+')',r.distinct>=15,String(r.distinct));
- ck('all 116 quotes wrap with no one-word last line',r.all.every(x=>x.last>=2),JSON.stringify(r.all.filter(x=>x.last<2)));
- ck('all 116 quotes fit the page: at most 8 lines and inside the measure',r.all.every(x=>x.n<=8&&x.w<=340),JSON.stringify(r.all.filter(x=>x.n>8||x.w>340)));
+ ck('all quotes wrap with no one-word last line',r.all.every(x=>x.last>=2),JSON.stringify(r.all.filter(x=>x.last<2)));
+ ck('all quotes fit the page: at most 8 lines and inside the measure',r.all.every(x=>x.n<=8&&x.w<=340),JSON.stringify(r.all.filter(x=>x.n>8||x.w>340)));
  ck('every character of every quote and author can be set in the PDF font',r.all.every(x=>!x.enc),JSON.stringify(r.all.filter(x=>x.enc)));
  for(const m of ['bw','color']){
   const buf=Buffer.from(r[m],'base64');const files=unzip(buf);const opf=files['OEBPS/content.opf'].toString();

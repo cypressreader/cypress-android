@@ -25,20 +25,20 @@ const OPML=(have)=>`<?xml version="1.0" encoding="UTF-8"?><opml version="2.0"><h
   await p.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close())});
   await p.setInputFiles('#fi',{name:'feedly.opml',mimeType:'text/xml',buffer:Buffer.from(OPML(base.url))});await p.waitForTimeout(600);
   const dlg=await p.evaluate(()=>{const d=document.getElementById('ask');return d?d.textContent:''});
-  ck(t+'a preview says how many will be added, into how many folders, and what is skipped',/Import 6 feeds\?/.test(dlg)&&/2 folders/.test(dlg)&&/1 already in your list/.test(dlg)&&/1 with unusable/.test(dlg),dlg);
+  ck(t+'a preview says how many will be added, into how many folders, and what is skipped',/Import 6 sites\?/.test(dlg)&&/2 folders/.test(dlg)&&/1 already in your list/.test(dlg)&&/1 with unusable/.test(dlg),dlg);
   const same=await p.evaluate(()=>S.feeds.length);ck(t+'nothing is added until the person agrees',same===base.n,same);
   await p.evaluate(()=>document.querySelector('#ask [data-a="1"]').click());await p.waitForTimeout(800);
-  const a=await p.evaluate(()=>({n:S.feeds.length,fo:S.folders.map(f=>f.name),byF:Object.fromEntries(S.folders.map(f=>[f.name,S.feeds.filter(x=>x.folder===f.id).map(x=>x.title)])),loose:S.feeds.filter(x=>!S.folders.some(f=>f.id===x.folder)).map(x=>x.title),toast:(document.querySelector('#toast')||{}).textContent||''}));
+  const a=await p.evaluate(()=>({n:S.feeds.length,fo:S.folders.map(f=>f.name),byF:Object.fromEntries(S.folders.map(f=>[f.name,S.feeds.filter(x=>x.folder===f.id).map(x=>x.title)])),loose:S.feeds.filter(x=>!S.folders.some(f=>f.id===x.folder)).map(x=>x.title),toast:(document.querySelector('#impq')||{}).textContent||''}));
   ck(t+'6 feeds were added',a.n===base.n+6,JSON.stringify(a.n));
   ck(t+'a new News folder is made; feeds for Tech join the Tech folder you already have (the nested Dev feed lands in Tech)',a.byF['News']&&a.byF['News'].length===2&&a.byF['Tech']&&a.byF['Tech'].includes('Gamma Dev')&&a.byF['Tech'].includes('Delta Tech'),JSON.stringify(a.byF));
   ck(t+'unfoldered feeds stay unfiled',a.loose.includes('Loose Feed')&&a.loose.includes('Url attr only'),JSON.stringify(a.loose));
-  ck(t+'the note counts what was added and skipped, and offers Undo',/Added 6 feeds and 1 folder \(1 skipped\)/.test(a.toast)&&/Undo/.test(a.toast),a.toast);
-  await p.evaluate(()=>document.querySelector('#toast .tundo').click());await p.waitForTimeout(400);
+  ck(t+'a page opens that counts who answered and what was skipped, and offers Undo',/ready/.test(a.toast)&&/2 skipped/.test(a.toast)&&/Undo/.test(a.toast),a.toast);
+  await p.evaluate(()=>document.querySelector('#impq [data-iun]').click());await p.waitForTimeout(400);
   const u=await p.evaluate(()=>({n:S.feeds.length,fo:S.folders.length}));
   ck(t+'Undo takes back the feeds and the new folders',u.n===base.n&&u.fo===base.fo,JSON.stringify(u));
   /* importing the same list again, now that it is in: nothing new */
   await p.setInputFiles('#fi',{name:'feedly.opml',mimeType:'text/xml',buffer:Buffer.from(OPML(base.url))});await p.waitForTimeout(500);
-  await p.evaluate(()=>document.querySelector('#ask [data-a="1"]').click());await p.waitForTimeout(800);
+  await p.evaluate(()=>document.querySelector('#ask [data-a="1"]').click());await p.waitForTimeout(800);await p.evaluate(()=>document.querySelector('#impq').close());
   await p.waitForTimeout(6300);/* W-06: a note with Undo is never pushed aside; the next note waits until it is gone (6 s) */
   await p.setInputFiles('#fi',{name:'feedly.opml',mimeType:'text/xml',buffer:Buffer.from(OPML(base.url))});await p.waitForTimeout(500);
   const t2=await p.evaluate(()=>({ask:!!document.getElementById('ask'),toast:(document.querySelector('#toast')||{}).textContent||''}));

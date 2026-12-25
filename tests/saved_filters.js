@@ -15,7 +15,7 @@ for(const [W,H] of [[412,860],[1100,800]]){
  const n15=await count(),on15=await p.evaluate(()=>document.querySelector('[data-svmin="15"]').getAttribute('aria-pressed'));
  ck(t+'"15 min" keeps only stories of 15 minutes or less (4 of 6)',n15===4&&on15==='true',JSON.stringify({n15,on15}));
  await p.click('[data-svmin="5"]');await p.waitForTimeout(500);ck(t+'"5 min" narrows it further (2 of 6)',(await count())===2);
- await p.click('[data-svmin="0"]');await p.waitForTimeout(500);ck(t+'"Any" brings everything back',(await count())===6);
+ await p.click('[data-svall]');await p.waitForTimeout(500);ck(t+'"All" brings everything back',(await count())===6);
  /* history */
  await p.evaluate(async()=>{const now=Date.now();S.hist=[0,1,2].map(i=>({l:'https://h.test/'+i,t:now-i*1e5,ti:'Read story '+i,fid:S.feeds[0].id,ft:'x',fu:'',img:''}));save();S.sel='hist';render();await new Promise(r=>setTimeout(r,700))});
  await p.click('[data-hclear]');await p.waitForTimeout(500);

@@ -3,14 +3,14 @@
    Story body markup (blocks are separated by a blank line):
      ## Heading         a subheading
      > text             a pull quote
-     !N | caption       a picture inside the story (docs/demo/art-N.svg, N is 24 to 35) with a caption
+     !N | caption       a picture inside the story (docs/demo/art-N, N is 24 to 35) with a caption
      - a                list items, one per line
      anything else      a paragraph
-   lead: the lead picture is docs/demo/art-<index>.svg (the story's position, 0 to 23) unless lead is false. */
+   lead: the lead picture is docs/demo/art-<index>, a painting (.jpg, listed as PAINTED in demo-shim.js) or a flat drawing (.svg) (the story's position, 0 to 23) unless lead is false. */
 module.exports = {
   /* the demo's own World Edition: which of the stories below stand in which section, as [site, story]; the first opens the section, and the first of all is the cover */
   edition: [
-    ['Home', [[2, 5], [0, 4], [2, 1]]], ['World', [[2, 0], [2, 2], [3, 4]]], ['Business', []], ['Science & Health', [[1, 1], [1, 0], [1, 4]]], ['Tech', [[0, 1], [0, 3]]],
+    ['Home', [[0, 4], [2, 5], [2, 1]]], ['World', [[2, 0], [2, 2], [3, 4]]], ['Business', []], ['Science & Health', [[1, 1], [1, 0], [1, 4]]], ['Tech', [[0, 1], [0, 3]]],
     ['Culture', [[0, 0], [3, 5], [3, 3]]], ['Review', []], ['Explainer', [[3, 0]]], ['Sport', []], ['Food', []], ['Nature & Environment', [[1, 2], [2, 3]]], ['Life', [[0, 2]]],
     ['In pictures', []], ['From the archive', []], ['Obituary', []], ['Long read', []], ['Ideas', [[3, 2]]], ['Back page', [[1, 5]]],
   ],

@@ -94,13 +94,13 @@ public class CyBgWorker extends Worker {
 
     static void run(Context ctx, CyBgWorker worker) throws Exception {
         JSONObject cfg = CyExtras.readConfig(ctx);
-        if (!CyExtras.anyEnabled(cfg)) return;
+        if (!CyExtras.anyEnabled(ctx, cfg)) return;
         JSONObject alerts = cfg.optJSONObject("alerts");
         JSONObject pack = cfg.optJSONObject("pack");
         JSONObject widget = cfg.optJSONObject("widget");
         boolean alertsOn = alerts != null && alerts.optBoolean("enabled", false);
         boolean packOn = pack != null && pack.optBoolean("enabled", false);
-        boolean widgetOn = widget != null && widget.optBoolean("enabled", false);
+        boolean widgetOn = (widget == null || widget.optBoolean("enabled", true)) && CyExtras.hasWidgets(ctx);
         JSONObject digest = cfg.optJSONObject("digest");
         boolean digestOn = digest != null && digest.optBoolean("enabled", false);
         boolean quiet = inQuiet(cfg.optJSONObject("quiet"));
@@ -108,6 +108,10 @@ public class CyBgWorker extends Worker {
         boolean quietOn = qcfg != null && qcfg.optBoolean("enabled", false);
         JSONArray feeds = cfg.optJSONArray("feeds");
         File dir = ctx.getFilesDir();
+        boolean paper = CyPaper.due(ctx, cfg);
+        // with nothing else switched on, the hourly look costs nothing outside the hours before the morning time
+        if (!paper && !CyExtras.anyBut(ctx, cfg)) return;
+        if (paper) CyPaper.begin(ctx);
 
         List<Item> old = loadItems(dir);
         List<Item> all = new ArrayList<Item>();
@@ -148,7 +152,7 @@ public class CyBgWorker extends Worker {
                 haveOld = true;
                 break;
             }
-            List<Item> got = fetchFeed(ctx, id, title, url, haveOld);
+            List<Item> got = fetchFeed(ctx, id, title, url, haveOld && !paper);
             if (got == null || got.isEmpty()) {
                 for (Item o : old) if (id.equals(o.feedId)) all.add(o); // keep what we had (also after "304 not modified")
             } else {
@@ -158,9 +162,20 @@ public class CyBgWorker extends Worker {
         }
         for (Item o : old) if (!fetched.contains(o.feedId) && feedOrder.contains(o.feedId)) all.add(o); // sites not read this run keep what they had
         pruneFeedCache(ctx, urlsInUse);
+        dropHidden(all, cfg.optJSONArray("mute"));
+        dropHidden(fresh, cfg.optJSONArray("mute"));
         sortNewestFirst(all);
         while (all.size() > MAX_TOTAL) all.remove(all.size() - 1);
         saveItems(dir, all);
+        if (paper) {
+            try {
+                CyPaper.build(ctx, cfg, all, worker);
+            } catch (Throwable t) {
+                Log.w(TAG, "paper failed: " + t);
+            } finally {
+                CyPaper.end();
+            }
+        }
 
         JSONObject big = cfg.optJSONObject("big");
         if (big != null && big.optBoolean("enabled", false) && !quiet) {
@@ -190,24 +205,22 @@ public class CyBgWorker extends Worker {
         }
         if (digestOn && !quiet) {
             try {
-                doDigest(ctx, digest, all, packReady);
+                doDigest(ctx, digest, all, packReady && !CyPaper.waiting(ctx, cfg));
             } catch (Throwable t) {
                 Log.w(TAG, "digest failed: " + t);
             }
         }
+        JSONObject we = digest == null ? null : digest.optJSONObject("we");
+        if (digestOn && we != null && !quiet) {
+            try {
+                doWorld(ctx, we, digest);
+            } catch (Throwable t) {
+                Log.w(TAG, "world edition failed: " + t);
+            }
+        }
         if (widgetOn) {
             try {
-                JSONArray h = new JSONArray();
-                for (Item it : all) {
-                    if (it.title.length() == 0) continue;
-                    JSONObject o = new JSONObject();
-                    o.put("title", it.title);
-                    o.put("link", it.link);
-                    o.put("src", it.feedTitle);
-                    o.put("img", it.img);
-                    h.put(o);
-                    if (h.length() >= CyWidgetProvider.MAX) break;
-                }
+                JSONArray h = editionStories(ctx, all);
                 // pictures are fetched before the worker finishes, so the system does not stop it half-way
                 if (h.length() > 0) {
                     // the widgets show a quiet "Updating…" while the new stories' pictures come in, never old headlines passed off as new
@@ -245,7 +258,7 @@ public class CyBgWorker extends Worker {
         "with from that this have will after over into about their they been were what when your more than them says said just also could would news".split(" ")));
     private static final java.util.regex.Pattern BIG_BRK = java.util.regex.Pattern.compile("\\b(breaking(?! bad)|just in)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
 
-    private static Set<String> bigWords(String title) {
+    static Set<String> bigWords(String title) {
         Set<String> t = new HashSet<String>();
         for (String w : title.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9\\s]", " ").split("\\s+"))
             if (w.length() > 3 && !BIG_STOP.contains(w)) t.add(w);
@@ -257,6 +270,7 @@ public class CyBgWorker extends Worker {
     /** Remembers the headline of a muted story for a week. */
     static void mute(Context ctx, String title) {
         if (title == null || title.length() == 0) return;
+        CyExtras.prefs(ctx).edit().putBoolean("did_mute", true).apply(); // the app's own checklist: the button really worked
         try {
             long now = System.currentTimeMillis();
             JSONArray old = new JSONArray(CyExtras.prefs(ctx).getString("big_mute", "[]")), keep = new JSONArray();
@@ -272,6 +286,28 @@ public class CyBgWorker extends Worker {
     }
 
     /** The word sets of the stories muted in the last week. */
+    /** The words the reader hides in the app (Settings) hide stories here too: notices, the morning pack and the widgets. A single word matches whole words only, a phrase matches anywhere, as in the app. */
+    private static void dropHidden(List<Item> l, JSONArray words) {
+        if (words == null || words.length() == 0) return;
+        for (int i = l.size() - 1; i >= 0; i--) {
+            String t = (l.get(i).title + " " + l.get(i).summary).toLowerCase(java.util.Locale.ROOT);
+            for (int k = 0; k < words.length(); k++) {
+                String w = words.optString(k, "").trim();
+                if (!w.isEmpty() && hidesWord(t, w)) { l.remove(i); break; }
+            }
+        }
+    }
+
+    private static boolean hidesWord(String t, String w) {
+        boolean phrase = w.indexOf(' ') >= 0;
+        for (int at = t.indexOf(w); at >= 0; at = t.indexOf(w, at + 1)) {
+            if (phrase) return true;
+            int end = at + w.length();
+            if ((at == 0 || !Character.isLetterOrDigit(t.charAt(at - 1))) && (end == t.length() || !Character.isLetterOrDigit(t.charAt(end)))) return true;
+        }
+        return false;
+    }
+
     private static List<Set<String>> muted(Context ctx) {
         List<Set<String>> out = new ArrayList<Set<String>>();
         try {
@@ -484,6 +520,93 @@ public class CyBgWorker extends Worker {
      * Tells you when a digest is ready. The digest itself is put together in the app, from what is already stored,
      * so this only posts a short notice once per slot and day.
      */
+    private static JSONObject wItem(Item it) throws Exception {
+        JSONObject o = new JSONObject();
+        o.put("title", it.title);
+        o.put("link", it.link);
+        o.put("src", it.feedTitle);
+        o.put("img", it.img);
+        if (it.date > 0) o.put("date", it.date);
+        return o;
+    }
+
+    static boolean sameStory(Set<String> a, Set<String> b) {
+        int inter = 0;
+        for (String x : a) if (b.contains(x)) inter++;
+        return inter >= 3 && inter / (double) (a.size() + b.size() - inter) >= .45;
+    }
+
+    /**
+     * The widgets' stories. They stay the same, in the same order, until the next edition; in between only a story that
+     * three or more of the reader's sites report (two, when one of them calls it breaking) comes in, at the top. A new edition takes
+     * the most reported stories first, one per site, each with a picture while there are enough of those.
+     */
+    private static JSONArray editionStories(Context ctx, List<Item> all) throws Exception {
+        long now = System.currentTimeMillis();
+        JSONArray kept = CyExtras.editionKey().equals(CyExtras.prefs(ctx).getString("widget_edk", "")) ? CyExtras.readHeadlines(ctx) : new JSONArray();
+        List<Item> l = new ArrayList<Item>();
+        List<Set<String>> w = new ArrayList<Set<String>>();
+        for (Item it : all) {
+            if (it.title.length() == 0 || it.link.length() == 0 || it.date < now - 24L * 3600000L) continue;
+            l.add(it);
+            w.add(bigWords(it.title));
+            if (l.size() >= 400) break;
+        }
+        final int[] n = new int[l.size()];
+        boolean[] brk = new boolean[l.size()];
+        for (int i = 0; i < l.size(); i++) {
+            Set<String> sites = new HashSet<String>();
+            sites.add(l.get(i).feedId);
+            brk[i] = BIG_BRK.matcher(l.get(i).title).find();
+            for (int j = 0; j < l.size(); j++) {
+                if (sites.contains(l.get(j).feedId) || !sameStory(w.get(i), w.get(j))) continue;
+                sites.add(l.get(j).feedId);
+                if (BIG_BRK.matcher(l.get(j).title).find()) brk[i] = true;
+            }
+            n[i] = sites.size();
+        }
+        List<Integer> order = new ArrayList<Integer>();
+        for (int i = 0; i < l.size(); i++) order.add(i);
+        java.util.Collections.sort(order, new java.util.Comparator<Integer>() {
+            @Override public int compare(Integer a, Integer b) { return n[b] - n[a]; } // equal: newest first, as the list came
+        });
+        JSONArray out = new JSONArray();
+        List<Set<String>> have = new ArrayList<Set<String>>();
+        if (kept.length() > 0) {
+            for (int i = 0; i < kept.length(); i++) if (kept.optJSONObject(i) != null) have.add(bigWords(kept.optJSONObject(i).optString("title", "")));
+            for (int i : order) {
+                if (out.length() >= 2 || l.get(i).date < now - 3L * 3600000L || !(n[i] >= 3 || (n[i] >= 2 && brk[i]))) continue;
+                boolean dup = false;
+                for (Set<String> x : have) if (sameStory(x, w.get(i))) { dup = true; break; }
+                if (dup) continue;
+                have.add(w.get(i));
+                out.put(wItem(l.get(i)));
+            }
+            for (int i = 0; i < kept.length() && out.length() < CyWidgetProvider.MAX; i++) if (kept.optJSONObject(i) != null) out.put(kept.optJSONObject(i));
+            return out;
+        }
+        Set<String> used = new HashSet<String>();
+        for (int pass = 0; pass < 2 && out.length() < CyWidgetProvider.MAX; pass++)
+            for (int i : order) {
+                Item it = l.get(i);
+                if (out.length() >= CyWidgetProvider.MAX) break;
+                if (used.contains(it.feedId) || (pass == 0 && it.img.length() == 0)) continue;
+                boolean dup = false;
+                for (Set<String> x : have) if (sameStory(x, w.get(i))) { dup = true; break; }
+                if (dup) continue;
+                used.add(it.feedId);
+                have.add(w.get(i));
+                out.put(wItem(it));
+            }
+        for (Item it : all) { // few sites: fill up with the newest
+            if (out.length() >= CyWidgetProvider.MAX) break;
+            boolean in = it.title.length() == 0;
+            for (int i = 0; i < out.length(); i++) if (it.link.equals(out.optJSONObject(i).optString("link"))) in = true;
+            if (!in) out.put(wItem(it));
+        }
+        return out;
+    }
+
     /** The story from the last 14 hours that most of the reader's sites are running (at least two), or null. Same matching as doBig. */
     private static Item topStory(List<Item> all) {
         long since = System.currentTimeMillis() - 14L * 3600000L;
@@ -539,6 +662,8 @@ public class CyBgWorker extends Worker {
             title = "The Daily is ready";
         }
         if (slot == null) return;
+        // The reader already has this edition open in the app: nothing to announce.
+        if (!"dg_w".equals(slot) && (today + ("dg_e".equals(slot) ? "e" : "m")).equals(dg.optString("open", ""))) return;
         if ("dg_m".equals(slot) && !packReady) return; // wait until the overnight pack is built
         long since = System.currentTimeMillis() - ("dg_w".equals(slot) ? 7L * 86400000L : 24L * 3600000L);
         int n = 0;
@@ -561,7 +686,7 @@ public class CyBgWorker extends Worker {
             // The cover photograph, when the app recorded one (it leaves it out in data saver). A picture that cannot be fetched just means the text notice.
             String img = top == null ? cv.optString("i", "").trim() : dg.optBoolean("pics", true) ? top.img : "";
             android.graphics.Bitmap pic = img.startsWith("https://") ? CyWidgetProvider.picture(img) : null;
-            ok = CyExtras.postEdition(ctx, CyExtras.CH_DIGEST, nid, title, head, big, CyExtras.DIGEST_URL, dg.optBoolean("lock", true), pic);
+            ok = CyExtras.postEdition(ctx, CyExtras.CH_DIGEST, nid, title, head, big, top == null || !CyExtras.isHttpUrl(top.link) ? CyExtras.DIGEST_URL : CyExtras.DIGEST_URL + "?s=" + android.net.Uri.encode(top.link), dg.optBoolean("lock", true), pic);
         } else {
             ok = CyExtras.post(ctx, CyExtras.CH_DIGEST, nid, title,
                 n + " new " + (n == 1 ? "story" : "stories"), "dg_w".equals(slot) ? CyExtras.WEEK_URL : CyExtras.DIGEST_URL, null, false);
@@ -571,6 +696,64 @@ public class CyBgWorker extends Worker {
             if ("dg_w".equals(slot)) ed.putString("dg_m", today); // the weekly issue replaces that day's morning notice
             ed.apply();
         }
+    }
+
+    /**
+     * "World Edition No. 32 is out": the issue's cover picture, its lead headline and two more, silently, and only when an issue newer
+     * than the last one opened or announced is really there. The first look only remembers what is out.
+     */
+    private static void doWorld(Context ctx, JSONObject we, JSONObject dg) throws Exception {
+        String base = we.optString("url", "");
+        if (!base.startsWith("https://")) return;
+        SharedPreferences p = CyExtras.prefs(ctx);
+        HttpURLConnection con = (HttpURLConnection) new URL(base).openConnection();
+        String raw;
+        try {
+            con.setConnectTimeout(8000);
+            con.setReadTimeout(12000);
+            String tag = p.getString("we_tag", "");
+            if (tag.length() > 0) con.setRequestProperty("If-None-Match", tag);
+            if (con.getResponseCode() != 200) return; // 304: the same issue as last time
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            java.io.InputStream in = con.getInputStream();
+            byte[] b = new byte[16384];
+            for (int r; (r = in.read(b)) > 0; ) {
+                bo.write(b, 0, r);
+                if (bo.size() > 3000000) return;
+            }
+            raw = bo.toString("UTF-8");
+            p.edit().putString("we_tag", String.valueOf(con.getHeaderField("ETag") == null ? "" : con.getHeaderField("ETag"))).apply();
+        } finally {
+            con.disconnect();
+        }
+        JSONObject d = new JSONObject(raw);
+        String key = d.optString("date", "") + " " + String.format(Locale.US, "%05d", d.optInt("issue", 0));
+        String last = p.getString("we_told", ""), saw = we.optString("saw", "");
+        if (last.length() == 0 && saw.length() == 0) {
+            p.edit().putString("we_told", key).apply();
+            return;
+        }
+        if (key.compareTo(last) <= 0 || key.compareTo(saw) <= 0) return;
+        JSONArray eds = d.getJSONArray("editions");
+        JSONObject e = eds.getJSONObject(0);
+        for (int i = 0; i < eds.length(); i++) if (eds.getJSONObject(i).optString("id", "").equals(we.optString("ed", ""))) e = eds.getJSONObject(i);
+        JSONObject cv = e.optJSONObject("cover");
+        JSONArray secs = e.getJSONArray("sections"), lead = cv == null ? null : cv.optJSONArray("lead");
+        int ls = lead == null ? 0 : lead.optInt(0, 0);
+        String head = secs.getJSONObject(ls).getJSONArray("stories").getJSONObject(lead == null ? 0 : lead.optInt(1, 0)).optString("t", ""), in = "";
+        for (int i = 0, n = 0; i < secs.length() && n < 2; i++) {
+            JSONArray st = secs.getJSONObject(i).optJSONArray("stories");
+            if (i == ls || st == null || st.length() == 0) continue;
+            in += "\n" + st.getJSONObject(0).optString("t", "");
+            n++;
+        }
+        JSONObject ph = cv == null ? null : cv.optJSONObject("photo");
+        if (ph == null && cv != null) ph = cv.optJSONObject("draw");
+        String img = ph == null || !dg.optBoolean("pics", true) ? "" : new URL(new URL(base), ph.optString("url", "")).toString();
+        android.graphics.Bitmap pic = img.startsWith("https://") ? CyWidgetProvider.picture(img) : null;
+        // one number for every issue: a new one replaces the last, so there is never more than one waiting
+        if (CyExtras.postEdition(ctx, CyExtras.CH_DIGEST, 7308, "World Edition No. " + d.optInt("issue", 0) + " is out", head, head + in, "cypress:view:we", dg.optBoolean("lock", false), pic))
+            p.edit().putString("we_told", key).apply();
     }
 
     // ------------------------------------------------------------------ morning pack
@@ -813,7 +996,9 @@ public class CyBgWorker extends Worker {
             String newEtag = con.getHeaderField("ETag");
             String newMod = con.getHeaderField("Last-Modified");
             in = new LimitedInputStream(con.getInputStream(), MAX_BYTES);
-            List<Item> items = parseBody(readAll(in), con.getContentType());
+            byte[] body = readAll(in);
+            CyPaper.keep(ctx, url, body, con.getContentType(), newEtag, newMod);
+            List<Item> items = parseBody(body, con.getContentType());
             List<Item> kept = new ArrayList<Item>();
             for (Item it : items) {
                 it.link = resolveLink(cur, it.link);

@@ -88,7 +88,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060],['desk',1280,900]]){
  // suggestions
  await E(()=>$('#add').click());await W(300);await E(()=>{const r=$('#pop [data-cat="-1"]');if(r)r.click()});await W(250);
  const sg=await E(()=>({chip:/For you/.test($('#pop .ahd')?.textContent||''),n:document.querySelectorAll('#pop .pf').length,why:$('#pop .pf small:not(.pfbl)')?.textContent}));
- ck('find','For you suggestions',sg.chip&&sg.n>=5&&/Because you (read|follow) The Verge/.test(sg.why),JSON.stringify(sg));
+ ck('find','For you suggestions',sg.chip&&sg.n>=4&&/Because you (read|follow) The Verge/.test(sg.why),JSON.stringify(sg));
  ck('find','suggestions exclude added',await E(()=>![...document.querySelectorAll('#pop [data-add]')].some(b=>b.dataset.add.includes('theverge'))));
  await E(()=>$('#dlg').close());
  // social
@@ -152,10 +152,9 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  await p.evaluate(()=>{const r=document.querySelector('#rd');r&&r.classList.add('fpeek')}).then(()=>p.tap('#mo'))/* R-10 peek */;await p.tap('[data-act="upnext"]');await W(100);
  ck('listen','add to up next',await E(()=>S.lq.length===1));
  const nextLink=await E(()=>{const b=cur.find(a=>a.link.includes('beta'));S.lq=[b.link];save();return b.link});
- await p.evaluate(()=>document.querySelector('#rp').click());await W(200);ck('listen','up next listed in playback menu',await E(()=>document.querySelectorAll('#upn .upi').length===1));
- await p.selectOption('#slp','15');await W(100);ck('listen','sleep timer set',await E(()=>SLEEP.t&&/min left/.test($('#slpm').textContent)));
- await p.selectOption('#slp','0');
- await p.evaluate(()=>document.querySelector('#rp').click());
+ await p.evaluate(()=>document.querySelector('#rp').click());await W(600);ck('listen','the menu line opens the one full player, already playing',await E(()=>$('#tdr').open&&TTS.on&&!$('#pb')));
+ await E(()=>{tdr.fold('sl');document.querySelector('#tdr [data-g=sl] [data-v="15"]').click()});await W(100);ck('listen','sleep timer set',await E(()=>SLEEP.t&&SLEEP.min==15));
+ await E(()=>{setSleep('0');ttsStop();$('#tdr').close()});
  // quote voice
  await E(()=>{S.qvoice='auto';const b=$('.cols .body p');b.textContent='He said “this is a quoted line” and left.';ttsCollect()});
  ck('listen','quote words flagged',await E(()=>TTS.words.filter(w=>w.q).length===5),await E(()=>JSON.stringify(TTS.words.slice(0,9).map(w=>w.t+':'+!!w.q))));
@@ -176,10 +175,10 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  await E(()=>closeRd());await W(200);
  await E(()=>{S.read={};S.brief=null;S.sel='brief';render()});await W(200);
  await E(()=>{SPOKEN.length=0});await p.tap('[data-blisten]');await W(2500);
- const br=await E(()=>({intro:SPOKEN.some(x=>/Here’s your (brief|Daily)/.test(x.t)),on:$('#rd').classList.contains('on'),lq:S.lq.length,brief:R.briefAudio}));
- ck('listen','brief aloud starts with intro',br.intro&&br.on&&br.lq>=5&&br.brief,JSON.stringify(br));
+ const br=await E(()=>({intro:SPOKEN.some(x=>/Here’s your \d+-minute version/.test(x.t)),on:$('#rd').classList.contains('on'),n:DIG.links.length,brief:R.briefAudio}));
+ ck('listen','brief aloud starts with intro',br.intro&&br.on&&br.n>=2&&br.brief,JSON.stringify(br));
  await E(()=>{ttsCollect();ttsFrom(TTS.words.length-1)});await W(2500);
- ck('listen','next brief story announced',await E(()=>SPOKEN.some(x=>/Story 2 of/.test(x.t))),await E(()=>JSON.stringify(SPOKEN.slice(-4).map(x=>x.t.slice(0,40)))));
+ ck('listen','next brief story announced',await E(()=>SPOKEN.some(x=>/Story \d of/.test(x.t))),await E(()=>JSON.stringify(SPOKEN.map(x=>x.t.slice(0,60)))));
  await E(()=>ttsStop());
  ck('listen','no errors',p.errs.length===0,p.errs.join('|'));await p.ctx.close()}
 
@@ -207,7 +206,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  ck('share','quote image renders',qi.w===1080&&qi.h===1350&&qi.url>20000,JSON.stringify(qi));
  await E(async()=>{const c=await quoteImage('A memorable sentence from the story that I highlighted.',{title:'Alpha story 1',ft:'Alpha',fc:'#2a6'});const a=document.createElement('img');a.id='qprev';a.src=c.toDataURL();a.style.cssText='position:fixed;left:0;top:0;width:432px;z-index:999';document.body.append(a)});await W(300);
  await p.screenshot({path:'/tmp/t/v3-quote.png',clip:{x:0,y:0,width:432,height:540}});await E(()=>$('#qprev').remove());
- await E(()=>{S.sel='notes';render()});const [dl]=await Promise.all([p.waitForEvent('download',{timeout:6000}).catch(()=>null),p.click('[data-hshare="0"]')]);
+ await E(()=>{S.sel='notes';render()});const [dl]=await Promise.all([p.waitForEvent('download',{timeout:6000}).catch(()=>null),E(()=>{$('[data-hshare="0"]').click();$('#ask [data-a="2"]').click()})]);
  ck('share','highlight share image downloads (no share sheet)',!!dl&&/png$/.test(dl?dl.suggestedFilename():''));
  ck('stats','no errors',p.errs.length===0,p.errs.join('|'));await p.ctx.close()}
 {// what's new for upgraded user

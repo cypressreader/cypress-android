@@ -30,4 +30,9 @@ public class CyWidgetListProvider extends AppWidgetProvider {
             // never crash
         }
     }
+
+    @Override
+    public void onEnabled(Context context) {
+        CyExtras.widgetPlaced(context);
+    }
 }

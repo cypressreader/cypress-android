@@ -1,4 +1,4 @@
-/* Reader toolbar: the Back / Save / Listen / More labels are real text inside their buttons (under the icon), never outside or above the pill, in every theme, on tablet and desktop widths; on a phone the bar stays icons-only. */
+/* Reader toolbar: the Back / Save / Listen / More labels are real text inside their buttons (under the icon), never outside or above the pill, in every theme, on tablet and desktop widths; on a phone too; it no longer stays icons-only. */
 const {APP,OUT}=require('./env');const {mock,PW}=require('./mock');const {chromium}=require(PW);
 let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else console.log('ok',n)};
 (async()=>{
@@ -13,8 +13,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
      const L=bl&&cs.display!=='none'?bl.getBoundingClientRect():null;out.push({k,id:bt.id,lbl:bt.dataset.lbl,has:!!bl,shown:!!L,inside:L?(L.left>=B.left-.5&&L.right<=B.right+.5&&L.top>=B.top-.5&&L.bottom<=B.bottom+.5):null,under:L?(L.top>=B.top+B.height*.4):null,bh:Math.round(B.height)})}}
    return out});
   const t='['+W+'] ';const shown=r.filter(x=>x.shown);
-  if(W<700){ck(t+'phone: the bar is icons only (labels not shown)',r.length>0&&shown.length===0,shown.length);}
-  else{
+  {/* the phone shows them too, since the 25 Dec 2026 review */
    ck(t+'every labelled button has its label as text inside it ('+shown.length+' checks)',shown.length>=(W<760?2:4)*40,shown.length);/* R-01: below 760px Save and Listen live in the More menu, so only Back and More are on the bar */
    ck(t+'labels sit inside their buttons, below the icon, in every theme',shown.every(x=>x.inside&&x.under),JSON.stringify(shown.filter(x=>!(x.inside&&x.under)).slice(0,4)));
   }

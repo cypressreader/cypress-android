@@ -202,12 +202,16 @@ async function readTint(tab,bytes){
    if(!base)return res(null);
    let[h,sa,v]=base.h;sa=Math.min(Math.max(sa,.35),.8);let g=rgb(h,sa,v);const CR=[243,236,220];
    while(cr(g,CR)<7.6&&v>.05){v-=.01;g=rgb(h,sa,v)}
-   const ac=cols.filter(o=>o.n>.004).sort((a,b)=>b.h[1]*b.h[2]-a.h[1]*a.h[2])[0]||base;
+   /* the accent: all the shades of one colour are added up before choosing (25 Dec 2026: the red and gold of a throne, spread over many small brush strokes,
+      lost to the pale blue behind it), then the vivid end of the winning family speaks for it. Under 1.5% of the picture in real colour is no colour: the house green or brass stays */
+   const fam=new Map();for(const o of cols)if(o.h[1]>.22&&o.h[2]>.2){const k=Math.round(o.h[0]/30)%12,q=fam.get(k)||{s:0,n:0,l:[]};q.s+=o.n*o.h[1]*o.h[1]*o.h[2];q.n+=o.n;q.l.push(o);fam.set(k,q)}
+   const top=[...fam.values()].sort((a,b)=>b.s-a.s)[0],real=!!top&&top.n>.015;let ac=base;
+   if(real){const l=top.l.sort((a,b)=>b.h[1]*b.h[2]-a.h[1]*a.h[2]);let m=0,w=[0,0,0];for(const o of l){if(m>top.n*.35)break;m+=o.n;o.c.forEach((v,i)=>w[i]+=v*o.n)}const c=w.map(v=>Math.round(v/m));ac={n:top.n,c,h:hsv(c)}}
    let[h2,s2,v2]=ac.h;s2=Math.min(s2,.6);let a=rgb(h2,s2,v2);
    while(cr(a,g)<5&&s2>.1){v2=Math.min(.97,v2+.03);if(v2>=.97)s2-=.02;a=rgb(h2,s2,v2)}
    /* the inside pages' accent (section.tint): the same vivid colour, at the lightest shade that reads at 4.5:1 on the cream
       day page and the darkest that reads at 4.5:1 on the green night story page, so it stays a colour, never near-black; a picture with no real colour in it gives none */
-   let in2=null;if(ac.h[1]>.15){const[h3]=ac.h,s3=Math.min(Math.max(ac.h[1],.35),.6);let vd=.9,vn=.45,dd=rgb(h3,s3,vd),nn=rgb(h3,s3,vn);
+   let in2=null;if(real){const[h3]=ac.h,s3=Math.min(Math.max(ac.h[1],.35),.6);let vd=.9,vn=.45,dd=rgb(h3,s3,vd),nn=rgb(h3,s3,vn);
     while(cr(dd,CR)<4.6&&vd>.05){vd-=.01;dd=rgb(h3,s3,vd)}const NB=[18,53,36];while(cr(nn,NB)<4.6&&vn<1){vn=Math.min(1,vn+.01);nn=rgb(h3,Math.max(.2,s3-(vn>=1?.1:0)),vn)}
     if(cr(dd,CR)>=4.5&&cr(nn,NB)>=4.5)in2={d:hx(dd),n:hx(nn)}}
    res({g:hx(g),a:hx(a),in:in2})};
@@ -254,4 +258,6 @@ if(WRITE){f.rev=new Date().toISOString();
  ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
  console.log('written, rev '+f.rev)}
 else console.log('(nothing written - add --write)');
+/* the floor (floor.js): an issue far thinner or barer than usual is not to go out */const FL=require('./floor.js'),low=GIVEN&&!/docs\/app\/world-edition\.json$/.test(GIVEN)?[]:FL.short(f,FL.past());
+if(low.length){console.log('\nHOLD THIS ISSUE BACK - do not publish it: '+low.join('; ')+'. STYLEBOOK.md section 7b says what to do.');process.exit(4)}
 process.exit(bare?3:0)});

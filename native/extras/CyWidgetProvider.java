@@ -66,6 +66,7 @@ public class CyWidgetProvider extends AppWidgetProvider {
     @Override
     public void onEnabled(Context context) {
         CyWidgets.arm(context, false);
+        CyExtras.widgetPlaced(context);
     }
 
     @Override
@@ -227,8 +228,8 @@ public class CyWidgetProvider extends AppWidgetProvider {
             Bitmap b = BitmapFactory.decodeByteArray(data, 0, data.length, o);
             if (b == null) return null;
             int big = Math.max(b.getWidth(), b.getHeight());
-            if (big > 640) {
-                float f = 640f / big;
+            if (big > 1000) { // a photo fills the whole widget on an open Fold
+                float f = 1000f / big;
                 b = Bitmap.createScaledBitmap(b, Math.max(1, Math.round(b.getWidth() * f)), Math.max(1, Math.round(b.getHeight() * f)), true);
             }
             return b;

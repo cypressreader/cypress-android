@@ -82,7 +82,7 @@ public class CyExtrasPlugin extends Plugin {
     @PluginMethod
     public void features(PluginCall call) {
         try {
-            call.resolve(CyExtras.obj("{\"features\":[\"share\",\"media\",\"alerts\",\"pack\",\"widget\",\"back\",\"tts\",\"ttsSleep\",\"dsave\",\"dataSaver\",\"haptic\",\"episodes\"]}"));
+            call.resolve(CyExtras.obj("{\"features\":[\"share\",\"media\",\"alerts\",\"pack\",\"widget\",\"back\",\"tts\",\"ttsSleep\",\"dsave\",\"dataSaver\",\"haptic\",\"episodes\",\"shsave\",\"wentf\",\"paper\",\"lib\",\"saveto\"]}"));
         } catch (Throwable t) {
             call.reject("features failed: " + msg(t));
         }
@@ -241,6 +241,8 @@ public class CyExtrasPlugin extends Plugin {
             for (String n : new String[] { CyExtras.FILE_ITEMS, CyExtras.FILE_PACK, "bg_seen.json" }) new File(c.getFilesDir(), n).delete();
             File[] cs = c.getCacheDir().listFiles();
             if (cs != null) for (File f : cs) if (f.isFile() && (f.getName().startsWith("cyw_") || f.getName().equals("open-book.epub"))) f.delete();
+            // backups that were shared and a downloaded update
+            for (String n : new String[] { "share", "apk" }) { File[] in = new File(c.getCacheDir(), n).listFiles(); if (in != null) for (File f : in) f.delete(); }
             // what sites left behind in the hidden browser, and the downloaded voice
             try { android.webkit.CookieManager.getInstance().removeAllCookies(null); } catch (Throwable t) { /* no WebView */ }
             try { android.webkit.WebStorage.getInstance().deleteAllData(); } catch (Throwable t) { /* no WebView */ }
@@ -261,6 +263,7 @@ public class CyExtrasPlugin extends Plugin {
         try {
             Context c = getContext();
             android.os.PowerManager pm = (android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE);
+            r.put("muted", CyExtras.prefs(c).getBoolean("did_mute", false));
             r.put("powerSave", pm != null && pm.isPowerSaveMode());
             android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
             r.put("metered", cm != null && cm.isActiveNetworkMetered());
@@ -315,6 +318,37 @@ public class CyExtrasPlugin extends Plugin {
             call.resolve(CyExtras.obj(s));
         } catch (Throwable t) {
             call.reject("packGet failed: " + msg(t));
+        }
+    }
+
+    /** The library in one small file: the only thing Android's own backup may take along (scripts/prepare_android.py). */
+    @PluginMethod
+    public void libPut(PluginCall call) {
+        try {
+            File d = new File(getContext().getFilesDir(), "library");
+            d.mkdirs();
+            CyExtras.writeFile(new File(d, "library.json"), call.getString("t", ""));
+            call.resolve();
+        } catch (Throwable t) {
+            call.reject("libPut failed: " + msg(t));
+        }
+    }
+
+    @PluginMethod
+    public void libGet(PluginCall call) {
+        JSObject r = new JSObject();
+        String s = CyExtras.readFile(new File(getContext().getFilesDir(), "library/library.json"));
+        if (s != null) r.put("t", s);
+        call.resolve(r);
+    }
+
+    /** The morning paper made at night (CyPaper): what is in it and where its files are; empty when there is none. */
+    @PluginMethod
+    public void paperGet(PluginCall call) {
+        try {
+            call.resolve(CyExtras.obj(CyPaper.forApp(getContext()).toString()));
+        } catch (Throwable t) {
+            call.reject("paperGet failed: " + msg(t));
         }
     }
 
@@ -382,6 +416,22 @@ public class CyExtrasPlugin extends Plugin {
             call.resolve(CyExtras.obj("{\"link\":\"" + (link == null ? "" : link.replace("\\", "\\\\").replace("\"", "\\\"")) + "\"}"));
         } catch (Throwable t) {
             call.reject("widgetSaved failed: " + msg(t));
+        }
+    }
+
+    /** Links saved from the phone's share list while the app was closed: {items:[{u,t}]}, handed over once. */
+    @PluginMethod
+    public void shareSaved(PluginCall call) {
+        try {
+            String q;
+            synchronized (CySaveActivity.class) {
+                android.content.SharedPreferences p = CyExtras.prefs(getContext());
+                q = p.getString("share_save", "[]");
+                p.edit().remove("share_save").apply();
+            }
+            call.resolve(CyExtras.obj("{\"items\":" + q + "}"));
+        } catch (Throwable t) {
+            call.reject("shareSaved failed: " + msg(t));
         }
     }
 

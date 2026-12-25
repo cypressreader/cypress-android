@@ -23,11 +23,16 @@
  *   node scripts/edition/pick.js --json cand.json     # write the candidates for gather.js
  *   node scripts/edition/pick.js --hours 48           # how far back a story may be (default 36)
  */
+const {company}=require('./company');
 const fs=require('fs'),path=require('path'),https=require('https'),{openApp}=require('./app');
 
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const WIDE=process.argv.includes('--wide');/* read the swept publishers too - see the note in the catalogue read below */
 const OUT=arg('--json'),HOURS=Number(arg('--hours')||36);
+/* THE REHEARSAL (25 Dec 2026): --keep file.json.gz saves the morning's headlines as read, before anything is picked; --replay file.json.gz
+   picks an issue from such a morning again, with the clock set to it and nothing read from the network. tests/edition_rehearsal.js. */
+const KEEP=arg('--keep'),REPLAY=arg('--replay'),zlib=require('zlib');
+const RP=REPLAY?JSON.parse(zlib.gunzipSync(fs.readFileSync(REPLAY))):null;if(RP){if(arg('--at'))RP.now=Date.parse(arg('--at'));RP.items=RP.items.filter(a=>a.date<=RP.now);const T=RP.now;Date.now=()=>T}
 /* A PUBLISHER WHO ASKS TO BE LEFT OUT IS LEFT OUT (David, 8 Dec 2026). cypressreader.com tells publishers to write in;
    their site goes in left-out.json and from the next edition no feed of theirs is read and no story of theirs is
    printed, as the lead or as one of the other outlets beside it. */
@@ -241,12 +246,14 @@ const DESK=[
  {name:'Obituary',n:1,any:1,first:1,
   find:/\b(dies|died|dead) at \d{2,3}\b(?!\s+[A-Z])|\b(dies|died) aged \d{2,3}\b|\bobituary\b|\b(19|20)\d\d\s*[\u2013\u2014-]\s*20\d\d\b/i,
   not:/\b(found dead|shot dead|stabbed|crash|fire|collapse|accident|police|suspect|arrest\w*|charged)\b/i},
- {name:'Long read',not:SPORTY,n:1,slow:1,cats:['Knowledge'],
+ {name:'Long read',not:SPORTY,n:1,slow:1,month:1,/* a month to look back over: too few long pieces come in a week (25 Dec 2026) */cats:['Knowledge'],
   outlets:['Longreads','Aeon','Knowable Magazine','Wait But Why','Farnam Street','Quanta Magazine','Granta','JSTOR Daily','Nautilus','The Atlantic']},
  /* IDEAS: an essay or an argument about how things are - shorter than a Long read, which chooses first from the same shelf */
  {name:'Ideas',n:1,slow:1,outlets:['Aeon','Big Think','Farnam Street','Wait But Why','Ness Labs','Mark Manson','James Clear','Cal Newport','Undark Magazine','Nautilus','JSTOR Daily','Knowable Magazine','Quanta Magazine','Psyche'],
   not:new RegExp(SPORTY.source+'|^\\d+\\b|\\b(podcast|episode|newsletter|quiz|book club|webinar)\\b','i')},
- {name:'Back page',n:1,cats:['Good news']},
+ /* a headline that hides its own subject is a tease, and this magazine prints none (STYLEBOOK 2.4) */
+ {name:'Back page',n:1,cats:['Good news'],outlets:['Atlas Obscura','Smithsonian','Mongabay','Reasons to Be Cheerful'],
+  not:new RegExp(newsNot.source+"|\\b(doing something|the answer (was|is|will)|can['’]t (unsee|unhear|stop)|you won['’]t believe|what happened next|here['’]s (why|what)|this (one|simple|is why|is what)|for the best reason|had no idea|didn['’]t expect|reason will|blew (up|my)|wait (for|until))\\b",'i')},
 ];
 
 /* TWO EDITIONS, AND THE SECOND IS ITS OWN MAGAZINE AT THE FRONT (David, 2026-11-28: "Make the International
@@ -286,6 +293,21 @@ const INTL=[
  {name:'Business',find:MONEY,not:newsNot,n:3,
   outlets:['The Guardian Business','BBC Business','Reuters','The Economist','City A.M.','BusinessWorld Online','The Hindu BusinessLine','Business Today','Forbes India','CNBC','Fortune','FlightGlobal']},
  ...DESK.filter(d=>!['Home','World','Business'].includes(d.name))];
+const BACKHALF=new Set(['Review','Explainer','In pictures','Obituary','Back page']);
+/* AMERICA'S HOME NEWS STAYS ON AMERICA'S PAGES (David's pick, 25 Dec 2026). A story about America alone (no other country in the headline): at most one in
+   Around the world, first only when it is the most reported story of the day; in the International edition's Explainer, Obituary, Long read and Life it waits
+   until another good one has been looked for (`last`: the second pass). No third story about one country while another country's waits. In Business, a
+   headline built on one country's initials waits the same way. */
+const LANDS={America:USA,Britain:/\b(UK|Britain|British|England|Scotland|Wales|London)\b/,China:/\b(China|Chinese|Beijing)\b/,Russia:/\b(Russian?s?|Moscow|Putin|Kremlin)\b/,Ukraine:/\b(Ukrain\w+|Kyiv|Zelensk\w+)\b/,Israel:/\b(Israelis?|Israel|Netanyahu|Gaza|West Bank|Palestin\w+|Hamas)\b/,Iran:/\b(Iran\w*|Tehran)\b/,India:/\b(India|Indian|Delhi|Mumbai|Modi)\b/,Japan:/\b(Japan\w*|Tokyo)\b/,Korea:/\b(Korean?|Seoul|Pyongyang)\b/,France:/\b(France|French|Paris|Macron)\b/,Germany:/\b(German\w*|Berlin)\b/,Australia:/\b(Australian?s?|Sydney|Melbourne)\b/,Canada:/\b(Canad\w+|Ottawa|Toronto)\b/,Mexico:/\b(Mexic\w+)\b/,
+ else:/\b(Europe\w*|EU|Taiwan\w*|Pakistan\w*|Afghan\w*|Syria\w*|Leban\w*|Yemen\w*|Iraq\w*|Turk(?:ey|ish)|Egypt\w*|Saudi|Africa\w*|Nigeria\w*|Kenya\w*|Sudan\w*|Congo\w*|Ethiopia\w*|Brazil\w*|Argentin\w*|Venezuel\w*|Colombia\w*|Cuba\w*|Greenland|Denmark|Danish|Poland|Polish|Spain|Spanish|Ital(?:y|ian\w*)|Ireland|Irish|Netherlands|Dutch|Belgi\w+|Swed\w+|Norw\w+|Finland|Finnish|Greece|Greek|Hungar\w+|Romania\w*|Serbia\w*|Philippin\w*|Vietnam\w*|Thai\w*|Indonesia\w*|Malaysia\w*|Singapore|Myanmar|Bangladesh\w*|Sri Lanka\w*|Nepal\w*|New Zealand|Peru\w*|Chile\w*|Haiti\w*|Vatican|Pope|NATO|UN|United Nations)\b/};
+const landsOf=t=>Object.keys(LANDS).filter(k=>LANDS[k].test(t||'')),homeUS=t=>{const l=landsOf(t);return l.length===1&&l[0]==='America'};
+const INITIALS=/\b(?!(?:US|USA|UK|EU|UN|UAE|AI|CEOs?|CFO|IPOs?|GDP|OPEC|IMF|ECB|WTO|NATO|IBM|BMW|EVs?|SUVs?|TV|IT|HSBC|UBS|BP|TSMC|LG|ESG|ETFs?|OECD|BRICS|LNG|PCs?|CNBC|BBC)\b)[A-Z]{3,6}\b/;
+const PASS=(d,g,mine,id,top,last)=>{if(id!=='int')return false;const t=g.title||'',T=x=>x.title||x.t||'';
+ if(d.name==='Around the world'){if(homeUS(t)&&(mine.some(x=>homeUS(T(x)))||!mine.length&&g.link!==(top||{}).link))return true;
+  if(!last){const l=landsOf(t).filter(k=>k!=='else')[0];if(l&&mine.filter(x=>landsOf(T(x))[0]===l).length>=2)return true}return false}
+ if(last)return false;
+ if(/^(Explainer|Obituary|Long read|Life)$/.test(d.name))return homeUS(t);
+ return d.name==='Business'&&INITIALS.test(t)};
 const EDITIONS=[
  {id:'us',name:'US Edition',regions:['US'],fallback:true,desk:DESK},
  {id:'int',name:'International Edition',
@@ -326,6 +348,7 @@ const get=async(ctx,url,site)=>{
    visit each, about a second and a half - and one that does not land on the outlet's own site is dropped,
    because the search can answer with another publisher's version of the story. */
 async function resolve(tab,app,g){
+ if(RP)return true;
  if(!/news\.google\.com/.test(g.link))return true;
  try{
   await tab.goto(g.link,{waitUntil:'domcontentloaded',timeout:20000});
@@ -399,8 +422,9 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
  const sites=await page.evaluate(us=>us.map(u=>siteOf({url:u})),feeds.map(f=>f.url));
  feeds.forEach((f,i)=>f.site=sites[i]);
 
- process.stdout.write('reading '+feeds.length+' feeds ');
- const got=await pool(feeds,12,async f=>{const r=await get(app.ctx,f.url,f.site);process.stdout.write(r.xml?(r.via?'r':'.'):'x');return{f,...r}});
+ if(RP)await page.evaluate(T=>{Date.now=()=>T},RP.now);else process.stdout.write('reading '+feeds.length+' feeds ');
+ if(RP){feeds.length=0;feeds.push(...RP.feeds)}
+ const got=RP?[]:await pool(feeds,12,async f=>{const r=await get(app.ctx,f.url,f.site);process.stdout.write(r.xml?(r.via?'r':'.'):'x');return{f,...r}});
  process.stdout.write('\n');
  const ok=got.filter(g=>g.xml),bad=got.filter(g=>!g.xml);
 
@@ -411,9 +435,9 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     is the finished list of groups. Each batch is parsed, filtered and thrown away; what is kept is the small
     part of every story the edition needs. */
  await page.evaluate(()=>{window.__we=[]});
- const BATCH=20;
+ const BATCH=20,LONG=new Set(DESKS.filter(d=>d.month).flatMap(d=>[...d.from]));
  for(let i=0;i<ok.length;i+=BATCH){
-  const part=ok.slice(i,i+BATCH).map(g=>({f:{id:g.f.id,url:g.f.url,title:g.f.title},xml:g.xml}));
+  const part=ok.slice(i,i+BATCH).map(g=>({f:{id:g.f.id,url:g.f.url,title:g.f.title,month:LONG.has(g.f.outlet)},xml:g.xml}));
   await page.evaluate(({part,hours})=>{
    const cut=Date.now()-Math.max(hours,168)*36e5;/* a week is read; each desk then applies its own window (see `slow`) */
    /* the app's own filters, so the edition refuses what the lists already refuse: a shopping deal, a promo for
@@ -438,7 +462,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
    for(const g of part){
     let r=null;try{r=parse(g.xml,{id:g.f.id,url:g.f.url,title:g.f.title})}catch(e){continue}
     for(const a of (r&&r.list)||[]){
-     if(!a.date||a.date<cut)continue;
+     if(!a.date||a.date<(g.f.month?Date.now()-720*36e5:cut))continue;
      if(junkItem(a)||dealItem(a)||promoItem(a)||notNews(a))continue;
      /* only what the edition needs from a story, so a day's worth fits in the page */
      window.__we.push({feedId:a.feedId,title:a.title,link:a.link,date:a.date,img:a.img||'',summary:a.summary||'',author:a.by||a.author||''});
@@ -447,6 +471,8 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   },{part,hours:HOURS});
   for(const g of ok.slice(i,i+BATCH))g.xml='';/* and let Node drop it too */
  }
+ if(KEEP)fs.writeFileSync(KEEP,zlib.gzipSync(JSON.stringify({now:Date.now(),feeds,items:await page.evaluate(()=>window.__we.map(a=>({...a,summary:String(a.summary).slice(0,300)})))}),{level:9}));
+ if(RP)await page.evaluate(l=>{window.__we=l},RP.items);
  const groups=await page.evaluate(()=>{
   /* each story's own feed summary, by address: group() keeps only the headline of the outlets it folds in, and the
      editing desk (desk.js) writes its one line from what SEVERAL outlets said, so their summaries travel too */
@@ -470,7 +496,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
  /* WHOSE PHOTOGRAPHS USUALLY CLEAR (expert review x15): clear.js keeps a running tally per outlet. When another
     outlet on the same desk carried the same story with a picture, and that outlet's pictures clear clearly more
     often (a quarter more, each seen at least four times), its copy is printed: the same story, a likelier photograph. */
- let PT={};try{PT=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../.github/edition/photo-tally.json'),'utf8'))}catch(e){}
+ let PT={};if(!RP)try{PT=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../.github/edition/photo-tally.json'),'utf8'))}catch(e){}
  const rate=o=>{const t=PT[o];return t&&t[0]>=4?t[1]/t[0]:null};
  const asLead=(g,m)=>({...g,title:m.t,link:m.l,feedId:m.f,img:m.img||'',summary:m.s||'',by:m.w||'',outlet:outletOf[m.f],site:siteFor[m.f]||'',
    more:[{f:g.feedId,l:g.link,t:g.title,img:g.img||'',s:g.summary||'',w:g.by||''},...g.more.filter(x=>x!==m)]});
@@ -486,10 +512,10 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     that danger grows with every outlet added. Identical headlines therefore count once. */
  const plain=t=>String(t||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
  for(const g of groups){
-  const voices=new Map();/* outlet -> its headline, so one outlet cannot vote twice either */
-  voices.set(outletOf[g.feedId]||'',plain(g.title));
-  for(const m of g.more){const o=outletOf[m.f];if(o&&!voices.has(o))voices.set(o,plain(m.t))}
-  voices.delete('');
+  const voices=new Map(),houses=new Set();/* outlet -> its headline, so one outlet cannot vote twice either; nor can two desks of one company (company.js, 25 Dec 2026) */
+  const vote=(o,t)=>{const h=company(o);if(o&&!houses.has(h)){houses.add(h);voices.set(o,plain(t))}};
+  vote(outletOf[g.feedId],g.title);
+  for(const m of g.more)vote(outletOf[m.f],m.t);
   g.outlets=[...voices.keys()];
   g.wire=new Set([...voices.values()]).size<voices.size;/* at least two told it in the very same words */
   g.n=new Set([...voices.values()]).size;
@@ -505,9 +531,12 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     so inside 36 hours Ideas found nothing and Long read one story (trial, 29 Nov). A desk marked `slow` takes
     anything from the last seven days - and because that would print the same essay in fourteen issues running,
     the edition file carries `seen`, a short list of what those pages have already printed (compose.js keeps it). */
- const weH=l=>{let h=5381;for(const c of String(l))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
- let SEEN=new Set();try{SEEN=new Set(JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../docs/app/world-edition.json'),'utf8')).seen||[])}catch(e){}
- const stale=(d,g)=>d.slow?SEEN.has(weH(g.link)):(now-(g.date||now))>HOURS*HOUR;
+ const {h:weH,names}=require('./remember');
+ const BACK=new Map();let SEEN=new Set(),SHELF=[];if(!RP)try{const L=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../docs/app/world-edition.json'),'utf8'));SEEN=new Set(L.seen||[]);for(const x of L.back||[])if(now-Date.parse(x.at)<7*24*36e5)BACK.set(x.o,(BACK.get(x.o)||0)+1);SHELF=(L.shelf||[]).filter(x=>x&&x.l&&x.t)}catch(e){}
+ /* printed once is printed: the back half never repeats a piece, nor an obituary a person; a news page may return to a story only through a report it has not printed (`fresh`) */
+ const once=(d,g)=>SEEN.has(weH(g.link))||d.name==='Obituary'&&names(g.title).some(n=>SEEN.has(n))||d.name==='Back page'&&(BACK.get(g.outlet)||0)>=2;
+ const fresh=(d,g)=>{if(!g||!SEEN.has(weH(g.link)))return g;if(d.slow||BACKHALF.has(d.name))return null;const m=g.more.find(x=>x.l&&d.from.has(outletOf[x.f])&&!SEEN.has(weH(x.l)));return m?asLead(g,m):null};
+ const stale=(d,g)=>(d.slow||BACKHALF.has(d.name))&&once(d,g)||now-(g.date||now)>(d.slow?(d.month?720:168):HOURS)*HOUR;
  for(const g of groups){
   const age=(now-(g.date||now))/HOUR;
   g.score=g.n+(age<=6?1:0)-(age>24?1:0);
@@ -558,7 +587,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
    const mine=[];
    for(let g of groups){
     if(mine.length>=d.n)break;
-    if(used.has(g.link)||stale(d,g)||!(g=ourLead(d,g))||used.has(g.link))continue;
+    if(used.has(g.link)||stale(d,g)||!(g=fresh(d,ourLead(d,g)))||used.has(g.link)||PASS(d,g,mine,E.id,groups[0]))continue;
     /* a desk that is a kind of story only takes a headline that is that kind */
     /* not a story on any desk, whatever the feed called it */
     if(notAStory(g.title,g.link))continue;
@@ -613,7 +642,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
    const mine=got.get(d.name)||[];let extra=0;
    for(let g of groups){
     if(extra>=max)break;
-    if(used.has(g.link)||stale(d,g)||!(g=ourLead(d,g))||used.has(g.link))continue;
+    if(used.has(g.link)||stale(d,g)||!(g=fresh(d,ourLead(d,g)))||used.has(g.link)||PASS(d,g,mine,E.id,groups[0],1))continue;
     if(notAStory(g.title,g.link))continue;
     if(d.find&&!d.find.test(g.title||''))continue;
     if(d.not&&d.not.test(g.title||''))continue;
@@ -653,6 +682,13 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   for(const d of E.desk)await more(d,d.n>=5?d.n:Math.max(2,d.n+1),{spare:1});
   /* printed in the order they are written, whatever order they chose in */
   for(const d of E.desk)sections.push({name:d.name,places:d.n,...(d.slow?{slow:1}:{}),stories:got.get(d.name)||[]});
+  /* THE SHELF (David's pick, 25 Dec 2026: every evening issue has a Long read, a piece From the archive and an Ideas piece). Pieces the
+     reviewer read and kept but had no place for wait in the issue file for up to 30 days (edit.js writes `shelf`). The evening issue offers
+     two of them on each of those pages as its last stand-bys: opened and read again like the rest, so a page that vanished or a piece that
+     went out of date never prints. Mornings may stay short. */
+  if(!RP&&+new Date(now).toLocaleString('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'})>=12)for(const sec of sections){
+   const have=new Set(sections.flatMap(s=>s.stories.map(x=>x.l)));
+   for(const x of SHELF.filter(x=>x.sec===sec.name&&!have.has(x.l)&&!SEEN.has(weH(x.l))).slice(0,2))sec.stories.push({t:x.t,o:x.o,l:x.l,n:1,dek:x.dek||'',img:'',date:Date.parse(x.pd)||0,outlets:[x.o],...(x.by?{by:x.by}:{}),sibs:[],spare:1})}
   editions.push({id:E.id,name:E.name,regions:E.regions,fallback:!!E.fallback,sections});
  }
  /* the US edition is the one printed in the report and the one the old files called "sections" */
@@ -678,7 +714,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
  /* THE REST OF THE DAY, for the editing desk (desk.js): every story two or more newsrooms told, whether or not a
     desk took it. group() only joins headlines that are nearly the same words, so one event can sit here as two
     or three groups; the desk reads this list to find them and add their newsrooms to the story's count. */
- const rest=groups.filter(g=>g.n>=2).sort((a,b)=>b.n-a.n).slice(0,250).map(g=>({t:ownWords(g.title,g.outlet),l:g.link,n:g.n,outlets:g.outlets}));
+ const rest=groups.filter(g=>g.n>=2&&now-(g.date||now)<168*HOUR).sort((a,b)=>b.n-a.n).slice(0,250).map(g=>({t:ownWords(g.title,g.outlet),l:g.link,n:g.n,outlets:g.outlets}));
  if(OUT){fs.writeFileSync(OUT,JSON.stringify({picked:new Date().toISOString(),hours:HOURS,sampled,
    lead:lead?[lead.si,lead.ti]:null,sections,editions,pool:rest},null,1));console.log('written to '+OUT)}
  await app.close();

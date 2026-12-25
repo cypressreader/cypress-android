@@ -11,7 +11,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    S.feeds.slice(0,4).forEach((f,fi)=>{items[f.id]=Array.from({length:12},(_,i)=>({feedId:f.id,title:'Story '+fi+' '+i+' about unique '+['a','b','c','d','e','f','g','h','i','j','k','l'][i]+' '+T[(i+fi*3)%10].split(' ')[1],link:'https://w.test/'+fi+'/'+i,date:now-(i*.8+fi*.3)*3600e3,summary:'x',img:''}));state[f.id]='ok'});
    /* this morning's edition held the older half */
    const all=S.feeds.slice(0,4).flatMap(f=>items[f.id]);const old=all.filter(a=>a.date<now-3*3600e3).map(a=>a.link);
-   const d=new Date();S.edprev={k:edKey().slice(0,-1)+'m',l:old,t:now-4*3600e3,cov:{}};S.edn=null;S.welcome=0;S.sel='today';render();await w(900);
+   const d=new Date();S.edprev={k:edKey().slice(0,-1)+'m',l:old,t:now-4*3600e3,cov:{}};S.edn=null;S.dmore=edKey();S.welcome=0;S.sel='today';render();await w(900);
    const g=document.querySelector('#grid'),sec=(g.querySelector('#dsec-since')||{}).parentElement,n1=sec?sec.querySelectorAll('.dd-i').length:0;
    [...sec?sec.querySelectorAll('.card[data-i]'):[]].forEach(c=>S.read[c.getAttribute('data-href')]=1);render();await w(700);
    const n2=document.querySelectorAll('.ddiff .dd-i').length;

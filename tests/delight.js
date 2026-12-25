@@ -25,7 +25,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
  ck('reader follows the system text size',Math.abs(parseFloat(r.fs13)-r.base*1.3)<.6&&parseFloat(r.fsOff)===r.base,JSON.stringify(r));
  ck('copy says sites',/Covered by 3 sites/.test(r.why),r.why);
  /* (the whole-edition PDF was removed in 1.84; the per-story PDF and Kindle exports remain) */
- ck('Today offers the cover share beside Catch me up',r.btns.includes('Share this cover')&&r.btns.some(x=>/^Catch me up/.test(x)),JSON.stringify(r.btns));
+ ck('Today offers the cover share and the 10-minute version',r.btns.includes('Share this cover')&&r.btns.some(x=>/^10-minute/.test(x)),JSON.stringify(r.btns));
  ck('no page errors',!errs.length,errs[0]);await b.close();
  console.log('delight',bad?bad+' FAILED':'all passed');process.exit(bad?1:0);
 })();

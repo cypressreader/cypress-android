@@ -24,7 +24,7 @@ const R=await p.evaluate(async()=>{
  o.after=(document.querySelector('#pop .pfi2')||{}).textContent;o.calls=calls;
  pop();await new Promise(r=>setTimeout(r,100));o.cached=[...document.querySelectorAll('#pop .pfi2')].some(e=>/Posts about/.test(e.textContent));
  const before=calls;const second=document.querySelectorAll('#pop .pfi')[0];second.click();await new Promise(r=>setTimeout(r,500));o.calls2=calls-before;
- window.findFeed=async()=>{throw new Error('x')};const third=document.querySelectorAll('#pop .pfi')[0];if(third){const par=third.parentElement;third.click();await new Promise(r=>setTimeout(r,500));o.fail=par.lastElementChild.textContent}
+ window.findFeed=async()=>{throw new Error('x')};const third=[...document.querySelectorAll('#pop .pfi')].find(b=>!b.parentNode.querySelector('.pfi2'));if(third){const par=third.parentElement;third.click();await new Promise(r=>setTimeout(r,500));o.fail=par.lastElementChild.textContent}
  window.findFeed=of;return o});
 ck('daily',/Posts about 7 a week|about 1 a day|about once a day|a day/.test(R.daily)&&/last story/.test(R.daily),R.daily);
 ck('weekly',/about once a week/.test(R.weekly),R.weekly);

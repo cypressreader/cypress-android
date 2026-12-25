@@ -1,25 +1,21 @@
 /* The speed limit (David 2026-12-04, e6): 'a build that is slower does not go out'.
-   Runs the timing tool on the slowed-down phone AND the unfolded Fold (expert review x17) and compares what a reader
-   feels - how long until the first story card, until a story's words show, until a story closes, the worst frame while
-   turning a page - with each screen's own ceilings in limits.json (measured + 25%). A breach is measured a second time
-   before it counts, because one run on a shared build machine can be unlucky. A screen listed in `report_only` prints
-   its result but cannot fail the build. `node tools/perf/limit.js` ; `--set` prints fresh ceilings (measured x 1.25)
-   for both screens to paste into limits.json after a deliberate change. `VWS=phone` times one screen only. */
-const {execFileSync}=require('child_process'),fs=require('fs'),path=require('path');
-const LIM=JSON.parse(fs.readFileSync(path.join(__dirname,'limits.json'),'utf8'));
-const PICK={'cold start (stored stories)':['firstCardMs'],'open a story (first time)':['textShownMs'],'open the same story again':['textShownMs'],'next story (swipe to next)':['textShownMs'],'close the story':['ms'],'switch back to Daily':['ms'],'turn page 1':['maxFrameMs'],'turn page 2':['maxFrameMs'],'turn page 3':['maxFrameMs']};
-function run(vw){const out=execFileSync('node',[path.join(__dirname,'perf.js')],{encoding:'utf8',env:Object.assign({},process.env,{VW:vw}),maxBuffer:1<<26,timeout:15*6e4});const m={};
- for(const l of out.split('\n')){const x=l.match(/^== (.+?) (\{.*\})\s*$/);if(!x||!PICK[x[1]])continue;let o;try{o=JSON.parse(x[2])}catch(e){continue}for(const k of PICK[x[1]])if(typeof o[k]==='number')m[x[1]+' / '+k]=o[k]}return m}
-const VWS=(process.env.VWS||'phone,fold').split(',').filter(v=>LIM[v]),SET=process.argv.includes('--set');
-let failed=0;const fresh={};
-for(const vw of VWS){
- const L=LIM[vw],over=m=>Object.keys(L).filter(k=>!(k in m)||m[k]>L[k]);
- let m=run(vw);
- if(SET){fresh[vw]={};for(const k in m)fresh[vw][k]=Math.ceil(m[k]*1.25/10)*10;continue}
- let bad=over(m);if(bad.length){console.log(vw+': over the limit, measuring again: '+bad.join('; '));const m2=run(vw);for(const k in m2)m[k]=Math.min(m[k]==null?1e9:m[k],m2[k]);bad=over(m)}
- const soft=(LIM.report_only||[]).includes(vw);
- for(const k in L)console.log((bad.includes(k)?(soft?'SLOW ':'FAIL '):'ok   ')+vw+' / '+k+': '+(k in m?m[k]:'not measured')+' ms (limit '+L[k]+')');
- if(bad.length&&!soft)failed++;
-}
-if(SET){console.log(JSON.stringify(fresh,null,1));process.exit(0)}
-process.exit(failed?1:0);
+   25 Dec 2026: it compares the new app with the LAST RELEASE, both timed on this same machine in alternating pairs. Fixed
+   ceilings let a slow slide through and tripped on a slow machine. A build stops only when the middle result is more than
+   15% (and 25 ms) slower AND at least five of seven pairs agree. limits.json keeps the old ceilings as a last-resort roof.
+   `node tools/perf/limit.js` ; OLD=file compares with that copy; PAIRS=n; VW=fold for the open Fold. */
+const {execFileSync}=require('child_process'),fs=require('fs'),path=require('path'),os=require('os');
+const R=path.resolve(__dirname,'../..'),VW=process.env.VW||'phone',N=+(process.env.PAIRS||7),ROOF=JSON.parse(fs.readFileSync(path.join(__dirname,'limits.json'),'utf8'))[VW]||{};
+const PICK={'cold start (stored stories)':['firstCardMs','the first story card'],'Daily: scroll down':['slowFrames','slow frames, scrolling The Daily'],'switch to All Stories':['ms','switching to All Stories'],'All Stories: scroll down':['slowFrames','slow frames, scrolling All Stories'],'switch back to Daily':['ms','switching back to The Daily'],'open a story (first time)':['textShownMs','opening a story'],'open the same story again':['textShownMs','opening it again'],'next story (swipe to next)':['textShownMs','the next story'],'close the story':['ms','closing a story']};
+function run(app){const out=execFileSync('node',[path.join(__dirname,'perf.js')],{encoding:'utf8',env:{...process.env,APP:app,VW,FLOWS:'boot,scroll,open,close,reopen',OLD:''},maxBuffer:1<<26,timeout:6*6e4}),m={};
+ for(const l of out.split('\n')){const x=l.match(/^== (.+?) (\{.*\})\s*$/);if(!x||!PICK[x[1]])continue;try{const v=JSON.parse(x[2])[PICK[x[1]][0]];if(typeof v==='number')m[x[1]]=v}catch(e){}}return m}
+let old=process.env.OLD;
+if(!old){old=path.join(os.tmpdir(),'last-release.html');fs.writeFileSync(old,execFileSync('node',[R+'/scripts/last-page.js'],{encoding:'utf8',maxBuffer:1<<27}));console.log('comparing with the last release')}
+const now=process.env.APP||R+'/www/index.html',A=[],B=[];
+for(let i=0;i<N;i++){const one=i%2?[[now,B],[old,A]]:[[old,A],[now,B]];for(const [f,L] of one)L.push(run(f));console.log('pair '+(i+1)+' of '+N+' done')}
+const mid=l=>{const s=l.slice().sort((x,y)=>x-y);return s.length%2?s[s.length>>1]:(s[s.length/2-1]+s[s.length/2])/2};let bad=0;
+for(const k in PICK){const p=A.map((a,i)=>[a[k],B[i][k]]).filter(x=>x[0]!=null&&x[1]!=null),ms=PICK[k][0]!=='slowFrames',u=ms?' ms':'';
+ if(p.length<N-1){console.log('FAIL '+PICK[k][1]+': not measured');bad++;continue}
+ const o=mid(p.map(x=>x[0])),n=mid(p.map(x=>x[1])),worse=x=>x[1]>x[0]*1.15&&x[1]-x[0]>(ms?25:4),agree=p.filter(worse).length;
+ const slow=worse([o,n])&&agree>=Math.ceil(N*.7),roof=ROOF[k+' / '+PICK[k][0]],over=roof&&n>roof*2;if(slow||over)bad++;
+ console.log((slow||over?'FAIL ':'ok   ')+PICK[k][1]+': '+Math.round(n)+u+', was '+Math.round(o)+u+(slow?' (slower in '+agree+' of '+p.length+' pairs)':over?' (far over the ceiling)':''))}
+console.log(bad?'This build is slower than the last one, so it does not go out.':'No slower than the last release.');process.exit(bad?1:0);

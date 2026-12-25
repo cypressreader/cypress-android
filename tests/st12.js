@@ -26,19 +26,12 @@ ck('very short posts flagged',R.thin.includes('thin'));
 ck('stale site flagged',R.stale.includes('stale'));
 ck('a failing check never warns',R.err.length===0,JSON.stringify(R.err));
 ck('feed with full text in the feed is not tested against the page',R.richFeed.length===0,JSON.stringify(R.richFeed));
-// flow: stub the check, press Add on a catalogue row, cancel -> nothing added; add anyway -> added
-const flow=async(answer)=>{
- await p.evaluate(()=>{window.__orig=window.feedIssues;window.feedIssues=async()=>[{k:'links'}]});
- const before=await p.evaluate(()=>S.feeds.length);
- await p.evaluate(()=>{const u='https://zeta.test/feed';addVerified(u,'Zeta','Tech',null)});
- await p.waitForSelector('#ask',{timeout:8000});
- const txt=await p.evaluate(()=>document.querySelector('#ask').textContent);
- await p.click(answer==='ok'?'#ask [data-a="1"]':'#ask [data-a="0"]');
- await p.waitForTimeout(800);
- const after=await p.evaluate(()=>S.feeds.length);
- await p.evaluate(()=>{window.feedIssues=window.__orig});return {before,after,txt}};
-const c=await flow('cancel');ck('warning shown with the reason',/lists of links/.test(c.txt)&&/Add anyway/.test(c.txt),c.txt);ck('cancel adds nothing',c.after===c.before,JSON.stringify(c));
-const a=await flow('ok');ck('add anyway adds the feed',a.after===a.before+1,JSON.stringify(a));
-const off=await p.evaluate(async()=>{S.fcheck=false;window.feedIssues=async()=>[{k:'links'}];const r=await preCheck('https://eta.test/feed','Eta','<rss><channel><title>x</title></channel></rss>');S.fcheck=true;return r});
-ck('setting off skips the check',off==='ok');
+// flow: Add follows the site at once; what the check finds afterward is one quiet note with a way to remove it, never a question box
+const R2=await p.evaluate(async()=>{const o=window.feedIssues,ff=window.findFeed,w=ms=>new Promise(r=>setTimeout(r,ms));window.feedIssues=async()=>[{k:'links'}];
+ window.findFeed=async u=>({url:u,xml:'<rss version="2.0"><channel><title>Z</title>'+[1,2,3,4].map(i=>'<item><title>S'+i+'</title><link>https://zeta.test/'+i+'</link><pubDate>'+new Date().toUTCString()+'</pubDate></item>').join('')+'</channel></rss>'});
+ const n0=S.feeds.length;addVerified('https://zeta.test/feed','Zeta','Tech',null);const now=S.feeds.length-n0;addVerified('https://zeta.test/feed','Zeta','Tech',null);const twice=S.feeds.length-n0;
+ const say=await preCheck('https://zeta.test/feed','Zeta');await w(600);const ask=!!document.querySelector('#ask'),t=document.querySelector('#toast').textContent;
+ S.fcheck=false;const off=await preCheck('https://zeta.test/feed','Zeta');S.fcheck=true;addVerified('https://www.reddit.com/r/x/.rss','X','Tech',null);const red=S.feeds.length-n0;window.feedIssues=o;window.findFeed=ff;return {now,twice,say,ask,t,off,red}});
+ck('Add follows the site at once',R2.now===1,JSON.stringify(R2));ck('never the same site twice',R2.twice===1,JSON.stringify(R2));
+ck('the check says what it found, with no question box',/links to other sites/.test(R2.say)&&!R2.ask,JSON.stringify(R2));ck('setting off skips the check',R2.off==='',JSON.stringify(R2));ck('Reddit is refused here too',R2.red===1,JSON.stringify(R2));
 console.log(pass+' passed, '+fail+' failed');log.forEach(l=>console.log(l));await b.close()})()
