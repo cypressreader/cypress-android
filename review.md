@@ -1,14 +1,16 @@
 # A second look at the app change
 
-Read Dec 25, 1:46 AM Pacific, against `origin/main` (17,472 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 25, 2:38 AM Pacific, against `origin/main` (21,235 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** The dialog is given `alt:'Until I unmute it'`, and `wkk` is true only when the result is exactly `true`. If the dialog returns a string for the alt button, or a truthy non-true value for the OK button, the choice is read the wrong way round. Cancel is also now treated as falsy and aborts, so the two  
-  `if(!wk)return;const wkk=wk===true;S.mute.push(w);if(wkk)S.muteT[w]=Date.now()+6048e5;else`
-- **Likely wrong:** The owner shown to readers is factually wrong: Vox Media is not owned by Lupa Systems. This is wrong ownership text in the media-info list.  
+- **Likely wrong:** The catch only handles 'yt', so every other error (timeout, network failure) is now silently swallowed, whereas before it fell through to the default handling.  
+  `if(e==='yt'){toast('YouTube didn’t answer. Try again in a minute.');return null}}`
+- **Likely wrong:** Assigns to `extra`, which is likely a const or not in scope, so it throws; the statement also wipes `extra` unconditionally, making the preceding `if(!list.length)` pointless.  
+  `const at=(String(q||'').match(/^@([\w-]{2,})$/)||[])[1];if(at){if(!list.length)extra='';extra='';}`
+- **Likely wrong:** The dialog's alt button result is probably not `true`, so 'Until I unmute it' may be treated as cancel or misread, and the `wk===true` check mixes up the outcomes.  
+  `if(!wk)return;const wkk=wk===true;S.mute.push(w);`
+- **Likely wrong:** The ownership information for Vox Media is wrong: Lupa Systems is not its owner, so readers see a false owner.  
   `['vox.com','Lupa Systems (James Murdoch)','Mixed','United`
-- **Likely wrong:** The Verge is owned by Vox Media, not Penske Media, so the ownership text a reader sees is wrong.  
+- **Likely wrong:** CNN is wrongly listed as owned by Skydance; this is a visible factual error.  
+  `['cnn.com','Skydance','Mixed','United`
+- **Likely wrong:** The Verge is owned by Vox Media, not Penske Media, so the owner shown to readers is wrong.  
   `['theverge.com','Penske`
-- **Likely wrong:** Engadget is owned by Yahoo, not Static Media, so the reader sees a wrong owner.  
-  `['engadget.com','Static Media','Ads','United`
-- **Likely wrong:** HuffPost is not controlled by Byron Allen; this is a wrong ownership claim shown to readers.  
-  `Inc. (controlled by Byron Allen)','Ads','United`
