@@ -222,6 +222,8 @@ html.hli::highlight(mark-r){background-color:rgba(255,120,150,.42)}
 #ptr.spin .lgm{animation:ptp 1s ease-in-out infinite}
 @keyframes ptp{50%{opacity:.4}}
 /* --- stage 4b: saved collections, history, clean-up, tips --- */
+.shband{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:72px;padding:0 0 6px}.shband h2{margin:0;font:400 30px/1.1 var(--hf,var(--disp,var(--serif)));color:var(--ink)}.shband p{flex:1;margin:0;padding-top:.5em;font:500 13px/1.3 var(--sans);color:var(--mut)}.shband .ib{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln)}#grid .svr{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0 12px}.svr .chip{flex:none;min-height:36px}
+#grid.list .srt{grid-column:1/-1;margin:22px 0 0;font:italic 400 20px var(--disp,var(--serif));color:var(--ink)}#grid.list .card.srr{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;min-height:0}#grid.list .card.srr.noimg{grid-template-columns:minmax(0,1fr)}#grid.list .card.srr>.cimg{width:64px;height:64px;border-radius:6px;object-fit:cover;margin:0}#grid.list .card.srr h3{margin:3px 0 0;font-size:18px;line-height:1.22}.srr .src{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}#grid .srr .src em{flex:none;font:600 12px var(--sans);letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--logo)}#grid.list .srr .src{overflow:visible}#grid.list .srr .sn{padding-left:0;margin-left:0}.srr .srs{margin:5px 0 0;font:400 14px/1.45 var(--sans);color:var(--mut)}.srr .srs b{color:var(--ink);font-weight:700}
 .schips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:2px 0 6px}
 .schips .chip{padding:7px 14px;border-radius:99px;border:1px solid var(--ln);font:600 13px var(--sans);background:var(--pn);color:var(--ink);min-height:36px}
 .schips .chip.on{background:var(--ink);color:var(--pn);border-color:var(--ink)}
@@ -230,8 +232,6 @@ html.hli::highlight(mark-r){background-color:rgba(255,120,150,.42)}
 /* pressing and holding on menus, settings and buttons no longer highlights their text; reading text, text boxes and code stay selectable */
 body>aside,.top,button,[role=tab],.segs,.chips,dialog:not(#sheet),.nav,.tg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 dialog input,dialog textarea,dialog select,dialog pre,dialog code,dialog [contenteditable],dialog .selectable,input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
-@media(max-width:699px){.schips.svm .svl{flex:0 0 100%}.schips.svm{gap:6px}.schips.svm .chip{padding:7px 12px}}/* on a phone the label has its own line and all four time choices share the next one */
-@media(max-width:360px){.schips.svm .chip{padding:7px 9px}}
 #cln,#tips{width:min(560px,94vw)}
 #cln .cr2{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--ln)}
 #cln .cr2 small{grid-column:2;color:var(--mut)}
@@ -1252,6 +1252,7 @@ body.split .card.act{outline:3px solid var(--logo);outline-offset:2px}
 #slpm{color:var(--mut);font-weight:400;font-size:12px}
 .stats{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;padding-bottom:30px}
 .shead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.shead h2{font:600 28px var(--serif)}
+.tmo30{grid-column:1/-1}.tmo30 p{margin:0;font:400 20px/1.2 var(--disp,var(--serif))}.tmo30 p b{display:inline;font:inherit;font-size:1.5em}.dmk{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}.dmk i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ln)}.dmk i.on{background:var(--logo);box-shadow:none}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .tile{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:14px 16px}
 .tile b{display:block;font:600 30px/1.1 var(--serif)}.tile b span{font-size:16px;font-weight:500}.tile small{color:var(--mut);font-size:13px}
@@ -3988,7 +3989,7 @@ html.calm #rd .body{letter-spacing:.012em;word-spacing:.06em}
 #hub .hcmp p{margin:6px 0 0;color:var(--mut)}
 #hub select{font:inherit;max-width:100%;margin-top:6px}
 
-.svm{margin-bottom:6px}.svl{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);align-self:center;margin-right:4px}
+
 
 html.txo #grid img,html.txo #rd img,html.txo #hub img,html.txo .dcv-art>img{display:none!important}
 .pku{margin:16px 0;padding:12px 14px;border:1px solid var(--ln,rgba(128,128,128,.3));border-radius:14px;font:400 14px/1.4 var(--sans)}
@@ -5718,6 +5719,7 @@ html.sqp :is(#toast,.tundo,.segs,.segs button,.tg,.tx2,#tabs,.sgrp h3,.arow,.cim
 .we-gwm{position:absolute;visibility:hidden;white-space:nowrap;font:italic 500 100px/1 var(--wd);letter-spacing:-.03em}.we-op.we-drp.we-gw::before{content:attr(aria-label);position:absolute;left:5cqw;bottom:13cqw;font:italic 500 var(--gw,31cqw)/.84 var(--wd);letter-spacing:-.03em;color:var(--wi);opacity:.075;white-space:nowrap;pointer-events:none}
 /* idea book 32: earlier issues stand as a shelf of small covers */
 /* issue covers (the end of the magazine, and the Magazines row on the Books page): a small copy of each issue's cover, its number, its date underneath */
+.wekr{grid-column:1/-1}.rkm.wekr{margin:14px 0 4px;font:italic 400 22px var(--disp,var(--serif))}.we-kp{margin:0;text-align:center}.we-kp .tx2{min-height:44px;font-size:14px;color:var(--wi,var(--ink))}
 .isr{list-style:none;margin:0;padding:4px 3px 8px;display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;grid-column:1/-1}
 .isb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:600 11px/1.1 system-ui,sans-serif;outline-offset:4px;border-radius:4px}.isb:focus-visible{outline:2px solid currentColor}
 .isc{position:relative;display:block;width:var(--isw,66px);aspect-ratio:3/4;border-radius:3px;overflow:hidden;background:#0c2619;color:#f3ecdc;box-shadow:2px 3px 0 rgba(0,0,0,.18)}
@@ -8298,24 +8300,27 @@ function render0(){
  if(q&&QSC==='all'){const have=new Set(cur.map(a=>a.link));S.hist.filter(h=>!have.has(h.l)&&QW.all(qN((h.ti||'')+' '+(h.ft||'')))).slice(0,40).forEach(h=>{cur.push(histStory(h));have.add(h.l);WHY[h.l]='You read this earlier.'});
   /* F16: your highlights and notes are searched too */(S.hl||[]).filter(h=>h.art&&h.art.link&&!have.has(h.art.link)&&QW.all(qN((h.q||'')+' '+(h.note||'')))).slice(0,30).forEach(h=>{cur.push({...h.art,jq:h.q,summary:'“'+h.q+'”'+(h.note?' Note: '+h.note:'')});have.add(h.art.link);WHY[h.art.link]='Matches your highlight in this story.'})}
  /* nothing has every word: the stories that have most of them, instead of an empty page */if(q&&!cur.length&&QW.re.length>1){const nd=Math.max(1,Math.ceil(QW.re.length/2));cur=qAll.map(a=>[a,QW.n(qTx(a))]).filter(x=>x[1]>=nd).sort((x,y)=>y[1]-x[1]).slice(0,60).map(x=>x[0]);cur.forEach(a=>{WHY[a.link]='No story has every word you typed. This one has most of them.'})}
+ /* last: the words of stories you read some time ago */if(q&&q.length>=3&&QSC==='all'&&S.hist.length){if(RDK.q!==q)rdFind(q,QW);else{const have=new Set(cur.map(a=>a.link));RDK.hit.filter(h=>!have.has(h.l)).forEach(h=>cur.push({...histStory(h),summary:qSnip(h.x,QW.p)||QW.ws.map(w=>qSnip(h.x,w)).find(Boolean)||'',jq:QW.p,rk:1}))}}
  if(S.hideRead&&S.sel!=='saved'&&!q)cur=cur.filter(a=>!S.read[a.link]);
  if(S.group!==false&&S.sel!=='saved')cur=group(cur);
  /* design review 8 (11 Dec 2026): a search lists the stories whose HEADLINE has the words first (newest first within each), then the ones that matched only in their text */
- if(q){const h=a=>{const t=qN(a.title);return t.includes(QW.p)?0:QW.all(t)?1:qHay(a).includes(QW.p)?2:3};/* the exact words in the headline, then all of them in the headline, then the rest */cur=cur.map((a,i)=>[a,i]).sort((x,y)=>h(x[0])-h(y[0])||x[1]-y[1]).map(x=>x[0])}
+ if(q){const h=a=>{const t=qN(a.title);return a.srk=a.rk?4:t.includes(QW.p)?0:QW.all(t)?1:qHay(a).includes(QW.p)?2:3};/* the exact words in the headline, then all of them in the headline, then the rest */cur=cur.map((a,i)=>[a,i]).sort((x,y)=>h(x[0])-h(y[0])||x[1]-y[1]).map(x=>x[0])}
  if(S.sel==='all'&&!q){if(wireOn())cur=wireList(cur);else if(smartOn()){cur=smartAll(cur);SMARTV=true}else cur=capList(cur)}
  else if(wireOn()&&wireSel()&&!q&&!inSaved)cur=wireList(cur);
  if(!cur.length){
   const busy=fs.some(f=>state[f.id]==='load'||!state[f.id]);
   if(busy&&!q&&S.sel!=='saved'&&!S.sel.startsWith('k:')&&!fs.some(f=>(items[f.id]||[]).length)){$('#grid').innerHTML=skel(6);return}
-  $('#grid').innerHTML=(S.sel==='all'&&!q&&S.feeds.length?allSeg('latest'):'')+(q?noHits(q):S.sel==='saved'&&S.saved.some(x=>x.ar)?savedChips()+emp('All caught up','Stories you read over a month ago are in Archive.'):S.sel==='saved'?emp('Nothing saved yet','Hold a story and choose Save, or swipe its card left, and it waits here, even offline.',EA('td')):S.sel.startsWith('k:')&&!busy?emp('Nothing here yet','No stories match this topic yet. New ones appear as your sites post them.',EA('td')):S.hideRead&&!busy&&fs.some(f=>(items[f.id]||[]).length)?emp('All caught up','You have read everything here. Turn off “Hide stories I’ve read” in Settings to see older stories.',EA('st')):busy?`<div class="empty">${SKEL()}</div>`:fs.length?empNoStories():S.feeds.length&&S.sel.startsWith('f:')?emp('This folder is empty','Add a site and choose this folder, and its stories show up here.',EA('ad')):emp('No sites here yet','Add a few sites you like and their latest stories show up here.',EA('ad','sp')));return;
+  $('#grid').innerHTML=(S.sel==='all'&&!q&&S.feeds.length?allSeg('latest'):'')+(q?noHits(q):S.sel==='saved'&&S.saved.some(x=>x.ar)?savedChips()+weKeptRow()+emp('All caught up','Stories you read over a month ago are in Archive.'):S.sel==='saved'?weKeptRow()+emp('Nothing saved yet','Hold a story and choose Save, or swipe its card left, and it waits here, even offline.',EA('td')):S.sel.startsWith('k:')&&!busy?emp('Nothing here yet','No stories match this topic yet. New ones appear as your sites post them.',EA('td')):S.hideRead&&!busy&&fs.some(f=>(items[f.id]||[]).length)?emp('All caught up','You have read everything here. Turn off “Hide stories I’ve read” in Settings to see older stories.',EA('st')):busy?`<div class="empty">${SKEL()}</div>`:fs.length?empNoStories():S.feeds.length&&S.sel.startsWith('f:')?emp('This folder is empty','Add a site and choose this folder, and its stories show up here.',EA('ad')):emp('No sites here yet','Add a few sites you like and their latest stories show up here.',EA('ad','sp')));return;
  }
  let pre='';
  if(S.sel==='all'&&!q)pre=(S.feeds.length?allSeg('latest'):'')+brkHtml(cur)+latestMast(cur);
- if(S.sel==='saved'&&!q&&S.saved.length)pre=shelfMast()+savedChips()+colCover();
+ if(S.sel==='saved'&&!q&&S.saved.length)pre=shelfMast()+savedChips()+weKeptRow()+colCover();
  if(q&&q.length>=3&&!S.sk.some(k=>k.words.length===1&&k.words[0]===q))pre=topicMast(q,cur);
  if(!q&&S.sel.startsWith('s:')){const f=S.feeds.find(x=>'s:'+x.id===S.sel);if(f&&paused(f))pre=`<div class="fbar"><span>${esc(f.title)} is paused${f.snz>8e15?'':' until '+esc(new Date(f.snz).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'}))}. Its stories are hidden from Today and All Stories.</span><button class="tx2" data-resume="${f.id}">Resume</button></div>`;else if(f&&f.via==='bing')pre=`<div class="fbar"><span>Showing ${esc(f.title)} headlines from Bing News, because ${f.viaWhy==='stale'?'the site’s own list of stories is out of date':'the site blocks reader apps'}. Stories still open from ${esc(siteOf(f))}.</span></div>`;else if(f&&state[f.id]==='err')pre=`<div class="fbar"><span><b>We couldn’t refresh ${esc(f.title)}.</b> ${esc(feedReason(f))}. ${esc(lastOkTxt(f))}.</span><button class="tx2" data-frep="${f.id}">Try again</button></div>`}
  if(!q&&S.sel.startsWith('k:')){const k=S.sk.find(x=>'k:'+x.id===S.sel);if(k)pre=`<div class="fbar"><span>Following ${k.by||k.sec?'':'“'}${esc(kdesc(k))}${k.by||k.sec?'':'”'} across all your sites</span><button class="tx2" data-unfollow="${k.id}">Unfollow</button></div>`}
  pre+=mutRow();
+ /* a typed search is a plain list, best match first, each with the sentence it was found in (25 Dec 2026, David's pick) */
+ if(q&&!TOPIC){const g=$('#grid'),k=cur.findIndex(a=>a.srk>1&&!a.rk),k4=cur.findIndex(a=>a.rk),B=cur.map((a,i)=>srRow(a,i,QW));if(k>0)B[k]='<h3 class="srt">Text matches</h3>'+B[k];if(k4>=0)B[k4]='<h3 class="srt">You read this</h3>'+B[k4];g.classList.remove('nr','nrp','wire');g.classList.add('list');g.dataset.w='list';setBlocks(pre,B,14,20);return}
  let cov=null,covN=0;
  if(isOn('covers')&&!q&&/^(s|f|k):/.test(S.sel)&&cur.length>=3&&S.view!=='list'&&!(nrMode()&&cur.length>=6)){
   const kd=S.sel[0],id=S.sel.slice(2);let title='',col='';
@@ -8329,7 +8334,7 @@ function render0(){
  if(!q&&/^[fsk]:/.test(S.sel))pre+=epRow(cur);
  if(wireOn()&&wireSel()&&!q&&cur.length>=6&&nrMode()&&S.view!=='list'){wireRender(pre,cur);return}
  if(q&&S.sel!=='saved'&&wireOn()&&cur.length>=4&&nrMode()&&S.view!=='list'){wireRender(pre,cur,true);return}
- if(nrOn()&&cur.length>=(isOn('mag3')&&(inSaved||q)?3:6)&&(isOn('mag3')||(!q&&!inSaved))){const ms=cur.reduce((m,a)=>Math.max(m,a.date),0),un=cur.filter(a=>!S.read[a.link]).length;$('#grid').classList.add('nr');$('#grid').classList.toggle('nrp',nrPhone());setBlocks(pre+((!q&&S.sel.startsWith('s:'))?mastHtml(S.feeds.find(x=>'s:'+x.id===S.sel),cur):q?''/* design review 8: the search header above already gives the count */:`<div class="nr-meta">${stN(cur.length)}${S.hideCount?'':' · '+un+' new'} · newest ${ago(ms)} ago</div>`),nrBlocks(cur,0).concat(savedView?[shelfEnd(cur)]:[]),3,2);return}
+ if(nrOn()&&cur.length>=(isOn('mag3')&&(inSaved||q)?3:6)&&(isOn('mag3')||(!q&&!inSaved))){const ms=cur.reduce((m,a)=>Math.max(m,a.date),0),un=cur.filter(a=>!S.read[a.link]).length;$('#grid').classList.add('nr');$('#grid').classList.toggle('nrp',nrPhone());setBlocks(pre+((!q&&S.sel.startsWith('s:'))?mastHtml(S.feeds.find(x=>'s:'+x.id===S.sel),cur):q||inSaved?''/* design review 8: the search header above already gives the count; so does the shelf's own line */:`<div class="nr-meta">${stN(cur.length)}${S.hideCount?'':' · '+un+' new'} · newest ${ago(ms)} ago</div>`),nrBlocks(cur,0).concat(savedView?[shelfEnd(cur)]:[]),3,2);return}
  /* F17: a site with one or two stories still gets its small masthead and an end note instead of a bare page */
  const sf1=!q&&!cov&&cur.length<3&&S.sel.startsWith('s:')?S.feeds.find(x=>'s:'+x.id===S.sel):null,ld1=fs.some(f=>state[f.id]==='load'||!state[f.id]);
  if(sf1){pre+=mastHtml(sf1,cur)}
@@ -9507,7 +9512,7 @@ function whyMatters(a){
 }
 /* 17 and 18: the edition report card, and the daily reading goal */
 const goalOf=()=>S.goal==null?15:Math.max(0,Math.min(240,+S.goal||0));
-const readToday=()=>{const d=S.st&&S.st.d&&S.st.d[dayKey()];return d?d.m:0};
+const readToday=()=>{const d=S.st&&S.st.d&&S.st.d[edDay()];return d?d.m:0};
 function goalHtml(){
  const g=goalOf(),m=Math.round(readToday()*10)/10;
  if(!g)return `<button type="button" class="dgoal off" data-goal><span>Set a daily reading goal</span></button>`;
@@ -10020,7 +10025,7 @@ function endObs(){
   ENDIO.observe(el)})
 }
 /* idea book F18: reaching the end of The Daily on several days running presses a small ink stamp with the count; a missed day just starts again, with no warning */
-function streakStamp(el){try{const n=S.hideCount?0:streaks().cur;/* one meaning everywhere: days in a row on which you read something */if(n>=2&&!el.querySelector('.stamp')){el.insertAdjacentHTML('beforeend','<p class="stamp in">'+n+' days in a row</p>');buzz('soft')}}catch(e){}}
+function streakStamp(el){if(el.classList.contains('ess'))return;/* one stamp, on the last page */try{const n=S.hideCount?0:streaks().cur;/* one meaning everywhere: days in a row on which you read something */if(n>=2&&!el.querySelector('.stamp')){el.insertAdjacentHTML('beforeend','<p class="stamp in">'+n+' days in a row</p>');buzz('soft')}}catch(e){}}
 /* Deep and short Quick lists: a small magazine spread that works with just a few stories (a title block, a lead feature, a pull quote, a color feature, photo cards, then a reading list) */
 /* The Daily: the cover, today's progress and quick links, then every unread story ranked by freshness, your habits, breaking news and how many sites cover it (see dayRank). The tabs below belong to All stories: Latest (the plain newest-first list), Top (stories several of your sources are covering), Quick (about 1 to 3 minutes) and Deep (about 8 minutes or more) */
 const DTABS=[['latest','For you'],['top','Top stories'],['quick','Quick reads'],['deep','Deep reads'],['off','Downloaded']];
@@ -10453,7 +10458,7 @@ async function dpRun(){
  const mn=$('main');if(mn)mn.addEventListener('scroll',()=>{clearTimeout(vpT);vpT=setTimeout(vpPreload,380)},{passive:true});
 }
 /* Back issues: each day's morning and evening editions are kept as a short list (titles, links and picture addresses only, no photos) for 30 days, on this device */
-const edDay=()=>{const d=new Date();if(d.getHours()<5)d.setDate(d.getDate()-1);return dayKey(d)};
+/* a reading day runs from 5 AM to 5 AM, like The Daily's own: a story at half past midnight belongs to the evening before (25 Dec 2026) */const stNow=()=>new Date(Date.now()-(new Date().getHours()<5?18e6:0)),edDay=()=>dayKey(stNow());
 function issueSnap(items){
  if(!items.length)return;
  const k=edDay()+edKind(),it=items.map(a=>{const o={};for(const x in a){const v=a[x];if(x==='more'||v==null||typeof v==='object'&&x!=='date')continue;o[x]=typeof v==='string'&&v.length>160&&x!=='link'&&x!=='img'?v.slice(0,160):v}return o});
@@ -13276,11 +13281,12 @@ $('#rate').oninput=e=>{S.rate=+e.target.value;$('#ratev').value=S.rate.toFixed(1
 $('#vol').oninput=e=>{S.vol=+e.target.value;$('#volv').value=Math.round(S.vol*100)+'%';saveSoon()};
 $('#voice').onchange=e=>{S.voice=e.target.value;save();hearIt()};$('#rate').onchange=hearIt;
 $('#grid').onclick=e=>{if(hlClick(e))return;if(weClick(e))return;{const bx=e.target.closest('[data-brkx]'),ba=e.target.closest('[data-brk]');if(bx){S.brkx=BRKL.concat(S.brkx||[]).slice(0,30);saveSoon();bx.parentNode.remove();return}if(ba){e.preventDefault();const a=findStory(ba.getAttribute('href'));if(a)openReader(a);return}}{const tx=e.target.closest('[data-tipx]');if(tx){tx.parentNode.remove();TIPQ.cur=null;TIPQ.shown=0;return}}{const mb=e.target.closest('[data-msnz]');if(mb){const f=S.feeds.find(x=>x.id===mb.dataset.msnz);if(f){const old=f.snz||0;f.snz=Date.now()+7*864e5;save();render();toast('Paused '+f.title+' for a week',()=>{f.snz=old;save();render()})}return}}if(e.target.closest('[data-five]')){fiveMin();return}if(e.target.closest('[data-endall]')){S.sel='all';save();render();return}const sb=e.target.closest('.sech button');if(sb){S.sel=sb.dataset.sel;save();return render()}const st=e.target.closest('.star');if(st){e.preventDefault();{const sa=curAt(st,st.dataset.star);saveSay(sa,()=>{if(!cardMarks(sa))render()})}return}const wy=e.target.closest('[data-why]');if(wy){e.preventDefault();e.stopPropagation();showWhy(curAt(wy,wy.dataset.why),wy);return}
- const stg=e.target.closest('[data-stag]');if(stg){S.stag=stg.dataset.stag;save();render();return}
+ const stg=e.target.closest('[data-stag]');if(stg){S.stag=S.stag===stg.dataset.stag?'':stg.dataset.stag;if('svall' in stg.dataset)S.svmin=0;save();svKeep();return}
+ if(e.target.closest('[data-svmore]')){const d=document.createElement('dialog');d.id='secm';d.setAttribute('aria-labelledby','secm-t');d.innerHTML='<h3 id="secm-t">Your shelf</h3><div class="secl"><button type="button" data-ssel><span>Pick stories</span></button><button type="button" data-sshare><span>Share this list</span></button></div><div class="row"><button type="button" class="tx2" data-x>Close</button></div>';document.body.append(d);d.addEventListener('click',x=>{if(x.target.closest('button'))setTimeout(()=>d.close(),0)});d.addEventListener('close',()=>d.remove());d.showModal();return}
  if(e.target.closest('[data-sshare]')){shareSavedList();return}
  if(e.target.closest('[data-hexport]')){exportHighlights();return}
  if(e.target.closest('[data-mrback]')){const B=S.mrb;delete S.mrb;if(B){const h=new Set(S.hist.filter(x=>x.t>B.t).map(x=>x.l));B.l.forEach(l=>{if(!h.has(l))delete S.read[l]});save();render();toast(plu(B.k,'story','stories')+' put back')}return}
- if(e.target.closest('[data-hclear]')){const n=S.hist.length;if(!n)return;askBox({title:'Clear history?',text:'This removes '+n+' entr'+(n===1?'y':'ies')+' from your reading history. You can undo right after.',ok:'Clear',danger:true}).then(yes=>{if(!yes)return;const old=S.hist.slice();S.hist=[];save();render();{const t=$('#ttl');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}toast('History cleared',()=>{S.hist=old;save();render()})});return}
+ if(e.target.closest('[data-hclear]')){const n=S.hist.length;if(!n)return;askBox({title:'Clear history?',text:'This removes '+n+' entr'+(n===1?'y':'ies')+' from your reading history, and the words kept from stories you read, so search no longer finds them. You can undo right after.',ok:'Clear',danger:true}).then(yes=>{if(!yes)return;const old=S.hist.slice(),kw=rdWipe();S.hist=[];save();render();{const t=$('#ttl');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}toast('History cleared',()=>{S.hist=old;save();render();kw.then(rdWipe).catch(()=>{})})});return}
  const rs=e.target.closest('[data-resume]');if(rs){const f=S.feeds.find(x=>x.id===rs.dataset.resume);if(f){f.snz=0;save();render()}return}
  const fl=e.target.closest('[data-follow]');if(fl){followTopic(fl.dataset.follow);return}
  const uf=e.target.closest('[data-unfollow]');if(uf){const k=S.sk.find(x=>x.id===uf.dataset.unfollow);if(k){const i=S.sk.indexOf(k);S.sk.splice(i,1);S.sel='today';save();render();toast('Stopped following “'+k.name+'”',()=>{S.sk.splice(Math.min(i,S.sk.length),0,k);S.sel='k:'+k.id;save();render()})}return}
@@ -14441,7 +14447,7 @@ function qWords(raw,loose){const s=qN(raw).trim(),ph=[...s.matchAll(/["“]([^"�
  re=[...ph.map(p=>new RegExp('(?<![\\p{L}\\p{N}])'+X(p),'u')),...ws.map(w=>new RegExp(/[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w)?X(w):'(?<![\\p{L}\\p{N}])'+X(w)+(w.length<=3&&!loose?'(?![\\p{L}\\p{N}])':''),'u'))],p=s.replace(/["“”]/g,'').trim();
  return{re,p,ws,n:t=>re.reduce((k,x)=>k+(x.test(t)?1:0),0),all:t=>re.length>0&&re.every(x=>x.test(t))}}
 const QHAY=new WeakMap(),qHay=a=>{let c=QHAY.get(a);if(!c||c.t!==a.title||c.s!==a.summary){c={t:a.title,s:a.summary,h:qN((a.title||'')+' \n '+String(a.summary||'').replace(/<[^>]*>/g,' ')+' \n '+(fof(a).title||''))};QHAY.set(a,c)}return c.h+' '+qN((a.tags||[]).join(' '))};
-function qSnip(h,q){const t=String(h||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' '),i=t.toLowerCase().indexOf(q);if(i<0)return '';const pp=t.lastIndexOf('. ',i);let a=pp<0?Math.max(0,i-90):Math.max(pp+2,i-90),b=t.slice(i).search(/[.!?](\s|$)/);b=b<0?Math.min(t.length,i+120):Math.min(i+b+1,i+140);return (a>0&&a!==pp+2?'…':'')+t.slice(a,b).trim()+(b<t.length&&!/[.!?]$/.test(t.slice(a,b).trim())?'…':'')}
+function qSnip(h,q){const t=String(h||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' '),i=t.toLowerCase().indexOf(q);if(i<0)return '';const pp=t.lastIndexOf('. ',i);let a=pp<0?Math.max(0,i-60):Math.max(pp+2,i-60);if(a>0&&a!==pp+2){const s=t.indexOf(' ',a);if(s>=0&&s<i)a=s+1}/* never from the middle of a word */let b=t.slice(i).search(/[.!?](\s|$)/);b=b<0?Math.min(t.length,i+120):Math.min(i+b+1,i+140);return (a>0&&a!==pp+2?'…':'')+t.slice(a,b).trim()+(b<t.length&&!/[.!?]$/.test(t.slice(a,b).trim())?'…':'')}
 function acText(l){const e=AC[l];if(!e||!e.h)return '';let c=ACTX.get(l);if(!c||c.n!==e.h.length){c={n:e.h.length,t:e.h.replace(/<[^>]*>/g,' ').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ')};c.t=qN(c.t);ACTX.set(l,c);if(ACTX.size>500)ACTX.delete(ACTX.keys().next().value)}return c.t}
 /* c=1 marks a render-ready copy: extracted, cleaned and title-dropped when it was stored, so opening it needs no fetching, parsing or cleaning */
 /* Three separate budgets: saved stories and The Daily's current edition are kept for good and are not counted against the rest; everything else is a rolling set of the chosen size (50, 100 or 200), and when a new story arrives the oldest goes (stories you have already read go first). */
@@ -14478,9 +14484,19 @@ $('#vw').onclick=()=>{/* the story you were looking at stays under your thumb wh
  const fit=()=>{if(h.textContent!==lt){lt=h.textContent;set(false)}if(!h.clientWidth)return;h.removeAttribute('data-fit');if(h.scrollWidth>h.clientWidth+1)h.dataset.fit=''};let fq=0;new MutationObserver(()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fit()})}).observe(h,{childList:true,characterData:true,subtree:true});addEventListener('resize',fit,{passive:true})}
 
 /* highlights and notes */
+/* the words of the stories you read (two thirds or more), without pictures, kept in the books' store so search can find them and History can go back further than the main list. Never part of a backup or a move to another phone (25 Dec 2026, David's pick) */
+const RDK={on:new Set(),q:'',hit:[],old:null},RDR=()=>IDBKeyRange.bound('read/','read/\uffff');
+async function rdKeep(a){if(!a||a.book||!a.link||RDK.on.has(a.link))return;const b=document.querySelector('#rd .cols .body');if(!b)return;RDK.on.add(a.link);
+ try{const x=(b.innerText||b.textContent||'').replace(/\s+/g,' ').trim().slice(0,60000);if(x.length<200)return;const f=fof(a),d=await bkDb();d.transaction('ch','readwrite').objectStore('ch').put({l:a.link,ti:a.title,fid:a.feedId||'',ft:f.title||a.ft||'',fu:f.url||a.fu||'',img:a.img||'',t:Date.now(),x},'read/'+a.link);RDK.old=null;RDK.q=''}catch(e){RDK.on.delete(a.link)}}
+const rdAll=async fn=>{const d=await bkDb();return new Promise(res=>{const r=d.transaction('ch').objectStore('ch').openCursor(RDR());r.onsuccess=()=>{const c=r.result;if(!c||fn(c.value)===false)return res();c.continue()};r.onerror=()=>res()})};
+/* the search looks through them one at a time, off to the side, and adds what it found when it is done */
+async function rdFind(q,QW){if(RDK.q===q||RDK.run===q)return;RDK.run=q;const L=[];try{await rdAll(v=>{if(RDK.run!==q)return false;if(QW.all(qN(v.ti+' '+v.x)))L.push(v)})}catch(e){}if(RDK.run!==q)return;RDK.run='';RDK.q=q;RDK.hit=L.sort((a,b)=>b.t-a.t).slice(0,40);if(L.length&&$('#q').value.trim())render()}
+async function rdOld(){const L=[];try{await rdAll(v=>{const {x,...h}=v;L.push(h)})}catch(e){}RDK.old=L.sort((a,b)=>b.t-a.t);if(S.sel==='hist'&&L.length)render()}
+async function rdWipe(back){const d=await bkDb(),L=[];if(back){const s=d.transaction('ch','readwrite').objectStore('ch');back.forEach(v=>s.put(v,'read/'+v.l))}else{await rdAll(v=>{L.push(v)});d.transaction('ch','readwrite').objectStore('ch').delete(RDR())}RDK.on.clear();RDK.old=null;RDK.q='';return L}
 function renderHist(){
  $('#ttl').textContent='History';
- cur=S.hist.map(histStory);
+ if(!RDK.old)rdOld();
+ const HL=S.hist.concat((RDK.old||[]).filter(h=>S.hist.length&&h.t<S.hist[S.hist.length-1].t&&!S.hist.some(x=>x.l===h.l)));cur=HL.map(histStory);
  /* marking many stories read can be taken back here until the next day; stories opened since stay read */const B=S.mrb&&Date.now()-S.mrb.t<864e5?S.mrb:null,mb=B?`<div class="schips"><span class="hint">You marked ${B.k.toLocaleString()} stories read ${ago(B.t)} ago</span><button type="button" class="tx2 sx" data-mrback>Put them back</button></div>`:'';
  if(!cur.length){$('#grid').innerHTML=mb+emp('No history yet','Stories you open show up here, newest first.',EA('td'));return}
  /* 2026-11-15: History is a log: compact rows under a heading per day, at every screen size (big picture cards showed one story per tablet screen) */const g=$('#grid'),T=S.view!=='list';/* 2026-12-04: the list / tiles switch works here too - tiles are picture cards under the same day headings */if(!T){g.classList.add('list');g.dataset.w='list'}g.dataset.hist='';let last='';const n=new Date(),y=new Date(n-864e5),day=t=>{const d=new Date(t);return d.toDateString()===n.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})};
@@ -15940,7 +15956,7 @@ function finishWatch(){
 function setProg(){
  if(!R.ready||!curA)return;
  const l=curA.link,E=R.ep!=null?R.ep:R.np-1;
- {const v=isVert()?vView():null,short=isVert()?(!v||v.scrollHeight<=v.clientHeight+20):R.np<2,fr=isVert()?vReadFrac():(R.np>1?(E>0?Math.min(1,R.pg/E):1):1);if(!S.read[l]&&(short||fr>=.5))markReadA(curA);wpmTick(fr)}
+ {const v=isVert()?vView():null,short=isVert()?(!v||v.scrollHeight<=v.clientHeight+20):R.np<2,fr=isVert()?vReadFrac():(R.np>1?(E>0?Math.min(1,R.pg/E):1):1);if(fr>=.66&&!short)rdKeep(curA);if(!S.read[l]&&(short||fr>=.5))markReadA(curA);wpmTick(fr)}
  finishWatch();
  if(isVert()){const f=vReadFrac(),v=vView();if(!v||v.scrollHeight<=v.clientHeight+20)return;if(f>=.97){if(S.prog[l]){S.prog[l].p=1;S.prog[l].t=Date.now()}STAT.finished(l)}else if(f>.03)S.prog[l]={p:f,t:Date.now(),m:(S.prog[l]||{}).m,v:(S.prog[l]||{}).v};return}
  if(R.np<2)return;
@@ -16352,7 +16368,10 @@ function colCover(){
 }
 function savedChips(){
  const tags={};S.saved.forEach(a=>(a.tags||[]).forEach(t=>tags[t]=(tags[t]||0)+1));const nar=S.saved.filter(a=>a.ar).length,nur=S.saved.filter(a=>!a.ar&&!S.read[a.link]).length,nrs=S.saved.filter(svRes).length;
- const m3=S.saved.length>=3||+S.svmin;return `${m3?`<div class="schips svm" role="group" aria-label="How much time you have"><span class="svl">How much time you have</span>${[0,5,15,30].map(m=>`<button type="button" class="chip ${(+S.svmin||0)===m?'on':''}" data-svmin="${m}" aria-pressed="${(+S.svmin||0)===m}">${m?m+' min':'Any'}</button>`).join('')}</div>`:''}<div class="schips"><button class="chip ${!S.stag?'on':''}" data-stag="" aria-pressed="${!S.stag}">All ${S.saved.length-nar}</button>${nur?`<button class="chip ${S.stag==='~ur'?'on':''}" data-stag="~ur" aria-pressed="${S.stag==='~ur'}">Not read yet ${nur}</button>`:''}${nrs?`<button class="chip ${S.stag==='~rs'?'on':''}" data-stag="~rs" aria-pressed="${S.stag==='~rs'}">Resume ${nrs}</button>`:''}${Object.keys(tags).sort().map(t=>`<button class="chip ${S.stag===t?'on':''}" data-stag="${esc(t)}" aria-pressed="${S.stag===t}">${esc(t)} ${tags[t]}</button>`).join('')}${nar?`<button class="chip ${S.stag==='~ar'?'on':''}" data-stag="~ar" aria-pressed="${S.stag==='~ar'}">Archive ${nar}</button>`:''}${m3?`<button class="tx2 sx" data-ssel aria-pressed="${SVSEL?'true':'false'}">${SVSEL?'Cancel picking':'Pick stories'}</button>`:''}<button class="tx2 sx" data-sshare>Share this list</button></div>`;
+ /* one row that slides sideways: what to show, how much time, your collections; what you do WITH the list is behind More. A short shelf needs none of it (25 Dec 2026, David's pick) */
+ const T=Object.keys(tags).sort(),m0=+S.svmin||0;if(S.saved.length<5&&!nar&&!T.length&&!m0&&!S.stag&&!SVSEL)return '';
+ const c=(on,at,n)=>`<button type="button" class="chip ${on?'on':''}" ${at} aria-pressed="${on}">${n}</button>`,g=(id,n,k)=>k||S.stag===id?c(S.stag===id,`data-stag="${esc(id)}"`,n+(S.hideCount?'':' '+k)):'';
+ return `<div class="schips svr" role="group" aria-label="What to show">${c(!S.stag&&!m0,'data-stag="" data-svall','All')}${g('~ur','Not read yet',nur)}${[5,15,30].map(m=>c(m0===m,`data-svmin="${m}"`,m+' min')).join('')}${g('~rs','Resume',nrs)}${T.map(t=>g(t,esc(t),tags[t])).join('')}${g('~ar','Archive',nar)}${SVSEL?'<button type="button" class="chip on" data-ssel>Cancel picking</button>':'<button type="button" class="chip" data-svmore aria-haspopup="dialog">More</button>'}</div>`;
 }
 function shareSavedList(){
  const l=S.saved.filter(a=>S.stag==='~ar'?a.ar:S.stag?(a.tags||[]).includes(S.stag):!a.ar);
@@ -18477,6 +18496,18 @@ function weAbs(d,base){if(!d||typeof base!=='string'||!/^https?:\/\//.test(base)
    on the device, never on a server - and the oldest falls off the end. */
 const WE_KEEP=7;
 function wePast(){try{const a=JSON.parse(localStorage.getItem('we-past')||'[]');return Array.isArray(a)?a.filter(weOk):[]}catch(e){return[]}}
+/* KEPT FOR GOOD (25 Dec 2026, David's pick): an issue the reader keeps never falls off the end. The whole file goes into the books' store, its stories' words stay with the others and are never cleaned away. S.wek lists them, newest first */
+let WEKP=[];
+async function weKeptLoad(){const l=S.wek||[];if(!l.length||WEKP.length>=l.length)return;const o=[];for(const x of l){try{const d=await bkGet('ch','iss/'+x.d);if(weOk(d))o.push(d)}catch(e){}}WEKP=o;if(S.sel==='saved')render()}
+const weIsKept=d=>(S.wek||[]).some(x=>x.d===String(d&&d.date)),weByDate=v=>[...wePast(),...WEKP].find(x=>String(x.date)===v);
+async function weKeepIt(d){const k=String(d.date),L=S.wek=S.wek||[],db=await bkDb();
+ if(weIsKept(d)){S.wek=L.filter(x=>x.d!==k);WEKP=WEKP.filter(x=>String(x.date)!==k);db.transaction('ch','readwrite').objectStore('ch').delete('iss/'+k);saveSoon();return false}
+ await new Promise((res,rej)=>{const tx=db.transaction('ch','readwrite');tx.objectStore('ch').put(JSON.parse(JSON.stringify(d)),'iss/'+k);tx.oncomplete=res;tx.onerror=tx.onabort=()=>rej(tx.error)});
+ const all=(d.editions||[]).flatMap(e=>e.sections||[]).flatMap(s=>s.stories||[]).filter(x=>x&&x.l);
+ S.wek.unshift({d:k,ls:[...new Set(all.map(x=>x.l))]});S.wek.sort((a,b)=>a.d<b.d?1:-1);WEKP.push(d);WEKP.sort((a,b)=>String(a.date)<String(b.date)?1:-1);saveSoon();weFetchAll(all);return true}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-wekeep]');if(!b)return;e.preventDefault();e.stopPropagation();
+ try{const on=await weKeepIt(WE.d);b.setAttribute('aria-pressed',on);b.textContent=on?'Kept':'Keep this issue';toast(on?'Kept. You will find it in Saved.':'No longer kept')}catch(x){toast('Not enough room on this device to keep this issue')}},true);
+const weKeptRow=()=>{if((S.wek||[]).length>WEKP.length)setTimeout(weKeptLoad,0);return WEKP.length?'<h3 class="rkm wekr">Kept issues</h3><ul class="isr wekr" style="--isw:92px">'+WEKP.map(x=>weIs(x,'data-weis="'+esc(String(x.date))+'"')).join('')+'</ul>':''};
 function wePastAdd(d){if(!weOk(d)||!d.date)return;try{const a=wePast().filter(x=>String(x.date)!==String(d.date));a.unshift(d);
  localStorage.setItem('we-past',JSON.stringify(a.slice(0,WE_KEEP)))}catch(e){}/* a full store is not a fault: the issue on screen matters more than the archive */}
 const weWhen=v=>{try{const t=Date.parse(String(v)+'T12:00:00');return isNaN(t)?String(v):new Date(t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}catch(e){return String(v)}};
@@ -19600,7 +19631,7 @@ let said=!!q,who=qw;
 const WE_FRONT=new Set(['Home','World','Around the world','America','Business','Science & Health','Tech','Culture']);
 function weSeen(){document.querySelectorAll('.we-sc [data-we],.we-sc [data-wek]').forEach(el=>{const a=WE.cur[+(el.dataset.we||el.dataset.wek)];el.classList.toggle('we-rd',!!(a&&S.read[a.link]))})}
 /* every issue on the phone: the current one and the earlier ones kept */
-const weIssues=()=>{const o=[],h=new Set();[WE.live,WE.live?null:WE.d,weKept(),...wePast()].forEach(d=>{if(weOk(d)&&!h.has(String(d.date))){h.add(String(d.date));o.push(d)}});return o};
+const weIssues=()=>{const o=[],h=new Set();[WE.live,WE.live?null:WE.d,weKept(),...wePast(),...WEKP].forEach(d=>{if(weOk(d)&&!h.has(String(d.date))){h.add(String(d.date));o.push(d)}});return o};
 /* opens a magazine story inside its own issue; an issue no longer kept opens the story by itself */
 function weOpenAt(date,link){const d=weIssues().find(x=>String(x.date)===date);if(!d)return false;
  const e=weEd(d),has=x=>x.sections.some(s=>s.stories.some(st=>st.l===link));if(!has(e)){const o=d.editions.find(has);if(!o)return false;S.weEd=o.id}
@@ -19692,7 +19723,7 @@ function renderWE(){
   if(!WE.live)weDot(WE.d,1);weRefresh(WE.d);
  }
  /* a cover tapped on the Books page: the newest issue, or a kept one by its date */
- if(WE.iss){const v=WE.iss;WE.iss='';const p=v==='live'?WE.live:wePast().find(x=>String(x.date)===v);if(p&&String(p.date)!==String(WE.d.date)){WE.live=v==='live'?null:WE.live||WE.d;WE.d=p;WE.sig='';WE.gone=new Set();WE.pg=0}}
+ if(WE.iss){const v=WE.iss;WE.iss='';const p=v==='live'?WE.live:weByDate(v);if(p&&String(p.date)!==String(WE.d.date)){WE.live=v==='live'?null:WE.live||WE.d;WE.d=p;WE.sig='';WE.gone=new Set();WE.pg=0}}
  {const sig=(S.weEd||'')+'|'+WE.d.date+'|'+WE.d.issue+'|'+(weCls())/* folding or unfolding does rebuild: a story is laid out differently one page wide */+'|'+[...weOut()].sort().join(',')+'|'+weYours(weKey(WE.d)).map(x=>x.l).join(',');/* sorted: the same dropped stories in another order are the same book, and used to rebuild it */
   {const w=g.querySelector('.we');if(w)w.classList.toggle('we-day',!weNight())}
   if(WE.sig===sig&&g.querySelector('.we-sc'))return;
@@ -19921,7 +19952,7 @@ function renderWE(){
     we use our own logo from now on?"). It used to borrow whatever the cover had been drawn with, so the book
     ended on a shape that belonged to that day's cover and said nothing about the magazine. `--mkv` is the
     app's own mark, the same one the bar and the launcher use, painted as a mask so it takes the page's ink. */
- P.push(`<section class="we-pg we-cl2" aria-label="End of the edition"><div class="we-in">${EC}<div class="we-mid"></div><i class="we-mk" aria-hidden="true"></i><p class="we-bkm">CyPress<small>World Edition</small></p><p class="we-cend">${esc(e.name)} &middot; ${esc(date)} &middot; No. ${+d.issue||1}</p><p class="we-cend2">End of the edition.</p><p class="we-cend">A new edition every morning and evening</p>${(()=>{const ps=wePast().filter(x=>String(x.date)!==String(d.date));return ps.length||WE.live?`<div class="we-arch"><em>${WE.live?'Other issues':'Earlier issues'}</em><ul class="isr">${WE.live?weIs(WE.live,'data-wenow',1):''}${ps.map((x,i)=>weIs(x,`data-weiss="${i}"`)).join('')}</ul></div>`:''})()}<div class="we-mid"></div></div>${FO}</section>`);
+ P.push(`<section class="we-pg we-cl2" aria-label="End of the edition"><div class="we-in">${EC}<div class="we-mid"></div><i class="we-mk" aria-hidden="true"></i><p class="we-bkm">CyPress<small>World Edition</small></p><p class="we-cend">${esc(e.name)} &middot; ${esc(date)} &middot; No. ${+d.issue||1}</p><p class="we-cend2">End of the edition.</p><p class="we-kp"><button type="button" class="tx2" data-wekeep aria-pressed="${weIsKept(d)}">${weIsKept(d)?'Kept':'Keep this issue'}</button></p><p class="we-cend">A new edition every morning and evening</p>${(()=>{const ps=wePast().filter(x=>String(x.date)!==String(d.date));return ps.length||WE.live?`<div class="we-arch"><em>${WE.live?'Other issues':'Earlier issues'}</em><ul class="isr">${WE.live?weIs(WE.live,'data-wenow',1):''}${ps.map((x,i)=>weIs(x,`data-weiss="${i}"`)).join('')}</ul></div>`:''})()}<div class="we-mid"></div></div>${FO}</section>`);
  g.innerHTML=`<div class="we${night?'':' we-day'}${heavy?' we-hv':''}${WE.live?' we-iso':''}" style="--wfs:${(WEFS[S.wefs|0]||WEFS[0])[0]}"><div class="we-sc" tabindex="0" role="group" aria-label="${esc(e.name)}, ${P.length} pages. Left and right arrows turn the page">${P.join('')}</div><button type="button" class="we-nv we-nvp" aria-label="Previous page" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="we-nv we-nvn" aria-label="Next page"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><span class="we-nvs vh" role="status"></span><button type="button" class="we-mn" data-wemn aria-label="Menu: the Daily, All Stories and your sites"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>${WE.live?`<div class="we-old"><span>No. ${+d.issue||'\u2014'} &middot; ${esc(weWhen(d.date))}</span><button type="button" data-wenow>Latest issue</button></div>`:''}</div>`;
  {const mn=$('main');if(mn)mn.scrollTop=0;const w=g.firstElementChild,sc=w.firstElementChild;
   /* issue 32 rule 1: the edition is the whole screen. No app footer bar carries the page count - every page prints its own number. */
@@ -20189,19 +20220,23 @@ async function weDeep(list){if(WE.deep||WE.on||S.sel!=='we'||!WE.d||!list||!list
    story comes from its publisher to this phone, as when it is tapped.
    THE LIST: S.weDl keeps, for the last two issues, the addresses this fetched. When a third arrives, the stories
    only the oldest needed are deleted from the phone - unless the reader kept that story or has it open. */
+/* the words of these magazine stories, fetched onto the phone two at a time */
+async function weFetchAll(all){
+  const want=all.filter(x=>!acHas(x.l)&&!isPay({link:x.l}));
+  const one=async x=>{for(let go=0;go<2;go++){if(!dpOk(1)||acHas(x.l))return;
+   try{const a={link:x.l,title:x.h||x.t||''},n=await getFull(x.l,true);
+    if(acStoreOk(n,a)){const dv=document.createElement('div');dv.append(dropTitle(n.cloneNode(true),a.title));acPut(x.l,dv.innerHTML,1);rtSet(x.l,dv);return}
+    return}catch(er){await new Promise(r=>setTimeout(r,3000))}}};
+  for(let i=0;i<want.length;i+=2){if(!dpOk(1))break;await Promise.all(want.slice(i,i+2).map(one))}
+  return want}
 async function weArrive(d){if(!weOk(d))return;if(weArrive.on){weArrive.next=d;return}/* a newer issue that lands mid-pass is taken right after it */const k=weKey(d)+' '+d.rev;if(S.weDlK===k)return;weArrive.on=1;
  try{const e=weEd(d);if(!e)return;
   const all=(e.sections||[]).flatMap(s=>s.stories||[]).filter(x=>x&&x.l),ls=all.map(x=>x.l);
   /* the list, and the cleaning: keep this issue's and the one before; drop what only older ones needed */
-  const L=(S.weDl||[]).filter(x=>x&&x.k!==weKey(d));L.unshift({k:weKey(d),ls});const keep=new Set(L.slice(0,2).flatMap(x=>x.ls)),saved=new Set((S.saved||[]).map(a=>a.link));
+  const L=(S.weDl||[]).filter(x=>x&&x.k!==weKey(d));L.unshift({k:weKey(d),ls});const keep=new Set([...L.slice(0,2),...(S.wek||[])].flatMap(x=>x.ls)),saved=new Set((S.saved||[]).map(a=>a.link));
   for(const x of L.slice(2))for(const l of x.ls)if(!keep.has(l)&&!saved.has(l)&&l!==WE.rd&&AC[l])acDrop(l);
   S.weDl=L.slice(0,2);saveSoon();
-  const want=all.filter(x=>!acHas(x.l)&&!isPay({link:x.l}));let ok=0;
-  const one=async x=>{for(let go=0;go<2;go++){if(!dpOk(1)||acHas(x.l))return;
-   try{const a={link:x.l,title:x.h||x.t||''},n=await getFull(x.l,true);
-    if(acStoreOk(n,a)){const dv=document.createElement('div');dv.append(dropTitle(n.cloneNode(true),a.title));acPut(x.l,dv.innerHTML,1);rtSet(x.l,dv);ok++;return}
-    return}catch(er){await new Promise(r=>setTimeout(r,3000))}}};
-  for(let i=0;i<want.length;i+=2){if(!dpOk(1))break;await Promise.all(want.slice(i,i+2).map(one))}
+  const want=await weFetchAll(all);
   /* the pictures go into the phone's own picture store the same way they would on first sight */
   if(dpOk(1))for(const u of [...all.map(x=>x.photo&&x.photo.url),...(d.editions||[]).map(x=>x.cover&&x.cover.photo&&x.cover.photo.url)].filter(u=>u&&/^https:\/\//.test(u))){const im=new Image();im.referrerPolicy='no-referrer';im.decoding='async';im.src=u}
   /* CHARGING-TIME AUDIO (David, 30 Nov 2026): with the phone charging and the Natural voice chosen, the voice makes the
@@ -20301,7 +20336,7 @@ PEB.caught=[
 PE_NEUTRAL.caught='Nothing waiting.';
 function wireCaught(cn,T,FD){
  if(FD&&isOn('seal'))return `<p class="caught1">You’re caught up on ${esc(FD.title||host(FD.url))}.</p>`;/* polish-2026-10 K1: a single site or folder gets a lighter line, no seal */
- const d=S.st.d[dayKey()]||{m:0,n:0,f:0},ctx={f:d.f||0,mins:Math.round(d.m||0),streak:S.hideCount?0:streaks().cur,total:cn.length};
+ const d=S.st.d[edDay()]||{m:0,n:0,f:0},ctx={f:d.f||0,mins:Math.round(d.m||0),streak:S.hideCount?0:streaks().cur,total:cn.length};
  const where=T?'on this topic':S.sel==='all'?'from any site you follow':'here';
  return `<section class="endc wend wcaught" role="status"><span class="wc-tree" aria-hidden="true">${PT_SVG.replace('width="46" height="46"','width="54" height="54"').replace(/<svg /,'<svg class="wc-svg" ')}</span><small>${FD?'The end of '+esc(FD.title||host(FD.url)):'The end of the list'}</small><h3>${FD?'Caught up with '+esc(FD.title||host(FD.url)):'You’re all caught up'}</h3><p>Nothing unread ${where}.${S.lastLoad?' Last checked at '+esc(new Date(S.lastLoad).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))+'; new stories show up as your sites post them.':''}</p><p class="wc-s">${esc(pe('caught',ctx,'caught'))}</p>${FD||T?'':`<div class="eact">${S.saved.some(x=>!x.ar)?'<button type="button" class="go" data-ea="sv">Open saved stories</button>':''}<button type="button" class="tx2" data-bm="deep">Deep reads</button></div>`}</section>`;
 }
@@ -20372,15 +20407,6 @@ function welApply(){
 }
 {const _r7=render;render=function(){_r7.apply(this,arguments);try{welApply()}catch(e){}}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-weldone]');if(!b)return;e.preventDefault();e.stopPropagation();S.welcome=0;save();const w=b.closest('.dwel');if(w)w.remove()},true);
-PEB.shelfstat=[
- {id:'h1',t:'{n} saved, about {mins} minutes of reading. {u} still unread.',ok:x=>x.n>=2&&x.mins>=5&&x.u>0},
- {id:'h2',t:'{n} saved · {u} still unread.',ok:x=>x.n>=2&&x.u>0&&x.u<x.n},
- {id:'h3',t:'{n} saved, none read yet.',ok:x=>x.n>=2&&x.u===x.n},
- {id:'h4',t:'The oldest has waited {oldest}.',ok:x=>x.oldestD>=14&&x.u>0},
- {id:'h5',t:'Everything on the shelf has been read.',ok:x=>x.n>=1&&x.u===0},
- {id:'h6',t:'One story saved for later.',ok:x=>x.n===1}
-];
-PE_NEUTRAL.shelfstat='Saved for when you have time.';
 function shelfFacts(){
  const l=S.saved,now=Date.now(),un=l.filter(a=>!S.read[a.link]),mins=un.reduce((n,a)=>n+(readMin(a)||0),0),old=l.reduce((m,a)=>Math.min(m,a.st||now),now),od=Math.floor((now-old)/864e5);
  return {n:l.length,u:un.length,mins,oldestD:od,oldest:od+' days'};
@@ -20391,9 +20417,8 @@ function mastArt(list){
  const t=IIS[a.img];
  return{c:' art',t:t&&t.t&&t.v>=5?t.t:'',s:t&&t.t&&t.v>=5?` style="--mt:${t.t}"`:'',i:`<img class="tmart" alt="" referrerpolicy="no-referrer" decoding="sync" src="${esc(a.img)}" onerror="this.parentNode.classList.remove('art','fm-art');this.remove()">`};
 }
-function shelfMast(){
- const f=shelfFacts(),m=mastArt(S.saved);
- return `<header class="tmast shelf${m.c}"${m.s}>${m.i}<small>Saved</small><h2>Your shelf</h2><p class="tm-s">${esc(pe('shelfstat',f,'shelf'))}</p>${('speechSynthesis' in window)&&f.u>0?'<div class="tm-a"><button class="tx2" type="button" data-shelfplay>Listen to your shelf</button></div>':''}</header>`;
+function shelfMast(){const f=shelfFacts();
+ return `<header class="shband"><h2>Your shelf</h2><p>${S.hideCount?'':f.n+' saved, '+(f.u?f.u+' unread':'all read')}</p>${('speechSynthesis' in window)&&f.u>0?`<button class="ib" type="button" data-shelfplay aria-label="Listen to your shelf" title="Listen to your shelf">${svg(SPK)}</button>`:''}</header>`;
 }
 function shelfEnd(list){
  const un=list.filter(a=>!S.read[a.link]).length,mins=list.reduce((n,a)=>n+(readMin(a)||0),0);
@@ -20436,10 +20461,14 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  if('sqx' in t.dataset){S.qr=[];save();qrecSync();render();return}
  if(t.dataset.ssite){S.sel='s:'+t.dataset.ssite;saveSoon();openSearch(false);srchTop();return}
  const q=$('#q');q.value=t.dataset.sq;q.dispatchEvent(new Event('change'));q.blur();srchTop();render()});
+function srRow(a,i,Q){const f=fof(a),w=WHY[a.link]||'',hi=/highlight/.test(w),hs=!hi&&(a.rk?{t:a.date}:S.hist.find(h=>h.l===a.link)),lab=hi?'Your highlight':isSaved(a)?'Saved':hs&&hs.t?'You read this '+new Date(hs.t).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
+ const W=Q.ws.length?Q.ws:[Q.p],one=x=>{const p=qSnip(x,Q.p);if(p)return p;for(const v of W.slice().sort((x,y)=>y.length-x.length)){const s=qSnip(x,v);if(s)return s}return ''},sn=a.jq?String(a.summary||''):one(a.summary)||one(a.html);
+ const re=new RegExp('(^|[^\\p{L}\\p{N}])('+W.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','giu'),b=x=>esc(x).replace(re,'$1<b>$2</b>'),im=a.img||a.wimg;
+ return `<div class="card list-row srr ${im?'':'noimg'} ${S.read[a.link]||a.rk?'read':''}" data-href="${esc(a.link)}" data-i="${i}" style="--b:${brand(f)}">${im?`<img class="cimg" width="64" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(a.imgs||im)}" onload="this.classList.add('ok')" onerror="this.parentNode.classList.add('noimg');this.remove()">`:''}<div class="tx"><div class="src"><span class="sn">${esc(f.title||a.ft||'')}</span>${a.date&&!/^You/.test(lab)?`<time>${agoT(a.date)}</time>`:''}${lab?`<em>${lab}</em>`:''}</div><h3><a class="cl" href="${esc(a.link)}">${escT(a.title)}</a></h3>${sn?`<p class="srs">${b(sn.replace(/<[^>]*>/g,' '))}</p>`:''}</div></div>`}
 function topicMast(q,list){
  const f=topicFacts(q,list),stat=pe('topicstat',f,'tp'+q.toLowerCase()),fol=S.sk.some(k=>k.words.length===1&&k.words[0]===q);
  /* round two J2 (David's pick A): a typed search gets one thin line, the count and a Follow button, so results start at the top */
- if(!TOPIC)return `<header class="tm1"><span class="tm-s">${plu(list.length,'story','stories')}${S.hideCount?'':' · '+list.filter(a=>!S.read[a.link]).length+' new'}</span>${fol?'<span class="tm-f">Following</span>':`<button class="tx2" type="button" data-follow="${esc(q)}">Follow this topic</button>`}</header>`;
+ if(!TOPIC)return `<header class="tm1"><span class="tm-s">${plu(list.length,'story','stories')}${S.hideCount?'':' · '+list.filter(a=>!S.read[a.link]&&!a.rk).length+' new'}</span>${fol?'<span class="tm-f">Following</span>':`<button class="tx2" type="button" data-follow="${esc(q)}">Follow this topic</button>`}</header>`;
  /* a topic opened by tapping its name keeps its full heading, with Mute and Close */
  const m=mastArt(list);
  return `<header class="tmast${m.c}"${m.s}>${m.i}<small>Topic</small><h2>${esc(q)}</h2><p class="tm-s">${esc(stat)}</p><div class="tm-a">${fol?'<span class="tm-f">Following</span>':`<button class="tx2" type="button" data-follow="${esc(q)}">Follow this topic</button>`}<button class="tx2" type="button" data-topicmute="${esc(q)}">Mute this topic</button><button class="tx2" type="button" data-topicx>Close topic</button></div></header>`;
@@ -20773,21 +20802,23 @@ S.st=S.st||{d:{},src:{},tp:{},hr:Array(24).fill(0),fin:{}};
 if(!S.st.y)S.st.y={2026:{src:{...S.st.src},tp:{...S.st.tp},hr:(S.st.hr||[]).slice()}};
 const yrSt=(y=new Date().getFullYear())=>(S.st.y=S.st.y||{})[y]=S.st.y[y]||{src:{},tp:{},hr:Array(24).fill(0)};
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+/* today's own row. The real moment and the time zone of the last reading are kept: when a flight across the date line makes one day vanish (the zone moved more than three hours and 36 hours or fewer have really passed), that day is a bridge the count steps over, not a day you read */
+const stRow=()=>{const k=edDay(),z=new Date().getTimezoneOffset(),L=S.st.lt;if(!S.st.d[k]){const y=new Date(k+'T12:00');y.setDate(y.getDate()-1);const p=dayKey(y);if(L&&!S.st.d[p]&&Math.abs(L.z-z)>180&&Date.now()-L.t<=1296e5)(S.st.br=S.st.br||{})[p]=1;S.st.d[k]={m:0,n:0,f:0}}S.st.lt={t:Date.now(),z};return S.st.d[k]};
 const STAT={last:0,touch(){this.last=Date.now()},
- opened(a,sec){const k=dayKey();/* a story counts as opened once a day, however many times it is reopened or redrawn */S.st.op=S.st.op||{};if(S.st.op[a.link]===k){this.touch();return}S.st.op[a.link]=k;{const ok=Object.keys(S.st.op);if(ok.length>1500)delete S.st.op[ok[0]]}const d=S.st.d[k]=S.st.d[k]||{m:0,n:0,f:0};d.n++;const f=fof(a),Y=yrSt();Y.src[f.title||'?']=(Y.src[f.title||'?']||0)+1;S.st.src[f.title||'?']=(S.st.src[f.title||'?']||0)+1;const fo=S.folders.find(x=>x.id===f.folder);const tn=fo?fo.name:sec;if(tn){S.st.tp[tn]=(S.st.tp[tn]||0)+1;Y.tp[tn]=(Y.tp[tn]||0)+1}this.touch();const ks=Object.keys(S.st.d);if(ks.length>420)delete S.st.d[ks.sort()[0]]},
- finished(l){if(S.st.fin[l])return;S.st.fin[l]=dayKey();if(!(curA&&graveItem(curA))){buzz('soft');sfxTone('finish')}const d=S.st.d[dayKey()]=S.st.d[dayKey()]||{m:0,n:0,f:0};d.f++;const ks=Object.keys(S.st.fin);if(ks.length>1500)delete S.st.fin[ks[0]]}};
+ opened(a,sec){const k=edDay();/* a story counts as opened once a day, however many times it is reopened or redrawn */S.st.op=S.st.op||{};if(S.st.op[a.link]===k){this.touch();return}S.st.op[a.link]=k;{const ok=Object.keys(S.st.op);if(ok.length>1500)delete S.st.op[ok[0]]}const d=stRow();d.n++;const f=fof(a),Y=yrSt();Y.src[f.title||'?']=(Y.src[f.title||'?']||0)+1;S.st.src[f.title||'?']=(S.st.src[f.title||'?']||0)+1;const fo=S.folders.find(x=>x.id===f.folder);const tn=fo?fo.name:sec;if(tn){S.st.tp[tn]=(S.st.tp[tn]||0)+1;Y.tp[tn]=(Y.tp[tn]||0)+1}this.touch();const ks=Object.keys(S.st.d);if(ks.length>420)delete S.st.d[ks.sort()[0]]},
+ finished(l){if(S.st.fin[l])return;S.st.fin[l]=edDay();if(!(curA&&graveItem(curA))){buzz('soft');sfxTone('finish')}const d=stRow();d.f++;const ks=Object.keys(S.st.fin);if(ks.length>1500)delete S.st.fin[ks[0]]}};
 {const _fin=STAT.finished.bind(STAT);STAT.finished=function(l){if(curA&&curA.link===l&&moreAt())return;/* a story that is not all here is never counted as finished */_fin(l);R.mile=1}}
 ['pointerdown','keydown','wheel'].forEach(t=>document.addEventListener(t,()=>{if($('#rd').classList.contains('on')||S.sel==='we'&&WE.sp!=null)STAT.touch()},{passive:true,capture:true}));
 setInterval(()=>{
  const wr=S.sel==='we'&&WE.sp!=null;if(wr&&!document.hidden)weDone();const reading=(wr||$('#rd').classList.contains('on')&&curA)&&!document.hidden&&(Date.now()-STAT.last<90000||TTS.on&&!TTS.paused);
  const au=EPA,listening=au&&!au.paused;
  if(!reading&&!listening)return;
- const k=dayKey(),d=S.st.d[k]=S.st.d[k]||{m:0,n:0,f:0};d.m+=.25;if(curA&&curA.book&&$('#rd').classList.contains('on'))d.b=(d.b||0)+.25;(S.st.hr=S.st.hr||Array(24).fill(0))[new Date().getHours()]+=.25;{const h=yrSt().hr;h[new Date().getHours()]=(h[new Date().getHours()]||0)+.25}if(!HST)HST=setTimeout(()=>{HST=0;SAVE0()},60000);/* reading minutes are written with the next save or once a minute (and when the app is hidden), not by rewriting the whole library every 15 s while a page is being read */
+ const d=stRow();d.m+=.25;if(curA&&curA.book&&$('#rd').classList.contains('on'))d.b=(d.b||0)+.25;(S.st.hr=S.st.hr||Array(24).fill(0))[new Date().getHours()]+=.25;{const h=yrSt().hr;h[new Date().getHours()]=(h[new Date().getHours()]||0)+.25}if(!HST)HST=setTimeout(()=>{HST=0;SAVE0()},60000);/* reading minutes are written with the next save or once a minute (and when the app is hidden), not by rewriting the whole library every 15 s while a page is being read */
 },15000);
 function streaks(y){
  const ks=Object.keys(S.st.d).filter(k=>(!y||k.startsWith(y+'-'))&&(S.st.d[k].m>=1||S.st.d[k].n>0)).sort();const set=new Set(ks);
- let best=0,run=0,prev=null;for(const k of ks){const t=new Date(k+'T12:00').getTime();run=prev&&Math.round((t-prev)/864e5)===1?run+1:1;best=Math.max(best,run);prev=t}
- let cur2=0,d=new Date();if(!set.has(dayKey(d)))d.setDate(d.getDate()-1);while(set.has(dayKey(d))){cur2++;d.setDate(d.getDate()-1)}
+ let best=0,run=0,prev=null;for(const k of ks){const t=new Date(k+'T12:00').getTime();const gap=prev&&Math.round((t-prev)/864e5);run=gap===1||gap===2&&(S.st.br||{})[dayKey(new Date(prev+864e5))]?run+1:1;best=Math.max(best,run);prev=t}
+ const B=S.st.br||{};let cur2=0,d=stNow();if(!set.has(dayKey(d)))d.setDate(d.getDate()-1);for(let k;set.has(k=dayKey(d))||cur2&&B[k];d.setDate(d.getDate()-1))if(set.has(k))cur2++;
  return{cur:cur2,best};
 }
 function persona(hr){const s=(a,b)=>{let n=0;for(let h=a;h!==b;h=(h+1)%24)n+=hr[h]||0;return n};const t=hr.reduce((a,b)=>a+b,0)||1;
@@ -20848,7 +20879,7 @@ function renderDigest(){
   /* the week is a look back, and it is laid out like a recap rather than a newspaper: your numbers, the week's biggest stories, day by day, where your time went, and what you missed */
   const wkS=Date.now()-7*864e5;
   h+=sundayIssue(wkS,wkR);
-  const wd=[...Array(7)].map((_,i)=>{const dt=new Date(Date.now()-(6-i)*864e5);return{dt,v:S.st.d[dayKey(dt)]||{m:0,n:0,f:0}}});
+  const wd=[...Array(7)].map((_,i)=>{const dt=new Date(stNow()-(6-i)*864e5);return{dt,v:S.st.d[dayKey(dt)]||{m:0,n:0,f:0}}});
   const wm=wd.reduce((n,x)=>n+x.v.m,0),wn=wd.reduce((n,x)=>n+x.v.n,0),wf=wd.reduce((n,x)=>n+x.v.f,0),sk=streaks(),mxm=Math.max(.25,...wd.map(x=>x.v.m));
   const bars=wd.map(x=>`<div class="wkb${x.dt.toDateString()===d.toDateString()?' now':''}" title="${esc(x.dt.toLocaleDateString([],{weekday:'long'}))}: ${esc(fmtMin(x.v.m))}"><i style="height:${Math.max(x.v.m?8:3,Math.round(x.v.m/mxm*100))}%"></i><small>${esc(x.dt.toLocaleDateString([],{weekday:'short'}).slice(0,3))}</small></div>`).join('');
   h+=wkFirst()?`<div class="wkhero"><small class="wkk">Your week · ${esc(wkR)}</small><p class="dwhy">Your first Weekly Issue arrives after a week of reading. Until then, here are the longest stories from your sites.</p></div>`:`<div class="wkhero"><small class="wkk">Your week · ${esc(wkR)}</small><div class="wkbig"><b>${esc(wm<.5?'<1 min':fmtMin(wm))/* the big figure stays on one line */}</b><span>spent reading</span></div><div class="wkbars">${bars}</div><div class="wkchips"><span><b>${wn}</b> opened</span><span><b>${wf}</b> finished</span>${S.hideCount?'':`<span><b>${sk.cur}</b> day streak</span>`}</div><p class="dwhy">A look back: what mattered, what you read, and what you missed.</p></div>`;
@@ -20895,7 +20926,7 @@ function renderDigest(){
 
 function renderStats(){
  $('#ttl').textContent='Stats';cur=[];
- const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);const v=S.st.d[dayKey(d)]||{m:0,n:0,f:0};return{d,v}});
+ const days=[...Array(7)].map((_,i)=>{const d=new Date(stNow()-(6-i)*864e5);const v=S.st.d[dayKey(d)]||{m:0,n:0,f:0};return{d,v}});
  const wm=days.reduce((n,x)=>n+x.v.m,0),wn=days.reduce((n,x)=>n+x.v.n,0),wf=days.reduce((n,x)=>n+x.v.f,0),mx=Math.max(1,...days.map(x=>x.v.m)),sk=streaks();
  const src=Object.entries(S.st.src).sort((a,b)=>b[1]-a[1]).slice(0,6),smx=Math.max(1,...src.map(x=>x[1]));
  const tp=Object.entries(S.st.tp).sort((a,b)=>b[1]-a[1]).slice(0,5),tmx=Math.max(1,...tp.map(x=>x[1]));
@@ -20906,7 +20937,7 @@ function renderStats(){
  $('#grid').innerHTML=`<div class="stats">
  <div class="shead"><h2>Your reading</h2>${(()=>{const y=yirY(),now=new Date().getFullYear(),b=(k,c)=>`<button class="${c}" data-yir="${k}">Your ${k}${k===now?' so far':''}</button>`;return b(y,'go')+[...new Set([now,...Object.keys(S.st.y||{}).map(Number)])].filter(k=>k!==y&&Object.keys(S.st.d).some(d=>d.startsWith(k+'-'))).sort((a,b)=>b-a).slice(0,3).map(k=>b(k,'tx2')).join('')})()}</div>
  ${empty?'<p class="hint">Open a few stories and your stats will start filling in.</p>':''}
- <div class="tiles"><div class="tile"><b>${wn?fmtMin(wm):'0 min'}</b><small>read this week</small></div><div class="tile"><b>${wn}</b><small>stories opened</small></div><div class="tile"><b>${wf}</b><small>read to the end</small></div>${S.bkn||S.bkdone?`<div class="tile"><b>${Object.keys(S.bkdone||{}).length}</b><small>${Object.keys(S.bkdone||{}).length===1?'book':'books'} finished</small></div>`:''}${S.hideCount?'':`<div class="tile"><b>${sk.cur}<span>${sk.cur===1?' day':' days'}</span></b><small>in a row · best ${sk.best}</small></div>`}</div>
+ <div class="tiles"><div class="tile"><b>${wn?fmtMin(wm):'0 min'}</b><small>read this week</small></div><div class="tile"><b>${wn}</b><small>stories opened</small></div><div class="tile"><b>${wf}</b><small>read to the end</small></div>${S.bkn||S.bkdone?`<div class="tile"><b>${Object.keys(S.bkdone||{}).length}</b><small>${Object.keys(S.bkdone||{}).length===1?'book':'books'} finished</small></div>`:''}${S.hideCount?'':(()=>{/* the days you came, not the days you missed: this month, or the last 30 days while the month is young */const n=stNow(),yg=n.getDate()<8,N=yg?30:n.getDate(),on=[...Array(N)].map((_,i)=>{const v=S.st.d[dayKey(new Date(n-(N-1-i)*864e5))];return !!v&&(v.m>=1||v.n>0)}),c=on.filter(Boolean).length;return `<div class="tile tmo30"><p>Read on <b>${c}</b> ${c===1?'day':'days'} ${yg?'of the last 30':'in '+n.toLocaleDateString('en-US',{month:'long'})}</p><div class="dmk" aria-hidden="true">${on.map(x=>x?'<i class="on"></i>':'<i></i>').join('')}</div>${sk.best>1?`<small>Longest run: ${sk.best} days</small>`:''}</div>`})()}</div>
  <div class="sgc"><h3>Minutes each day</h3><div class="sbars">${days.map(x=>bar(x.v.m,mx,x.d.toLocaleDateString([],{weekday:'short'}),`${x.d.toLocaleDateString([],{weekday:'long'})}: ${fmtMin(x.v.m)}, ${plu(x.v.n,'story','stories')}`)).join('')}</div></div>
  <div class="scols"><div class="sgc"><h3>Top sites</h3>${src.map(([n,v])=>hbar(n,v,smx)).join('')||'<p class="hint">Nothing yet.</p>'}</div>
  <div class="sgc"><h3>Top topics</h3>${tp.map(([n,v])=>hbar(n,v,tmx)).join('')||`<p class="hint">${(S.folders||[]).length?'Topics appear after you read a few stories.':'Put sites in folders to see topics.'}</p>`}</div></div>
@@ -22983,7 +23014,7 @@ function bkEnd(a){const p=(S.bkpos||{})[a.book]||{},d=p.s?Math.round((Date.now()
  return `<div class="rf-fin"><small>The end</small><b>You finished ${esc(a.ft)}</b><p>${a.author?'by '+esc(a.author):''}${a.author&&w?' · ':''}${w?bkLen(w)+' of reading':''}${d>1?' · over '+d+' days':''}</p>${hn?`<button type="button" class="tx2" data-bkgo="cp">See your ${plu(hn,'passage','passages')}</button>`:''}<button type="button" class="go" data-bkgo="">Back to your bookshelf</button></div>`}
 /* Today's chapter in The Daily: the book read most recently and not finished, its current (or next) chapter */
 /* pace: book minutes over the last 14 days, spread over the days since the first of them (shown once there are 10+ minutes on 2+ days) */
-function bkPace(b,p){if(!b||!p||p.c==null||(S.bkdone||{})[b.id])return '';let t=0,n=0;for(let i=13;i>=0;i--){const x=S.st.d[dayKey(new Date(Date.now()-i*864e5))];if(x&&x.b){t+=x.b;n=n||i+1}}if(t<10||n<2)return '';const sp=t/n;let w=(b.ch[p.c]||{w:0}).w*(1-(p.f||0));for(let i=p.c+1;i<b.ch.length;i++)w+=b.ch[i].w||0;const d=Math.max(1,Math.round(bkMin(w)/sp));return (d<2?'About a day left':'About '+d+' days left')+' at your pace of '+plu(Math.max(1,Math.round(sp)),'minute','minutes')+' a day'}
+function bkPace(b,p){if(!b||!p||p.c==null||(S.bkdone||{})[b.id])return '';let t=0,n=0;for(let i=13;i>=0;i--){const x=S.st.d[dayKey(new Date(stNow()-i*864e5))];if(x&&x.b){t+=x.b;n=n||i+1}}if(t<10||n<2)return '';const sp=t/n;let w=(b.ch[p.c]||{w:0}).w*(1-(p.f||0));for(let i=p.c+1;i<b.ch.length;i++)w+=b.ch[i].w||0;const d=Math.max(1,Math.round(bkMin(w)/sp));return (d<2?'About a day left':'About '+d+' days left')+' at your pace of '+plu(Math.max(1,Math.round(sp)),'minute','minutes')+' a day'}
 const bkDayOn=()=>S.bkday!==false&&Object.keys(S.bkpos||{}).some(k=>!(S.bkdone||{})[k]&&S.bkpos[k]&&S.bkpos[k].t),BKDU={};
 async function bkDay(){const el=document.getElementById('dchap');if(!el||el._f)return;el._f=1;const P=S.bkpos||{},D=S.bkdone||{},id=Object.keys(P).filter(k=>!D[k]&&P[k]&&P[k].t).sort((x,y)=>P[y].t-P[x].t)[0];if(!id)return;
  const b=await bkGet('books',id);if(!b||!el.isConnected)return;const p=P[id],rows=bkRows(b.ch),f0=Math.max(0,rows.indexOf(bkFirst(rows)));let k=rows.findIndex(x=>x.j>=p.c),f=p.f||0;if(k<0)return;
@@ -23585,7 +23616,9 @@ function cmpHtml(a,b){
 document.addEventListener('change',e=>{const t=e.target;if(!t||t.id!=='hcmpsel')return;const a=findStory(t.dataset.a),b=findStory(t.value),w=$('#hcmp');if(a&&b&&w)w.innerHTML=cmpHtml(a,b)},true);
 
 /* ---------- correction round, cluster 18 ---------- */
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-svmin]');if(!b)return;e.preventDefault();e.stopPropagation();S.svmin=+b.dataset.svmin||0;save();render()},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-svmin]');if(!b)return;e.preventDefault();e.stopPropagation();S.svmin=(+S.svmin||0)===+b.dataset.svmin?0:+b.dataset.svmin||0;save();svKeep()},true);
+/* the row stays where you slid it to */
+function svKeep(){const x=(document.querySelector('.svr')||{}).scrollLeft||0;render();const r=document.querySelector('.svr');if(r)r.scrollLeft=x}
 /* Share: one action. The short link goes out in the message and the app that receives it builds the preview (picture, headline, source) from the link page. */
 /* a quiet spinner on the Share button while the short link is fetched */
 function shareBusy(on){document.querySelectorAll('[data-act="share"]').forEach(b=>{b.classList.toggle('busy',on);if(on)b.setAttribute('aria-busy','true');else b.removeAttribute('aria-busy')})}

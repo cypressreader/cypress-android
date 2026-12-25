@@ -3571,3 +3571,9 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - Books page on the open Fold: last book read with its sentence, magazines under it, four covers across.
 - Open a site and a folder: name, mark, count, line, then the lead story. The site's mark appears the first time after a few seconds.
 - World Edition on a tablet held sideways: list pages at full size, no cut summary.
+
+## Deep review round 6, first part (branch, 25 Dec 2026) - implemented, unverified on a phone
+- Stats: "Read on N days in December" with a dot per day; a day runs 5 AM to 5 AM; a flight across time zones does not break the run.
+- World Edition last page: "Keep this issue". Kept issues show as small covers in Saved, open again weeks later, and still open their stories offline.
+- Saved: one slim line ("Your shelf", counts, Listen), then one row that slides; Pick stories and Share this list are behind More. Fewer than five saved stories: no row.
+- Search: one compact row per story, best match first, the matching sentence with your word in bold; "You read this" finds stories you finished long ago (words kept from now on). Clear history erases those words; Undo brings them back.
