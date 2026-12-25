@@ -16733,7 +16733,8 @@ async function startFresh(){
  if(want===true){const ok=await makeBackup();if(!ok){if(!(await askBox({title:'The backup wasn’t saved',text:'Erase anyway? Your data can’t be recovered afterwards.',ok:'Erase anyway',cancel:'Keep my data',danger:true})))return}else if(NATIVE&&!(await askBox({title:'Is your backup saved?',text:'Erase only after the backup file is saved somewhere safe.',ok:'Erase now',cancel:'Keep my data',danger:true})))return/* deep dive 3: on Android the share sheet reports success as soon as it opens, so erasing went ahead even if the backup was never saved */}
  freezeApp();S.ustat=0;/* the weekly usage counts are erased too, not written again during the reload */
  try{const x=CyX();if(x&&x.wipe)await x.wipe()}catch(e){}
- try{localStorage.clear();sessionStorage.clear()}catch(e){}
+ /* Cyren, the music app, lives on the same website: its own entries stay */
+ try{for(const st of [localStorage,sessionStorage])for(const k of Object.keys(st))if(!k.startsWith('cyphonic.'))st.removeItem(k)}catch(e){}
  try{if(IDB.db)IDB.db.close();indexedDB.deleteDatabase('cypress')}catch(e){}try{bkErase()}catch(e){}try{caches.delete('cy-img');caches.delete('cyp-icons-1')}catch(e){}
  location.reload();
 }
