@@ -1468,7 +1468,7 @@ html.ttssm.hli::highlight(tts-s){background-color:var(--hl)}
 .mn hr{border:0;border-top:1px solid var(--ln);margin:6px 4px}.mn .pair{display:flex;gap:6px}.mn .pair button{flex:1;text-align:center;font-size:14px;padding:10px 6px}
 .pb .line{border-bottom:0;padding:10px 0 0}
 .selbar{position:fixed;z-index:12;display:flex;background:var(--ink);color:var(--pn);border-radius:999px;padding:4px;box-shadow:0 8px 30px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none}
-.selbar[hidden]{display:none}
+.selbar[hidden]{display:none}body>.selbar{z-index:60}body>.selbar :is([data-s="listen"],[data-s="junk"]){display:none}
 .selbar button{padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--pn);padding:10px 18px;border-radius:999px;font-size:14px;z-index:60;pointer-events:none;transition:var(--dur-2)}
 #toast.show{opacity:1;transform:translateX(-50%)}
@@ -14519,13 +14519,13 @@ function exportHighlights(){if(!S.hl.length){toast('No highlights yet');return}s
 function hlClick(e){
  const t=e.target;
  const c=t.closest('.hlc');if(c&&!t.closest('button,a,input,textarea')&&!(getSelection()+'')){const b=c.querySelector('[data-hopen]');if(b){b.click();return true}}/* R3 R8: the whole quote card opens the story (the title button stays the keyboard way in) */
- const o=t.closest('[data-hopen]');if(o){const h=S.hl[+o.dataset.hopen];if(h)openReader({...h.art,html:'',summary:'',jq:h.q});return true}
+ const o=t.closest('[data-hopen]');if(o){const h=S.hl[+o.dataset.hopen];if(h){WE.jq=h.art.wed?h.q:'';openReader({...h.art,html:'',summary:'',jq:h.q})}return true}
  const hs=t.closest('[data-hshare]');if(hs){const h=S.hl[+hs.dataset.hshare];if(h)quoteImage(h.q,h.art,h.note).then(c=>shareCanvas(c,'cypress-quote.png',h.art.title+' '+h.art.link,undefined,h.art.title));return true}
  const d=t.closest('[data-hdel]');if(d){const i=+d.dataset.hdel,x=S.hl.splice(i,1)[0];save();render();if(x)toast('Highlight removed',()=>{S.hl.splice(Math.min(i,S.hl.length),0,x);save();render()});return true}
  if(t.closest('[data-hcopy]')){navigator.clipboard.writeText(S.hl.map(h=>'“'+h.q+'”'+(h.note?'\nNote: '+h.note:'')+'\n'+h.art.title+' ('+h.art.link+')').join('\n\n')).then(()=>toast('Copied'),()=>{});return true}
  return false;
 }
-function bodyText(xs){const b=$('.cols .body');if(!b)return null;const nodes=[];let t='';for(const r of xs||[b]){const tw=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode()){if(r===b&&skipDeco(n))continue;nodes.push({n,s:t.length});t+=n.data}if(xs)t+='\n'}return{b,t,nodes}}
+function bodyText(xs){const b=xs&&xs[0]||$('.cols .body');if(!b)return null;const nodes=[];let t='';for(const r of xs||[b]){const tw=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode()){if(r===b&&skipDeco(n))continue;nodes.push({n,s:t.length});t+=n.data}if(xs)t+='\n'}return{b,t,nodes}}
 function posAt(m,off){let k=0;while(k+1<m.nodes.length&&m.nodes[k+1].s<=off)k++;const x=m.nodes[k];return x?[x.n,Math.min(off-x.s,x.n.data.length)]:null}
 const nzq=x=>(x||'').replace(/[\u201C\u201D]/g,'"').replace(/[\u2018\u2019]/g,"'").replace(/[\u2013\u2014]/g,'-');
 function hlClear(){HLR=[];try{['mark','mark-y','mark-g','mark-r'].forEach(k=>CSS.highlights.delete(k))}catch(e){}}
@@ -14541,28 +14541,35 @@ function hlEdit(h){
   if(b.dataset.x==='ok'){h.c=c;h.note=d.querySelector('#hled-n').value.trim();save();applyHl();d.close()}});
  d.addEventListener('close',()=>d.remove());d.showModal();d.querySelector('[aria-checked="true"]').focus();
 }
+/* the open magazine story and its words, page after page (25 Dec 2026, David's pick: highlights and notes in the World Edition too) */
+const weHlOn=()=>S.sel==='we'&&WE.sp!=null&&!$('#rd').classList.contains('on')&&(WE.cur||[]).find(x=>x.link===WE.rd)||null,weHlTx=()=>bodyText([...document.querySelectorAll('.we-sc .we-sp .we-bd')]);
+/* the words of a quote may be cut over two pages, so any space (or none) may stand between them */
+const hlRe=q=>new RegExp(nzq(q).trim().split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s*'));
 function applyHl(){
  try{if(!(window.CSS&&CSS.highlights&&window.Highlight))return}catch(e){return}
- const m=bodyText();if(!m||!curA)return;
+ const ma=weHlOn(),m=ma?weHlTx():bodyText(),A=ma||curA;if(!m||!A)return;
  const rs=[],by={v:[],y:[],g:[],r:[]},T=nzq(m.t);HLR=[];
- S.hl.filter(h=>h.link===curA.link).forEach(h=>{
-  const hq=nzq(h.q);let i=T.indexOf(hq,Math.max(0,h.off-80));if(i<0)i=T.indexOf(hq);if(i<0)return;
-  const a=posAt(m,i),b=posAt(m,i+h.q.length);if(!a||!b)return;
+ S.hl.filter(h=>h.link===A.link&&h.q).forEach(h=>{
+  const hq=nzq(h.q);let i=T.indexOf(hq,Math.max(0,h.off-80)),n=h.q.length;if(i<0)i=T.indexOf(hq);if(i<0&&ma){const x=T.match(hlRe(h.q));if(x){i=x.index;n=x[0].length}}if(i<0)return;
+  const a=posAt(m,i),b=posAt(m,i+n);if(!a||!b)return;
   const r=new Range();r.setStart(a[0],a[1]);r.setEnd(b[0],b[1]);(by[h.c]||by.v).push(r);HLR.push([h,r]);
  });
  CSS.highlights.set('mark',new Highlight(...by.v));['y','g','r'].forEach(k=>CSS.highlights.set('mark-'+k,new Highlight(...by[k])));
 }
 let SELV=null,sT;
 document.addEventListener('selectionchange',()=>{clearTimeout(sT);sT=setTimeout(selCheck,250)});
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||S.sel!=='we')return;const b=t.closest('body>#selbar button');if(b){e.preventDefault();e.stopPropagation();selAct(b.dataset.s,b.dataset.c);return}
+ if(HLR.length&&weHlOn()&&t.closest('.we-sp .we-bd')&&!t.closest('a,button')&&!(getSelection()+'')){const h=hlAt(e.clientX,e.clientY);if(h){e.preventDefault();e.stopPropagation();hlEdit(h)}}},true);
 function selCheck(){
  const bar=$('#selbar');
- if(!$('#rd').classList.contains('on')||R.web){bar.hidden=true;return}
+ const ma=weHlOn();if(!ma&&!$('#rd').classList.contains('on')||!ma&&R.web){bar.hidden=true;return}
+ {const h=ma?document.body:$('#rd');if(bar.parentNode!==h)h.append(bar)}
  const sel=getSelection();
  if(!sel||sel.isCollapsed||!sel.rangeCount){if(!bar.matches(':active'))bar.hidden=true;return}
- const r=sel.getRangeAt(0),m=bodyText();
- if(!m||!m.b.contains(r.commonAncestorContainer)){bar.hidden=true;return}
- const pre=document.createRange();pre.setStart(m.b,0);pre.setEnd(r.startContainer,r.startOffset);
- SELV={q:r.toString().slice(0,600),off:pre.toString().length,rg:r.cloneRange()};
+ const r=sel.getRangeAt(0),m=ma?weHlTx():bodyText(),wb=ma&&r.startContainer.parentElement&&r.startContainer.parentElement.closest('.we-sp .we-bd');
+ if(!m||!(ma?wb:m.b.contains(r.commonAncestorContainer))){bar.hidden=true;return}
+ const pre=document.createRange();pre.setStart(m.b,0);pre.setEnd(r.startContainer,r.startOffset);const nd=m.nodes.find(x=>x.n===r.startContainer);
+ SELV={q:r.toString().slice(0,600),off:ma?(nd?nd.s+r.startOffset:0):pre.toString().length,rg:r.cloneRange(),a:ma||null};
  if(!SELV.q.trim()){bar.hidden=true;return}
  const rc=r.getBoundingClientRect();bar.hidden=false;
  const w=bar.offsetWidth||220;
@@ -14587,7 +14594,7 @@ async function lookUp(w){
  if(!d.open)d.showModal();
 }
 async function selAct(k,col){
- if(!SELV||!curA)return;
+ const curA_=SELV&&SELV.a||curA;if(!SELV||!curA_)return;
  /* Listen from here: read aloud starts at the first word of what you selected */
  if(k==='listen'){try{const m=bodyText(),p=m&&posAt(m,SELV.off);if(!p||!('speechSynthesis' in window))return;const r=new Range();r.setStart(p[0],p[1]);try{getSelection().removeAllRanges()}catch(e){}$('#selbar').hidden=true;if(TTS.on)ttsStop();ttsCollect();const w=TTS.words;let i=w.findIndex(x=>{try{return r.comparePoint(x.n,x.e)>0}catch(e){return false}});if(i<0)i=0;ttsFrom(i)}catch(e){}return}
 
@@ -14597,14 +14604,14 @@ async function selAct(k,col){
  if(k==='look'){const w=SELV.q.trim().replace(/\s+/g,' ').replace(/^[^\w]+|[^\w]+$/g,'');if(!w||w.split(' ').length>3){toast('Select a word or two to look up');return}lookUp(w);return}
  if(k==='copy'){navigator.clipboard.writeText(SELV.q).then(()=>toast('Copied'),()=>{});return}
  if(k==='junk'){junkReport(SELV.q,SELV.rg);return}
- if(k==='img'){const f=fof(curA);quoteImage(SELV.q,{...curA,ft:f.title,fc:brand(f)}).then(c=>shareCanvas(c,'cypress-quote.png',curA.title+' '+curA.link));return}
+ if(k==='img'){const A=curA_,f=fof(A);quoteImage(SELV.q,{...A,ft:f.title,fc:brand(f)}).then(c=>shareCanvas(c,'cypress-quote.png',A.title+' '+A.link));return}
  if(k==='follow'){const w=SELV.q.trim().replace(/\s+/g,' ');if(w.length>40){toast('Select a short word or phrase to follow');return}followTopic(w.replace(/^[^\w]+|[^\w]+$/g,''));try{getSelection().removeAllRanges()}catch(e){}$('#selbar').hidden=true;return}
  let note='';
- const SV={q:SELV.q,off:SELV.off};
+ const SV={q:SELV.q,off:SELV.off,a:SELV.a};
  if(k==='note'){const v=await askBox({title:'Add a note',text:'Attach a note to this highlight.',input:true,multi:true,ok:'Save'});if(v===null)return;note=v.trim()}
- if(!curA)return;
- const f=fof(curA);
- S.hl.unshift({id:Date.now().toString(36),link:curA.link,q:SV.q,off:SV.off,note,c:/^[vygr]$/.test(col||'')?col:'v',t:Date.now(),art:{feedId:curA.feedId,title:curA.title,link:curA.link,date:curA.date,img:curA.img,ft:f.title,fu:f.url,fc:brand(f)}});
+ const A=SV.a||curA;if(!A)return;
+ const f=fof(A),we=SV.a&&WE.d;
+ S.hl.unshift({id:Date.now().toString(36),link:A.link,q:SV.q,off:SV.off,note,c:/^[vygr]$/.test(col||'')?col:'v',t:Date.now(),art:{feedId:A.feedId,title:A.title,link:A.link,date:A.date,img:A.img,ft:(f.title||'')+(we?' · World Edition No. '+we.issue:''),fu:f.url,fc:brand(f),...(we&&{wed:String(we.date),wen:we.issue})}});
  /* room for 2000; when full, the oldest highlight WITHOUT a note goes first, and you're told if a note ever has to go (it used to drop the 501st silently, note and all) */
  if(S.hl.length>2000){const i=S.hl.map(h=>!h.note).lastIndexOf(true);const x=S.hl.splice(i>=0?i:S.hl.length-1,1)[0];if(x&&x.note)toast('Highlights full: oldest note removed. Export them to keep a copy.')}
  else if(S.hl.length===1900)toast('Highlights nearly full (1,900 of 2,000). Export to keep a copy.');
@@ -18755,7 +18762,8 @@ function wePics(root){if(!root)return;root.querySelectorAll('.we-ph,[data-wep],.
      middle of the turn. Asking for the decode now moves that work off the turn. Nothing depends on it. */
   try{im.decode&&im.decode().catch(()=>{})}catch(e){}
   if(im.classList.contains('we-tm')){/* a Contents thumbnail: the lead's own picked photo; a failed or small file just leaves the row as text */const bt=im.parentNode,pg=bt.closest('.we-pg[data-fit]'),off=()=>{im.remove();pg&&weFitPg(pg)};im.onerror=off;im.onload=()=>{if(Math.max(im.naturalWidth,im.naturalHeight)<WE_SM)off()};if(im.complete&&im.naturalWidth&&Math.max(im.naturalWidth,im.naturalHeight)<WE_SM)off();return}
-  const cov=im.classList.contains('we-ph'),box=cov?im:im.parentNode,off=()=>box.remove(),
+  const cov=im.classList.contains('we-ph'),box=cov?im:im.parentNode,off=()=>{const l=box.matches('.we-fst')&&box.closest('.we-sp:not(.we-sx)')&&box.getAttribute('data-wepl');box.remove();
+   /* two pages wide the text was laid out around this picture: without it the opening page would stand half empty, so the story is laid out again */if(l&&l===WE.rd&&!(WE.nopic=WE.nopic||new Set()).has(l)){WE.nopic.add(l);setTimeout(()=>{const i=WE.cur.findIndex(x=>x.link===l);if(WE.rd===l&&i>=0)weRead(i,WE.at!=null?WE.at-1:-1)},60)}},
   shown=()=>{if(!im.isConnected)return;if(Math.max(im.naturalWidth,im.naturalHeight)<(cov?WE_BIG:WE_SM))return off();
    if(cov){im.parentNode.classList.add('we-on');weFit()}
    else{box.classList.add('we-ok');if(Math.max(im.naturalWidth,im.naturalHeight)<1200)box.classList.add('we-fsm');/* a small file is never printed large */
@@ -19433,11 +19441,11 @@ let said=!!q,who=qw;
   pg=mk(1);sc.insertBefore(pg,sc.children[at]||null);bd=pg.querySelector('.we-bd');pages.push(pg);
   /* issue 42 item 4 / 47: the story prints its own picture; the page shape (lv) sets how big. A drawn plate stands in when no photo passes. */
   {/* (1.427 skipped the story's picture when it opened beside its own section page. From 1.429 a story on the big screen opens on its own spread, so there is nothing beside it to repeat and it prints its picture again.) */
-   const fh=weFig(a)||weArtFig(a)||wePlate(a.wplate);if(fh)bd.insertAdjacentHTML('afterbegin',fh);wePics(pg);
+   const fh=WE.nopic&&WE.nopic.has(a.link)?'':weFig(a)||weArtFig(a)||wePlate(a.wplate);if(fh)bd.insertAdjacentHTML('afterbegin',fh);wePics(pg);
    const fg=bd.querySelector('.we-fst');
    if(fg&&bd.scrollHeight>bd.clientHeight+1){for(const hh of [40,32,26,20,15]){fg.style.setProperty('--wfh2',hh+'cqw');if(bd.scrollHeight<=bd.clientHeight+1)break}
     if(bd.scrollHeight>bd.clientHeight+1){fg.remove();fg.style.setProperty('--wfh2','32cqw');held=fg}}}
-  const q=out.map(x=>x.cloneNode(true));
+  const q=out.map(x=>x.cloneNode(true));if(q.slice(0,3).some(x=>x.className==='we-qa'))drop=0;/* an interview opens on a name, so no big letter turns up halfway down */
   if(!two){for(const el of q){if(drop&&el.tagName==='P'&&!el.className&&el.textContent.length>40&&/^[\u201c"'\u2018]?\p{Lu}/u.test(el.textContent))el.classList.add('we-dc'),drop=0;/* issue 54: only a paragraph that opens on a capital gets a drop cap - a fragment that opens mid-word printed one huge lowercase letter */bd.append(el)}}
   else{/* issue 42 item 3: a paragraph taller than the page it landed on is split at a word and carries on. */
    let guard=0;
@@ -19626,6 +19634,7 @@ let said=!!q,who=qw;
     publisher and the date. The first page keeps its tools (Aa, Listen, Share). */
  try{const sc2=pages[0].parentNode;if(sc2&&two&&pages.length>1)pages.forEach(p=>{const R=[...sc2.children].indexOf(p)%2===1,b=p.querySelector('.we-sb>.we-ex'),sm=p.querySelector('.we-sb>small');
   if(R){if(b){b.style.display='none';b.setAttribute('tabindex','-1')}if(sm)sm.style.marginLeft='auto'}else if(sm&&!p.querySelector('.we-tls'))sm.style.display='none'})}catch(er){}
+ applyHl();/* opened from the Highlights page: go to the page with the words */if(WE.jq&&wait!==1){const m=weHlTx(),x=m&&nzq(m.t).match(hlRe(WE.jq)),q=x&&posAt(m,x.index),e=q&&q[0].parentElement,pg=e&&e.closest('.we-sp');WE.jq='';if(pg)setTimeout(()=>{if(pg.classList.contains('we-sx'))pg.scrollTop+=e.getBoundingClientRect().top-innerHeight*.3;else if(WE.go)WE.go([...pg.parentNode.children].indexOf(pg),1)},250)}
  const f=pages[0].querySelector('[data-werb]');if(f&&wait!==1)try{f.focus({preventScroll:true})}catch(e){}/* after the jump: a hidden page cannot take focus */
 }
 const WE_FRONT=new Set(['Home','World','Around the world','America','Business','Science & Health','Tech','Culture']);
