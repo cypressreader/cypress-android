@@ -11,13 +11,11 @@ const view = v => ({ view: v }), story = { view: 'today', open: 1 };
 /* files, screen, look, what is on it */
 const JOBS = [
   [[SHOT + 'phone-daily.jpg', RAW + 'daily.png'], phone, 'halcyon', 1, view('today')],
-  [[SHOT + 'phone-daily-light.jpg'], phone, 'halcyon', 0, view('today')],
-  [[SHOT + 'phone-feed.jpg', RAW + 'phone-feed.jpg'], phone, 'halcyon', 1, view('all')],
+  [[RAW + 'phone-feed.jpg'], phone, 'halcyon', 1, view('all')],
   [[RAW + 'rosewood.png'], phone, 'rosewood', 0, view('today')],
   [[RAW + 'newsprint.png'], phone, 'press', 0, view('today')],
   [[RAW + 'eink.png'], phone, 'eink', 0, view('today')],
   [[RAW + 'reader.png'], phone, 'halcyon', 0, story],
-  [[SHOT + 'player-mini.jpg'], phone, 'halcyon', 1, { view: 'today', play: 1 }],
   [[SHOT + 'player-now-playing.jpg', RAW + 'player-now-playing.jpg'], phone, 'halcyon', 1, { view: 'today', play: 2 }],
   [[RAW + 'privacy.png'], phone, 'halcyon', 0, { view: 'today', privacy: 1 }],
   [[SHOT + 'magazine-cover.jpg', RAW + 'magazine-cover.png'], phone, 'halcyon', 1, view('we')],

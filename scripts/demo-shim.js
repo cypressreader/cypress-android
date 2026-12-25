@@ -38,8 +38,10 @@
   var NOW = Date.now();
   var AUTH = ['Mara Quill', 'Tom Ashby', 'Ines Varga', 'Leo Marsh', 'Priya Nand', 'Jonas Reed'];
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  /* pictures are small abstract SVGs kept next to the demo (docs/demo/art-0.svg and so on) */
-  function artUrl(n) { return new URL('/demo/art-' + n + '.svg', location.href).href; }
+  /* the pictures are kept next to the demo: the magazine's own studio paintings where one fits the story (art-N.jpg), a flat drawing for the rest (art-N.svg) */
+  var PAINTED = [0, 2, 3, 4, 6, 8, 9, 10, 12, 13, 15, 18, 20, 21, 22], STUDIO = 'CyPress Studio · Made with AI';
+  function isP(n) { return PAINTED.indexOf(n) > -1; }
+  function artUrl(n) { return new URL('/demo/art-' + n + (isP(n) ? '.jpg' : '.svg'), location.href).href; }
   var NOTE = 'Sample story: invented for the CyPress Reader demo. It is not real news.';
   function inline(t) { return esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); }
   /* turns the story markup in scripts/demo-content.js into article HTML */
@@ -61,7 +63,7 @@
     var items = f.stories.map(function (st, i) {
       var when = new Date(NOW - (i * 95 + fi * 31 + 18) * 60000).toUTCString();
       var link = 'https://' + f.id + '.demo.invalid/a/' + i;
-      var art = st.lead === false ? '' : '<media:content url="' + artUrl(pic(fi, i)) + '" medium="image" type="image/svg+xml" width="1600" height="1000"/>';
+      var art = st.lead === false ? '' : '<media:content url="' + artUrl(pic(fi, i)) + '" medium="image" type="image/' + (isP(pic(fi, i)) ? 'jpeg' : 'svg+xml') + '" width="1600" height="' + (isP(pic(fi, i)) ? 960 : 1000) + '"/>';
       return '<item><title>' + esc(st.t) + '</title><link>' + link + '</link><guid>' + link + '</guid><pubDate>' + when + '</pubDate>' +
         '<dc:creator>' + AUTH[st.by % AUTH.length] + '</dc:creator><category>' + esc(st.sec) + '</category>' +
         '<description>' + esc(st.s) + '</description>' + art + '</item>';
@@ -70,7 +72,7 @@
   }
   function articleHtml(f, i) {
     var st = f.stories[i], t = esc(st.t);
-    var lead = st.lead === false ? '' : '<img src="' + artUrl(pic(D.feeds.indexOf(f), i)) + '" alt="" width="1600" height="1000">';
+    var n = pic(D.feeds.indexOf(f), i), lead = st.lead === false ? '' : isP(n) ? '<figure><img src="' + artUrl(n) + '" alt="" width="1600" height="960"><figcaption>' + STUDIO + '</figcaption></figure>' : '<img src="' + artUrl(n) + '" alt="" width="1600" height="1000">';
     return '<!doctype html><html><head><title>' + t + '</title></head><body><article><h1>' + t + '</h1>' + lead + '<p><em>' + NOTE + '</em></p>' + body(f, i) + '<p><em>' + NOTE + '</em></p></article></body></html>';
   }
   function respond(host, path) {
@@ -85,16 +87,19 @@
   function editionJson() {
     var day = new Date(NOW), p2 = function (n) { return (n < 10 ? '0' : '') + n; };
     var ph = function (fi, i) { return { url: artUrl(pic(fi, i)), credit: 'sample picture', w: 1600, h: 1000, people: false, q: 5, focus: [50, 50], clear: ['logo', 'text', 'child', 'body', 'grief', 'mugshot'] }; };
+    var paint = function (n) { return { url: artUrl(n), w: 1000, h: 600 }; };
     var secs = D.edition.map(function (s) {
       return { name: s[0], stories: s[1].map(function (r) {
         var f = D.feeds[r[0]], st = f.stories[r[1]];
-        return { t: st.t, o: f.name, l: 'https://' + f.id + '.demo.invalid/a/' + r[1], dek: st.s, fmt: 'feature', photo: st.lead === false ? undefined : ph(r[0], r[1]) };
+        var it = { t: st.t, o: f.name, l: 'https://' + f.id + '.demo.invalid/a/' + r[1], dek: st.s, fmt: 'feature' }, n = pic(r[0], r[1]);
+        if (st.lead !== false) { if (isP(n)) it.art = paint(n); else it.photo = ph(r[0], r[1]); }
+        return it;
       }) };
     });
     var c = D.edition[0][1][0];
     return { format: 1, date: day.getFullYear() + '-' + p2(day.getMonth() + 1) + '-' + p2(day.getDate()), rev: day.toISOString(), issue: 1, sampled: D.feeds.length, sample: true,
       method: ['This is a sample issue. Its stories, names and pictures were all made up for the demo.', 'In the app, the World Edition is put together from real news twice a day.'],
-      editions: [{ id: 'us', name: 'Sample Edition', regions: ['US'], fallback: true, cover: { lead: [0, 0], mood: 'ordinary', shape: 'arc', accent: null, photo: ph(c[0], c[1]), logo: 'top' }, sections: secs }] };
+      editions: [{ id: 'us', name: 'Sample Edition', regions: ['US'], fallback: true, cover: { lead: [0, 0], mood: 'ordinary', shape: 'arc', accent: null, photo: isP(pic(c[0], c[1])) ? null : ph(c[0], c[1]), draw: isP(pic(c[0], c[1])) ? paint(pic(c[0], c[1])) : null, logo: 'top' }, sections: secs }] };
   }
   var realFetch = window.fetch ? window.fetch.bind(window) : null;
   window.fetch = function (input, init) {

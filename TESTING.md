@@ -2326,7 +2326,7 @@ On the phone, Add > More ways to add > Teach CyPress a site that has no feed:
 - [ ] A long pop-up message (for example the storage-full one) stays up long enough to read; short ones still leave after about 3 seconds.
 
 ## Round two picks, built so far (branch ccr-55075230-otnbgd, 2026-11-21; not merged, not in any APK)
-- [ ] J1: fresh install, on the welcome screen swipe the app away, reopen: the welcome steps show again (not four sample sites). "Have a backup? Restore it" on the first welcome screen opens the file picker and a restored library skips setup.
+- [ ] J1: fresh install, on the welcome screen swipe the app away, reopen: the welcome steps show again (not four sample sites). "Coming from another phone?" on the first welcome screen opens the file picker and a restored library skips setup.
 - [ ] S1: a very short real story (a brief, a correction) shows its few sentences with "Short page", not "Couldn't reach the site".
 - [ ] J2: type a search: one thin line with the count and "Follow this topic", results right under it.
 - [ ] C2: tap a footnote number in a story: a small "Note" window shows the note; Close returns to the same page; "Go to the note" jumps.
@@ -3179,7 +3179,7 @@ Implemented, checked in a desktop browser with simulated touches; unverified on 
 
 ## Welcome steps, calmer (branch preview, 7 Dec 2026, 7:02 AM Pacific) - check on a phone
 - See them again: Settings > About CyPress > Redo setup (or a fresh install for the very first screen).
-- First screen: one wide Get started button; 'Skip and start with popular sites' under it still gives a working front page; 'Have a backup? Restore it' still opens the file picker.
+- First screen: one wide Get started button; 'Skip and start with popular sites' under it still gives a working front page; 'Coming from another phone?' still opens the file picker.
 - 'Pick a place to start': tapping a set goes straight to its sites. 'Build my own' shows the topics; picking one brings back Start reading / Choose sites.
 - 'Choose your sites': ticks are all one color; tapping a row adds and removes it; the count changes.
 - Last screen: three tips; the reading tip says scroll on a phone and swipe on a full tablet.
@@ -3461,7 +3461,7 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Site sheet (long-press a site > settings): the four switches flip and stick; "Open stories in" offers "Same as my setting".
 - [ ] Reader, Literata: italic words are a true italic, not a slanted regular.
 - [ ] Newsprint theme: toasts, switches, tab bar and picture corners are square.
-- [ ] Restore from a backup file, then Settings > "Undo last restore" within a day: the earlier library comes back.
+- [ ] Restore from a backup file, then Settings > "Go back to an earlier day" within a day: the earlier library comes back.
 - [ ] Mouse or keyboard (tablet/Chromebook): wheel, Page Up/Down, Space, Home, End turn pages in the reader and the magazine.
 
 ## 1.500 (phone notes, 14 Dec)

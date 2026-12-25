@@ -53,14 +53,17 @@ em{font-style:italic;color:var(--em)}
 .btn:hover{background:var(--acch);transform:translateY(-2px)}
 .btn.alt{background:transparent;color:var(--cream)}
 .btn.alt:hover{background:rgba(201,162,74,.14)}
+/* the opening: the painting runs edge to edge and melts into the page's own green at its foot, where the name stands */
+.opener{padding:0;text-align:center}.oc{position:relative;height:min(64svh,680px);overflow:hidden;background:var(--grn2)}
+.oc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border:0;border-radius:0;transition:opacity .9s}
+.oc::after{content:"";position:absolute;inset:36% 0 -1px;background:linear-gradient(transparent,color-mix(in srgb,var(--grn) 74%,transparent) 48%,var(--grn) 92%)}
+.oc figcaption{position:absolute;z-index:1;left:20px;right:20px;bottom:10px;margin:0;color:var(--cream);text-align:center}
+.oc h1{font-size:clamp(76px,13vw,168px);line-height:.95;letter-spacing:-.01em}.ocw{margin-top:clamp(12px,2.2vw,30px);font:600 13px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase}.oc small{display:block;margin-top:8px;font:400 13px var(--sans);color:var(--mut)}
+.ocb{padding:14px 20px 0}.ocb .tag{font:italic 500 clamp(24px,3vw,32px)/1.3 var(--serif);color:var(--mut)}.ocb .btns{margin-top:18px}.ocb .small{margin-top:16px;font-size:14.5px;color:var(--mut)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* hero */
 .hero{text-align:center;padding:76px 0 24px}
-.hero .badge{width:104px;height:148px;margin:0 auto 26px;filter:var(--logo) drop-shadow(0 16px 26px rgba(0,0,0,.35))}
-.hero h1{font-size:clamp(54px,9vw,112px);line-height:1.02;margin-top:18px;letter-spacing:.01em}
-.hero .tag{font:italic 500 clamp(24px,3vw,30px)/1.3 var(--serif);color:var(--mut);margin-top:14px}
-.hero .lede{max-width:35em;margin:22px auto 0;font-size:19px;color:var(--mut)}
-.hero .small{margin-top:20px;font-size:14.5px;color:var(--dim)}
-.hero .small a{color:var(--cream)}
+.hero .lede{max-width:24em;margin:0 auto;font:500 clamp(22px,2.6vw,34px)/1.4 var(--serif);color:var(--cream)}
 .stage{display:flex;justify-content:center;padding:52px 0 90px}
 .phone{width:min(300px,calc(100vw - 48px));background:var(--frame);border:2px solid var(--line);border-radius:44px;padding:11px;box-shadow:0 60px 110px -30px rgba(0,0,0,.75)}
 .phone img{display:block;width:100%;height:auto;border-radius:34px}
@@ -101,15 +104,10 @@ dialog{border:0;margin:auto;color:var(--cream)}
 /* hero beside the phone on laptops (stacks again for the wide tablet demo) */
 @media(min-width:1000px){
  .hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:40px;text-align:left}
- .hero .hcopy .badge{margin:0 0 22px;width:78px;height:111px}
- .hero h1{font-size:clamp(64px,7vw,104px)}
  .hero .lede{margin-left:0}
- .hero .btns{justify-content:flex-start}
  .hero .stage{padding:20px 0 60px}
  .hero:has(.demo[data-dev=tablet]) .w{grid-template-columns:1fr;text-align:center}
- .hero:has(.demo[data-dev=tablet]) .hcopy .badge{margin:0 auto 22px}
  .hero:has(.demo[data-dev=tablet]) .lede{margin-left:auto}
- .hero:has(.demo[data-dev=tablet]) .btns{justify-content:center}
 }
 .priv{max-width:44rem;margin:54px auto 0;text-align:center;font:italic 500 clamp(24px,3vw,30px)/1.35 var(--serif);color:var(--cream)}
 .priv small{display:block;margin-top:8px;font:400 17px/1.6 var(--sans);font-style:normal;color:var(--mut)}
@@ -206,7 +204,7 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  .bar nav,.bar>.w>.pill{display:none}
  .menu{display:block}
  section{padding:42px 0}
- .hero .badge{width:70px;height:100px;margin-bottom:16px}.head{margin-bottom:26px}.head p{margin-top:12px;font-size:17.5px}.steps3{gap:16px}.steps3 li{padding-top:14px}.steps3 h3{font-size:26px;margin:2px 0 4px}.steps3 p,.listen p{font-size:17px}.stage{padding:26px 0 14px}.themes .thb,.themes .thb:last-child{min-height:96px;padding:13px 14px}.faq summary{padding:9px 0;font-size:22px}.sheetl{padding:36px 24px}.sheetl p{font-size:21px;line-height:1.55}.priv{margin-top:36px}.show{gap:26px}.players{margin-top:34px}.btns{margin-top:24px}
+ .head{margin-bottom:26px}.head p{margin-top:12px;font-size:17.5px}.steps3{gap:16px}.steps3 li{padding-top:14px}.steps3 h3{font-size:26px;margin:2px 0 4px}.steps3 p,.listen p{font-size:17px}.stage{padding:26px 0 14px}.themes .thb,.themes .thb:last-child{min-height:96px;padding:13px 14px}.faq summary{padding:9px 0;font-size:22px}.sheetl{padding:36px 24px}.sheetl p{font-size:21px;line-height:1.55}.priv{margin-top:36px}.show{gap:26px}.players{margin-top:34px}.btns{margin-top:24px}
  .steps3,.inst{grid-template-columns:1fr}
  .phs{gap:14px}.phs img{border-radius:18px}figcaption{margin-top:9px;font-size:15px}
  .qrrow{display:none}
@@ -226,15 +224,19 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
 </div></header>
 
 <main id="top">
+<!-- The opening: a World Edition cover with no headline. The painting below is the fixed, calm one. A script puts a fresh painting from the latest issue in its place when that issue has a safe one
+     (Culture, Science or Nature, never the lead story, nothing grave in its headline). To keep the fixed one whatever the issue holds, add data-fixed to the next line. -->
+<section class="opener" id="opener">
+ <figure class="oc"><img id="ocImg" src="shots/cover-calm.jpg" srcset="shots/cover-calm-900.jpg 900w, shots/cover-calm.jpg 1200w" sizes="100vw" width="1200" height="720" fetchpriority="high" alt="A painting: a full moon over a quiet village after snow">
+  <figcaption><h1>CyPress<span class="vh"> Reader</span></h1><p class="ocw">World Edition<span id="ocDate"></span></p><small>CyPress Studio &middot; Made with AI</small></figcaption></figure>
+ <div class="ocb"><p class="tag">News, laid out like a magazine.</p>
+ <div class="btns"><a class="btn" data-get href="https://cypressreader.com/get">Get CyPress Reader for Android</a></div>
+ <p class="small iosn">Made for Android. No iPhone version yet.</p></div>
+</section>
+
 <section class="hero" style="padding-bottom:24px"><div class="w rv">
  <div class="hcopy">
- <img class="badge" src="cypress-tree-badge.png" width="104" height="148" alt="CyPress Reader tree badge">
- <span class="kick">The art of staying informed.</span>
- <h1>CyPress <em>Reader</em></h1>
- <p class="tag">News, laid out like a magazine.</p>
  <p class="lede">Add the sites you follow and CyPress Reader gathers them into one front page: big photos, clear headlines, and an ending, so you can read, finish, and get on with your day.</p>
- <div class="btns"><a class="btn" data-get href="https://cypressreader.com/get">Get CyPress Reader for Android</a></div>
- <p class="small iosn">Made for Android. No iPhone version yet.</p>
  </div>
  <div class="stage"><div class="demo" data-dev="phone">
   <div class="devsw" id="devSw" role="radiogroup" aria-label="Try it on"><button type="button" role="radio" aria-checked="true" data-d="phone">Phone</button><button type="button" role="radio" aria-checked="false" data-d="tablet" tabindex="-1">Tablet</button></div>
@@ -398,10 +400,21 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,g=document.getElementById('getd');
  if(/Android/i.test(ua))return;
  document.documentElement.classList.add(ios?'ios':'pc');
- [].forEach.call(document.querySelectorAll('[data-get]'),function(a){var hero=a.closest('.hero'),card=a.closest('.card');
+ [].forEach.call(document.querySelectorAll('[data-get]'),function(a){var hero=a.closest('.ocb'),card=a.closest('.card');
   a.textContent=ios?'Try it live':hero||card?'Get it on your Android phone':'Get the app';a.setAttribute('role','button');
   a.addEventListener('click',function(e){e.preventDefault();if(!ios)return g.showModal();if(window.innerWidth<760)return window.cyFull(a);document.querySelector('.demo').scrollIntoView({block:'center'});document.getElementById('tryBtn').click()})});
  g.querySelector('[data-x]').addEventListener('click',function(){g.close()});g.addEventListener('click',function(e){if(e.target===g)g.close()});
+})();
+
+(function(){/* today's date on the cover, and a fresh painting from the latest issue when it has a safe one */
+ var o=document.getElementById('opener'),im=document.getElementById('ocImg'),d=document.getElementById('ocDate'),say=function(x){d.textContent=' \u00b7 '+x.toLocaleDateString('en-US',{month:'long',day:'numeric'})};say(new Date());
+ if(o.hasAttribute('data-fixed')||!window.fetch||(navigator.connection||{}).saveData)return;
+ var OKS=/^(culture|science|science & health|nature|nature & environment)$/i,GRAVE=/\b(kill\w*|dead\w*|deaths?|die[sd]?|dying|murder\w*|shoot\w*|shot|attack\w*|war|bomb\w*|strikes?|crash\w*|disaster\w*|flood\w*|fires?|wildfires?|quake\w*|storm\w*|hurricane\w*|emergency|victims?|rape\w*|abus\w*|assault\w*|suicid\w*|cancer\w*|disease\w*|outbreak\w*|virus\w*|flu|drugs?|overdos\w*|addict\w*|depress\w*|autism|obituary|mourn\w*|grie\w*|funeral|extinct\w*|endanger\w*|bleaching|crisis|sue[sd]?|suing|lawsuit\w*|court|judge|jail\w*|prison\w*|charged|arrest\w*|alleg\w*|trial|police|trump\w*|epstein|congress|senate|weapon\w*|hostage\w*|refugee\w*|famine|hunger|slave\w*|nazi\w*|racis\w*|sex\w*|nude|vaccin\w*|rabies|poison\w*|toxic|layoffs?|scandal\w*|stroke|paraly\w*|tumou?rs?|dementia|alzheimer\w*)\b/i;
+ var go=function(){fetch('app/world-edition.json').then(function(r){return r.json()}).then(function(w){
+  if(Date.now()-Date.parse(w.rev||w.date)>3*864e5)return;var e=w.editions[0],L=(e.cover||{}).lead||[],pick=null;
+  e.sections.forEach(function(s,i){if(OKS.test(s.name))s.stories.forEach(function(x,k){if(!pick&&x.art&&x.art.url&&!(L[0]===i&&L[1]===k)&&!GRAVE.test([x.t,x.h,x.sum,x.art.cap,(x.also||[]).join(' ')].join(' ')))pick=x.art})});
+  if(!pick)return;var n=new Image();n.onload=function(){if(n.naturalWidth<900||scrollY>innerHeight)return;n.alt='A painting from the latest World Edition';n.style.opacity=0;im.after(n);requestAnimationFrame(function(){requestAnimationFrame(function(){n.style.opacity=1})});im.alt='';say(new Date(w.rev||w.date))};n.src='app/'+pick.url}).catch(function(){})};
+ if(document.readyState==='complete')setTimeout(go,1200);else addEventListener('load',function(){setTimeout(go,1200)});
 })();
 
 (function(){/* theme picker: recolor the whole page with a slow fade; remembered on this device only */
@@ -418,7 +431,7 @@ footer .sl{font:italic 500 20px var(--serif);color:var(--mut);margin-top:8px}
 })();
 
 (function(){/* phone download bar: shows once the top buttons scroll away, hides at the Install section */
- var d=document.getElementById('dock'),top=document.querySelector('.hero .btns'),ins=document.getElementById('install');if(!d||!top||!('IntersectionObserver' in window))return;
+ var d=document.getElementById('dock'),top=document.querySelector('.ocb .btns'),ins=document.getElementById('install');if(!d||!top||!('IntersectionObserver' in window))return;
  var past=false,near=false;function up(){d.classList.toggle('up',past&&!near)}
  new IntersectionObserver(function(es){past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;up()}).observe(top);
  var vis=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});near=vis.size>0;up()});io.observe(ins);

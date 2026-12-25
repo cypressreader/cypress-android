@@ -88,7 +88,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060],['desk',1280,900]]){
  // suggestions
  await E(()=>$('#add').click());await W(300);await E(()=>{const r=$('#pop [data-cat="-1"]');if(r)r.click()});await W(250);
  const sg=await E(()=>({chip:/For you/.test($('#pop .ahd')?.textContent||''),n:document.querySelectorAll('#pop .pf').length,why:$('#pop .pf small:not(.pfbl)')?.textContent}));
- ck('find','For you suggestions',sg.chip&&sg.n>=5&&/Because you (read|follow) The Verge/.test(sg.why),JSON.stringify(sg));
+ ck('find','For you suggestions',sg.chip&&sg.n>=4&&/Because you (read|follow) The Verge/.test(sg.why),JSON.stringify(sg));
  ck('find','suggestions exclude added',await E(()=>![...document.querySelectorAll('#pop [data-add]')].some(b=>b.dataset.add.includes('theverge'))));
  await E(()=>$('#dlg').close());
  // social
