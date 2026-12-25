@@ -3685,7 +3685,7 @@ body.sideshow .cols,body.open .cols{will-change:auto}
 body.sideshow #sidehdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 6px}#sidehdr h2{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}#sidehdr .ib{width:34px;height:34px}
 #sideh span{writing-mode:vertical-rl;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-top:6px}#sideh{flex-direction:column;gap:0}
 #sideh{position:fixed;left:0;top:50%;z-index:44;width:28px;height:92px;margin-top:-46px;border-radius:0 999px 999px 0;background:var(--pn);border:1px solid var(--ln);border-left:0;color:var(--ink);display:none;align-items:center;justify-content:center;box-shadow:2px 0 10px rgba(0,0,0,.12)}#sideh::after{content:'';position:absolute;inset:0 -18px 0 0}/* 44 px to tap, still a slim tab to look at */
-body:not(.narrow):not(.split).reading:not(.sideshow) #sideh{display:flex}
+body:not(.narrow):not(.split).reading:not(.sideshow) #sideh{display:flex}#sideh{transition:opacity var(--dur-2) ease}body.rdquiet #sideh:not(:focus-visible){opacity:0;pointer-events:none}body.rdquiet #sideh:not(:focus-visible)::after{pointer-events:none}/* the tab goes with the buttons at the top and comes back with them */
 @media(max-width:699px){#sideh{display:none!important}}
 @media(prefers-reduced-motion:reduce){body:not(.narrow):not(.split),body:not(.narrow):not(.split).reading>aside{transition:none}}
 /* correction round, cluster 11: continuous reading */
@@ -6336,7 +6336,7 @@ body.flexp #sideh{top:25%}#rd.flex #dial{display:none}
 <input type="color" id="cp" hidden aria-label="Site color">
 <dialog id="dlg" aria-labelledby="dlg-t"><form method="dialog" id="frm">
  <div class="sh dsh"><h2 id="dlg-t">Add a site</h2><button type="button" class="ib" id="dlgx" aria-label="Close"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <input id="u" placeholder="Search, or paste a site address" aria-label="Search sites, topics or feelings, or paste a site address" required autocomplete="off"><div id="pwwarn" class="pwwarn" role="status" hidden></div><small class="uhint">Try a topic like cooking, a site address, or a Mastodon or Bluesky account</small><div id="err" role="alert"></div><div id="pop"></div>
+ <input id="u" placeholder="Search, or paste a site address" aria-label="Search sites, topics or feelings, or paste a site address" required autocomplete="off"><div id="pwwarn" class="pwwarn" role="status" hidden></div><small class="uhint">Try a topic, a site address, or a name like @NBA on YouTube</small><div id="err" role="alert"></div><div id="pop"></div>
  <div id="mwl" class="mwl" hidden><h3 class="ahd">More ways to add</h3><div class="agl"><button type="button" class="arow" id="opmlbtn"><i class="atl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></svg></i><span><b>Import your list from another app</b></span></button><button type="button" class="arow" id="watchadd"><i class="atl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></svg></i><span><b>Watch a page for changes</b></span></button><button type="button" class="arow" id="savelnk"><i class="atl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></i><span><b>Save a link to read later</b></span></button><button type="button" class="arow" id="teach"><i class="atl"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></i><span><b>Teach CyPress a site it can’t find on its own</b></span></button></div></div>
  <details id="adv" class="adv" hidden><summary>Name and folder</summary><label for="n">Name (optional)</label><input id="n">
  <label for="fo">Folder</label><select id="fo"></select>
@@ -13341,11 +13341,12 @@ function nlFeed(v){let x;try{x=new URL(v)}catch(e){return''}
  if(/^[\w-]+\.medium\.com$/.test(h)&&!/^(www|m|help|policy|blog)\./.test(h)&&sg[0]!=='feed')return 'https://'+h+'/feed';
  if(/^buttondown\.(email|com)$/.test(h)&&sg.length&&!/^(rss|feed|login|register|pricing|features|blog|docs|legal|accounts)$/i.test(sg[0]))return 'https://'+h+'/'+sg[0]+'/rss';
  return''}
+const YTCH=/youtube\.com\/(@|c\/|user\/|channel\/)/,YTVID=/youtu\.be\/[\w-]{6,}|youtube\.com\/(watch\?|shorts\/|live\/|embed\/)/;
 async function findFeed(url,sig){
  if(!findFeed.k){findFeed.k=1;CAT.forEach(c=>c.f.forEach(([n,u])=>{const h=siteOf({url:u});if(h&&!KNOWN[h])KNOWN[h]=u}));try{EXT.forEach(([c,n,u])=>{const h=siteOf({url:u});if(h&&!KNOWN[h])KNOWN[h]=u})}catch(e){}}
  const yt=url.match(/youtube\.com\/channel\/(UC[\w-]+)/);
  if(yt)url='https://www.youtube.com/feeds/videos.xml?channel_id='+yt[1];
- else if(/youtube\.com\/@/.test(url)){try{const t=await fetchText(url,x=>/channelId|channel_id/.test(x));const m=t.match(/"(?:channelId|externalId)":"(UC[\w-]+)"/)||t.match(/channel_id=(UC[\w-]+)/);if(m)url='https://www.youtube.com/feeds/videos.xml?channel_id='+m[1]}catch(e){}}
+ else if(YTCH.test(url)||YTVID.test(url)){/* a video, a Short or a youtu.be link stands for the channel that made it */try{if(YTVID.test(url)){const o=JSON.parse(await fetchText('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(url),x=>/author_url/.test(x)));if(!YTCH.test(o.author_url||''))throw 0;url=o.author_url}const t=await fetchText(url,x=>/channelId|channel_id|externalId/.test(x));/* the page's own channel first: the others named on it are its neighbors */const m=t.match(/"externalId":"(UC[\w-]+)"/)||t.match(/channel_id=(UC[\w-]+)/)||t.match(/"channelId":"(UC[\w-]+)"/);if(!m)throw 0;url='https://www.youtube.com/feeds/videos.xml?channel_id='+m[1]}catch(e){throw 'yt'}}
  /* B46: URL-pattern shortcuts — no scraping needed */
  else if(nlFeed(url))url=nlFeed(url);
  else{const gh=url.match(/(?:www\.)?github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/);if(gh)url='https://github.com/'+gh[1]+'/'+gh[2]+'/releases.atom'}
@@ -13363,6 +13364,7 @@ async function findFeed(url,sig){
  /* the address itself: a feed is used as is, a web page is kept for the feeds it declares */
  let page=null,tried=false;
  if(!(k&&(u.pathname==='/'||u.pathname==='')&&!u.search)){tried=true;try{const t=await fetchText(url,x=>isFeed(x)||/<(link|a)\b/i.test(x),q());if(isFeed(t))return{url,xml:t};page=t}catch(e){stop()}}
+ if(/(^|\.)youtube\.com$/.test(h)&&/\/feeds\//.test(url))throw 'yt';/* one channel never stands in for another */
  if(k){try{return{url:KNOWN[k],xml:await fetchText(KNOWN[k],isFeed,q())}}catch(e){stop()}}
  /* the usual places a site keeps its feed, at the site's root and (for an address with a path, such as example.com/blog) under that path */
  const dir=u.pathname.replace(/\/[^/]*$/,'').replace(/\/$/,''),paths=['/feed','/rss','/search/?f=rss&t=article&l=50&s=start_time&sd=desc'/* most US local papers and stations run on this one system */,'/rss.xml','/feed/','/atom.xml','/index.xml','/feeds/all.atom.xml','/feed.json','/feed.xml','/index.rss','/feeds/posts/default','/?feed=rss2'];
@@ -13842,7 +13844,8 @@ function pop(){
  }
  if(!q&&cat===-2)extra=packsHtml();if(!q&&cat===-3)extra=localHtml();
  const wsOn=q&&WS.q===q&&(WS.busy||WS.res||WS.err);
- $('#pop').innerHTML=head+(wsOn?webHtml(q):'')+(list.length?list.map(row).join(''):'')+extra+(q&&!wsOn?webHtml(q):'');
+ const at=(String(q||'').match(/^@([\w-]{2,})$/)||[])[1];if(at){if(!list.length)extra='';extra='';}
+ $('#pop').innerHTML=head+(at?`<div class="vdcr"><span><b>@${esc(at)}</b><small>YouTube channel</small></span><button type="button" data-vdf="https://www.youtube.com/@${esc(at)}" data-n="">Add</button></div>`:'')+(wsOn?webHtml(q):'')+(list.length?list.map(row).join(''):'')+extra+(q&&!wsOn?webHtml(q):'');
  $('#adv').hidden=!q;{/* C09: Near you and Starter packs have their own box and Back button: the top search box steps aside so the list gets the room */const sub=!q&&(cat===-2||cat===-3),uh=$('#dlg .uhint');$('#u').hidden=sub;if(uh)uh.hidden=sub}/* the folder form only appears once there is something to add */
  /* FR09: "More ways to add" are the last rows of the start menu; the footer Add site is only for a typed address, so it hides while rows have their own Add */
  {const m=MWL,p=$('#pop'),on=!q&&cat===-9;m.hidden=!on;if(on)p.appendChild(m);else if(m.parentNode!==$('#frm'))$('#frm').insertBefore(m,$('#adv'));$('#ok').hidden=!q||(list.length>0&&!isU)}
@@ -13852,7 +13855,7 @@ async function followSite(u,n,c){
  if(!u)return null;
  if(inFeeds(u)){toast('You already follow this site');return null}
  let url=u,title=n||'';
- if(!n||!c){try{const fd=await Promise.race([findFeed(u),new Promise((_,j)=>setTimeout(j,15000))]);if(fd&&fd.xml){url=fd.url;if(inFeeds(url)){toast('You already follow this site');return null}title=title||parse(fd.xml,{id:'x',url:fd.url}).title||host(url)}}catch(e){}
+ if(!n||!c){try{const fd=await Promise.race([findFeed(u),new Promise((_,j)=>setTimeout(j,15000))]);if(fd&&fd.xml){url=fd.url;if(inFeeds(url)){toast('You already follow this site');return null}title=title||parse(fd.xml,{id:'x',url:fd.url}).title||host(url)}}catch(e){if(e==='yt'){toast('YouTube didn’t answer. Try again in a minute.');return null}}
   if(url===u&&!n){toast('Couldn’t find a way to follow this site');return null}}
  const r=quickAdd(url,title||host(url),c);
  toast('Following '+(title||host(url)),()=>openAddedFeed(r.f.id),'Open');return r}
@@ -14072,13 +14075,14 @@ $('#frm').onsubmit=async e=>{
   f.title=$('#n').value.trim()||parse(xml,f).title||host(url);
   if(await preCheck(url,f.title,xml)==='no'){btn.disabled=false;btn.textContent='Add site';return}
   if(f.folder==='__new'){const nm=$('#nf').value.trim()||'New folder';const nf={id:'g'+Date.now(),name:nm};S.folders.push(nf);f.folder=nf.id}
+  if(!f.folder&&/youtube\.com\/feeds\//.test(url)){let vf=S.folders.find(o=>/^videos?$/i.test(o.name));if(!vf){vf={id:'g'+Date.now(),name:'Videos'};S.folders.push(vf)}f.folder=vf.id}
   if(!f.folder&&socFeed(url)&&SOCNO!==url){let sf=S.folders.find(o=>/^social$/i.test(o.name));if(!sf){sf={id:'g'+Date.now(),name:'Social'};S.folders.push(sf)}f.folder=sf.id}
   S.feeds.push(f);S.sel='s:'+f.id;save();dlg.close();load(f);{const fo=S.folders.find(o=>o.id===f.folder);feedAddedPop(f.title,fo?fo.name:'Unfiled',f.id)}
   if(!known(url))Promise.race([fetchText('https://'+host(url)),new Promise((_,j)=>setTimeout(j,6000))]).then(t=>{const m=new DOMParser().parseFromString(t,'text/html').querySelector('meta[name="theme-color"]');if(m&&/^#[0-9a-f]{3,8}$/i.test(m.content)&&S.feeds.includes(f)){f.color=m.content;save();render()}}).catch(()=>{});
  }catch(x){
   let q=$('#u').value.trim(),bad=false;try{bad=!/\./.test(new URL(socialUrl(q)).hostname)}catch(_){bad=true}
   if(bad&&q&&!/[.@\/:]/.test(q)&&x!=='dup'&&x!=='reddit'){if(WS.q!==q)webSearch(q);btn.disabled=false;btn.textContent='Add site';return}
-  err.textContent=x==='reddit'?'Reddit stopped sharing posts with reader apps in November 2026, so CyPress can’t follow it. Nothing was added.':x==='dup'?'That site is already in your list.':!q?'Type a website address first.':bad?'That doesn’t look like a web address. Try something like example.com.':!navigator.onLine?'You’re offline, so CyPress couldn’t check that address. Connect and try again.':'CyPress couldn’t find stories at that address. Check the spelling, or search by the site’s name.';/* audit E09-6: the one useful next step sits right under the message, named for what it does */if(/couldn’t find stories/.test(err.textContent)&&$('#teach')){const b=document.createElement('button');b.type='button';b.className='tx2';b.style.cssText='display:block;margin-top:8px';b.textContent='Try to learn this site from its page';b.onclick=()=>$('#teach').click();err.append(b)}}
+  err.textContent=x==='yt'?'YouTube didn’t answer. Try again in a minute.':x==='reddit'?'Reddit stopped sharing posts with reader apps in November 2026, so CyPress can’t follow it. Nothing was added.':x==='dup'?'That site is already in your list.':!q?'Type a website address first.':bad?'That doesn’t look like a web address. Try something like example.com.':!navigator.onLine?'You’re offline, so CyPress couldn’t check that address. Connect and try again.':'CyPress couldn’t find stories at that address. Check the spelling, or search by the site’s name.';/* audit E09-6: the one useful next step sits right under the message, named for what it does */if(/couldn’t find stories/.test(err.textContent)&&$('#teach')){const b=document.createElement('button');b.type='button';b.className='tx2';b.style.cssText='display:block;margin-top:8px';b.textContent='Try to learn this site from its page';b.onclick=()=>$('#teach').click();err.append(b)}}
  btn.disabled=false;btn.textContent='Add site';
 };
 setTimeout(()=>watchCheck(),8000);
@@ -18420,7 +18424,7 @@ function weArtUrl(u){return String(u||'')}
 function weTint(t){const hx=/^#[0-9a-f]{6}$/i;if(!t||!hx.test(t.g)||!hx.test(t.a))return '';const L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
  return (L('#f3ecdc')+.05)/(L(t.g)+.05)>=7&&(L(t.a)+.05)/(L(t.g)+.05)>=4.5?` style="--cvg:${t.g};--cva:${t.a}"`:''}
 function weArtPass(p,sec){const u=p&&weArtUrl(p.url);return !!(u&&/^https:\/\//.test(u)&&!WE_ART_NO.has(sec)&&!WE.lite&&Math.max(+p.w||0,+p.h||0)>=WE_SM)}
-function weEd(d){const E=d.editions;let e=E.find(x=>x.id===S.weEd);if(e)return e;let r='';for(const l of navigator.languages||[navigator.language]){try{r=new Intl.Locale(l).region||''}catch(_){}if(r)break}return E.find(x=>(x.regions||[]).includes(r))||E.find(x=>x.fallback)||E[0]}
+function weEd(d){const E=d.editions;let e=E.find(x=>x.id===S.weEd);if(e)return e;let r='';for(const l of navigator.languages||[navigator.language]){try{r=new Intl.Locale(l).region||''}catch(_){}if(r)break}/* the US Edition is for the United States and its territories; every other country gets the International one */{let us=/^(US|PR|GU|VI|AS|MP|UM)$/.test(r);if(!r){let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}us=/^(US\/|Pacific\/(Honolulu|Guam|Pago_Pago|Saipan)|America\/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Sitka|Nome|Adak|Metlakatla|Yakutat|Menominee|Puerto_Rico|St_Thomas|Indiana\/|Kentucky\/|North_Dakota\/|Indianapolis|Louisville))/.test(z)||!z}const w=E.find(x=>x.id===(us?'us':'int'));if(w)return w}return E.find(x=>(x.regions||[]).includes(r))||E.find(x=>x.fallback)||E[0]}
 /* the photo checklist: everything the app can check is checked here; what only a person or the pipeline can see (a logo, baked-in text, a child, a body, grief in close-up, a mugshot) must each be marked clear in the file, and a missing mark fails */
 const WE_BIG=1600,WE_SM=600;/* a cover is printed full-bleed and needs the big file; a picture set at story size does not (MJ's picks, issue 42) */
 /* shown from the publisher's own server, never copied or stored; the page is already complete without it,
@@ -18944,6 +18948,8 @@ document.addEventListener('click',e=>{
  if(!p)return;
  WE.live=WE.live||WE.d;WE.d=p;WE.sig='';WE.gone=new Set();WE.pg=0;render();
 },true);
+/* World Edition in the bar or the menu opens at the page you left; a new issue, or one read to its last page, opens on its cover */
+document.addEventListener('click',e=>{if(S.sel==='we'||!e.target.closest||!e.target.closest('#tabs [data-tab="we"],aside [data-sel="we"]'))return;try{weIn({link:''});const p=S.wePg;if(p&&!p.end&&WEIN&&p.k===WEIN.k&&!WE.live)WE.want={id:p.id,lab:p.lab,i:p.i}}catch(_){}},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-weis]');if(!b)return;e.preventDefault();WE.iss=b.dataset.weis;S.sel='we';saveSoon();render()});
 document.addEventListener('click',e=>{
  const b=e.target.closest&&e.target.closest('[data-wenow]');if(!b)return;
@@ -19640,7 +19646,7 @@ function renderWE(){
  {const mn=$('main');if(mn)mn.scrollTop=0;const w=g.firstElementChild,sc=w.firstElementChild;
   /* issue 32 rule 1: the edition is the whole screen. No app footer bar carries the page count - every page prints its own number. */
   const two=()=>w.clientWidth>=600,pw=()=>sc.clientWidth/(two()?2:1),pgs=()=>sc.children.length,
-   lab=()=>{const w=pw()||1,sl=sc.scrollLeft,i=Math.round(sl/w),a=Math.floor((sl+2)/w),b=Math.ceil((sl+sc.clientWidth-2)/w)-1;WE.pg=i;if(S.sel==='we'){if(i>(WE.far||0)){WE.far=i;use1('magpg')}if(i>0&&b>=sc.children.length-1&&!WE.end){WE.end=1;use1('magend')}}{const pe=sc.children[i],L=pe&&!pe.classList.contains('we-sp')&&(pe.getAttribute('aria-label')||''),k=weKey(d);if(i>0&&L&&S.sel==='we'&&(!S.wePg||S.wePg.k!==k||S.wePg.i!==i)){S.wePg={k,i,lab:L,id:pe.id||''};saveSoon()}}weAhead(sc,i);weWant(sc,i);[...sc.children].forEach((p,k)=>p.classList.toggle('we-cur',k>=a&&k<=b));{const mn=sc.parentNode.querySelector(':scope>.we-mn'),pb=sc.children[Math.max(0,b)];if(mn&&pb&&mn._p!==pb){mn._p=pb;mn.hidden=pb.classList.contains('we-sp');/* an open story has it in its own row */const x=pb.querySelector('.we-ex,.we-in')||pb;mn.style.color=getComputedStyle(x).color}}{const nv=sc.parentNode.querySelectorAll(':scope>.we-nv');if(nv[1]){nv[0].hidden=a<=0;nv[1].hidden=b>=sc.children.length-1}}
+   lab=()=>{const w=pw()||1,sl=sc.scrollLeft,i=Math.round(sl/w),a=Math.floor((sl+2)/w),b=Math.ceil((sl+sc.clientWidth-2)/w)-1;WE.pg=i;if(S.sel==='we'){if(i>(WE.far||0)){WE.far=i;use1('magpg')}if(i>0&&b>=sc.children.length-1&&!WE.end){WE.end=1;use1('magend')}}{const pe=sc.children[i],L=pe&&!pe.classList.contains('we-sp')&&(pe.getAttribute('aria-label')||''),k=weKey(d);if(i>0&&L&&S.sel==='we'&&(!S.wePg||S.wePg.k!==k||S.wePg.i!==i)){S.wePg={k,i,lab:L,id:pe.id||'',end:b>=sc.children.length-1?1:0};saveSoon()}}weAhead(sc,i);weWant(sc,i);[...sc.children].forEach((p,k)=>p.classList.toggle('we-cur',k>=a&&k<=b));{const mn=sc.parentNode.querySelector(':scope>.we-mn'),pb=sc.children[Math.max(0,b)];if(mn&&pb&&mn._p!==pb){mn._p=pb;mn.hidden=pb.classList.contains('we-sp');/* an open story has it in its own row */const x=pb.querySelector('.we-ex,.we-in')||pb;mn.style.color=getComputedStyle(x).color}}{const nv=sc.parentNode.querySelectorAll(':scope>.we-nv');if(nv[1]){nv[0].hidden=a<=0;nv[1].hidden=b>=sc.children.length-1}}
     /* A STORY THE READER HAS SWIPED AWAY FROM IS CLOSED (David's friend, a Pixel, 29 Nov 2026: 'After opening a story it
        just goes to random places in the app'). A story's pages are slotted into the magazine where it was opened and
        STAYED there after the reader swiped past them: on the phone, where a story is one scrolling page, a sideways
@@ -22804,7 +22810,7 @@ try{const bd=$('#bid');if(bd)bd.value=String(biDays())}catch(e){}
  const h=document.createElement('button');h.id='sideh';h.type='button';h.setAttribute('aria-label','Show sites');h.title='Show your sites';h.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg><span aria-hidden="true">Sites</span>';document.body.append(h);
  {const as=document.querySelector('aside');if(as&&!$('#sidehdr')){const d=document.createElement('div');d.id='sidehdr';d.innerHTML='<h2>Your sites</h2><button type="button" class="ib" id="sidehx" aria-label="Close sites">'+svg('<path d="M6 6l12 12M18 6 6 18"/>')+'</button>';as.prepend(d);d.querySelector('#sidehx').onclick=()=>document.body.classList.remove('sideshow')}}
  const set=on=>{on=on&&!rd.classList.contains('ghost');try{jmpMark(on?'story open':'story close')}catch(e){}if(on)rdFreeze(true);document.body.classList.toggle('reading',on);if(!on){document.body.classList.remove('sideshow');/* the sidebar column slides for about .28 s; hold the feed's width until it has finished */clearTimeout(set.t);set.t=setTimeout(()=>{if(!document.body.classList.contains('reading'))rdFreeze(false)},480)}};
- if(rd){new MutationObserver(()=>set(rd.classList.contains('on'))).observe(rd,{attributes:true,attributeFilter:['class']});set(rd.classList.contains('on'))}
+ if(rd){new MutationObserver(()=>{const c=rd.classList;document.body.classList.toggle('rdquiet',c.contains('on')&&(c.contains('focus')||c.contains('fauto')&&!c.contains('fpeek')));set(c.contains('on'))}).observe(rd,{attributes:true,attributeFilter:['class']});set(rd.classList.contains('on'))}
  h.onclick=()=>document.body.classList.add('sideshow');
  /* the reader makes the page behind it inert; the feeds panel opened over a story must stay usable, and goes back to inert when it closes */
  new MutationObserver(()=>{const a=$('aside'),b=document.body,sh=b.classList.contains('sideshow');if(!a||!rd||!rd.classList.contains('on')||rd.classList.contains('ghost')||b.classList.contains('split'))return;if(a.inert===sh){a.inert=!sh;if(sh){const x=$('#sidehx');if(x)x.focus({preventScroll:true})}else if(h.offsetParent)h.focus({preventScroll:true})}}).observe(document.body,{attributes:true,attributeFilter:['class']});
