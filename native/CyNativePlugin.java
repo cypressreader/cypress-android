@@ -540,6 +540,51 @@ public class CyNativePlugin extends Plugin {
         }
     }
 
+    /** A backup: Android's own "Save to" screen asks where, and the answer is honest: ok only once the file is written there. */
+    @PluginMethod
+    public void saveTo(PluginCall call) {
+        try {
+            byte[] bytes = android.util.Base64.decode(call.getString("data", ""), android.util.Base64.DEFAULT);
+            if (bytes.length == 0) { call.reject("no file data"); return; }
+            File dir = new File(getContext().getCacheDir(), "share");
+            if (!dir.exists()) dir.mkdirs();
+            // kept in a file, not in memory: the app may be put aside while the reader picks a folder
+            try (FileOutputStream os = new FileOutputStream(new File(dir, "saving"))) { os.write(bytes); }
+            call.getData().remove("data");
+            Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType(call.getString("mime", "application/octet-stream"));
+            i.putExtra(Intent.EXTRA_TITLE, call.getString("name", "cypress-file").replaceAll("[^A-Za-z0-9._-]", "_"));
+            startActivityForResult(call, i, "savedTo");
+        } catch (Throwable e) {
+            call.reject("Save failed: " + e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    @com.getcapacitor.annotation.ActivityCallback
+    private void savedTo(PluginCall call, androidx.activity.result.ActivityResult r) {
+        if (call == null) return;
+        final File f = new File(new File(getContext().getCacheDir(), "share"), "saving");
+        final Uri to = r.getResultCode() == android.app.Activity.RESULT_OK && r.getData() != null ? r.getData().getData() : null;
+        final JSObject o = new JSObject();
+        if (to == null) { f.delete(); o.put("ok", false); call.resolve(o); return; } // closed without picking a place
+        new Thread(() -> {
+            try (InputStream in = new java.io.FileInputStream(f); OutputStream os = getContext().getContentResolver().openOutputStream(to, "wt")) {
+                byte[] b = new byte[65536];
+                int n;
+                while ((n = in.read(b)) > 0) os.write(b, 0, n);
+                os.flush();
+                o.put("ok", true);
+            } catch (Throwable e) {
+                call.reject("Save failed: " + e.getClass().getSimpleName() + ": " + e.getMessage());
+                return;
+            } finally {
+                f.delete();
+            }
+            call.resolve(o);
+        }, "cy-save").start();
+    }
+
     @PluginMethod
     public void shareText(PluginCall call) {
         try {

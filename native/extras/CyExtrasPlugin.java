@@ -82,7 +82,7 @@ public class CyExtrasPlugin extends Plugin {
     @PluginMethod
     public void features(PluginCall call) {
         try {
-            call.resolve(CyExtras.obj("{\"features\":[\"share\",\"media\",\"alerts\",\"pack\",\"widget\",\"back\",\"tts\",\"ttsSleep\",\"dsave\",\"dataSaver\",\"haptic\",\"episodes\",\"shsave\",\"wentf\",\"paper\",\"lib\"]}"));
+            call.resolve(CyExtras.obj("{\"features\":[\"share\",\"media\",\"alerts\",\"pack\",\"widget\",\"back\",\"tts\",\"ttsSleep\",\"dsave\",\"dataSaver\",\"haptic\",\"episodes\",\"shsave\",\"wentf\",\"paper\",\"lib\",\"saveto\"]}"));
         } catch (Throwable t) {
             call.reject("features failed: " + msg(t));
         }
@@ -241,6 +241,8 @@ public class CyExtrasPlugin extends Plugin {
             for (String n : new String[] { CyExtras.FILE_ITEMS, CyExtras.FILE_PACK, "bg_seen.json" }) new File(c.getFilesDir(), n).delete();
             File[] cs = c.getCacheDir().listFiles();
             if (cs != null) for (File f : cs) if (f.isFile() && (f.getName().startsWith("cyw_") || f.getName().equals("open-book.epub"))) f.delete();
+            // backups that were shared and a downloaded update
+            for (String n : new String[] { "share", "apk" }) { File[] in = new File(c.getCacheDir(), n).listFiles(); if (in != null) for (File f : in) f.delete(); }
             // what sites left behind in the hidden browser, and the downloaded voice
             try { android.webkit.CookieManager.getInstance().removeAllCookies(null); } catch (Throwable t) { /* no WebView */ }
             try { android.webkit.WebStorage.getInstance().deleteAllData(); } catch (Throwable t) { /* no WebView */ }
@@ -261,6 +263,7 @@ public class CyExtrasPlugin extends Plugin {
         try {
             Context c = getContext();
             android.os.PowerManager pm = (android.os.PowerManager) c.getSystemService(Context.POWER_SERVICE);
+            r.put("muted", CyExtras.prefs(c).getBoolean("did_mute", false));
             r.put("powerSave", pm != null && pm.isPowerSaveMode());
             android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
             r.put("metered", cm != null && cm.isActiveNetworkMetered());

@@ -130,6 +130,7 @@ OPML_FILTER = """            <intent-filter>
                 <data android:mimeType="application/x-opml" />
                 <data android:mimeType="text/xml" />
                 <data android:mimeType="application/xml" />
+                <data android:mimeType="application/json" />
             </intent-filter>
 """
 

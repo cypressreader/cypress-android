@@ -143,6 +143,14 @@ jobs:
           node scripts/edition/tools.js --selfcheck | tail -1 || bad=1
           node scripts/edition/floor.js --selfcheck | tail -1 || bad=1
           node scripts/copy-check.js || bad=1
+          # the copy readers get has our notes taken out: the same page must still start, list and open stories
+          mkdir -p "$RUNNER_TEMP/ac" && (cd "$RUNNER_TEMP/ac" && npm init -y > /dev/null && npm install --no-audit --no-fund acorn@8.15.0 > /dev/null)
+          cp www/index.html "$RUNNER_TEMP/full.html"
+          NODE_PATH="$RUNNER_TEMP/ac/node_modules" node scripts/strip-notes.js www/index.html || bad=1
+          for t in control st18 st27 today_since; do
+            node tests/$t.js > "$RUNNER_TEMP/lean-$t.log" 2>&1 || { echo "without notes, $t failed"; tail -5 "$RUNNER_TEMP/lean-$t.log"; bad=1; }
+          done
+          cp "$RUNNER_TEMP/full.html" www/index.html
           node scripts/edition/desk.js --selfcheck > "$RUNNER_TEMP/desk.log" 2>&1 || bad=1; tail -3 "$RUNNER_TEMP/desk.log"
           exit $bad
       # THE SPEED LIMIT (4 Dec; 25 Dec 2026: measured against the last release). Times start-up, scrolling, switching tabs, opening and closing a
@@ -324,6 +332,10 @@ jobs:
 
       - name: Copy the app into the Android project
         run: npx cap sync android
+
+      # our own notes stay here: the copy in the app has the same lines without them (about a quarter less to carry)
+      - name: Leave our notes out of the app's copy
+        run: node scripts/strip-notes.js android/app/src/main/assets/public/index.html
 
       - name: Accept the Android licences
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true

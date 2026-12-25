@@ -28,6 +28,11 @@ md+=`**The week so far:** ${n(all.length,'night')} checked, ${n(screens,'screen'
 if(unseen)md+=` On ${n(unseen,'night')} the photographs were only measured by a script, not looked at (no key for the model in that run).`;
 if(cost)md+=` Looking at the photographs has cost about $${cost.toFixed(2)} this week.`;
 md+='\n';
+/* every test, once a night (scripts/selfcheck/tests.js) */
+try{const t=JSON.parse(fs.readFileSync(path.join(KEEP,'tests.json'),'utf8')),age=(Date.now()-t.at)/36e5,at=md.indexOf('**The week so far:**');
+ let x=age>40?`**The nightly tests did not finish last night.** The last full run was ${Math.round(age/24)} days ago.\n\n`:t.bad.length?`## ${n(t.bad.length,'test')} of ${t.n} failed last night\n\n`:`**All ${t.n} tests passed last night.**\n\n`;
+ if(age<=40)for(const b of t.bad)x+=`- **${b.t}**: ${b.why.replace(/[\r\n]+/g,' ')}  \n  ${b.after.length?'Changed since it last passed: '+b.after.join('; '):b.since?'Nothing in the app changed since it last passed.':'It has not passed on this page yet.'}\n`;
+ md=md.slice(0,at)+x+(t.bad.length&&age<=40?'\n':'')+md.slice(at)}catch(e){}
 for(const {d,r,fl,errs} of all){
  md+=`\n## ${nice(d)} - app ${r.app||r.web}\n\n`;
  if(!fl.length&&!errs.length){md+=`Nothing wrong found on ${n(r.shots.length,'screen')}.\n`;continue}

@@ -85,7 +85,7 @@ const calls=(p,n)=>p.evaluate(n=>window.__calls.filter(c=>c[0]===n).map(c=>c[1])
   await p.evaluate(()=>document.querySelector('#set').showModal());
   await p.click('#bke');await W(500);
   const sf=await calls(p,'shareFile');
-  ck('A','backup goes to share sheet',sf.length===1&&sf[0].name==='cypress-backup.json'&&sf[0].mime==='application/json',JSON.stringify(sf).slice(0,120));
+  ck('A','backup goes to share sheet',sf.length===1&&/^CyPress-backup-\d{4}-\d\d-\d\d\.json$/.test(sf[0].name)&&sf[0].mime==='application/json',JSON.stringify(sf).slice(0,120));
   let bk={};try{bk=JSON.parse(Buffer.from(sf[0].data,'base64').toString())}catch(e){}
   ck('A','backup content is intact',Array.isArray(bk.feeds)&&bk.feeds.length===2);
   await p.click('#exp');await W(400);

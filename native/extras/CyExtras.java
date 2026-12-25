@@ -175,6 +175,28 @@ public final class CyExtras {
                 intent.setData(null);
                 return;
             }
+            // a CyPress backup (one JSON object): kept as a file, since saved stories' text can make it large; the app checks it and asks
+            if (hs.trim().startsWith("{")) {
+                java.io.File f = new java.io.File(c.getCacheDir(), "share/open-backup.json");
+                f.getParentFile().mkdirs();
+                long total = 0;
+                try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) {
+                    byte[] bb = new byte[65536];
+                    int k;
+                    while ((k = in.read(bb)) > 0 && (total += k) <= 100L * 1024 * 1024) o.write(bb, 0, k);
+                } finally {
+                    in.close();
+                }
+                if (total > 100L * 1024 * 1024) { f.delete(); return; }
+                JSObject d = new JSObject();
+                d.put("backup", f.getAbsolutePath());
+                synchronized (LOCK) {
+                    pendingShare = d;
+                }
+                emit("sharedContent", d, true);
+                intent.setData(null);
+                return;
+            }
             java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
             byte[] buf = new byte[8192];
             int n;

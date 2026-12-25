@@ -270,6 +270,7 @@ public class CyBgWorker extends Worker {
     /** Remembers the headline of a muted story for a week. */
     static void mute(Context ctx, String title) {
         if (title == null || title.length() == 0) return;
+        CyExtras.prefs(ctx).edit().putBoolean("did_mute", true).apply(); // the app's own checklist: the button really worked
         try {
             long now = System.currentTimeMillis();
             JSONArray old = new JSONArray(CyExtras.prefs(ctx).getString("big_mute", "[]")), keep = new JSONArray();

@@ -28,11 +28,47 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # every test there is, once a night, split over eight machines; failures stand at the top of the page
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          for i in 1 2; do
+            npm install -g --no-audit --no-fund playwright@1.63.0 && npx -y playwright@1.63.0 install --with-deps chromium && break
+            [ "$i" = 2 ] && exit 1; sleep 20
+          done
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+      - name: Run this machine's share of the tests
+        env:
+          SHARD: ${{ matrix.part }}/8
+          JOBS: 2
+        run: node scripts/selfcheck/tests.js "tests-${{ matrix.part }}.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: tests-${{ matrix.part }}
+          path: tests-${{ matrix.part }}.json
+          retention-days: 3
   check:
+    needs: tests
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 400
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
@@ -59,6 +95,7 @@ jobs:
           REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # the nights already kept, if the branch exists yet
           git clone -q --depth 1 --branch self-check "$REPO" self-check-page 2>/dev/null || mkdir self-check-page
+          mkdir -p tests-out && gh run download "$GITHUB_RUN_ID" -p 'tests-*' -D tests-out && node scripts/selfcheck/tests.js --join tests-out self-check-page || echo "no test results tonight"
           KEEP=self-check-page node scripts/selfcheck/page.js
           node scripts/now.js --out self-check-page/NOW.md || true   # the short page of what is true right now
           cd self-check-page
