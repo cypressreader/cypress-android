@@ -134,7 +134,9 @@ function gate(S,P,M,reply){
    const PAST=past.map(id=>M[id].t+' '+(M[id].sum||'')).join(' \n ')+' \n '+SRC;
    const bad=!past.length?'cites no earlier issue':sf.length>3?'is more than three lines'
     :sf.map(x=>oneLine(x,4,26)||(s=>s?'"'+s+'" is not in the earlier issues':'')(stray(x,PAST))).find(Boolean);
-   if(bad)no(r.id,'so far',bad);else{o.sofar=sf;o.sofarFrom=[...new Set(past.map(id=>M[id].d))].sort()}
+   /* a weekday nobody printed is a guess: the line goes on without it, or not at all */
+   {const DAY=/\b(Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b/g,P=past.map(id=>M[id].t+' '+(M[id].sum||'')).join(' ');for(let i=sf.length-1;i>=0;i--){sf[i]=sf[i].replace(/^(\w+day): +(.)/,(m,d,c)=>P.includes(d)?m:c.toUpperCase());if((sf[i].match(DAY)||[]).some(d=>!P.includes(d)))sf.splice(i,1)}}
+   if(!sf.length);else if(bad)no(r.id,'so far',bad);else{o.sofar=sf;o.sofarFrom=[...new Set(past.map(id=>M[id].d))].sort()}
   }
   if(Object.keys(o).length)out[r.id]=o;
  }
@@ -196,7 +198,7 @@ For every story, answer:
 
 "tags": up to three topic tags of one to four words each, the sort a reader would use to find more on the subject ("Ukraine war", "Interest rates", "Formula 1"). Names and places are good tags. No tag that only repeats the section.
 
-"past" and "sofar": only for a story that is a NEW DEVELOPMENT in something "earlier" already reported. An earlier entry that is simply the same event as today's story (the magazine prints twice a day, so the last issue often carries it) is not a reason: leave both empty. "past" lists the ids of those earlier entries; "sofar" is up to three short lines (each one sentence, 6 to 20 words, oldest first) saying what the magazine printed before, using only those earlier entries. Start a line with its day when it helps ("Tuesday: ..."), working the day out from "d". Most stories have neither: return empty lists.
+"past" and "sofar": only for a story that is a NEW DEVELOPMENT in something "earlier" already reported. An earlier entry that is simply the same event as today's story (the magazine prints twice a day, so the last issue often carries it) is not a reason: leave both empty. "past" lists the ids of those earlier entries; "sofar" is up to three short lines (each one sentence, 6 to 20 words, oldest first) saying what the magazine printed before, using only those earlier entries. Name a day only when the earlier entry's own headline or line names it; never work a day out yourself. Most stories have neither: return empty lists.
 
 Return every story id exactly once, in the order given.`;
 const SCHEMA={type:'object',additionalProperties:false,required:['stories'],properties:{stories:{type:'array',items:{type:'object',additionalProperties:false,
@@ -240,7 +242,7 @@ function remember(today){
  if(!Array.isArray(mem))mem=[];
  try{const ed=JSON.parse(fs.readFileSync(LIVE,'utf8')),have=new Set(mem.map(m=>m.l));
   for(const E of ed.editions||[])for(const sec of E.sections||[])for(const st of sec.stories||[])
-   if(st.l&&!have.has(st.l)){have.add(st.l);mem.push({d:ed.date,t:st.t,o:st.o,l:st.l,...(st.sum?{sum:st.sum}:{})})}
+   if(st.l&&!have.has(st.l)){have.add(st.l);mem.push({d:ed.date,...(st.pd?{pd:st.pd}:{}),t:st.t,o:st.o,l:st.l,...(st.sum?{sum:st.sum}:{})})}
  }catch(e){}
  const cut=new Date(Date.parse(today+'T00:00:00Z')-DAYS*864e5).toISOString().slice(0,10);
  return mem.filter(m=>m.d&&m.d>=cut&&m.d<=today).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
@@ -300,7 +302,7 @@ function selfcheck(){
   stories:Object.keys(S).map(id=>({id,section:[...secOf[id]].join(' / '),t:S[id].t,o:S[id].o,...(S[id].dek?{dek:S[id].dek}:{}),
    ...(S[id].sibs.length?{also:S[id].sibs.map(s=>({o:s.o,t:s.t,...(s.d?{dek:s.d}:{})}))}:{})})),
   pool:Object.keys(P).map(id=>({id,t:P[id].t})),
-  earlier:Object.keys(M).map(id=>({id,d:M[id].d,t:M[id].t,...(M[id].sum?{line:M[id].sum}:{})}))};
+  earlier:Object.keys(M).map(id=>({id,t:M[id].t,...(M[id].sum?{line:M[id].sum}:{})}))};
  console.log('desk: '+payload.stories.length+' candidates, '+payload.pool.length+' other stories of the day, '+payload.earlier.length+' headlines from the past week.');
  if(arg('--payload'))fs.writeFileSync(arg('--payload'),JSON.stringify({system:SYSTEM,schema:SCHEMA,user:payload},null,1));
  let reply=null;

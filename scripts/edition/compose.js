@@ -121,6 +121,8 @@ function build(src){
    const ph=pics.get(st.l);
    if(ph)o.photo={url:ph.url,credit:ph.credit,w:ph.w,h:ph.h,people:ph.people!==false,
      clear:ph.clear,by:'Claude, looked at each one'};
+   /* the day the publisher put it out, in US Eastern time (the issue's own date is often the day after); a swapped story has none */
+   if(!sw&&+st.date>0)o.pd=new Date(+st.date).toLocaleDateString('en-CA',{timeZone:'America/New_York'});
    if(st.n>1)o.n=st.n;                               /* "Reported by n of N outlets checked" */
    else o.why='The only outlet checked that carried it';
    /* the standfirst is the publisher's own summary FROM ITS FEED, never a sentence lifted out of the article */

@@ -27,7 +27,7 @@ const weekOf=(mem,today)=>{const lim=new Date(new Date(today+'T12:00:00Z')-7*864
  return mem.filter(m=>m&&m.d&&m.d>lim&&m.d<=today&&m.t&&m.l&&/^https?:\/\//.test(m.l)&&!seen.has(m.l)&&seen.add(m.l))};
 function gate(r,list){const out=[],used=new Set(),th={},by={};
  for(const p of (r&&r.picks)||[]){const m=list[p&&p.n];if(!m||!Number.isInteger(p.n)||used.has(p.n))continue;const t=Number.isInteger(p.thread)&&p.thread>0&&p.thread<50?p.thread:0;
-  if(t&&(th[t]=(th[t]||0)+1)>3)continue;if((by[m.o]=(by[m.o]||0)+1)>3)continue;used.add(p.n);out.push({d:m.d,t:m.t,o:m.o||'',l:m.l,...(t?{th:t}:{})});if(out.length>=10)break}
+  if(t&&(th[t]=(th[t]||0)+1)>3)continue;if((by[m.o]=(by[m.o]||0)+1)>3)continue;used.add(p.n);out.push({d:m.d,...(m.pd?{pd:m.pd}:{}),t:m.t,o:m.o||'',l:m.l,...(t?{th:t}:{})});if(out.length>=10)break}
  return out.length>=5?out:null}
 (async()=>{
  if(process.argv.includes('--selfcheck')){let bad=0;const t=(n,g,w)=>{if(JSON.stringify(g)!==JSON.stringify(w)){bad++;console.log('FAIL '+n+': '+JSON.stringify(g)+' not '+JSON.stringify(w))}};
