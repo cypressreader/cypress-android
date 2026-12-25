@@ -207,7 +207,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  ck('share','quote image renders',qi.w===1080&&qi.h===1350&&qi.url>20000,JSON.stringify(qi));
  await E(async()=>{const c=await quoteImage('A memorable sentence from the story that I highlighted.',{title:'Alpha story 1',ft:'Alpha',fc:'#2a6'});const a=document.createElement('img');a.id='qprev';a.src=c.toDataURL();a.style.cssText='position:fixed;left:0;top:0;width:432px;z-index:999';document.body.append(a)});await W(300);
  await p.screenshot({path:'/tmp/t/v3-quote.png',clip:{x:0,y:0,width:432,height:540}});await E(()=>$('#qprev').remove());
- await E(()=>{S.sel='notes';render()});const [dl]=await Promise.all([p.waitForEvent('download',{timeout:6000}).catch(()=>null),p.click('[data-hshare="0"]')]);
+ await E(()=>{S.sel='notes';render()});const [dl]=await Promise.all([p.waitForEvent('download',{timeout:6000}).catch(()=>null),p.click('[data-hshare="0"]').then(()=>p.click('#ask [data-a="2"]'))]);
  ck('share','highlight share image downloads (no share sheet)',!!dl&&/png$/.test(dl?dl.suggestedFilename():''));
  ck('stats','no errors',p.errs.length===0,p.errs.join('|'));await p.ctx.close()}
 {// what's new for upgraded user
