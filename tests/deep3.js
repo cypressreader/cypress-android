@@ -176,8 +176,8 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  await E(()=>closeRd());await W(200);
  await E(()=>{S.read={};S.brief=null;S.sel='brief';render()});await W(200);
  await E(()=>{SPOKEN.length=0});await p.tap('[data-blisten]');await W(2500);
- const br=await E(()=>({intro:SPOKEN.some(x=>/Here’s your (brief|Daily)/.test(x.t)),on:$('#rd').classList.contains('on'),lq:S.lq.length,brief:R.briefAudio}));
- ck('listen','brief aloud starts with intro',br.intro&&br.on&&br.lq>=5&&br.brief,JSON.stringify(br));
+ const br=await E(()=>({intro:SPOKEN.some(x=>/Here’s your \d+-minute version/.test(x.t)),on:$('#rd').classList.contains('on'),n:DIG.links.length,brief:R.briefAudio}));
+ ck('listen','brief aloud starts with intro',br.intro&&br.on&&br.n>=2&&br.brief,JSON.stringify(br));
  await E(()=>{ttsCollect();ttsFrom(TTS.words.length-1)});await W(2500);
  ck('listen','next brief story announced',await E(()=>SPOKEN.some(x=>/Story 2 of/.test(x.t))),await E(()=>JSON.stringify(SPOKEN.slice(-4).map(x=>x.t.slice(0,40)))));
  await E(()=>ttsStop());

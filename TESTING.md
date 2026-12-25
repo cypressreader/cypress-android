@@ -3533,3 +3533,5 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - Hidden words on the phone itself: hide a word in Settings, wait for the next background check: no notice, morning pack or widget row may show it. Implemented, unverified.
 - Fold and unfold in the middle of a story: the line at the top stays at the top. Checked on a screen, not on the Fold.
 - Backup: the file now carries the full text of saved stories; restore it on the other phone and open one with no connection.
+
+- [ ] **Listening, on the phone (25 Dec 2026, picks Listening 1 to 5):** Listen to this edition plays every story in order with the screen off and picks up where it stopped; a single story carries on from the sentence it stopped at; your own Up Next list is still there after Play Daily and plays after it; next and previous on the lock screen and headphones match the buttons in the player.

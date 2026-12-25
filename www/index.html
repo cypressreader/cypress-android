@@ -1412,7 +1412,7 @@ input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid va
 .row button{padding:10px 18px;border-radius:999px}.row .go{background:var(--ink);color:var(--pn);font-weight:600}
 button.go{padding:11px 22px;border-radius:999px;background:var(--ink);color:var(--pn);font:600 15px var(--sans);border:0;transition:opacity var(--dur-2),transform var(--dur-1)}button.go:active{transform:scale(.975)}
 .oblogo,.oblogo:focus,.oblogo:focus-visible{outline:none!important}
-#err{color:#c0392b;font-size:13px;margin-top:10px;min-height:1em}
+html{--er:#a93226}html.dkart{--er:#f0988a}#err{color:var(--er);font-size:13px;margin-top:10px;min-height:1em}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px}
 .chip{padding:6px 12px;border-radius:999px;background:var(--bg);font-size:13px;font-weight:600}
 .chip.on{background:var(--ink);color:var(--pn)}
@@ -1440,7 +1440,7 @@ html.ttssm.hli::highlight(tts-s){background-color:var(--hl)}
 .pb{position:absolute;top:62px;right:clamp(12px,3vw,24px);width:min(310px,calc(100% - 24px));background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:14px 16px 12px;z-index:9;box-shadow:0 18px 50px rgba(0,0,0,.28)}
 .pb label{display:flex;justify-content:space-between;font-weight:600;font-size:13px;margin:12px 0 5px}
 .pb label b{font-weight:500;color:var(--mut)}
-.pb input[type=range]{padding:0;border:0;background:transparent}
+.pb input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--a1)}
 .pbt{display:flex;justify-content:center;gap:14px}
 .pbt .ib{width:44px;height:44px}
 .web{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;background:var(--pn);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
@@ -1490,7 +1490,7 @@ html.ttssm.hli::highlight(tts-s){background-color:var(--hl)}
 .mrow{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}
 .mrow .dot{width:16px;height:16px;border-radius:50%;cursor:pointer}
 .mrow .mfold{width:auto;max-width:180px}
-.mst{grid-column:2;font-size:13px;color:var(--mut)}.mst.bad{color:#c0392b}
+.mst{grid-column:2;font-size:13px;color:var(--mut)}.mst.bad{color:var(--er)}
 .mrow .ctl{grid-column:3;grid-row:2}.mmore>summary{display:inline-block;cursor:pointer;list-style:none}.mmore>summary::-webkit-details-marker{display:none}.mmore[open]{display:flex;flex-wrap:wrap;gap:6px}
 @media(max-width:560px){.mrow{grid-template-columns:auto minmax(0,1fr)}.mrow .mfold{grid-column:1/-1;max-width:none;width:100%}.mst{grid-column:1/-1}.mrow .ctl{grid-column:1/-1;grid-row:auto;display:flex;flex-wrap:wrap;gap:6px}}
 .steps{padding-left:20px;font-size:14px;line-height:1.55;margin:10px 0}
@@ -1780,6 +1780,8 @@ html.dynx[data-theme=dynamic] #rd{transition:background-color var(--dur-3) ease}
 #rd.vert .cols>.hsf.hs-cov{position:sticky;top:0;height:72svh;margin:0;z-index:0}html.rdx #rd.vert .cols>.hsf.hs-cov img.hero{height:100%;max-height:none!important;aspect-ratio:auto!important;object-fit:cover}
 #rd.vert .cols>.hsf.hs-cov~*{position:relative;z-index:1;--sbg:var(--pn);background:var(--sbg);box-shadow:0 40px 0 var(--sbg)}
 #rd.amb.vert .cols>.hsf.hs-cov~*{--sbg:var(--rbg)}
+/* the episode card keeps its own solid color under a cover photo, and nothing of the photo shows round it */#rd.vert .cols>.hsf.hs-cov~.aud.aud{background:var(--a1);margin:0 0 18px;box-shadow:0 0 0 24px var(--sbg)}
+.hpl{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;min-height:60px;margin:0 0 12px;cursor:pointer;font:600 15px var(--sans);color:#fff}.hpl i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--a1);color:var(--bg);font:normal 22px/1 var(--sans);padding-left:3px;box-sizing:border-box}.hpl:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:30px}
 #rd.vert .cols>.hsf.hs-cov~.whyit{background:var(--sbg)!important;box-shadow:0 40px 0 var(--sbg)!important}/* the summary box is see-through elsewhere; over the cover it must hide the picture */
 #rd.cpv2 .cols[hz-16lfd1r] .body::before{display:none}#rd.cpv2:not(.rbk) .cols[hz-16lfd1r] :is(.body>.wbrk,.cols>.wbrk):where(.wbrk){break-before:column;margin-top:var(--wh2,0px)!important}.cols.wfx>.hsf.hs-wcov .hov{width:100%}
 html.rdx .cols>.hsf.hs-wide.hs-wcov img.hero{height:min(calc(var(--ch)*.56),calc(var(--sw)*.62))}.cols>.hsf.hs-wcov .hov{right:auto;width:var(--sw);box-sizing:border-box}.cols>.hsf.hs-wcov .hov .tt{max-width:22em}/* 1.347: the headline's dark wash starts 150px above the words; over a short picture (open Fold) it rose past the picture's top edge as a gray strip, so it is cut off at the picture's top */#rd .cols>.hsf.hs-hero.hs-cov{clip-path:inset(0 -100vw -100vh)}#rd .cols>.hsf.hs-hero.hs-wcov{clip-path:inset(0 calc(100% - var(--sw,100%)) -100vh 0 round 16px 16px 0 0)}/* Dynamic cover on two pages: the banner across both pages carries the headline */
@@ -1893,7 +1895,7 @@ html.dynx[data-theme=dynamic] #rd.cpv2 .cols[hz-88230d]>.mnotes{display:none}/* 
 #rd .cols .body .bgbx{break-inside:avoid;margin:1.4em 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--dk) 9%,transparent);font-size:.92em}#rd .cols .body .bgbx>:is(h2,h3,h4):where(h2),#rd .cols .body .bgbx>:is(h2,h3,h4):where(h3),#rd .cols .body .bgbx>:is(h2,h3,h4):where(h4){margin:0 0 6px;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--dk) 78%,var(--ink))}#rd .cols .body .bgbx>:last-child{margin-bottom:0}
 #rd .cols .body table{font-variant-numeric:tabular-nums lining-nums}#rd .cols .body td.num{text-align:right}#rd .cols .body td.pbar{background:linear-gradient(90deg,color-mix(in srgb,var(--dk) 28%,transparent) var(--p),transparent var(--p)) no-repeat}
 #rd .cols .body .tbl.ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
-#rd .cols .body pre{background:var(--dk);color:var(--bg);border-radius:8px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,monospace}#rd .cols .body pre code{color:inherit;background:none}
+#rd .cols .body pre{background:var(--dk);color:var(--bg);border-radius:8px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,monospace}#rd .cols .body pre code{color:inherit;background:none}html.dkart #rd .cols .body pre{background:rgba(0,0,0,.28);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 28%,transparent)}
 #rd .cols .body .bfa{break-inside:avoid}#rd .cols .body .bfs{position:relative;--x:50%}#rd .cols .body .bfs img{display:block;width:100%;height:auto;margin:0!important;border-radius:0!important}#rd .cols .body .bfs .bfb{position:absolute;inset:0;height:100%!important;object-fit:cover;clip-path:inset(0 0 0 var(--x))}#rd .cols .body .bfa input{width:100%;min-height:44px;accent-color:var(--dk)}
 .cols .kick .ser{display:inline-block;padding:0 7px;border:1px solid currentColor;border-radius:99px}
 #rd .cols .body p{font-variant-numeric:oldstyle-nums}/* David, 5 Dec 2026: small capitals made initials look shrunk; full size with a little air instead */#rd .cols .body .ac{letter-spacing:.045em}#rd .cols .body .hrl{font-variant-caps:small-caps;letter-spacing:.04em}
@@ -4827,7 +4829,7 @@ html.lowp #tdr .tdaur{animation:none}
 #tdr .tdbar{position:absolute;left:0;right:0;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 28%,transparent);overflow:hidden}#tdr .tdf{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
 #tdr .tdks i{position:absolute;top:50%;width:2px;height:14px;margin:-7px 0 0 -1px;background:var(--ink);opacity:.75;border-radius:1px}
 #tdr .tdtm{display:flex;justify-content:space-between;font:600 12px var(--sans);opacity:.85;margin:2px 0 8px}
-#tdr .tdc{display:flex;align-items:center;justify-content:center;gap:10px}#tdr .tdc .ib{width:46px;height:46px;padding:0;color:var(--ink);border-color:transparent}
+#tdr .tdc{display:flex;align-items:center;justify-content:center;gap:10px}#tdr .tdc .ib{width:46px;height:46px;padding:0;color:var(--ink);border-color:transparent}#tdr .tdc [hidden]{display:none!important}
 #tdr .tdpl{all:unset;box-sizing:border-box;width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--pn);display:grid;place-items:center;cursor:pointer}#tdr .tdpl:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #tdr .tds{display:flex;gap:8px;justify-content:center;margin:12px 0 2px}#tdr .tdop{display:flex;gap:8px;justify-content:center;margin:12px 0 2px}#tdr .tdop button{all:unset;box-sizing:border-box;min-height:44px;display:flex;align-items:center;gap:7px;padding:0 15px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);font:700 13px var(--sans);cursor:pointer;color:var(--ink);white-space:nowrap}#tdr .tdop button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}#tdr .tdop svg{opacity:.7}#tdr :is(.tdop,.tds)[hidden]{display:none}#tdr .tds{min-height:44px;align-items:center;animation:tdoin .18s ease-out}@keyframes tdoin{from{opacity:0;transform:scale(.96)}}@media(prefers-reduced-motion:reduce){#tdr .tds{animation:none}}#tdr .tdc [data-d]{position:relative}#tdr .tdsn{position:absolute;inset:0;display:grid;place-items:center;padding-top:2px;font:700 12.5px/1 var(--sans);font-style:normal;font-variant-numeric:lining-nums;pointer-events:none}#tdr .tds button{all:unset;box-sizing:border-box;min-width:54px;min-height:40px;display:grid;place-items:center;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);font:700 13px var(--sans);cursor:pointer;color:var(--ink)}
 #tdr .tdsk{flex-direction:column;align-items:center}#tdr .tdsk>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}#tdr .tdsk b{font:700 12px var(--sans);min-width:58px;text-align:right;padding-right:4px}#tdr .tds button[aria-checked=true]{background:var(--ink);color:var(--pn);border-color:var(--ink)}#tdr .tds button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -8235,7 +8237,7 @@ function render0(){
  let QW=q?qWords(q):null;const qAll=q?cur:null,qTx=a=>qHay(a)+(QSC==='saved'?svHay(a):'');if(q)svTexts();
  if(q){const hit=()=>qAll.filter(a=>QW.all(qTx(a)));cur=hit();if(!cur.length&&QW.ws.some(w=>w.length<=3)){QW=qWords(q,true);cur=hit()}}/* F16: Saved search reads the saved text too */if(q&&QSC!=='saved')cur=cur.slice(0,200);
  if(q&&QSC==='all'){/* the whole shelf, by any word in it, however old */const h1=new Set(cur.map(a=>a.link));S.saved.filter(a=>!h1.has(a.link)&&QW.all(qHay(a)+(q.length>=3?svHay(a):''))).slice(0,100).forEach(a=>{if(QW.all(qHay(a)))cur.push(a);else cur.push({...a,jq:QW.p,summary:qSnip(svText(a),QW.p)||a.summary});WHY[a.link]='From your saved stories.'});
-  weIssues().forEach(d=>{for(const e of d.editions)for(const s of e.sections)for(const st of s.stories){if(!st.l||h1.has(st.l)||!QW.all(qN((st.h||'')+' '+(st.t||'')+' '+(st.dek||'')+' '+(st.o||''))))continue;h1.add(st.l);if(cur.some(a=>a.link===st.l))continue;cur.push({feedId:'',title:st.h||st.t,link:st.l,date:Date.parse(d.date+'T12:00:00')||0,html:'',summary:st.dek||'',img:'',ft:(st.o||'')+' · World Edition No. '+d.issue,fu:(()=>{try{return new URL(st.l).origin}catch(_){return ''}})(),wed:String(d.date)});WHY[st.l]='From World Edition No. '+d.issue+'.'}})}
+  weIssues().forEach(d=>{for(const e of d.editions)for(const s of e.sections)for(const st of s.stories){if(!st.l||h1.has(st.l)||!QW.all(qN((st.h||'')+' '+(st.t||'')+' '+(st.dek||'')+' '+(st.o||''))))continue;h1.add(st.l);if(cur.some(a=>a.link===st.l))continue;cur.push({feedId:'',wimg:st.photo&&st.photo.url||st.art&&weArtUrl(st.art.url)||'',title:st.h||st.t,link:st.l,date:Date.parse(d.date+'T12:00:00')||0,html:'',summary:st.dek||'',img:'',ft:(st.o||'')+' · World Edition No. '+d.issue,fu:(()=>{try{return new URL(st.l).origin}catch(_){return ''}})(),wed:String(d.date)});WHY[st.l]='From World Edition No. '+d.issue+'.'}})}
  if(q&&q.length>=3&&QSC==='all'){const have0=new Set(cur.map(a=>a.link));let n=0;for(const l in AC){if(n>=30)break;if(have0.has(l))continue;if(QW.all(acText(l))){const st=findStory(l);if(st){cur.push({...st,jq:QW.p,summary:qSnip(AC[l].h,QW.p)||qSnip(AC[l].h,QW.ws.slice().sort((x,y)=>y.length-x.length)[0]||QW.p)||st.summary});/* F16: the card shows the sentence it was found in */have0.add(l);WHY[l]='Found in the full text of this story.';n++}}}}
  if(q&&QSC==='all'){const have=new Set(cur.map(a=>a.link));S.hist.filter(h=>!have.has(h.l)&&QW.all(qN((h.ti||'')+' '+(h.ft||'')))).slice(0,40).forEach(h=>{cur.push(histStory(h));have.add(h.l);WHY[h.l]='You read this earlier.'});
   /* F16: your highlights and notes are searched too */(S.hl||[]).filter(h=>h.art&&h.art.link&&!have.has(h.art.link)&&QW.all(qN((h.q||'')+' '+(h.note||'')))).slice(0,30).forEach(h=>{cur.push({...h.art,jq:h.q,summary:'“'+h.q+'”'+(h.note?' Note: '+h.note:'')});have.add(h.art.link);WHY[h.art.link]='Matches your highlight in this story.'})}
@@ -12152,7 +12154,9 @@ function digWarm(){
  try{const L=DIG.links,i=DIG.i,want=[L[i+1],L[i+2],L[i-1]].map(l=>l&&findStory(l)).filter(Boolean);if(want.length)prefetch(want,true)}catch(e){}
 }
 /* where listening to the Daily stopped (story and how far into it), so Play picks up there next time; cleared when the Daily is finished */
-function digMark(){if(!DIG.on||!R.briefAudio)return;let fr=0;try{if(TTS.on&&TTS.words&&TTS.words.length)fr=Math.min(.95,ttsPos()/TTS.words.length)}catch(e){}S.digRes={l:DIG.links.slice(0,40),i:DIG.i,fr,fo:DIG.fo||'',t:Date.now()};save()}
+function digMark(){if(!DIG.on||!R.briefAudio)return;let fr=0;try{if(TTS.on&&TTS.words&&TTS.words.length)fr=Math.min(.95,ttsPos()/TTS.words.length)}catch(e){}digSave(fr)}
+/* where a program stopped: the magazine keeps its own place, the shelf and the 5-minute version keep none */
+function digSave(fr){if(DIG.fo==='we')S.digRw={l:DIG.links[DIG.i],fr,t:Date.now()};else if(DIG.fo!=='shelf'&&DIG.fo!=='brief')S.digRes={l:DIG.links.slice(0,40),i:DIG.i,fr,fo:DIG.fo||'',t:Date.now()};save()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)digMark()});
 function digInit(links){DIG.on=true;tmArm();DIG.links=links.slice();DIG.i=0;DIG.tok++;R.briefAudio=true;R.audioList=links.slice()}
 async function digGo(i,o){
@@ -12160,13 +12164,14 @@ async function digGo(i,o){
  if(i>=DIG.links.length)return digEnd(true);
  if(i<0)i=0;
  const a=findStory(DIG.links[i]);if(!a){DIG.links.splice(i,1);return digGo(i,o)}
- const my=++DIG.tok;DIG.i=i;S.lq=DIG.links.slice(i+1);S.lqAuto=true;S.digRes={l:DIG.links.slice(0,40),i,fr:o.fr||0,fo:DIG.fo||'',t:Date.now()};save();
+ const my=++DIG.tok;DIG.i=i;digSave(o.fr||0);
  R.digOpen=true;ttsStop();tminiSync();
  const vis=$('#rd').classList.contains('on')&&!$('#rd').classList.contains('ghost');
  R.ghostNext=!vis;
  try{await openReader(a)}catch(e){}
  R.digOpen=false;
  if(my!==DIG.tok||!DIG.on||curA!==a)return;
+ if(o.fr==null&&DIG.fo==='we'&&ttsClean()){mediaOn();mediaNative();tminiSync();speak((o.intro||'')+' '+a.title+'. '+(a.ft?'From '+a.ft+'. ':'')+'This one can’t be read aloud in full.',()=>{if(my===DIG.tok)digGo(i+(o.back?-1:1),{back:o.back&&i>1})},1);return}
  if(o.fr==null&&isOn('skippay')){const why=ttsClean();if(why){toast('Skipped “'+a.title.slice(0,40)+'”: '+why);return digGo(i+(o.back?-1:1),o)}}
  mediaOn();mediaNative();
  const go=()=>{
@@ -12181,7 +12186,8 @@ function digEnd(done){
  const was=DIG.on;DIG.on=false;DIG.tok++;R.briefAudio=false;
  const rd=$('#rd');if(rd.classList.contains('ghost')){rd.classList.remove('on','ghost','flex','vert');rdInert(false);curA=null;/* close the hidden story like a normal close: left built (always shown in the split pane), every picture load or resize re-paged it, seconds each on the Fold */tok++;cancelAnimationFrame(lq);prepDrop();try{raCancel()}catch(e){}if(document.body.classList.contains('split'))splitEmpty()}
  if(TTS.on)ttsStop();
- if(was&&done){S.digRes=null;save();speak('That’s your Daily. You’re all caught up.',()=>{if(!TTS.on)mediaNativeStop()})}
+ if(was&&done){const fo=DIG.fo;if(fo==='we')S.digRw=null;else if(fo!=='shelf'&&fo!=='brief')S.digRes=null;save();/* then the list you lined up yourself carries on */const own=S.lq.some(findStory);
+  speak((fo==='we'?'That’s the World Edition.':fo==='shelf'?'That’s your shelf.':fo==='brief'?'That’s the briefing.':'That’s your Daily.'+(own?'':' You’re all caught up.'))+(own?' Now, the stories you lined up.':''),()=>{if(TTS.on||DIG.on)return;if(own)ttsEnd(true);else mediaNativeStop()})}
  tminiSync();
 }
 function digSeekTo(sec){
@@ -12199,7 +12205,8 @@ const SKV=[10,15,30,60],skipB=()=>SKV.includes(+S.skb)?+S.skb:15,skipF=()=>SKV.i
 /* a book's whole-book position (Now Playing: tap Whole book): seconds at the current speed, and a seek that moves to the right chapter */
 function bkWhole(){if(epOn())return null;const a=TTS.art,L=bkList(a);if(!S.bkall||!L)return null;const k=6/digCps(),nw=TTS.words.length,wc=i=>L[i].wc||(i===a.n?nw:0);let b=0;for(let i=0;i<a.n;i++)b+=wc(i);let t=b;for(let i=a.n;i<L.length;i++)t+=wc(i);
  return{pos:(b+(nw?wc(a.n)*TTS.wi/nw:0))*k,tot:t*k,seek(sec,rec){let w=Math.max(0,Math.min(t*k-1,sec))/k,i=0;for(;i<L.length-1&&w>=wc(i);i++)w-=wc(i);const f=Math.min(.999,w/Math.max(1,wc(i)));if(i!==a.n)return bkJump(i,f,!rec);if(!nw)return;const wi=Math.floor(f*nw);ttsFrom(wi);ttsMark(wi);setTimeout(tminiSync,60)}}}/* same chapter: move without saving a jump to undo */
-function digPrev(){const m=digModel();if(!DIG.on||(m.chap[m.i]&&m.pos-m.chap[m.i].start>4)||DIG.i<=0){digSeekTo(m.chap[m.i]?m.chap[m.i].start:0);return}digGo(DIG.i-1,{back:1})}
+/* the start of this story; a second tap goes back to the one before it */
+function digPrev(){const m=digModel(),c=m.chap[m.i],H=R.heard||[];if((c&&m.pos-c.start>4)||(DIG.on?DIG.i<=0:!H.length)){digSeekTo(c?c.start:0);return}if(DIG.on)return digGo(DIG.i-1,{back:1});const l=H.pop(),now=c&&c.l;S.lq=[l,...(now?[now]:[]),...S.lq.filter(x=>x!==l&&x!==now)];R.again=[l,now];R.noHeard=1;ttsEnd(true)}
 /* books in the player: the chapter list, time left in the whole book at the current speed, and jumps (with the last 5 spots kept to go back to) */
 const bkList=a=>{const L=R.ctx||[];return a&&a.book&&L[0]&&L[0].book===a.book&&L[a.n]?L:null};
 const hmin=sec=>{const mn=Math.max(1,Math.round(sec/60));return mn<60?mn+' min':Math.floor(mn/60)+' h'+(mn%60?' '+mn%60+' min':'')};
@@ -12218,7 +12225,7 @@ async function bkJump(n,f,back){const a=TTS.art,L=bkList(a),x=L&&L[n];if(!x)retu
  const rd=$('#rd');tdr.hold=1;bkMark(a.book,n,f);R.keepCtx=true;R.ghostNext=!rd.classList.contains('on')||rd.classList.contains('ghost');
  try{await openReader(x)}catch(e){}tdr.hold=0;
  if(curA!==x)return tminiSync();ttsCollect();if(TTS.words.length)at()}
-function digNext(){if(DIG.on)digGo(DIG.i+1,{});else if(TTS.art&&TTS.art.book)ttsEnd(true)}
+function digNext(){if(DIG.on)digGo(DIG.i+1,{});else if(TTS.art&&TTS.art.book||S.lq.length||S.queue)ttsEnd(true)}
 /* a story opened by hand, or a Daily story shown in the background, uses the same reader; the background one is simply not seen */
 {const _or=openReader;openReader=async function(a){if(a&&a.wed&&S.sel!=='we'&&weOpenAt(a.wed,a.link))return;if(a&&a.jq)rdToWords(a.link,a.jq);
   if(!$('#rd').classList.contains('on')){rdAnchorSave();rdFreeze(true)}
@@ -12246,7 +12253,7 @@ const DK_SKB='<path d="M12 3.5a9 9 0 1 1-7.8 4.5"/><path d="M14.4 1.1 12 3.5l2.4
 const dkI=(p,s)=>`<svg viewBox="0 0 24 24" width="${s||22}" height="${s||22}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 /* a small vector of the CyPress tree crest: the stand-in for a story with no picture */
 const CYSVG='<svg class="cyv" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 3c6 9 10 18 10 27 0 7-4.4 11.5-10 11.5S14 37 14 30C14 21 18 12 24 3z"/><path fill="none" stroke="var(--cyk,#0b2119)" stroke-width="1.6" stroke-linecap="round" d="M24 12v31M24 22l-5 5M24 22l5 5M24 29l-5 5M24 29l5 5"/></svg>';
-const digThumb=a=>{const u=a&&(a.img||a.book&&BKDU[a.book]);return `<span class="dth">${CYSVG}${u?`<img src="${esc(u)}" alt="" decoding="async" referrerpolicy="no-referrer">`:''}</span>`};/* a book shows its cover */
+const digThumb=a=>{const u=a&&(a.img||a.wimg||a.book&&BKDU[a.book]);return `<span class="dth">${CYSVG}${u?`<img src="${esc(u)}" alt="" decoding="async" referrerpolicy="no-referrer">`:''}</span>`};/* a book shows its cover */
 /* the picture for what is playing (a book's cover is loaded once, then both players redraw), and its color for the players' tint */
 const NPD={};/* a book cover as a small JPEG for the lock screen, Android Auto and the widget (they can't read the phone's book storage) */
 function npArt(a){if(a&&a.book&&BKDU[a.book]==null){BKDU[a.book]='';bkGet('books',a.book).then(b=>b&&b.cover?bkGet('img',a.book+'/'+b.cover):null).then(x=>{if(x){const u=BKDU[a.book]=URL.createObjectURL(x);tdr.art='';tminiSync();const im=new Image();im.onload=()=>{try{const k=Math.min(1,320/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);NPD[a.book]=c.toDataURL('image/jpeg',.82);npArt.push&&npArt.push()}catch(e){}};im.src=u}}).catch(()=>{})}return (a&&(a.img||a.book&&BKDU[a.book]))||''}
@@ -12310,7 +12317,7 @@ function tminiSync(){
  {const th=e.querySelector('.tmth'),u=npArt(c&&c.a),k=((c&&c.a.link)||'')+'|'+u;if(th.dataset.k!==k){th.dataset.k=k;th.innerHTML=digThumb(c&&c.a)}npTint(u);tmEq(th,run)}
  e.querySelector('.tmp').textContent=c?(fof(c.a).title+(multi?' · '+(m.i+1)+' of '+m.chap.length:'')):'';
  const b=e.querySelector('.tmb');b.innerHTML=dkI(run?DK_PAUSE:DK_PLAY,24);b.setAttribute('aria-label',run?'Pause':'Play');
- {const pv=e.querySelector('.tmpv'),nx=e.querySelector('.tmnx');pv.hidden=nx.hidden=!multi&&!bk;e.classList.toggle('tmm',!pv.hidden);pv.setAttribute('aria-label',bk?'Start of this chapter':'Previous story');nx.setAttribute('aria-label',bk?'Next chapter':'Next story')}
+ {const pv=e.querySelector('.tmpv'),nx=e.querySelector('.tmnx');pv.hidden=nx.hidden=!multi&&!bk&&!S.lq.length&&!(R.heard||[]).length;e.classList.toggle('tmm',!pv.hidden);pv.setAttribute('aria-label',bk?'Start of this chapter':'Previous story');nx.setAttribute('aria-label',bk?'Next chapter':'Next story')}
  {const rw=e.querySelector('.tmrw'),fw=e.querySelector('.tmfw');rw.setAttribute('aria-label','Back '+skWord(skipB()));fw.setAttribute('aria-label','Forward '+skWord(skipF()));rw.querySelector('b').textContent=skipB();fw.querySelector('b').textContent=skipF()}
  tmRing(e,m.tot?Math.min(1,m.pos/m.tot):0);
  tdrUpdate(m);
@@ -12381,19 +12388,19 @@ function tdrUpdate(m){
  const bk=!!(c&&c.a.book);d.querySelector('.tdt').textContent=c?(bk?bkCh(c.a.title):c.a.title):'Getting your Daily ready…';d.querySelector('.tdo').textContent=bk?'Open the book':m.ep?'Open this episode':'Open this story';
  d.querySelector('.tdp').textContent=c?fof(c.a).title+(bk&&bkList(c.a)?' · '+bkLeft(c.a):''):'';
  /* the artwork: the story's picture behind a heavy blur (so the controls stay legible) and the sharp picture above the scrubber; no picture, a slow drifting aurora in the app's greens */
- {const img=(c&&(c.a.img||c.a.book&&BKDU[c.a.book]))||'',key=(c&&c.a.link||'')+'|'+img;
+ {const img=(c&&(c.a.img||c.a.wimg||c.a.book&&BKDU[c.a.book]))||'',key=(c&&c.a.link||'')+'|'+img;
   if(tdr.art!==key){tdr.art=key;npTint(img);const l=d.querySelector('.tdl'),pic=d.querySelector('.tdpic'),ai=d.querySelector('.tdart img');
    l.classList.toggle('noimg',!img);
    if(img){pic.style.backgroundImage='url("'+img.replace(/"/g,'%22')+'")';ai.style.display='';ai.src=img}else{pic.style.backgroundImage='';ai.removeAttribute('src');ai.style.display='none'}}}
  const pl=d.querySelector('.tdpl');pl.innerHTML=dkI(run?DK_PAUSE:DK_PLAY,28);pl.setAttribute('aria-label',run?'Pause':'Play');
- const multi=m.chap.length>1;{const pv=d.querySelector('[data-d=pv]'),nx=d.querySelector('[data-d=nx]');pv.hidden=nx.hidden=!multi&&!bk;pv.setAttribute('aria-label',bk?'Start of this chapter':m.ep?'Start of this episode':'Previous story');nx.setAttribute('aria-label',bk?'Next chapter':m.ep?'Next in Up Next':'Next story')}
+ const multi=m.chap.length>1;{const pv=d.querySelector('[data-d=pv]'),nx=d.querySelector('[data-d=nx]');pv.hidden=nx.hidden=!multi&&!bk&&!S.lq.length&&!(R.heard||[]).length;pv.setAttribute('aria-label',bk?'Start of this chapter':m.ep?'Start of this episode':'Previous story');nx.setAttribute('aria-label',bk?'Next chapter':m.ep?'Next in Up Next':'Next story')}
  const BL=bk&&bkList(c.a),sig=m.chap.map(x=>x.l+Math.round(x.dur)).join('|')+'|'+m.i+'|'+rate+'|'+run+'|'+!!S.bkall+'|'+(BL?BL.length+((S.bkdone||{})[c.a.book]?'f':''):'')+'|'+(m.ep&&c&&c.a.chs?c.a.chs.length:'')+'|'+S.lq.join();/* round two C1: an episode's chapters are listed under it in Now playing; a show that keeps them in a separate file is asked for it once */if(m.ep&&c&&c.a.chu&&!c.a.chs&&!chGet.q.has(c.a.link)){chGet.q.add(c.a.link);chGet(c.a).then(()=>{try{tdrUpdate(digModel())}catch(e){}}).catch(()=>{})}
  if(tdr.sig!==sig){tdr.sig=sig;
   d.querySelector('.tdks').innerHTML=bkWhole()||m.ep?'':m.chap.slice(1).map(x=>`<i style="left:${(x.start/m.tot*100).toFixed(2)}%"></i>`).join('');
   const q=d.querySelector('.tdq');q.setAttribute('aria-label',BL?'Chapters':m.ep?'Playing now and Up Next':'Stories in this listen');
   if(BL){const rows=bkRows(BL.map(x=>({t:x.title,w:x.wc||0}))),n=c.a.n,fin=(S.bkdone||{})[c.a.book];
    q.innerHTML=rows.map((x,k)=>{const on=x.i<=n&&n<=x.j,ok=!on&&(fin||x.j<n),t=bkCh(x.t),du=digFmt(x.w*6/digCps());return `<li><button type="button" data-bc="${x.i}"${on?' aria-current="true"':''} aria-label="${on?(run?'Playing: ':'Current: '):ok?'Finished. Play again: ':'Play '}${esc(t)}, ${du}"><span class="dth tdck">${ok?dkI('<path d="M5 12.5l4.5 4.5L19 7"/>',20):dkI('<circle cx="12" cy="12" r="7"/>',18)}</span>${on?`<span class="tdeq${run?' on':''}" aria-hidden="true"><i></i><i></i><i></i></span>`:''}<span class="tdit">${esc(t)}</span><span class="tddur">${du}</span></button></li>`}).join('');}
-  else q.innerHTML=(m.ep?m.chap.slice(0,1):m.chap).map((x,k)=>`<li><button type="button" data-k="${k}"${k===m.i?' aria-current="true"':''} aria-label="${k===m.i?(run?'Playing: ':'Current: '):'Play '}${mix?(x.a.audio?'Episode: ':'Story: '):''}${esc(x.a.title)}${x.dur?', '+digFmt(x.dur):''}">${digThumb(x.a).replace('class="dth"','class="dth"')}${k===m.i?`<span class="tdeq${run?' on':''}" aria-hidden="true"><i></i><i></i><i></i></span>`:''}<span class="tdit">${esc(x.a.book?bkCh(x.a.title):x.a.title)}<small>${mix?`<b class="tdtag">${x.a.audio?'Episode':'Story'}</b> `:''}${esc(fof(x.a).title)}</small></span><span class="tddur">${x.dur?digFmt(x.dur):''}</span></button></li>`+(m.ep&&k===0&&x.a.chs?x.a.chs.map(([s,t])=>`<li><button type="button" data-chs="${+s||0}" aria-label="Chapter: ${esc(t)}, at ${epSay(s)}" style="padding-left:28px"><span class="tdit">${esc(t)}</span><span class="tddur">${epT(s)}</span></button></li>`).join(''):'')).join('')+(DIG.on?'':(u=>u.length?'<li class="tduh"><span>Up next</span><small>'+plu(u.length,m.ep?'episode':'story',m.ep?'episodes':'stories')+(t=>t?' · '+t+' min':'')(m.ep?0:u.reduce((t,[a])=>t+(minsOf(a)||0),0))+'</small></li>'+u.map(([a,j],n)=>{const t=esc(a.title||'');return `<li class="tdu">${m.ep?`<button type="button" data-k="${n+1}" aria-label="Play now: ${t}">`:'<span>'}<span class="tdit">${t}<small><b class="tdtag">${ytId(a)?'Video':a.audio?'Episode':'Story'}</b> ${esc(fof(a).title||'')}</small></span>${m.ep?'</button>':'</span>'}${n?`<button type="button" class="tdux" data-upn="${j}" aria-label="Play next: ${t}">${dkI('<path d="M12 19V5M6 11l6-6 6 6"/>',20)}</button>`:''}<button type="button" class="tdux" data-upr="${j}" aria-label="Remove ${t} from Up Next">${dkI('<path d="M6 6l12 12M18 6 6 18"/>',20)}</button></li>`}).join(''):'')(S.lq.map((l,j)=>[findStory(l),j]).filter(([a])=>a&&a!==(c&&c.a)).slice(0,5)));
+  else q.innerHTML=(m.ep?m.chap.slice(0,1):m.chap).map((x,k)=>`<li><button type="button" data-k="${k}"${k===m.i?' aria-current="true"':''} aria-label="${k===m.i?(run?'Playing: ':'Current: '):'Play '}${mix?(x.a.audio?'Episode: ':'Story: '):''}${esc(x.a.title)}${x.dur?', '+digFmt(x.dur):''}">${digThumb(x.a).replace('class="dth"','class="dth"')}${k===m.i?`<span class="tdeq${run?' on':''}" aria-hidden="true"><i></i><i></i><i></i></span>`:''}<span class="tdit">${esc(x.a.book?bkCh(x.a.title):x.a.title)}<small>${mix?`<b class="tdtag">${x.a.audio?'Episode':'Story'}</b> `:''}${esc(fof(x.a).title)}</small></span><span class="tddur">${x.dur?digFmt(x.dur):''}</span></button></li>`+(m.ep&&k===0&&x.a.chs?x.a.chs.map(([s,t])=>`<li><button type="button" data-chs="${+s||0}" aria-label="Chapter: ${esc(t)}, at ${epSay(s)}" style="padding-left:28px"><span class="tdit">${esc(t)}</span><span class="tddur">${epT(s)}</span></button></li>`).join(''):'')).join('')+((u=>u.length?'<li class="tduh"><span>'+(DIG.on?'After this: your '+plu(S.lq.length,'story','stories'):'Up next')+'</span><small>'+plu(u.length,m.ep?'episode':'story',m.ep?'episodes':'stories')+(t=>t?' · '+t+' min':'')(m.ep?0:u.reduce((t,[a])=>t+(minsOf(a)||0),0))+'</small></li>'+u.map(([a,j],n)=>{const t=esc(a.title||'');return `<li class="tdu">${m.ep?`<button type="button" data-k="${n+1}" aria-label="Play now: ${t}">`:'<span>'}<span class="tdit">${t}<small><b class="tdtag">${ytId(a)?'Video':a.audio?'Episode':'Story'}</b> ${esc(fof(a).title||'')}</small></span>${m.ep?'</button>':'</span>'}${n?`<button type="button" class="tdux" data-upn="${j}" aria-label="Play next: ${t}">${dkI('<path d="M12 19V5M6 11l6-6 6 6"/>',20)}</button>`:''}<button type="button" class="tdux" data-upr="${j}" aria-label="Remove ${t} from Up Next">${dkI('<path d="M6 6l12 12M18 6 6 18"/>',20)}</button></li>`}).join(''):'')(S.lq.map((l,j)=>[findStory(l),j]).filter(([a])=>a&&a!==(c&&c.a)).slice(0,5)));
   {const r=rate,P=[1,1.25,1.5,2],sr=d.querySelector('.tdsr'),had=sr.contains(document.activeElement);sr.innerHTML=(P.includes(r)?P:[...P,r].sort((x,y)=>x-y)).map(v=>`<button type="button" role="radio" data-sp="${v}" aria-checked="${v===r}" tabindex="${v===r?0:-1}">${v}×</button>`).join('');if(had){const o=sr.querySelector('[aria-checked=true]');if(o)o.focus()}}
  }
  const W=bkWhole()||m;{const md=d.querySelector('.tdmd');md.hidden=!(bk&&bkList(c.a));md.setAttribute('aria-pressed',String(!!S.bkall))}
@@ -12459,7 +12466,7 @@ function ttsChunk(a){
  return b;
 }
 function ttsMark(i){
- const w=TTS.words[i];if(!w)return;TTS.wi=i;if(ttsAway())return;
+ const w=TTS.words[i];if(!w)return;TTS.wi=i;if(Date.now()-(ttsKeep.t||0)>5000)ttsKeep();if(ttsAway())return;
  try{
   const r=new Range();r.setStart(w.n,w.s);r.setEnd(w.n2||w.n,w.n2?w.e2:w.e);
   if(window.CSS&&CSS.highlights&&window.Highlight){if(TTS.sm)CSS.highlights.delete('tts');else CSS.highlights.set('tts',new Highlight(r));try{const sn=TTS.sent;let lo=0,hi=sn.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(sn[m]<=i)lo=m;else hi=m-1}const s0=sn[lo],e0=(sn[lo+1]==null?TTS.words.length:sn[lo+1])-1,A0=TTS.words[s0],B0=TTS.words[e0];if(A0&&B0){const rs=new Range();rs.setStart(A0.n,A0.s);rs.setEnd(B0.n2||B0.n,B0.n2?B0.e2:B0.e);CSS.highlights.set('tts-s',new Highlight(rs))}}catch(_){}}
@@ -12529,11 +12536,14 @@ function ttsFrom(wi){
 const ttsPos=()=>{const p=TTS.sp;let wi=(p!=null&&p>=0&&p<=TTS.wi&&TTS.wi-p<=8)?p:TTS.wi;const g=TTS.paused&&TTS.pt?Date.now()-TTS.pt:0,st=TTS.sent||[];if(g>3e4&&st.length){let k=0;for(let i=0;i<st.length;i++)if(st[i]<=wi)k=i;wi=st[Math.max(0,k-(g>36e5?2:g>3e5?1:0))]}return wi};
 function ttsResetTiming(){delete S.tnbv;delete S.tnbt;delete S.tcps;TTS.nb=0;TTS.cps=null;TTS.lag=null;save();toast('Voice timing reset')}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#vtreset'))ttsResetTiming()});
-function ttsPause(){TTS.paused=true;TTS.pt=Date.now();TTS.id++;clearInterval(TTS.timer);try{speechSynthesis.cancel()}catch(e){}raBtn();mediaOff();fpSync()}
+function ttsPause(){ttsKeep();TTS.paused=true;TTS.pt=Date.now();TTS.id++;clearInterval(TTS.timer);try{speechSynthesis.cancel()}catch(e){}raBtn();mediaOff();fpSync()}
 function ttsAway(){return !!(TTS.on&&TTS.art&&curA&&TTS.art.link!==curA.link)}
 /* Listen on a story while another one plays: that one stops and this one starts */
 function ttsHere(){if(ttsAway()){ttsStop();if(DIG.on)digEnd(false)}R.ttsPend=null;R.tctx=null;ttsToggle()}
-function ttsStop(){ANN=null;document.documentElement.classList.remove('ttssm');R.queueRun=false;TTS.on=false;TTS.paused=false;TTS.id++;TTS.words=[];TTS.sent=[];clearInterval(TTS.timer);try{speechSynthesis.cancel()}catch(e){}try{CSS.highlights.delete('tts');CSS.highlights.delete('tts-s')}catch(e){}raBtn();mediaOff(true);fpSync()}
+/* the spoken place, kept for every story (S.prog[link].v), beside the page you read to by eye */
+function ttsKeep(){const a=TTS.art,n=TTS.words.length;ttsKeep.t=Date.now();if(!TTS.on||!a||a.book||!n)return;const v=ttsPos()/n,q=S.prog[a.link]||(S.prog[a.link]={p:0});if(v>=.97){q.p=1;delete q.v}else if(v>.01)q.v=+v.toFixed(4);else delete q.v;if(!q.p&&!q.v)delete S.prog[a.link];else q.t=Date.now();saveSoon()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ttsKeep()});
+function ttsStop(){ttsKeep();ANN=null;document.documentElement.classList.remove('ttssm');R.queueRun=false;TTS.on=false;TTS.paused=false;TTS.id++;TTS.words=[];TTS.sent=[];clearInterval(TTS.timer);try{speechSynthesis.cancel()}catch(e){}try{CSS.highlights.delete('tts');CSS.highlights.delete('tts-s')}catch(e){}raBtn();mediaOff(true);fpSync()}
 function ttsStartWord(){
  const c=$('.cols'),w=TTS.words;if(!c||!w.length)return 0;
  if(isVert()){const v=vView();if(!v||v.scrollTop<20)return 0;const top=v.getBoundingClientRect().top;for(let i=0;i<w.length;i+=3){const r=new Range();r.setStart(w[i].n,w[i].s);r.setEnd(w[i].n2||w[i].n,w[i].n2?w[i].e2:w[i].e);if(r.getBoundingClientRect().top>=top)return i}return 0}
@@ -12565,7 +12575,9 @@ function ttsToggle(){if(!TTS.on&&S.nvauto&&!S.nvtold&&String(S.voice||'').starts
   /* a browser can list its voices a moment late: wait up to a second for them before deciding */
   if(!ttsToggle.wait){ttsToggle.wait=1;let t;const go=()=>{clearTimeout(t);speechSynthesis.removeEventListener('voiceschanged',go);ttsToggle.wait=0;if(speechSynthesis.getVoices().length)ttsToggle();else msg()};speechSynthesis.addEventListener('voiceschanged',go);t=setTimeout(go,1000)}return}
  ttsCollect();if(!TTS.words.length)return;
- ttsFrom(ttsStartWord());
+ /* carries on from the sentence the voice stopped in, unless you have read further than that by eye */
+ const w=ttsStartWord(),q=!curA.book&&S.prog[curA.link],v=q&&q.v?Math.floor(q.v*TTS.words.length):0;if(v>w+8){let s=0;for(const x of TTS.sent){if(x>v)break;s=x}if(s>w){toast('Picking up where you left off',()=>ttsFrom(0),'Start over');return ttsFrom(s)}}
+ ttsFrom(w);
 }
 function ttsSkipPara(d){
  if(!TTS.words.length)ttsCollect();
@@ -13156,7 +13168,7 @@ $('#grid').onclick=e=>{if(hlClick(e))return;if(weClick(e))return;{const bx=e.tar
  const fl=e.target.closest('[data-follow]');if(fl){followTopic(fl.dataset.follow);return}
  const uf=e.target.closest('[data-unfollow]');if(uf){const k=S.sk.find(x=>x.id===uf.dataset.unfollow);if(k){const i=S.sk.indexOf(k);S.sk.splice(i,1);S.sel='today';save();render();toast('Stopped following “'+k.name+'”',()=>{S.sk.splice(Math.min(i,S.sk.length),0,k);S.sel='k:'+k.id;save();render()})}return}
  const fr=e.target.closest('[data-frep]');if(fr){const f=S.feeds.find(x=>x.id===fr.dataset.frep);fr.textContent='Working on it…';FLG[f.id]=[];load(f,true);return}
- if(e.target.closest('[data-blisten],[data-play]')){if(S.brief&&!S.brief.pinned){S.brief.pinned=1;save()}{const b=e.target.closest('[data-play]');listenBrief(null,b?+b.dataset.play||0:0)}return}
+ if(e.target.closest('[data-blisten],[data-play]')){if(S.brief&&!S.brief.pinned){S.brief.pinned=1;save()}{if(e.target.closest('.bbtns')){const B=S.brief,all=(B&&B.links||[]).filter(findStory),u=all.filter(l=>!S.read[l]),l=u.length?u:all;if(l.length&&'speechSynthesis' in window){digInit(l);DIG.fo='brief';digGo(0,{intro:`Here’s your ${B.five?'5':'10'}-minute version. ${plu(l.length,'story','stories')}, about ${MIN(Math.max(1,Math.round(lsnMin.sec(l)/60)))}. First, from ${fof(findStory(l[0])).title}.`});return}}const b=e.target.closest('[data-play]');listenBrief(null,b?+b.dataset.play||0:0)}return}
  {const yb=e.target.closest('[data-yir]');if(yb){openYir(+yb.dataset.yir||0);return}}
  if(e.target.closest('[data-bnew]')){briefToday(true);return render()}
  if(e.target.closest('[data-bstart]')){const l=(S.brief.links||[]).map(findStory).filter(Boolean),a=l.find(x=>!S.read[x.link])||l[0];if(a)openReader(a);return}
@@ -13209,7 +13221,7 @@ $('#rd').onclick=e=>{
  if(t.closest('#fm')){rfsSet(rfs()-1);save();return applyFs(true)}
  if(t.closest('#fp')){rfsSet(rfs()+1);save();return applyFs(true)}
  if(t.closest('#sp')){S.sep=!S.sep;return applyFs(true)}
- if(t.closest('#ra')&&!TTS.on&&!DIG.on&&S.lqAuto!==false&&S.lq.length){S.lq=[];R.briefAudio=false;save();syncUpNext()}/* David 2026-11-03: a story you start yourself doesn't run on into what's left of an old Daily/shelf list (only Keep playing or your own Up Next does that); lqAuto unset = a list from before this flag, also left over */
+ 
  if(t.closest('#ra')||t.closest('#pbp')){/* A9: show at once that the voice is starting (cleared when speech starts, fails, or after 4 s) */const w=!TTS.on&&!!t.closest('#ra');if(w){TTS.st=1;setTimeout(()=>{if(TTS.st){TTS.st=0;raBtn()}},4000)}ttsHere();if(w&&!TTS.on&&!ttsToggle.wait)TTS.st=0;raBtn();return}
  if(t.closest('#rp')){const p=$('#pb');rdxMnClose(false);$('#mn').hidden=true;p.hidden=!p.hidden;if(!p.hidden)syncPb();return}
  if(t.closest('#pbk2'))return ttsSkipPara(-1);
@@ -13246,7 +13258,7 @@ $('#rd').addEventListener('input',e=>{
  else if(t.id==='pbvol'){S.vol=+t.value;$('#pbvv').textContent=Math.round(S.vol*100)+'%';save();ttsApplyLater()}
 });
 $('#rd').addEventListener('change',e=>{if(e.target.id==='pbvoice'){S.voice=e.target.value;save();ttsApplyLater()}if(e.target.id==='slp')setSleep(e.target.value)});
-$('#rd').addEventListener('click',e=>{const t=e.target;if(t.closest('[data-upclr]')){S.lq=[];save();syncUpNext()}const rm=t.closest('[data-uprm]');if(rm){S.lq.splice(+rm.dataset.uprm,1);save();syncUpNext()}});
+$('#rd').addEventListener('click',e=>{const t=e.target;if(t.closest('[data-upclr]')){const was=S.lq;S.lq=[];save();syncUpNext();toast('Up Next cleared',()=>{S.lq=was.concat(S.lq.filter(l=>!was.includes(l)));save();syncUpNext()},'Undo')}const rm=t.closest('[data-uprm]');if(rm){S.lq.splice(+rm.dataset.uprm,1);save();syncUpNext()}});
 const rdEl=$('#rd');
 rdEl.addEventListener('pointerdown',e=>{
  if(e.pointerType==='mouse'||!e.isPrimary)return;
@@ -14949,17 +14961,18 @@ $('#set').addEventListener('close',refreshReader);
 /* listen queue */
 let MADV=0;
 async function ttsEnd(manual){
- const bgA=curA?null:TTS.art,bg=bgA&&bgA.book?bgA:null,was=curA||bgA;if(bg&&R.tctx)R.ctx=R.tctx;R.tctx=null;MADV=Date.now();if(was&&was.book)tdr.hold=1;/* the player stays up between chapters */try{ttsStop();
+ const nh=R.noHeard;R.noHeard=0;const bgA=curA?null:TTS.art,bg=bgA&&bgA.book?bgA:null,was=curA||bgA;if(bg&&R.tctx)R.ctx=R.tctx;R.tctx=null;MADV=Date.now();if(was&&was.book)tdr.hold=1;/* the player stays up between chapters */try{ttsStop();
  if(SLEEP.eos&&!manual){SLEEP.eos=false;syncUpNext();toast('Sleep timer stopped');R.briefAudio=false;mediaNativeStop();return}
- if(!was){mediaNativeStop();return}
+ if(!was&&!S.lq.length){mediaNativeStop();return}
+ if(was&&!was.book&&!nh)(R.heard=(R.heard||[]).filter(l=>l!==was.link).slice(-19)).push(was.link);
  let nx=null;
- if(was.book){if(bg){const L=R.ctx||[],i=L.findIndex(x=>x.link===was.link);nx=i>=0&&L[i+1]&&L[i+1].book===was.book?L[i+1]:null;R.ghostNext=!!nx}else{nx=readerNext();R.ghostNext=!!nx&&$('#rd').classList.contains('ghost')}R.keepCtx=!!nx;if(!nx||nx.book!==was.book){save();syncUpNext();mediaNativeStop();return}}/* a book read aloud goes on to its next chapter, and stops at the end of the book */
- while(S.lq.length&&!nx){const l=S.lq.shift();if(l!==was.link&&!S.read[l])nx=findStory(l)}
+ if(was&&was.book){if(bg){const L=R.ctx||[],i=L.findIndex(x=>x.link===was.link);nx=i>=0&&L[i+1]&&L[i+1].book===was.book?L[i+1]:null;R.ghostNext=!!nx}else{nx=readerNext();R.ghostNext=!!nx&&$('#rd').classList.contains('ghost')}R.keepCtx=!!nx;if(!nx||nx.book!==was.book){save();syncUpNext();mediaNativeStop();return}}/* a book read aloud goes on to its next chapter, and stops at the end of the book */
+ while(S.lq.length&&!nx){const l=S.lq.shift();if(!(was&&l===was.link)&&(!S.read[l]||(R.again||[]).includes(l)))nx=findStory(l)}
  save();syncUpNext();
- if(!nx&&S.queue){const i=cur.findIndex(x=>x.link===was.link);if(i>=0)for(let k=i+1;k<cur.length;k++){if(!S.read[cur[k].link]){nx=cur[k];break}}}
+ if(!nx&&S.queue&&was){const i=cur.findIndex(x=>x.link===was.link);if(i>=0)for(let k=i+1;k<cur.length;k++){if(!S.read[cur[k].link]){nx=cur[k];break}}}
  if(!nx){if(R.briefAudio){R.briefAudio=false;speak('That’s your Brief. You’re all caught up.',()=>{if(!TTS.on)mediaNativeStop()})}else mediaNativeStop();return}
  const brief=R.briefAudio;
- if(bgA)R.ghostNext=true;/* finished in the background: the next one plays out of sight too */
+ if(bgA||!was)R.ghostNext=true;/* finished in the background: the next one plays out of sight too */
  await openReader(nx);
  if(curA!==nx||!$('#rd').classList.contains('on')){if(!TTS.on)mediaNativeStop();return}
  if(brief){R.briefAudio=true;const why=isOn('skippay')?ttsClean():'';if(why){toast('Skipped “'+nx.title.slice(0,40)+'”: '+why);S.lq=S.lq.filter(l=>l!==nx.link);ttsEnd(true);return}const B=R.audioList||(S.brief&&S.brief.links)||[],n=B.indexOf(nx.link);mediaOn();speak(`${n>=0?'Story '+(n+1)+' of '+B.length+'. ':'Next. '}From ${fof(nx).title}.`,()=>{if(curA===nx)ttsToggle()})}
@@ -15806,19 +15819,19 @@ function setProg(){
  const l=curA.link,E=R.ep!=null?R.ep:R.np-1;
  {const v=isVert()?vView():null,short=isVert()?(!v||v.scrollHeight<=v.clientHeight+20):R.np<2,fr=isVert()?vReadFrac():(R.np>1?(E>0?Math.min(1,R.pg/E):1):1);if(!S.read[l]&&(short||fr>=.5))markReadA(curA);wpmTick(fr)}
  finishWatch();
- if(isVert()){const f=vReadFrac(),v=vView();if(!v||v.scrollHeight<=v.clientHeight+20)return;if(f>=.97){if(S.prog[l]){S.prog[l].p=1;S.prog[l].t=Date.now()}STAT.finished(l)}else if(f>.03)S.prog[l]={p:f,t:Date.now(),m:(S.prog[l]||{}).m};return}
+ if(isVert()){const f=vReadFrac(),v=vView();if(!v||v.scrollHeight<=v.clientHeight+20)return;if(f>=.97){if(S.prog[l]){S.prog[l].p=1;S.prog[l].t=Date.now()}STAT.finished(l)}else if(f>.03)S.prog[l]={p:f,t:Date.now(),m:(S.prog[l]||{}).m,v:(S.prog[l]||{}).v};return}
  if(R.np<2)return;
  if(R.pg>=E)STAT.finished(l);
  if(R.pg>=E){if(S.prog[l]){S.prog[l].p=1;S.prog[l].t=Date.now()}}
- else if(R.pg>0){S.prog[l]={p:R.pg/E,t:Date.now(),m:(S.prog[l]||{}).m}}
+ else if(R.pg>0){S.prog[l]={p:R.pg/E,t:Date.now(),m:(S.prog[l]||{}).m,v:(S.prog[l]||{}).v}}
  const k=Object.keys(S.prog);if(k.length>300)delete S.prog[k.sort((a,b)=>S.prog[a].t-S.prog[b].t)[0]];
 }
 /* B4: saved stories you started and didn't finish (the Resume chip on Saved) */
 const svRes=a=>!a.ar&&progOf(a.link)>=.05;
-const progOf=l=>{const e=S.apos&&S.apos[l];if(e&&e.d>0)return e.s>30&&e.s/e.d<.95?e.s/e.d:0;const p=S.prog[l];return p&&p.p>0&&p.p<1?p.p:0};
+const progOf=l=>{const e=S.apos&&S.apos[l];if(e&&e.d>0)return e.s>30&&e.s/e.d<.95?e.s/e.d:0;const p=S.prog[l],v=p?Math.max(p.p||0,p.p<1&&p.v||0):0;return v>0&&v<1?v:0};
 /* a folder or show with episodes starts with the ones you are in the middle of */
 function epRow(list){const l=list.filter(epAt).sort((a,b)=>S.apos[b.link].t-S.apos[a.link].t).slice(0,6);return l.length?`<div class="sech"><h2>Continue listening</h2></div><div class="crow">${l.map(a=>{const p=epAt(a);return `<a class="cr" href="${esc(a.link)}" data-i="${list.indexOf(a)}" style="--b:${brand(fof(a))}"><small>${esc(fof(a).title||'')} · ${p.l} min left</small><b>${escT(a.title)}</b><span class="prg" style="--pg:${Math.round(p.f*100)}%"><span style="width:${Math.round(p.f*100)}%"></span></span></a>`}).join('')}</div>`:''}
-/* asked many times in a row (the widget asks once per Daily story and once per history entry, each a walk through every story - 4,000 on a real phone), the fourth ask in one task builds a lookup that lasts until the task ends */let FSM=null,FSN=0;function findStory(l){if(!FSN++)queueMicrotask(()=>{FSM=null;FSN=0});if(FSN>3){if(!FSM){FSM=new Map();for(const f of S.feeds)for(const a of items[f.id]||[])if(!FSM.has(a.link))FSM.set(a.link,a)}const a=FSM.get(l);if(a)return a}else for(const f of S.feeds){const a=(items[f.id]||[]).find(x=>x.link===l);if(a)return a}return S.saved.find(x=>x.link===l)||null}
+/* asked many times in a row (the widget asks once per Daily story and once per history entry, each a walk through every story - 4,000 on a real phone), the fourth ask in one task builds a lookup that lasts until the task ends */let FSM=null,FSN=0;function findStory(l){if(!FSN++)queueMicrotask(()=>{FSM=null;FSN=0});if(FSN>3){if(!FSM){FSM=new Map();for(const f of S.feeds)for(const a of items[f.id]||[])if(!FSM.has(a.link))FSM.set(a.link,a)}const a=FSM.get(l);if(a)return a}else for(const f of S.feeds){const a=(items[f.id]||[]).find(x=>x.link===l);if(a)return a}const sv=S.saved.find(x=>x.link===l);if(sv)return sv;try{return (WE.cur||[]).find(x=>x&&x.link===l)||null/* a story of the magazine */}catch(e){return null}}
 function continueRow(){
  const l=Object.keys(S.prog).filter(k=>progOf(k)).sort((a,b)=>S.prog[b].t-S.prog[a].t).map(findStory).filter(Boolean).slice(0,6);l.forEach(a=>{WHY[a.link]=`You’re ${Math.round(progOf(a.link)*100)}% through this story.`});
  if(!l.length)return'';
@@ -16855,7 +16868,7 @@ function heroSpread(){
  const first=c.firstElementChild;c.insertBefore(fig,first);c.classList.toggle('hsw',fig.classList.contains('hs-wide'));/* .hsw stands for :has(>.hs-wide) where the rule's subject is any element (that form made every class change in the reader restyle the whole story: a page turn waited ~1 s on a slow phone) */
  if(im)fig.append(im);{const hc=c.querySelector(':scope>.hcap');if(hc)pcf||want==='cov'?fig.append(hc):fig.after(hc);if(im&&(want==='cov'||want==='hero')&&!(hc&&hc.querySelector('[data-gal]'))){const k=u=>String(u).split('?')[0],n=new Set([im,...c.querySelectorAll('.body img:not(.tiny)')].filter(x=>!x.closest('.emb,.rfoot')).map(x=>k(x.currentSrc||x.src)).concat(((curA&&curA.pics)||[]).map(k))).size;if(n>=3){const pb=document.createElement('button');pb.type='button';pb.className='pset';pb.dataset.gal='';pb.setAttribute('aria-label','See all '+n+' photos');pb.textContent='1 / '+n;fig.append(pb)}}}/* polish-2026-10 R-02: the caption and credit stay under the photo, never under the byline */
  const hero=want==='hero'||want==='cov'||want==='wcov'||want==='post'||pnf||want==='spl';
- if(hero||want==='top'||want==='plate'||pcf||want==='ftp'){const ov=document.createElement('div');ov.className='hov';['.kick','.tt','.dt'].forEach(q=>{const e=c.querySelector(':scope>'+q);if(e)ov.append(e)});fig.append(ov);if(want==='word')fig.dataset.w=dyWord();if(want==='glow'&&im)fig.style.setProperty('--hi','url('+JSON.stringify(im.currentSrc||im.src)+')');if(want==='spec'&&curA){const a=curA,bd=c.querySelector(':scope>.body'),n=bd?rdWords(bd):0,dl=document.createElement('dl');dl.className='spx';[['Site',(S.feeds.find(f=>f.id===a.feedId)||{}).title||a.ft],['Filed',a.date?new Date(a.date).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):''],['Length',n?n.toLocaleString()+' words':''],['Reading',(readMin(a)||Math.round(n/230)||1)+' min']].forEach(([k,v])=>{if(!v)return;const r=document.createElement('div'),t=document.createElement('dt'),x=document.createElement('dd');t.textContent=k;x.textContent=v;r.append(t,x);dl.append(r)});ov.append(dl)}if(want==='moz'){const bd=c.querySelector(':scope>.body'),t=document.createElement('div');t.className='mzt';t.setAttribute('aria-hidden','true');mozFigs(bd).slice(0,2).forEach(f=>{const x=document.createElement('i'),g=f.querySelector('img');x.style.backgroundImage='url('+JSON.stringify(g.currentSrc||g.src)+')';t.append(x);f.classList.add('mzh')});im.after(t)}if(want==='ftp'){const n=c.querySelectorAll(':scope>.body>h2').length;if(n>=3)ov.dataset.parts=n+' parts';/* title page looks: split 'Who says "quotation"' once so the two-tone look can set each part; without a quotation that look gives way to the other two */const tt=ov.querySelector('.tt'),m=tt&&tt.childNodes.length===1&&tt.firstChild.nodeType===3&&tt.textContent.trim().match(/^(.{2,40}?)[\s:,]*["\u201c](.{8,})["\u201d]$/);if(m){tt.textContent='';const w=document.createElement('span'),q=document.createElement('span');w.className='tpw';w.textContent=m[1];q.className='tpq';q.textContent='\u201c'+m[2]+'\u201d';tt.append(w,' ',q)}const nw=curA&&/news|politic|world|nation/i.test((curA.sec||'')+' '+(curA.ft||'')+' '+((S.feeds.find(f=>f.id===curA.feedId)||{}).title||''));let tp=nw?(dyPick(2)?'n':'m'):['e','f','i','b','m'][dyPick(5)];if(tp==='i'&&!(tt&&tt.querySelector('.tpq')))tp=dyPick(2)?'e':'f';fig.dataset.tp=tp;if(tp==='f'||tp==='b'){const o=document.createElement('span'),dt=ov.querySelector('.dt');o.setAttribute('aria-hidden','true');if(tp==='f')o.className='tporn';else{o.className='tpst';o.textContent='\u2726\u2726\u2726'}dt?dt.before(o):ov.append(o)}}if(im&&(hero||want==='wide')){cardFocus(im)}if(hero&&im)imgInfo(im.getAttribute('src')).then(o=>{if(o&&o.l>105)fig.classList.add('bright')}).catch(()=>{})}
+ if(hero||want==='top'||want==='plate'||pcf||want==='ftp'){const ov=document.createElement('div');ov.className='hov';['.kick','.tt','.dt'].forEach(q=>{const e=c.querySelector(':scope>'+q);if(e)ov.append(e)});if(/cov$/.test(want)&&curA&&curA.audio){const b=document.createElement('button');b.type='button';b.className='hpl';b.setAttribute('aria-label','Play episode');b.innerHTML='<i aria-hidden="true">▶</i><span>'+esc(String(curA.dur||'Play'))+'</span>';b.onclick=e=>{e.stopPropagation();const p=document.querySelector('#rd .aud [data-ap=play]');if(p)p.click()};ov.prepend(b)}fig.append(ov);if(want==='word')fig.dataset.w=dyWord();if(want==='glow'&&im)fig.style.setProperty('--hi','url('+JSON.stringify(im.currentSrc||im.src)+')');if(want==='spec'&&curA){const a=curA,bd=c.querySelector(':scope>.body'),n=bd?rdWords(bd):0,dl=document.createElement('dl');dl.className='spx';[['Site',(S.feeds.find(f=>f.id===a.feedId)||{}).title||a.ft],['Filed',a.date?new Date(a.date).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):''],['Length',n?n.toLocaleString()+' words':''],['Reading',(readMin(a)||Math.round(n/230)||1)+' min']].forEach(([k,v])=>{if(!v)return;const r=document.createElement('div'),t=document.createElement('dt'),x=document.createElement('dd');t.textContent=k;x.textContent=v;r.append(t,x);dl.append(r)});ov.append(dl)}if(want==='moz'){const bd=c.querySelector(':scope>.body'),t=document.createElement('div');t.className='mzt';t.setAttribute('aria-hidden','true');mozFigs(bd).slice(0,2).forEach(f=>{const x=document.createElement('i'),g=f.querySelector('img');x.style.backgroundImage='url('+JSON.stringify(g.currentSrc||g.src)+')';t.append(x);f.classList.add('mzh')});im.after(t)}if(want==='ftp'){const n=c.querySelectorAll(':scope>.body>h2').length;if(n>=3)ov.dataset.parts=n+' parts';/* title page looks: split 'Who says "quotation"' once so the two-tone look can set each part; without a quotation that look gives way to the other two */const tt=ov.querySelector('.tt'),m=tt&&tt.childNodes.length===1&&tt.firstChild.nodeType===3&&tt.textContent.trim().match(/^(.{2,40}?)[\s:,]*["\u201c](.{8,})["\u201d]$/);if(m){tt.textContent='';const w=document.createElement('span'),q=document.createElement('span');w.className='tpw';w.textContent=m[1];q.className='tpq';q.textContent='\u201c'+m[2]+'\u201d';tt.append(w,' ',q)}const nw=curA&&/news|politic|world|nation/i.test((curA.sec||'')+' '+(curA.ft||'')+' '+((S.feeds.find(f=>f.id===curA.feedId)||{}).title||''));let tp=nw?(dyPick(2)?'n':'m'):['e','f','i','b','m'][dyPick(5)];if(tp==='i'&&!(tt&&tt.querySelector('.tpq')))tp=dyPick(2)?'e':'f';fig.dataset.tp=tp;if(tp==='f'||tp==='b'){const o=document.createElement('span'),dt=ov.querySelector('.dt');o.setAttribute('aria-hidden','true');if(tp==='f')o.className='tporn';else{o.className='tpst';o.textContent='\u2726\u2726\u2726'}dt?dt.before(o):ov.append(o)}}if(im&&(hero||want==='wide')){cardFocus(im)}if(hero&&im)imgInfo(im.getAttribute('src')).then(o=>{if(o&&o.l>105)fig.classList.add('bright')}).catch(()=>{})}
  /* cover headlines are sized by their length (CSS [data-tl]): a word or two set large, a long one smaller; ftpFit holds them to five lines */
  {const t=fig.querySelector(':scope>.hov>.tt'),n=t?t.textContent.trim().length:0,k=!n?'':n<=14?'s':n<=30?'m':n<=80?'':n<=130?'l':'xl';if(k)fig.dataset.tl=k}
  mnotes();
@@ -17458,9 +17471,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function listenShelf(){
  if(!('speechSynthesis' in window)){toast('Reading aloud isn’t available on this device or browser.');return}
  const l=S.saved.filter(a=>!S.read[a.link]);if(!l.length){toast('Nothing unread on your shelf');return}
- S.lq=l.slice(1).map(a=>a.link);S.lqAuto=true;R.briefAudio=false;save();
- const mins=l.reduce((n,a)=>n+(readMin(a)||3),0);
- openReader(l[0]).then(()=>{if(!$('#rd').classList.contains('on'))return;const why=ttsClean();if(why){toast('Skipped “'+l[0].title.slice(0,40)+'”: '+why);S.lq=S.lq.filter(k=>k!==l[0].link);ttsEnd(true);return}mediaOn();mediaNative();speak(`Here’s your shelf. ${plu(l.length,'story','stories')}, about ${MIN(mins)}. First, from ${fof(l[0]).title}.`,()=>{if(curA===l[0]&&!TTS.on)ttsToggle()})});
+ const mins=l.reduce((n,a)=>n+(readMin(a)||3),0);digInit(l.map(a=>a.link));DIG.fo='shelf';
+ digGo(0,{intro:`Here’s your shelf. ${plu(l.length,'story','stories')}, about ${MIN(mins)}. First, from ${fof(l[0]).title}.`});
 }
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-shelfplay]');if(!b)return;e.preventDefault();e.stopPropagation();listenShelf()},true);
 
@@ -18951,17 +18963,13 @@ function weFs(d){const o=[3,0,1,2],i=Math.max(0,Math.min(3,o.indexOf(S.wefs|0)+d
  if(a&&!document.querySelector('.we-sp.we-sx'))weRead(ix,WE.at!=null?WE.at-1:-1)}
 function weListen(one){
  if(!('speechSynthesis' in window)){toast('Reading aloud isn\u2019t available on this device or browser.');return}
- const gone=weOut();
- const l=one?[one]:(WE.cur||[]).filter(a=>a&&a.link&&!gone.has(a.link));
+ if(one){openReader(one).then(()=>{if(curA!==one||!$('#rd').classList.contains('on'))return;const why=ttsClean();if(why){toast('Not reading this aloud because '+why);return}
+  mediaOn();mediaNative();speak('From '+(one.ft||'The World Edition')+'.',()=>{if(curA===one&&!TTS.on)ttsToggle()})});return}
+ const gone=weOut(),l=(WE.cur||[]).filter(a=>a&&a.link&&!gone.has(a.link)).map(a=>a.link);
  if(!l.length){toast('Nothing to read aloud yet');return}
- S.lq=l.slice(1).map(a=>a.link);S.lqAuto=true;R.briefAudio=false;save();
- openReader(l[0]).then(()=>{
-  if(!$('#rd').classList.contains('on'))return;
-  const why=ttsClean();
-  if(why){toast('Skipped \u201c'+l[0].title.slice(0,40)+'\u201d: '+why);S.lq=S.lq.filter(k=>k!==l[0].link);ttsEnd(true);return}
-  mediaOn();mediaNative();
-  speak(one?'From '+(l[0].ft||'The World Edition')+'.':'World Edition. '+plu(l.length,'story','stories')+'. First, from '+(l[0].ft||'')+'.',()=>{if(curA===l[0]&&!TTS.on)ttsToggle()});
- });
+ /* the whole edition plays the way Play Daily does, with a pick-up point of its own */
+ const rs=S.digRw,k=rs&&Date.now()-rs.t<6048e5?l.indexOf(rs.l):-1;digInit(l);DIG.fo='we';
+ digGo(Math.max(0,k),{fr:k>=0&&rs.fr>.02?rs.fr:null,intro:k>0||k===0&&rs.fr>.02?'Picking up where you left off, story '+(k+1)+' of '+l.length+'.':'World Edition. '+plu(l.length,'story','stories')+'. First, from '+((findStory(l[0])||{}).ft||'')+'.'});
 }
 /* THE SPOKEN BRIEFING (David, 7 Dec 2026): the issue's own two-minute script (scripts/edition/brief.js, every figure and name checked against the printed text).
    The app says the welcome, the outlet after each line and the sign-off. Tapping again stops it. */
@@ -19540,7 +19548,7 @@ function renderWE(){
  const night=weNight();
  const ldK=secs.some(x=>x.s.stories.some(st=>(st.n||1)>(lead.n||1)))?'On the cover':'Lead story';/* the cover goes to the best photograph near the top of the news, so it is not always the most reported story - and then it does not say so */
  const a=night?'#c9a24a':'#123524';/* one accent for every edition (issue 46 A2); brass at night, evergreen by day (the CyPress colors, 29 Nov 2026). It is no longer written onto the magazine inline: the stylesheet sets it, so it changes with day and night without a rebuild. */
- const ix=new Map(),I=st=>{if(!ix.has(st)){let fu='';try{fu=new URL(st.l).origin}catch(_){}ix.set(st,cur.push({feedId:'',title:st.h||st.t,link:st.l,date:+dt,pd:st.pd||'',img:'',html:st.dek?'<p>'+esc(st.dek)+'</p>':'',summary:st.dek||'',ft:st.o,fu})-1)}return ix.get(st)};
+ const ix=new Map(),I=st=>{if(!ix.has(st)){let fu='';try{fu=new URL(st.l).origin}catch(_){}ix.set(st,cur.push({feedId:'',wimg:st.photo&&st.photo.url||st.art&&weArtUrl(st.art.url)||'',title:st.h||st.t,link:st.l,date:+dt,pd:st.pd||'',img:'',html:st.dek?'<p>'+esc(st.dek)+'</p>':'',summary:st.dek||'',ft:st.o,fu})-1)}return ix.get(st)};
  cur=WE.cur=[];secs.forEach((x,k)=>x.s.stories.forEach(st=>{const i=I(st);cur[i].wsec=x.s.name;cur[i].wnum=k+1;cur[i].wtc=weTc(x.s.tint);cur[i].tools=st.tools||null;cur[i].wdek=st.dek||'';/* the writer the issue carries (David, 9 Dec 2026: 'give both the site and the author credit'); the page's own, read on the phone, still fills a gap */if(st.by&&!cur[i].wby)cur[i].wby=String(st.by);cur[i].wbr=st.br||'';cur[i].wpq=typeof st.pq==='string'?st.pq:'';cur[i].wlv=st.lv===0||st.lv===1||st.lv===2?st.lv:-1;cur[i].wpc=(st.photo&&st.photo.credit)||'';cur[i].wph=st.photo||null;cur[i].wart=st.art||null;cur[i].wplate=st.plate||null;cur[i].winl=Array.isArray(st.inline)?st.inline:null}));
  const A=st=>`<a href="${esc(st.l)}" data-we="${I(st)}">${weStack(st.h||st.t,st.br)}</a>`,n=cur.length;
  /* THE FRAMED COVER (David, 2026-11-28: "make sure there's always a cover story... with a picture or drawing").
@@ -20755,7 +20763,7 @@ async function yirImage(D){
 }
 
 /* ---------- listening: up next, lock screen, sleep, brief, quote voice ---------- */
-S.lq=S.lq||[];
+/* Up Next is only ever what you line up yourself; a list an older version filled with the Daily is dropped once */if(S.lqAuto!==false){S.lq=[];S.lqAuto=false}S.lq=S.lq||[];
 const SLEEP={t:0,at:0,eos:false};
 let silentAu=null;
 function silentUrl(){const sr=8000,n=sr,b=new ArrayBuffer(44+n),v=new DataView(b);const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
@@ -20766,19 +20774,19 @@ function mediaOn(){
  try{if(!silentAu){silentAu=new Audio(silentUrl());silentAu.loop=true;silentAu.volume=.01}silentAu.play().catch(()=>{})}catch(e){}
  if(!('mediaSession' in navigator)||!curA)return;
  try{
-  const f=fof(curA);navigator.mediaSession.metadata=new MediaMetadata({title:curA.title,artist:f.title||'',album:DIG.on?'The Daily · '+(DIG.i+1)+' of '+DIG.links.length:'CyPress',artwork:curA.img?[{src:curA.img,sizes:'512x512'}]:[]});
+  const f=fof(curA);navigator.mediaSession.metadata=new MediaMetadata({title:curA.title,artist:f.title||'',album:DIG.on?(DIG.fo==='we'?'World Edition':DIG.fo==='shelf'?'Your shelf':'The Daily')+' · '+(DIG.i+1)+' of '+DIG.links.length:'CyPress',artwork:curA.img?[{src:curA.img,sizes:'512x512'}]:[]});
   navigator.mediaSession.playbackState='playing';
   const h=(a,fn)=>{try{navigator.mediaSession.setActionHandler(a,fn)}catch(e){}};
   h('play',()=>{if(ANN){if(ANN.p)annTap()}else if(TTS.on&&TTS.paused)ttsFrom(ttsPos());else if(!TTS.on)ttsToggle()});
   h('pause',()=>{if(ANN){if(!ANN.p)annTap()}else ttsPause()});h('stop',()=>ttsStop());
-  h('nexttrack',()=>{ttsEnd(true)});h('previoustrack',()=>{if(DIG.on)digPrev();else ttsSkip(-1)});
+  h('nexttrack',()=>digNext());h('previoustrack',()=>digPrev());
   h('seekforward',()=>digSeekBy(skipF()));h('seekbackward',()=>digSeekBy(-skipB()));h('seekto',d=>{if(d&&d.seekTime!=null)digSeekTo(d.seekTime)});
  }catch(e){}
 }
 /* the silent track is what keeps a browser tab's audio alive while the screen is off or the tab is hidden: if the page gets it paused while reading aloud, start it again when the page is back or hidden */
 document.addEventListener('visibilitychange',()=>{try{if(TTS.on&&!TTS.paused&&silentAu&&silentAu.paused)silentAu.play().catch(()=>{})}catch(e){}});
 function mediaOff(stop){try{if(silentAu)silentAu.pause()}catch(e){}try{if('mediaSession' in navigator)navigator.mediaSession.playbackState=stop?'none':'paused'}catch(e){}}
-function addUpNext(a){if(!a)return;if(S.lqAuto!==false&&!TTS.on)S.lq=[];S.lqAuto=false;if(!S.lq.includes(a.link)){S.lq.push(a.link);save()}toast('Added to Up Next ('+S.lq.length+')');buzz('tick');syncUpNext()}
+function addUpNext(a){if(!a)return;if(!S.lq.includes(a.link)){S.lq.push(a.link);save()}toast('Added to Up Next ('+S.lq.length+')');buzz('tick');syncUpNext()}
 function syncUpNext(){
  const box=$('#upn');if(!box)return;const l=S.lq.map(findStory).filter(Boolean);
  box.innerHTML=l.length?`<div class="upt"><b>Up next</b><button type="button" class="lnk" data-upclr>Clear</button></div>`+l.map((a,i)=>`<div class="upi"><span>${escT(a.title)}</span><button type="button" class="ib" data-uprm="${i}" aria-label="Remove ${esc(a.title)} from Up next">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button></div>`).join(''):'<p class="hint">Up next is empty. Use “Add to Up Next” in the ••• menu to build a listening queue.</p>';
@@ -20857,7 +20865,6 @@ function listenBrief(fo,lim){if(fo&&!fo.id)fo=null;
  /* stopped partway (closed the app, or the phone stopped it) within the last 12 hours: carry on from that story and spot */
  const rs=lim?null:S.digRes;if(rs&&Date.now()-rs.t<432e5&&(rs.fo||'')===((fo&&fo.id)||'')&&rs.l&&rs.i<rs.l.length&&findStory(rs.l[rs.i])){digInit(rs.l);DIG.fo=rs.fo;digGo(rs.i,{fr:rs.fr>.02?rs.fr:null,intro:'Picking up where you left off.'});return}
  let links=briefAudioList(fo,lim>99?99:10);/* a chosen length: stories from the top until the time is full */if(lim){const o=[];for(const x of links)if(lsnMin.sec(o.concat(x))<=lim*66)o.push(x);links=o.length?o:links.length?[links.reduce((p,x)=>lsnMin.sec([x])<lsnMin.sec([p])?x:p)]:[]}const l=links.map(findStory).filter(Boolean);if(!l.length){toast('Nothing left to read aloud');return}
- S.lq=l.slice(1).map(a=>a.link);S.lqAuto=true;save();/* Up Next shows the rest of the Daily */
  const mins=lsnMin(links);
  /* the Daily plays from the feed: the player docks at the bottom and the stories are read in the background, one after another */
  digInit(l.map(a=>a.link));DIG.fo=(fo&&fo.id)||'';
@@ -21907,7 +21914,7 @@ function nativeExtrasUi(x){
   ttsPause=function(){const r=pp.apply(this,arguments);try{if(!epOn())x.mediaUpdate&&x.mediaUpdate({...MT(),playing:false}).catch(()=>{})}catch(e){}return r};
   /* moving to the next story (Daily or Up Next) leaves the notification playing: a paused or stopped one lets Android freeze the minimized app, and it can't come back from the background, so the next story never started */
   ttsStop=function(){const r=ps.apply(this,arguments);try{if((DIG.on&&R.digOpen)||Date.now()-MADV<8000||epOn()/* an episode is playing: opening another story must not take its notification away */){}else{x.mediaStop&&x.mediaStop().catch(()=>{})}}catch(e){}return r};
-  x.addListener&&x.addListener('mediaAction',r=>{const a=r&&r.action;if(epOn()){if(a==='seek'&&r.pos>=0)EPA.currentTime=r.pos/1000;else if(a==='stop')epDockOff();else if(a==='next')epNext();else if(a==='prev')EPA.currentTime=0;else if(a==='rew')EPA.currentTime=Math.max(0,EPA.currentTime-skipB());else if(a==='fwd')EPA.currentTime=Math.min(EPA.duration||1e9,EPA.currentTime+skipF());else if(a==='pause'||(a==='toggle'&&!EPA.paused))EPA.pause();else if(a==='play'||a==='toggle')EPA.play().catch(()=>{});return}if(a==='seek'&&r.pos>=0){digSeekTo(r.pos/1000);setTimeout(()=>{try{x.mediaUpdate&&x.mediaUpdate({...MT(),playing:!!(TTS.on&&!TTS.paused)}).catch(()=>{})}catch(e){}},400);return}if(a==='toggle')ttsToggle();else if(a==='pause'){if(TTS.on&&!TTS.paused)ttsToggle()}else if(a==='play'){if(!TTS.on||TTS.paused)ttsToggle()}else if(a==='next')ttsEnd(true);else if(a==='prev'){if(TTS.on)ttsFrom(ttsStartWord())}else if(a==='rew'||a==='fwd'){digSeekBy(a==='rew'?-skipB():skipF());setTimeout(()=>{try{x.mediaUpdate&&x.mediaUpdate({...MT(),playing:!!(TTS.on&&!TTS.paused)}).catch(()=>{})}catch(e){}},400)}else if(a==='stop'){if(DIG.on)digEnd(false);MADV=0;ttsStop()}});
+  x.addListener&&x.addListener('mediaAction',r=>{const a=r&&r.action;if(epOn()){if(a==='seek'&&r.pos>=0)EPA.currentTime=r.pos/1000;else if(a==='stop')epDockOff();else if(a==='next')epNext();else if(a==='prev')EPA.currentTime=0;else if(a==='rew')EPA.currentTime=Math.max(0,EPA.currentTime-skipB());else if(a==='fwd')EPA.currentTime=Math.min(EPA.duration||1e9,EPA.currentTime+skipF());else if(a==='pause'||(a==='toggle'&&!EPA.paused))EPA.pause();else if(a==='play'||a==='toggle')EPA.play().catch(()=>{});return}if(a==='seek'&&r.pos>=0){digSeekTo(r.pos/1000);setTimeout(()=>{try{x.mediaUpdate&&x.mediaUpdate({...MT(),playing:!!(TTS.on&&!TTS.paused)}).catch(()=>{})}catch(e){}},400);return}if(a==='toggle')ttsToggle();else if(a==='pause'){if(TTS.on&&!TTS.paused)ttsToggle()}else if(a==='play'){if(!TTS.on||TTS.paused)ttsToggle()}else if(a==='next')digNext();else if(a==='prev'){if(TTS.on)digPrev()}else if(a==='rew'||a==='fwd'){digSeekBy(a==='rew'?-skipB():skipF());setTimeout(()=>{try{x.mediaUpdate&&x.mediaUpdate({...MT(),playing:!!(TTS.on&&!TTS.paused)}).catch(()=>{})}catch(e){}},400)}else if(a==='stop'){if(DIG.on)digEnd(false);MADV=0;ttsStop()}});
  }
 }
 function widgetList(){let l=[];try{if(typeof DGL!=='undefined'&&DGL.length){l=[LEADK&&findStory(LEADK),...DGL.map(findStory)].filter((a,i,arr)=>a&&a.title&&a.link&&arr.indexOf(a)===i)}}catch(e){}
