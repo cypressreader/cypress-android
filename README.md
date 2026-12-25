@@ -2,36 +2,37 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-## 1 test of 214 failed last night
+**All 214 tests passed last night.**
 
-- **keep_redraw**: FAIL 412 the held cover is brought up to date once it is out of view, and the page does not move {"freed":true,"moved":24.453125,"top":2636,"mark":"H3 ","why":[[1,"dcov dce dct-photo dcv-big dcv-wide",669,"dcov dce dct-photo dcv-big dcv-wide",657]]}  
-  It has not passed on this page yet.
-
-**The week so far:** 7 nights checked, 414 screens photographed. **0 broken, 18 that look wrong, 71 small details**. Looking at the photographs has cost about $1.70 this week.
+**The week so far:** 7 nights checked, 414 screens photographed. **0 broken, 19 that look wrong, 72 small details**. Looking at the photographs has cost about $1.70 this week.
 
 ## Friday, December 25 - app 1.509
 
-- **Looks wrong** - Settings. The preview card in Look shows a dark navy/orange sunset cover with blue labels that clash with the Sepia Rosewood theme; its headline text is also tiny and hard to read.  
+- **Looks wrong** - Settings. The Look row's subtitle is cut off with "Clean…", and the Downloads & offline row is also clipped at the bottom, so those rows cannot be read in full.  
   Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-25/02-settings.jpg)
-- **Looks wrong** - The Daily, at the top. The date line 'FRIDAY EVENING DECEMBER 25' on the cover is thin, faint grey type over a busy, light part of the picture, so it is hard to read.  
+- **Looks wrong** - The Daily, at the top. The date line 'FRIDAY EVENING DECEMBER 25' on the cover is thin, light gray text over a bright, busy part of the picture, so it is hard to read.  
   Seen on a small phone, normal text, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-25/04-daily.jpg)
-- **Looks wrong** - All Stories. The site banner for Harbor is bright purple with white stripes, which does not match the dark rosewood and sepia theme around it.  
-  Seen on a small phone, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-25/07-all.jpg)
-- **Small detail** - The Daily, a screen or two down. The summary text in the second card ("Team wins. A short summary...") is light grey on a light grey background. It is noticeably fainter than the other text on the card, which is weak for a High Contrast theme.  
-  Seen on a small phone, normal text, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-25/01-daily-lower.jpg)
-- **Small detail** - All Stories. The "Rair" chip at the right of the Developing row is cut off by the pane edge with no fade, so the word looks chopped mid-letter.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-25/02-all.jpg)
-- **Small detail** - Settings. The close (X) button in the top right is pressed hard against the screen edge with its ring partly clipped, and sits very close to the top of the screen.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-25/02-settings.jpg)
-- **Small detail** - A story in Arabic, which reads from right to left. The Arabic story's picture is cropped into a very wide, short strip, so the barn is cut off and only part of the machine shows. It looks squeezed compared to the other story pictures.  
+- **Looks wrong** - A story in Arabic, which reads from right to left. The story's picture is squashed into a thin wide strip, so the combine harvester and barn look cropped and distorted compared with the same picture elsewhere.  
   Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-25/05-arabic.jpg)
-- **Small detail** - Settings. The selected Black & White theme card has a gold/yellow outline, which looks like it belongs to a different color theme than the grayscale page around it.  
-  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-25/05-settings.jpg)
-- **Small detail** - The Daily, a screen or two down. In the first card, the '+13 more sites' line sits on its own row and is indented slightly differently from the line above it. The other cards put it on the same line as the time and read length.  
+- **Looks wrong** - All Stories. The site banner for Harbor is bright purple stripes, which clashes with the dark rosewood and sepia colors used everywhere else on the screen. It looks like it belongs to a different theme.  
+  Seen on a small phone, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-25/07-all.jpg)
+- **Small detail** - The Daily, a screen or two down. The summary text in the 'Team wins' card is light gray on a light gray background. It is much fainter than the other text on this high-contrast screen and is hard to read.  
+  Seen on a small phone, normal text, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-25/01-daily-lower.jpg)
+- **Small detail** - All Stories. The 'Deadline' headline under the cover picture is small and sits in a large gap above the divider line. The cover story headline looks weak next to the large picture.  
+  Seen on a small phone, normal text, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-25/01-all.jpg)
+- **Small detail** - The Daily, at the top. In the Daily cover's card at the bottom left, the small chevron at the right edge of the "10 stories, then 30 more" box is tiny and pushed against the border, so it is hard to see and tap.  
+  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-25/02-daily.jpg)
+- **Small detail** - Settings. The preview thumbnail of the Daily cover shows a dark blue and orange look that does not match the Sepia Rosewood theme around it. Its tiny text is also too small to read.  
+  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-25/02-settings.jpg)
+- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic picture is placed in a wide box and the colored dot beside the "Panels" name looks muddy brown, but nothing else is wrong here. The page is fine.  
+  Seen on a phone, text at 115%, night, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-25/03-comic.jpg)
+- **Small detail** - A story, first page. In the story text, the large drop-cap "O" sits apart from the rest of the first word, so it reads as "O fficials" with a visible gap.  
+  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-25/05-story.jpg)
+- **Small detail** - The Daily, a screen or two down. The first card (Museum reopens) has no dot before its site name and its "+13 more sites" line is indented a little differently from the other cards. The headline and summary also look squeezed and wrap early, leaving a gap on the right, so this card does not line up with the cards below it.  
   Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-25/06-daily-lower.jpg)
-- **Small detail** - All Stories. The 'Developing' bar of chips has a label and chips that crowd each other, and the last chip is cut off at the right edge. This is a sideways-scrolling row, so only the tight spacing is worth a note.  
-  Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-25/06-all.jpg)
-- **Small detail** - Search, looking for "council". The 'Offline' banner hangs under the search box and nearly touches its bottom border. It looks crammed against the field instead of sitting clear of it.  
+- **Small detail** - A story opened with no connection. The first paragraph has a large drop cap "O" that is not aligned with the text beside it. It leaves a visible gap and uneven lines compared to the paragraph below.  
+  Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-25/06-story.jpg)
+- **Small detail** - Search, looking for "council". The "Offline" banner is jammed directly under the search box and nearly touches its bottom border. It is also not centered under the box, so the header looks cramped.  
   Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-25/06-search.jpg)
 
 ## Thursday, December 24 - app 1.507
