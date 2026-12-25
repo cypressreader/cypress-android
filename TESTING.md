@@ -3579,3 +3579,4 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - Search: one compact row per story, best match first, the matching sentence with your word in bold; "You read this" finds stories you finished long ago (words kept from now on). Clear history erases those words; Undo brings them back.
 - World Edition: select words in a magazine story: the bar appears, four colors and a note; the highlight is still there on reopening, is on the Highlights page with the issue number, and opens back in the magazine. Check it does not fight the page turn or swipe.
 - World Edition on the open Fold with a photo that fails to load: the opening page is laid out again instead of standing half empty.
+- Add a site: paste an Apple Podcasts show link and a Spotify show link; both should show the cover, "Podcast" and the latest episodes (Spotify also asks "Is this the one?").
