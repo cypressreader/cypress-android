@@ -3582,3 +3582,5 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - Add a site: paste an Apple Podcasts show link and a Spotify show link; both should show the cover, "Podcast" and the latest episodes (Spotify also asks "Is this the one?").
 - Import a list of sites with a Reddit one in it: the question says it is set aside; after it one page counts who is ready and lists who did not answer.
 - Manage your sites: one row each, trouble first; a long press on a row picks several to move or remove.
+- A podcast (or a folder of only podcasts): cover, "Play latest", plain episode rows with a round play button that starts without opening the page. New counts only episodes since you followed the show.
+- An episode of Darknet Diaries: "Read this episode" sets the words as a story; while it plays the spoken line is marked and the page follows; a tap on a paragraph takes the sound there.
