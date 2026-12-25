@@ -3580,3 +3580,5 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - World Edition: select words in a magazine story: the bar appears, four colors and a note; the highlight is still there on reopening, is on the Highlights page with the issue number, and opens back in the magazine. Check it does not fight the page turn or swipe.
 - World Edition on the open Fold with a photo that fails to load: the opening page is laid out again instead of standing half empty.
 - Add a site: paste an Apple Podcasts show link and a Spotify show link; both should show the cover, "Podcast" and the latest episodes (Spotify also asks "Is this the one?").
+- Import a list of sites with a Reddit one in it: the question says it is set aside; after it one page counts who is ready and lists who did not answer.
+- Manage your sites: one row each, trouble first; a long press on a row picks several to move or remove.

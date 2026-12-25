@@ -1491,12 +1491,11 @@ html.ttssm.hli::highlight(tts-s){background-color:var(--hl)}
 .grid.list .card.lead{grid-column:auto}
 .grid.list .src img{background:transparent}
 #mng{width:min(680px,94vw)}
-.mrow{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ln)}
-.mrow .dot{width:16px;height:16px;border-radius:50%;cursor:pointer}
-.mrow .mfold{width:auto;max-width:180px}
-.mst{grid-column:2;font-size:13px;color:var(--mut)}.mst.bad{color:var(--er)}
-.mrow .ctl{grid-column:3;grid-row:2}.mmore>summary{display:inline-block;cursor:pointer;list-style:none}.mmore>summary::-webkit-details-marker{display:none}.mmore[open]{display:flex;flex-wrap:wrap;gap:6px}
-@media(max-width:560px){.mrow{grid-template-columns:auto minmax(0,1fr)}.mrow .mfold{grid-column:1/-1;max-width:none;width:100%}.mst{grid-column:1/-1}.mrow .ctl{grid-column:1/-1;grid-row:auto;display:flex;flex-wrap:wrap;gap:6px}}
+.mrow{display:flex;align-items:center;gap:8px;min-height:56px;border-bottom:1px solid var(--ln)}
+.mopen{all:unset;box-sizing:border-box;flex:1;min-width:0;min-height:56px;display:flex;align-items:center;gap:12px;cursor:pointer}.mopen:focus-visible{outline:2px solid var(--logo);outline-offset:2px;border-radius:6px}.mopen span{min-width:0}.mopen b{display:block;font:600 15px/1.3 var(--sans);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mopen small{display:block;font:13px/1.3 var(--sans);color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mopen .dot{flex:none;width:12px;height:12px;border-radius:50%}.mopen[role=checkbox] .dot{width:22px;height:22px;box-sizing:border-box;border:2px solid var(--mut);background:none!important}.mopen[aria-checked=true] .dot{border:6px solid var(--logo)}
+.mgh{display:flex;align-items:center;gap:8px;min-height:44px;margin:14px 0 0;font:italic 400 20px var(--disp,var(--serif))}.mgh small{font:500 13px var(--sans);color:var(--mut)}.mgh .tx2{margin-left:auto}.mhead [data-mpick]{margin-left:auto}.mhead.mpk{position:sticky;top:0;z-index:2;background:var(--pn);padding:8px 0}.mpk select{width:auto;margin-left:auto}
+.impn{margin:0 0 10px;font:400 22px var(--serif)}.impn b{font:400 44px/1 var(--disp,var(--serif))}.impn small{display:block;font:14px var(--sans);color:var(--mut)}#impq h3{font:italic 400 20px var(--disp,var(--serif));margin:20px 0 4px}#impq .impb{display:flex;gap:8px;margin:4px 0 8px}#impq .go{display:block;width:100%;margin:22px 0 10px}#impq .impu{display:block;margin:0 auto}
 .steps{padding-left:20px;font-size:14px;line-height:1.55;margin:10px 0}
 textarea{width:100%;font:12px/1.45 ui-monospace,Menlo,monospace;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);resize:vertical}
 dialog small{color:var(--mut)}
@@ -14374,12 +14373,13 @@ function opmlParse(text){
 async function opmlImport(text,name){
  const r=opmlParse(text);
  if(r.err){toast(r.err);return}
- const fresh=r.feeds.filter(f=>!inFeeds(f.url)),dup=r.feeds.length-fresh.length;
+ const rd=r.feeds.filter(f=>isReddit(f.url)),all0=r.feeds.filter(f=>!isReddit(f.url)),fresh=all0.filter(f=>!inFeeds(f.url)),dup=all0.length-fresh.length,rdT=rd.length+(rd.length===1?' is':' are')+' Reddit, which stopped sharing.';
+ if(!fresh.length&&rd.length){toast('Nothing to add: '+rdT);return}
  if(!fresh.length){toast(r.feeds.length===1?'The site in that file is already in your list.':'All '+r.feeds.length+' sites in that file are already in your list.');return}
  /* B95: one import takes at most 300 feeds; the first 300 in the file are used and the rest are left out (say so, never silently) */
  const OPML_MAX=300,cut=Math.max(0,fresh.length-OPML_MAX);if(cut)fresh.length=OPML_MAX;
  const folders=new Set(fresh.map(f=>f.folder).filter(Boolean));
- const ok=await askBox({title:'Import '+fresh.length+' feed'+(fresh.length===1?'':'s')+'?',text:(name?'From “'+name+'”. ':'')+(folders.size?'They go into '+folders.size+' folder'+(folders.size===1?'':'s')+' ('+[...folders].slice(0,4).join(', ')+(folders.size>4?', …':'')+')'+(fresh.some(f=>!f.folder)?', and the rest are unfiled':'')+'.':'They are added without folders.')+(dup?'\n'+dup+' already in your list will be skipped.':'')+(r.bad?'\n'+r.bad+' with unusable addresses will be skipped.':'')+(cut?'\nThat file has '+(fresh.length+cut)+' feeds; one import takes the first '+fresh.length+'. Import the rest in a second file.':''),ok:'Import',cancel:'Cancel'});
+ const ok=await askBox({title:'Import '+plu(fresh.length,'site')+'?',text:(rd.length?fresh.length+' can be followed. '+rdT+'\n':'')+(name?'From “'+name+'”. ':'')+(folders.size?'They go into '+folders.size+' folder'+(folders.size===1?'':'s')+' ('+[...folders].slice(0,4).join(', ')+(folders.size>4?', …':'')+')'+(fresh.some(f=>!f.folder)?', and the rest are unfiled':'')+'.':'They are added without folders.')+(dup?'\n'+dup+' already in your list will be skipped.':'')+(r.bad?'\n'+r.bad+' with unusable addresses will be skipped.':'')+(cut?'\nThat file has '+(fresh.length+cut)+' sites; one import takes the first '+fresh.length+'. Import the rest in a second file.':''),ok:'Import',cancel:'Cancel'});
  if(!ok)return;
  const addedF=[],addedFo=[];
  for(const f of fresh){
@@ -14389,10 +14389,26 @@ async function opmlImport(text,name){
   S.feeds.push(nf);addedF.push(nf);
  }
  save();fillFolders();render();
- /* a long list is fetched a few at a time, not all at once */
- (async()=>{for(let i=0;i<addedF.length;i+=4){await Promise.all(addedF.slice(i,i+4).map(f=>load(f).catch(()=>{})));await new Promise(r=>setTimeout(r,400))}})();
- toast('Added '+addedF.length+' feed'+(addedF.length===1?'':'s')+(addedFo.length?' and '+addedFo.length+' folder'+(addedFo.length===1?'':'s'):'')+(dup?' ('+dup+' skipped)':''),()=>{
-  S.feeds=S.feeds.filter(f=>!addedF.includes(f));S.folders=S.folders.filter(f=>!addedFo.includes(f));addedF.forEach(f=>{delete items[f.id];delete state[f.id]});save();fillFolders();render()},'Undo');
+ impShow(addedF,addedFo,dup+r.bad);
+}
+/* after an import: one calm page that fills in as the sites answer (25 Dec 2026, David's pick). A few at a time, and a site is only said not to answer after a second try */
+function impShow(F,Fo,skip){
+ const nm=f=>f.title||host(f.url),live=()=>F.filter(f=>S.feeds.includes(f)),old=f=>{const m=(items[f.id]||[]).reduce((a,x)=>Math.max(a,x.date||0),0);return m&&Date.now()-m>200*864e5?new Date(m).getFullYear():0};let run=1,gone=0;const done=new Set();
+ const d=xsOpen('impq','Your new sites','',()=>{gone=1;render()});
+ const row=(f,w,re)=>`<li data-tid="${esc(f.id)}"><b>${esc(nm(f))}</b><small>${esc(w)}</small><div class="tidb">${re?`<button type="button" class="tx2" data-ire aria-label="Try ${esc(nm(f))} again">Try again</button>`:''}<button type="button" class="tx2" data-irm aria-label="Remove ${esc(nm(f))}">Remove</button></div></li>`;
+ const draw=()=>{if(gone)return;const L=live(),ok=L.filter(f=>state[f.id]==='ok'),bad=L.filter(f=>done.has(f.id)&&state[f.id]==='err'),q=ok.filter(old),w=L.length-ok.length-bad.length,ae=document.activeElement,k=ae&&d.contains(ae)&&ae.closest('[data-tid]');if(k)return void setTimeout(draw,1500);
+  d.querySelector('.xsb').innerHTML=`<p class="impn" role="status"><b>${ok.length}</b> ready${w?`<small>Waiting for ${w} more</small>`:''}</p>`
+   +(bad.length?`<h3>${bad.length} did not answer${run?' yet':''}</h3>${bad.length>1&&!run?'<div class="tidb impb"><button type="button" class="tx2" data-iall="ire">Try all again</button><button type="button" class="tx2" data-iall="irm">Remove all</button></div>':''}<ul class="tidl">${bad.map(f=>row(f,feedReason(f),1)).join('')}</ul>`:'')
+   +(q.length?`<h3>${q.length} quiet for a long time</h3><ul class="tidl">${q.map(f=>row(f,'Quiet since '+old(f))).join('')}</ul>`:'')
+   +(skip?`<p class="xsl">${skip} skipped: already in your list, or not a usable address.</p>`:'')
+   +`<button type="button" class="go" data-igo>Read today’s stories</button><button type="button" class="tx2 impu" data-iun>Undo this import</button>`};
+ const get=(l,n)=>(async()=>{for(let i=0;i<l.length;i+=4){await Promise.all(l.slice(i,i+4).filter(f=>S.feeds.includes(f)).map(f=>load(f,n).catch(()=>{}).finally(()=>{if(n)done.add(f.id);draw()})));if(!n)await new Promise(r=>setTimeout(r,400))}})();
+ draw();(async()=>{await get(F);const b=live().filter(f=>state[f.id]!=='ok');if(b.length){await new Promise(r=>setTimeout(r,1500));await get(b,true)}run=0;draw()})();
+ const drop=l=>{S.feeds=S.feeds.filter(f=>!l.includes(f));l.forEach(f=>{delete items[f.id];delete state[f.id]});save();fillFolders()};
+ d.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const li=b.closest('[data-tid]'),L=li?[feedOf(li.dataset.tid)]:live().filter(f=>done.has(f.id)&&state[f.id]==='err'),k=b.dataset.iall||('ire'in b.dataset?'ire':'irm'in b.dataset?'irm':'');
+  if('igo'in b.dataset){d.close();S.sel='today';saveSoon();render();return}
+  if('iun'in b.dataset){drop(F);S.folders=S.folders.filter(f=>!Fo.includes(f));save();fillFolders();d.close();toast('Import undone');return}
+  if(k){b.blur();if(k==='irm'){drop(L);draw()}else{L.forEach(f=>done.delete(f.id));draw();await get(L,true)}}});
 }
 $('#fi').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
@@ -15600,16 +15616,19 @@ $('#clr').onclick=async()=>{const kp=new Set((S.saved||[]).map(a=>a.link)),n=Obj
 const feedStat=f=>{const l=items[f.id]||[];if(!l.length)return'';const ds=l.map(a=>a.date).filter(Boolean);if(!ds.length)return'';const wk=ds.filter(d=>Date.now()-d<7*864e5).length,per=wk/7;return ' · '+(per>=1?'about '+Math.round(per)+' a day':wk?wk+' this week':'quiet this week')+', newest '+ago(Math.max(...ds))+' ago'};
 const quietFeeds=()=>S.feeds.filter(f=>{const ds=(items[f.id]||[]).map(a=>a.date).filter(Boolean);return state[f.id]==='ok'&&ds.length&&Date.now()-Math.max(...ds)>60*864e5&&!(f.snz>8e15)});
 function renderMng(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#mnglist')&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName||'')){clearTimeout(renderMng.t);renderMng.t=setTimeout(renderMng,1200);return}renderMng0()}
+let MPK=null;/* the sites picked for moving or removing together */
 function renderMng0(){
- /* site checkup: besides broken and quiet sites, flag the ones whose last 10+ stories you never opened */
- const unop=f=>{const l=items[f.id]||[];return l.length>=10&&!l.some(a=>S.read[a.link])},nb=S.feeds.filter(f=>state[f.id]==='err').length,nq=quietFeeds().length,nu=S.feeds.filter(unop).length;
- $('#mnglist').innerHTML=(S.feeds.length?`<div class="mhead"><b>${plu(S.feeds.length,'site')}</b><span>${nb?(nb===1?'1 needs':nb+' need')+' attention':'all working'}${nq?' · '+nq+' quiet for 60+ days':''}${nu?' · '+nu+' you never open':''}</span>${nq?'<button class="tx2" data-mquiet>Pause the quiet ones</button>':''}</div>`:'')+S.feeds.map(f=>{
-  const h=S.health[f.id]||{},st=state[f.id];
-  const status=st==='load'?'Loading…':st==='err'?(nb===S.feeds.length&&nb>1?'Couldn’t connect. Check your connection, then Retry.':'Not loading: '+esc(feedReason(f))):st==='ok'?(f.via==='gnews'?`Working through Google News headlines (${whyTxt(f)}), ${stN((items[f.id]||[]).length)}`:f.via==='bing'?`Working through Bing headlines (${whyTxt(f)}), ${stN((items[f.id]||[]).length)}`:`Working${f.quiet?' (quiet lately: the site hasn’t posted anything new in a while)':''}, ${(items[f.id]||[]).length} ${(items[f.id]||[]).length===1?'story':'stories'}${feedStat(f)}`):'Waiting';const wy=feedWhy(f);
-  return `<div class="mrow" data-f="${f.id}"><b class="dot" style="background:${brand(f)}" data-mcol title="Change color"></b><input class="mname" value="${esc(f.title)}" aria-label="Site name"><select class="mfold" aria-label="Folder">${S.folders.map(x=>`<option value="${x.id}" ${x.id===f.folder?'selected':''}>${esc(x.name)}</option>`).join('')}<option value="" ${S.folders.some(x=>x.id===f.folder)?'':'selected'}>Unfiled</option></select><div class="mst ${st==='err'?'bad':''}">${esc(status+(h.ok?', updated '+ago(h.ok)+' ago':'')+(st==='ok'&&unop(f)?'. You haven’t opened any of its latest stories':''))}${(st==='err'||f.via)&&wy.length?`<details class="why"><summary>Why?</summary>${wy.map(esc).join('<br>')}</details>`:''}</div><span class="ctl">${st==='err'?'<button class="go" data-mretry>Retry</button><details class="mmore"><summary class="tx2">More</summary><button class="tx2" data-mset>Site settings</button><button class="tx2" data-mrep>Repair</button><button class="tx2" data-mdel>Remove</button></details>':'<button class="tx2" data-mset>Site settings</button><button class="tx2" data-mretry>Retry</button><button class="tx2" data-mdel>Remove</button>'}</span><label class="mweb"><input type="checkbox" class="mw" ${f.web?'checked':''}> Always open this site in site view</label></div>`;
- }).join('')||'<div class="none">No sites yet.</div>';
+ /* one row a site, trouble first; a tap opens the site's own settings, a long press picks several (25 Dec 2026, David's pick) */
+ const unop=f=>{const l=items[f.id]||[];return l.length>=10&&!l.some(a=>S.read[a.link])},left=new Set(S.feeds),take=fn=>{const l=[...left].filter(fn);l.forEach(f=>left.delete(f));return l},Q=new Set(quietFeeds()),fo=f=>S.folders.find(x=>x.id===f.folder);
+ const rate=f=>{const l=items[f.id]||[],n=l.filter(a=>a.date>Date.now()-7*864e5).length;return paused(f)?'paused':state[f.id]==='load'?'loading':!l.length?'waiting':n>=6?Math.round(n/7)+' a day':n?n+' a week':'quiet lately'};
+ const bad=take(f=>state[f.id]==='err'&&!paused(f)),quiet=take(f=>Q.has(f)&&!paused(f)),un=take(f=>unop(f)&&!paused(f)),off=bad.length>1&&bad.length===S.feeds.length;
+ const row=(f,w,k)=>`<div class="mrow" data-f="${f.id}">${MPK?`<button type="button" class="mopen" role="checkbox" aria-checked="${MPK.has(f.id)}">`:'<button type="button" class="mopen">'}<i class="dot" style="background:${brand(f)}" aria-hidden="true"></i><span><b>${esc(f.title||host(f.url))}</b><small>${esc([fo(f)?fo(f).name:'Unfiled',w].join(' · '))}</small></span></button>${k&&!MPK?`<button type="button" class="tx2" data-mretry aria-label="Try ${esc(f.title)} again">Try again</button>`:''}</div>`;
+ const g=(t,l,fn,x)=>l.length?`<h3 class="mgh">${esc(t)} <small>${l.length}</small>${x||''}</h3>`+l.map(fn).join(''):'';
+ const rest=[...S.folders,{id:'',name:'Unfiled'}].map(x=>g(x.name,take(f=>x.id?f.folder===x.id:1),f=>row(f,rate(f)))).join('');
+ $('#mnglist').innerHTML=(S.feeds.length?(MPK?`<div class="mhead mpk"><b>${MPK.size} picked</b><select data-mto aria-label="Move the picked sites to a folder"${MPK.size?'':' disabled'}><option value="-">Move to…</option>${S.folders.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}<option value="">Unfiled</option></select><button type="button" class="tx2" data-mrm${MPK.size?'':' disabled'}>Remove</button><button type="button" class="tx2" data-mpx>Done</button></div>`:`<div class="mhead"><b>${plu(S.feeds.length,'site')}</b><span>${off?'Couldn’t connect. Check your connection.':bad.length?'':'all working'}</span><button type="button" class="tx2" data-mpick>Pick several</button></div>`):'')
+  +g('Not loading',bad,f=>row(f,feedReason(f),1))+g('Quiet for months',quiet,f=>row(f,rate(f)),MPK?'':'<button type="button" class="tx2" data-mquiet>Pause these</button>')+g('You never open these',un,f=>row(f,rate(f)))+rest||'<div class="none">No sites yet.</div>';
 }
-$('#mgb').onclick=()=>{renderMng();$('#mng').showModal()};
+$('#mgb').onclick=()=>{MPK=null;renderMng();$('#mng').showModal()};
 /* Check all my sites: runs in the background (the app stays usable) with a progress bar under the setting. Sites that don't answer get a second, slower try,
    as the app's own 15 s retry does. When done, a pill says so and opens the results: grouped and folded (can be fixed / probably a hiccup / not working for a while) */
 const CHK={};
@@ -15665,16 +15684,17 @@ function chkShow(){
  d.addEventListener('close',()=>{const btn=$('#chkall'),k=live(A).length+live(B).length+live(C).length;if(!btn||CHK.run)return;if(!k){delete btn.dataset.see;btn.textContent='Check again';chkLine(`All ${plu(R.n,'site')} working now`,null)}else chkLine(`${R.n-k} of ${plu(R.n,'site')} working, ${k} ${k===1?'needs':'need'} a look`,null)});
 }
 $('#mngx').onclick=()=>$('#mng').close();
-$('#mnglist').addEventListener('change',e=>{const r=e.target.closest('.mrow');if(!r)return;const f=feedOf(r.dataset.f);if(e.target.classList.contains('mname'))f.title=e.target.value.trim()||f.title;else if(e.target.classList.contains('mfold'))f.folder=e.target.value;else if(e.target.classList.contains('mw'))f.web=e.target.checked;save();render()});
-$('#mnglist').addEventListener('click',e=>{
+$('#mnglist').addEventListener('change',e=>{if(!e.target.matches('[data-mto]')||e.target.value==='-')return;const L=S.feeds.filter(f=>MPK&&MPK.has(f.id)),was=L.map(f=>f.folder),to=e.target.value;L.forEach(f=>f.folder=to);MPK=null;save();render();e.target.blur();renderMng();toast('Moved '+plu(L.length,'site'),()=>{L.forEach((f,i)=>f.folder=was[i]);save();render();renderMng()})});
+{const m=$('#mnglist'),pick=r=>{const id=r.dataset.f;(MPK=MPK||new Set()).has(id)?MPK.delete(id):MPK.add(id);renderMng();const b=m.querySelector(`[data-f="${id}"] .mopen`);if(b)b.focus()};let held=0;
+m.addEventListener('contextmenu',e=>{const r=e.target.closest('.mrow');if(!r)return;e.preventDefault();held=Date.now();if(!MPK||!MPK.has(r.dataset.f))pick(r)});
+m.addEventListener('click',async e=>{
  if(e.target.closest('[data-mquiet]')){const q=quietFeeds();q.forEach(f=>{f.snz=9e15});save();render();renderMng();toast('Paused '+q.length+' quiet site'+(q.length>1?'s':''),()=>{q.forEach(f=>{delete f.snz});save();render();renderMng()});return}
- const r=e.target.closest('.mrow');if(!r)return;const id=r.dataset.f;
- if(e.target.closest('[data-mset]')){openFset(id)}
- else if(e.target.closest('[data-mretry]')){load(feedOf(id));renderMng()}
- else if(e.target.closest('[data-mrep]')){const b=e.target.closest('[data-mrep]');b.textContent='Looking…';repairFeed(feedOf(id),true).then(ok=>{if(!ok){b.textContent='Couldn’t find the site’s new address';}})}
- else if(e.target.closest('[data-mdel]')){askRemove(id)}
- else if(e.target.closest('[data-mcol]')){const cp=$('#cp');cp.dataset.id=id;try{cp.value=brand(feedOf(id))}catch(_){}cp.click()}
-});
+ if(e.target.closest('[data-mpick]')){MPK=new Set();renderMng();return}
+ if(e.target.closest('[data-mpx]')){MPK=null;renderMng();return}
+ if(e.target.closest('[data-mrm]')){const L=S.feeds.map((f,i)=>({f,i})).filter(x=>MPK.has(x.f.id));if(!L.length||!await askBox({title:'Remove '+plu(L.length,'site')+'?',text:'You can undo this right after or add them back later.',ok:'Remove',danger:true}))return;S.feeds=S.feeds.filter(f=>!MPK.has(f.id));if(L.some(x=>S.sel==='s:'+x.f.id))S.sel='all';MPK=null;save();render();renderMng();toast('Removed '+plu(L.length,'site'),()=>{L.forEach(x=>S.feeds.splice(Math.min(x.i,S.feeds.length),0,x.f));save();render();renderMng()});return}
+ const r=e.target.closest('.mrow');if(!r||Date.now()-held<500)return;
+ if(e.target.closest('[data-mretry]')){load(feedOf(r.dataset.f));renderMng()}
+ else if(MPK)pick(r);else openFset(r.dataset.f)})}
 /* B8: the Folder menu also offers New folder… */
 function fsFold(f){$('#fsfold').innerHTML=S.folders.map(x=>`<option value="${x.id}" ${x.id===f.folder?'selected':''}>${esc(x.name)}</option>`).join('')+`<option value="" ${S.folders.some(x=>x.id===f.folder)?'':'selected'}>Unfiled</option><option value="__new">New folder…</option>`}
 function openFset(id){
