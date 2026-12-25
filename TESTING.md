@@ -3564,3 +3564,10 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Opening and closing a story: the picture grows out of its card and shrinks back into exactly its frame, no flash of a bare list, no stutter (phone and Fold). Pulling a story down shows the list behind it.
 - [ ] World Edition: a story grows out of its small picture and headline; Back runs it in reverse (phone and Fold).
 - [ ] First setup: every path ends on "Which is easiest to read?"; the sample sizes match the stories afterwards, also with the phone's own text size raised.
+
+## Books, one opening for sites (25 Dec 2026, implemented, unverified on a phone)
+- Add a Project Gutenberg book again: its chapters are the real ones, the license is gone, and your place, bookmarks and highlights are where you left them.
+- Tap a note mark in a book, then "Go to the note", then the phone's Back: you are on the same page.
+- Books page on the open Fold: last book read with its sentence, magazines under it, four covers across.
+- Open a site and a folder: name, mark, count, line, then the lead story. The site's mark appears the first time after a few seconds.
+- World Edition on a tablet held sideways: list pages at full size, no cut summary.

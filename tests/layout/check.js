@@ -25,7 +25,7 @@ const ROOT = path.resolve(__dirname, '../../www'), OUT = path.resolve(process.en
    looked at while every section label on David's cover screen had a headline lying across it. A phone at
    412 did not show it; 320 did. Anything that only breaks when the type has to wrap breaks here first. */
 /* small = a 360-wide Android; foldshort = the Fold's inner screen at the height the app really gets (David's screenshots, 28 Nov 2026) */
-const SIZES = { cover: [320, 720], small: [360, 740], phone: [412, 915], fold: [884, 1104], foldshort: [884, 871] };
+const SIZES = { cover: [320, 720], small: [360, 740], phone: [412, 915], fold: [884, 1104], foldshort: [884, 871], sideways: [1280, 800] };
 /* THE GRID'S THREE SWITCHES (tests/layout/grid.js): EDITION=file is served in place of the bundled issue, so several
    runs can check different issues at once; TEXTZOOM=1.15 enlarges every font the way Android's font-size setting
    does; NIGHT=1 opens the app in the dark. */
