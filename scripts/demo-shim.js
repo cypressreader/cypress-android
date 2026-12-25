@@ -99,7 +99,7 @@
     var c = D.edition[0][1][0];
     return { format: 1, date: day.getFullYear() + '-' + p2(day.getMonth() + 1) + '-' + p2(day.getDate()), rev: day.toISOString(), issue: 1, sampled: D.feeds.length, sample: true,
       method: ['This is a sample issue. Its stories, names and pictures were all made up for the demo.', 'In the app, the World Edition is put together from real news twice a day.'],
-      editions: [{ id: 'us', name: 'Sample Edition', regions: ['US'], fallback: true, cover: { lead: [0, 0], mood: 'ordinary', shape: 'arc', accent: null, photo: isP(pic(c[0], c[1])) ? null : ph(c[0], c[1]), draw: isP(pic(c[0], c[1])) ? paint(pic(c[0], c[1])) : null, logo: 'top' }, sections: secs }] };
+      editions: [{ id: 'us', name: 'Sample Edition', regions: ['US'], fallback: true, cover: { lead: [0, 0], mood: 'ordinary', shape: 'arc', accent: null, tint: { g: '#07180f', a: '#c9a24a' }, photo: isP(pic(c[0], c[1])) ? null : ph(c[0], c[1]), draw: isP(pic(c[0], c[1])) ? paint(pic(c[0], c[1])) : null, logo: 'top' }, sections: secs }] };
   }
   var realFetch = window.fetch ? window.fetch.bind(window) : null;
   window.fetch = function (input, init) {

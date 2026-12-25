@@ -523,6 +523,21 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # the website's What's New page and version line, written only now that the version can be downloaded; a miss is caught by the next build
+      - name: Tell the website
+        if: ${{ github.ref == 'refs/heads/main' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          rm -rf site-news && git clone -q --depth 1 --branch main "$REPO" site-news && cd site-news
+          node scripts/site-news.js "$APP_LABEL"
+          git add docs/whats-new.html docs/index.html
+          git diff --cached --quiet && exit 0
+          git -c user.name=cypress-build -c user.email=cypress-build@users.noreply.github.com commit -qm "Website: version ${APP_LABEL} is out"
+          git push -q "$REPO" HEAD:main || { git pull -q --rebase "$REPO" main && git push -q "$REPO" HEAD:main; }
+
       # WHAT THIS BUILD FIXED IS MARKED FIXED BY THE BUILD (David, 13 Dec 2026: 'when you fix something it automatically marks as fixed').
       # A fix's commit ends with "Reports: <report numbers>" and/or "Fixes: <error codes from the Insights page>". Those lines, from every commit
       # since the release before this one, are added to marks.txt on the `build-marks` branch (numbers and codes only, nothing anyone typed), and
