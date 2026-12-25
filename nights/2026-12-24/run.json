@@ -1,47 +1,47 @@
 {
- "at": "2026-12-24T17:26:26.103Z",
- "app": "1.506",
- "web": "2026.12.22c",
- "day": 20811,
+ "at": "2026-12-25T04:12:36.319Z",
+ "app": "1.507",
+ "web": "2026.12.22d",
+ "day": 20812,
  "situations": [
   {
    "n": 1,
-   "says": "a phone, text at 130%, day, Cypress theme, Smoother scrolling on",
+   "says": "a small phone, normal text, day, High Contrast theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 2,
-   "says": "a small phone, text at 115%, day, Newsprint theme, Smoother scrolling off",
+   "says": "the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling off",
    "errors": []
   },
   {
    "n": 3,
-   "says": "the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling on",
+   "says": "a phone, text at 115%, night, Cypress theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 4,
-   "says": "a phone, normal text, night, High Contrast theme, Smoother scrolling off",
+   "says": "a small phone, normal text, night, Newsprint theme, Smoother scrolling off",
    "errors": []
   },
   {
    "n": 5,
-   "says": "a small phone, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on",
+   "says": "the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 6,
-   "says": "the unfolded Fold, text at 115%, day, Cypress theme, Smoother scrolling off, then the connection is lost",
+   "says": "a phone, text at 130%, day, High Contrast theme, Smoother scrolling off, then the connection is lost",
    "errors": []
   },
   {
    "n": 7,
-   "says": "a phone, normal text, night, Newsprint theme, Smoother scrolling on, only one site",
+   "says": "a small phone, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on, only one site",
    "errors": []
   },
   {
    "n": 8,
-   "says": "a small phone, normal text, night, Black & White theme, Smoother scrolling off, no sites yet",
+   "says": "the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling off, no sites yet",
    "errors": []
   }
  ],
@@ -58,12 +58,7 @@
    "situation": 1,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The top of the list is cut off right under the Today / This week tabs, so a half-visible line of text shows through. It looks like a faint smudge of text sitting under the tab bar."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-all.jpg",
@@ -77,12 +72,7 @@
    "situation": 1,
    "screen": "A story, first page",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The large dark green drop cap 'O' at the start of the first paragraph is much taller than the text lines beside it. Its first line leaves an odd gap, and the opening word 'Officials' reads as 'fficials' next to the big letter."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-search.jpg",
@@ -96,7 +86,12 @@
    "situation": 1,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The comic page background is a gray tone, while the header and the bottom page bar are white. The strip shows a visible band of different color behind the content."
+    }
+   ]
   },
   {
    "file": "01-arabic.jpg",
@@ -145,12 +140,7 @@
    "situation": 2,
    "screen": "A story, first page",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The story headline is set with very tight line spacing, so the lines nearly touch and the descenders of one line crowd the ascenders of the next."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "02-search.jpg",
@@ -164,12 +154,7 @@
    "situation": 2,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The page background is a greyer, greenish tint than the warm cream Newsprint paper used on other screens, and the footer strip at the bottom is a different shade from the page."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "02-saved.jpg",
@@ -183,7 +168,16 @@
    "situation": 2,
    "screen": "Settings",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "In the Newsprint theme thumbnail under Paper, the word \"Today\" is too big for its small preview card and breaks onto two lines, leaving a stray \"y\" below, while the other thumbnails show it on one line."
+    },
+    {
+     "how_bad": "small",
+     "what": "The round close (X) button at the top right sits very close to the screen edge, and its outline ring is partly clipped."
+    }
+   ]
   },
   {
    "file": "03-daily.jpg",
@@ -197,7 +191,12 @@
    "situation": 3,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The first story card sits directly under the Today/This week tabs, so the \"SIGNAL\" label touches the tab underline and has no breathing room at the top."
+    }
+   ]
   },
   {
    "file": "03-all.jpg",
@@ -239,19 +238,19 @@
    "situation": 3,
    "screen": "Settings",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the Theme picker, the Cypress and Sepia Rosewood thumbnails are drawn in green and brown colors, which clash with the Black & White look around them."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "04-daily.jpg",
    "situation": 4,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "On the Daily cover, the red 'THURSDAY EVENING' line is faint and low in contrast against the busy lighthouse picture, and it is cramped against the 'DECEMBER 24' line beneath it, so it is hard to read."
+    }
+   ]
   },
   {
    "file": "04-daily-lower.jpg",
@@ -279,7 +278,12 @@
    "situation": 4,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The two result cards have different looks. The first has a lighter grey fill and the second has a dark fill with dimmer text, so they look like they come from different styles."
+    }
+   ]
   },
   {
    "file": "04-comic.jpg",
@@ -351,8 +355,12 @@
    "found": [],
    "seen": [
     {
+     "how_bad": "ugly",
+     "what": "The picture in the Arabic story is squashed into a short, wide strip. The tower is cropped at the top and the image looks distorted compared with the same picture elsewhere."
+    },
+    {
      "how_bad": "small",
-     "what": "The byline line mixes scripts. The English \"By\" is drawn in a small-caps serif next to the Arabic name and the English time, so it looks mismatched, and the order looks jumbled for right-to-left reading."
+     "what": "The Arabic story's text is right-aligned, but the byline (\"By\" with the author name) and the date sit awkwardly in the line. The English \"By\" is not mirrored cleanly with the Arabic text."
     }
    ]
   },
@@ -368,7 +376,12 @@
    "situation": 5,
    "screen": "Settings",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The Black & White theme card is outlined in a gold or yellow color, which does not belong to a black-and-white theme."
+    }
+   ]
   },
   {
    "file": "06-daily.jpg",
@@ -382,42 +395,38 @@
    "situation": 6,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The headline of the previous card is cut off right under the Today/This week tabs, with half-hidden letters showing through the translucent header."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-all.jpg",
    "situation": 6,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The 'Mark read' text next to the 'Last hour' heading has no visible button edge, while the arrow beside it has one. The two controls look mismatched, and the heading and 'Mark read' sit at different heights."
+    }
+   ]
   },
   {
    "file": "06-story.jpg",
    "situation": 6,
    "screen": "A story opened with no connection",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the story, the large drop-cap \"O\" sits beside only the first lines and does not line up with the text, leaving \"fficials\" visibly separated from the O and the paragraph spacing uneven."
-    },
-    {
-     "how_bad": "small",
-     "what": "On the left, the \"Offline · showing saved stories\" pill overlaps the faded remains of a card behind it, and the \"All Stories\" title sits tight against the top icons, so the header looks crowded."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-search.jpg",
    "situation": 6,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "The black 'Offline · showing saved stories' label sits tight against the bottom edge of the search box and touches it. It looks crammed rather than placed below the field."
+    }
+   ]
   },
   {
    "file": "06-saved.jpg",
@@ -445,12 +454,7 @@
    "situation": 7,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The headline 'Why the price of bread moved twice in one month' runs right to the edge of the screen. It has no right margin, unlike the other rows."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "07-all.jpg",
@@ -460,7 +464,7 @@
    "seen": [
     {
      "how_bad": "ugly",
-     "what": "The Harbor banner above the cover story is a bright lilac-purple block that clashes with the dark, warm Newsprint night palette around it."
+     "what": "The 'Harbor' banner at the top of the cover story is bright lavender-purple, which clashes with the warm rosewood palette used everywhere else and looks like it belongs to a different color theme."
     }
    ]
   },
@@ -524,8 +528,8 @@
  "looked": {
   "model": "claude-sonnet-5-5",
   "screens": 60,
-  "read": 114511,
-  "wrote": 990,
+  "read": 113261,
+  "wrote": 1073,
   "cost": 0.24
  }
 }
