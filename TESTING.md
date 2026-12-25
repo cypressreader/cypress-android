@@ -3520,3 +3520,11 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Fold, a story whose last spread has an empty left half: the page turns with the paper curl, not a jump.
 - [ ] An Android Authority story starts with the story, no "Get more Android Authority in Google / Add to favorites".
 - [ ] Open Culture and The Atlantic (when read through Google News): no entry that never loads because it is a sign-in page or a plug-in folder.
+
+## 25 Dec 2026 repair round (not in a build yet)
+- [ ] Phone text size at its largest, Fold open: The Daily's cover name is not printed over in Newsprint, the side menu says the whole "CyPress", Settings does not run off the menu.
+- [ ] Tap the weekly notice: it opens This week, not today's Daily.
+- [ ] Fold half-open while a story is read aloud: the full player sits on the lower half (never confirmed on a real hinge).
+- [ ] Play 10 minutes on The Daily: about 10 minutes of stories, and "Play the whole Daily" keeps going past ten stories.
+- [ ] Speed up one podcast: another podcast still plays at its own speed.
+- [ ] A Guardian live report opens in a second or two, newest update first.

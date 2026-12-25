@@ -145,7 +145,7 @@ function apply(e){
  /* the cover story opens its own section, on the same photograph */
  if(r.pick&&r.pick.lead[1]>0){const st=e.sections[r.pick.lead[0]].stories,[x]=st.splice(r.pick.lead[1],1);st.unshift(x);r.pick.lead=[r.pick.lead[0],0]}
  if(r.pick){e.cover.lead=r.pick.lead;e.cover.photo=r.pick.st.photo;if(r.frame)e.cover.frame=true;else delete e.cover.frame}
- else{e.cover.photo=null;delete e.cover.frame;if(r.top)e.cover.lead=r.top.lead}
+ else{e.cover.photo=null;delete e.cover.frame;if(r.top){/* a drawn or bare cover's story opens its section too */const[si,ti]=r.top.lead,st=e.sections[si].stories;if(ti>0&&e.sections[si].name!=='Obituary')st.unshift(st.splice(ti,1)[0]);e.cover.lead=[si,e.sections[si].name==='Obituary'?ti:0]}}
  e.cover.photoNote=NOTE[r.step](r);
  return{...r,moved:!!(r.pick&&!same),opened};
 }
@@ -167,7 +167,7 @@ if(process.argv.includes('--selfcheck')){
   ['a picture the eye kept off the cover is passed over',iss([{t:'Lead',n:12,photo:ph(2400,1350,{cover:false})},{t:'Close',n:10,photo:ph(1920,1080)}]),'near-big',[0,0],false],
   ['the lead has only a smaller photograph',iss([{t:'Lead',n:12,photo:ph(1200,675)},{t:'Other',n:2,photo:ph(3000,1500)}]),'near-framed',[0,0],true],
   ['nothing near, a strong story has one (issue No. 4)',iss([{t:'Lead',n:12},{t:'Second',n:10},{t:'Hack',n:8,photo:ph(1500,999)},{t:'Kitchen',n:1,photo:ph(2560,1440)}]),'strong',[0,0],true],
-  ['nothing strong, a drawing was kept',iss([{t:'Lead',n:12},{t:'Kitchen',n:1,photo:ph(2560,1440)}],true),'drawn',[0,1],undefined],
+  ['nothing strong, a drawing was kept',iss([{t:'Lead',n:12},{t:'Kitchen',n:1,photo:ph(2560,1440)}],true),'drawn',[0,0],undefined],
   ['nothing strong and no drawing: the best picture on the news pages',iss([{t:'Lead',n:12},{t:'Kitchen',n:1,photo:ph(2560,1440)}]),'front',[0,0],false],
   ['a smaller news photograph beats a bigger one at the back',{cover:{lead:[0,0]},sections:[{name:'World',stories:[{t:'Court ruling',n:3,photo:ph(940,529)},{t:'Lead',n:12}]},{name:'Food',stories:[{t:'Mac and cheese',n:1,photo:ph(1600,899)}]}]},'front',[0,0],true],
   ['nothing on the news pages: the best in the issue',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12}]},{name:'Food',stories:[{t:'Mac and cheese',n:1,photo:ph(1600,899)}]}]},'any',[1,0],false],

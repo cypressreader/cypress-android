@@ -550,7 +550,7 @@ public class CyBgWorker extends Worker {
         String head = cv == null ? "" : cv.optString("t", "").trim();
         // That cover counts only when it belongs to the edition being announced. Otherwise the notice carries the
         // story most of the reader's sites are reporting now, and with no such story it is a plain notice.
-        boolean fresh = head.length() > 0 && (today + ("dg_e".equals(slot) ? "e" : "m")).equals(cv.optString("d", ""));
+        boolean fresh = !"dg_w".equals(slot) && head.length() > 0 && (today + ("dg_e".equals(slot) ? "e" : "m")).equals(cv.optString("d", ""));
         Item top = fresh || "dg_w".equals(slot) ? null : topStory(all);
         if (fresh || top != null) {
             if (top != null) head = top.title.trim();

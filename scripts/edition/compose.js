@@ -97,7 +97,10 @@ function build(src){
      pick.js all along; nothing was reading it. */
   const asked=+s.places||0, survived=(s.stories||[]).filter(x=>!x.spare).length;
   const stories=[],spare=[],want=asked||survived;
-  for(const st of s.stories||[]){
+  /* a gallery is asked for by how many photographs of it may be printed: the first one offered can have a single picture, and when that one is refused the section is lost */
+  const shots=st=>((read.get(st.l)||{}).pics||[]).filter(p=>!agency({credit:(p.cap||'')+' '+(p.alt||''),url:p.src})).length;
+  const offer=s.name==='In pictures'?(s.stories||[]).slice().sort((a,b)=>(shots(b)>=4)-(shots(a)>=4)):s.stories||[];
+  for(const st of offer){
    const r=read.get(st.l);if(!r)continue;            /* pass 1 dropped it: not read, too short, or gated */
    if(s.name==='In pictures'&&!(r.pics||[]).some(p=>!agency({credit:(p.cap||'')+' '+(p.alt||''),url:p.src})))continue;/* a gallery with no photograph we may print is not a gallery (22 Dec 2026): the next one that day takes the place */
    if(MINW[s.name]&&(r.words||0)<MINW[s.name])continue; /* too short for the page it was offered */
@@ -107,7 +110,8 @@ function build(src){
       story was read instead, so that is the one printed - its masthead, its headline, its address */
    const sw=r.swap&&r.swap.l?r.swap:null;
    const o={t:(sw&&sw.t)||st.t,o:(sw&&sw.o)||st.o,l:(sw&&sw.l)||st.l};
-   o.t=sentenceCase(tidyHead(o.t,o.o),r.text);
+   o.t=strayCaps(sentenceCase(tidyHead(o.t,o.o),r.text),r.text);
+   o.o=OUTLET[String(o.o||'').toLowerCase()]||o.o;
    /* THE WRITER IS CREDITED BESIDE THE SITE (David, 9 Dec 2026: 'We need to make sure we give both the site and the
       author credit'). The feed's author, else the page's own (gather.js); for a swapped story only the page that was
       read. A name that is only the site's own, a desk, or a web address is no byline. */
@@ -270,8 +274,15 @@ const byline=(v,outlet)=>{let w=String(v||'').replace(/\s+/g,' ').trim();const c
  w=w.replace(/^by\s+/i,'');if(o)w=w.replace(new RegExp('^(?:the )?'+o+'\\s+(?:by|staff:?)\\s*','i'),'').replace(new RegExp('^(?:the )?'+o+'(?:\\s+(?:staff|team|desk|editors?|newsroom|reporters?))?$','i'),'');
  w=w.replace(/[\s,;|.\u2013\u2014-]*\b(?:photos?|photographs?|pictures?|images?|video)\b(?:\s+by\b|:).*$/i,'').replace(/\s+(?:The )?(?:Associated Press|Assoc\w*|Reuters|AFP)\.?$/,'').replace(/\s+The$/,'');
  if(cut&&w.length>=58){const i=Math.max(w.lastIndexOf(','),w.lastIndexOf(' and '),w.lastIndexOf(' And '));if(i>8)w=w.slice(0,i)}
- return w.replace(/\s+And\s+/g,' and ').replace(/[\s,;|-]+$/,'').trim()};
-const FRONTL=/^(?:photo gallery|photos?|in pictures|in photos|gallery|video|watch|breaking(?: news)?|exclusive|just in|update[sd]?|live(?: updates?)?|news|big story|bt big story|must[- ]read|listen|podcast)\s*[:|\u2013\u2014]\s+/i;
+ w=w.replace(/\s+And\s+/g,' and ').replace(/,(?=\S)/g,', ').replace(/([A-Za-z])- (?=[A-Z])/g,'$1 ').replace(/\s+and (?:other )?agencies$/i,'').replace(/[\s,;|-]+$/,'').trim();
+ /* A CREDIT THAT NAMES NOBODY IS LEFT OFF (24 Dec 2026): a desk, a wire, the site itself in other words ('The FRANCE 24 Observers', 'RTÉ Entertainment', 'CNA'), or a sign-in name */
+ const bare=x=>String(x||'').toLowerCase().replace(/^the /,'').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim(),bo=bare(outlet),core=bo.replace(/ (news|world|us|uk|politics|technology|business|entertainment|online|asia|canada)\b.*$/,''),bw=bare(w),init=bo.split(' ').map(x=>x[0]).join('');
+ if(/\b(news service|staff reporters?|web desk|news desk|online desk|correspondents?|bureau|associated press|agencies|staff)$/i.test(w)||/^(the )?editors?$/i.test(w)||/^[A-Z]{3,}[a-z]+[A-Z]/.test(w)||/^[a-z0-9]*\d[a-z0-9]*$/i.test(w))return '';
+ if(core&&(bw===core||bw.startsWith(core+' '))||init.length>2&&bw===init)return '';
+ return /^[^a-z]+$/.test(w)&&/ /.test(w)?w.replace(/[\p{L}’']+/gu,x=>x[0]+x.slice(1).toLowerCase()):w};
+/* a site's name made out of its web address */
+const OUTLET={ibtimes:'International Business Times',theweek:'The Week',theblaze:'The Blaze',nbcdfw:'NBC DFW',gbnews:'GB News',deccanchronicle:'Deccan Chronicle',hindustantimes:'Hindustan Times',nypost:'New York Post',usatoday:'USA Today',cbsnews:'CBS News',abcnews:'ABC News',nbcnews:'NBC News',foxnews:'Fox News',skynews:'Sky News',straitstimes:'The Straits Times',scmp:'South China Morning Post',dailymail:'Daily Mail',latimes:'Los Angeles Times',sfgate:'SFGate'};
+const FRONTL=/^(?:photo gallery|photo essay|photos?|in pictures|in photos|gallery|video|watch|breaking(?: news)?|exclusive|just in|update[sd]?|live(?: updates?)?|news|big story|bt big story|must[- ]read|listen|podcast)\s*[:|\u2013\u2014]\s+/i;
 const tidyHead=(t,outlet)=>{let x=String(t||'').replace(/\s+/g,' ').trim();
  for(let i=0;i<3;i++){const y=x.replace(/^(?:[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u25A0-\u25FF\u2022|]+\s*)+/u,'').replace(FRONTL,'').trim();if(y===x||y.split(' ').length<3)break;x=y}
  x=x.replace(/\s+[-–—|]\s+(explainer|analysis|opinion|review|video|watch|live|update[sd]?|exclusive|podcast)\s*$/i,'');
@@ -306,6 +317,18 @@ const sentenceCase=(t,text)=>{const w=String(t||'').split(' '),body=String(text|
    return x.split('-').map(p=>/^[A-Z][a-z]/.test(p)&&!named(bare(p))?low(p):p).join('-');
   if(/[A-Z].*[A-Z]|\d/.test(x)||named(c))return x;
   return low(x)}).join(' ')};
+
+/* A CAPITAL LEFT IN THE MIDDLE OF A PLAIN SENTENCE ('a remarkable Telescope breakthrough', 'Update your iPhone Now') is lowered when the story itself
+   writes the word small more often than large; 'TESLA' is written the way the story writes it. A capital beside another capital is a name and stays. */
+const NAMEY=/^(May|March|Will|Mark|Rose|Bill|Turkey|Polish|Chase|Grant|Frank|Drew|Jack|Pat|Rob|Sue|Hope|Grace|Joy|Faith|Dawn|Summer|Apple|Amazon|Target|Gap|Meta|Visa|Shell|Ford|Swift|Nice|Reading|US|Us|It|X|God|Earth|Moon|Sun|Mars|Congress|Senate|House|Parliament|President|Pope|King|Queen|I)$/;
+const strayCaps=(t,text)=>{const w=String(t||'').split(' '),body=String(text||'').split(t).join(' ');if(body.length<200)return t;
+ const bare=x=>x.replace(/^[^A-Za-zÀ-ɏ]+|[^A-Za-zÀ-ɏ]+$/g,'').replace(/['’]s$/,''),rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),n=(s,b)=>(body.match(new RegExp((b||'(?<![\\w\\u00c0-\\u024f])')+rx(s)+'(?![\\w\\u00c0-\\u024f])','g'))||[]).length,cap=x=>/^[^A-Za-zÀ-ɏ]*[A-ZÀ-Þ]/.test(x||'');
+ return w.map((x,i)=>{const c=bare(x);if(!c)return x;
+  if(/^[A-Z]{4,}$/.test(c)){const y=c[0]+c.slice(1).toLowerCase();return !n(c)&&n(y)?x.replace(c,y):x}
+  /* the other way: a family name left small after its first name ('Janet jackson') */
+  if(i&&/^[a-z]{3,}$/.test(c)&&cap(w[i-1])&&!n(c)&&n(bare(w[i-1])+' '+c[0].toUpperCase()+c.slice(1)))return x.replace(c,c[0].toUpperCase()+c.slice(1));
+  if(!i||!/^[A-Z][a-z]+$/.test(c)||NAMEY.test(c)||/[:?!.…]["”’)]?$/.test(w[i-1])||(i>1||w.length>2)&&cap(w[i+1])||i>1&&cap(w[i-1])||/["“‘']/.test(x)&&!/^["“‘'][A-Za-z]+["”’'][.,]?$/.test(x))return x;
+  const lo=c[0].toLowerCase()+c.slice(1);return n(lo)>n(c,'(?<=[a-z,;] )')?x.replace(c,lo):x}).join(' ')};
 
 const srcEds=(cand.editions&&cand.editions.length)?cand.editions
  :[{id:'us',name:'US Edition',regions:['US'],fallback:true,sections:cand.sections||[]}];
