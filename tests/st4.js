@@ -19,9 +19,9 @@ for(const [vp,w,h,touch] of VPS){
  // presets & hfont
  await E(()=>document.querySelector('#tpre [data-tp=classic]').click());
  ck(vp,'preset classic',await E(()=>S.font==='garamond'&&S.lh===1.9&&tpreOn()==='classic'));
- ck(vp,'headline font var',await E(()=>document.documentElement.style.getPropertyValue('--serif').includes('Playfair')));
+ ck(vp,'headline font var',await E(()=>document.documentElement.style.getPropertyValue('--hfl').includes('Playfair')));
  await E(()=>document.querySelector('#tpre [data-tp=editorial]').click());
- ck(vp,'preset editorial resets headline',await E(()=>!document.documentElement.style.getPropertyValue('--serif').includes('Playfair')));/* back to the theme's own headline font */
+ ck(vp,'preset editorial resets headline',await E(()=>!document.documentElement.style.getPropertyValue('--hfl').includes('Playfair')));/* back to the theme's own headline font */
  // reduce motion
  await E(()=>{S.rmo=true;applyRmo()});
  ck(vp,'reduce motion class',await E(()=>document.documentElement.classList.contains('rmo')&&reduced()));
