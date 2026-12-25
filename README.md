@@ -2,7 +2,36 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**The week so far:** 7 nights checked, 412 screens photographed. **0 broken, 15 that look wrong, 73 small details**. Looking at the photographs has cost about $1.69 this week.
+**The week so far:** 7 nights checked, 414 screens photographed. **0 broken, 18 that look wrong, 73 small details**. Looking at the photographs has cost about $1.70 this week.
+
+## Friday, December 25 - app 1.507
+
+- **Looks wrong** - Settings. In the Newsprint theme thumbnail, the word "Today" is too wide for its box and wraps, leaving a lone "y" on a second line under "Toda".  
+  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-25/02-settings.jpg)
+- **Looks wrong** - A story in Arabic, which reads from right to left. The picture under the Arabic headline is squashed into a short, wide strip, so the tower is cropped and looks flattened. It is not shown at its natural proportions like the other story pictures.  
+  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-25/05-arabic.jpg)
+- **Looks wrong** - All Stories. The site banner for Harbor is a bright purple striped block. It does not match the Sepia Rosewood colors used everywhere else, so it looks like it belongs to a different theme.  
+  Seen on a small phone, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-25/07-all.jpg)
+- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The page background below the title is a slightly gray tint, while the top bar and the page-count strip at the bottom are white. This leaves visible mismatched bands, and a large empty area sits below the caption.  
+  Seen on a small phone, normal text, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-25/01-comic.jpg)
+- **Small detail** - The Daily, a screen or two down. At the bottom of the left column, the "26 min ago · 2-min read" line and the "+13 more sites" line are squeezed together with almost no space between them. The meta rows are also not aligned with the first story's, which has more spacing.  
+  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-25/02-daily-lower.jpg)
+- **Small detail** - Settings. The preview cover thumbnail has its top-story label and small text crammed together and tiny. The Sepia Rosewood preview also shows a dark navy and orange cover that does not match the sepia theme.  
+  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-25/02-settings.jpg)
+- **Small detail** - All Stories. The "Last hour" heading and its "Mark read" button sit slightly off from each other. The small round arrow button next to them is close to the screen edge and a bit small to tap.  
+  Seen on a phone, text at 115%, night, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-25/03-all.jpg)
+- **Small detail** - Search, looking for "council". The second result card is drawn much dimmer than the first. Its timestamp and "2-min read" text are faint against the dark green and hard to read.  
+  Seen on a phone, text at 115%, night, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-25/03-search.jpg)
+- **Small detail** - The Daily, at the top. On the Daily cover, the red 'FRIDAY MORNING' line sits on the busy lighthouse photo and is hard to read. The grey 'DECEMBER 25' line directly below it is also low in contrast.  
+  Seen on a small phone, normal text, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-25/04-daily.jpg)
+- **Small detail** - The Daily, a screen or two down. At the top of the left column, a line of summary text is sliced in half and shows through just under the Today / This week tabs, which makes it look clipped.  
+  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-25/05-daily-lower.jpg)
+- **Small detail** - Settings. The Settings close button at the top right is drawn with a heavy double outline and sits very close to the screen edge, so it looks cramped and out of line with the rest of the header.  
+  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-25/05-settings.jpg)
+- **Small detail** - All Stories. The 'Mark read' text and the small dropdown button next to 'Last hour' are not lined up with the heading. The button is also fairly small to tap.  
+  Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-25/06-all.jpg)
+- **Small detail** - Search, looking for "council". The 'Offline · showing saved stories' label sits tight against the bottom edge of the search box and touches it, so it looks jammed under the field instead of having its own space.  
+  Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-25/06-search.jpg)
 
 ## Thursday, December 24 - app 1.507
 
@@ -178,28 +207,5 @@ Every night the app is opened in eight awkward situations (small screens, larger
 - **Small detail** - Settings. In the left list, the "Everything stays on this phone" row sits tight against the profile block above it, with almost no gap, so it looks squeezed in.  
   Seen on the unfolded Fold, text at 130%, night, Black & White theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-19/08-settings.jpg)
 
-## Friday, December 18 - app 1.502
-
-- **Small detail** - A story, first page. The large drop-cap 'O' at the start of the first paragraph is oversized and sits low, so the first line of text beside it starts with 'fficials' and the word reads awkwardly next to the big letter.  
-  Seen on a phone, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-18/01-story.jpg)
-- **Small detail** - Settings. The close (X) button at the top right has a heavy black focus frame that sits right at the screen edge and is tight against the corner, while the 'Settings' title is small and not aligned with it.  
-  Seen on a phone, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-18/01-settings.jpg)
-- **Small detail** - The Daily, a screen or two down. On the top story card, the "+13 more sites" line starts slightly further right than the time and read-length line above it, so the two lines do not line up on the left.  
-  Seen on a small phone, normal text, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-18/02-daily-lower.jpg)
-- **Small detail** - The Daily, at the top. In the right-hand column, the 'Also in this edition' items are cut off with '…' after only a few words, and there is a large empty gap between the cover card and that section. This is a minor detail.  
-  Seen on the unfolded Fold, text at 130%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-18/03-daily.jpg)
-- **Small detail** - Settings. The 'Everything stays on this phone' line in the top-left card is squeezed in next to its arrow and is pale yellow, a different color from the rest of the text. It sits tight against the card's lower edge.  
-  Seen on the unfolded Fold, text at 130%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-18/03-settings.jpg)
-- **Small detail** - A story, first page. The big gold drop-cap "O" at the start of the article sits slightly off from the first line. The first line reads "fficials", and the cap is taller than the two lines beside it, so it looks a bit loose.  
-  Seen on a phone, text at 115%, night, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-18/04-story.jpg)
-- **Small detail** - The Daily, a screen or two down. Just under the Today/This week tabs, a line of grey spaced capitals ('REPORTED BY SEVERAL SITES.') is sliced off at the top by the tab bar, leaving a half-hidden strip of text.  
-  Seen on a small phone, normal text, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-18/05-daily-lower.jpg)
-- **Small detail** - A story opened with no connection. The story card in the left column carries a thick black frame that sits right at the column edge and is wider than the other cards, so it looks misaligned with the list around it.  
-  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-18/06-story.jpg)
-- **Small detail** - The Daily, a screen or two down. In the first 'Next up' card, the long headline has uneven line spacing: the gap between the second and third lines is larger than between the others, so the lines look misaligned.  
-  Seen on a phone, text at 130%, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-18/07-daily-lower.jpg)
-- **Small detail** - All Stories. The second headline card in the 'Last hour' row has an empty area at the top, with the text pushed down to the bottom. Its text starts lower than the first card's, so the two side-by-side cards do not line up.  
-  Seen on a phone, text at 130%, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-18/07-all.jpg)
-
 ---
-Tonight's photographs, all of them: [nights/2026-12-24](nights/2026-12-24). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
+Tonight's photographs, all of them: [nights/2026-12-25](nights/2026-12-25). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
