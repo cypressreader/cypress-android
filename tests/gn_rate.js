@@ -8,12 +8,15 @@ Object.assign(global,{NATIVE:1,NHDR:{},GNC:{},GNF:new Map(),GNP:{},gnSave:()=>{}
 let calls=0,block=0,times=[];const t0=Date.now();
 global.fetch=async u=>{calls++;times.push(Date.now()-t0);if(block)return{status:200,url:'https://www.google.com/sorry/index',text:async()=>'unusual traffic'};
  if(/rss\/articles/.test(u))return{status:200,url:u,text:async()=>'data-n-a-sg="s" data-n-a-ts="1"'};return{status:200,url:u,text:async()=>'garturlres\\",\\"https://pub.example/a\\"'}};
-eval(src.slice(a,b)+';global.gnResolve=gnResolve;global.gnPrefetch=gnPrefetch;global.gnOff=gnOff');
+eval(src.slice(a,b)+';global.gnResolve=gnResolve;global.gnPrefetch=gnPrefetch;global.gnOff=gnOff;global.gnJunk=gnJunk;global.gnDrop=gnDrop');
 (async()=>{
  const L=(n,p)=>Array.from({length:n},(_,i)=>({link:'https://news.google.com/rss/articles/'+p+i}));
  await gnPrefetch(L(24,'A'));ok(calls<=12,'a site of 24 news-search stories looks up at most 6 ahead ('+calls/2+')');
  const gaps=times.filter((_,i)=>i%2==0).map((t,i,x)=>i?t-x[i-1]:1200).slice(1);ok(gaps.every(g=>g>=1100),'lookups are spaced at least 1.1 s apart');
  ok(await gnResolve('https://news.google.com/rss/articles/Z')==='https://pub.example/a','a story you open still finds its real address');
+ ok(['https://www.openculture.com/wp-content/plugins/*','https://theatlantic.com/stanford-login','https://x.test/login/'].every(gnJunk),'a plug-in folder and a sign-in page are not stories');
+ ok(!['https://x.test/2026/12/how-to-fix-a-broken-login','https://x.test/news/login-codes-explained','https://x.test/wp-story','https://x.test/'].some(gnJunk),'real stories about signing in stay');
+ {GNC.j='https://x.test/stanford-login';GNC.k='https://x.test/news/a';const l=[{link:'j'},{link:'k'},{link:'z'}];ok(gnDrop(l)===1&&l.map(x=>x.link).join()==='k,z','only the entry that is no story leaves the list')}
  block=1;await gnResolve('https://news.google.com/rss/articles/Q');ok(gnOff(),'Google’s refusal page makes CyPress rest');
  calls=0;await gnResolve('https://news.google.com/rss/articles/R');await gnPrefetch(L(10,'B'));ok(calls===0,'nothing is asked of Google while resting');
  console.log(fails?fails+' failed':'gn_rate all passed');process.exit(fails?1:0);
