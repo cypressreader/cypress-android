@@ -1348,7 +1348,7 @@ body.split .card.act{outline:3px solid var(--logo);outline-offset:2px}
 .cine .body figure:not(.cfr) img{max-height:72vh;object-fit:contain}
 .cine .body{counter-reset:cch}
 .cine .body h2{counter-increment:cch;font:600 1.35em/1.16 var(--disp,var(--serif));letter-spacing:-.005em;margin:1.6em 0 .45em;text-align:left;break-after:avoid}/* R-09: one heading scale in every mode and on every screen (h2 1.35em, h3 1.1em of the text) */
-.cine .body h2::after{content:"";display:block;width:56px;height:3px;background:var(--b,var(--ink));margin-top:16px}
+.cine .body h2::after{content:"";display:block;width:56px;height:3px;background:var(--b,var(--ink));margin-top:16px}html.dkbg #rd .cine .body h2::after,html.dkbg #rd.cine .body h2::after{background:var(--bl,var(--a1))}html.dkbg #rd.cine.cine-ch .body h2::before{color:var(--bl,var(--a1))}
 .cine .body h2::before{content:none}
 .cine.cine-ch .body h2::before{content:counter(cch,decimal-leading-zero);display:block;width:auto;height:auto;background:none;font:700 12px var(--sans);letter-spacing:.24em;color:var(--b,var(--mut));margin:0 0 12px}
 .cine .body h2,.cine .body h3{text-decoration:none}
@@ -6480,6 +6480,8 @@ function rgbOf(c){c=String(c||'').trim();let m;
  if(m=c.match(/^#([0-9a-f]{3,8})$/i)){let h=m[1];if(h.length<6)h=h.slice(0,3).split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
  if(m=c.match(/^hsl\(\s*([\d.]+)\s*,?\s*([\d.]+)%\s*,?\s*([\d.]+)%\s*\)$/i)){const h=+m[1]/360,sa=+m[2]/100,l=+m[3]/100,q=l<.5?l*(1+sa):l+sa-l*sa,p=2*l-q,f=t=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[Math.round(f(h+1/3)*255),Math.round(f(h)*255),Math.round(f(h-1/3)*255)]}
  return null}
+/* the photo's color as small type on a night page: lightened until it reads 4.5 to 1 on any of the four */
+function readOn(c){const r=anyRgb(c);if(!r)return '';for(let t=0;t<.95;t+=.05){const v=r.map(x=>x+(255-x)*t),L=v.map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4);if(.2126*L[0]+.7152*L[1]+.0722*L[2]>=.24)return 'rgb('+v.map(Math.round)+')'}return ''}
 function liftDark(c){
  const key=(DARKBG?'d':'l')+c;if(BLITE.has(key))return BLITE.get(key);
  let out=c;const r=rgbOf(c);
@@ -8104,7 +8106,7 @@ const BUSY=40;
 document.addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'){const c=im.closest&&im.closest('#grid .nr-pq');if(c&&!c.classList.contains('noimg')){c.classList.add('noimg');im.style.display='none'}}},true);
 function imgFx(){
  document.querySelectorAll('#grid .cover').forEach(cv=>{const im=cv.querySelector(':scope>img');if(!im)return;const u=im.getAttribute('src');
-  const ap=o=>{if(!o||!cv.isConnected)return;try{const au=document.documentElement.classList.contains('mast-auto');['frost','wash','rule','glow','italic','tint'].forEach(k=>cv.classList.remove('cm-'+k));if(au&&o.l!=null){const h=cv.querySelector('.cvlead h2');cv.classList.add('cm-'+autoMast(o,h?h.textContent:''))}}catch(e){}cv.classList.toggle('flip',!!o.f);try{if(o.px!=null){const ci=cv.querySelector(':scope>img');if(ci)ci.style.objectPosition=o.px+'% '+o.py+'%'}}catch(e){}if(o.t&&isOn('ptint'))cv.style.setProperty('--b',o.t);if(o.l>125&&S.scrim!=='panel')cv.classList.add('bright');if(o.t&&isOn('ctint')&&!/^(cyber|terminal)/.test(document.documentElement.dataset.theme||'')&&document.documentElement.dataset.theme!=='dynamic')document.body.style.setProperty('--tint','color-mix(in srgb,'+o.t+' 22%,var(--bg))')};
+  const ap=o=>{if(!o||!cv.isConnected)return;try{const au=document.documentElement.classList.contains('mast-auto');['frost','wash','rule','glow','italic','tint'].forEach(k=>cv.classList.remove('cm-'+k));if(au&&o.l!=null){const h=cv.querySelector('.cvlead h2');cv.classList.add('cm-'+autoMast(o,h?h.textContent:''))}}catch(e){}cv.classList.toggle('flip',!!o.f);try{if(o.px!=null){const ci=cv.querySelector(':scope>img');if(ci)ci.style.objectPosition=o.px+'% '+o.py+'%'}}catch(e){}if(o.t&&isOn('ptint')){cv.style.setProperty('--b',o.t);const bl=DARKBG&&readOn(o.t),rd=cv.closest('#rd');if(rd&&bl)rd.style.setProperty('--bl',bl)}if(o.l>125&&S.scrim!=='panel')cv.classList.add('bright');if(o.t&&isOn('ctint')&&!/^(cyber|terminal)/.test(document.documentElement.dataset.theme||'')&&document.documentElement.dataset.theme!=='dynamic')document.body.style.setProperty('--tint','color-mix(in srgb,'+o.t+' 22%,var(--bg))')};
   if(IIS[u]&&IIS[u].v>=5)ap(IIS[u]);else imgInfo(u).then(ap)});
 }
 /* what size a picture is, remembered from the lists (the same picture opens as the story's lead photo), so the lead photo's room is held before it has loaded and nothing below it is pushed down when it arrives */
@@ -9138,13 +9140,16 @@ function rdQuote(ps,lo,hi,skip){
  });
  return best;
 }
+const finLine=()=>cur[0]&&graveItem(cur[0])?'That is every story in this edition.':pe('finish',{},'end');
+const RELDW=/^(kill\w*|dead|death\w*|die[sd]?|shot|murder\w*|suicide|fatal\w*|deadly|christmas|family|two|three|four|five|six|seven|eight|nine|dozens)$/;
 function relatedFor(a){
- const sg=wsig(a);if(sg.size<2)return [];const out=[];
- for(const f of S.feeds)for(const b of items[f.id]||[]){if(b.link===a.link||S.read[b.link])continue;const s2=wsig(b);let sh=0;for(const w of sg)if(s2.has(w))sh++;if(sh>=2)out.push([sh,b])}
+ let sg=wsig(a);const gv=graveItem(a);if(gv)sg=new Set([...sg].filter(w=>!RELDW.test(w)));if(sg.size<2)return [];const out=[];
+ for(const f of S.feeds)for(const b of items[f.id]||[]){if(b.link===a.link||S.read[b.link])continue;const s2=wsig(b);let sh=0;for(const w of sg)if(s2.has(w))sh++;if(sh>=(gv?3:2))out.push([sh,b])}
  return out.sort((x,y)=>y[0]-x[0]||y[1].date-x[1].date).slice(0,3).map(x=>x[1]);
 }
 /* "More on Nvidia and AMD": the names the story shares most with its related reads (words capitalized in its headline), else "Related reads" */
 function relHead(a,rel){
+ if(graveItem(a))return 'More on this story';
  const sg=wsig(a),c={},t=String(a.title||'');rel.forEach(r=>{const s2=wsig(r);sg.forEach(w=>{if(s2.has(w))c[w]=(c[w]||0)+1})});
  const nm=Object.keys(c).sort((x,y)=>c[y]-c[x]).map(w=>(t.match(new RegExp('(?:^|[^A-Za-z])('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![A-Za-z])','i'))||[])[1]).filter(w=>w&&/^[A-Z]/.test(w)).slice(0,2);
  return nm.length?'More on '+nm.join(' and '):'Related reads';
@@ -9836,6 +9841,8 @@ const betItem=memoItem(a=>/\b(parlays?|best bets?|betting (odds|picks|lines?|pre
 const shopItem=memoItem(a=>{const t=(a.title||'').trim();return !/\b(wasn|isn|don|didn)(.|&#0?39;)?t\b|\bI (was|am)\b/i.test(t)&&/\b(\d+|best|top|perfect|great|coolest)\b.{0,40}\bgifts?\b(?! (of|from|to (the|a) (nation|museum|charity)))|\bgifts? (for|that|guides?|ideas?)\b.{0,60}(?<!\?)$|\bgift guide\b|\bthe best\b.{0,60}\b(tested|reviewed|to buy|you can buy|we(.ve)? tested|for 20\d\d)\b|\bwe tested\b.{0,50}\b(best|these)\b|\b(things|products|finds|picks|pieces) (you|our editors|we) (can buy|love|need|are buying|swear by)\b/i.test(t)||/^(\d+|the \d+)\b.*\b(towels|sheets|candles|sofas|rugs|lamps|sneakers|boots|sweaters|mattresses|headphones|vacuums|air fryers|cookware|knives|toys|decorations|ornaments)\b/i.test(t)&&(a.cats||[]).some(c=>/shop|gift|product/i.test(c))});
 /* a site's own housekeeping: dated newsletters, its annual report, 'our most popular', rate tables that come back every day */
 const noticeItem=memoItem(a=>/\bnewsletter\b.{0,30}\b(\d{1,2}|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|\bour (most[- ](read|popular|shared)|best|biggest|top) (\w+ )?(stories|articles|posts|recipes)|\b(annual|impact) report\b.{0,12}$|\b(mortgage|refinance|savings|cd|heloc|money market)\b.{0,30}\brates? (today|for|on|this)\b|\bpodcast transcript\b|^(today.s |the )?(wordle|connections|strands|quordle|crossword)\b.{0,40}\b(hints?|answers?|clues?)\b/i.test(a.title||''));
+/* a story about people who died: plain words around it, no medal, no buzz, never one of the light extras */
+const GRAVE=/\b(?:death toll|(?:shot|found|feared|left|were|burn[et]\w*|trampled|beaten|stabbed) (?:dead|to death)|sentenced to death|suicid(?:e|es|al)|murder(?:s|ed|er|ers|ing)?|homicides?|massacres?|genocide|rap(?:e|es|ed|ist)|sexual(?:ly)? (?:assault|abuse|violence)\w*|child abuse|funerals?|mourn(?:s|ed|ers|ing)?|drown(?:s|ed)|fatal(?:ly|ities|ity)?|deadl(?:y|iest)|bodies (?:of|found|recovered)|stabb(?:ed|ing)|gunm[ae]n|(?:mass|school|fatal) shooting|bombings?|suicide bomb\w*|beheaded|dies|died|deaths|orphaned|manslaughter|kidnapp\w*|famine|inquest|declared dead|is dead, coroner|after death|die in custody|(?:land|mud)slides?(?=.*\b(?:kill|dead|death|missing))|(?:people|person|man|men|woman|women|child|children|kids?|baby|babies|boy|girl|teen\w*|students?|workers?|soldiers?|civilians?|officers?|drivers?|passengers?|mother|mom|father|dad|son|daughter|family|wife|husband|migrants?|dozens|hundreds|scores|several|many|nurses?|doctors?|journalists?|activists?|tourists?|patients?|\d+|one|two|three|four|five|six|seven|eight|nine|ten) (?:\S+ ){0,2}(?:killed|dead)|kill(?:s|ed|ing)? (?:\S+ ){0,3}(?:people|person|man|men|woman|women|child|children|kids?|baby|babies|boy|girl|teen\w*|students?|workers?|soldiers?|civilians?|officers?|drivers?|passengers?|mother|mom|father|dad|son|daughter|family|wife|husband|migrants?|dozens|hundreds|scores|several|many|nurses?|doctors?|journalists?|activists?|tourists?|patients?|\d+|one|two|three|four|five|six|seven|eight|nine|ten)|killed (?:in|by|after|when|as)|dead (?:after|in|at|as|on)|(?:\w+[’']s|his|her|their) death|death of)\b/i,NGRAVE=/\b(?:dead (?:internet|heat|end|weight|in its tracks|pool|space|cells|island|by daylight)|(?:is|are) (?:\w+ )?dead\b(?!, coroner)|die hard|suicide squad|killer (?:app|feature|deal)|murder mystery|death (?:stranding|star|metal|spiral)|(?:windows|apps?|pc|gpu|cpu|ssd|battery|games?|deals?|quiz|crossword)|bears?|cartoon|bench|drown\w* in (?!(?:the|a|river|sea|lake|pool)\b))\b/i;const graveItem=memoItem(a=>GRAVE.test(a.title||'')&&!NGRAVE.test(a.title||''));
 const dayOut=a=>dealItem(a)&&!/\bspending|\bsales (rose|fell|jump|drop|slump|climb|hit)|\bshoppers\b/i.test(a.title||'')||promoItem(a)||shopItem(a);
 const dealHide=a=>(!!S.hideDeals&&dealItem(a))||promoItem(a);
 /* B6/B7 ad-blindness: commerce/promo is never a cover story, never styled as an
@@ -10061,13 +10068,13 @@ function pickGood(pool,skip,front){
  const fw=(front||[]).filter(Boolean).slice(0,1).flatMap(a=>sigW(a.title)),near=a=>sigW(a.title).filter(w=>fw.includes(w)).length>=2;/* never the cover's own subject */
  const lim=Date.now()-48*36e5;
  for(const x of desk3().good||[]){const a=pool.find(a=>d3Is(x,a)&&a.date>lim&&!S.read[a.link]&&!skip.has(a.link));if(a)return a}
- return pool.filter(a=>a.date>lim&&!S.read[a.link]&&!skip.has(a.link)&&!noCover(a)&&GOODRE.test(a.title+' '+(a.summary||'').slice(0,160))&&!NOTGOOD.test(a.title)&&!/\b(espn|sports?|football|soccer|money|business|politics)\b/i.test([fof(a).title,a.sec].join(' '))&&!/\binjur(y|ies|ed)\b/i.test(a.title)&&!near(a)&&!BADRE.test(a.title+' '+(a.summary||'').slice(0,160))).sort((x,y)=>(y.more||[]).length-(x.more||[]).length||y.date-x.date)[0]||null;
+ return pool.filter(a=>a.date>lim&&!S.read[a.link]&&!skip.has(a.link)&&!noCover(a)&&!graveItem(a)&&GOODRE.test(a.title+' '+(a.summary||'').slice(0,160))&&!NOTGOOD.test(a.title)&&!/\b(espn|sports?|football|soccer|money|business|politics)\b/i.test([fof(a).title,a.sec].join(' '))&&!/\binjur(y|ies|ed)\b/i.test(a.title)&&!near(a)&&!BADRE.test(a.title+' '+(a.summary||'').slice(0,160))).sort((x,y)=>(y.more||[]).length-(x.more||[]).length||y.date-x.date)[0]||null;
 }
 function pickNumber(pool,skip){
  const lim=Date.now()-36*36e5;let best=null,bs=-1;
  for(const x of desk3().num||[]){const a=pool.find(a=>d3Is(x,a)&&a.date>lim&&!S.read[a.link]&&!skip.has(a.link)&&a.title.includes(x.n));if(a)return{a,n:x.n}}
  for(const a of pool){
-  if(a.date<lim||S.read[a.link]||skip.has(a.link)||noCover(a))continue;
+  if(a.date<lim||S.read[a.link]||skip.has(a.link)||noCover(a)||graveItem(a))continue;
   const m=a.title.match(NUMRE);if(!m)continue;
   const n=m[1].trim();if(!/[$%]|percent|per cent|illion|bn/i.test(n)||NUMBAD.test(n)||!(a.more||[]).length/* one site alone, and it may be an advert */||/^\$\s?[\d,.]+$/.test(n)&&+n.replace(/[^\d.]/g,'')<1e4/* the price of a thing */||/\b(contract|signs?|re-?signs?|extension|\d-year deal)\b/i.test(a.title)||BADRE.test(a.title))continue;
   const sc=(a.more||[]).length*3+(/[$]/.test(n)?2:1)+(a.date-lim)/(72*36e5);
@@ -10125,7 +10132,7 @@ function pickWell(pool,skip){
  /* picture-led stories first: several photos of their own, or a site about art, nature, space, travel or photography */const pl=a=>((a.pics||[]).length>=3?2:0)+(/\b(photo|image|art|design|architecture|wildlife|nature|space|nasa|travel|colossal|picture)/i.test([fof(a).title,a.sec,...(a.cats||[])].join(' '))?2:0)+(/\b(photos?|pictures|images)\b/i.test(a.title)?2:0);
  for(const a of pool.slice().sort((x,y)=>pl(y)-pl(x)||y.date-x.date)){
   if(out.length>=4)break;
-  if(!a.img||a.date<lim||S.read[a.link]||skip.has(a.link)||seen.has(a.feedId+a.img))continue;
+  if(!a.img||a.date<lim||S.read[a.link]||skip.has(a.link)||noCover(a)||graveItem(a)||seen.has(a.feedId+a.img))continue;
   seen.add(a.feedId+a.img);out.push(a);
  }
  return out.length>=3?out:[];
@@ -10361,8 +10368,8 @@ const remindBtn=()=>nFeat('tts')&&!isOn('dgnotif')?'<button type="button" class=
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-remind]');if(!b)return;S.dgnotif=true;save();try{bgSync();syncSet()}catch(err){}b.remove();toast((await notifOk())?'You’ll get a quiet notice when the next edition is ready':'Allow notifications for CyPress in Android settings to receive these')});
 function dayEndCard(){
  const k=LOGOS[S.logo]?S.logo:'tree',am=edKind()==='m';
- if(isOn('seal')){const nx=nextEdition();return readSince()+thisDayHtml()+backIssuesHtml()+sealHtml({title:`That’s the ${am?'Morning':'Evening'} Edition.`,sub:pe('finish',{},'end'),note:`${nx.name} arrives at ${nx.at}.`,btn:['data-endall','Explore All Stories']})+(remindBtn()?`<p class="endc" style="padding:0 20px 40px;border:0;margin:0">${remindBtn()}</p>`:'')}
- return readSince()+thisDayHtml()+backIssuesHtml()+`<section class="endc"><span class="lgm endl" data-fill style="--p:0%;--lm:${mkLm(k)}"></span><h3>You’re all caught up for the ${am?'morning':'evening'}</h3><p>${esc(pe('finish',{},'end'))} ${am?'The Evening Edition comes out at 5 PM.':'The Morning Edition comes out at 5 AM.'}</p><button type="button" class="tx2" data-endall>Explore All Stories</button> ${remindBtn()}</section>`;
+ if(isOn('seal')){const nx=nextEdition();return readSince()+thisDayHtml()+backIssuesHtml()+sealHtml({title:`That’s the ${am?'Morning':'Evening'} Edition.`,sub:finLine(),note:`${nx.name} arrives at ${nx.at}.`,btn:['data-endall','Explore All Stories']})+(remindBtn()?`<p class="endc" style="padding:0 20px 40px;border:0;margin:0">${remindBtn()}</p>`:'')}
+ return readSince()+thisDayHtml()+backIssuesHtml()+`<section class="endc"><span class="lgm endl" data-fill style="--p:0%;--lm:${mkLm(k)}"></span><h3>You’re all caught up for the ${am?'morning':'evening'}</h3><p>${esc(finLine())} ${am?'The Evening Edition comes out at 5 PM.':'The Morning Edition comes out at 5 AM.'}</p><button type="button" class="tx2" data-endall>Explore All Stories</button> ${remindBtn()}</section>`;
 }
 const dtab=()=>DTABS.some(x=>x[0]===S.dtab)?S.dtab:'latest';
 /* minutes to read: the measured time if the story has been opened, else from the feed's own text when that is long enough to mean something (a short teaser says nothing about the real length) */
@@ -17199,7 +17206,7 @@ function cineLongform(b){
  if(n===0)rd.classList.add('cine-t');/* no picture at all: the type carries it */
  else if(n===1&&hero)rd.classList.add('cine-1');/* one picture, the lead: full width, then a clean rhythm of text */
  if(!(n===1&&hero))cineFrames(b);
- cineBleed(b);
+ cineBleed(b);{const h=DARKBG&&b.querySelector('h2'),bl=h&&readOn(getComputedStyle(h).getPropertyValue('--b').trim());if(bl)rd.style.setProperty('--bl',bl);else rd.style.removeProperty('--bl')}
  if(b.querySelectorAll('h2').length>=4)rd.classList.add('cine-ch');/* R-09: numbered sections only for a long read with 4 or more; a news story's headings get no invented 01 / 02 */
  /* section headings and pulled quotes ease in as they arrive (shown at once if the browser cannot tell us when they do) */
  if('IntersectionObserver' in window&&!reduced()){
@@ -20038,6 +20045,7 @@ PE_NEUTRAL.mile='A small milestone.';
 const MILE_S=[7,30,100,365],MILE_R=[10,50,100,250,500,1000];
 function mileCheck(){
  try{
+  if(curA&&graveItem(curA))return;/* the medal waits for the next ordinary story */
   S.mile=S.mile||{};const sk=S.hideCount?0:streaks().cur,tot=Object.keys(S.st.fin||{}).length;let hit=null;
   for(const n of MILE_S)if(sk>=n&&!S.mile['s'+n])hit={kind:'s',n};
   for(const n of MILE_R)if(tot>=n&&!S.mile['r'+n])hit=hit||{kind:'r',n};
@@ -20300,7 +20308,7 @@ dayCoverHtml.ran=0;function dayCoverHtml(lead,pool){covSeen();if(/^https?:/.test
  for(const [n,mx] of [[14,45],[40,45],[99,70],[99,999]])for(const a of imp.slice(0,n)){if(lines.length>=3)break;if(a===lead||seen.has(a.feedId)||S.read[a.link]||noCover(a)||(a.title||'').length>mx||mx<999&&(a.title||'').trim().split(/\s+/).length<4)continue;seen.add(a.feedId);lines.push(a)}
  lines.sort((x,y)=>pool.indexOf(x)-pool.indexOf(y));
  cur=[lead];WHY[lead.link]=whyLead(lead);
- const li=lines.map(a=>{cur.push(a);WHY[a.link]='Cover line: a top unread story from '+fof(a).title+', one per site';return `<a class="cvl dcv-l" href="${esc(a.link)}" data-i="${cur.length-1}"><small style="--b:${brand(fof(a))}">${esc(pe('coverline',{},'cl'+cur.length,usedCL))}</small><span>${escT(a.title)}</span><em class="xsrc">${esc(fof(a).title)}</em></a>`}).join('');
+ const li=lines.map(a=>{cur.push(a);WHY[a.link]='Cover line: a top unread story from '+fof(a).title+', one per site';return `<a class="cvl dcv-l" href="${esc(a.link)}" data-i="${cur.length-1}"><small style="--b:${brand(fof(a))}">${esc(graveItem(a)?['Also today','Elsewhere','Meanwhile'][cur.length%3]:pe('coverline',{},'cl'+cur.length,usedCL))}</small><span>${escT(a.title)}</span><em class="xsrc">${esc(fof(a).title)}</em></a>`}).join('');
  const note=''/* David, 5 Dec 2026: no slogan line on the cover ('reads like ai slop... We don't need any sentence or slogan like that') */;
  const sz=isOn('szn')?[['w','Winter'],['sp','Spring'],['su','Summer'],['f','Fall']][Math.floor((d.getMonth()+1)%12/3)]:null;/* seasonal cover: a soft wash in the season's color and its name in the edition line */
  return `<div class="dcov ${am?'dcm':'dce'} dct-${tr==='photo'&&lead._cvfb?'fb':tr}"${sz?` data-sz="${sz[0]}"`:''} style="--b:${brand(fof(lead))}"><div class="dcv-art">${tr==='min'?'':edArtSvg(am)}${lead.img&&tr==='photo'&&!lead._cvfb?`<img fetchpriority="high" src="${esc(lead.img)}"${lead.img===cvJudge.ok?' class="ok" decoding="sync"':''/* David's recording, 6 Dec 2026 (1.463): 'Daily flashing the background sun every few seconds'. Each quiet redraw built this picture anew at opacity 0 and faded it in again over the drawn sunrise. A picture that has already been shown and judged comes back shown. */} alt="" referrerpolicy="no-referrer" onload="cvJudge(this)" onerror="cvArtFail(this,'did not load')">`:''}</div><div class="dcv-sh"></div><span class="dcv-num${dayCoverHtml.ran++?'':' cnt'}" aria-hidden="true" style="--n:${issue}"></span>`
@@ -20478,7 +20486,7 @@ const yrSt=(y=new Date().getFullYear())=>(S.st.y=S.st.y||{})[y]=S.st.y[y]||{src:
 const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const STAT={last:0,touch(){this.last=Date.now()},
  opened(a){const k=dayKey();/* a story counts as opened once a day, however many times it is reopened or redrawn */S.st.op=S.st.op||{};if(S.st.op[a.link]===k){this.touch();return}S.st.op[a.link]=k;{const ok=Object.keys(S.st.op);if(ok.length>1500)delete S.st.op[ok[0]]}const d=S.st.d[k]=S.st.d[k]||{m:0,n:0,f:0};d.n++;const f=fof(a),Y=yrSt();Y.src[f.title||'?']=(Y.src[f.title||'?']||0)+1;S.st.src[f.title||'?']=(S.st.src[f.title||'?']||0)+1;const fo=S.folders.find(x=>x.id===f.folder);if(fo){S.st.tp[fo.name]=(S.st.tp[fo.name]||0)+1;Y.tp[fo.name]=(Y.tp[fo.name]||0)+1}this.touch();const ks=Object.keys(S.st.d);if(ks.length>420)delete S.st.d[ks.sort()[0]]},
- finished(l){if(S.st.fin[l])return;S.st.fin[l]=dayKey();buzz('soft');sfxTone('finish');const d=S.st.d[dayKey()]=S.st.d[dayKey()]||{m:0,n:0,f:0};d.f++;const ks=Object.keys(S.st.fin);if(ks.length>1500)delete S.st.fin[ks[0]]}};
+ finished(l){if(S.st.fin[l])return;S.st.fin[l]=dayKey();if(!(curA&&graveItem(curA))){buzz('soft');sfxTone('finish')}const d=S.st.d[dayKey()]=S.st.d[dayKey()]||{m:0,n:0,f:0};d.f++;const ks=Object.keys(S.st.fin);if(ks.length>1500)delete S.st.fin[ks[0]]}};
 {const _fin=STAT.finished.bind(STAT);STAT.finished=function(l){_fin(l);setTimeout(mileCheck,600)}}
 ['pointerdown','keydown','wheel'].forEach(t=>document.addEventListener(t,()=>{if($('#rd').classList.contains('on'))STAT.touch()},{passive:true,capture:true}));
 setInterval(()=>{
@@ -22856,7 +22864,7 @@ function recsCheck(){
 }
 {const _sp=setProg;setProg=function(){const r=_sp.apply(this,arguments);try{recsCheck()}catch(e){}
  /* A6: reaching the last page shows a small "Finished · N min" mark with a line that fills (outside the page-turn copies, so it is never drawn twice) */
- try{const a=curA;if(a&&!R.web&&R.ready){let end;if(isVert()){const v=vView();end=!!v&&v.scrollHeight>v.clientHeight+20&&vEndFrac()>=.9}else end=R.np>1&&R.pg>=(R.ep!=null?R.ep:R.np-1);
+ try{const a=curA;if(a&&!R.web&&R.ready&&!graveItem(a)){let end;if(isVert()){const v=vView();end=!!v&&v.scrollHeight>v.clientHeight+20&&vEndFrac()>=.9}else end=R.np>1&&R.pg>=(R.ep!=null?R.ep:R.np-1);
   let f=$('#rdfin');if(!f){f=document.createElement('div');f.id='rdfin';f.setAttribute('role','status');f.innerHTML='<span></span><i></i>';$('#rd').append(f)}
   if(!end)f._l=0;else if(f._l===a.link){if(!isVert()&&R.pg!==f._p)f.classList.remove('on')}else{f._l=a.link;const m=minsOf(a);f.firstChild.textContent='Finished'+(m?' · '+m+' min':'');f._p=R.pg;f.classList.remove('on');void f.offsetWidth;f.classList.add('on');clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('on'),2600)}}}catch(e){}
  return r}}
