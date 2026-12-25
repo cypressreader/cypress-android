@@ -82,7 +82,7 @@ public class CyExtrasPlugin extends Plugin {
     @PluginMethod
     public void features(PluginCall call) {
         try {
-            call.resolve(CyExtras.obj("{\"features\":[\"share\",\"media\",\"alerts\",\"pack\",\"widget\",\"back\",\"tts\",\"ttsSleep\",\"dsave\",\"dataSaver\",\"haptic\",\"episodes\",\"shsave\",\"wentf\"]}"));
+            call.resolve(CyExtras.obj("{\"features\":[\"share\",\"media\",\"alerts\",\"pack\",\"widget\",\"back\",\"tts\",\"ttsSleep\",\"dsave\",\"dataSaver\",\"haptic\",\"episodes\",\"shsave\",\"wentf\",\"paper\"]}"));
         } catch (Throwable t) {
             call.reject("features failed: " + msg(t));
         }
@@ -315,6 +315,16 @@ public class CyExtrasPlugin extends Plugin {
             call.resolve(CyExtras.obj(s));
         } catch (Throwable t) {
             call.reject("packGet failed: " + msg(t));
+        }
+    }
+
+    /** The morning paper made at night (CyPaper): what is in it and where its files are; empty when there is none. */
+    @PluginMethod
+    public void paperGet(PluginCall call) {
+        try {
+            call.resolve(CyExtras.obj(CyPaper.forApp(getContext()).toString()));
+        } catch (Throwable t) {
+            call.reject("paperGet failed: " + msg(t));
         }
     }
 

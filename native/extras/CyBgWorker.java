@@ -108,6 +108,10 @@ public class CyBgWorker extends Worker {
         boolean quietOn = qcfg != null && qcfg.optBoolean("enabled", false);
         JSONArray feeds = cfg.optJSONArray("feeds");
         File dir = ctx.getFilesDir();
+        boolean paper = CyPaper.due(ctx, cfg);
+        // with nothing else switched on, the hourly look costs nothing outside the hours before the morning time
+        if (!paper && !CyExtras.anyBut(ctx, cfg)) return;
+        if (paper) CyPaper.begin(ctx);
 
         List<Item> old = loadItems(dir);
         List<Item> all = new ArrayList<Item>();
@@ -148,7 +152,7 @@ public class CyBgWorker extends Worker {
                 haveOld = true;
                 break;
             }
-            List<Item> got = fetchFeed(ctx, id, title, url, haveOld);
+            List<Item> got = fetchFeed(ctx, id, title, url, haveOld && !paper);
             if (got == null || got.isEmpty()) {
                 for (Item o : old) if (id.equals(o.feedId)) all.add(o); // keep what we had (also after "304 not modified")
             } else {
@@ -163,6 +167,15 @@ public class CyBgWorker extends Worker {
         sortNewestFirst(all);
         while (all.size() > MAX_TOTAL) all.remove(all.size() - 1);
         saveItems(dir, all);
+        if (paper) {
+            try {
+                CyPaper.build(ctx, cfg, all, worker);
+            } catch (Throwable t) {
+                Log.w(TAG, "paper failed: " + t);
+            } finally {
+                CyPaper.end();
+            }
+        }
 
         JSONObject big = cfg.optJSONObject("big");
         if (big != null && big.optBoolean("enabled", false) && !quiet) {
@@ -192,7 +205,7 @@ public class CyBgWorker extends Worker {
         }
         if (digestOn && !quiet) {
             try {
-                doDigest(ctx, digest, all, packReady);
+                doDigest(ctx, digest, all, packReady && !CyPaper.waiting(ctx, cfg));
             } catch (Throwable t) {
                 Log.w(TAG, "digest failed: " + t);
             }
@@ -245,7 +258,7 @@ public class CyBgWorker extends Worker {
         "with from that this have will after over into about their they been were what when your more than them says said just also could would news".split(" ")));
     private static final java.util.regex.Pattern BIG_BRK = java.util.regex.Pattern.compile("\\b(breaking(?! bad)|just in)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
 
-    private static Set<String> bigWords(String title) {
+    static Set<String> bigWords(String title) {
         Set<String> t = new HashSet<String>();
         for (String w : title.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9\\s]", " ").split("\\s+"))
             if (w.length() > 3 && !BIG_STOP.contains(w)) t.add(w);
@@ -516,7 +529,7 @@ public class CyBgWorker extends Worker {
         return o;
     }
 
-    private static boolean sameStory(Set<String> a, Set<String> b) {
+    static boolean sameStory(Set<String> a, Set<String> b) {
         int inter = 0;
         for (String x : a) if (b.contains(x)) inter++;
         return inter >= 3 && inter / (double) (a.size() + b.size() - inter) >= .45;
@@ -980,7 +993,9 @@ public class CyBgWorker extends Worker {
             String newEtag = con.getHeaderField("ETag");
             String newMod = con.getHeaderField("Last-Modified");
             in = new LimitedInputStream(con.getInputStream(), MAX_BYTES);
-            List<Item> items = parseBody(readAll(in), con.getContentType());
+            byte[] body = readAll(in);
+            CyPaper.keep(ctx, url, body, con.getContentType(), newEtag, newMod);
+            List<Item> items = parseBody(body, con.getContentType());
             List<Item> kept = new ArrayList<Item>();
             for (Item it : items) {
                 it.link = resolveLink(cur, it.link);

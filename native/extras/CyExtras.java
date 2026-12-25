@@ -709,6 +709,11 @@ public final class CyExtras {
     }
 
     static boolean anyEnabled(Context c, JSONObject cfg) {
+        return anyBut(c, cfg) || CyPaper.enabled(cfg);
+    }
+
+    /** Anything besides the morning paper that needs the hourly look. */
+    static boolean anyBut(Context c, JSONObject cfg) {
         if (cfg == null) return false;
         JSONArray feeds = cfg.optJSONArray("feeds");
         if (feeds == null || feeds.length() == 0) return false;
