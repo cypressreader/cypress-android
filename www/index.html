@@ -194,7 +194,7 @@ html::view-transition-old(root),html::view-transition-new(root){animation-durati
 .selbar .dot{width:26px;height:26px;border-radius:50%;margin:3px 5px;border:2px solid rgba(255,255,255,.55);padding:0}
 #rfind{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top,0px));z-index:70;display:flex;align-items:center;gap:4px;width:min(520px,calc(100vw - 24px));padding:6px 6px 6px 12px;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.18)}#rfind[hidden]{display:none}#rfq{flex:1;min-width:0;border:0;background:none;color:inherit;font:16px var(--sans);padding:8px 0}#rfn{flex:none;padding:0 4px;font:12px var(--sans);color:var(--mut);white-space:nowrap}#rfq::-webkit-search-cancel-button{display:none}html.hli::highlight(find){background-color:rgba(255,206,50,.4)}html.hli::highlight(find-cur){background-color:rgba(255,140,0,.75)}
 #grid .wfh{display:none!important}.wfb{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;margin-left:4px;border:1px solid var(--ln);border-radius:50%;background:transparent;color:var(--mut);cursor:pointer;padding:0}.wfb svg{transition:transform var(--dur-2)}.wfold .wfb svg{transform:rotate(-90deg)}
-#secm .secl{display:grid;gap:2px;margin:8px 0;max-height:60vh;overflow:auto}#secm .secl button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;padding:12px 10px;min-height:44px;border:0;border-bottom:1px solid var(--ln);background:none;color:var(--ink);font:400 19px var(--disp,var(--serif))}#secm .secl small{font:13px var(--sans);color:var(--mut)}.wsecb{margin-left:auto;margin-right:8px;min-height:32px;padding:4px 13px;border:1px solid var(--ln);border-radius:999px;background:transparent;color:var(--mut);font:600 11px var(--sans);letter-spacing:.04em;cursor:pointer}
+#secm .bkiss{margin:0;padding:0;border:0}#secm .secl{display:grid;gap:2px;margin:8px 0;max-height:60vh;overflow:auto}#secm .secl button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left;padding:12px 10px;min-height:44px;border:0;border-bottom:1px solid var(--ln);background:none;color:var(--ink);font:400 19px var(--disp,var(--serif))}#secm .secl small{font:13px var(--sans);color:var(--mut)}.wsecb{margin-left:auto;margin-right:8px;min-height:32px;padding:4px 13px;border:1px solid var(--ln);border-radius:999px;background:transparent;color:var(--mut);font:600 11px var(--sans);letter-spacing:.04em;cursor:pointer}
 #hled .hlcs{justify-content:center;gap:10px;margin:10px 0}#hled .dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--ln);padding:0}#hled .dot[aria-checked=true]{outline:3px solid var(--ink);outline-offset:2px}#hled textarea{width:100%;margin:6px 0 10px}
 .dot.c-v{background:#a98bff}.dot.c-y{background:#ffd23f}.dot.c-g{background:#5fd28a}.dot.c-r{background:#ff7c9a}
 html.hli::highlight(mark-y){background-color:rgba(255,206,50,.5)}
@@ -3782,11 +3782,7 @@ body:not(.narrow):not(.split).reading:not(.sideshow) #sideh{display:flex}#sideh{
 .dg-r{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px}.dg-r svg{position:absolute;inset:0}.dg-r b{position:relative;font:700 15px var(--sans);color:#7be0b0}
 .dg-t b{display:block;font:600 14px var(--sans)}.dg-t small{font:italic 400 13px var(--disp);opacity:.85}
 .dgoal.met .dg-r svg circle:nth-child(2){stroke:#f4c25a}
-.fin-frame.rc{padding:clamp(26px,6vh,48px) 22px}
-.rc-ed{margin:6px 0 20px!important}
-.rc-g{display:flex;justify-content:center;gap:clamp(14px,5vw,30px);margin:0 0 20px}.rc-g div{text-align:center}.rc-g b{display:block;font:400 clamp(44px,13vw,70px)/1 var(--disp);color:#fff}.rc-g small{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-.rc-t{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 24px}.rc-t span{padding:5px 12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;font:italic 400 16px var(--disp)}.rc-t i{margin-left:8px;font:700 11px var(--sans);font-style:normal;opacity:.7}
-.fin-more{margin:0 0 12px}
+.fin-more{margin:0 0 12px}.fin-frame{max-height:100vh;overflow:auto}.fin-h.fin-h{font-size:clamp(60px,18vw,110px)}.fin-pic{margin:0 auto 16px;width:132px}.fin-pic img{display:block;width:132px;height:165px;object-fit:cover;padding:5px;border:1px solid rgba(255,255,255,.55);box-sizing:border-box}.fin-pic figcaption{margin-top:8px;font:500 12px/1.35 var(--sans);opacity:.85}.fin-fl{margin:0 0 18px;text-align:left;font:400 16px/1.3 var(--serif)}.fin-fl div{display:flex;gap:12px;padding:8px 0;border-top:1px solid rgba(255,255,255,.28)}.fin-fl dt{flex:0 0 36px;font:500 12px/1.75 var(--sans);opacity:.8}.fin-fl dd{margin:0}.fin-fl small{display:block;font:500 12px/1.5 var(--sans);opacity:.8}.yshelf{display:flex;flex-wrap:wrap;gap:12px;max-height:62vh;overflow:auto;margin-top:14px}.yshelf figure{margin:0;width:92px;font:500 12px/1.3 var(--sans)}.yshelf :is(img,i){display:block;width:92px;height:115px;box-sizing:border-box;padding:4px;border:1px solid rgba(255,255,255,.55);margin-bottom:6px}
 /* cluster G: dark-mode art direction. Not an inversion: a designed dark edition. The paper becomes warm lamplight, the deep-green frame glows, headlines turn ivory,
    brass replaces the green as the accent color, and photographs get a darker, more amber duotone */
 html.dkart{--brass:#d1ad55;--ivory:#f3ead6;--ember:#e8c67a}
@@ -3954,7 +3950,7 @@ html[data-theme=eink] :is(.rk>img,.rkc4):where(img),html[data-theme=eink] :is(.r
 .dcov.dct-min .dgp .rg circle:first-child{stroke:color-mix(in srgb,var(--ink) 22%,transparent)}
 .dcov.dct-min .dgp button,.dcov.dct-min .dgp .tx2{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .tdy{margin:22px auto 8px;max-width:620px;padding:14px 16px;border:1px solid var(--ln,rgba(128,128,128,.3));border-radius:14px;font:400 14px/1.4 var(--sans)}
-.tdy>b{display:block;margin-bottom:6px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.yago{grid-column:1/-1;display:block;width:100%;max-width:620px;margin:22px auto 0;padding:12px 16px;background:none;border:0;color:var(--ink);font:400 17px/1.4 var(--serif);text-align:center;cursor:pointer}.yago :is(em,small){color:var(--mut)}.yago small{font:500 12px var(--sans);white-space:nowrap}.tdy>b{display:block;margin-bottom:6px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .tdy button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:6px 0;font:inherit;cursor:pointer;border-top:1px solid var(--ln,rgba(128,128,128,.2))}
 .tdy button:first-of-type{border-top:0}
 .tdy section,.tdy button{overflow-wrap:break-word}.tdy em{display:block;font:600 11px var(--sans);color:var(--mut);font-style:normal}
@@ -9550,20 +9546,20 @@ async function goalAsk(){
  S.goal=n;save();render();
 }
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-goal]');if(!b)return;e.preventDefault();e.stopPropagation();goalAsk()},true);
-function reportHtml(){
- const L=DGL.map(l=>findStory(l)).filter(Boolean),read=L.filter(a=>S.read[a.link]);
- const mins=read.reduce((n,a)=>n+(readMin(a)||3),0),tc={};
- read.forEach(a=>{const f=S.folders.find(x=>x.id===fof(a).folder);const k=f?f.name:fof(a).title;tc[k]=(tc[k]||0)+1});
- const tops=Object.entries(tc).sort((x,y)=>y[1]-x[1]).slice(0,3),st=S.hideCount?0:streaks().cur,d=edDate(),am=edKind()==='m',issue=issueNo(d);
- return `<span class="fin-mast">REPORT CARD</span><p class="fin-ed rc-ed">${am?'The Morning':'The Evening'} Edition · No. ${issue}</p>`
-  +`<div class="rc-g"><div><b>${read.length}</b><small>stories read</small></div><div><b>${mins}</b><small>minutes, about</small></div>${st?`<div><b>${st}</b><small>day streak</small></div>`:''}</div>`
-  +(tops.length?`<p class="rc-t">${tops.map(([k,n])=>`<span>${esc(k)}<i>${n}</i></span>`).join('')}</p>`:'')
-  +`<button type="button" class="tx2" id="finx">Back to the edition</button>`;
+/* what was really opened in this edition, in the order it was opened */
+const edRead=()=>{const h=S.hist||[],o=DGL.filter(l=>(S.st.op||{})[l]||S.st.fin[l]),ix=l=>{const i=h.findIndex(x=>x.l===l);return i<0?1e9:i};return o.sort((x,y)=>ix(y)-ix(x)).map(findStory).filter(Boolean)};
+/* "9 stories, 34 minutes, mostly News and Food": any part that is zero is left out */
+function keepLine(L){
+ if(!L.length||S.hideCount)return '';
+ const mins=L.reduce((n,a)=>n+(readMin(a)||3),0),tc={};L.forEach(a=>{const f=S.folders.find(x=>x.id===fof(a).folder),k=f?f.name:fof(a).title;if(k)tc[k]=(tc[k]||0)+1});
+ const tp=Object.entries(tc).sort((x,y)=>y[1]-x[1]).slice(0,2).map(x=>x[0]);
+ return plu(L.length,'story','stories')+', '+plu(mins,'minute','minutes')+(L.length>2&&tp.length?', mostly '+tp.join(' and '):'')+'.';
 }
-document.addEventListener('click',e=>{
- const b=e.target.closest&&e.target.closest('[data-report]');if(!b)return;e.preventDefault();e.stopPropagation();
- const fr=$('#fin .fin-frame');if(fr){fr.classList.add('rc');fr.innerHTML=reportHtml();const x=$('#finx');if(x)x.focus()}
-},true);
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-keepcov]');if(!b)return;e.preventDefault();e.stopPropagation();
+ const lead=cur[0],d=edDate(),x={k:edKey(),no:issueNo(d),d:dateShort(d),t:String(lead&&lead.title||'').slice(0,120)};b.disabled=true;
+ try{const bm=lead&&lead.img&&await edBitmap(lead.img);if(bm){const c=document.createElement('canvas'),W=c.width=168,H=c.height=210,s=Math.max(W/bm.width,H/bm.height);c.getContext('2d').drawImage(bm,(W-bm.width*s)/2,(H-bm.height*s)/2,bm.width*s,bm.height*s);x.i=c.toDataURL('image/jpeg',.62)}}catch(err){}
+ S.shelf=[x].concat((S.shelf||[]).filter(y=>y.k!==x.k)).slice(0,24);save();b.textContent='Kept in your Almanac';},true);
+const dateShort=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric'})+(edKind(d)==='m'?', morning':', evening');
 /* ---- experiment, cluster 16: ceremonies ----
    A fresh edition lands: its cover fades up the first time it is drawn. Finishing the whole Daily brings a framed end card with the cover art and "Fin." */
 const FIN={pending:false,open:false,ret:null};
@@ -9584,7 +9580,9 @@ function finShow(){
  S.edfin=k;S.welcome=0;buzz('deep');try{save()}catch(e){}FIN.open=true;FIN.ret=document.activeElement;
  const el=document.createElement('div');el.id='fin';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Edition finished');
  el.innerHTML=`<div class="fin-art">${edArtSvg(am)}${lead&&lead.img?`<img src="${esc(lead.img)}" alt="" referrerpolicy="no-referrer" onload="cvJudge(this)" onerror="this.remove()">`:''}</div><div class="fin-sh"></div>`
-  +`<div class="fin-frame"><span class="fin-mast">CYPRESS</span><h2 class="fin-h">Fin.</h2><p class="fin-note">${esc(pe('progress',{},'done'))}</p><p class="fin-ed">${am?'The Morning':'The Evening'} Edition · No. ${issue} · ${(o=>o<DGL.length?o+' read · '+(DGL.length-o)+' set aside':stN(DGL.length)+' read')(DGL.filter(l=>(S.st.op||{})[l]||S.st.fin[l]).length)}</p><p class="fin-ed">Next: ${esc(nextEdition().name)}, ${nextEdition().at}</p><p class="fin-more"><button type="button" class="tx2" data-report>See your report card</button> ${remindBtn()}</p><button type="button" class="tx2" id="finx">Back to the edition</button></div>`;
+  +`<div class="fin-frame"><span class="fin-mast">CYPRESS</span><h2 class="fin-h">Fin.</h2><figure class="fin-pic">${lead&&lead.img?`<img src="${esc(lead.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<figcaption>${esc(dateShort(d))}<br>No. ${issue}</figcaption></figure>`
+  +((L,k)=>(k?`<p class="fin-note">${esc(k)}</p>`:'')+(L.length>1&&!S.hideCount?`<dl class="fin-fl">${[['First',L[0]],['Last',L[L.length-1]]].map(([w,a])=>`<div><dt>${w}</dt><dd>${escT(a.title)}<small>${esc(fof(a).title||'')}</small></dd></div>`).join('')}</dl>`:''))(edRead(),keepLine(edRead()))
+  +`<p class="fin-ed">Next: ${esc(nextEdition().name)}, ${nextEdition().at}</p><p class="fin-more"><button type="button" class="tx2" data-keepcov>${(S.shelf||[]).some(x=>x.k===k)?'Kept in your Almanac':'Keep this cover'}</button> ${remindBtn()}</p><button type="button" class="tx2" id="finx">Back to the edition</button></div>`;
  document.body.append(el);requestAnimationFrame(()=>el.classList.add('on'));
  const x=$('#finx');if(x)x.focus();pushLayer('fin');
 }
@@ -10103,8 +10101,9 @@ const edGrown=(e,a)=>(a.more||[]).length>((e.cov||{})[a.link]||0)||+(deskCov(a)|
 const edPassed=a=>{const e=edPrev();return !!(e&&e.op&&!S.read[a.link]&&(e.fp||[]).includes(a.link)&&!edGrown(e,a))};
 const edSeen=a=>{const e=edPrev();return !!(e&&e.op&&!S.read[a.link]&&(e.sn||[]).includes(a.link)&&!edGrown(e,a))};
 const edPrev=()=>S.edn&&S.edn.k===edKey()?S.edprev:S.edn;
-let EDIO=null,EDSET=null;function edWatch(){try{const e=S.edn;if(S.sel!=='today'||HOLD.l||!e||e.k!==edKey()||!('IntersectionObserver' in window))return;if(!e.op){e.op=1;e.dc={};DGL.forEach(l=>{const a=findStory(l),d=a&&deskCov(a);if(d)e.dc[l]=+d.n})}
+let EDIO=null,EDSET=null;function edWatch(){try{const e=S.edn;if(S.sel!=='today'||HOLD.l||!e||e.k!==edKey()||!('IntersectionObserver' in window))return;if(!e.op){e.op=1;if(isOn('dgnotif'))setTimeout(bgSync,1500);e.dc={};DGL.forEach(l=>{const a=findStory(l),d=a&&deskCov(a);if(d)e.dc[l]=+d.n})}
  if(!EDIO)EDIO=new IntersectionObserver(es=>es.forEach(x=>{clearTimeout(x.target._es);if(!x.isIntersecting)return;x.target._es=setTimeout(()=>{const e=S.edn,l=x.target._ew;if(!e||!l||!x.target.isConnected||document.hidden||$('#rd').classList.contains('on'))return;e.sn=e.sn||[];if(!e.sn.includes(l)){e.sn.push(l);saveSoon()}},900)}),{root:$('main'),threshold:.6});
+ {const c=!S.hask&&document.querySelector('#grid .hask');if(c&&!c._ew){c._ew=1;new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){o.disconnect();S.hask=edKey();saveSoon()}},{root:$('main'),threshold:.6}).observe(c)}}
  document.querySelectorAll('#grid .card,#grid .dcv-l,#grid .dcv-lead').forEach(c=>{if(c._ew)return;const l=c.matches('a')?c.getAttribute('href'):chref(c);if(l){c._ew=l;EDIO.observe(c)}})}catch(e){}}
 function dayOrder(arr){
  const now=Date.now(),aff=dayAffinity(),sc=new Map();
@@ -10294,7 +10293,7 @@ function backCoverHtml(count,trend){
  const d=edDate(),am=edKind(d)==='m',nx=nextEdition(),issue=issueNo(d);
  trend=(trend||[]).filter(e=>e.dev);const tease=trend.length?`Still developing: ${trend.slice(0,3).map(e=>esc(e.w)).join(' · ')}. We will keep watching.`:'Fresh stories from your sites will be waiting.';
  return `<section class="dback ${am?'dbm':'dbe'}"><div class="dbk-art">${edArtSvg(!am)}</div><div class="dbk-sh"></div>`
-  +`<div class="dbk-in">${isOn('seal')?`<div class="dbk-seal edseal">${sealRing()}</div><h3 class="dbk-end${finDone()?'':' sl'}">${finDone()?'Fin.':`That’s the ${am?'Morning':'Evening'} Edition.`}</h3>`:`<span class="dbk-mast">CYPRESS</span><h3 class="dbk-end">${finDone()?'Fin.':'That’s the issue.'}</h3>`}<p class="dbk-fin">${esc(pe('finish',{},'end'))}</p><button type="button" class="tx2" data-endall>Explore All Stories</button>`
+  +`<div class="dbk-in">${isOn('seal')?`<div class="dbk-seal edseal">${sealRing()}</div><h3 class="dbk-end${finDone()?'':' sl'}">${finDone()?'Fin.':`That’s the ${am?'Morning':'Evening'} Edition.`}</h3>`:`<span class="dbk-mast">CYPRESS</span><h3 class="dbk-end">${finDone()?'Fin.':'That’s the issue.'}</h3>`}<p class="dbk-fin">${esc(pe('finish',{},'end'))}</p><button type="button" class="tx2" data-endall>Explore All Stories</button> ${hourAsk()||remindBtn()}`
   +`<div class="dbk-next"><p class="dbk-k">Next issue</p><p class="dbk-ed">${nx.name}</p><p class="dbk-at">Arrives at ${nx.at}, in ${nx.left}.</p><p class="dbk-t">${tease}</p></div>`
   +`<p class="dbk-colo"><b>Colophon</b>The ${am?'Morning':'Evening'} Edition, No. ${issue}. ${plu(count,'story','stories')}, chosen on this device from the ${plu(S.feeds.length,'site','sites')} you follow. Set in ${esc(fontName('--serif','a book serif'))} and ${esc(fontName('--sans','the system sans'))}. Made without tracking. Nothing here was sent anywhere.</p></div></section>`;
 }
@@ -10343,22 +10342,26 @@ function daySections(list,mode){
  if(lead&&!lead.read){if(!COVSHOWN)B.push(royalHtml(lead,0));const L=ledeOf(lead),cand=[lead].concat(front),pick=cand.find(x=>{const q=nrQuoteText(x);return q&&q.real&&q.q!==L});/* only a true quote: a summary here repeated the headline of the card right under it */const pq=pick?pullQuoteHtml(pick):'';if(pq)B.push(pq)}
  if(front.length)nrBlocks(front,base,{brk:brk&&VW<700/* the front page's middle column is a list of rows only at phone width; wider it is already a grid of pictures */}).forEach(b=>B.push(b));
  if(front.length>=4&&isOn('seal')&&rest.length>=6){const fr=[lead,...front].filter(Boolean),dn=fr.every(a=>S.read[a.link]);B.push(sealHtml({cls:'mid ess',title:dn?'Essentials done.':'You have the essentials.',sub:'There is more below, if you like.'}))}
+ {const h=readSince();if(h)B.push(h)}
  NRLAB='Latest';SMARTV=false;
  if(bkDayOn()){B.push('<section class="dsec2 dchap" id="dchap" aria-labelledby="dchk" hidden></section>');setTimeout(bkDay,30)}/* a book in progress: today's chapter, like a newspaper serial */
  /* 25 Dec 2026, daily 10: The Daily ends here. The rest waits behind one button and opens in place; once opened it stays open for this edition */
- const wl=well.length?wellHtml(well):'';if(wl)B.push(wl);const cut=B.length;const DG0=new Set(DGL);DGS=[lead,...cur.slice(1,base),...front,...pkg,...well].filter(a=>a&&DG0.has(a.link)).map(a=>a.link);
+ const eve=edKind()==='e',wl=well.length?wellHtml(well):'';if(wl&&!eve)B.push(wl);const cut=B.length;const DG0=new Set(DGL);DGS=[lead,...cur.slice(1,base),...front,...pkg,...well,...(eve&&good?[good]:[])].filter(a=>a&&DG0.has(a.link)).map(a=>a.link);
  if(diff)B.push(diffHtml(diff,C));
- if(good)B.push(ritualHtml('good',good));
+ const pGood=()=>{if(good)B.push(ritualHtml('good',good))},pDeep=()=>{if(deep.length)B.push(`<section class="dsec2 ddv" style="--cis:${200+deep.length*300}px">${sh('deep',wkd?'Weekend Reads':'Deep Dives','Settle in',deep.length,deep.length===1?'long read':'long reads')}${/* one big feature, then a numbered reading list with the minutes set large: six identical cards read as a wall */deep.map((a,j)=>j?`<div class="ddl"><b class="ddl-n" aria-hidden="true">${minsOf(a)}<small>min</small></b>${C(a,'nr nr-row')}</div>`:`<div class="nr-color">${C(a,'nr nr-colr')}</div>`).join('')}</section>`);};
+ if(!eve)pGood();
  if(brief)B.push(`<section class="dsec2" style="--cisw:${200+Math.ceil(quick.length/3)*170}px;--cisp:350px">${sh('brief','Quick Reads','Short reads, a few minutes each',quick.length,'short reads')}<div class="dq">${quick.map(a=>C(a,'nr dq-c')).join('')}</div></section>`);
  if(num)B.push(ritualHtml('num',num.a,num.n));
- if(deep.length)B.push(`<section class="dsec2 ddv" style="--cis:${200+deep.length*300}px">${sh('deep',wkd?'Weekend Reads':'Deep Dives','Settle in',deep.length,deep.length===1?'long read':'long reads')}${/* one big feature, then a numbered reading list with the minutes set large: six identical cards read as a wall */deep.map((a,j)=>j?`<div class="ddl"><b class="ddl-n" aria-hidden="true">${minsOf(a)}<small>min</small></b>${C(a,'nr nr-row')}</div>`:`<div class="nr-color">${C(a,'nr nr-colr')}</div>`).join('')}</section>`);
+ if(!eve)pDeep();
  if(quiet.length)B.push(`<section class="dsec2">${sh('quiet','From Quieter Sites','',quiet.length,'stories')}${rowsQ(quiet)}</section>`);
  /* stories whose site sends only a sentence or two have no reading time: they get their own short group instead of piling up at the end */const shortS=more.filter(a=>!minsOf(a)),fullS=more.filter(a=>minsOf(a));if(shortS.length>=3&&fullS.length>=3){more.length=0;more.push(...fullS);B.push(`<section class="dsec2">${sh('short','In Short','',shortS.length,'stories')}${rowsQ(shortS)}</section>`)}
  if(more.length){
   B.push(`<section class="dsec2" style="--cis:${200+more.length*110}px">${sh('more',deep.length||brief?'Also in this issue':'More from your sites','',more.length,'stories')}${rowsQ(more)}</section>`);
  }
- {const h=readSince();if(h)B.push(h)}
+ if(eve)pDeep();
  const left=DGL.length-DGS.length;if(left<6||!front.length)DGS=[];if(DGS.length&&!dgOpen()){B.splice(cut);B.push(`<p class="dmr"><button type="button" class="tx2" data-dmore>${S.hideCount?'Show more from today':`Show ${left} more from today`}</button></p>`)}
+ /* the evening winds down: the long reads, then the pictures, then One Good Thing */if(eve){if(wl)B.push(wl);pGood()}
+ {const h=yearAgoHtml()+(backIssuesHtml()?'<p class="dmr"><button type="button" class="lnk" data-backi>Back issues</button></p>':'');if(h)B.push(h)}
  B.push(backCoverHtml(DGL.length,wireTrending(pool)));
  const rit=[diff?'What changed since this morning':'',good?'One Good Thing':'',num?'The Number':'',well.length?'The Well':''].filter(Boolean);
  B.unshift(`<nav class="dtoc" aria-label="In this issue"><h4>In this issue</h4>${(()=>{/* idea book M25: a short note on what is in today's issue, from its own top headlines (short ones only, never cut) */const t=[...new Set((cur||[]).map(a=>String(a.title||'').trim()))].filter(x=>x&&x.split(/\s+/).length<=8&&!/[:|]/.test(x)).slice(0,3);return t.length>=2?`<p class="dtoc-n"><b>Today’s issue:</b> ${esc(t.join(' · '))}</p>`:''})()}<ol>${secs.map(([id,nn,t,c,u])=>`<li><button type="button" data-dsec="dsec-${id}"><i>${nn}</i><span>${t}</span><em>${c} ${c===1&&u==='stories'?'story':u}</em></button></li>`).join('')}</ol>${rit.length?`<p class="dtoc-r">Also: ${rit.join(' · ')}</p>`:''}</nav>`);
@@ -10516,6 +10519,10 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* audit E09-3: the end of an edition is the moment to offer a reminder for the next one (the app only: a notice needs the phone) */
 const remindBtn=()=>nFeat('tts')&&!isOn('dgnotif')?'<button type="button" class="tx2" data-remind>Remind me</button>':'';
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-remind]');if(!b)return;S.dgnotif=true;save();try{bgSync();syncSet()}catch(err){}b.remove();toast((await notifOk())?'You’ll get a quiet notice when the next edition is ready':'Allow notifications for CyPress in Android settings to receive these')});
+/* after a week of reading at about the same hour, one quiet offer on the last page: seen once, never asked again. The hours stay on the phone */
+function hourHabit(){const v=Object.keys(S.st.d||{}).sort((a,b)=>new Date(b)-new Date(a)).slice(0,9).map(k=>S.st.d[k].h).filter(h=>h!=null).sort((a,b)=>a-b),m=v[v.length>>1];return v.length>=6&&(m>=5&&m<=11||m>=17&&m<=21)&&v.filter(h=>Math.abs(h-m)<=1).length>=5?m:null}
+function hourAsk(){if(S.hask&&S.hask!==edKey()||!remindBtn())return '';const h=hourHabit();return h==null?'':`<div class="hask" data-h="${h}"><p>You usually read around ${h%12||12} in the ${h<12?'morning':'evening'}. Want a quiet note when the paper is ready?</p><button type="button" class="tx2" data-hy>Yes</button> <button type="button" class="tx2" data-hn>No thanks</button></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-hy],[data-hn]');if(!b)return;const c=b.closest('.hask'),h=+c.dataset.h;S.hask='done';if(b.matches('[data-hy]')){S.dgnotif=true;S.dgwhen=h<12?'morning':'evening';S.dgh=Math.min(h,19)}save();c.remove();if(!b.matches('[data-hy]'))return;try{bgSync();syncSet()}catch(err){}toast((await notifOk())?'You’ll get a quiet note when the paper is ready':'Allow notifications for CyPress in Android settings to receive these')});
 function dayEndCard(){
  const k=LOGOS[S.logo]?S.logo:'tree',am=edKind()==='m';
  if(isOn('seal')){const nx=nextEdition();return readSince()+thisDayHtml()+backIssuesHtml()+sealHtml({title:`That’s the ${am?'Morning':'Evening'} Edition.`,sub:finLine(),note:`${nx.name} arrives at ${nx.at}.`,btn:['data-endall','Explore All Stories']})+(remindBtn()?`<p class="endc" style="padding:0 20px 40px;border:0;margin:0">${remindBtn()}</p>`:'')}
@@ -17739,7 +17746,7 @@ const PEB={
   {id:'f3',t:'Nothing left. The news will keep until the next edition.'},
   {id:'f4',t:'Done, and you did not have to doomscroll to get here.',state:'done'},
   {id:'f5',t:'A good way to start the day: informed, and finished by breakfast.',tod:['dawn','morning']},
-  {id:'f6',t:'The day is closed. Sleep well.',tod:['evening']},
+  {id:'f6',t:'The day is closed. Sleep well.',tod:['evening'],ok:()=>new Date().getHours()>=21},
   {id:'f7',t:'Lights out. The news will be here tomorrow.',tod:['night']},
   {id:'f8',t:'The afternoon is yours again.',tod:['afternoon']},
   {id:'f9',t:'{streak} days running. See you at the next edition.',streak:[3,999]},
@@ -20965,7 +20972,7 @@ setInterval(()=>{
  const wr=S.sel==='we'&&WE.sp!=null;if(wr&&!document.hidden)weDone();const reading=(wr||$('#rd').classList.contains('on')&&curA)&&!document.hidden&&(Date.now()-STAT.last<90000||TTS.on&&!TTS.paused);
  const au=EPA,listening=au&&!au.paused;
  if(!reading&&!listening)return;
- const d=stRow();d.m+=.25;if(curA&&curA.book&&$('#rd').classList.contains('on'))d.b=(d.b||0)+.25;(S.st.hr=S.st.hr||Array(24).fill(0))[new Date().getHours()]+=.25;{const h=yrSt().hr;h[new Date().getHours()]=(h[new Date().getHours()]||0)+.25}if(!HST)HST=setTimeout(()=>{HST=0;SAVE0()},60000);/* reading minutes are written with the next save or once a minute (and when the app is hidden), not by rewriting the whole library every 15 s while a page is being read */
+ const d=stRow();d.m+=.25;if(d.h==null)d.h=new Date().getHours();if(curA&&curA.book&&$('#rd').classList.contains('on'))d.b=(d.b||0)+.25;(S.st.hr=S.st.hr||Array(24).fill(0))[new Date().getHours()]+=.25;{const h=yrSt().hr;h[new Date().getHours()]=(h[new Date().getHours()]||0)+.25}if(!HST)HST=setTimeout(()=>{HST=0;SAVE0()},60000);/* reading minutes are written with the next save or once a minute (and when the app is hidden), not by rewriting the whole library every 15 s while a page is being read */
 },15000);
 function streaks(y){
  const ks=Object.keys(S.st.d).filter(k=>(!y||k.startsWith(y+'-'))&&(S.st.d[k].m>=1||S.st.d[k].n>0)).sort();const set=new Set(ks);
@@ -21120,6 +21127,7 @@ function openYir(y){
   `<small>Your reading style</small><h1>${esc(D.pe[0])}</h1><p>${esc(D.pe[1])}${D.tp[0]?` Your favorite topic: ${esc(D.tp[0][0])}.`:''}</p>`,
   S.hideCount||D.sk.best<2?'':`<small>Most days in a row</small><h1>${D.sk.best}<span> days</span></h1><p>with at least one story read.</p>`,
   D.hl.length?(q=>`<small>You highlighted ${plu(D.hl.length,'passage','passages')}${D.hl.length>1?'. The one to keep':''}</small><blockquote>“${esc(q.q)}”</blockquote><p>${escT(q.t)}</p>`)(A.q||{q:D.hl[0].q.slice(0,220).replace(/^["“]|["”]$/g,''),t:(D.hl[0].art||{}).title||''}):'',
+  (h=>h.length?`<small>Your shelf</small><h1 class="yt">Covers you kept</h1><div class="yshelf">${h.map(x=>`<figure>${x.i?`<img src="${x.i}" alt="${esc(x.t)}">`:'<i></i>'}<figcaption>${esc(x.d)}<br>No. ${x.no}</figcaption></figure>`).join('')}</div>`:'')((S.shelf||[]).filter(x=>x.k.startsWith(D.y+'-'))),
   `<small>Thanks for reading</small><h1>See you in ${D.y+1}</h1><button class="go" data-yshare>Share my year</button>${hill}`
  ].filter(Boolean);
  let o=$('#yir');if(o)o.remove();o=document.createElement('div');o.id='yir';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Your '+D.y+' Almanac');const opener=document.activeElement;
@@ -22119,7 +22127,7 @@ function bgSync(){
   x.bgConfigure({feeds:S.feeds.filter(f=>!paused(f)).map(f=>({id:f.id,url:f.url,title:f.title||host(f.url)})),
    alerts:{enabled:!!S.alerts&&nFeat('alerts'),keywords:[...new Set([...(S.alk||[]),...(S.follow||[])])],feedIds:al.length?al:null},dataSaver:isOn('dsave'),mute:S.mute.slice(0,200).map(m=>String(m).toLowerCase()),
    pack:{enabled:!!S.pack&&nFeat('pack'),hour:S.packh==null?7:+S.packh,count:10},
-   paper:{enabled:nFeat('paper')&&S.onboarded&&pfMode()!=='off'&&!S.offline,hour:S.packh==null?7:+S.packh,we:WE_URL,ed:S.weEd||'',pics:!isOn('dsave')},widget:{enabled:isOn('widget')&&nFeat('widget')},big:{enabled:!!S.bigal&&nFeat('alerts')},digest:{enabled:isOn('dgnotif')&&nFeat('tts'),when:S.dgwhat==='w'?'none':S.dgwhen||'morning',we:/[wb]/.test(S.dgwhat||'')?{url:WE_URL,ed:S.weEd||'',saw:S.weSaw||''}:null,weekly:isOn('dgwk'),weekday:S.dgwd==null?0:+S.dgwd,morningHour:S.packh==null?7:+S.packh,eveningHour:18,lock:isOn('dglock'),pics:!isOn('dsave'),cover:(()=>{try{const a=LEADK&&findStory(LEADK);return a?{t:String(a.title||'').slice(0,160),f:(fof(a).title||'').slice(0,60),n:(typeof DGL!=='undefined'?DGL.length:0),i:(!isOn('dsave')&&/^https:\/\//.test(a.img||''))?a.img:'',at:Date.now(),d:edDay()+edKind()}:null}catch(e){return null}})()},quiet:{enabled:!!(S.qh&&S.qh.on),from:S.qh?+S.qh.from:22,to:S.qh?+S.qh.to:7}}).catch(e=>elog('bgConfigure',e));
+   paper:{enabled:nFeat('paper')&&S.onboarded&&pfMode()!=='off'&&!S.offline,hour:S.packh==null?7:+S.packh,we:WE_URL,ed:S.weEd||'',pics:!isOn('dsave')},widget:{enabled:isOn('widget')&&nFeat('widget')},big:{enabled:!!S.bigal&&nFeat('alerts')},digest:{enabled:isOn('dgnotif')&&nFeat('tts'),when:S.dgwhat==='w'?'none':S.dgwhen||'morning',we:/[wb]/.test(S.dgwhat||'')?{url:WE_URL,ed:S.weEd||'',saw:S.weSaw||''}:null,weekly:isOn('dgwk'),weekday:S.dgwd==null?0:+S.dgwd,morningHour:S.dgh<12?S.dgh:S.packh==null?7:+S.packh,eveningHour:S.dgh>=12?S.dgh:18,open:S.edn&&S.edn.op&&S.edn.k===edKey()?edDay()+edKind():'',lock:isOn('dglock'),pics:!isOn('dsave'),cover:(()=>{try{const a=LEADK&&findStory(LEADK);return a?{t:String(a.title||'').slice(0,160),f:(fof(a).title||'').slice(0,60),n:(typeof DGL!=='undefined'?DGL.length:0),i:(!isOn('dsave')&&/^https:\/\//.test(a.img||''))?a.img:'',at:Date.now(),d:edDay()+edKind()}:null}catch(e){return null}})()},quiet:{enabled:!!(S.qh&&S.qh.on),from:S.qh?+S.qh.from:22,to:S.qh?+S.qh.to:7}}).catch(e=>elog('bgConfigure',e));
  }catch(e){elog('bgSync',e)}
 }
 function alertsSync(){bgSync()}
@@ -23599,6 +23607,8 @@ function readSince(){
   readSince.c={k,n:Object.keys(items).length,h:r};return r;
  }catch(e){elog('readSince',e);return ''}
 }
+const yearAgoHtml=()=>{const m=[...thisDayHtml().matchAll(/<button.*?<\/button>/g)].pop();return m?m[0].replace('<button','<button class="yago"').replace(/<em>([^<·]*?)(?: · ([^<]*))?<\/em>([\s\S]*)<\/button>/,(x,l,s,h)=>`<em>${l.trim()} you read</em> ${h}${s?` <small>${s}</small>`:''}</button>`):''};
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('[data-backi]')))return;const d=document.createElement('dialog');d.id='secm';d.setAttribute('aria-label','Back issues');d.innerHTML=`<div class="secl">${backIssuesHtml()}</div><div class="row"><button type="button" class="tx2" data-x>Close</button></div>`;document.body.append(d);d.addEventListener('click',x=>{if(x.target.closest('[data-x],[data-bi]'))setTimeout(()=>d.close())});d.addEventListener('close',()=>d.remove());d.showModal()});
 function thisDayHtml(){
  try{
   const now=new Date(),out=[];

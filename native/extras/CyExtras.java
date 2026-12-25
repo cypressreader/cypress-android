@@ -665,6 +665,7 @@ public final class CyExtras {
         dout.put("morningHour", clampInt(d == null ? 7 : d.optInt("morningHour", 7), 0, 23));
         dout.put("eveningHour", clampInt(d == null ? 18 : d.optInt("eveningHour", 18), 0, 23));
         dout.put("lock", d == null || d.optBoolean("lock", true));
+        dout.put("open", d == null ? "" : d.optString("open", ""));
         dout.put("pics", d == null || d.optBoolean("pics", true));
         // The day's cover headline (kept short), so the edition notice can show it.
         JSONObject cvIn = d == null ? null : d.optJSONObject("cover");

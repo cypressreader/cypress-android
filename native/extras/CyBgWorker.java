@@ -661,6 +661,8 @@ public class CyBgWorker extends Worker {
             title = "The Daily is ready";
         }
         if (slot == null) return;
+        // The reader already has this edition open in the app: nothing to announce.
+        if (!"dg_w".equals(slot) && (today + ("dg_e".equals(slot) ? "e" : "m")).equals(dg.optString("open", ""))) return;
         if ("dg_m".equals(slot) && !packReady) return; // wait until the overnight pack is built
         long since = System.currentTimeMillis() - ("dg_w".equals(slot) ? 7L * 86400000L : 24L * 3600000L);
         int n = 0;
