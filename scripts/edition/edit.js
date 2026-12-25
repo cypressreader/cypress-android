@@ -46,6 +46,7 @@
  *     editor who refuses most of an issue has misread the stylebook, and the unedited issue is the safer one.
  */
 const fs=require('fs'),path=require('path'),ED=require('./twin');
+const {remember}=require('./remember');
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const WRITE=process.argv.includes('--write'),GIVEN=arg('--edition');
 const EDITION=GIVEN||ED.live();
@@ -106,10 +107,12 @@ function applyVerdicts(f,cards,vs){
  const nos=new Set(cards.map(c=>String(c.no)));
  const stray=Object.keys(vs).filter(k=>!nos.has(String(k)));
  if(stray.length)return{err:'verdicts for stories that are not on the sheet: '+stray.join(', ')+' - nothing written'};
- const out={kept:0,refused:[],dekless:[],sumless:[],partial:[],byRule:{}},drop=new Set(),nodek=new Set(),nosum=new Set(),nosofar=new Set(),part=new Map(),proofs=new Map(),SPOKEN=new Set((f.brief||[]).map(b=>b.l));
+ const out={kept:0,refused:[],dekless:[],sumless:[],partial:[],byRule:{}},drop=new Set(),nodek=new Set(),nosum=new Set(),nosofar=new Set(),part=new Map(),proofs=new Map(),heads=new Map(),SPOKEN=new Set((f.brief||[]).map(b=>b.l));
  for(const c of cards){const v=vs[c.no]||vs[String(c.no)];
   if(!v||v.keep!==true){drop.add(c.link);const rule=(v&&v.rule)||'unread';out.byRule[rule]=(out.byRule[rule]||0)+1;
    out.refused.push({no:c.no,title:c.title,where:c.where[0],rule,why:(v&&v.why)||'no verdict - a story nobody read is not printed'});continue}
+  /* the reader's capitals: the printed headline again with letters raised or lowered, and nothing else changed */
+  if(typeof v.head==='string'&&v.head!==c.title){if(v.head.toLowerCase()===String(c.title).toLowerCase())heads.set(c.link,v.head);else out.sumless.push({no:c.no,title:c.title,what:'the new capitals',why:'the words are not the same'})}
   out.kept++;if(v.dek===false&&c.dek){nodek.add(c.link);out.dekless.push({no:c.no,title:c.title,why:v.why||''})}
   {const p=v.proof||{},off=(what,why)=>out.sumless.push({no:c.no,title:c.title,what,why}),pr={nums:[],notsame:new Set((Array.isArray(v.notsame)?v.notsame:[]).map(Number))};proofs.set(c.link,pr);
    if(c.sum&&v.sum!==false){const w=unproven(c.sum,p.sum,c.text);if(w){nosum.add(c.link);off('the desk\u2019s line',w)}else pr.sum=flat(p.sum)}
@@ -125,6 +128,7 @@ function applyVerdicts(f,cards,vs){
  /* the editing desk's words the editor would not print come off the story wherever it sits, stand-bys included */
  for(const e of f.editions||[])for(const sc of e.sections||[])for(const st of [...(sc.stories||[]),...(sc.spare||[])]){
   const pr=proofs.get(st.l);
+  if(heads.has(st.l)){st.t=heads.get(st.l);out.recased=(out.recased||0)+1}
   if(pr){if(pr.sum)st.sumP=pr.sum;
    if(st.tools&&st.tools.nums){st.tools.nums=st.tools.nums.filter((x,i)=>pr.nums[i]&&(x.p=pr.nums[i]));if(!st.tools.nums.length)delete st.tools.nums;if(!st.tools.terms&&!st.tools.nums)delete st.tools}
    if(st.rep&&pr.notsame.size){const k=st.rep.filter((x,i)=>!i||!pr.notsame.has(i+1)),cut=st.rep.length-k.length;st.rep=k;if(cut){st.sumN=Math.max(k.length,(+st.sumN||0)-cut);if(st.n)st.n=Math.max(k.length,st.n-cut)}}}
@@ -223,6 +227,10 @@ if(process.argv.includes('--selfcheck')){
   const r2=applyVerdicts(g,c2,all2);t('a briefing left under four lines goes',!g.brief&&r2.briefGone===1)}
  {const f=mk();f.editions[0].sections.push({name:'Ideas',places:1,stories:[{t:'Idea one',o:'O',l:'https://x/i1'}],spare:[{t:'Idea two',o:'P',l:'https://x/i2'},{t:'An idea for Christmas',o:'Q',l:'https://x/i3'}]});f.editions[0].sections[0].stories.push(...Array.from({length:20},(_,i)=>({t:'More '+i,o:'O',l:'https://x/m'+i})));f.shelf=[{sec:'Ideas',t:'Old',o:'R',l:'https://x/old',at:'2025-11-01'},{sec:'Ideas',t:'Kept',o:'R',l:'https://x/k',at:'2025-12-20'}];
   const c=lay(f,got),all=Object.fromEntries(c.map(x=>[x.no,{keep:true}]));applyVerdicts(f,c,all);t('a kept piece with no place goes on the shelf; a dated one and one past 30 days do not',JSON.stringify(f.shelf.map(x=>x.l))==='["https://x/k","https://x/i2"]')}
+ {const f=mk(),c=lay(f,got),all=Object.fromEntries(c.map(x=>[x.no,{keep:true}])),no=l=>c.find(x=>x.link===l).no;all[no('https://x/h1')].head='HOME story 1';all[no('https://x/h2')].head='Another story';
+  applyVerdicts(f,c,all);t('capitals are changed only when the letters are the same',f.editions[0].sections[0].stories[1].t==='HOME story 1'&&f.editions[0].sections[0].stories[2].t==='Home story 2')}
+ {const R=require('./remember'),f={date:'2026-12-25',seen:['old'],back:[{o:'Up',at:'2026-12-10'},{o:'Good',at:'2026-12-22'}],editions:[{sections:[{name:'Obituary',stories:[{t:"'Jersey Boys' singer Frankie Valli dies at 92",o:'X',l:'https://x/v'}]},{name:'Back page',stories:[{t:'A',o:'Up',l:'https://x/b'}]}]}]};R.remember(f);
+  t('every printed story is remembered, a death by its name, and the Back page by its site',f.seen.includes(R.h('https://x/v'))&&f.seen.includes('old')&&R.names('Frankie Valli, Four Seasons voice, dead at 92').some(n=>f.seen.includes(n))&&JSON.stringify(f.back)==='[{"o":"Up","at":"2026-12-25"},{"o":"Good","at":"2026-12-22"}]')}
  console.log(bad?bad+' case(s) wrong':'every case behaved');process.exit(bad?1:0)}
 
 const f=JSON.parse(fs.readFileSync(EDITION,'utf8'));
@@ -244,7 +252,7 @@ if(DROPSEC){let n=0;
  const low=counts.find(c=>c.left<10);if(low){console.error(low.name+' would be left with '+low.left+' stories - nothing written');process.exit(2)}
  {const q=prune(f);if(q.pruned)console.log('  '+q.pruned+' briefing/desk pick'+(q.pruned===1?'':'s')+' named a dropped story and came off'+(q.briefGone?' (the briefing went: run brief.js --write)':''))}
  console.log('dropped "'+DROPSEC+'"'+(INED?' from '+INED:'')+': '+n+' stor'+(n===1?'y':'ies'));
- if(WRITE){f.rev=new Date().toISOString();ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */console.log('written, rev '+f.rev+' - run cover.js again')}
+ if(WRITE){remember(f);f.rev=new Date().toISOString();ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */console.log('written, rev '+f.rev+' - run cover.js again')}
  else console.log('(nothing written - add --write)');
  process.exit(0)}
 if(GOT&&OUT){
@@ -269,7 +277,7 @@ if(r.topped)console.log('  '+r.topped+' more kept stand-by stor'+(r.topped===1?'
 if(r.pruned)console.log('  '+r.pruned+' briefing line'+(r.pruned===1?'':'s')+' and desk picks named a refused story and came off'+(r.briefGone?'; under four briefing lines were left, so the briefing went - run brief.js --write for a new one':''));
 if(r.promoted)console.log('  '+r.promoted+' stand-by stor'+(r.promoted===1?'y':'ies')+' took a refused story\u2019s place');
 for(const c of r.counts)console.log('  '+c.name+': '+c.left+' stories'+(r.promoted?' before the stand-bys':''));
-if(WRITE){f.rev=new Date().toISOString();
+if(WRITE){remember(f);f.rev=new Date().toISOString();
  ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
  console.log('written, rev '+f.rev)}
 else console.log('(nothing written - add --write)');

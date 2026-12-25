@@ -3593,3 +3593,4 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - (1.509) SWIPE TO THE NEXT STORY, implemented and unverified on a phone: in a scrolling story swipe left (clearly sideways) on the phone and the Fold; the next story follows the finger, a third of the way or a flick lands it. Swipe right from the middle returns to the story before, at your place. Check slow diagonal scrolling never triggers it.
 - (1.509) Side menu labels at Android's largest text sizes: two in a row, nothing outside the menu. Implemented, unverified on a phone.
 - - [ ] (1.509) After about a week of reading at the same hour, the last page of The Daily offers a quiet note at that hour, once. Yes sets it. No notice comes for an edition you already opened.
+- - [ ] (1.509) World Edition: the cover's top left says Close and goes back; the last page shows every picture of the issue and a tap opens its story; the date reads like DEC 25, NIGHT.

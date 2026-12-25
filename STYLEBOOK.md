@@ -251,12 +251,25 @@ One line of JSON per story number on the reading sheet:
 - `rule` is the section of this stylebook the story fails, so a refusal can be checked afterwards.
 - `why` is one plain sentence a reader could understand.
 - `dek: false` drops the summary line and keeps the story.
+- `head` is the printed headline again with only its capitals put right: `"head": "How RFK Jr. spent his time"`. Send it
+  whenever a word is wrongly large or small. The letters must be the same, or it is ignored.
 - `sum: false` drops the desk's line (2.6) and keeps the story; `sofar: false` drops the story so far.
 
 Say in your note how many stories you read, how many you refused and under which rule, and name any you
 were unsure about. David would rather hear about a story you nearly printed than find it on his phone.
 
 ---
+
+## 6b. Picked by David, 25 December 2026
+
+- **A piece is printed once.** Every story on every page is remembered (`seen` in the issue file, written by `edit.js`),
+  and a death by the person's name. Refuse a repeat that slips through.
+- **The Back page never teases.** A headline that hides its own subject is refused. One site at most twice in seven days.
+- **Around the world** carries at most one story about America's own affairs, and never opens with it unless it is the most
+  reported story of the day. In Explainer, Obituary, Long read and Life, the International Edition takes a story that only
+  matters inside one country only when there is no other good one.
+- **A publisher's `Analysis` or `Opinion` label** is taken off the headline and printed beside its name (`kind`). A story
+  marked `Opinion` belongs only in Review and Ideas; refuse it anywhere else.
 
 ## 7. Changing this book
 

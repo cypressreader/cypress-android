@@ -99,7 +99,7 @@ function build(src){
   const stories=[],spare=[],want=asked||survived;
   /* a gallery is asked for by how many photographs of it may be printed: the first one offered can have a single picture, and when that one is refused the section is lost */
   const shots=st=>((read.get(st.l)||{}).pics||[]).filter(p=>!agency({credit:(p.cap||'')+' '+(p.alt||''),url:p.src})).length;
-  const offer=s.name==='In pictures'?(s.stories||[]).slice().sort((a,b)=>(shots(b)>=4)-(shots(a)>=4)):s.stories||[];
+  const offer=s.name==='In pictures'?(s.stories||[]).slice().sort((a,b)=>(shots(b)>=4)-(shots(a)>=4)):s.name==='Back page'?/* the magazine paints no animals: an animal story that brings its own photograph goes first */(s.stories||[]).slice().sort((a,b)=>(ANIMAL.test(a.t)&&!shots(a))-(ANIMAL.test(b.t)&&!shots(b))):s.stories||[];
   for(const st of offer){
    const r=read.get(st.l);if(!r)continue;            /* pass 1 dropped it: not read, too short, or gated */
    if(s.name==='In pictures'&&!(r.pics||[]).some(p=>!agency({credit:(p.cap||'')+' '+(p.alt||''),url:p.src})))continue;/* a gallery with no photograph we may print is not a gallery (22 Dec 2026): the next one that day takes the place */
@@ -110,12 +110,16 @@ function build(src){
       story was read instead, so that is the one printed - its masthead, its headline, its address */
    const sw=r.swap&&r.swap.l?r.swap:null;
    const o={t:(sw&&sw.t)||st.t,o:(sw&&sw.o)||st.o,l:(sw&&sw.l)||st.l};
+   /* the publisher's own label is taken off the headline and printed beside its name */
+   {const k=/(?:\s[-\u2013\u2014|]\s(analysis|opinion)\s*$)|^(analysis|opinion)\s*[:|]\s/i.exec(o.t);if(k){o.kind=(k[1]||k[2]).replace(/^./,c=>c.toUpperCase()).replace(/.$/,c=>c.toLowerCase());o.t=o.t.replace(/^(analysis|opinion)\s*[:|]\s+/i,'')}}
    o.t=strayCaps(sentenceCase(tidyHead(o.t,o.o),r.text),r.text);
    o.o=OUTLET[String(o.o||'').toLowerCase()]||o.o;
    /* THE WRITER IS CREDITED BESIDE THE SITE (David, 9 Dec 2026: 'We need to make sure we give both the site and the
       author credit'). The feed's author, else the page's own (gather.js); for a swapped story only the page that was
       read. A name that is only the site's own, a desk, or a web address is no byline. */
-   {let w=byline((sw?r.by:(st.by||r.by)),o.o);
+   /* the story page's own name first: a 'By' line at the top of the text, then what the page shows; the list's name only when the page gives none (Forbes India and BusinessWorld printed a posting account, 25 Dec 2026) */
+   {const top=(/^\s*By ([A-Z][\p{L}.’'-]*(?: (?:de|la|van|von|bin|al|[A-Z][\p{L}.’'-]*)){1,4})(?=\s*(?:,|\||\n|$| and ))/u.exec(String(r.text||'').split(/\n/)[0].slice(0,120))||[])[1];
+    let w=byline(top||'',o.o)||byline(r.by,o.o)||(sw?'':byline(st.by,o.o));
     if(w&&w.length<=80&&!/^https?:|\/\//i.test(w)&&w.toLowerCase()!==String(o.o||'').toLowerCase()
      &&!/^(staff|staff writers?|editors?|editorial|admin(istrator)?|news ?desk|web ?desk|newsroom|guest|contributor)$/i.test(w))o.by=w}
    const ph=pics.get(st.l);
@@ -298,6 +302,7 @@ const tidyHead=(t,outlet)=>{let x=String(t||'').replace(/\s+/g,' ').trim();
    article itself capitalizes in the middle of a sentence (a name: Italian Space Agency, Cisco Secure Email Gateway),
    anything with a second capital or a digit (NASA, iPhone, F-35), the first word, and the word after a colon. With
    no article text nothing is changed: a name lowered by guesswork is worse than a capital too many. */
+const ANIMAL=/\b(dogs?|pupp(?:y|ies)|cats?|kittens?|horses?|birds?|owls?|bears?|wolves|wolf|whales?|dolphins?|seals?|otters?|foxe?s?|elephants?|tigers?|lions?|pandas?|penguins?|turtles?|tortoises?|sharks?|octopus|rabbits?|deer|goats?|sheep|cows?|pigs?|parrots?|animals?|zoo)\b/i;
 const SMALL=/^(a|an|the|to|of|in|on|for|and|or|but|nor|at|by|as|is|are|be|with|from|into|its|it|so|if|than|that|vs)$/i;
 const sentenceCase=(t,text)=>{const w=String(t||'').split(' '),body=String(text||'').split(t).join(' ');
  const long=w.slice(1).filter(x=>/^[A-Za-zÀ-ɏ]{4,}/.test(x));
@@ -309,8 +314,9 @@ const sentenceCase=(t,text)=>{const w=String(t||'').split(' '),body=String(text|
  /* inside quotation marks the words are a title or somebody's own: left as they are */
  const q=[];{let close='';w.forEach((x,i)=>{const o=/^[("“‘']*?(["“‘'])(?=[A-Za-z0-9])/.exec(x);if(!close&&o){const c={'“':'”','‘':'’','"':'"',"'":"'"}[o[1]];if(w.slice(i).some(y=>y.replace(/[.,;:!?)]+$/,'').endsWith(c)&&(y!==x||y.length>2)))close=c}q[i]=!!close;if(close&&x.replace(/[.,;:!?)]+$/,'').endsWith(close))close=''})}
  /* the word before ends a sentence, or is an initial or a title (Michael B. Jordan, Dr. King). U.S. and D.C. end nothing. */
- const after=p=>/[:?!…]["”’)]?$/.test(p)||(/\.["”’)]?$/.test(p)&&!/^\W*([A-Za-z]\.){2,}\W*$/.test(p)&&!/^(vs|no|v)\.$/i.test(p));
- return w.map((x,i)=>{
+ const after=p=>!/^\W*(Jr|Sr)\.["”’)]?$/.test(p)&&/[:?!…]["”’)]?$/.test(p)||(/\.["”’)]?$/.test(p)&&!/^\W*([A-Za-z]\.){2,}\W*$/.test(p)&&!/^(vs|no|v)\.$/i.test(p));
+ const one=(x,i)=>{
+  if(/^\([A-Z]/.test(x)&&i&&!q[i])return '('+one(x.slice(1),i);/* a word after an opening bracket is a word like any other */
   if(i===0||q[i]||after(w[i-1])||!/^([A-Z]|\d+-[A-Z])/.test(x)||/^(Mrs?|Ms|Mx|Dr|St|Sen|Gov|Rep|Prof|Gen|Sgt|Lt|Capt|Rev|Jr|Sr)\./.test(x))return x;
   const c=bare(x);
   if(SMALL.test(c)&&!/^(vitamin|plan|serie|grade|hepatitis|class|section|group|type|title)$/i.test(w[i-1])&&w[i+1])return named(x+' '+bare(w[i+1]))?x:low(x);
@@ -318,7 +324,8 @@ const sentenceCase=(t,text)=>{const w=String(t||'').split(' '),body=String(text|
   if(/^[A-Z0-9][a-z0-9]*(-[A-Za-z0-9][a-z0-9]*)+$/.test(c)&&!named(c))/* Drought-Prone, 35-Year-Old; Merriam-Webster and the Belgium of Belgium-Sized are names */
    return x.split('-').map(p=>/^[A-Z][a-z]/.test(p)&&!named(bare(p))?low(p):p).join('-');
   if(/[A-Z].*[A-Z]|\d/.test(x)||named(c))return x;
-  return low(x)}).join(' ')};
+  return low(x)};
+ return w.map(one).join(' ')};
 
 /* A CAPITAL LEFT IN THE MIDDLE OF A PLAIN SENTENCE ('a remarkable Telescope breakthrough', 'Update your iPhone Now') is lowered when the story itself
    writes the word small more often than large; 'TESLA' is written the way the story writes it. A capital beside another capital is a name and stays. */
@@ -365,11 +372,8 @@ const shape=e=>({
  sections:e.sections
 });
 
-/* what the feature pages have printed lately, so pick.js (which gives them a week to choose from) does not
-   offer the same essay again: this issue's, then the last file's, newest first, 300 at most */
-const weH=l=>{let h=5381;for(const c of String(l))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
-const slowN=new Set((cand.editions||[]).flatMap(e=>e.sections.filter(s=>s.slow).map(s=>s.name)));
-const seen=[...new Set([...built.flatMap(e=>e.sections.filter(s=>slowN.has(s.name)).flatMap(s=>s.stories.map(st=>weH(st.l)))),...(()=>{try{return JSON.parse(fs.readFileSync(DOCS,'utf8')).seen||[]}catch(e){return []}})()])].slice(0,300);
+/* edit.js writes the memory last, after the final check (remember.js); until then the last issue's travels on */
+const seen=(()=>{try{return JSON.parse(fs.readFileSync(DOCS,'utf8')).seen||[]}catch(e){return []}})(),back=(()=>{try{return JSON.parse(fs.readFileSync(DOCS,'utf8')).back||[]}catch(e){return []}})();
 /* the method page names the desk's line only in an issue that carries one (the app labels it and has a switch for it) */
 /* corrections (scripts/edition/correct.js) are printed for a day and a half: an edition lasts half a day, so one made late is carried into the next */
 const fixes=(()=>{try{return (JSON.parse(fs.readFileSync(DOCS,'utf8')).corrections||[]).filter(x=>x&&x.text&&Date.now()-Date.parse(x.at)<36*3600e3)}catch(e){return []}})();
@@ -377,7 +381,7 @@ const fixes=(()=>{try{return (JSON.parse(fs.readFileSync(DOCS,'utf8')).correctio
 const shelf=(()=>{try{return JSON.parse(fs.readFileSync(DOCS,'utf8')).shelf||[]}catch(e){return []}})();
 const hasSum=built.some(e=>e.sections.some(s=>s.stories.some(st=>st.sum)));
 const file={
- ...(fixes.length?{corrections:fixes}:{}),seen,...(shelf.length?{shelf}:{}),format:1,date:DATE,issue,rev:new Date().toISOString(),sampled:cand.sampled||0,
+ ...(fixes.length?{corrections:fixes}:{}),seen,...(back.length?{back}:{}),...(shelf.length?{shelf}:{}),format:1,date:DATE,issue,rev:new Date().toISOString(),sampled:cand.sampled||0,
  /* THE RULES, IN FULL: one short line for each fact (25 Dec 2026, David's pick; it was 480 words of report). The app prints them under a short letter
     signed Cy. Every machine-made thing is still named here, and each is labeled where it appears. */
  method:[

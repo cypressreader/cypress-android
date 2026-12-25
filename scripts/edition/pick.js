@@ -251,7 +251,9 @@ const DESK=[
  /* IDEAS: an essay or an argument about how things are - shorter than a Long read, which chooses first from the same shelf */
  {name:'Ideas',n:1,slow:1,outlets:['Aeon','Big Think','Farnam Street','Wait But Why','Ness Labs','Mark Manson','James Clear','Cal Newport','Undark Magazine','Nautilus','JSTOR Daily','Knowable Magazine','Quanta Magazine','Psyche'],
   not:new RegExp(SPORTY.source+'|^\\d+\\b|\\b(podcast|episode|newsletter|quiz|book club|webinar)\\b','i')},
- {name:'Back page',n:1,cats:['Good news']},
+ /* a headline that hides its own subject is a tease, and this magazine prints none (STYLEBOOK 2.4) */
+ {name:'Back page',n:1,cats:['Good news'],outlets:['Atlas Obscura','Smithsonian','Mongabay','Reasons to Be Cheerful'],
+  not:new RegExp(newsNot.source+"|\\b(doing something|the answer (was|is|will)|can['’]t (unsee|unhear|stop)|you won['’]t believe|what happened next|here['’]s (why|what)|this (one|simple|is why|is what)|for the best reason|had no idea|didn['’]t expect|reason will|blew (up|my)|wait (for|until))\\b",'i')},
 ];
 
 /* TWO EDITIONS, AND THE SECOND IS ITS OWN MAGAZINE AT THE FRONT (David, 2026-11-28: "Make the International
@@ -291,6 +293,21 @@ const INTL=[
  {name:'Business',find:MONEY,not:newsNot,n:3,
   outlets:['The Guardian Business','BBC Business','Reuters','The Economist','City A.M.','BusinessWorld Online','The Hindu BusinessLine','Business Today','Forbes India','CNBC','Fortune','FlightGlobal']},
  ...DESK.filter(d=>!['Home','World','Business'].includes(d.name))];
+const BACKHALF=new Set(['Review','Explainer','In pictures','Obituary','Back page']);
+/* AMERICA'S HOME NEWS STAYS ON AMERICA'S PAGES (David's pick, 25 Dec 2026). A story about America alone (no other country in the headline): at most one in
+   Around the world, first only when it is the most reported story of the day; in the International edition's Explainer, Obituary, Long read and Life it waits
+   until another good one has been looked for (`last`: the second pass). No third story about one country while another country's waits. In Business, a
+   headline built on one country's initials waits the same way. */
+const LANDS={America:USA,Britain:/\b(UK|Britain|British|England|Scotland|Wales|London)\b/,China:/\b(China|Chinese|Beijing)\b/,Russia:/\b(Russian?s?|Moscow|Putin|Kremlin)\b/,Ukraine:/\b(Ukrain\w+|Kyiv|Zelensk\w+)\b/,Israel:/\b(Israelis?|Israel|Netanyahu|Gaza|West Bank|Palestin\w+|Hamas)\b/,Iran:/\b(Iran\w*|Tehran)\b/,India:/\b(India|Indian|Delhi|Mumbai|Modi)\b/,Japan:/\b(Japan\w*|Tokyo)\b/,Korea:/\b(Korean?|Seoul|Pyongyang)\b/,France:/\b(France|French|Paris|Macron)\b/,Germany:/\b(German\w*|Berlin)\b/,Australia:/\b(Australian?s?|Sydney|Melbourne)\b/,Canada:/\b(Canad\w+|Ottawa|Toronto)\b/,Mexico:/\b(Mexic\w+)\b/,
+ else:/\b(Europe\w*|EU|Taiwan\w*|Pakistan\w*|Afghan\w*|Syria\w*|Leban\w*|Yemen\w*|Iraq\w*|Turk(?:ey|ish)|Egypt\w*|Saudi|Africa\w*|Nigeria\w*|Kenya\w*|Sudan\w*|Congo\w*|Ethiopia\w*|Brazil\w*|Argentin\w*|Venezuel\w*|Colombia\w*|Cuba\w*|Greenland|Denmark|Danish|Poland|Polish|Spain|Spanish|Ital(?:y|ian\w*)|Ireland|Irish|Netherlands|Dutch|Belgi\w+|Swed\w+|Norw\w+|Finland|Finnish|Greece|Greek|Hungar\w+|Romania\w*|Serbia\w*|Philippin\w*|Vietnam\w*|Thai\w*|Indonesia\w*|Malaysia\w*|Singapore|Myanmar|Bangladesh\w*|Sri Lanka\w*|Nepal\w*|New Zealand|Peru\w*|Chile\w*|Haiti\w*|Vatican|Pope|NATO|UN|United Nations)\b/};
+const landsOf=t=>Object.keys(LANDS).filter(k=>LANDS[k].test(t||'')),homeUS=t=>{const l=landsOf(t);return l.length===1&&l[0]==='America'};
+const INITIALS=/\b(?!(?:US|USA|UK|EU|UN|UAE|AI|CEOs?|CFO|IPOs?|GDP|OPEC|IMF|ECB|WTO|NATO|IBM|BMW|EVs?|SUVs?|TV|IT|HSBC|UBS|BP|TSMC|LG|ESG|ETFs?|OECD|BRICS|LNG|PCs?|CNBC|BBC)\b)[A-Z]{3,6}\b/;
+const PASS=(d,g,mine,id,top,last)=>{if(id!=='int')return false;const t=g.title||'',T=x=>x.title||x.t||'';
+ if(d.name==='Around the world'){if(homeUS(t)&&(mine.some(x=>homeUS(T(x)))||!mine.length&&g.link!==(top||{}).link))return true;
+  if(!last){const l=landsOf(t).filter(k=>k!=='else')[0];if(l&&mine.filter(x=>landsOf(T(x))[0]===l).length>=2)return true}return false}
+ if(last)return false;
+ if(/^(Explainer|Obituary|Long read|Life)$/.test(d.name))return homeUS(t);
+ return d.name==='Business'&&INITIALS.test(t)};
 const EDITIONS=[
  {id:'us',name:'US Edition',regions:['US'],fallback:true,desk:DESK},
  {id:'int',name:'International Edition',
@@ -514,9 +531,12 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     so inside 36 hours Ideas found nothing and Long read one story (trial, 29 Nov). A desk marked `slow` takes
     anything from the last seven days - and because that would print the same essay in fourteen issues running,
     the edition file carries `seen`, a short list of what those pages have already printed (compose.js keeps it). */
- const weH=l=>{let h=5381;for(const c of String(l))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
- let SEEN=new Set(),SHELF=[];if(!RP)try{const L=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../docs/app/world-edition.json'),'utf8'));SEEN=new Set(L.seen||[]);SHELF=(L.shelf||[]).filter(x=>x&&x.l&&x.t)}catch(e){}
- const stale=(d,g)=>d.slow?SEEN.has(weH(g.link))||now-(g.date||now)>(d.month?720:168)*HOUR:(now-(g.date||now))>HOURS*HOUR;
+ const {h:weH,names}=require('./remember');
+ const BACK=new Map();let SEEN=new Set(),SHELF=[];if(!RP)try{const L=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../docs/app/world-edition.json'),'utf8'));SEEN=new Set(L.seen||[]);for(const x of L.back||[])if(now-Date.parse(x.at)<7*24*36e5)BACK.set(x.o,(BACK.get(x.o)||0)+1);SHELF=(L.shelf||[]).filter(x=>x&&x.l&&x.t)}catch(e){}
+ /* printed once is printed: the back half never repeats a piece, nor an obituary a person; a news page may return to a story only through a report it has not printed (`fresh`) */
+ const once=(d,g)=>SEEN.has(weH(g.link))||d.name==='Obituary'&&names(g.title).some(n=>SEEN.has(n))||d.name==='Back page'&&(BACK.get(g.outlet)||0)>=2;
+ const fresh=(d,g)=>{if(!g||!SEEN.has(weH(g.link)))return g;if(d.slow||BACKHALF.has(d.name))return null;const m=g.more.find(x=>x.l&&d.from.has(outletOf[x.f])&&!SEEN.has(weH(x.l)));return m?asLead(g,m):null};
+ const stale=(d,g)=>(d.slow||BACKHALF.has(d.name))&&once(d,g)||now-(g.date||now)>(d.slow?(d.month?720:168):HOURS)*HOUR;
  for(const g of groups){
   const age=(now-(g.date||now))/HOUR;
   g.score=g.n+(age<=6?1:0)-(age>24?1:0);
@@ -567,7 +587,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
    const mine=[];
    for(let g of groups){
     if(mine.length>=d.n)break;
-    if(used.has(g.link)||stale(d,g)||!(g=ourLead(d,g))||used.has(g.link))continue;
+    if(used.has(g.link)||stale(d,g)||!(g=fresh(d,ourLead(d,g)))||used.has(g.link)||PASS(d,g,mine,E.id,groups[0]))continue;
     /* a desk that is a kind of story only takes a headline that is that kind */
     /* not a story on any desk, whatever the feed called it */
     if(notAStory(g.title,g.link))continue;
@@ -622,7 +642,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
    const mine=got.get(d.name)||[];let extra=0;
    for(let g of groups){
     if(extra>=max)break;
-    if(used.has(g.link)||stale(d,g)||!(g=ourLead(d,g))||used.has(g.link))continue;
+    if(used.has(g.link)||stale(d,g)||!(g=fresh(d,ourLead(d,g)))||used.has(g.link)||PASS(d,g,mine,E.id,groups[0],1))continue;
     if(notAStory(g.title,g.link))continue;
     if(d.find&&!d.find.test(g.title||''))continue;
     if(d.not&&d.not.test(g.title||''))continue;
