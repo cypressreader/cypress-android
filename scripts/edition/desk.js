@@ -46,7 +46,7 @@
  * THE KEY is ANTHROPIC_API_KEY, a GitHub repository secret. It is never in the app and never in this repository.
  * THE MODEL is DESK_MODEL, or claude-sonnet-5-5 (David, 6 Dec 2026: 'Go cheaper, if it was opus go sonnet'; the first real build on Opus cost $0.65).
  */
-const fs=require('fs'),path=require('path');
+const fs=require('fs'),path=require('path'),{company,distinct}=require('./company');
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const WRITE=process.argv.includes('--write');
 const MODEL=process.env.DESK_MODEL||'claude-sonnet-5-5';
@@ -106,10 +106,10 @@ function gate(S,P,M,reply){
  for(const r of rows){const a=S[r.id];if(!a){if(r&&r.id)no(r.id,'answer','is for a story that is not on the list');continue}
   const o={};
   /* what was on the table for this story, and from how many outlets */
-  const src=[a.t,a.dek||''],voices=new Set([low(a.o)]);
-  for(const s of a.sibs||[]){src.push(s.t||'',s.d||'');if(s.o&&(s.t||s.d))voices.add(low(s.o))}
-  for(const b of folded[r.id]||[]){const x=S[b];src.push(x.t,x.dek||'');voices.add(low(x.o));for(const s of x.sibs||[]){src.push(s.t||'',s.d||'');if(s.o)voices.add(low(s.o))}}
-  for(const b of pooled[r.id]||[]){src.push(P[b].t);for(const v of P[b].outlets||[])voices.add(low(v))}
+  const src=[a.t,a.dek||''],voices=new Set([company(a.o)]);
+  for(const s of a.sibs||[]){src.push(s.t||'',s.d||'');if(s.o&&(s.t||s.d))voices.add(company(s.o))}
+  for(const b of folded[r.id]||[]){const x=S[b];src.push(x.t,x.dek||'');voices.add(company(x.o));for(const s of x.sibs||[]){src.push(s.t||'',s.d||'');if(s.o)voices.add(company(s.o))}}
+  for(const b of pooled[r.id]||[]){src.push(P[b].t);for(const v of P[b].outlets||[])voices.add(company(v))}
   const SRC=src.join(' \n ');
   const line=String(r.line||'').replace(/\s+/g,' ').trim();
   if(line){
@@ -118,8 +118,9 @@ function gate(S,P,M,reply){
     ||(s=>s?'"'+s+'" is not in what the outlets said':'')(stray(line,SRC));
    if(bad)no(r.id,'line',bad);else{o.sum=line;o.sumN=voices.size;
     /* the reports behind the line, for a reader who wants to check it: outlet, its own headline, its link */
-    const rep=[],add=x=>{if(x&&x.o&&x.t&&/^https?:/.test(x.l||'')&&!rep.some(y=>low(y.o)===low(x.o)))rep.push({o:x.o,t:String(x.t).replace(/\s+/g,' ').trim().slice(0,160),l:x.l})};
+    const all=[],add=x=>{if(x&&x.o&&x.t&&/^https?:/.test(x.l||''))all.push({o:x.o,t:String(x.t).replace(/\s+/g,' ').trim().slice(0,160),l:x.l})};
     for(const x of [a,...(folded[r.id]||[]).map(b=>S[b])]){add(x);(x.sibs||[]).forEach(add)}
+    const rep=distinct(all);/* one report from each company (company.js) */
     if(rep.length>1)o.rep=rep.slice(0,24)}
   }
   if(FMT.includes(r.fmt))o.fmt=r.fmt;else if(r.fmt)no(r.id,'kind','"'+r.fmt+'" is not one of the kinds');
@@ -158,16 +159,16 @@ function applyJoins(cand,idOf,S,P,joins,pools){
   for(const [r,ms] of cluster){
    /* the one that stays: a desk's own choice before a stand-by, then the most reported, then the first met */
    ms.sort((x,y)=>(!!x.st.spare-!!y.st.spare)||(y.st.n-x.st.n)||(x.si-y.si)||(x.ti-y.ti));
-   const keep=ms[0],have=new Set((keep.st.outlets||[keep.st.o]).map(low));let add=0;
+   const keep=ms[0],have=new Set((keep.st.outlets||[keep.st.o]).map(company));let add=0;
    for(const m of ms.slice(1)){
-    for(const v of m.st.outlets||[m.st.o])if(!have.has(low(v))){have.add(low(v));(keep.st.outlets=keep.st.outlets||[keep.st.o]).push(v);add++}
+    for(const v of m.st.outlets||[m.st.o])if(!have.has(company(v))){have.add(company(v));(keep.st.outlets=keep.st.outlets||[keep.st.o]).push(v);add++}
     keep.st.sibs=(keep.st.sibs||[]).concat([{o:m.st.o,l:m.st.l,t:m.st.t,img:m.st.img||'',...(m.st.dek?{d:m.st.dek}:{})}],m.st.sibs||[])
      .filter((s,i,a)=>s.l!==keep.st.l&&a.findIndex(z=>z.l===s.l)===i).slice(0,4);
     m.sec.stories.splice(m.sec.stories.indexOf(m.st),1);
     said.push(E.name+': "'+m.st.t.slice(0,60)+'" ('+m.st.o+', '+m.sec.name+') is the same story as "'+keep.st.t.slice(0,60)+'" ('+keep.st.o+', '+keep.sec.name+')');
    }
    const ps=new Set();for(const m of ms)for(const p of pooled[m.id]||[])ps.add(p);
-   for(const p of ps){let got=0;for(const v of P[p].outlets||[])if(!have.has(low(v))){have.add(low(v));(keep.st.outlets=keep.st.outlets||[keep.st.o]).push(v);got++}
+   for(const p of ps){let got=0;for(const v of P[p].outlets||[])if(!have.has(company(v))){have.add(company(v));(keep.st.outlets=keep.st.outlets||[keep.st.o]).push(v);got++}
     add+=Math.min(got,P[p].n||got);
     if(got)said.push(E.name+': "'+keep.st.t.slice(0,60)+'" was also told as "'+P[p].t.slice(0,60)+'" (+'+Math.min(got,P[p].n||got)+')')}
    if(add){keep.st.n=(keep.st.n||1)+add;touched.add(keep.sec)}
@@ -315,6 +316,8 @@ function selfcheck(){
  const missing=Object.keys(S).filter(id=>!answered.has(id)).length;
  const said=applyJoins(cand,idOf,S,P,g.joins,g.pools);
  const byLink={};for(const id in g.out)byLink[S[id].l]=g.out[id];
+ /* the line never claims more outlets than the story's own count */
+ for(const E of cand.editions||[])for(const sec of E.sections||[])for(const st of sec.stories||[]){const o=byLink[st.l];if(o&&o.sumN&&st.n)o.sumN=Math.max(2,(o.rep||[]).length,Math.min(o.sumN,st.n))}
  const n=k=>Object.values(g.out).filter(o=>o[k]).length;
  console.log('desk: '+n('sum')+' lines written, '+n('sofar')+' with the story so far, '+n('tags')+' tagged, '+said.length+' joins'
   +(missing?', '+missing+' stories got no answer':'')+'; '+g.refused.length+' answers refused by the checker.');

@@ -3550,3 +3550,4 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - After three days away: "While you were away" stands under the cover, with "Read these".
 - A fresh install: the first screen shows today's magazine cover and "Read today's issue".
 - A story's lead photo carries its caption and who took it, also after the story was saved for offline.
+- World Edition (rounds 4, needs the next real issue): a summary's "made with AI" line opens a box with the sentence from the story; the editor's page is a letter signed Cy with the rules under it; a painted animal only where the headline is about one; the evening issue has a Long read, From the archive and Ideas.

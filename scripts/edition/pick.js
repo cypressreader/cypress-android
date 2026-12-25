@@ -23,6 +23,7 @@
  *   node scripts/edition/pick.js --json cand.json     # write the candidates for gather.js
  *   node scripts/edition/pick.js --hours 48           # how far back a story may be (default 36)
  */
+const {company}=require('./company');
 const fs=require('fs'),path=require('path'),https=require('https'),{openApp}=require('./app');
 
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
@@ -245,7 +246,7 @@ const DESK=[
  {name:'Obituary',n:1,any:1,first:1,
   find:/\b(dies|died|dead) at \d{2,3}\b(?!\s+[A-Z])|\b(dies|died) aged \d{2,3}\b|\bobituary\b|\b(19|20)\d\d\s*[\u2013\u2014-]\s*20\d\d\b/i,
   not:/\b(found dead|shot dead|stabbed|crash|fire|collapse|accident|police|suspect|arrest\w*|charged)\b/i},
- {name:'Long read',not:SPORTY,n:1,slow:1,cats:['Knowledge'],
+ {name:'Long read',not:SPORTY,n:1,slow:1,month:1,/* a month to look back over: too few long pieces come in a week (25 Dec 2026) */cats:['Knowledge'],
   outlets:['Longreads','Aeon','Knowable Magazine','Wait But Why','Farnam Street','Quanta Magazine','Granta','JSTOR Daily','Nautilus','The Atlantic']},
  /* IDEAS: an essay or an argument about how things are - shorter than a Long read, which chooses first from the same shelf */
  {name:'Ideas',n:1,slow:1,outlets:['Aeon','Big Think','Farnam Street','Wait But Why','Ness Labs','Mark Manson','James Clear','Cal Newport','Undark Magazine','Nautilus','JSTOR Daily','Knowable Magazine','Quanta Magazine','Psyche'],
@@ -417,9 +418,9 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     is the finished list of groups. Each batch is parsed, filtered and thrown away; what is kept is the small
     part of every story the edition needs. */
  await page.evaluate(()=>{window.__we=[]});
- const BATCH=20;
+ const BATCH=20,LONG=new Set(DESKS.filter(d=>d.month).flatMap(d=>[...d.from]));
  for(let i=0;i<ok.length;i+=BATCH){
-  const part=ok.slice(i,i+BATCH).map(g=>({f:{id:g.f.id,url:g.f.url,title:g.f.title},xml:g.xml}));
+  const part=ok.slice(i,i+BATCH).map(g=>({f:{id:g.f.id,url:g.f.url,title:g.f.title,month:LONG.has(g.f.outlet)},xml:g.xml}));
   await page.evaluate(({part,hours})=>{
    const cut=Date.now()-Math.max(hours,168)*36e5;/* a week is read; each desk then applies its own window (see `slow`) */
    /* the app's own filters, so the edition refuses what the lists already refuse: a shopping deal, a promo for
@@ -444,7 +445,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
    for(const g of part){
     let r=null;try{r=parse(g.xml,{id:g.f.id,url:g.f.url,title:g.f.title})}catch(e){continue}
     for(const a of (r&&r.list)||[]){
-     if(!a.date||a.date<cut)continue;
+     if(!a.date||a.date<(g.f.month?Date.now()-720*36e5:cut))continue;
      if(junkItem(a)||dealItem(a)||promoItem(a)||notNews(a))continue;
      /* only what the edition needs from a story, so a day's worth fits in the page */
      window.__we.push({feedId:a.feedId,title:a.title,link:a.link,date:a.date,img:a.img||'',summary:a.summary||'',author:a.by||a.author||''});
@@ -494,10 +495,10 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     that danger grows with every outlet added. Identical headlines therefore count once. */
  const plain=t=>String(t||'').toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
  for(const g of groups){
-  const voices=new Map();/* outlet -> its headline, so one outlet cannot vote twice either */
-  voices.set(outletOf[g.feedId]||'',plain(g.title));
-  for(const m of g.more){const o=outletOf[m.f];if(o&&!voices.has(o))voices.set(o,plain(m.t))}
-  voices.delete('');
+  const voices=new Map(),houses=new Set();/* outlet -> its headline, so one outlet cannot vote twice either; nor can two desks of one company (company.js, 25 Dec 2026) */
+  const vote=(o,t)=>{const h=company(o);if(o&&!houses.has(h)){houses.add(h);voices.set(o,plain(t))}};
+  vote(outletOf[g.feedId],g.title);
+  for(const m of g.more)vote(outletOf[m.f],m.t);
   g.outlets=[...voices.keys()];
   g.wire=new Set([...voices.values()]).size<voices.size;/* at least two told it in the very same words */
   g.n=new Set([...voices.values()]).size;
@@ -514,8 +515,8 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     anything from the last seven days - and because that would print the same essay in fourteen issues running,
     the edition file carries `seen`, a short list of what those pages have already printed (compose.js keeps it). */
  const weH=l=>{let h=5381;for(const c of String(l))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
- let SEEN=new Set();if(!RP)try{SEEN=new Set(JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../docs/app/world-edition.json'),'utf8')).seen||[])}catch(e){}
- const stale=(d,g)=>d.slow?SEEN.has(weH(g.link)):(now-(g.date||now))>HOURS*HOUR;
+ let SEEN=new Set(),SHELF=[];if(!RP)try{const L=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../docs/app/world-edition.json'),'utf8'));SEEN=new Set(L.seen||[]);SHELF=(L.shelf||[]).filter(x=>x&&x.l&&x.t)}catch(e){}
+ const stale=(d,g)=>d.slow?SEEN.has(weH(g.link))||now-(g.date||now)>(d.month?720:168)*HOUR:(now-(g.date||now))>HOURS*HOUR;
  for(const g of groups){
   const age=(now-(g.date||now))/HOUR;
   g.score=g.n+(age<=6?1:0)-(age>24?1:0);
@@ -661,6 +662,13 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   for(const d of E.desk)await more(d,d.n>=5?d.n:Math.max(2,d.n+1),{spare:1});
   /* printed in the order they are written, whatever order they chose in */
   for(const d of E.desk)sections.push({name:d.name,places:d.n,...(d.slow?{slow:1}:{}),stories:got.get(d.name)||[]});
+  /* THE SHELF (David's pick, 25 Dec 2026: every evening issue has a Long read, a piece From the archive and an Ideas piece). Pieces the
+     reviewer read and kept but had no place for wait in the issue file for up to 30 days (edit.js writes `shelf`). The evening issue offers
+     two of them on each of those pages as its last stand-bys: opened and read again like the rest, so a page that vanished or a piece that
+     went out of date never prints. Mornings may stay short. */
+  if(!RP&&+new Date(now).toLocaleString('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'})>=12)for(const sec of sections){
+   const have=new Set(sections.flatMap(s=>s.stories.map(x=>x.l)));
+   for(const x of SHELF.filter(x=>x.sec===sec.name&&!have.has(x.l)&&!SEEN.has(weH(x.l))).slice(0,2))sec.stories.push({t:x.t,o:x.o,l:x.l,n:1,dek:x.dek||'',img:'',date:Date.parse(x.pd)||0,outlets:[x.o],...(x.by?{by:x.by}:{}),sibs:[],spare:1})}
   editions.push({id:E.id,name:E.name,regions:E.regions,fallback:!!E.fallback,sections});
  }
  /* the US edition is the one printed in the report and the one the old files called "sections" */
@@ -686,7 +694,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
  /* THE REST OF THE DAY, for the editing desk (desk.js): every story two or more newsrooms told, whether or not a
     desk took it. group() only joins headlines that are nearly the same words, so one event can sit here as two
     or three groups; the desk reads this list to find them and add their newsrooms to the story's count. */
- const rest=groups.filter(g=>g.n>=2).sort((a,b)=>b.n-a.n).slice(0,250).map(g=>({t:ownWords(g.title,g.outlet),l:g.link,n:g.n,outlets:g.outlets}));
+ const rest=groups.filter(g=>g.n>=2&&now-(g.date||now)<168*HOUR).sort((a,b)=>b.n-a.n).slice(0,250).map(g=>({t:ownWords(g.title,g.outlet),l:g.link,n:g.n,outlets:g.outlets}));
  if(OUT){fs.writeFileSync(OUT,JSON.stringify({picked:new Date().toISOString(),hours:HOURS,sampled,
    lead:lead?[lead.si,lead.ti]:null,sections,editions,pool:rest},null,1));console.log('written to '+OUT)}
  await app.close();

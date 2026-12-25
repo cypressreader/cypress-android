@@ -128,6 +128,12 @@ The line under the headline is the publisher's own, from its feed. **Drop the li
 
 ### 2.6 Is the desk's line true to the story?
 
+**Every line a machine wrote needs its proof (25 Dec 2026, David's pick).** The sheet prints the whole story for these. For the
+desk's line, the spoken line and each key number, copy the one sentence of the story that says the same thing, word for word:
+`"proof":{"sum":"...","say":"...","nums":["...",""]}`. Check who did it, when, how many and in what order. If no sentence says it, or
+the story says it less surely (could, likely, police said), leave it empty: the line comes off and the publisher's own line stands.
+The sheet also lists the reports that were counted: `"notsame":[2]` takes out one that is about a different event.
+
 Some stories also carry **the desk's line**: one sentence written by the editing desk (a Claude call in the
 build, `scripts/edition/desk.js`) from the headlines and feed summaries of several outlets. It is the only
 sentence in the magazine that no publisher wrote, so it is held to the hardest test, and you are the only one
@@ -179,7 +185,7 @@ The full rules live beside the code that uses them, and they are part of this st
 - **Photographs** — `scripts/edition/photos.js`, top of file: the one question before the six marks (*is it
   a photograph of this story?*), the six marks (logo, text, child, body, grief, mugshot), and *what is not
   a reason to refuse*.
-- **Drawings** — `scripts/edition/draw.js`, top of file: no people, no lettering, nothing that does not say
+- **Drawings** — `scripts/edition/draw.js`, top of file: no people, no lettering, an animal only when the headline is about it (25 Dec 2026), nothing that does not say
   what the story says. Only on the pages named there **(David)**.
 - **The cover** — `scripts/edition/cover.js`, top of file: every edition carries a cover picture
   **(David, 2026-11-28)**, chosen in a fixed order. The editor checks it; the editor does not choose it.

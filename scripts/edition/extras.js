@@ -86,7 +86,7 @@ function apply(f,g){const fill=new Set(g.filler);let moved=0;
  const T=new Map();for(const e of f.editions||[])for(const sc of e.sections||[])for(const x of sc.stories||[])T.set(x.l,x.t);
  /* each with its headline, so the phone can match a story it holds under a slightly different address */
  f.desk3={good:g.good.map(l=>({l,t:T.get(l)})),num:g.num.map(x=>({l:x.l,t:T.get(x.l),n:x.n})),filler:g.filler.map(l=>({l,t:T.get(l)}))};
- if(moved&&Array.isArray(f.method)&&!f.method.some(m=>/reading order/.test(m)))f.method.push('Within a section, the reading order of the stories after the first was arranged by an editing model, for rhythm. It added no story and removed none.');
+ if(moved&&Array.isArray(f.method)&&!f.method.some(m=>/reading order/.test(m)))f.method.push('Made by a machine: the reading order inside a section, after its first story. It adds no story and removes none.');
  return moved}
 
 const SYSTEM=`You are the finishing desk of a daily news magazine. You are given the finished issue: its sections, and for each story an id, the publisher's headline, the outlet, how many newsrooms reported it, the kind of piece, and a one-line summary. You see no article text and must not use outside knowledge of these stories. Make six small judgments. Every one is a choice, a mark or an order - you write nothing a reader will see.

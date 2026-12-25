@@ -373,19 +373,33 @@ const seen=[...new Set([...built.flatMap(e=>e.sections.filter(s=>slowN.has(s.nam
 /* the method page names the desk's line only in an issue that carries one (the app labels it and has a switch for it) */
 /* corrections (scripts/edition/correct.js) are printed for a day and a half: an edition lasts half a day, so one made late is carried into the next */
 const fixes=(()=>{try{return (JSON.parse(fs.readFileSync(DOCS,'utf8')).corrections||[]).filter(x=>x&&x.text&&Date.now()-Date.parse(x.at)<36*3600e3)}catch(e){return []}})();
+/* the shelf travels from issue to issue (edit.js adds to it and prunes it) */
+const shelf=(()=>{try{return JSON.parse(fs.readFileSync(DOCS,'utf8')).shelf||[]}catch(e){return []}})();
 const hasSum=built.some(e=>e.sections.some(s=>s.stories.some(st=>st.sum)));
 const file={
- ...(fixes.length?{corrections:fixes}:{}),seen,format:1,date:DATE,issue,rev:new Date().toISOString(),sampled:cand.sampled||0,
+ ...(fixes.length?{corrections:fixes}:{}),seen,...(shelf.length?{shelf}:{}),format:1,date:DATE,issue,rev:new Date().toISOString(),sampled:cand.sampled||0,
+ /* THE RULES, IN FULL: one short line for each fact (25 Dec 2026, David's pick; it was 480 words of report). The app prints them under a short letter
+    signed Cy. Every machine-made thing is still named here, and each is labeled where it appears. */
  method:[
-  'This edition was built by counting. The feeds of '+(cand.sampled||0)+' outlets were read, headlines about the same event were grouped, and a story is big when separate outlets report it. The cover goes to a big story of the day that has a photograph good enough to print, or to the biggest one with a painting made for it. What decided today’s cover is said below.',
-  /* THIS PAGE DESCRIBED A MAGAZINE THAT NO LONGER EXISTED (review of 2026-11-28): "the same ten sections",
-     "Home 4, World 4, Business 2...", "never borrows", "One edition a day". It is read by people deciding
-     whether to trust the thing, so the section list is now taken from the edition actually built. */
-  'Every edition has the same sections in the same order: '+(built[0]?built[0].sections.filter(x=>x.stories.length).map(x=>x.name).join(', '):'')+'. Each has a fixed number of places and a rule for what belongs in it. A section runs short on a quiet day, and its places may then go to a section with more to say. No outlet is printed more than twice in an edition.',
-  'Every story was opened and read before it was printed. A story that could not be read, that is behind a paywall or a sign-in, or that has fewer than three paragraphs or 120 words was dropped and its place left empty rather than filled with a hollow page.',
-  'Every headline is the publisher’s own and opens the publisher’s story; only a label or the outlet’s name hung on it is taken off, and a headline sent With Every Word Capitalized is set like the others. A summary line is the publisher’s own from its feed'+(hasSum?', unless it is marked Made with AI':'')+'. A photograph is the publisher’s, and each one is looked at before it is printed. Some things are made by a machine, and each is labeled where it appears: '+(hasSum?'a one-line summary of a story several outlets reported, written only from their headlines and feed summaries, with every name and number checked against them, which Settings can switch off (tap the line under it to see the reports behind it); ':'')+'the spoken briefing; the key numbers and terms behind the Explain button; the short note on the Obituary page saying who the person was, put together from that publisher’s obituary and Wikipedia’s summary; and a painting on a page with no photograph, with the line under it. A figure or a line from the story set large is checked word for word against the story.',
-  'One link per story, to an outlet that lets you read it. The app never goes past a paywall or meter and never keeps a publisher’s story on a server.',
-  'Two editions a day, morning and evening. An edition is not changed after it is published except to add pictures once they have been looked at, or to correct it. No opinion columns, no games, no weather.'
+  'A story is big when separate news companies report it. Two desks of one company count once, and so does the same headline printed twice.',
+  'The cover goes to a big story of the day with a photograph good enough to print, or to the biggest one with a painting made for it.',
+  'The sections: '+(built[0]?built[0].sections.filter(x=>x.stories.length).map(x=>x.name).join(', '):'')+'.',
+  'Each section has a fixed number of places. On a quiet day it runs short, and a section with more to say may take the place.',
+  'No site is printed more than twice in an edition.',
+  'An automatic editor opens and reads every story before it is printed, by written rules. It may only refuse a story, never rewrite one.',
+  'A story that cannot be read, is behind a paywall or a sign-in, or has fewer than three paragraphs or 120 words is left out.',
+  'A headline is the publisher’s own. Only a label or the site’s name hung on it is taken off, and one sent With Every Word Capitalized is set like the others.',
+  'A summary line is the publisher’s own'+(hasSum?', unless it is marked Made with AI':'')+'.',
+  'A photograph is the publisher’s, and each one is looked at before it is printed.',
+  'Each story links to a site that lets you read it. The app never goes past a paywall and never keeps a publisher’s story on a server.',
+  'Two editions a day, morning and evening. After it is out, an edition changes only to add a picture or to correct a mistake.',
+  'No opinion columns, no games, no weather.',
+  ...(hasSum?['Made by a machine: the one-line summary of a story several sites reported. Each stands only when a sentence in the story proves it. Tap the line under it to see that sentence and the reports; Settings can switch these off.']:[]),
+  'Made by a machine: the spoken briefing.',
+  'Made by a machine: the key numbers and terms behind the Explain button.',
+  'Made by a machine: the short note on the Obituary page saying who the person was, put together from that publisher’s obituary and Wikipedia’s summary.',
+  'Made by a machine: a painting on a page with no photograph, and the line under it.',
+  'A figure or a line set large is checked word for word against the story.'
  ],
  editions:built.map(shape)
 };
