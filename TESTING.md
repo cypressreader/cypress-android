@@ -3594,3 +3594,4 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - (1.509) Side menu labels at Android's largest text sizes: two in a row, nothing outside the menu. Implemented, unverified on a phone.
 - - [ ] (1.509) After about a week of reading at the same hour, the last page of The Daily offers a quiet note at that hour, once. Yes sets it. No notice comes for an edition you already opened.
 - - [ ] (1.509) World Edition: the cover's top left says Close and goes back; the last page shows every picture of the issue and a tap opens its story; the date reads like DEC 25, NIGHT.
+- - [ ] (1.509) Fold: a YouTube video runs across the page with More from this channel on the right; in a two-thirds split screen the bottom bar is there; side by side, a turned page slides under the list.

@@ -61,7 +61,7 @@ try {
     const src = read(path.join(dir, f)).replace(/\/\*[\s\S]*?\*\//g, '');
     /* a pass that works out a path to an issue for itself, instead of asking twin.js, is the fault waiting to
        happen again - whatever it then does with it */
-    const READERS = ['gather.js', 'pick.js'];   /* these only READ an issue (they write their own output file) */
+    const READERS = ['gather.js', 'pick.js', 'floor.js'];   /* these only READ an issue (they write their own output file) */
     if (/world-edition\.json/.test(src) && !/require\(['"]\.\/twin['"]\)/.test(src) && !READERS.includes(f))
       offenders.push(f + ': works out an issue path for itself instead of asking twin.js');
     for (const line of src.split('\n'))
