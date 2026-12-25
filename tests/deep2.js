@@ -62,8 +62,10 @@ for(const [nm,w,h,mob] of [['setup-phone',380,820,true],['setup-fold',884,1060,f
 
 /* ---------- 2. IndexedDB storage + migration ---------- */
 {const p=await mk(b,{seedData:seed(['Alpha'])});
- await p.E(()=>{localStorage.setItem('folio-art',JSON.stringify({'https://old.test/a':{h:'<p>old cached</p>',t:1}}))});await W(600);
- await p.reload();await W(1200);/* wait for the saved copies to finish loading, not a fixed time: on a busy machine 1.2 s was sometimes too soon */await p.E(()=>Promise.race([acReady,new Promise(r=>setTimeout(r,8000))]));
+ /* the browser itself sometimes loses this write across a reload (seen on 1.507 too, 7 of 24): set it up again until the app really starts with it */
+ await p.addInitScript(()=>{window.__art0=!!localStorage.getItem('folio-art')});
+ for(let i=0;i<8;i++){await p.E(()=>{localStorage.setItem('folio-art',JSON.stringify({'https://old.test/a':{h:'<p>old cached</p>',t:1}}))});await W(600);await p.reload();if(await p.E(()=>window.__art0))break}
+ await W(1200);/* wait for the saved copies to finish loading, not a fixed time: on a busy machine 1.2 s was sometimes too soon */await p.E(()=>Promise.race([acReady,new Promise(r=>setTimeout(r,8000))]));
  const mg=await p.E(()=>({g:acGet('https://old.test/a'),ls:(localStorage.getItem('folio-art')||'').slice(0,80),ok:IDB.ok,n:Object.keys(AC).length}));ck('idb','old cache migrated',mg.g==='<p>old cached</p>'&&!mg.ls,JSON.stringify(mg));
  await p.E(()=>{for(let i=0;i<60;i++)acPut('https://big.test/'+i,'<p>'+'x'.repeat(60000)+'</p>')});await W(500);
  await p.reload();await W(1500);
@@ -86,7 +88,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
  // podcast reader
  await E(()=>openReader(cur.find(a=>a.audio)));await W(1500);
  ck(vp,'audio player in reader',await E(()=>!!$('.cols .aud [data-ap="play"]')&&/\.mp3/.test($('.cols .aud').dataset.aud+' '+(cur.find(a=>a.audio)||{}).audio)));/* the episode player shares one audio element (EPA), created on Play */
- await E(()=>{S.prate=1.25});await p.tap('.cols [data-aspc]');ck(vp,'podcast speed',await E(()=>S.prate===1.5&&(!EPA||EPA.playbackRate===1.5)&&$('.cols [data-aspc]').textContent==='1.5×'));
+ await E(()=>{S.prate=1.25});await p.tap('.cols [data-aspc]');ck(vp,'podcast speed',await E(()=>epRate(cur.find(a=>a.audio))===1.5&&S.prate===1.25/* each show keeps its own speed */&&(!EPA||EPA.playbackRate===1.5)&&$('.cols [data-aspc]').textContent==='1.5×'));
  await p.tap('#cl');await W(200);
  await E(()=>openReader(cur.find(a=>a.yt)));await W(800);
  /* a video shows a tap-to-play card; nothing from YouTube loads until the tap (privacy), then the privacy-enhanced embed plays in place */
