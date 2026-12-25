@@ -29,12 +29,12 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    return o});
   const t='['+W+'] ';
   ck(t+'the badge appears for a story saved for offline',r.badge,JSON.stringify(r));
-  ck(t+'it is named for what it is (offline), not "Ready" or "read"; screen readers hear "downloaded" in the story\u2019s own name',/offline/i.test(r.title||'')&&!r.label&&r.say,JSON.stringify([r.label,r.title,r.say]));
+  ck(t+'it is named for what it is (downloaded), not "Ready" or "read"; screen readers hear "downloaded" in the story\u2019s own name',/download/i.test(r.title||'')&&!r.label&&r.say,JSON.stringify([r.label,r.title,r.say]));
   ck(t+'it is not drawn as a tick',r.noTick);
   ck(t+'downloading a story does not mark it read',!r.readAfterDownload&&!r.readClass&&r.readAfterPreload===0,JSON.stringify([r.readAfterDownload,r.readClass,r.readAfterPreload]));
   ck(t+'tapping it explains it and does not open the story',/offline/i.test(r.toast)&&r.opened===false,JSON.stringify([r.toast,r.opened]));
   ck(t+'opening a long story and leaving at once does not mark it read',r.bounce===false,String(r.bounce));
-  ck(t+'the tips carry a legend for it',/saved on your device/i.test(r.tips)&&/not mean you have read/i.test(r.tips));
+  ck(t+'the tips carry a legend for it',/opens without a connection/i.test(r.tips)&&/not mean you have read/i.test(r.tips));
   ck(t+'no page errors',!errs.length,errs[0]);await p.close();
  }
  await b.close();console.log(bad?'ready_mark '+bad+' FAILED':'ready_mark all passed');process.exit(bad?1:0);
