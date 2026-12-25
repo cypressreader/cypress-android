@@ -39,7 +39,7 @@
   var AUTH = ['Mara Quill', 'Tom Ashby', 'Ines Varga', 'Leo Marsh', 'Priya Nand', 'Jonas Reed'];
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   /* the pictures are kept next to the demo: the magazine's own studio paintings where one fits the story (art-N.jpg), a flat drawing for the rest (art-N.svg) */
-  var PAINTED = [0, 2, 3, 4, 6, 8, 9, 10, 12, 13, 15, 18, 20, 21, 22], STUDIO = 'CyPress Studio · Made with AI';
+  var PAINTED = [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23], STUDIO = 'CyPress Studio · Made with AI';
   function isP(n) { return PAINTED.indexOf(n) > -1; }
   function artUrl(n) { return new URL('/demo/art-' + n + (isP(n) ? '.jpg' : '.svg'), location.href).href; }
   var NOTE = 'Sample story: invented for the CyPress Reader demo. It is not real news.';
