@@ -3542,6 +3542,7 @@ html.rdx .cols.rfok .kr{display:none}
 #rd.focus.vert .cols .body > p:not(.fl){opacity:.5}
 #rd.focus.vert .cols .body > p.fl{opacity:1;background:color-mix(in srgb,var(--b,var(--ink)) 9%,transparent);border-radius:10px;box-shadow:-12px 0 0 color-mix(in srgb,var(--b,var(--ink)) 9%,transparent),12px 0 0 color-mix(in srgb,var(--b,var(--ink)) 9%,transparent)}
 /* R-10: after the first page turn (two screens in Scroll) the bar and folio fade out; a tap in the middle brings them back for 3 s (.fpeek); the Focus button still toggles the permanent mode. The layout does not move */
+/* the site's color stripe steps back with the buttons */#rd .sheet{transition:border-color var(--dur-2) ease}#rd.fauto:not(.fpeek) .sheet{border-top-color:color-mix(in srgb,var(--b) 20%,var(--pn))}#rd.focus .sheet{border-top-color:var(--pn)}
 #rd.fauto .bar>*:not(#fcs):not(#fau),#rd.fauto:not(.vert) .book[data-folio]::after{transition:opacity var(--dur-2) ease}
 #rd.fauto:not(.fpeek) .bar>*:not(#fcs):not(#fau),#rd.fauto:not(.fpeek):not(.vert) .book[data-folio]::after{opacity:0;pointer-events:none}/* 2026-12-06 review #8: Back stays, dimmed, and works on the first tap; it used to take one tap to bring the bar back and a second to go back */#rd#rd.fauto:not(.fpeek) .bar>#cl#cl{opacity:.5;pointer-events:auto}
 #rd.focus:not(.vert) .book[data-foliol]::before,#rd.fauto:not(.fpeek):not(.vert) .book[data-foliol]::before{opacity:0}#rd.fauto:not(.vert) .book[data-foliol]::before{transition:opacity var(--dur-2) ease}/* G9: the left folio fades with the right one */
@@ -5999,7 +6000,7 @@ html body #rd#rd .cols .body p.dropcap .dcl{font-variant-caps:all-small-caps;let
 .we-st .we-stf{display:block;margin:0 0 3cqw}
 .we-st .we-stf img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:30svh;object-fit:cover;object-position:50% 22%}
 .we-st .we-stf.we-ill img{object-position:50% 50%}
-.we-st .we-stf figcaption{font:600 max(11px,calc(1.9cqw*var(--wfs,1)))/1.3 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--wm);padding-top:1.4cqw}
+.we-st .we-stf figcaption{font:600 max(11px,calc(1.9cqw*var(--wfs,1)))/1.3 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--wm);padding:1.4cqw 0 0}
 /* a row with a small picture: the words keep the left column and the picture stands beside them. A class on
    the row says a picture is there, because a story page's CSS may not ask with :has() */
 /* written against the same selector as the rule that makes a story row a flex column, or that rule wins */
@@ -8433,8 +8434,9 @@ function feedFacts(f){
  return {rate:r,perweek:Math.max(1,Math.round(rate*7)),u:un.length,behind,behindtxt:behind+' '+(behind===1?'day':'days'),gap,gaptxt:gap===0?'today':gap===1?'yesterday':gap+' days ago',rdays,n:L.length};
 }
 
-/* D5: who owns this site. A small bundled table, no network use. Only outlets whose owner, funding and home country are well known (as of 2025).
+/* D5: who owns this site. A small bundled table, no network use. Only outlets whose owner, funding and home country are well known. OWNCK is the day the list was last gone over; a year later the box stops showing until somebody checks again.
    Each row: hosts (space separated), owner, funding (Public / Nonprofit / Subscriptions / Ads / Mixed), country. Subdomains match (feeds.bbci.co.uk -> bbci.co.uk). */
+const OWNCK='2026-12-25';
 const OWNERS=(()=>{const o={};[
  ['bbc.co.uk bbc.com bbci.co.uk','BBC','Public','United Kingdom'],
  ['channel4.com','Channel 4 Television Corporation (publicly owned)','Ads','United Kingdom'],
@@ -8518,8 +8520,8 @@ const OWNERS=(()=>{const o={};[
 const OWN_FUND={Public:'Public money',Nonprofit:'Nonprofit: donations, grants and members',Subscriptions:'Mostly reader subscriptions',Ads:'Mostly advertising',Mixed:'A mix of subscriptions, advertising and other income'};
 function ownerOf(u){let h='';try{h=new URL(u).hostname.toLowerCase().replace(/^www\./,'')}catch(e){return null}
  for(let p=h.split('.');p.length>=2;p=p.slice(1)){const k=p.join('.');if(Object.prototype.hasOwnProperty.call(OWNERS,k))return OWNERS[k]}return null}
-function ownerCard(u){const o=u&&ownerOf(u);if(!o)return '';
- return `<section class="own" aria-label="About this site"><h3>About this site</h3><dl><dt>Owner</dt><dd>${esc(o.owner)}</dd><dt>Paid for by</dt><dd>${esc(OWN_FUND[o.funding]||o.funding)}</dd><dt>Based in</dt><dd>${esc(o.country)}</dd></dl><small>Ownership facts as of 2025; tell us if something changed.</small></section>`}
+function ownerCard(u){const o=u&&ownerOf(u),ck=new Date(OWNCK+'T12:00');if(!o||Date.now()-ck>366*864e5)return '';
+ return `<section class="own" aria-label="About this site"><h3>About this site</h3><dl><dt>Owner</dt><dd>${esc(o.owner)}</dd><dt>Paid for by</dt><dd>${esc(OWN_FUND[o.funding]||o.funding)}</dd><dt>Based in</dt><dd>${esc(o.country)}</dd></dl><small>Checked in ${ck.toLocaleDateString(ENL,{month:'long',year:'numeric'})}. Tell us if something changed.</small></section>`}
 /* ONE OPENING FOR A SITE AND A FOLDER (25 Dec 2026, David's pick): the site's own mark, its name, how many are new, a rule in its color, then the lead story at once. A folder has no mark; one line
    names its busiest sites today. Who owns a site stands in its settings; the topics follow the lead story. */
 function feedMast(f,unread,list){
