@@ -158,6 +158,8 @@ public class CyBgWorker extends Worker {
         }
         for (Item o : old) if (!fetched.contains(o.feedId) && feedOrder.contains(o.feedId)) all.add(o); // sites not read this run keep what they had
         pruneFeedCache(ctx, urlsInUse);
+        dropHidden(all, cfg.optJSONArray("mute"));
+        dropHidden(fresh, cfg.optJSONArray("mute"));
         sortNewestFirst(all);
         while (all.size() > MAX_TOTAL) all.remove(all.size() - 1);
         saveItems(dir, all);
@@ -272,6 +274,28 @@ public class CyBgWorker extends Worker {
     }
 
     /** The word sets of the stories muted in the last week. */
+    /** The words the reader hides in the app (Settings) hide stories here too: notices, the morning pack and the widgets. A single word matches whole words only, a phrase matches anywhere, as in the app. */
+    private static void dropHidden(List<Item> l, JSONArray words) {
+        if (words == null || words.length() == 0) return;
+        for (int i = l.size() - 1; i >= 0; i--) {
+            String t = (l.get(i).title + " " + l.get(i).summary).toLowerCase(java.util.Locale.ROOT);
+            for (int k = 0; k < words.length(); k++) {
+                String w = words.optString(k, "").trim();
+                if (!w.isEmpty() && hidesWord(t, w)) { l.remove(i); break; }
+            }
+        }
+    }
+
+    private static boolean hidesWord(String t, String w) {
+        boolean phrase = w.indexOf(' ') >= 0;
+        for (int at = t.indexOf(w); at >= 0; at = t.indexOf(w, at + 1)) {
+            if (phrase) return true;
+            int end = at + w.length();
+            if ((at == 0 || !Character.isLetterOrDigit(t.charAt(at - 1))) && (end == t.length() || !Character.isLetterOrDigit(t.charAt(end)))) return true;
+        }
+        return false;
+    }
+
     private static List<Set<String>> muted(Context ctx) {
         List<Set<String>> out = new ArrayList<Set<String>>();
         try {

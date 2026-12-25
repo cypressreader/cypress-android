@@ -3528,3 +3528,8 @@ Emulator (device-test theme-speed, run 48731761388): while scrolling, Dynamic no
 - [ ] Play 10 minutes on The Daily: about 10 minutes of stories, and "Play the whole Daily" keeps going past ten stories.
 - [ ] Speed up one podcast: another podcast still plays at its own speed.
 - [ ] A Guardian live report opens in a second or two, newest update first.
+
+## 25 Dec 2026, the review picks (after 1.508)
+- Hidden words on the phone itself: hide a word in Settings, wait for the next background check: no notice, morning pack or widget row may show it. Implemented, unverified.
+- Fold and unfold in the middle of a story: the line at the top stays at the top. Checked on a screen, not on the Fold.
+- Backup: the file now carries the full text of saved stories; restore it on the other phone and open one with no connection.

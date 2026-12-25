@@ -610,6 +610,10 @@ public final class CyExtras {
         }
         out.put("feeds", feeds);
 
+        JSONArray mute = new JSONArray(), inMute = in.optJSONArray("mute");
+        if (inMute != null) for (int i = 0; i < inMute.length() && mute.length() < 200; i++) mute.put(inMute.optString(i, ""));
+        out.put("mute", mute);
+
         JSONObject a = in.optJSONObject("alerts");
         JSONObject ao = new JSONObject();
         ao.put("enabled", a != null && a.optBoolean("enabled", false));
