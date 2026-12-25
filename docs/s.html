@@ -27,7 +27,7 @@ h1{margin:10px 0 0;font:600 clamp(30px,8vw,42px)/1.08 var(--serif);letter-spacin
 .meta{color:var(--mut);font-size:13px;margin:0 0 12px}
 .ex{margin:0 0 20px;font:400 19px/1.55 var(--serif);color:#e6dcc3}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:14px;font:600 16px var(--sans);text-decoration:none;border:0;cursor:pointer}
-.btn.pri{background:#f3ecdc;color:#123524}.btn.pri small{font:400 12px var(--sans);opacity:.6}
+.btn.pri{background:#f3ecdc;color:#123524}.btn.pri small{display:block;width:100%;font:500 13px var(--sans);color:#123524;overflow-wrap:anywhere}
 .btn.go{background:#c9a24a;color:#0c2619}
 .btn:active{transform:scale(.99)}
 .promo{margin:22px 0 0;padding:24px 22px;border-radius:24px;border:1px solid var(--ln);background:linear-gradient(160deg,rgba(201,162,74,.10),rgba(18,53,36,.55))}
@@ -75,13 +75,13 @@ ol{padding-left:20px;margin:8px 0 0}li{margin:3px 0}
   document.title=String(o.t||'A story shared from CyPress Reader').slice(0,160)+' · CyPress Reader';
   var card=el('article','card'),hero=el('div','hero'+(img?'':' noimg'));
   if(img){var im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.onerror=function(){im.remove();hero.classList.add('noimg')};im.src=img;hero.appendChild(im)}
-  var inn=el('div','in'),k=el('div','kick');k.appendChild(el('i'));k.appendChild(el('span',null,String(o.s||'').slice(0,60)));
+  var inn=el('div','in'),k=el('div','kick');k.appendChild(el('i'));/* the real address, never the name the sender wrote */var host='';try{host=new URL(link).hostname.replace(/^www\./,'')}catch(e){}k.appendChild(el('span',null,host));
   inn.appendChild(k);inn.appendChild(el('h1',null,String(o.t||'').slice(0,200)));hero.appendChild(inn);card.appendChild(hero);
   var body=el('div','body');
   if(o.d){try{body.appendChild(el('p','meta',new Date(+o.d).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})))}catch(e){}}
   if(o.x)body.appendChild(el('p','ex',String(o.x).slice(0,500)));
-  if(link){var a=el('a','btn pri'),host='';try{host=new URL(link).hostname.replace(/^www\./,'')}catch(e){}
-   a.href=link;a.rel='noopener noreferrer';a.appendChild(document.createTextNode('Read the full story'));if(host)a.appendChild(el('small',null,'on '+host));body.appendChild(a)}
+  if(link){var a=el('a','btn pri');
+   a.href=link;a.rel='noopener noreferrer';a.appendChild(document.createTextNode('Read the full story'));if(host)a.appendChild(el('small',null,host));body.appendChild(a)}
   card.appendChild(body);root.appendChild(card);
  }
  var h=window.__CYP||location.hash.slice(1);

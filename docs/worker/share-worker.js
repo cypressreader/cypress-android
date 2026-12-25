@@ -221,7 +221,9 @@ async function story(u, payload) {
   let html = await page.text();
 
   const title = (o && typeof o.t === 'string' && o.t.trim()) ? o.t.trim().slice(0, 160) : 'A story shared from CyPress Reader';
-  const source = (o && typeof o.s === 'string') ? o.s.slice(0, 60) : '';
+  /* the real address of the link, never the name the sender wrote */
+  let source = '';
+  try { source = new URL(okUrl(o && o.l)).hostname.replace(/^www\./, ''); } catch (e) {}
   const desc = (o && typeof o.x === 'string' && o.x.trim())
     ? o.x.trim().slice(0, 200)
     : 'Open it to read, and see how news looks in CyPress.';

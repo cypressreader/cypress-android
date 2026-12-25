@@ -5310,6 +5310,7 @@ html #grid .card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote):
    The initial above now takes its color from the theme instead of a flat white, which is what he asked for. */
 html #grid .card.noimg+.card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote){color:var(--ink)}
 html #grid .card.noimg+.card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote)>.ov{background:var(--pn,var(--bg));background-image:none;box-shadow:inset 0 0 0 1px var(--ln)}
+/* a photo that failed on a card whose words are white: the cream layer goes with it, so the words sit on the site's deep color */html #grid .card.nr-sp.noimg.noimg.noimg>.ov.ov{background:none;box-shadow:none}
 html #grid .card.noimg+.card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote)::after{color:color-mix(in srgb,var(--a1,var(--ink)) 70%,var(--ink));opacity:.13}
 /* Black & White day has no site colors: "the first of a run keeps its color" turned into a black slab on white paper (self-check, 8 Dec). There every picture-less card takes the paper; the lead keeps its dark block (above). */
 html[data-theme=eink] #grid .card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote):not(.nr-lead):not(.nr-hero):not(.lead){color:var(--ink)}html[data-theme=eink] #grid .card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote):not(.nr-lead):not(.nr-hero):not(.lead)>.ov{background:var(--pn,var(--bg));background-image:none;box-shadow:inset 0 0 0 1px var(--ln)}html[data-theme=eink] #grid .card.noimg:not(.list-row):not(.nr-row):not(.nr-late):not(.nr-quote):not(.nr-lead):not(.nr-hero):not(.lead)::after{color:var(--ink);opacity:.13}
@@ -6613,7 +6614,13 @@ const PW_GATE=/\b(?:subscribe to continue reading|for subscribers only|reached y
 const PWH=new Map(),pwHost=u=>{let h=PWH.get(u);if(h!==undefined)return h;try{h=new URL(/^[a-z][a-z0-9+.-]*:/i.test(u)?u:'https://'+u).hostname.replace(/^www\./,'').toLowerCase()}catch(e){h=''}if(PWH.size>=4000)PWH.clear();PWH.set(u,h);return h};
 const isPaywallDomain=u=>{const h=pwHost(String(u||''));return !!h&&PAYWALL_DOMAINS.some(d=>h===d||h.endsWith('.'+d))};
 /* a story in the magazine (this issue or the last, S.weDl) or being opened there (WENR) never goes to an outside reading service, on any of the magazine's paths - opening, reading ahead, the download pass, its last-resort pass (David, 9 Dec 2026; see weOwn) */
-const WENR=new Set(),WEOL=[];/* WEOL: what the magazine got when its stories opened, for Copy support info */const noReader=u=>{try{return WENR.has(u)||(S.weDl||[]).some(x=>x&&Array.isArray(x.ls)&&x.ls.includes(u))||(typeof WE==='object'&&WE&&WE.d&&(WE.d.editions||[]).some(e=>(e.sections||[]).some(s=>(s.stories||[]).some(st=>st&&st.l===u))))||isPaywallDomain(u)||(!!curA&&curA.restricted===true&&String(u||'').indexOf(String(curA.link||'~'))===0)}catch(e){return false}};
+const WENR=new Set(),WEOL=[];/* WEOL: what the magazine got when its stories opened, for Copy support info *//* A member-only address (a key, a password, a long personal code) or one on a home network: it is loaded only from the site itself (or by CyPress's own or the reader's own relay in the web version), never handed to a public helper. */
+function privAddr(u){try{const x=new URL(u),h=x.hostname;if(x.username||x.password)return true;if(/(^|\.)(fool|foxsports)\.com$/.test(h))return false;/* their public addresses carry a key everyone uses */
+ if(!h.includes('.')||/\.(local|lan|home|internal|localdomain|arpa)$/i.test(h)||/^(10|127|192\.168|169\.254|172\.(1[6-9]|2\d|3[01]))\./.test(h)||h[0]==='[')return true;
+ for(const [k,v] of x.searchParams){if(/^(api_?key|key|token|access_?token|auth\w*|pass\w*|pwd|secret|sig|signature|hash|uid|user_?id|user|member|subscriber|session\w*|sid|email|credentials?)$/i.test(k)&&v.length>=6)return true;
+  if(!/^(channel_id|playlist_id|v|list|q|url|u|id)$/i.test(k)&&/^(?=.*\d)(?=.*[a-z])[\w-]{24,}$/i.test(v)&&!/[-_][a-z]+[-_]/i.test(v))return true}
+ return x.pathname.split('/').some(p=>/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])[A-Za-z0-9_]{24,}$/.test(p.replace(/\.\w{2,4}$/,'')))}catch(e){return false}}
+const noReader=u=>{try{if(privAddr(u))return true;const pa=curA&&curA.link===u?curA:null;if(pa&&privAddr((fmap().get(pa.feedId)||{}).url||'https://a.b'))return true;return WENR.has(u)||(S.weDl||[]).some(x=>x&&Array.isArray(x.ls)&&x.ls.includes(u))||(typeof WE==='object'&&WE&&WE.d&&(WE.d.editions||[]).some(e=>(e.sections||[]).some(s=>(s.stories||[]).some(st=>st&&st.l===u))))||isPaywallDomain(u)||(!!curA&&curA.restricted===true&&String(u||'').indexOf(String(curA.link||'~'))===0)}catch(e){return false}};
 const isRestrictedStory=a=>!!a&&(a.restricted===true||isPaywallDomain(a.link));
 function feedRestrictInfo(f){
  if(!f)return null;
@@ -6709,7 +6716,7 @@ function saveCache(now){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(SCT||SCP))saveCache(true)});addEventListener('pagehide',()=>{if(SCT||SCP)saveCache(true)});
 let SCSIG='';
-function saveCache0(force){if(FROZEN)return;/* nothing new since the last save: skip the 40-50 ms of packing it up again (leaving the app always saves) */const sg=itemsSig();if(sg===SCSIG&&!force)return;const c={};for(const id in items)if(S.feeds.some(f=>f.id===id))c[id]=items[id].slice(0,30).map((a,i)=>({...a,html:(a.html||'').slice(0,i<5?3500:600),...(i>=5&&ISSH.get(a.link)?{ih:1}:{})}));/* audit E07-3: the long text is kept for the five newest of each site; the cards of the rest only need a summary, and the saved list is several times smaller */
+function saveCache0(force){if(FROZEN)return;/* nothing new since the last save: skip the 40-50 ms of packing it up again (leaving the app always saves) */const sg=itemsSig();if(sg===SCSIG&&!force)return;const c={};for(const id in items)if(S.feeds.some(f=>f.id===id))c[id]=items[id].slice(0,30).map((a,i)=>({...a,html:(a.html||'').slice(0,i<5?3500:600),...((a.html||'').length>(i<5?3500:600)?{cut:1}:{})}));/* audit E07-3: the long text is kept for the five newest of each site; the cards of the rest only need a summary, and the saved list is several times smaller */
  const big=()=>{try{if(!IDB.ok)return false}catch(_){return false}CKI=1;SCSIG=sg;idbTx('readwrite',st=>st.put({c},'~cache')).then(ok=>{if(ok){try{localStorage.removeItem(CK)}catch(_){}}else if(SCSIG===sg)SCSIG=''});return true};if(CKI&&big())return;
  try{localStorage.setItem(CK,JSON.stringify(c));SCSIG=sg}catch(e){if(big())return;try{for(const id in c)c[id].forEach(a=>a.html='');localStorage.setItem(CK,JSON.stringify(c));SCSIG=sg}catch(_){/* storage nearly full: keep fewer stories per site rather than nothing, so a restart never opens on empty placeholders */try{for(const id in c)c[id]=c[id].slice(0,10);localStorage.setItem(CK,JSON.stringify(c));SCSIG=sg}catch(e3){try{elog('cache save',e3)}catch(_2){}}}}}
 const feedOf=id=>S.feeds.find(f=>f.id===id)||{title:'',url:''};
@@ -6765,7 +6772,7 @@ async function fetchText1(url,ok,lg,sl){
  if(S.relay)add('your relay',u=>S.relay+encodeURIComponent(u));
  if(WEBW){add('CyPress fetcher',u=>WEBW+encodeURIComponent(u));P[P.length-1].w=1}
  /* public relays are for the web version only: the Android app goes straight to the site (privacy page promise) */
- if(!NATIVE){
+ if(!NATIVE&&!privAddr(url)){
  add('allorigins',u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u));
  add('codetabs',u=>'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(u));
  add('corsproxy',u=>'https://corsproxy.io/?url='+encodeURIComponent(u));
@@ -7602,7 +7609,7 @@ function loadRetry(){
  RETRYT=setTimeout(()=>{RETRYT=0;if(S.offline||FROZEN||document.hidden||navigator.onLine===false)return;Promise.all(S.feeds.filter(f=>state[f.id]==='err'&&!rfDead(f)).map(f=>load(f,true).catch(()=>{}))).then(()=>{if(LRT||LRW)loadFlush();pfKick()})},15000)
 }
 
-async function viaJson(f){
+async function viaJson(f){if(privAddr(f.url))throw 0;
  const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f.url),{signal:AbortSignal.timeout(12000)}),j=await r.json();
  if(j.status!=='ok')throw 0;
  return finishList(j.items.map(i=>{const h=i.content||i.description||'';const isA=/audio/.test(i.enclosure?.type||'');let img=i.thumbnail||(!isA&&i.enclosure?.link)||firstImg(h,i.link);
@@ -8655,6 +8662,7 @@ function wireRender(pre,list,T){
  const wset=new Set(wild);
  const an=T?{t:now,visit:false}:wireAnchor(),groups={new:[],hour:[],morning:[],today:[],earlier:[]};
  units.filter(u=>!wset.has(u)).forEach(u=>groups[T==='top'?'today':wireGroup(u.head,an)].push(u));
+ if(T==='top')groups.today=mixBy(groups.today,u=>u.head.feedId,2);
  if(!FD&&T!=='top')for(const q in groups){
   groups[q]=mixBy(groups[q],u=>u.head.feedId,S.view==='list'?1:2);/* David 2026-10-31: list view never puts two stories from one site next to each other (one site color would make a block) */
   /* a burst that cannot be mixed (one source publishing a stack of stories in the same stretch) folds into one expandable block instead of a wall of the same masthead */
@@ -10459,6 +10467,7 @@ function renderToday(tab0,pool0,seg0,ttl0){
  /* with enough stories the list gets the same varied layout the feeds have: a lead story, pairs, photo strips, pull quotes, short headline rows */
  if(tab!=='latest'&&tab!=='top'){const m0=list.map(a=>a);const mx=mixBy(m0,0,S.view==='list'?1:2);list.splice(0,list.length,...mx);cur.splice(base,cur.length-base,...mx)}
  /* 1.322 (David): Top stories in tile view is drawn by the same card view as For you, so the two tabs look alike */
+ if(tab==='top'){/* the order is the news's own, but never three in a row from one site */const mx=mixBy(list.slice(),0,2);list.splice(0,list.length,...mx);cur.splice(base,cur.length-base,...mx)}
  if(tab==='top'&&list.length>=4&&wireOn()&&nrMode()&&S.view!=='list'){cur=cur.slice(base);wireRender(h+tabMast(tab,list),cur,'top');return}
  const mode=tab==='latest'?'w':(list.length>=6||tab==='deep')?nrMode():'';
  if(tab!=='latest'){if(!(tab==='deep'&&mode))h+=tabMast(tab,list)} /* every All stories view opens with the same kind of heading, in the list and the tile view alike */
@@ -10509,6 +10518,7 @@ function layout(){prepDrop();try{$('#rd').classList.toggle('scp',isVert()&&inner
  const bk=$('.book'),c=$('.cols');if(!bk||!c)return;
  /* running heads: a book on pages keeps a fixed band above the page for its title and chapter (set before measuring, so turning pages never changes it) */
  if(curA&&curA.book&&!isVert()){if(bk.dataset.rh==null)bk.dataset.rh=''}else delete bk.dataset.rh;
+ /* and the room for the page number at the foot is set aside before measuring too: measured without it, a book's page was 30 px too tall and its last line was sliced */if(isOn('folio')&&curA&&!R.web&&!isVert()&&bk.dataset.folio==null)bk.dataset.folio='';
  if(!isVert())c.style.display='none';/* in pages mode the story is hidden while the book is measured (its whole style is set again below), so the measuring never lays out the long story in its old shape; a scrolled story sizes the book, so it stays */
  heroSpread();c.classList.toggle('hbg',!!c.querySelector(':scope>.note .sbadge'));c.querySelectorAll('.body figure').forEach(f=>f.classList.toggle('fim',!!f.querySelector('img')));hasSync();/* .hbg and .fim stand for :has() in rules whose subject is any element (see .hsw) */
  bk.style.marginLeft='';bk.style.marginRight='';
@@ -11579,10 +11589,9 @@ function oiWanted(){
     is all type on a plane is half a magazine. They join the store the app already keeps for stories rather
     than a second one of their own, so they follow the same switch, the same storage limit and the same
     pruning: when the issue is replaced, its pictures stop being wanted and go. */
- try{const d=WE.d;if(d&&Array.isArray(d.editions))for(const e of d.editions){
-  const c=e.cover&&e.cover.photo;if(c&&c.url)out.add(oiKey(c.url));
-  for(const sec of e.sections||[])for(const st of sec.stories||[])if(st.photo&&st.photo.url)out.add(oiKey(st.photo.url));
- }}catch(e){}
+ /* the edition you read, cover first and then page by page: its photos and its paintings (25 Dec 2026: 29 of 30 pictures are paintings now, and none were kept) */
+ try{const d=WE.d||weKept();if(d&&Array.isArray(d.editions)){const e=weEd(d),c=e.cover||{},put=u=>{if(/^https?:/.test(u||''))out.add(oiKey(u))};put(c.photo&&c.photo.url);put(c.draw&&c.draw.url);
+  for(const sec of e.sections||[])for(const st of sec.stories||[]){put(st.photo&&st.photo.url);put(st.art&&weArtUrl(st.art.url))}}}catch(e){}
  return out;
 }
 async function oiDrop(c,u){try{await c.delete(u)}catch(e){}OI.set.delete(u);const b=OI.blob.get(u);if(b){URL.revokeObjectURL(b);OI.blob.delete(u)}}
@@ -11618,12 +11627,12 @@ async function oiBlob(u){
 }
 /* a photo that can't load (offline, or the site dropped it) is swapped for the saved copy before the page's own "remove broken image" handler runs */
 document.addEventListener('error',e=>{
- const im=e.target;if(!im||im.tagName!=='IMG'||im.dataset.oi||!OI.set.size)return;
- const u=oiKey(im.currentSrc||im.src||'');if(!OI.set.has(u))return;
+ const im=e.target;if(!im||im.tagName!=='IMG'||im.dataset.oi||OI.ld&&!OI.set.size||typeof caches==='undefined')return;
+ const u=oiKey(im.currentSrc||im.src||'');if(!/^https?:/.test(u)||OI.ld&&!OI.set.has(u))return;
  im.dataset.oi='1';e.stopImmediatePropagation();
- oiBlob(u).then(b=>{if(b)im.src=b;else im.dispatchEvent(new Event('error'))});
+ /* failed before the list of kept pictures was read: wait for it */(OI.ld?oiBlob(u):oiLoad().then(()=>OI.set.has(u)?oiBlob(u):null)).then(b=>{if(b)im.src=b;else im.dispatchEvent(new Event('error'))});
 },true);
-setTimeout(()=>{if(oiOn())oiLoad()},0);
+setTimeout(()=>{if(typeof caches!=='undefined')oiLoad().then(()=>{OI.ld=1})},0);/* whatever the settings say: what is kept is known from the start */
 const LP={t:0,f:0,h:0},LPC=new Set();
 /* the little progress logo is only redrawn when you are not scrolling, and at most a few times a second: each update re-styles the page */
 let PFBT=0,PFBL=0;
@@ -11644,10 +11653,10 @@ function pfBar(){
 const ISS=new Set();const issOk=()=>{try{return pfMode()!=='off'&&online()&&!DEV.powerSave&&!DEV.dataSaver&&!isOn('dsave')&&!((navigator.connection||{}).saveData)}catch(e){return false}};
 /* round 1, b3/b4/b7. HOLD.l = a new issue being downloaded while the one before it is still shown. A story is 'in' when its full text is kept (or the site's feed already carried it), and a video or an episode has nothing to fetch. */
 const ISSH=new Map(),ISSL=[];
-const issHas=a=>{if(acHas(a.link)||a.ih)return true;let v=ISSH.get(a.link);if(v==null){try{v=fromHTML(a.html||'',a.link).textContent.length>=600}catch(e){v=false}ISSH.set(a.link,v)}return v};
+const issHas=a=>{if(acHas(a.link))return true;/* only the opening was kept over a restart: not the story */if(a.cut)return false;let v=ISSH.get(a.link);if(v==null){try{v=fromHTML(a.html||'',a.link).textContent.length>=600}catch(e){v=false}ISSH.set(a.link,v)}return v};
 const issFree=a=>!!(a.audio||a.yt||a.book||/youtu\.?be|vimeo\.com/.test(a.link||''));
 const issWait=a=>!issHas(a)&&!issFree(a)&&!S.read[a.link]&&!(curA&&curA.link===a.link)&&!(a.date&&Date.now()-a.date>14*864e5);
-const oiOf=a=>{const u=[];if(a.img)u.push(a.img);const k=acGet(a.link),h=k||a.html||'',re=/<img[^>]+src=["']([^"']+)["']/gi;let m;while(u.length<6&&(m=re.exec(h))){const s=unEnt(m[1]);u.push(k?s:hi(s))/* the sized copy the page will ask for, not the camera original in the site's own list */}return u.map(oiKey).filter(x=>/^https?:/.test(x))};
+const oiOf=a=>{const u=[];if(a.img)u.push(a.img);const k=acGet(a.link),h=k||a.html||'',re=/<img[^>]+src=["']([^"']+)["']/gi;let m;while(u.length<30&&(m=re.exec(h))){const s=unEnt(m[1]);u.push(k?s:dn16(s))/* the sized copy the page will ask for, not the camera original in the site's own list */}return u.map(oiKey).filter(x=>/^https?:/.test(x))};
 /* how much of an issue is still to come: stories without their text, plus pictures neither kept nor known to be unobtainable */
 function issLeft(L){let n=0;const pics=typeof caches!=='undefined';for(const a of L){if(issWait(a))n++;else if(pics&&!issFree(a))for(const u of oiOf(a))if(!OI.set.has(u)&&!OI.bad.has(u))n++}return n}
 /* b4, 'out': a story whose full text cannot be fetched (subscriber wall, a site that blocks downloads) gives up its place in the issue to the next-best story; it stays in All Stories */
@@ -11802,7 +11811,7 @@ const MORSS={t:new Map()};
 async function morssFor(a){
  if(isRestrictedStory(a))return null;
  try{
-  const fd=fof(a),fu=fd&&fd.url;if(!fu||S.offline||/^https?:\/\/(news\.google\.|www\.bing\.)/i.test(fu))return null;
+  const fd=fof(a),fu=fd&&fd.url;if(!fu||S.offline||privAddr(fu)||noReader(a.link)||/^https?:\/\/(news\.google\.|www\.bing\.)/i.test(fu))return null;
   let ent=MORSS.t.get(fu);
   if(!ent||Date.now()-ent.t>6e5){
    const c=new AbortController(),to=setTimeout(()=>c.abort(),15000);let x;
@@ -12023,7 +12032,7 @@ async function openReader(a){/* R3 P11: the phone's text size is measured before
  if(cached&&!textQuality(cached.replace(/<[^>]*>/g,' ').replace(/&[a-z#0-9]+;/gi,' ')).ok)cached=null;if(cached&&footerish(cached.replace(/<[^>]*>/g,' ').replace(/&[a-z#0-9]+;/gi,' ')))cached=null;if(cached){const lc=legalClean(cached);if((lc.n||lc.w<80||staleCopy(a.link,cached))&&!RD_RF.has(a.link)&&online()){RD_RF.add(a.link);acDrop(a.link);cached=null}else if(lc.n)cached=lc.h}
  if((f.web||(isPay(a)&&f.web!==false))&&!cached&&online())toggleWeb(true);
  if(cached){mzDone('stored',a);body.replaceChildren(dropTitle(tidy(fromHTML(cached,a.link)),a.title));foldBoiler(body,a);try{heroOnce()}catch(e){}note.remove();ALT='';afterLoad();newerCopy(a,my);return}
- if(!online()){mzDone('offline',a);note.textContent=S.offline?'Offline mode is on. Showing what’s stored on this device.':'You’re offline, and this story isn’t stored on this device yet. The full story loads by itself when you’re back online.';addEventListener('online',()=>{if(curA===a&&$('#rd').classList.contains('on'))openReader(a)},{once:true});afterLoad();return}
+ if(!online()){mzDone('offline',a);const nw=wordsOf(body);/* the note stands after the last line, and only when just the opening is here */body.after(note);note.hidden=!a.cut&&nw>=120&&feedWhole(a,nw);note.textContent=S.offline?'Offline mode is on. Showing what’s stored on this device.':'The rest loads when you are back online.';addEventListener('online',()=>{if(curA===a&&$('#rd').classList.contains('on'))openReader(a)},{once:true});afterLoad();return}
  note.hidden=true;{const h=$('#rd .lhl');if(h){h.hidden=false;h.title=R.lp}}
  let n=await getFull(a.link),src=a.link;if(n&&footerish(n.textContent)&&body.textContent.trim().length>=80)n=null;
  if(my!==tok){if(n){PFHOT.set(a.link,{n,t:Date.now()});if(PFHOT.size>16)PFHOT.delete(PFHOT.keys().next().value)}return}
@@ -14352,7 +14361,7 @@ function acText(l){const e=AC[l];if(!e||!e.h)return '';let c=ACTX.get(l);if(!c||
 /* c=1 marks a render-ready copy: extracted, cleaned and title-dropped when it was stored, so opening it needs no fetching, parsing or cleaning */
 /* Three separate budgets: saved stories and The Daily's current edition are kept for good and are not counted against the rest; everything else is a rolling set of the chosen size (50, 100 or 200), and when a new story arrives the oldest goes (stories you have already read go first). */
 const acRoll=()=>pfMode()==='off'?100:pfN();
-function acKeep(){const k=new Set((S.saved||[]).map(a=>a.link));((S.edn&&S.edn.l)||[]).forEach(l=>k.add(l));return k}
+function acKeep(){const k=new Set((S.saved||[]).map(a=>a.link));((S.edn&&S.edn.l)||[]).forEach(l=>k.add(l));/* and the World Edition on the phone, until the next one replaces it */try{const d=(WE&&WE.d)||weKept();if(d)for(const s of weEd(d).sections||[])for(const st of s.stories||[])if(st.l)k.add(st.l)}catch(e){}return k}
 function acEvict(last){
  const keep=acKeep(),roll=Object.keys(AC).filter(k=>!keep.has(k)&&k!==last).sort((a,b)=>((S.read[b]?1:0)-(S.read[a]?1:0))||AC[a].t-AC[b].t);
  const cap=acRoll()-(last&&!keep.has(last)?1:0),drop=[];
@@ -21781,7 +21790,7 @@ $('#pkl').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;const i
 function openLink(i){
  if(!i||!webUrl(i.link))return;i={...i,link:webUrl(i.link)};
  let a=null;for(const k in items){a=(items[k]||[]).find(x=>x.link===i.link);if(a)break}
- if(!a){const fid=S.feeds.some(f=>f.id===i.feedId)?i.feedId:(S.feeds[0]&&S.feeds[0].id);a={title:i.title||i.link,link:i.link,summary:i.summary||'',img:i.img||'',date:i.date||Date.now(),feedId:fid};}
+ if(!a){/* the site it belongs to: one you follow, or else its own address in a plain color */const lh=host(i.link),own=f=>{const it=(items[f.id]||[])[0],h=(it&&!isSearchFeed(f)?host(it.link):host(f.url)).replace(/^(feeds?|rss)\./,'');return h&&h.includes('.')&&(lh===h||lh.endsWith('.'+h)||h.endsWith('.'+lh))},sf=S.feeds.find(f=>f.id===i.feedId)||S.feeds.find(own),fid=sf?sf.id:'';a={...(sf?{}:{ft:lh,fu:new URL(i.link).origin,fc:'#5f6864'}),title:i.title||i.link,link:i.link,summary:i.summary||'',img:i.img||'',date:i.date||Date.now(),feedId:fid};}
  openReader(a);
 }
 /* a notice tapped while Search is open: the search is put away, or its results stay on top of the page the notice opens */

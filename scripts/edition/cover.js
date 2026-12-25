@@ -254,4 +254,6 @@ if(WRITE){f.rev=new Date().toISOString();
  ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
  console.log('written, rev '+f.rev)}
 else console.log('(nothing written - add --write)');
+/* the floor (floor.js): an issue far thinner or barer than usual is not to go out */const FL=require('./floor.js'),low=GIVEN&&!/docs\/app\/world-edition\.json$/.test(GIVEN)?[]:FL.short(f,FL.past());
+if(low.length){console.log('\nHOLD THIS ISSUE BACK - do not publish it: '+low.join('; ')+'. STYLEBOOK.md section 7b says what to do.');process.exit(4)}
 process.exit(bare?3:0)});

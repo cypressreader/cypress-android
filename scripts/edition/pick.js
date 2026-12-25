@@ -28,6 +28,10 @@ const fs=require('fs'),path=require('path'),https=require('https'),{openApp}=req
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
 const WIDE=process.argv.includes('--wide');/* read the swept publishers too - see the note in the catalogue read below */
 const OUT=arg('--json'),HOURS=Number(arg('--hours')||36);
+/* THE REHEARSAL (25 Dec 2026): --keep file.json.gz saves the morning's headlines as read, before anything is picked; --replay file.json.gz
+   picks an issue from such a morning again, with the clock set to it and nothing read from the network. tests/edition_rehearsal.js. */
+const KEEP=arg('--keep'),REPLAY=arg('--replay'),zlib=require('zlib');
+const RP=REPLAY?JSON.parse(zlib.gunzipSync(fs.readFileSync(REPLAY))):null;if(RP){if(arg('--at'))RP.now=Date.parse(arg('--at'));RP.items=RP.items.filter(a=>a.date<=RP.now);const T=RP.now;Date.now=()=>T}
 /* A PUBLISHER WHO ASKS TO BE LEFT OUT IS LEFT OUT (David, 8 Dec 2026). cypressreader.com tells publishers to write in;
    their site goes in left-out.json and from the next edition no feed of theirs is read and no story of theirs is
    printed, as the lead or as one of the other outlets beside it. */
@@ -326,6 +330,7 @@ const get=async(ctx,url,site)=>{
    visit each, about a second and a half - and one that does not land on the outlet's own site is dropped,
    because the search can answer with another publisher's version of the story. */
 async function resolve(tab,app,g){
+ if(RP)return true;
  if(!/news\.google\.com/.test(g.link))return true;
  try{
   await tab.goto(g.link,{waitUntil:'domcontentloaded',timeout:20000});
@@ -399,8 +404,9 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
  const sites=await page.evaluate(us=>us.map(u=>siteOf({url:u})),feeds.map(f=>f.url));
  feeds.forEach((f,i)=>f.site=sites[i]);
 
- process.stdout.write('reading '+feeds.length+' feeds ');
- const got=await pool(feeds,12,async f=>{const r=await get(app.ctx,f.url,f.site);process.stdout.write(r.xml?(r.via?'r':'.'):'x');return{f,...r}});
+ if(RP)await page.evaluate(T=>{Date.now=()=>T},RP.now);else process.stdout.write('reading '+feeds.length+' feeds ');
+ if(RP){feeds.length=0;feeds.push(...RP.feeds)}
+ const got=RP?[]:await pool(feeds,12,async f=>{const r=await get(app.ctx,f.url,f.site);process.stdout.write(r.xml?(r.via?'r':'.'):'x');return{f,...r}});
  process.stdout.write('\n');
  const ok=got.filter(g=>g.xml),bad=got.filter(g=>!g.xml);
 
@@ -447,6 +453,8 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   },{part,hours:HOURS});
   for(const g of ok.slice(i,i+BATCH))g.xml='';/* and let Node drop it too */
  }
+ if(KEEP)fs.writeFileSync(KEEP,zlib.gzipSync(JSON.stringify({now:Date.now(),feeds,items:await page.evaluate(()=>window.__we.map(a=>({...a,summary:String(a.summary).slice(0,300)})))}),{level:9}));
+ if(RP)await page.evaluate(l=>{window.__we=l},RP.items);
  const groups=await page.evaluate(()=>{
   /* each story's own feed summary, by address: group() keeps only the headline of the outlets it folds in, and the
      editing desk (desk.js) writes its one line from what SEVERAL outlets said, so their summaries travel too */
@@ -470,7 +478,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
  /* WHOSE PHOTOGRAPHS USUALLY CLEAR (expert review x15): clear.js keeps a running tally per outlet. When another
     outlet on the same desk carried the same story with a picture, and that outlet's pictures clear clearly more
     often (a quarter more, each seen at least four times), its copy is printed: the same story, a likelier photograph. */
- let PT={};try{PT=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../.github/edition/photo-tally.json'),'utf8'))}catch(e){}
+ let PT={};if(!RP)try{PT=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../.github/edition/photo-tally.json'),'utf8'))}catch(e){}
  const rate=o=>{const t=PT[o];return t&&t[0]>=4?t[1]/t[0]:null};
  const asLead=(g,m)=>({...g,title:m.t,link:m.l,feedId:m.f,img:m.img||'',summary:m.s||'',by:m.w||'',outlet:outletOf[m.f],site:siteFor[m.f]||'',
    more:[{f:g.feedId,l:g.link,t:g.title,img:g.img||'',s:g.summary||'',w:g.by||''},...g.more.filter(x=>x!==m)]});
@@ -506,7 +514,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     anything from the last seven days - and because that would print the same essay in fourteen issues running,
     the edition file carries `seen`, a short list of what those pages have already printed (compose.js keeps it). */
  const weH=l=>{let h=5381;for(const c of String(l))h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
- let SEEN=new Set();try{SEEN=new Set(JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../docs/app/world-edition.json'),'utf8')).seen||[])}catch(e){}
+ let SEEN=new Set();if(!RP)try{SEEN=new Set(JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../docs/app/world-edition.json'),'utf8')).seen||[])}catch(e){}
  const stale=(d,g)=>d.slow?SEEN.has(weH(g.link)):(now-(g.date||now))>HOURS*HOUR;
  for(const g of groups){
   const age=(now-(g.date||now))/HOUR;

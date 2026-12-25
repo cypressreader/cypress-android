@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: self-check
@@ -59,6 +60,7 @@ jobs:
           # the nights already kept, if the branch exists yet
           git clone -q --depth 1 --branch self-check "$REPO" self-check-page 2>/dev/null || mkdir self-check-page
           KEEP=self-check-page node scripts/selfcheck/page.js
+          node scripts/now.js --out self-check-page/NOW.md || true   # the short page of what is true right now
           cd self-check-page
           [ -d .git ] || git init -q -b self-check .
           git add -A

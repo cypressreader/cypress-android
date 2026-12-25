@@ -259,6 +259,20 @@ the section it belongs to. A rule that lives only in a session's instructions, o
 expression in `pick.js`, will be forgotten or contradicted. The word-matching in `pick.js` is a first
 sieve that saves the reader's time; **this book is the standard, and the reading pass is what enforces it.**
 
+## 7b. An issue that is far too thin waits
+
+Picked by David, 25 December 2026. Readers once woke to 15 stories, and once to pages with one picture. An
+issue is **held back** when either edition has under **20 stories**, or fewer than **half the pictures** the last
+seven issues usually had. `cover.js` measures this at its end and prints `HOLD THIS ISSUE BACK` (exit code 4).
+
+When it does, on the last run of `cover.js` before publishing:
+
+1. Publish nothing. Put the two edition files back (`git checkout -- docs/app/world-edition.json
+   www/world-edition.json`). The full issue already up stays up.
+2. Send David one short notification (the PushNotification tool): what is short, and why, in plain words. For
+   example: "World Edition held back: 15 stories instead of 30, because the duplicate check refused too many."
+3. Do not start another build. The two-hour check tries once more by itself, and the next regular issue comes as usual.
+
 ## 8. The voice: how the issue is said
 
 **(David, 2026-11-30: "are we making sure to teach the TTS the right way to pronounce words and phrases while

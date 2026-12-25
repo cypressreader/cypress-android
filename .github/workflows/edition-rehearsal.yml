@@ -1,0 +1,36 @@
+# The magazine rehearses with three real mornings of headlines whenever its own code changes (the phone build runs the same check).
+name: Magazine rehearsal
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["scripts/edition/**", "tests/edition_*.js", "tests/fixtures/mornings*", ".github/workflows/edition-rehearsal.yml"]
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 60
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          for i in 1 2; do
+            npm install -g --no-audit --no-fund playwright@1.63.0 && npx -y playwright@1.63.0 install --with-deps chromium && break
+            [ "$i" = 2 ] && exit 1; sleep 20
+          done
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+      - name: Pick an issue from each morning
+        run: |
+          bad=0
+          node scripts/edition/floor.js --selfcheck || bad=1
+          for t in edition_rehearsal edition_repeat; do
+            node tests/$t.js > "$RUNNER_TEMP/$t.log" 2>&1 || bad=1
+            cat "$RUNNER_TEMP/$t.log"; ! grep -q '^FAIL' "$RUNNER_TEMP/$t.log" || bad=1
+          done
+          exit $bad
