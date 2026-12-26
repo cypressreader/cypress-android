@@ -16,6 +16,9 @@ eval(src.slice(a,b)+';global.gnResolve=gnResolve;global.gnPrefetch=gnPrefetch;gl
  ok(await gnResolve('https://news.google.com/rss/articles/Z')==='https://pub.example/a','a story you open still finds its real address');
  ok(['https://www.openculture.com/wp-content/plugins/*','https://theatlantic.com/stanford-login','https://x.test/login/','https://slashdot.org/~someone'].every(gnJunk),'a plug-in folder and a sign-in page are not stories');
  ok(!['https://x.test/2026/12/how-to-fix-a-broken-login','https://x.test/news/login-codes-explained','https://x.test/wp-story','https://x.test/'].some(gnJunk),'real stories about signing in stay');
+ for(const u of ['https://www.404media.co/tag/comments/','https://accounts.theatlantic.com/accounts/library/'])ok(gnJunk(u),'no story: '+u);
+ for(const u of ['https://x.test/category/news/2026/a-real-story','https://x.test/topics/a/b'])ok(!gnJunk(u),'a story: '+u);
+ {const G='https://news.google.com/rss/articles/';global.fof=()=>({title:'The Atlantic'});const l=['Comments','the Atlantic','','Good Riddance','東京で大雪'].map((title,i)=>({link:G+i,title}));gnDrop(l);ok(l.map(x=>x.title).join()==='Good Riddance,東京で大雪','an entry with no headline of its own leaves the list: '+l.map(x=>x.title));delete global.fof}
  {GNC.j='https://x.test/stanford-login';GNC.k='https://x.test/news/a';const l=[{link:'j'},{link:'k'},{link:'https://news.google.com/rss/articles/q',title:'- Slashdot'},{link:'z'}];ok(gnDrop(l)===2&&l.map(x=>x.link).join()==='k,z','only the entry that is no story leaves the list')}
  block=1;await gnResolve('https://news.google.com/rss/articles/Q');ok(gnOff(),'Google’s refusal page makes CyPress rest');
  calls=0;await gnResolve('https://news.google.com/rss/articles/R');await gnPrefetch(L(10,'B'));ok(calls===0,'nothing is asked of Google while resting');
