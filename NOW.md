@@ -1,9 +1,9 @@
 # Right now
 
-Written Fri, Dec 25, 11:20 AM PT by a script. Nothing here is from memory.
+Written Sat, Dec 26, 8:49 AM PT by a script. Nothing here is from memory.
 
-1. **Out now:** 1.508, since Fri, Dec 25, 1:40 AM PT.
-2. **Finished but not out:** claude/happy-euler-pkgwgf (1 change, last Fri, Dec 25, 6:40 AM PT); claude/zen-brown-hnvyxt (50 changes, last Fri, Dec 25, 10:57 AM PT).
+1. **Out now:** 1.509, since Fri, Dec 25, 11:21 AM PT.
+2. **Finished but not out:** nothing.
 3. **Reports still open:** the report box could not be read from here.
 4. **Checks that failed, last three days:** none.
-5. **The magazine:** No. 31 of 2026-12-25, live since Fri, Dec 25, 4:09 AM PT. US Edition 23 stories, 23 pictures; International Edition 20 stories, 20 pictures.
+5. **The magazine:** No. 32 of 2026-12-26, live since Sat, Dec 26, 4:23 AM PT. US Edition 22 stories, 20 pictures; International Edition 23 stories, 20 pictures.
