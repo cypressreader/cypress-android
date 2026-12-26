@@ -286,7 +286,7 @@ jobs:
             ${{ runner.temp }}/cand.json
             ${{ runner.temp }}/desk.json
             ${{ runner.temp }}/desk.txt
-          retention-days: 14
+          retention-days: 7
 
       - name: Say what went wrong
         if: failure()
