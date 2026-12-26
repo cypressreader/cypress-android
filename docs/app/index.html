@@ -11640,7 +11640,7 @@ const WPNO=new Set();/* a25: sites whose WordPress shortcut answered 404 are not
 async function getFull00(url,ctx){
  if(S.offline)return null;
  const orig=url;url=await gnResolve(url);
- const lg=[];lg.orig=orig;LG[orig]=lg;const ks=Object.keys(LG);if(ks.length>25)delete LG[ks[0]];
+ const lg=[];lg.orig=orig;LG[orig]=lg;if(url!==orig)lg.push('Google News link, the real address is '+url);const ks=Object.keys(LG);if(ks.length>25)delete LG[ks[0]];
  const stop=new AbortController(),direct=fromPage(url,lg,'page via ',stop.signal,()=>ctx.light);ctx.stop=()=>stop.abort();
  /* A page that answers with almost nothing is not an answer. It used to count as one: the Riemann story (David, 2026-11-26) came back from a proxy as a photo caption and the 'listen to this article' notice, about 150 characters, and that was enough to cancel the WordPress route - which holds the whole story - and to win the race outright. 600 is the bar the WordPress route below already holds ITSELF to, so the page is now judged by the same rule. A thin page is kept as `weak` and handed back only if every other route fails, so a genuinely short story is never lost. */
  const THIN=600,thin=f=>!f||(f.textContent||'').trim().length<=THIN;let weak=null;
@@ -15710,14 +15710,15 @@ $('#rpb').onclick=async(e,x)=>{const info=(x?x+'\n':'')+await diagInfo();
  if(!m||!m.trim())return;
  try{const r=await fetch(SHARE_W+'/api/report',{method:'POST',body:JSON.stringify({msg:m.trim(),info:info+(o.checked?sites:''),v:APP_LABEL}),headers:{'content-type':'text/plain'},referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)});if(!r.ok)throw 0;const j=await r.json().catch(()=>({}));if(j.id){S.rps=(S.rps||[]).concat({id:j.id}).slice(-10);save();rpText()}toast('Sent. Thank you. Settings shows when it’s fixed')}catch(e){toast('Couldn’t send. Check your connection and try again')}};
 /* testers: send a story the cleanup got wrong (address, the page as this phone got it, what the app kept, the fetch log) to the developer's report box, so the built-in cleanup rules can be fixed and the story kept as a test */
-async function sendMessy(a){const m=await askBox({title:'Send a messy story',text:'Sends this story’s address, the page as your phone got it and the text the app kept, so the cleanup can be improved. Nothing else is sent.',input:true,multi:true,placeholder:'What looks wrong? (optional)',ok:'Send'});
+async function sendMessy(a){const m=await askBox({title:'Send a messy story',text:'Sends this story’s headline and address, the page as your phone got it and the text the app kept, so the cleanup can be improved. Nothing else is sent.',input:true,multi:true,placeholder:'What looks wrong? (optional)',ok:'Send'});
  if(m==null)return;toast('Sending… this can take a minute');
  /* every step is time-limited and the whole send is in one try, so it always ends with a note; any error is sent along (1.340 stopped silently on a phone) */
  const lim=(p,v)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(v),25000))]),tk=setInterval(()=>toast('Still sending…'),15000);let err='',raw='',kept='';
- try{raw=await lim(fetchText(a.link,t=>t.length>200).catch(e=>'(fetch failed: '+(e&&e.message||e)+')'),'(fetch timed out)')}catch(e){err+='raw: '+(e&&e.message||e)+'\n'}
+ const real=await lim(gnResolve(a.link).catch(()=>a.link),a.link);/* a Google News link says nothing about the story: the site's own address and page go instead */
+ try{raw=await lim(fetchText(real,t=>t.length>200).catch(e=>'(fetch failed: '+(e&&e.message||e)+')'),'(fetch timed out)')}catch(e){err+='raw: '+(e&&e.message||e)+'\n'}
  try{kept=await lim(getFull(a.link).then(n=>{if(!n)return'(nothing kept)';const d=document.createElement('div');d.append(n);return d.innerHTML},e=>'(error: '+(e&&e.message||e)+')'),'(timed out)')}catch(e){err+='kept: '+(e&&e.message||e)+'\n'}
- try{const cl={u:a.link,t:a.title||'',raw:String(raw).slice(0,1e6),kept:String(kept).slice(0,3e5),lg:(LG[a.link]||[]).slice(-60).map(String),err};
-  const r=await (window.CapacitorWebFetch||fetch)(SHARE_W+'/api/report',{method:'POST',body:JSON.stringify({msg:'Messy story: '+(m.trim()||'(no note)')+'\n'+a.link,info:err,v:APP_LABEL,cl}),headers:{'content-type':'text/plain'},referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000)});
+ try{const cl={u:real,t:a.title||'',raw:String(raw).slice(0,1e6),kept:String(kept).slice(0,3e5),lg:(LG[a.link]||[]).slice(-60).map(String),err};
+  const r=await (window.CapacitorWebFetch||fetch)(SHARE_W+'/api/report',{method:'POST',body:JSON.stringify({msg:'Messy story: '+(m.trim()||'(no note)')+'\n'+(a.title?'“'+a.title+'”, '+(fof(a).title||'')+'\n':'')+real,info:err,v:APP_LABEL,cl}),headers:{'content-type':'text/plain'},referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000)});
   clearInterval(tk);if(!r.ok)throw Error('server said '+r.status);toast('Sent. Thank you')}
  catch(e){clearInterval(tk);elog('send',e);toast('Couldn’t send. Check your connection and try again.')}}
 /* your sent reports: the app keeps each one's random code and asks once a day whether it's being worked on or fixed (sends only those codes) */
@@ -21851,9 +21852,11 @@ function gnResolve(link,bg){
  })();
 }
 /* 22 Dec 2026, two 'never loaded' reports: a Google News search of one site also lists addresses that are no story (a plug-in folder, a university's sign-in page). Once the real address is known such an entry leaves the list */
-const gnJunk=u=>{try{const s=new URL(u).pathname.toLowerCase().split('/').filter(Boolean);return s.some(x=>/\*|^~|^wp-(content|admin|includes|json|login)/.test(x))||/^([a-z0-9]+-)?(log-?in|sign-?in)$/.test(s[s.length-1]||'')}catch(e){return false}};
+const gnJunk=u=>{try{const U=new URL(u),q=U.pathname.split('/').filter(Boolean);/* 26 Dec 2026: a tag page (404media.co/tag/comments/) and an account page (accounts.theatlantic.com) were listed as stories */if(/^(accounts?|login|auth|sso|signin)\./i.test(U.hostname)||q.length<3&&/^(tags?|topics?|category|categories|authors?)$/i.test(q[0]||''))return true;const s=U.pathname.toLowerCase().split('/').filter(Boolean);return s.some(x=>/\*|^~|^wp-(content|admin|includes|json|login)/.test(x))||/^([a-z0-9]+-)?(log-?in|sign-?in)$/.test(s[s.length-1]||'')}catch(e){return false}};
 /* 25 Dec 2026, two more: a member's own page (slashdot.org/~name) and a page with no title of its own ('- Slashdot') */
-function gnDrop(l){let n=0;for(let i=(l||[]).length;i--;)if(/news\.google/.test(l[i].link)&&/^[-–—|]\s*[^ ]*$/.test(l[i].title||'')||GNC[l[i].link]&&gnJunk(GNC[l[i].link])){l.splice(i,1);n++}return n}
+/* no headline of its own: nothing, one bare word ('Comments'), or only the site's name ('the Atlantic') */
+const gnBare=a=>{const t=(a.title||'').replace(/^[-–—|\s]+/,'').trim(),n=x=>String(x||'').toLowerCase().replace(/^the\s+/,'').trim();let f='';try{f=fof(a).title}catch(e){}return !/\s/.test(t)&&!/[\u3040-\u30ff\u3400-\u9fff\u0e00-\u0e7f]/.test(t)||!!f&&n(t)===n(f)};
+function gnDrop(l){let n=0;for(let i=(l||[]).length;i--;)if(/news\.google/.test(l[i].link)&&gnBare(l[i])||GNC[l[i].link]&&gnJunk(GNC[l[i].link])){l.splice(i,1);n++}return n}
 /* resolve the newest Google News links ahead of time so opening a story is instant */
 async function gnPrefetch(list){
  const q=(list||[]).filter(a=>a&&/news\.google\.com/.test(a.link||'')&&!GNC[a.link]).slice(0,6);

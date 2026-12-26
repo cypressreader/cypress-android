@@ -41,6 +41,18 @@ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){retu
   /* the story the report is about: a messy report names it in the message; a problem report carries "Story: <address>" in its details */
   const us=r.kind==='email'?[]:urlsOf(r.kind==='messy'?r.msg:(String(r.info||'').match(/Story:\s*(\S+)/)||[])[0]||'');
   return{t:r.t,isNew:HOURS?r.t>Date.now()-HOURS*36e5:!was.has(r.t),kind,v:r.v||'',st:r.st||'new',said:one(msg.replace(/https?:\/\/\S+/g,'')).slice(0,300)||'(no note)',url:us[0]||''}});
+ /* 26 Dec 2026 (David: 'What's the point in sending odd stories if you can't view them to fix them?'): the box also holds the headline, the
+    phone's own log and what it kept (?messy=<t>), and a Google News link is turned into the real address the way the app does it. */
+ const UA={'user-agent':'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0 Mobile Safari/537.36'};
+ const real=async u=>{const id=(u.match(/news\.google\.com\/(?:rss\/)?(?:articles|read)\/([\w-]+)/)||[])[1];if(!id)return u;
+  for(let go=0;go<3;go++)try{const pg=await(await fetch('https://news.google.com/rss/articles/'+id+'?hl=en-US&gl=US&ceid=US:en',{headers:UA,signal:AbortSignal.timeout(20000)})).text(),sg=/data-n-a-sg="([^"]+)"/.exec(pg),ts=/data-n-a-ts="([^"]+)"/.exec(pg);if(!sg||!ts)throw 0;
+   const q=JSON.stringify([[['Fbv4je',JSON.stringify(['garturlreq',[['X','X',['X','X'],null,null,1,1,'US:en',null,1,null,null,null,null,null,0,1],'X','X',1,[1,1,1],1,1,null,0,0,null,0],id,+ts[1],sg[1]]),null,'generic']]]);
+   const x=/garturlres\\",\\"(https?:[^"\\]+)/.exec(await(await fetch('https://news.google.com/_/DotsSplashUi/data/batchexecute',{method:'POST',headers:{...UA,'content-type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'f.req='+encodeURIComponent(q),signal:AbortSignal.timeout(20000)})).text());if(x)return x[1]}catch(e){await new Promise(r=>setTimeout(r,4000))}
+  return u};
+ for(const r of open)if(r.kind==='looks odd'){
+  try{let d=await(await fetch(BOX+'?messy='+r.t,{headers:process.env.INSIGHTS_KEY?{authorization:'Bearer '+process.env.INSIGHTS_KEY}:{},signal:AbortSignal.timeout(30000)})).json();if(d.messy&&d.messy.u)d=d.messy;
+   r.head=one(d.t).slice(0,160);r.phone=(d.lg||[]).slice(-2).map(x=>one(x).slice(0,160));r.kept=one(String(d.kept||'').replace(/<[^>]*>/g,' ')).split(' ').filter(Boolean).length}catch(e){}
+  if(r.url)r.url=await real(r.url)}
  /* A REPORT IS WRITTEN BY A STRANGER, SO ITS ADDRESS IS NOT TRUSTED: a story is only opened again when it is on a site the app's
     own lists already offer (or a Google News link, which is how several of those sites are followed). Anything else is listed, not opened. */
  const src=fs.readFileSync(R+'/www/index.html','utf8'),known=new Set(['news.google.com']);
@@ -64,7 +76,7 @@ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){retu
  md+='"Today" is how the app\'s reader, as it is now, handles the same story: OK means the cleaner may already have fixed it (look once, then mark it fixed); anything else still stands. A layout complaint (a picture, a gap) cannot be judged by re-reading and needs a look on a screen.\n';
  for(const [h,rs] of Object.entries(bySite).sort((a,b)=>b[1].length-a[1].length||b[1][0].t-a[1][0].t)){
   md+='\n## '+h+' - '+n(rs.length,'report')+'\n\n';
-  for(const r of rs)md+='- '+(r.isNew?'**NEW** ':'')+day(r.t)+', app '+(r.v||'?')+', '+r.kind+': "'+r.said+'"'+(r.url?'  \n  '+r.url+'  \n  Today: '+(now.get(r.url)||(trusted(r.url)?'not read again':'not opened (not a site in the app\'s lists)')):'')+'\n'}
+  for(const r of rs)md+='- '+(r.isNew?'**NEW** ':'')+day(r.t)+', app '+(r.v||'?')+', '+r.kind+': "'+r.said+'"'+(r.head?'  \n  Headline: '+r.head:'')+(r.phone&&r.phone.length?'  \n  On the phone: '+(r.kept>3?r.kept+' words kept':'nothing kept')+'; '+r.phone.join('; '):'')+(r.url?'  \n  '+r.url+'  \n  Today: '+(now.get(r.url)||(trusted(r.url)?'not read again':'not opened (not a site in the app\'s lists)')):'')+'\n'}
  fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,'today.md'),md);
  if(!HOURS){fs.mkdirSync(path.dirname(SEEN),{recursive:true});fs.writeFileSync(SEEN,JSON.stringify([...new Set([...seen,...open.map(r=>r.t)])].sort().slice(-2000)))}
  console.log('reports: '+open.length+' not fixed, '+fresh+' new, '+Object.keys(bySite).length+' sites -> '+path.join(OUT,'today.md'));
