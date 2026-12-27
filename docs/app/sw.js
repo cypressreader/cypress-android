@@ -6,7 +6,7 @@ const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'ic
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting())); });
 /* the bundled fonts never change: they move to the new cache before the old one is deleted, so an update never re-downloads them or leaves them missing offline */
 const keepFonts = async k => { try { const o = await caches.open(k), n = await caches.open(V); for (const q of await o.keys()) if (/\/fonts\//.test(q.url) && !(await n.match(q))) { const m = await o.match(q); if (m) await n.put(q, m); } } catch (e) {} };
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && !k.startsWith('cyren-')).map(k => keepFonts(k).then(() => caches.delete(k))))).then(() => self.clients.claim())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k.startsWith('cyp-web')).map(k => keepFonts(k).then(() => caches.delete(k))))).then(() => self.clients.claim())); });
 /* the background check asks "changed since my copy?" (ETag / Last-Modified): an unchanged app answers 304 with no body
    instead of the whole file; only a real change is downloaded and compared. The version it carries is kept beside it
    (VER), so the page asks the worker "which version is saved?" instead of reading or downloading 3 MB itself (x26) */
