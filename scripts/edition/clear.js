@@ -115,7 +115,7 @@ for (const [no, c] of cands) {
   if (Math.max(+c.w || 0, +c.h || 0) < SM) { refused++; console.log('  --  ' + name + ': cleared, but it is only ' + c.w + 'x' + c.h); continue }
   const sts = byLink.get(c.link);
   if (!sts || !sts.length) { skipped++; goneNo.add(no); console.log('  ??  ' + name + ': its story is not in the edition any more'); continue }
-  const photo = { url: c.url, credit: String(c.credit).trim(), w: +c.w, h: +c.h, clear: MARKS.slice(), by: BY };
+  const photo = { url: c.url, credit: String(c.credit).trim(), w: +c.w, h: +c.h, clear: MARKS.slice(), by: BY, ...(+c.kb ? { kb: +c.kb } : {}) };
   if (v.people === false) photo.people = false;
   /* the eye's score and its word on the cover (photos.js, 'THE SCORE AND THE COVER'); cover.js reads both */
   if (Number.isInteger(v.q) && v.q >= 1 && v.q <= 5) photo.q = v.q;

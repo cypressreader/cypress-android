@@ -77,7 +77,7 @@ for(const [vp,w,h,touch] of VPS){
  ck(vp,'reader menu: like/focus moved out',await E(()=>!document.querySelector('[data-act="more"]')&&!document.querySelector('[data-act="focus"]')&&!!document.querySelector('#fcs')&&!!document.querySelector('#rd .thb')));
  // trending badge
  await E(()=>{closeRd();const id=S.feeds[0].id,a=items[id][0];a.title='Big merger announced today by giant companies';items[S.feeds[1].id][0].title='Big merger announced today by giant firms';items[S.feeds[2].id][0].title='Big merger announced today by giant companies';S.sel='all';render()});
- ck(vp,'trending badge for 3 outlets',await E(()=>!!document.querySelector('#grid .pw.tr')));
+ ck(vp,'trending badge for 3 outlets',await E(()=>!!document.querySelector('#grid .pw.tr')||/ · 3 sites/.test((document.querySelector('#grid .fd-feat .fd-fb small')||{}).textContent||'')/* the story three sites carry can be the page's lead, which says it in words */));
  ck(vp,'settings rows exist',await E(()=>['#pfm','#acmb','#capn','[data-tg="offline"]','[data-tg="dsave"]','[data-tg="pfwifi"]'].every(q=>!!document.querySelector(q))));
  ck(vp,'no page errors',errs.length===0,errs.join('|'));
  await ctx.close();

@@ -12,7 +12,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    const links=items[f.id].map(a=>a.link),o={};
    /* a story gets downloaded for offline reading: the badge appears, the story is not read */
    acPut(links[0],'<p>'+'Words for the story. '.repeat(400)+'</p>');markReady(links[0]);await w(500);
-   const card=[...document.querySelectorAll('#grid .card')].find(c=>chref(c)===links[0]),bd=card&&card.querySelector('.rdy');
+   const card=[...document.querySelectorAll('#grid .card,#grid .cvlead.fd-feat')].find(c=>chref(c)===links[0]),bd=card&&card.querySelector('.rdy');
    o.badge=!!bd;o.label=bd&&bd.getAttribute('aria-label');o.title=bd&&bd.getAttribute('title');o.noTick=bd&&!/m5 12\.5 4\.5 4\.5L19 7\.5/.test(bd.innerHTML);
    o.readAfterDownload=!!S.read[links[0]];o.readClass=card&&card.classList.contains('read');
    /* preloading the next story is not reading it */

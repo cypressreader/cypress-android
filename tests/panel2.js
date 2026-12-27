@@ -1,0 +1,22 @@
+/* 27 Dec 2026, panel review, round 4: captions stay captions, a site's own page furniture goes, a banner is shown whole, a book's long chapter counts once, posting rates need three posts, the downloaded mark on the lead, heavy photos are asked for smaller. */
+const {APP}=require('./env');const {mock,seed,PW}=require('./mock');const {chromium}=require(PW);
+let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else console.log('ok',n)};
+(async()=>{const b=await chromium.launch();
+ const p=await (await b.newContext({viewport:{width:412,height:915}})).newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));await mock(p,{n:6});
+ await p.addInitScript(s=>{if(!localStorage.getItem('folio'))localStorage.setItem('folio',JSON.stringify(s))},{...seed(['Alpha','Beta']),sel:'all',scroll:'pages'});
+ await p.goto('file://'+APP);await p.waitForFunction(()=>typeof items!=='undefined'&&Object.values(items).flat().length>8);await p.waitForTimeout(800);
+ const j=await p.evaluate(()=>{const W='The story goes on with enough words to be a real paragraph of text. '.repeat(3),D=h=>new DOMParser().parseFromString(h,'text/html');
+  const a=D('<div class="wp-caption"><img src="https://img.test/a.jpg"><p class="wp-caption-text">A walker with an umbrella</p></div><p>'+W+'</p>');capWrap(a);
+  const n=D('<p>'+W+'</p><p>Do stories and artists like this matter to you? Become a member today.</p><p>'+W+'</p>');junkDom(n,'https://www.thisiscolossal.com/2026/12/a/');
+  return{cap:a.querySelectorAll('figure figcaption').length===1&&!a.querySelector('.wp-caption-text:not(figcaption)'),join:n.body.textContent.includes('matter to you'),kept:n.querySelectorAll('p').length}});
+ ck('a caption is a caption, once',j.cap,JSON.stringify(j));ck('a request to join is not part of the story, the story stays',!j.join&&j.kept===2,JSON.stringify(j));
+ const bk=await p.evaluate(()=>{const ch=[{t:'I. THE FIRST CASE',w:7000},{t:'I. THE FIRST CASE, part 2',w:2000},{t:'II. THE SECOND CASE',w:5000}],r=bkRows(ch);return{rows:r.length,n:bkChs(r,'A Book').length,pn:[bkPn(ch,0),bkPn(ch,1)],t:bkArt({id:'x',title:'A Book',ch},1).title}});
+ ck('a chapter kept in two pieces is one chapter',bk.rows===2&&bk.n===2&&bk.pn[1]===2&&!/part/i.test(bk.t),JSON.stringify(bk));
+ const r=await p.evaluate(()=>{const now=Date.now(),L=(n,h)=>Array.from({length:n},(_,i)=>({date:now-i*h*36e5}));return[postRate(L(2,24)),postRate(L(10,12)),postRate(L(6,24*7))]});
+ ck('how often a site posts',!r[0]&&/2 a day/.test(r[1])&&/week/.test(r[2]),r.join(' | '));
+ const d=await p.evaluate(()=>[dn0('https://cdn.mos.cms.futurecdn.net/abcDEF-2000-80.png'),dn0('https://cdn.mos.cms.futurecdn.net/abcDEF-970-80.jpg'),dn0('https://a.test/x.jpg?width=3840&fit=cover'),dn0('https://a.test/x.jpg?w=900')]);
+ ck('a heavy photo is asked for smaller, a light one is left alone',/-1600-80\.png\.webp$/.test(d[0])&&/-970-80\.jpg$/.test(d[1])&&/width=1600&fit/.test(d[2])&&/w=900$/.test(d[3]),d.join(' '));
+ const h=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),a=Object.values(items).flat()[0],P='The council met again on Tuesday to talk about the old bridge and what it would cost. ',c=document.createElement('canvas');c.width=1200;c.height=600;c.getContext('2d').fillRect(0,0,1200,600);const u=c.toDataURL('image/png');
+  a.img=u+'#/year-review-banner.png';acPut(a.link,Array.from({length:12},(_,i)=>'<p>Part '+i+'. '+P.repeat(3)+'</p>').join(''));openReader(a);await w(2500);const m=document.querySelector('.cols>img.hero');if(!m)return null;return{w:m.offsetWidth,h:m.offsetHeight,n:m.naturalWidth/m.naturalHeight,c:m.className}});
+ ck('a banner is shown whole, with no empty bands',!h||!/hwh/.test(h.c)?h===null||false:Math.abs(h.w/h.h-h.n)<.06,JSON.stringify(h));
+ ck('no page errors',!errs.length,errs[0]);await b.close();console.log(bad?'panel2 '+bad+' FAILED':'panel2 all passed');process.exit(bad?1:0)})();

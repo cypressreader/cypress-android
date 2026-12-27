@@ -115,7 +115,20 @@ if(cand)for(const s of cand.sections||[])for(const st of s.stories||[]){
    that asks for a small size is rewritten to ask for 1600 wide BEFORE it is measured, so what is measured
    is what a phone will be given. */
 const full=u=>{try{const x=new URL(u),q=x.searchParams,m=/^(\d+),(\d+)$/.exec(q.get('resize')||'');if(m&&+m[1]<1200){q.set('resize','1600,'+Math.round(m[2]*1600/m[1]));return x.href}return u}catch(e){return u}};
-(async()=>{
+/* THE SMALLER COPY (27 Dec 2026: one sky photograph was 5.2 MB on every phone; its site offers a 0.5 MB copy). When a picture's
+   own service makes a copy about 1600 wide, that one is printed, once it has answered as a picture; `kb` is what a phone will
+   download, and the app leaves anything over 1 MB for Wi-Fi. */
+const light=u=>{if(/[?&](s|sig|signature)=[0-9a-f]{16,}/i.test(u))return u;return u
+ .replace(/^(https?:\/\/cdn\.mos\.cms\.futurecdn\.net\/[^?#]+-)(\d{4})(-80\.(?:png|jpe?g))$/i,(m,a,w,b)=>a+Math.min(+w,1600)+b+'.webp')
+ .replace(/^(https?:\/\/(?:www\.)?nasa\.gov\/wp-content\/uploads\/[^?#]+\.(?:jpe?g|png|webp))$/i,'$1?w=1600')
+ .replace(/^https?:\/\/assets\.science\.nasa\.gov\/(?:content\/dam|dynamicimage\/assets)\/([^?#]+\.(?:jpe?g|png|webp))(?:[?#].*)?$/i,'https://assets.science.nasa.gov/dynamicimage/assets/$1?w=1600')
+ .replace(/^(https?:\/\/npr\.brightspotcdn\.com\/.*?\/resize\/)(\d{4,5})x(\d{3,5})/i,(m,a,w,h)=>+w>1600?a+'1600x'+Math.round(h*1600/w):m)
+ .replace(/^(https?:\/\/(?:i\d\.wp\.com|[\w-]+\.files\.wordpress\.com)\/[^?#]+\.(?:jpe?g|png|webp))$/i,'$1?w=1600')
+ .replace(/([?&](?:w|width)=)(\d{4})(?=&|$)/i,(m,a,w)=>+w>1600?a+'1600':m)};
+const weigh=async u=>{try{const r=await fetch(u,{headers:{accept:'image/avif,image/webp,image/*,*/*;q=0.8'},signal:AbortSignal.timeout(15000)});if(!r.ok||!/^image\//.test(r.headers.get('content-type')||''))return 0;return Math.round((await r.arrayBuffer()).byteLength/1024)}catch(e){return 0}};
+async function lighten(p){const v=light(p.src),k=await weigh(p.src);if(v!==p.src){const q=await weigh(v);if(q&&(!k||q<k)){p.src=v;p.kb=q;if(p.w>1600){p.h=Math.round(p.h*1600/p.w);p.w=1600}return}}if(k)p.kb=k}
+if(process.argv.includes('--light')){/* one address, tried: node photos.js --gathered x --light <address> */const p={src:arg('--light'),w:2000,h:1125};lighten(p).then(()=>{console.log(JSON.stringify(p));process.exit(0)})}
+else (async()=>{
  const app=await openApp(),page=app.page;
 
  const stories=(got.kept||[]).map(k=>({link:k.link,title:k.title,outlet:k.outlet,section:k.section,text:String(k.summary||k.text||k.dek||'').slice(0,1500),
@@ -267,6 +280,8 @@ const full=u=>{try{const x=new URL(u),q=x.searchParams,m=/^(\d+),(\d+)$/.exec(q.
  const cards=[...have.map(s=>({s,p:s.best,kind:'opener'})),...inls.map(x=>({s:x.s,p:x.p,kind:'inline'}))]
    .map((c,i)=>({...c,no:i+1}));
 
+ {const L=cards.map(c=>c.p);for(let i=0;i<L.length;i+=6)await Promise.all(L.slice(i,i+6).map(lighten))}
+
  /* The contact sheet: every candidate at a size a person can judge, numbered, with what the publisher wrote
     under it. One picture to look at instead of forty files to open. */
  const sheet=`<!doctype html><meta charset="utf-8"><style>
@@ -293,7 +308,7 @@ const full=u=>{try{const x=new URL(u),q=x.searchParams,m=/^(\d+),(\d+)$/.exec(q.
  fs.writeFileSync(path.join(OUT,'photos.json'),JSON.stringify({made:new Date().toISOString(),
    photos:cards.map(({s,p,kind,no})=>({no,kind,link:s.link,title:s.title,outlet:s.outlet,section:s.section,
      url:p.src,w:p.w,h:p.h,cover:!!p.cover,from:p.sib||s.outlet,...(kind==='inline'?{after:p.after}:{}),
-     ...(p.uncredited?{uncredited:1}:{}),
+     ...(p.uncredited?{uncredited:1}:{}),...(p.kb?{kb:p.kb}:{}),
      credit:kind==='inline'?(p.cap||'').trim()||p.name||s.outlet:p.name||p.sib||s.outlet}))},null,1));
  console.log('\nwritten: '+path.join(OUT,'photos.json')+' and '+path.join(OUT,'contact.png'));
  console.log('NOTHING IS CLEARED YET. Look at the sheet, then mark each one.');
