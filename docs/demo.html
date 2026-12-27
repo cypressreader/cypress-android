@@ -6418,7 +6418,7 @@ html:not([data-theme^=press]):not([data-theme^=eink]) .dcov.dcov.dct-photo{--cov
 @media(max-width:699px){.dcov.dct-photo .dcv-q{display:none!important}
 .dcov.dct-photo .dcv-main::before{inset:-34px -100vw -60vh;background:linear-gradient(rgba(var(--cvs),0),rgba(var(--cvs),.62) 74px,rgba(var(--cvs),.78) 200px,rgba(var(--cvs),.86))}}
 @media(max-width:999px){.dcov.dcov.dcov.dcv-wide{background:var(--cvc,rgb(var(--cvs)))}
-html .dcov.dcov.dcv-wide .dcv-art{order:1;position:relative;inset:auto;z-index:0;transform:none!important;clip-path:none;flex:1 1 0;min-height:calc((100cqi - 32px)/var(--cvr,1.78)*.8);max-height:calc((100cqi - 32px)/var(--cvr,1.78)*1.22);margin:10px 16px 0;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+html .dcov.dcov.dcv-wide .dcv-art{order:1;position:relative;inset:auto;z-index:0;transform:none!important;clip-path:none;flex:1 1 0;min-height:calc((100cqi - 32px)/var(--cvr,1.78)*.8);max-height:calc((100cqi - 32px)/var(--cvr,1.78)*1.55);margin:10px 16px 0;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}/* 27 Dec 2026: at 1.22 a one-line headline left 60px of empty dark between the picture and the words; the picture takes that room */
 .dcov.dcv-wide .dcv-art>svg,.dcov.dcov.dcv-wide :is(.dcv-top,.dcv-main):where(.dcv-top)::before,.dcov.dcov.dcv-wide :is(.dcv-top,.dcv-main):where(.dcv-main)::before{display:none}
 .dcov.dcv-wide .dcv-main{order:2;margin-top:auto;padding-top:10px}.dcov.dcv-wide .dcv-prog{order:3}}@media(min-width:700px) and (max-width:999px){html .dcov.dcov.dcv-wide .dcv-art{min-height:calc((100cqi - 32px)/var(--cvr,1.78)*.62)}}
 .dcv-low{grid-column:1/-1;margin:-8px 0 18px}.dcv-low.dcv-low *{text-shadow:none!important}.dcv-low .dcv-l{display:block;padding:12px 0;border:0;border-bottom:1px solid var(--ln);background:none;color:var(--ink);text-decoration:none}.dcv-low .dcv-l small{display:block;margin:0 0 3px;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.dcv-low .dcv-l span{display:block;font:500 19px/1.25 var(--serif)}.dcv-low .dcv-l em{display:block;margin-top:3px;font:italic 400 13px/1.3 var(--serif);color:var(--mut)}
@@ -10902,6 +10902,7 @@ function layout(){prepDrop();try{$('#rd').classList.toggle('scp',isVert()&&inner
  R.step=use+gap;
  c.classList.remove('nxd');/* measured with the small Next up card in place, whatever the last layout did (nextLeaf) */
  try{fitHero(c,cw,gap)}catch(e){elog('fitHero',e)}
+ try{briefPic(c)}catch(e){elog('briefPic',e)}
  try{fillVoids(c,cw,gap)}catch(e){elog('fillVoids',e)}
  try{fitPage1(c,cw,gap)}catch(e){elog('fitPage1',e)}
  try{leadFit(c,cw,gap)}catch(e){elog('leadFit',e)}
@@ -24391,6 +24392,12 @@ function fitHero(c,cw,gap){if(curA&&curA.book)return;
  im.style.height=room+'px';im.style.maxHeight=room+'px';im.style.aspectRatio='auto';
  const r2=im.getBoundingClientRect();if(Math.floor((r2.left-cr.left+2)/pitch)!==0){im.style.removeProperty('height');im.style.removeProperty('max-height');im.style.removeProperty('aspect-ratio')}
 }
+/* 27 Dec 2026: the short-story layout keeps its picture low so the text fits on one page; on the open Fold that was a strip 3 times as wide as it is tall over half an empty page. The picture opens toward its own shape as far as it can without moving the text to another page */
+function briefPic(c){const im=c.querySelector(':scope>img.hero');if(!im||im.style.maxHeight||!c.matches('.tplb')||R.web||isVert()||(curA&&curA.book))return;
+ const last=[...c.querySelectorAll(':scope>.body>p')].pop(),h0=im.offsetHeight,full=im.offsetWidth*9/16;if(!last||!h0||full<h0*1.1)return;
+ const at=()=>{const q=[...last.getClientRects()].pop();return c.scrollWidth+'|'+(q?Math.round(q.left):'')+'|'+im.offsetLeft},was=at();
+ for(const k of [1,.75,.5,.25]){im.style.maxHeight=Math.round(h0+(full-h0)*k)+'px';if(at()===was)return}
+ im.style.removeProperty('max-height')}
 /* M23: on a two-page book (the open Fold, a tablet held sideways) the first wide picture that lands on a left page grows across both pages, and the right page's text steps down by the same height so lines on both pages stay in step. Undone on every layout; anything that does not land cleanly is put back */
 function foldPicUndo(c){c.querySelectorAll('.body .m23s').forEach(s=>{const p=s.parentNode;s.remove();p&&p.normalize()});c.querySelectorAll('.body>figure.m23').forEach(f=>f.classList.remove('m23'))}
 function foldPic(c,cw,gap){foldPicUndo(c);if(R.cpv!==2||(curA&&curA.book))return;

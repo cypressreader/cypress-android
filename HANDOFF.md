@@ -11,6 +11,7 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 - In 1.512: the "New" label stands beside the site's name (guard `tests/new_tag.js`), "In today's edition" readable and never cut, search keeps the keyboard (guard `tests/search_keyboard.js`), recent searches shown once, and grouping the same story from different sites takes about half the time (`group0`/`near`; same groups on 58 lists).
 - Two builds of it were stopped first: `we_fold_nav` waited an hour for a home-news page No. 33 does not have (fixed; a hung guard now stops after 8 minutes), and the speed check met the old grouping hitch, which 1.511 has too.
 - The nightly page of 26 Dec lists `stats_count` and `keep_redraw` as failed: both were already put right after that run and pass on this branch (run again 27 Dec). `stats_count` takes about 2 minutes; `CASE=count-vertical|count-page|tall-vertical|tall-page` runs one of its four parts, so they can run side by side.
+- **Finished on the branch, NOT built** (David said yes 27 Dec; waits for his `build`, needs the version bump and release notes then): the Daily cover's picture on a phone fills the empty dark band above a short headline (`.dcv-wide .dcv-art` max-height 1.55, was 1.22); a short story's picture on the open Fold is no longer a strip, in any language (`briefPic`: grows only if no text or foot moves to another page). Guard `tests/pic_room.js`.
 - **What is true right now, by script:** `git fetch origin self-check && git show FETCH_HEAD:NOW.md` (written every morning), or `NODE_USE_ENV_PROXY=1 node scripts/now.js`.
 
 ### Waiting for David (do not start these without him)
@@ -24,14 +25,13 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 - The Play bundle is kept on GitHub for 30 days only: download the one sent to Google before then.
 
 ### Seen, not fixed
-- Arabic story: the picture is a thin strip on the open Fold. Daily cover on a phone in Cypress: empty dark gap between the picture and the headline. (Offered to David 26 Dec; he has not answered.)
 - Purple site banner in Sepia Rosewood; the NASA story repeats its headline; the magazine's Fold cover has a dark band at the top; "This morning" button wraps at 130% text on the Fold.
 - World Edition No. 33 (27 Dec) was published with no home-news stories ("Home" and "America" both 0; No. 32 had 3 and 2). Why was not looked into. Checks must not assume section 0 has a page.
 - A real one-word headline would be dropped from Google News lists (`gnBare`). Agencies Universal Images Group and Bettmann are missing from `AGENCY` in `scripts/edition/cover.js`.
 
 ### Next 3 tasks
 1. Read David's answer about search and the "New" label on 1.512; fix what he reports first.
-2. The two picture faults at the top of "Seen, not fixed", if he says yes.
+2. `build` when David says so: the two picture fixes above.
 3. The first build whose commits carry a `Reports:` or `Fixes:` line: check its last step really marked them fixed (never yet proven; `build-marks` branch, `POST /api/built`).
 
 ### Never build or propose again (David skipped these)
