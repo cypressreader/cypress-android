@@ -1,9 +1,12 @@
 /* Stats count what happened: a story is "opened" once (reopening or a redraw does not add another), and "read to the end" when you reach the bottom (including a short story that fits on the screen). */
 const {APP}=require('./env');const {mock,PW}=require('./mock');const {chromium}=require(PW);
+/* CASE=count-vertical|count-page|tall-vertical|tall-page runs one of the four, so they can run side by side; without it, all of them */
+const CASE=process.env.CASE,CASES=['count-vertical','count-page','tall-vertical','tall-page'];if(CASE&&!CASES.includes(CASE)){console.log('FAIL no such case: '+CASE);process.exit(1)}
+const want=c=>!CASE||CASE===c;
 let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'':x)}else console.log('ok',n)};
 (async()=>{
  const b=await chromium.launch();
- for(const mode of ['vertical','page']){
+ for(const mode of ['vertical','page'].filter(m=>want('count-'+m))){
   const p=await (await b.newContext({viewport:{width:412,height:860}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await mock(p,{n:10});await p.goto('file://'+APP);await p.waitForTimeout(1200);await p.click('text=Get started').catch(()=>{});await p.waitForTimeout(400);
   const r=await p.evaluate(async mode=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());const w=ms=>new Promise(r=>setTimeout(r,ms));const now=Date.now();
@@ -37,7 +40,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'
  }
 
  /* a story that fits on the screen: on a tall screen a medium story is entirely visible, and counts as read to the end after a few seconds */
- for(const mode of ['vertical','page']){
+ for(const mode of ['vertical','page'].filter(m=>want('tall-'+m))){
   const p=await (await b.newContext({viewport:{width:412,height:3200}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await mock(p,{n:10});await p.goto('file://'+APP);await p.waitForTimeout(1200);await p.click('text=Get started').catch(()=>{});await p.waitForTimeout(400);
   const r=await p.evaluate(async mode=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());const w=ms=>new Promise(r=>setTimeout(r,ms));const now=Date.now();

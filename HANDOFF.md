@@ -10,6 +10,7 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 - A merge that changes only tests or notes does NOT start a phone build; then `gh api -X POST repos/cypressreader/cypress-android/actions/workflows/build-apk.yml/dispatches -f ref=main`, and check that a run really started.
 - In 1.512: the "New" label stands beside the site's name (guard `tests/new_tag.js`), "In today's edition" readable and never cut, search keeps the keyboard (guard `tests/search_keyboard.js`), recent searches shown once, and grouping the same story from different sites takes about half the time (`group0`/`near`; same groups on 58 lists).
 - Two builds of it were stopped first: `we_fold_nav` waited an hour for a home-news page No. 33 does not have (fixed; a hung guard now stops after 8 minutes), and the speed check met the old grouping hitch, which 1.511 has too.
+- The nightly page of 26 Dec lists `stats_count` and `keep_redraw` as failed: both were already put right after that run and pass on this branch (run again 27 Dec). `stats_count` takes about 2 minutes; `CASE=count-vertical|count-page|tall-vertical|tall-page` runs one of its four parts, so they can run side by side.
 - **What is true right now, by script:** `git fetch origin self-check && git show FETCH_HEAD:NOW.md` (written every morning), or `NODE_USE_ENV_PROXY=1 node scripts/now.js`.
 
 ### Waiting for David (do not start these without him)
