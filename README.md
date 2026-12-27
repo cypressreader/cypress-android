@@ -2,14 +2,30 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-## 2 tests of 216 failed last night
+**All 216 tests passed last night.**
 
-- **stats_count**: FAIL vertical: reopening a story three times counts it once undefined  
-  Changed since it last passed: 1.512 (2026.12.26c): the New label stands beside the site's name instead of over it, both labels readable in every theme, search keeps the keyboard and lists recent searches once; Search keeps the keyboard: the box lets go only when the full height is back and stays, not when the keyboard overshoots on its way up; 1.511 (2026.12.26b) put together
-- **keep_redraw**: FAIL 859 a full redraw far down the Daily leaves the story on screen where it was {}  
-  Changed since it last passed: 1.512 (2026.12.26c): the New label stands beside the site's name instead of over it, both labels readable in every theme, search keeps the keyboard and lists recent searches once; Search keeps the keyboard: the box lets go only when the full height is back and stays, not when the keyboard overshoots on its way up; 1.511 (2026.12.26b) put together
+**The week so far:** 7 nights checked, 418 screens photographed. **0 broken, 21 that look wrong, 70 small details**. Looking at the photographs has cost about $1.71 this week.
 
-**The week so far:** 7 nights checked, 416 screens photographed. **0 broken, 21 that look wrong, 71 small details**. Looking at the photographs has cost about $1.71 this week.
+## Sunday, December 27 - app 1.512
+
+- **Small detail** - All Stories. The 'Last hour' heading is at the left, but the 'Mark read' text and the round arrow button on the right sit lower than the heading's baseline. The row looks slightly misaligned.  
+  Seen on a phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-27/01-all.jpg)
+- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic page background is a cool grey-green, while the top bar and the bottom page counter are warm cream. The reading area looks like it belongs to a different color theme and does not match the surrounding bars.  
+  Seen on a small phone, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-27/02-comic.jpg)
+- **Small detail** - Settings. The Green top bar switch at the right of the Look page looks squashed. It is a small rectangle with a square outline and a round knob, not a normal rounded switch, so it looks off and is a bit small to tap.  
+  Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-27/03-settings.jpg)
+- **Small detail** - The Daily, a screen or two down. The headline "We did not expect this many people," organizers say" breaks early after "this" and leaves a ragged gap on the right, while the neighbouring headlines run wider. The line break looks uneven.  
+  Seen on a phone, text at 130%, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-27/04-daily-lower.jpg)
+- **Small detail** - A story in Arabic, which reads from right to left. The Arabic story's byline line is mixed: the author's name sits at the right, but the "Today, 4:25 PM" time is in English and the line looks slightly crowded against the divider. The lines also look tight in the headline, where the second and third lines nearly touch.  
+  Seen on a small phone, text at 115%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-27/05-arabic.jpg)
+- **Small detail** - A story opened with no connection. The big drop cap "O" at the start of the article is separated from the rest of the word, so the text reads "O fficials" with a visible gap.  
+  Seen on the unfolded Fold, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-27/06-story.jpg)
+- **Small detail** - A story opened with no connection. The story's green top bar and green dot sit beside the Sepia Rosewood theme's olive bar, so the right pane's accent color does not match the rest of the theme.  
+  Seen on the unfolded Fold, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-27/06-story.jpg)
+- **Small detail** - All Stories. The cover story headline, "Internationalization-heavy Bundesverfassungsgericht ruling surprises observers", is set in a very narrow condensed face that looks lighter and tighter than the other headlines, but it is fully readable.  
+  Seen on a phone, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-27/07-all.jpg)
+- **Small detail** - Settings. The word 'Settings' in the heading looks clipped along its bottom edge. The descender of the 'g' is cut off.  
+  Seen on a small phone, text at 130%, night, Newsprint theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-27/08-settings.jpg)
 
 ## Saturday, December 26 - app 1.512
 
@@ -193,28 +209,5 @@ Every night the app is opened in eight awkward situations (small screens, larger
 - **Small detail** - The Daily, at the top. The Edition tab in the bottom bar has no small square badge, while the same tab shows one on the All and Saved screens, so the bar is inconsistent from screen to screen.  
   Seen on a small phone, normal text, night, High Contrast theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-21/08-daily.jpg)
 
-## Sunday, December 20 - app 1.503
-
-- **Small detail** - A story, first page. In the left column the 'All Stories' title wraps onto two lines and crowds the top bar, so it looks cramped next to the other screens, where the header is a single line.  
-  Seen on the unfolded Fold, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-20/01-story.jpg)
-- **Small detail** - Search, looking for "council". The search box outline is drawn with a doubled, offset line along its bottom edge, so the field looks slightly messy.  
-  Seen on the unfolded Fold, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-20/01-search.jpg)
-- **Small detail** - The Daily, a screen or two down. The first story in the list has no divider line below it, while the other stories do. The Ledger and Signal cards run together with no rule between them, so the spacing between cards looks uneven.  
-  Seen on a phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-20/02-daily-lower.jpg)
-- **Small detail** - The Daily, at the top. The Daily's cover stats are split into two small boxes that wrap awkwardly. "40 STORIES / 78 MINUTES" sits above "39 READY OFFLINE / NO. 354", each with its own rules, and the figures disagree with the "1 hr 21 min" shown in the player below.  
-  Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-20/04-daily.jpg)
-- **Small detail** - All Stories. The "Last hour" heading is cut off at the bottom edge of the screen, and the "Mark read" label sits low, out of line with the heading.  
-  Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-20/04-all.jpg)
-- **Small detail** - Search, looking for "council". The search result cards are inconsistent. The first has a lighter gradient background than the second, and the second has an uneven headline wrap that leaves a short orphan line.  
-  Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-20/04-search.jpg)
-- **Small detail** - Search, looking for "council". The black 'Offline · showing saved stories' label sits tight under the search box and is not centered on the screen. It looks squeezed in and slightly off from the header above it.  
-  Seen on a small phone, text at 115%, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-20/06-search.jpg)
-- **Small detail** - The Daily, at the top. The 'Inside · December 20' chips at the bottom left are cut off, with the third chip's top edge peeking out below the first two. It looks like a half-hidden row.  
-  Seen on the unfolded Fold, normal text, night, Sepia Rosewood theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-20/07-daily.jpg)
-- **Small detail** - Search, looking for "council". In the 'Also in this edition' list on the right, the third entry's headline breaks in the middle of a word ('Internationalizat / ion-heavy…'). It looks like a clumsy break.  
-  Seen on the unfolded Fold, normal text, night, Sepia Rosewood theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-20/07-search.jpg)
-- **Small detail** - Saved stories, with nothing saved. In the 'Also in this edition' list on the right, the third entry's headline breaks in the middle of a word ('Internationalizat / ion-heavy…'). It looks like a clumsy break.  
-  Seen on the unfolded Fold, normal text, night, Sepia Rosewood theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-20/07-saved.jpg)
-
 ---
-Tonight's photographs, all of them: [nights/2026-12-26](nights/2026-12-26). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
+Tonight's photographs, all of them: [nights/2026-12-27](nights/2026-12-27). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
