@@ -6,7 +6,9 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 ## Active state
 *(the one place that says what is true now; rewrite it, do not add a diary under it)*
 
-- **1.512 (web 2026.12.26c) is merged to main and its phone build is running** (26 Dec, evening PT). Confirm: `gh api repos/cypressreader/cypress-android/releases/latest --jq .name`. In it: the "New" label stands beside the site's name (it covered it on cards without a picture; guard `tests/new_tag.js`), "In today's edition" readable and never cut, search keeps the keyboard (guard `tests/search_keyboard.js`), recent searches shown once.
+- **1.512 (web 2026.12.26c) is approved by David and on its way out** (26 Dec, late evening PT). Confirm: `gh api repos/cypressreader/cypress-android/releases/latest --jq .name`. If that still says 1.511: merge the branch to main once its checks are green, and watch the phone build (a merge that changes only tests or notes does NOT start one; then `gh api -X POST repos/cypressreader/cypress-android/actions/workflows/build-apk.yml/dispatches -f ref=main`).
+- In 1.512: the "New" label stands beside the site's name (guard `tests/new_tag.js`), "In today's edition" readable and never cut, search keeps the keyboard (guard `tests/search_keyboard.js`), recent searches shown once, and grouping the same story from different sites takes about half the time (`group0`/`near`; same groups on 58 lists).
+- Two builds of it were stopped first: `we_fold_nav` waited an hour for a home-news page No. 33 does not have (fixed; a hung guard now stops after 8 minutes), and the speed check met the old grouping hitch, which 1.511 has too.
 - Out before it: 1.511 (v1229). Nothing else is half done; no other work is on the branch.
 - **What is true right now, by script:** `git fetch origin self-check && git show FETCH_HEAD:NOW.md` (written every morning), or `NODE_USE_ENV_PROXY=1 node scripts/now.js`.
 
