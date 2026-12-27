@@ -4,31 +4,33 @@ Every night the app is opened in eight awkward situations (small screens, larger
 
 **All 219 tests passed last night.**
 
-**The week so far:** 7 nights checked, 418 screens photographed. **0 broken, 23 that look wrong, 70 small details**. Looking at the photographs has cost about $1.71 this week.
+**The week so far:** 7 nights checked, 418 screens photographed. **0 broken, 21 that look wrong, 73 small details**. Looking at the photographs has cost about $1.71 this week.
 
 ## Sunday, December 27 - app 1.514
 
-- **Looks wrong** - The Daily, a screen or two down. At the top of the scrolled page, the faded 'Open the issue' text and a blurred shape from the cover show through the header, and small grey drip-like marks hang under the tab line. The header looks messy and half-transparent.  
+- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic page background is a grayer cream than the warm pink-cream of the header bar and the other Sepia screens, so the page looks slightly off-theme.  
+  Seen on a phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-27/01-comic.jpg)
+- **Small detail** - The Daily, a screen or two down. Under the Today tab there are small grey drip-shaped marks hanging from the tab line. Behind the header, faded 'Open the issue' text and a blurry blob show through, so the header looks messy.  
   Seen on a small phone, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-27/02-daily-lower.jpg)
-- **Looks wrong** - Settings. The "Green top bar" switch at the right is drawn as a small square outline with a round knob. It does not look like the other toggles, and it is hard to tell whether it is on or off.  
-  Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-27/03-settings.jpg)
-- **Small detail** - A story in Arabic, which reads from right to left. In the Arabic story the byline line is mixed: the author name sits on the right but the time and read details are on the left in English. The paragraph mark symbol below the text is centered instead of on the right-hand reading side.  
-  Seen on a phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-27/01-arabic.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic page background is a cool grey-green, but the top bar and bottom page bar are warm cream. The reading area looks like it belongs to a different color theme.  
+- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic page background is a cool grey-green, while the header and the bottom page bar are warm cream. The page looks like it belongs to a different color theme.  
   Seen on a small phone, normal text, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-27/02-comic.jpg)
-- **Small detail** - A story, first page. The story text reads "paragraph 0 of the agreement", which looks like a leftover template placeholder. This is a detail in the text itself, not the drawing, so it is only minor.  
+- **Small detail** - A story, first page. The reading pane's page counter and progress bar at the bottom are cut off by the bottom edge, so the progress bar is only half visible.  
   Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-27/03-story.jpg)
-- **Small detail** - A story in Arabic, which reads from right to left. The date/byline line mixes the Arabic name with the Latin time on one line. The Latin time sits at the left of the name with a stray dot between them, and the header 'Back' and 'Panels' controls stay left-aligned rather than mirrored for the right-to-left layout.  
+- **Small detail** - Settings. The 'Green top bar' switch looks like a square box with a small circle in it, not a rounded toggle. It is hard to tell whether it is on or off.  
+  Seen on the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-27/03-settings.jpg)
+- **Small detail** - The Daily, at the top. The small expand arrow at the right of the "10 stories, then 30 more" box is tiny, so it is hard to tap.  
+  Seen on a phone, text at 130%, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-27/04-daily.jpg)
+- **Small detail** - A story in Arabic, which reads from right to left. In the Arabic headline, the second line starts with a tall letter that touches or crowds the end of the line above it. The three lines are packed tightly, so the Arabic text looks cramped.  
   Seen on a small phone, text at 115%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-27/05-arabic.jpg)
-- **Small detail** - A story opened with no connection. The drop cap "O" at the start of the article is separated from the rest of the word, so the first line reads "O fficials" with a visible gap.  
+- **Small detail** - A story opened with no connection. The big red drop cap "O" at the start of the article is separated from the rest of the word, so the text reads "O fficials" with a visible gap.  
   Seen on the unfolded Fold, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-27/06-story.jpg)
-- **Small detail** - A story opened with no connection. The top bar of the story pane is a teal-green, while the other screens show an olive-green bar. The pane's accent color does not match the Sepia Rosewood theme.  
+- **Small detail** - A story opened with no connection. The left list is scrolled so the "2 earlier updates" box sits tucked right under the Offline pill and header, so the box looks cramped and partly cut off at the top.  
   Seen on the unfolded Fold, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-27/06-story.jpg)
-- **Small detail** - All Stories. The cover story headline has an uneven line break: the second line, 'authority that reconsidered its timetable', ends well short of the right edge, so the paragraph looks ragged.  
+- **Small detail** - All Stories. The cover story headline has an uneven line break. The second line, "authority that reconsidered its timetable", stops well short of the right edge, so the headline looks ragged.  
   Seen on a phone, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-27/07-all.jpg)
-- **Small detail** - All Stories. In the 'Last hour' card pair, the left card puts its HARBOR label at the top, while the right card puts it much lower. The two cards' contents do not line up.  
-  Seen on a phone, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-27/07-all.jpg)
-- **Small detail** - Settings. The word "Settings" in the heading is slightly clipped at the bottom, so the descender of the "g" looks cut off.  
+- **Small detail** - A story, first page. The body text breaks the word "agreement" with a hyphen mid-line ("agree-" / "ment"). The drop cap "O" is also set apart from the rest of the word "Officials", so the first word reads as "O fficials".  
+  Seen on a phone, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-27/07-story.jpg)
+- **Small detail** - Settings. The word "Settings" in the title at the top left looks clipped along its bottom edge, so the descender of the "g" is cut off.  
   Seen on a small phone, text at 130%, night, Newsprint theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-27/08-settings.jpg)
 
 ## Saturday, December 26 - app 1.512

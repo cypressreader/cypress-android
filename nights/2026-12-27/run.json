@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T21:24:46.484Z",
+ "at": "2026-12-27T21:43:01.469Z",
  "app": "1.514",
  "web": "2026.12.27b",
  "day": 20814,
@@ -86,19 +86,19 @@
    "situation": 1,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The comic page background is a grayer cream than the warm pink-cream of the header bar and the other Sepia screens, so the page looks slightly off-theme."
+    }
+   ]
   },
   {
    "file": "01-arabic.jpg",
    "situation": 1,
    "screen": "A story in Arabic, which reads from right to left",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the Arabic story the byline line is mixed: the author name sits on the right but the time and read details are on the left in English. The paragraph mark symbol below the text is centered instead of on the right-hand reading side."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-saved.jpg",
@@ -128,8 +128,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "ugly",
-     "what": "At the top of the scrolled page, the faded 'Open the issue' text and a blurred shape from the cover show through the header, and small grey drip-like marks hang under the tab line. The header looks messy and half-transparent."
+     "how_bad": "small",
+     "what": "Under the Today tab there are small grey drip-shaped marks hanging from the tab line. Behind the header, faded 'Open the issue' text and a blurry blob show through, so the header looks messy."
     }
    ]
   },
@@ -162,7 +162,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The comic page background is a cool grey-green, but the top bar and bottom page bar are warm cream. The reading area looks like it belongs to a different color theme."
+     "what": "The comic page background is a cool grey-green, while the header and the bottom page bar are warm cream. The page looks like it belongs to a different color theme."
     }
    ]
   },
@@ -209,7 +209,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The story text reads \"paragraph 0 of the agreement\", which looks like a leftover template placeholder. This is a detail in the text itself, not the drawing, so it is only minor."
+     "what": "The reading pane's page counter and progress bar at the bottom are cut off by the bottom edge, so the progress bar is only half visible."
     }
    ]
   },
@@ -241,8 +241,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "ugly",
-     "what": "The \"Green top bar\" switch at the right is drawn as a small square outline with a round knob. It does not look like the other toggles, and it is hard to tell whether it is on or off."
+     "how_bad": "small",
+     "what": "The 'Green top bar' switch looks like a square box with a small circle in it, not a rounded toggle. It is hard to tell whether it is on or off."
     }
    ]
   },
@@ -251,7 +251,12 @@
    "situation": 4,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The small expand arrow at the right of the \"10 stories, then 30 more\" box is tiny, so it is hard to tap."
+    }
+   ]
   },
   {
    "file": "04-daily-lower.jpg",
@@ -352,7 +357,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The date/byline line mixes the Arabic name with the Latin time on one line. The Latin time sits at the left of the name with a stray dot between them, and the header 'Back' and 'Panels' controls stay left-aligned rather than mirrored for the right-to-left layout."
+     "what": "In the Arabic headline, the second line starts with a tall letter that touches or crowds the end of the line above it. The three lines are packed tightly, so the Arabic text looks cramped."
     }
    ]
   },
@@ -399,11 +404,11 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The drop cap \"O\" at the start of the article is separated from the rest of the word, so the first line reads \"O fficials\" with a visible gap."
+     "what": "The big red drop cap \"O\" at the start of the article is separated from the rest of the word, so the text reads \"O fficials\" with a visible gap."
     },
     {
      "how_bad": "small",
-     "what": "The top bar of the story pane is a teal-green, while the other screens show an olive-green bar. The pane's accent color does not match the Sepia Rosewood theme."
+     "what": "The left list is scrolled so the \"2 earlier updates\" box sits tucked right under the Offline pill and header, so the box looks cramped and partly cut off at the top."
     }
    ]
   },
@@ -450,11 +455,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The cover story headline has an uneven line break: the second line, 'authority that reconsidered its timetable', ends well short of the right edge, so the paragraph looks ragged."
-    },
-    {
-     "how_bad": "small",
-     "what": "In the 'Last hour' card pair, the left card puts its HARBOR label at the top, while the right card puts it much lower. The two cards' contents do not line up."
+     "what": "The cover story headline has an uneven line break. The second line, \"authority that reconsidered its timetable\", stops well short of the right edge, so the headline looks ragged."
     }
    ]
   },
@@ -463,7 +464,12 @@
    "situation": 7,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The body text breaks the word \"agreement\" with a hyphen mid-line (\"agree-\" / \"ment\"). The drop cap \"O\" is also set apart from the rest of the word \"Officials\", so the first word reads as \"O fficials\"."
+    }
+   ]
   },
   {
    "file": "07-search.jpg",
@@ -515,7 +521,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The word \"Settings\" in the heading is slightly clipped at the bottom, so the descender of the \"g\" looks cut off."
+     "what": "The word \"Settings\" in the title at the top left looks clipped along its bottom edge, so the descender of the \"g\" is cut off."
     }
    ]
   }
@@ -524,7 +530,7 @@
   "model": "claude-sonnet-5-5",
   "screens": 60,
   "read": 114516,
-  "wrote": 1012,
+  "wrote": 1033,
   "cost": 0.24
  }
 }
