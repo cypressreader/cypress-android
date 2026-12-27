@@ -4079,6 +4079,7 @@ body.narrow .dcov{min-height:max(400px,calc(100svh - 215px - env(safe-area-inset
 /* polish-2026-10 J5: reader "…" bottom sheet (no theme red: ink and brass only) */
 #rd .rshbd{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.34)}
 #rd .rsh{position:fixed;left:0;right:0;bottom:0;z-index:61;margin:0 auto;width:min(560px,100%);max-height:min(88svh,760px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;background:var(--pn);color:var(--ink);border:1px solid var(--ln);border-bottom:0;border-radius:20px 20px 0 0;padding:4px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -14px 40px rgba(0,0,0,.25);text-align:left}
+/* 27 Dec 2026, panel review: beside the list the two sheets belong to the story's own column. Centered on the window they ran under the list, and the column's clip (1.513) cut every word off the More menu */body.split #rd :is(.rsh,.rshbd):where(.rsh),body.split #rd :is(.rsh,.rshbd):where(.rshbd),body.split #rd>#aapop{position:absolute}
 #rd .rsh[hidden],#rd .rshbd[hidden],#rd .rsh [hidden]{display:none!important}
 #rd .rshgw{padding:10px 0 6px}#rd .rshg{display:block;width:40px;height:4px;border-radius:2px;background:var(--rbr,#b08d3e);margin:0 auto}
 #rd .rshh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
@@ -9498,7 +9499,7 @@ function aaSync(){
  /* the sample paragraph reads exactly like the story will */
  const p=$('#aasample'),ls={t:'-0.01em',n:'',o:'0.03em'}[S.tsp||'n']||'';/* R-06 */p.style.cssText='letter-spacing:'+ls+';max-width:'+({n:'72%',c:'88%',w:'100%'}[S.rw||'c'])+';margin:0';smpSet(p);clearTimeout(aaSync.t);aaSync.t=setTimeout(()=>{if(!pop.hidden)smpSet(p)},450);/* again once the story behind has been laid out */
 }
-function aaClose(back){const pop=$('#aapop'),aa=$('#raa');if(pop&&!pop.hidden){pop.hidden=true;pop.style.transform='';if(aa)aa.setAttribute('aria-expanded','false');const o=(aaOpener&&document.contains(aaOpener)&&!aaOpener.hidden)?aaOpener:(aa&&!aa.hidden?aa:$('#mo'));aaOpener=null;if(back&&o)o.focus()}}
+function aaClose(back,fromPop){const pop=$('#aapop'),aa=$('#raa');if(pop&&!pop.hidden){pop.hidden=true;if(!fromPop)dropLayer('aa');pop.style.transform='';if(aa)aa.setAttribute('aria-expanded','false');const o=(aaOpener&&document.contains(aaOpener)&&!aaOpener.hidden)?aaOpener:(aa&&!aa.hidden?aa:$('#mo'));aaOpener=null;if(back&&o)o.focus()}}
 function aaToggle(from){
  const pop=aaBuild();
  if(!pop.hidden){aaClose(true);return}
@@ -9506,14 +9507,14 @@ function aaToggle(from){
  /* design review 13: from a World Edition story the same sheet opens over the magazine, showing only what applies there */
  const we=!!(from&&from.closest&&from.closest('.we'));pop.classList.toggle('aawe',we);
  const host=set.open?set:we?document.body:$('#rd');if(pop.parentNode!==host)host.append(pop);
- aaOpener=from||document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#mo,#raa,#raaf,#aaopen')||$('#mo')||$('#raa');try{fontPreviews()}catch(e){}aaSync();pop.hidden=false;const aa=$('#raa');if(aa)aa.setAttribute('aria-expanded','true');
+ aaOpener=from||document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#mo,#raa,#raaf,#aaopen')||$('#mo')||$('#raa');try{fontPreviews()}catch(e){}aaSync();pop.hidden=false;pushLayer('aa');/* Back closes this sheet first, not the story under it */const aa=$('#raa');if(aa)aa.setAttribute('aria-expanded','true');
  const f=pop.querySelector('#aax');if(f)f.focus();
 }
 document.addEventListener('click',e=>{
  const t=e.target;if(!t.closest)return;
  if(t.closest('#raa,#raaf,#aaopen,[data-wefs]')){e.preventDefault();e.stopPropagation();aaToggle(t.closest('#raa,#raaf,#aaopen,[data-wefs]'));return}
  const pop=$('#aapop');if(!pop||pop.hidden)return;
- if(!t.closest('#aapop')){aaClose(false);if(t.closest('.book')){e.stopPropagation();e.preventDefault()}/* a tap on the story only dismisses the sheet; it must not also hide the controls */return}
+ if(!t.closest('#aapop')){aaClose(false);if(!t.closest('#mo,#rp')){e.stopPropagation();e.preventDefault()}/* a tap outside only dismisses the sheet: it must not also hide the controls, or close the story, whose Back step would go missing while the sheet's own is being taken */return}
  const b=t.closest('button');if(!b)return;
  if(b.id==='aax'){aaClose(true);return}
  if(b.id==='aamore'||b.id==='aaall'){aaClose(false);try{$('#gear').onclick()}catch(x){}try{setShow(b.id==='aaall'?'look':'read')}catch(x){}return}
@@ -17140,8 +17141,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.27a';const APP_LABEL='1.513';
-const CHANGES=["On a phone, the picture on the Daily cover now reaches down to the headline, with no empty dark band under it.","On an open foldable, the picture in a short story keeps its shape instead of being cut to a thin strip."];
+const APP_VERSION='2026.12.27b';const APP_LABEL='1.514';
+const CHANGES=["On an open foldable or a tablet, the More menu in a story shows all its words again.","Back closes the Text panel first, and leaves your story open.","Big picture banners in All Stories show the whole picture, with the headline below it instead of on top.","Stories without a picture use your theme's own colors for their banner.","The World Edition's cover on an open foldable no longer has a dark strip across the top, and its Menu button no longer sits on other words."];
 const DEF_ON=new Set(['widget','pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
@@ -22173,9 +22174,9 @@ addEventListener('popstate',()=>{
  const top=LAYER.pop();if(!top)return;
  if(document.body.classList.contains('sideshow')){/* the side bar over a story or the magazine closes first */document.body.classList.remove('sideshow');LAYER.push(top);try{history.pushState({cp:top,n:LAYER.length},'')}catch(e){}return}
  if(top.startsWith('dlg:')){const d=DLG[top];if(d&&d.open&&((d.id==='set'&&window.setBackHook&&window.setBackHook())||(d.id==='dlg'&&window.addBackHook&&window.addBackHook())||(d.id==='ob'&&obBack()))){LAYER.push(top);try{history.pushState({cp:top,n:LAYER.length},'')}catch(e){}return}delete DLG[top];if(d&&d.open){d._ly=null;d._out?d._out():d.close()}return}
- const active={mn:()=>$('#mn')&&!$('#mn').hidden,gal:()=>$('#gal')&&!$('#gal').hidden,rdnav:()=>$('#rdnav')&&!$('#rdnav').hidden,reader:()=>$('#rd').classList.contains('on'),drawer:()=>document.body.classList.contains('open'),yir:()=>!!$('#yir'),fin:()=>FIN.open,hub:()=>!!$('#hub')&&$('#hub').classList.contains('on'),weread:()=>WE.sp!=null}[top];/* the story open in the magazine is a STATE, not a thing in the DOM. This asked for a `.we-sp` page, and the edition rebuilds those pages whenever it re-renders - a refresh, a fold, a corrected issue arriving during the day. The layer then looked dead, the press was thrown away, a SECOND back fired, and it popped the magazine: one press, straight out to the app. David reported it from the phone, 2026-11-27. WE.sp is the truth and weRdClose tidies up whatever is left. */
+ const active={aa:()=>$('#aapop')&&!$('#aapop').hidden,mn:()=>$('#mn')&&!$('#mn').hidden,gal:()=>$('#gal')&&!$('#gal').hidden,rdnav:()=>$('#rdnav')&&!$('#rdnav').hidden,reader:()=>$('#rd').classList.contains('on'),drawer:()=>document.body.classList.contains('open'),yir:()=>!!$('#yir'),fin:()=>FIN.open,hub:()=>!!$('#hub')&&$('#hub').classList.contains('on'),weread:()=>WE.sp!=null}[top];/* the story open in the magazine is a STATE, not a thing in the DOM. This asked for a `.we-sp` page, and the edition rebuilds those pages whenever it re-renders - a refresh, a fold, a corrected issue arriving during the day. The layer then looked dead, the press was thrown away, a SECOND back fired, and it popped the magazine: one press, straight out to the app. David reported it from the phone, 2026-11-27. WE.sp is the truth and weRdClose tidies up whatever is left. */
  if(active&&!active()){if(LAYER.length)history.back();return}
- if(top==='bkb'){bkRet(true);return}if(top==='weread')weRdClose(true);else if(top==='mn')rdxMnClose(true,true);else if(top==='gal')galClose(true);else if(top==='rdnav')rdNav(false,true);else if(top==='reader')closeRd(true);else if(top==='drawer')document.body.classList.remove('open');else if(top==='fin')finClose(true);else if(top==='hub')closeHub(true);else if(top==='view'){if(srch.classList.contains('open'))openSearch(false);else if(S.sel==='we'&&weBackToc()){LAYER.push('view');try{history.pushState({cp:'view',n:LAYER.length},'')}catch(e){}}else{S.sel=LASTHOME;save();render()}}else if(top==='yir'){const y=$('#yir');if(y)y.querySelector('.yx').click()}
+ if(top==='bkb'){bkRet(true);return}if(top==='weread')weRdClose(true);else if(top==='aa')aaClose(true,true);else if(top==='mn')rdxMnClose(true,true);else if(top==='gal')galClose(true);else if(top==='rdnav')rdNav(false,true);else if(top==='reader')closeRd(true);else if(top==='drawer')document.body.classList.remove('open');else if(top==='fin')finClose(true);else if(top==='hub')closeHub(true);else if(top==='view'){if(srch.classList.contains('open'))openSearch(false);else if(S.sel==='we'&&weBackToc()){LAYER.push('view');try{history.pushState({cp:'view',n:LAYER.length},'')}catch(e){}}else{S.sel=LASTHOME;save();render()}}else if(top==='yir'){const y=$('#yir');if(y)y.querySelector('.yx').click()}
 });
 
 /* round three L4: leaving the home views (a folder, a site, Saved, History, Search) is one Back step, so Back returns to All Stories or the Daily before it leaves the app */
