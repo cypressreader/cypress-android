@@ -1,6 +1,6 @@
 # A second look at the app change
 
-Read Dec 27, 2:27 PM Pacific, against `origin/main` (49,852 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 27, 3:23 PM Pacific, against `origin/main` (50,222 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** Builds the whole All Stories page on start-up; this is heavy start-up work that also freezes the main thread.  
-  `{let n=0;const go=()=>{if(++n>60)return;if(!awOk())return void setTimeout(go,3000);iiIdle().then(()=>awOk()?allWarm():setTimeout(go,3000))};setTimeout(go,9000)}`
+- **Likely wrong:** Entries such as 'us':'U.S.' and 'u.s.':'U.S.' are fine, but the label for 'uk' maps to 'U.K.' while the SECOK fallback uppercases words by regexp (e.g. 'middle east' stays) — and `secT(x)` may return undefined for a missing section, so `.trim()` can throw.  
+  `const SECL={'':'','tech':'Technology','elections':'Politics','election':'Politics','sport':'Sports'`
