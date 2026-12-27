@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T21:43:01.469Z",
+ "at": "2026-12-27T22:43:00.739Z",
  "app": "1.514",
  "web": "2026.12.27b",
  "day": 20814,
@@ -86,19 +86,23 @@
    "situation": 1,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The comic page background is a grayer cream than the warm pink-cream of the header bar and the other Sepia screens, so the page looks slightly off-theme."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-arabic.jpg",
    "situation": 1,
    "screen": "A story in Arabic, which reads from right to left",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "In the Arabic story's byline, the author's name sits at the right edge, but the time \"Today, 9:49 PM\" is in English and runs left to right. It looks slightly out of step with the right-to-left layout."
+    },
+    {
+     "how_bad": "small",
+     "what": "The paragraph mark (¶) under the Arabic text is centered, not aligned to the right edge where the right-to-left text starts. It looks out of place."
+    }
+   ]
   },
   {
    "file": "01-saved.jpg",
@@ -129,7 +133,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "Under the Today tab there are small grey drip-shaped marks hanging from the tab line. Behind the header, faded 'Open the issue' text and a blurry blob show through, so the header looks messy."
+     "what": "At the top, just under the header, a faded card fragment and a grey image stub show through and poke out above the 'Open the issue' card, which looks messy at the header edge."
     }
    ]
   },
@@ -162,7 +166,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The comic page background is a cool grey-green, while the header and the bottom page bar are warm cream. The page looks like it belongs to a different color theme."
+     "what": "The comic page background is a cool grey-white that does not match the warm cream of the header and bottom bar, so the page looks like it belongs to a different theme."
     }
    ]
   },
@@ -185,14 +189,24 @@
    "situation": 3,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "The Daily cover's dark block is bordered by a thin light outline, and the cover photo is inset with an uneven margin, so it does not line up with the text column or the card edges."
+    }
+   ]
   },
   {
    "file": "03-daily-lower.jpg",
    "situation": 3,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "In the story list, the small grey square markers next to the site names (Beacon, Ledger, Signal) are dull and read as empty placeholders. The green check marks sit slightly off the right text edge."
+    }
+   ]
   },
   {
    "file": "03-all.jpg",
@@ -208,8 +222,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "The reading pane's page counter and progress bar at the bottom are cut off by the bottom edge, so the progress bar is only half visible."
+     "how_bad": "ugly",
+     "what": "In the left list, the focused story card has a heavy white double outline that looks crowded and sits close to the screen edge, almost touching the left side of the list."
     }
    ]
   },
@@ -239,12 +253,7 @@
    "situation": 3,
    "screen": "Settings",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The 'Green top bar' switch looks like a square box with a small circle in it, not a rounded toggle. It is hard to tell whether it is on or off."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "04-daily.jpg",
@@ -254,7 +263,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The small expand arrow at the right of the \"10 stories, then 30 more\" box is tiny, so it is hard to tap."
+     "what": "The cover's list of stories shows only two headlines, with a big empty gap between the date and the 'PANELS' cover story, so the cover looks sparse. This is minor."
     }
    ]
   },
@@ -357,7 +366,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "In the Arabic headline, the second line starts with a tall letter that touches or crowds the end of the line above it. The three lines are packed tightly, so the Arabic text looks cramped."
+     "what": "In the right-to-left Arabic story, the byline line puts the English time \"Today, 9:51 PM\" on the left and the Arabic author name on the right, so the mixed text looks slightly uneven. The picture below also sits in a wide empty gap before the footer."
     }
    ]
   },
@@ -380,7 +389,12 @@
    "situation": 6,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The right-hand cover pane has a large empty gap between the masthead and the 'Also today' card. The card floats in the middle of blank space."
+    }
+   ]
   },
   {
    "file": "06-daily-lower.jpg",
@@ -394,7 +408,12 @@
    "situation": 6,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "On the left list there is a large blank gap between the cover story card and the 'Last hour' heading. The spacing looks uneven and leaves a hole."
+    }
+   ]
   },
   {
    "file": "06-story.jpg",
@@ -404,11 +423,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The big red drop cap \"O\" at the start of the article is separated from the rest of the word, so the text reads \"O fficials\" with a visible gap."
-    },
-    {
-     "how_bad": "small",
-     "what": "The left list is scrolled so the \"2 earlier updates\" box sits tucked right under the Offline pill and header, so the box looks cramped and partly cut off at the top."
+     "what": "The first paragraph's drop cap 'O' is set apart from the rest of its word, so the text reads 'O fficials'. The big letter also sits lower than the first line."
     }
    ]
   },
@@ -417,7 +432,12 @@
    "situation": 6,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The search field underline stops short of the search icon and the left list is inset differently from the header. The result rows start with a different left margin than the header, so they look slightly misaligned."
+    }
+   ]
   },
   {
    "file": "06-saved.jpg",
@@ -455,7 +475,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The cover story headline has an uneven line break. The second line, \"authority that reconsidered its timetable\", stops well short of the right edge, so the headline looks ragged."
+     "what": "The cover story headline is drawn with uneven line breaks. The second line ends short and leaves a ragged gap before the third line, so the block looks slightly off compared with the summary below it."
     }
    ]
   },
@@ -464,12 +484,7 @@
    "situation": 7,
    "screen": "A story, first page",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The body text breaks the word \"agreement\" with a hyphen mid-line (\"agree-\" / \"ment\"). The drop cap \"O\" is also set apart from the rest of the word \"Officials\", so the first word reads as \"O fficials\"."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "07-search.jpg",
@@ -521,7 +536,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The word \"Settings\" in the title at the top left looks clipped along its bottom edge, so the descender of the \"g\" is cut off."
+     "what": "The title \"Settings\" at the top left has its lower edge slightly clipped, so the descenders of the \"g\" look cut off."
     }
    ]
   }
@@ -530,7 +545,7 @@
   "model": "claude-sonnet-5-5",
   "screens": 60,
   "read": 114516,
-  "wrote": 1033,
+  "wrote": 1298,
   "cost": 0.24
  }
 }
