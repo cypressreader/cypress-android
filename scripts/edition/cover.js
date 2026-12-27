@@ -13,7 +13,8 @@
  *                   of it, or any story in the news sections. Printed full-bleed. The lead keeps the cover on a
  *                   tie; a better picture elsewhere in the news pages takes it and the cover story MOVES to it
  *                   (David, 13 Dec 2026: 'Yes, use the best photo in the issue'). A soft picture counts last.
- *                   A story far from the lead needs a good picture (scored 4 or 5) to do that.
+ *                   A story far from the lead needs a good picture (scored 4 or 5) and three newsrooms to do that
+ *                   (David's pick, 27 Dec 2026: a one-site profile led the International Edition over the Nepal crash).
  *   2. NEAR, FRAMED the same stories with a photograph of 1,000px or more. Too small to fill the page, so it
  *                   is set as a framed picture above the headline (`frame: true`), which is how print runs a
  *                   photograph it cannot bleed.
@@ -79,7 +80,7 @@ const pictured=st=>{const p=st&&st.photo;return !!(p&&/^https:\/\//.test(p.url||
 /* a real photograph, not a painting: 59 of 163 sections opened on a painting while a good photograph sat further down (22 Dec 2026) */
 const shot=st=>pictured(st)&&!!(st.photo&&st.photo.url)&&!agency(st.photo);
 function openOnPicture(e){let moved=0;
- for(const s of e.sections||[]){const st=s.stories||[];if(st.length<2||s.name==='Obituary'||shot(st[0]))continue;
+ for(const s of e.sections||[]){const st=s.stories||[];if(st.length<2||s.name==='Obituary'||shot(st[0])||(st[0].n||1)>=8&&pictured(st[0])/* the day's biggest news opens its page on its painting (27 Dec 2026) */)continue;
   /* the best-scored picture opens the section; a weak one (q 1-2) stays where it is, small */
   const strong=x=>pictured(x)&&(!x.photo||x.photo.q==null||+x.photo.q>=3),good=st.filter(x=>strong(x)&&shot(x)),from=good.length?good:pictured(st[0])?[]:st.filter(strong),top=Math.max(0,...from.map(Q)),i=st.indexOf(from.find(x=>Q(x)===top));if(i<1)continue;
   const[x]=st.splice(i,1);st.unshift(x);moved++;
@@ -103,7 +104,7 @@ function choose(e){
  /* a story further from the lead needs a GOOD picture (4 or 5) to take the cover - an ordinary one does not outrank the lead's smaller
     photograph or its drawing - unless the lead's own turned out soft */
  const nb=widest(near.filter(p=>usable(p.st,BIG))),softLead=nb.length&&nb.every(p=>p.st.photo.soft);
- let l=nb.concat(best(all.filter(p=>!near.includes(p)&&FRONT.includes(p.sec)&&usable(p.st,BIG)&&!p.st.photo.soft&&(Q(p)>=4||softLead)))).sort((a,b)=>S(b)-S(a));
+ let l=nb.concat(best(all.filter(p=>!near.includes(p)&&p.n>=Math.min(3,top.n)&&FRONT.includes(p.sec)&&usable(p.st,BIG)&&!p.st.photo.soft&&(Q(p)>=4||softLead)))).sort((a,b)=>S(b)-S(a));
  if(l.length)return{step:near.includes(l[0])?'near-big':'best',pick:l[0],top,frame:false};
  l=widest(near.filter(p=>usable(p.st,FRAMED)));
  if(l.length)return{step:'near-framed',pick:l[0],top,frame:true};
@@ -118,6 +119,9 @@ function choose(e){
     the news sections - in the order they are printed, and a framed picture there may be a little smaller (800px: it is set
     above the headline, not across the page). A drawing made for the lead story still comes first: that is the
     day's biggest story with a picture of its own. Only if the whole front has nothing does the back get the cover. */
+ /* a story three newsrooms told, wherever it stands in the news pages, before one that a single site ran (27 Dec 2026) */
+ l=best(all.filter(p=>p.n>=3&&FRONT.includes(p.sec)&&usable(p.st,FRONT_MIN)));
+ if(l.length)return{step:'front',pick:l[0],top,frame:!usable(l[0].st,BIG)};
  for(const name of FRONT){l=best(all.filter(p=>p.sec===name&&usable(p.st,FRONT_MIN)));
   if(l.length)return{step:'front',pick:l[0],top,frame:!usable(l[0].st,BIG)}}
  l=best(all.filter(p=>usable(p.st,FRAMED)));
@@ -160,7 +164,8 @@ if(process.argv.includes('--selfcheck')){
   ['the lead has a cover-size photograph',iss([{t:'Lead',n:12,photo:ph(2400,1350)},{t:'Other',n:10}]),'near-big',[0,0],false],
   ['a story within three of the lead has one',iss([{t:'Lead',n:12},{t:'Close',n:9,photo:ph(1920,1080)}]),'near-big',[0,0],false],
   ['a weak picture on the lead is passed over for a good one close by',iss([{t:'Lead',n:12,photo:ph(2400,1350,{q:2})},{t:'Close',n:10,photo:ph(1920,1080,{q:4})}]),'near-big',[0,0],false],
-  ['a better picture elsewhere in the news pages takes the cover',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(2400,1350,{q:3})}]},{name:'Tech',stories:[{t:'Rocket',n:2,photo:ph(1920,1080,{q:5})}]},{name:'Food',stories:[{t:'Mac and cheese',n:1,photo:ph(2560,1440,{q:5})}]}]},'best',[1,0],false],
+  ['a better picture elsewhere in the news pages takes the cover',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(2400,1350,{q:3})}]},{name:'Tech',stories:[{t:'Rocket',n:3,photo:ph(1920,1080,{q:5})}]},{name:'Food',stories:[{t:'Mac and cheese',n:1,photo:ph(2560,1440,{q:5})}]}]},'best',[1,0],false],
+  ['a fine picture on a story one site ran does not take the cover from the day\'s news: the lead is painted',{cover:{lead:[0,0],draw:{url:'we-art/c.jpg',w:942,h:942}},sections:[{name:'Home',stories:[{t:'Lead',n:12}]},{name:'Business',stories:[{t:'Money advice',n:1,photo:ph(1920,1080,{q:5})}]}]},'drawn',[0,0],undefined],
   ['an equal picture elsewhere does not take it from the lead',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(2400,1350,{q:4})}]},{name:'Tech',stories:[{t:'Rocket',n:2,photo:ph(3000,1600,{q:4})}]}]},'near-big',[0,0],false],
   ['a soft picture on the lead gives way to a sharp one',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(2400,1350,{q:4,soft:true})}]},{name:'World',stories:[{t:'Flood',n:3,photo:ph(1920,1080,{q:3})}]}]},'best',[1,0],false],
   ['a good picture in the news pages beats the lead\'s smaller one',{cover:{lead:[0,0]},sections:[{name:'Home',stories:[{t:'Lead',n:12,photo:ph(1200,675)}]},{name:'World',stories:[{t:'Flood',n:3,photo:ph(1920,1080,{q:5})}]}]},'best',[1,0],false],

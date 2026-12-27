@@ -1,0 +1,33 @@
+/* BOTH EDITIONS CARRY THE DAY'S BIGGEST NEWS (David's pick, 27 Dec 2026: No. 33's US Edition left out the two most reported stories of the day,
+ * and its Home and World pages held one story each while the International Edition had more of the same news).
+ * The two editions have the same two news pages under different names. A story on one of them is also printed on the other edition's page when
+ * eight or more newsrooms reported it, or when that page has fewer than three stories. Every story moved was already read for the other edition;
+ * nothing unread is printed. A full page gives up its least reported story, which goes back to the stand-bys.
+ *   compose.js runs it when the issue is written, edit.js again after the refusals.      node scripts/edition/both.js --selfcheck */
+const BIG=8,FEW=3,PAGES=[['Home','America'],['World','Around the world']];
+const W=new Set('that this with from have will were been says said after over into about their they what when where which while would could should than then there these those more most some only just also amid first last year years week weeks today news report reports before under again still every other'.split(' '));
+const words=t=>new Set(String(t||'').toLowerCase().replace(/[‘’']s\b/g,'').replace(/[^a-z0-9\s-]/g,' ').split(/[\s-]+/).filter(w=>w.length>=4&&!W.has(w)).map(w=>w.replace(/ies$/,'y').replace(/(ed|s)$/,'')));
+/* pick.js's test for one event under two headlines; the headlines of the other outlets that told it count too */
+const same=(a,b)=>{if(a.l===b.l)return true;const l=x=>[x.t,...(x.also||[])].map(words);return l(a).some(A=>l(b).some(B=>{let n=0;for(const w of A)if(B.has(w))n++;return n>=3&&n>=Math.min(A.size,B.size)*.5}))};
+/* `refused(edition,story)`: the editor's verdicts, so a story kept out of one edition stays out of it */
+function both(f,refused){const moved=[],E=f.editions||[];
+ for(const e of E){const names=new Set((e.sections||[]).map(s=>s.name)),all=()=>(e.sections||[]).flatMap(s=>s.stories||[]);
+  for(const pair of PAGES){const to=(e.sections||[]).find(s=>pair.includes(s.name));if(!to)continue;to.stories=to.stories||[];
+   const from=E.filter(x=>x!==e).flatMap(x=>(x.sections||[]).filter(s=>pair.includes(s.name)&&s.name!==to.name).flatMap(s=>s.stories||[])).sort((a,b)=>(b.n||1)-(a.n||1));
+   for(const st of from){if(!((st.n||1)>=BIG||to.stories.length<FEW)||refused&&refused(e,st)||all().some(x=>same(x,st)))continue;
+    const cap=Math.max(+to.places||0,FEW);
+    if(to.stories.length>=cap){const low=to.stories.slice().sort((a,b)=>(a.n||1)-(b.n||1))[0];if((low.n||1)>=(st.n||1))continue;to.stories=to.stories.filter(x=>x!==low);(to.spare=to.spare||[]).unshift(low)}
+    to.stories.push(JSON.parse(JSON.stringify(st)));moved.push({to:e.name||e.id,page:to.name,t:st.t,n:st.n||1})}
+   to.stories=to.stories.map((x,i)=>[x,i]).sort((a,b)=>moved.some(m=>m.t===a[0].t||m.t===b[0].t)?(b[0].n||1)-(a[0].n||1)||a[1]-b[1]:a[1]-b[1]).map(x=>x[0])}}
+ return moved}
+module.exports={both,same};
+if(require.main===module){let bad=0;const t=(n,ok)=>{if(!ok)bad++;console.log((ok?'  ok   ':'  FAIL ')+n)},S=(t,n)=>({t,n,l:'https://x/'+t.replace(/\W+/g,'-'),o:'O'});
+ const mk=(home,world,around,america)=>({editions:[{id:'us',name:'US',sections:[{name:'Home',places:5,stories:home},{name:'World',places:5,stories:world}]},{id:'intl',name:'International',sections:[{name:'Around the world',places:7,stories:around},{name:'America',places:3,stories:america}]}]});
+ const at=(f,e,s)=>f.editions[e].sections[s].stories.map(x=>x.t);
+ {const f=mk([S('Kwanzaa marks sixty years in Detroit',4)],[S('Mother and child stuck in Munich',1)],[S('Four killed in helicopter crash in Nepal',12)],[S('Florida man killed his family, police say',17),S('Schumer faces a headache over White House hopefuls',2)]);both(f);
+  t('the two biggest stories reach the US Edition, and a page under three is filled',at(f,0,0).length===3&&at(f,0,0)[0].startsWith('Florida')&&at(f,0,1)[0].startsWith('Four killed'))}
+ {const five=[9,6,5,3,2].map((n,i)=>S('Alpha'+i+' beta'+i+' gamma'+i,n)),f=mk(five,[],[],[S('Florida man killed his family, police say',17),S('Quiet senate hearing continues slowly',4)]);both(f);
+  t('a full page gives up its least reported story for a big one, and takes no small one',at(f,0,0).length===5&&at(f,0,0)[0].startsWith('Florida')&&!at(f,0,0).includes('Alpha4 beta4 gamma4')&&f.editions[0].sections[0].spare.length===1&&!at(f,0,0).some(x=>x.startsWith('Quiet')))}
+ {const f=mk([],[S('Helicopter crash in Nepal kills four people',12)],[S('Four killed in helicopter crash in Nepal',12)],[]);both(f);t('one event under two headlines is printed once',at(f,0,1).length===1&&at(f,1,0).length===1)}
+ {const f=mk([],[],[],[S('Florida man killed his family, police say',17)]);both(f,e=>e.id==='us');t('a story refused for one edition stays out of it',at(f,0,0).length===0)}
+ console.log(bad?'both selfcheck: '+bad+' failed':'both selfcheck: all passed');process.exit(bad?1:0)}

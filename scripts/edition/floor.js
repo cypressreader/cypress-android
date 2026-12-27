@@ -11,11 +11,15 @@ function past(){const git=(...a)=>execFileSync('git',a,{cwd:R,encoding:'utf8',ma
  try{for(const h of git('log','-40','--format=%h','--',F).split('\n').filter(Boolean)){if(out.length>=7)break;try{const d=JSON.parse(git('show',h+':'+F));const k=d.date+'|'+d.issue;if(!seen.has(k)){seen.add(k);out.push(d)}}catch(e){}}}catch(e){}return out}
 /* [] when it may go out, else one plain sentence per thing that is short */
 function short(d,before){const say=[];count(d).forEach((e,i)=>{if(e.n<FEW)say.push('the '+e.name+' has '+e.n+' stories, and the fewest allowed is '+FEW);
- const u=mid(before.map(b=>(count(b)[i]||{}).p).filter(x=>x!=null));if(u>=6&&e.p<u/2)say.push('the '+e.name+' has '+e.p+' pictures, and it usually has '+u)});return say}
+ const u=mid(before.map(b=>(count(b)[i]||{}).p).filter(x=>x!=null));if(u>=6&&e.p<u/2)say.push('the '+e.name+' has '+e.p+' pictures, and it usually has '+u)});
+ /* its two news pages (David's pick, 27 Dec 2026): under three stories the issue waits, but never so long that the one already up is over a day old */
+ const up=before[0]&&Date.parse(before[0].rev);if(up&&Date.parse(d.rev)-up<18*36e5)for(const e of d.editions||[])for(const s of e.sections||[]){const n=(s.stories||[]).length;if(['Home','World','Around the world'].includes(s.name)&&n<3)say.push('the '+e.name+' has '+n+' '+(n===1?'story':'stories')+' on its '+s.name+' page, and the fewest allowed is 3')}
+ return say}
 module.exports={short,past,count};
 if(require.main===module){
  if(process.argv.includes('--selfcheck')){const mk=(n,p)=>({editions:[0,1].map(()=>({name:'E',sections:[{stories:Array.from({length:n},(_,i)=>i<p?{art:{url:'x'}}:{})}]}))}),B=Array(7).fill(mk(30,24));let bad=0;
   for(const [n,p,w] of [[30,24,0],[22,18,0],[15,14,1],[30,1,1],[30,10,1],[24,12,0]])if(!!short(mk(n,p),B).length!==!!w){bad++;console.log('wrong: '+n+' stories, '+p+' pictures')}
+  {const n=k=>({rev:'2026-12-27T12:00:00Z',editions:[{name:'E',sections:[{name:'Home',stories:Array(k).fill({})},{name:'Tech',stories:Array(25).fill({})}]}]}),old=h=>[{rev:new Date(Date.parse('2026-12-27T12:00:00Z')-h*36e5).toISOString(),editions:[]}];for(const [k,h,w] of [[3,12,0],[1,12,1],[1,24,0]])if(!!short(n(k),old(h)).length!==!!w){bad++;console.log('wrong: Home '+k+', last issue '+h+' h old')}}
   console.log(bad?bad+' case(s) wrong':'every case behaved');process.exit(bad?1:0)}
  const i=process.argv.indexOf('--edition'),s=short(JSON.parse(fs.readFileSync(i>0?process.argv[i+1]:path.join(R,F),'utf8')),past());
  console.log(s.length?'HOLD THIS ISSUE BACK: '+s.join('; ')+'.':'full enough to go out');process.exit(s.length?4:0)}

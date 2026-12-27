@@ -45,7 +45,7 @@ const LANES=Number(arg('--lanes')||3);
 function candidates(){
  const seen=new Set(),out=[],add=(st,section,edition)=>{
   if(!st.l||seen.has(st.l))return;seen.add(st.l);
-  out.push({link:st.l,title:st.h||st.t,outlet:st.o,section,edition,sibs:st.sibs||[]});
+  out.push({link:st.l,title:st.h||st.t,outlet:st.o,section,edition,sibs:st.sibs||[],n:st.n||1});
  };
  if(CAND){
   const d=JSON.parse(fs.readFileSync(CAND,'utf8'));
@@ -123,7 +123,7 @@ function candidates(){
       had one there (Time at 6978px, NPR, STAT, Epicurious, Upworthy, Japan Times).
       The article node has no <head>, so the page is fetched once more. It is the same picture the publisher
       shows, from the publisher's own address, and it is judged by the same clearance as any other. */
-   let by='';try{const L=await gnResolve(u).catch(()=>u);
+   let by='',desc='';try{const L=await gnResolve(u).catch(()=>u);
     const pg=await Promise.race([fetchText(L,t=>/<meta/i.test(t)),new Promise(r=>setTimeout(()=>r(''),8000))]);
     if(pg){const d=new DOMParser().parseFromString(pg,'text/html');
      const M=k=>{const m=d.querySelector('meta[property="'+k+'"],meta[name="'+k+'"]');return m?(m.getAttribute('content')||''):''};
@@ -135,6 +135,7 @@ function candidates(){
          w=[].concat(a).map(x=>typeof x==='string'?x:x&&x.name||'').filter(Boolean).slice(0,3).join(', ');if(w)break}}catch(e){}}
       if(!w)w=M('author')||M('article:author')||M('parsely-author')||M('sailthru.author');
       w=String(w).replace(/\s+/g,' ').trim();if(w&&!/^https?:|\/\//.test(w)&&w.length<=80)by=w}
+     desc=(M('og:description')||M('description')||M('twitter:description')).replace(/\s+/g,' ').trim().slice(0,400);
      let src=M('og:image:secure_url')||M('og:image')||M('twitter:image')||M('twitter:image:src');
      if(!src)for(const sc of d.querySelectorAll('script[type="application/ld+json"]')){
       try{for(const o of [].concat(JSON.parse(sc.textContent)).flatMap(j=>j&&j['@graph']?j['@graph']:[j])){
@@ -147,7 +148,7 @@ function candidates(){
        pics.unshift({after:0,og:1,src,w:+M('og:image:width')||0,h:+M('og:image:height')||0,
         alt:(M('og:image:alt')||'').replace(/\s+/g,' ').trim().slice(0,160),cap:''})}}
    }catch(e){}
-   return{by,tier:n.tier||'',pw:!!n.pw,gate:!!n.gate,preview:!!n.gated_preview,incomplete:!!n.incomplete,
+   return{by,desc,tier:n.tier||'',pw:!!n.pw,gate:!!n.gate,preview:!!n.gated_preview,incomplete:!!n.incomplete,
      paras:ps.length,words:ps.join(' ').split(/\s+/).filter(Boolean).length,pics,
      text:ps.join('\n\n'),log:(LG[u]||[]).slice(-3)};
   },url)]).catch(e=>({err:String(e)}));
@@ -204,13 +205,13 @@ function candidates(){
       the site, often is not. So it is a preference, not a rule - another newsroom that answers directly wins, and
       with none the story stays. */
    const relay=!why&&r&&(r.tier==='proxy'||OUTSIDE.test(r.tier||''));
-   if(why||relay)for(const sb of (c.sibs||[]).slice(0,2)){
+   if(why||relay)for(const sb of (c.sibs||[]).slice(0,c.n>=5?4:2)/* a big story is worth two more tries */){
     if(!sb||!sb.l||/news\.google\.com/.test(sb.l))continue;
     const r2=await readOne(lp,sb.l),w2=verdict(r2);
     if(!w2&&!(relay&&(r2.tier==='proxy'||OUTSIDE.test(r2.tier||'')))){r=r2;why='';swap={l:sb.l,o:sb.o||'',t:sb.t||''};break}
    }
    if(why){dropped.push({...c,why,log:(r&&r.log)||[]});process.stdout.write('x')}
-   else{kept.push({...c,tier:r.tier,paras:r.paras,words:r.words,text:r.text,pics:r.pics||[],swap,...(r.by?{by:r.by}:{})});
+   else{kept.push({...c,tier:r.tier,paras:r.paras,words:r.words,text:r.text,pics:r.pics||[],swap,...(r.by?{by:r.by}:{}),...(r.desc?{desc:r.desc}:{})});
     process.stdout.write(swap?'s':'.')}
   }
  };

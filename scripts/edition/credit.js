@@ -42,7 +42,7 @@ async function read(tab,page,srcs){srcs=[].concat(srcs);
   return got.map(g=>{const said=(g.said||g.lead||'').slice(0,900);
    return{said,name:said.split(' | ').map(nameOf).find(Boolean)||nameOf('Credit: '+((g.cr||[])[0]||''))||'',read:true,hit:g.hit}})
  }catch(e){return srcs.map(()=>({said:'',name:'',read:false,hit:0}))}}
-module.exports={read,nameOf,file};
+module.exports={read,nameOf:t=>nameOf(String(t||'').replace(/\b(?:image|photo|picture) source\s*[,:]?\s*/gi,'Photo: ')),file};
 if(require.main===module)(async()=>{/* node scripts/edition/credit.js <page> <picture> [...] */
  const b=await require('playwright').chromium.launch(),t=await (await b.newContext({userAgent:'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36',viewport:{width:412,height:915}})).newPage(),a=process.argv.slice(2);
  for(let i=0;i<a.length;i+=2){const [r]=await read(t,a[i],a[i+1]),ag=require('./cover').agency({credit:r.said,url:a[i+1]});console.log((ag?'AGENCY ':'       ')+(r.read?'':'(page did not open) ')+'hit '+r.hit+' ['+r.name+'] '+a[i].slice(0,70)+'\n          '+r.said.slice(0,260))}

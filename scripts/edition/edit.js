@@ -133,7 +133,7 @@ function applyVerdicts(f,cards,vs){
    if(st.tools&&st.tools.nums){st.tools.nums=st.tools.nums.filter((x,i)=>pr.nums[i]&&(x.p=pr.nums[i]));if(!st.tools.nums.length)delete st.tools.nums;if(!st.tools.terms&&!st.tools.nums)delete st.tools}
    if(st.rep&&pr.notsame.size){const k=st.rep.filter((x,i)=>!i||!pr.notsame.has(i+1)),cut=st.rep.length-k.length;st.rep=k;if(cut){st.sumN=Math.max(k.length,(+st.sumN||0)-cut);if(st.n)st.n=Math.max(k.length,st.n-cut)}}}
   if(nosum.has(st.l)){delete st.sum;delete st.sumN;delete st.sumP}if(nosofar.has(st.l)){delete st.sofar;delete st.sofarFrom}}
- const shelve=[];
+ const shelve=[],backs=new Set((f.editions||[]).flatMap(e=>(e.sections||[]).filter(s=>SHELVED.has(s.name)).flatMap(s=>[...(s.stories||[]),...(s.spare||[])].map(st=>st.l))));
  for(const e of f.editions||[]){
   /* THE DESK'S SIZE, NOT THE COUNT THIS ISSUE HAPPENED TO CARRY (30 Nov 2026). `want` was the number of
      stories already in the section, so a refusal could only ever be made back up to the thin number the
@@ -155,12 +155,15 @@ function applyVerdicts(f,cards,vs){
   const c=e.cover;if(c&&Array.isArray(c.lead)){const s=(e.sections||[])[c.lead[0]];if(!s||!(s.stories||[])[c.lead[1]]){const si=(e.sections||[]).findIndex(x=>(x.stories||[]).length);c.lead=[Math.max(0,si),0];c.photo=null;delete c.frame}}}
  if(Array.isArray(f.brief))f.brief=f.brief.filter(b=>!(proofs.get(b.l)||{}).mute);
  shelf(f,shelve);
- Object.assign(out,prune(f));if(Array.isArray(f.brief)&&f.brief.length<4&&SPOKEN.size){delete f.brief;out.briefGone=1}
+ {/* a back-page piece the editor refused is not offered again */const h=require('./remember').h,no=[...drop].filter(l=>backs.has(l)).map(h);if(no.length)f.seen=[...new Set([...no,...(f.seen||[])])]}
+ out.both=require('./both').both(f,gone);for(const e of f.editions||[])for(const s of e.sections||[])delete s.spare;
+ Object.assign(out,prune(f));if(Array.isArray(f.brief)&&f.brief.length<4&&SPOKEN.size){delete f.brief;out.briefGone=1}if(Array.isArray(f.brief))f.brief=f.brief.slice(0,7);/* brief.js writes up to ten so that refusals leave enough */
+ if(!f.brief&&Array.isArray(f.method))f.method=f.method.filter(x=>!/the spoken briefing/.test(x));
  return{...out,counts}}
 
 /* THE SHELF (25 Dec 2026): pieces read and kept with no place left, from the three pages that so often stood empty. Up to four a page, 30 days,
    never one tied to a day, never one already printed. pick.js offers them to the evening issue; the pages that take them are never news. */
-const SHELVED=new Set(['Long read','From the archive','Ideas']),DATED=/\b(christmas|thanksgiving|hanukkah|halloween|easter|valentine|new year|ramadan|this (?:week|month|weekend|winter|spring|summer|fall)|today|tonight|tomorrow|election|(?:best|books|year) (?:of|in) (?:20\d\d|the year))\b/i;
+const {SHELVED}=require('./edit-shelf'),DATED=/\b(christmas|thanksgiving|hanukkah|halloween|easter|valentine|new year|ramadan|this (?:week|month|weekend|winter|spring|summer|fall)|today|tonight|tomorrow|election|(?:best|books|year) (?:of|in) (?:20\d\d|the year))\b/i;
 function shelf(f,add){const used=new Set((f.editions||[]).flatMap(e=>(e.sections||[]).flatMap(s=>(s.stories||[]).map(st=>st.l)))),n={},had=new Set();
  const L=[...(f.shelf||[]),...add.filter(x=>!DATED.test(x.t+' '+(x.dek||'')))].filter(x=>{if(!x||used.has(x.l)||had.has(x.l)||Date.parse(f.date)-Date.parse(x.at)>30*864e5||(n[x.sec]=(n[x.sec]||0)+1)>4)return false;had.add(x.l);return true});
  if(L.length)f.shelf=L;else delete f.shelf}
@@ -276,6 +279,10 @@ console.log('\nread '+sh.cards.length+', kept '+r.kept+', refused '+r.refused.le
 if(r.topped)console.log('  '+r.topped+' more kept stand-by stor'+(r.topped===1?'y':'ies')+' added to editions under '+TOPUP+' stories');
 if(r.pruned)console.log('  '+r.pruned+' briefing line'+(r.pruned===1?'':'s')+' and desk picks named a refused story and came off'+(r.briefGone?'; under four briefing lines were left, so the briefing went - run brief.js --write for a new one':''));
 if(r.promoted)console.log('  '+r.promoted+' stand-by stor'+(r.promoted===1?'y':'ies')+' took a refused story\u2019s place');
+for(const m of r.both||[])console.log('  also printed in '+m.to+', '+m.page+': '+m.t.slice(0,60)+' ('+m.n+' newsroom'+(m.n===1?'':'s')+')');
+if(!f.brief)console.log('  NO SPOKEN BRIEFING in this issue: say so in the note after the build');
+for(const e of f.editions||[])if(!(e.sections||[]).some(s=>s.name==='Long read'&&(s.stories||[]).length))console.log('  NO LONG READ in the '+(e.name||e.id)+': say so in the note after an evening build');
+console.log('  on the shelf: '+['Long read','From the archive','Ideas'].map(n=>n+' '+(f.shelf||[]).filter(x=>x.sec===n).length).join(', '));
 for(const c of r.counts)console.log('  '+c.name+': '+c.left+' stories'+(r.promoted?' before the stand-bys':''));
 if(WRITE){remember(f);f.rev=new Date().toISOString();
  ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */

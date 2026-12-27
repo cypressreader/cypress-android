@@ -284,6 +284,11 @@ Picked by David, 25 December 2026. Readers once woke to 15 stories, and once to 
 issue is **held back** when either edition has under **20 stories**, or fewer than **half the pictures** the last
 seven issues usually had. `cover.js` measures this at its end and prints `HOLD THIS ISSUE BACK` (exit code 4).
 
+Its two news pages count too (David's pick, 27 December 2026): under **three stories** on Home, World or Around the world the
+issue waits, unless the issue already up is more than 18 hours old. `both.js` first prints the day's biggest stories, and
+fills a page under three, from the other edition. In the note after the build, repeat what `edit.js` says about a missing
+Long read or spoken briefing, and what is on the shelf.
+
 When it does, on the last run of `cover.js` before publishing:
 
 1. Publish nothing. Put the two edition files back (`git checkout -- docs/app/world-edition.json

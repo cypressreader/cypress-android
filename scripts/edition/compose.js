@@ -140,9 +140,11 @@ function build(src){
    /* EVERY STORY GETS ITS SUMMARY LINE, not only the one that opens the section (STYLEBOOK.md 2.5). The
       publisher's feed supplies one for nearly all of them and only the first was ever printed, which is why
       a "continued" page read as a list of headlines. The same cleaning and the same tests apply to each. */
-   if(st.dek){
+   /* no summary in the list: the publisher's own one-line description of the story, from its page (David's pick, 27 Dec 2026: 8 of 22 stories printed none though all 8 had one) */
+   const dk0=st.dek&&!sw?st.dek:(r&&r.desc)||st.dek;
+   if(dk0)for(const src of [...new Set([dk0,(r&&r.desc)||''])]){if(o.dek||!src)break;
     /* stripped until nothing is left to strip: the furniture comes in layers ("...See what's new: Read more…") */
-    let d=String(st.dek).replace(/\s+/g,' ').trim();
+    let d=String(src).replace(/\s+/g,' ').trim();
     for(let i=0;i<4;i++){
      const was=d;
      d=d.replace(/\s*(the post\s+.*?\s+appeared first on\s+.*)$/i,'')
@@ -291,6 +293,7 @@ const OUTLET={ibtimes:'International Business Times',theweek:'The Week',theblaze
 const FRONTL=/^(?:photo gallery|photo essay|photos?|in pictures|in photos|gallery|video|watch|breaking(?: news)?|exclusive|just in|update[sd]?|live(?: updates?)?|news|big story|bt big story|must[- ]read|listen|podcast)\s*[:|\u2013\u2014]\s+/i;
 const tidyHead=(t,outlet)=>{let x=String(t||'').replace(/\s+/g,' ').trim();
  for(let i=0;i<3;i++){const y=x.replace(/^(?:[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u25A0-\u25FF\u2022|]+\s*)+/u,'').replace(FRONTL,'').trim();if(y===x||y.split(' ').length<3)break;x=y}
+ x=x.replace(/([\p{L}\p{N}.!?,])“(?=[\s:;,.!?)]|$)/gu,'$1”');/* an opening quote mark where a closing one belongs */
  x=x.replace(/\s+[-–—|]\s+(explainer|analysis|opinion|review|video|watch|live|update[sd]?|exclusive|podcast)\s*$/i,'');
  x=x.replace(/\s*(?:\u2026|\.\s*\.\s*\.)\s*$/,'').replace(/\s*[-\u2013\u2014]\s*$/,'').trim();
  if(outlet){const o=String(outlet).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');x=x.replace(new RegExp('\\s+[-\\u2013\\u2014|]\\s+'+o+'\\s*$','i'),'')}
@@ -356,6 +359,8 @@ for(const e of thin)console.log('left out: '+e.name+' has only '+e.count+' stori
 const fb=built.find(e=>e.fallback)||built[0];
 built.splice(0,built.length,...built.filter(e=>e.count>=MINED||e===fb));
 if(fb&&built[0]!==fb){built.splice(built.indexOf(fb),1);built.unshift(fb)}
+for(const m of require('./both').both({editions:built}))console.log('  also in '+m.to+', '+m.page+': '+m.t.slice(0,60)+' ('+m.n+' newsrooms)');
+for(const e of built){const c=coverOf(e.sections);e.lead=c.lead;e.leadStory=c.story;e.count=e.sections.reduce((n,s)=>n+s.stories.length,0)}
 const total=built[0]?built[0].count:0;
 const sections=built[0]?built[0].sections:[];
 const lead=built[0]?built[0].lead:[0,0];
@@ -380,6 +385,10 @@ const fixes=(()=>{try{return (JSON.parse(fs.readFileSync(DOCS,'utf8')).correctio
 /* the shelf travels from issue to issue (edit.js adds to it and prunes it) */
 const shelf=(()=>{try{return JSON.parse(fs.readFileSync(DOCS,'utf8')).shelf||[]}catch(e){return []}})();
 const hasSum=built.some(e=>e.sections.some(s=>s.stories.some(st=>st.sum)));
+/* WHAT WAS OFFERED AND COULD NOT BE PRINTED IS NOT OFFERED AGAIN (27 Dec 2026). The back pages look back a week or a month, and nothing remembered a
+   piece that would not open, sat behind a sign-in or was too short: the same three Long reads were offered to eight issues running and none was ever printed. */
+{const SH=require('./edit-shelf').SHELVED,h=require('./remember').h,on=new Set(built.flatMap(e=>e.sections.flatMap(s=>[...s.stories,...(s.spare||[])].map(x=>x.l))));
+ for(const e of srcEds)for(const s of e.sections||[])if(SH.has(s.name))for(const st of s.stories||[]){const r=read.get(st.l);if(!on.has(st.l)&&!(r&&r.swap&&on.has(r.swap.l))&&!seen.includes(h(st.l)))seen.unshift(h(st.l))}}
 const file={
  ...(fixes.length?{corrections:fixes}:{}),seen,...(back.length?{back}:{}),...(shelf.length?{shelf}:{}),format:1,date:DATE,issue,rev:new Date().toISOString(),sampled:cand.sampled||0,
  /* THE RULES, IN FULL: one short line for each fact (25 Dec 2026, David's pick; it was 480 words of report). The app prints them under a short letter

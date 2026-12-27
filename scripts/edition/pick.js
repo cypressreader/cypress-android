@@ -531,7 +531,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     so inside 36 hours Ideas found nothing and Long read one story (trial, 29 Nov). A desk marked `slow` takes
     anything from the last seven days - and because that would print the same essay in fourteen issues running,
     the edition file carries `seen`, a short list of what those pages have already printed (compose.js keeps it). */
- const {h:weH,names}=require('./remember');
+ const {h:weH,names}=require('./remember'),{SHELVED}=require('./edit-shelf');
  const BACK=new Map();let SEEN=new Set(),SHELF=[];if(!RP)try{const L=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../docs/app/world-edition.json'),'utf8'));SEEN=new Set(L.seen||[]);for(const x of L.back||[])if(now-Date.parse(x.at)<7*24*36e5)BACK.set(x.o,(BACK.get(x.o)||0)+1);SHELF=(L.shelf||[]).filter(x=>x&&x.l&&x.t)}catch(e){}
  /* printed once is printed: the back half never repeats a piece, nor an obituary a person; a news page may return to a story only through a report it has not printed (`fresh`) */
  const once=(d,g)=>SEEN.has(weH(g.link))||d.name==='Obituary'&&names(g.title).some(n=>SEEN.has(n))||d.name==='Back page'&&(BACK.get(g.outlet)||0)>=2;
@@ -679,7 +679,10 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
      refused 37 stories out of 68 and four sections went out empty, so a desk needs enough reserve to lose
      half its offer and still fill. One per place on the big desks, two elsewhere, which took Home from 8
      candidates to 10 and Review from 3 to 3 (it has only what the feeds carry). */
-  for(const d of E.desk)await more(d,d.n>=5?d.n:Math.max(2,d.n+1),{spare:1});
+  /* and the shelf is stocked on purpose (David's pick, 27 Dec 2026): a back page with fewer than three pieces waiting is offered three more, so the
+     reviewer reads some it can put by. Once the shelf is full it is back to two */
+  const low=d=>SHELVED.has(d.name)&&SHELF.filter(x=>x.sec===d.name).length<3;
+  for(const d of E.desk)await more(d,d.n>=5?d.n:Math.max(2,d.n+1)+(low(d)?3:0),{spare:1});
   /* printed in the order they are written, whatever order they chose in */
   for(const d of E.desk)sections.push({name:d.name,places:d.n,...(d.slow?{slow:1}:{}),stories:got.get(d.name)||[]});
   /* THE SHELF (David's pick, 25 Dec 2026: every evening issue has a Long read, a piece From the archive and an Ideas piece). Pieces the
