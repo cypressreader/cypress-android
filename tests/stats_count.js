@@ -43,7 +43,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'
   const r=await p.evaluate(async mode=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());const w=ms=>new Promise(r=>setTimeout(r,ms));const now=Date.now();
    S.feeds.slice(0,1).forEach(f=>{items[f.id]=[{feedId:f.id,title:'A medium story that fits a tall screen',link:'https://w.test/medium',date:now-1e4,summary:'Medium.',img:'data:image/gif;base64,R0lGODlhAQABAAAAACw=',html:Array.from({length:12},(_,k)=>'<p>Paragraph '+k+' of the story. '+'Words to fill the line. '.repeat(8)+'</p>').join('')}];state[f.id]='ok'});
    S.scroll=mode==='page'?'page':'vertical';S.st={d:{},src:{},tp:{},hr:Array(24).fill(0),fin:{}};S.read={};S.prog={};S.sel='all';render();await w(800);
-   openReader(cur[0]);await w(1800);const before=Object.keys(S.st.fin).length;await w(5200);return {before,after:Object.keys(S.st.fin).length,f:(S.st.d[dayKey()]||{}).f}},mode);
+   openReader(cur[0]);await w(1800);const before=Object.keys(S.st.fin).length;await w(5200);return {before,after:Object.keys(S.st.fin).length,f:(S.st.d[edDay()]||{}).f}},mode);
   ck(mode+': a story that is entirely on screen is not counted at once but is after a few seconds',r.before===0&&r.after===1&&r.f===1,JSON.stringify(r));
   ck(mode+' (tall screen): no page errors',!errs.length,errs[0]);await p.context().close();
  }
