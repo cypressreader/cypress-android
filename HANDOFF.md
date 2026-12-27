@@ -127,6 +127,7 @@ OLD NEXT 3 (13 Dec 1:00 PM PT): (1) Confirm phone build 1.497 went green (run 49
 - Dead ends with full notes in the archive (grep "Dead ends moved"): the perf set (fixOrph in rAF, sticky `nv`, `cutOf` cache key, cheapening `endTurn`, read-ahead timers, preloading Inter, close-from-Daily), forced hero card in list view, feed photos under 1600px, nested `<form>` in Add, ABC News feed, L6 timeline. Cards/Columns "gone" = Compact size/list view.
 
 ## 4. Active state
+- **27 Dec PT: on `claude/happy-euler-pkgwgf`, NOT BUILT, waits for David to say build for CyPress:** (1) Erase everything leaves the music app Cyren's own saved data alone (9b65bae); (2) the web app's update (`docs/app/sw.js`, activate) no longer deletes Cyren's `cyren-*` caches: both live on cypressreader.com and wiped each other's saved page. Cyren's half ships with Cyren.
 
 - **14 Dec 10:52 AM PT - weekly check-up fixes on branch claude/fix-checkup-20261214 (NOT on main, waiting for David's build).** Settings: (a) Newsprint / Black & White draw the Settings groups flat, so the 14px gap before Motion & battery read as a missing line (3 nights) - `.sgl+.sgl` gets one hairline, no gap, in press/eink without High Contrast; (b) "Everything stays on this phone" (`.seal`) had padding 0, so two lines at 130% sat on the rule above (2 nights) - padding 8px 0 (one-line height still 48). Re-photographed situations 2,3,5,8 of day 20801. css-keys also keyed one old rule. syntax 0 FAIL.
 
