@@ -17134,8 +17134,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.26c';const APP_LABEL='1.512';
-const CHANGES=["The \"New\" label no longer covers the site's name on stories without a picture.","The \"In today's edition\" label is readable in every theme and no longer cut off in narrow columns.","Tapping search keeps the keyboard open.","Search shows your recent searches once, on the page, not in a second list on top.","Stories open sooner on slower phones when you tap one while the app is still sorting the news."];
+const APP_VERSION='2026.12.27a';const APP_LABEL='1.513';
+const CHANGES=["On a phone, the picture on the Daily cover now reaches down to the headline, with no empty dark band under it.","On an open foldable, the picture in a short story keeps its shape instead of being cut to a thin strip."];
 const DEF_ON=new Set(['widget','pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
