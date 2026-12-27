@@ -14453,11 +14453,11 @@ function srchTop(){const m=$('main');if(m)m.scrollTop=0}
 function openSearch(o){srch.classList.toggle('open',o);TOPIC=null;if(o){/* F6: say what is searched */const q=$('#q'),l=S.sel==='saved'?'Search saved stories':S.sel==='hist'?'Search your history':'Search stories';q.placeholder=l;q.setAttribute('aria-label',l);/* a search started on one site's page looks in that site first; All is one tap away */QSC=S.sel.startsWith('s:')?'here':S.sel==='saved'?'saved':S.sel==='hist'?'hist':'all';screenMode();q.focus();srchTop();render()}else{$('#q').value='';QSC='all';render()}}
 $('#sb').onclick=()=>openSearch(!srch.classList.contains('open'));
 /* an open but empty search box closes by itself once the keyboard is gone and you scroll, or move to another page (it used to stay stuck on screen) */
-{const q=$('#q'),vv=window.visualViewport;let gone=true,hmin=0,selAt='';
+{const q=$('#q'),vv=window.visualViewport;let gone=true,hmin=0,hmax=0,ht=0,selAt='';
  const vh=()=>vv?vv.height:innerHeight,shut=()=>{if(gone&&srch.classList.contains('open')&&!q.value.trim()&&document.activeElement!==q)openSearch(false)};
- q.addEventListener('focus',()=>{gone=false;hmin=vh();selAt=S.sel});
+ q.addEventListener('focus',()=>{gone=false;hmin=hmax=vh();selAt=S.sel});
  q.addEventListener('blur',()=>{gone=true});
- if(vv)vv.addEventListener('resize',()=>{if(document.activeElement===q){hmin=Math.min(hmin||vh(),vh());if(vh()>hmin+80){gone=true;q.blur()}}});
+ if(vv)vv.addEventListener('resize',()=>{if(document.activeElement===q){hmin=Math.min(hmin,vh());hmax=Math.max(hmax,vh());/* David's Fold, 26 Dec 2026: on its way up the keyboard makes the page too short for a moment, then right again; that was taken for the keyboard closing, and the box let go of it at every tap. Closed = the full height is back, and stays */clearTimeout(ht);ht=setTimeout(()=>{if(document.activeElement===q&&hmin<hmax-80&&vh()>hmax-60){gone=true;q.blur()}},500)}});
  const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(gone&&S.sel!==selAt)shut()}catch(e){}return r}}
 $('#q').onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();openSearch(false)}};
 /* David 2026-11-22: a tap anywhere outside the open side bar closes it, also on the story half when list and story sit side by side (only taps on the list were heard). The bottom tabs keep their own close-and-go */{const d=document.createElement('div');d.id='sscrim';d.setAttribute('aria-hidden','true');document.body.append(d)}document.addEventListener('click',e=>{if(document.body.classList.contains('open')&&!e.target.closest('body>aside,#menu,#tabs,dialog,#toast')){e.preventDefault();e.stopPropagation();drawer(false)}},true);
