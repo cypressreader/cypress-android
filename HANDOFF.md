@@ -13,6 +13,7 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 - `CASE=count-vertical|count-page|tall-vertical|tall-page node tests/stats_count.js` runs one of its four parts, so they can run side by side.
 - A merge that changes only tests or notes does NOT start a phone build; then `gh api -X POST repos/cypressreader/cypress-android/actions/workflows/build-apk.yml/dispatches -f ref=main`, and check that a run really started.
 - A cloud session's copy is shallow: if a merge says "unrelated histories", run `git fetch --shallow-since=<a week ago> origin main <branch>` and merge again.
+- Report box read 27 Dec, 10:15 AM PT: 28 reports and 12 errors, all marked fixed; nothing new from David on 1.513.
 - **What is true right now, by script:** `git fetch origin self-check && git show FETCH_HEAD:NOW.md` (written every morning), or `NODE_USE_ENV_PROXY=1 node scripts/now.js`.
 
 ### Waiting for David (do not start these without him)
@@ -32,7 +33,7 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 
 ### Next 3 tasks
 1. Read David's answer about search and the "New" label, and the two picture fixes, on 1.513; fix what he reports first.
-2. The first build whose commits carry a `Reports:` or `Fixes:` line: check its last step really marked them fixed (never yet proven; `build-marks` branch, `POST /api/built`).
+2. The next build whose commits carry a `Reports:` or `Fixes:` line: read the log of its last step and check that one answer names THAT version with `reports` or `errors` above 0. Checked 27 Dec: `marks.txt` is written correctly (1.507, 1.509, 1.510 are in it) and every report is `fixed`, but in 1.507, 1.509 and 1.510 the build asked while GitHub still served the old file, so it marked 0 itself and they were marked soon after by another call. The step now asks again for about 6 minutes; 1.512 and 1.513 had nothing to mark, so that retry has not had a real run yet.
 
 ### Never build or propose again (David skipped these)
 Review cards (page https://claude.ai/artifact/MUMXgTN9wLcyTLtjE3YjMy, ids like `mag-9`): color-3, habit-1, habit-4, mag-9, 10, 11, 12, fold-4, 5, 6, first-5, sources-9, library-9, listen-7, outside-7, access-3, safety-4, 5, data-4. Also: an "N new" pill, a pinned section bar, whole-screen story covers, card tilt or glow, new settings.
