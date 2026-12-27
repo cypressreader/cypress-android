@@ -6,7 +6,8 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 ## Active state
 *(the one place that says what is true now; rewrite it, do not add a diary under it)*
 
-- **1.513 is out** (v1238, web 2026.12.27a, 27 Dec 2026, 10:08 AM PT); every build step green. David has not tried it yet. Nothing is half done and nothing waits on the branch.
+- **1.513 is out** (v1238, web 2026.12.27a, 27 Dec 2026, 10:08 AM PT); every build step green. David has not tried it yet. Nothing is half done.
+- **On the branch, waiting for `build`** (27 Dec, David asked for all three): (1) the no-photo cover story's banner is wine in Sepia Rosewood and charcoal in Newsprint, never the site's purple (`.fd-ft::before`); (2) the Fold magazine cover's dark strip is gone: soft corners behind Contents and Menu, the photo credit carries its own shade (`.we-csf::before`; `tests/we_cover_legible.js` 0 FAILs, also at 130% text); (3) "This morning" and the like: Mark read and the arrow stay on the title's line, a title too long for the column takes a second line (`h3.dsh.wsec[data-wk]`). Before the build: read the self-check page and `review.md`, and add the 1.514 notes.
 - In 1.513: on a phone the Daily cover's picture reaches down to a short headline (`.dcv-wide .dcv-art` max-height 1.55, was 1.22); a short story's picture on the open Fold keeps its shape (`briefPic`: it grows only if no text or foot moves to another page, so a story that exactly fills one page keeps a low picture). Guard `tests/pic_room.js`.
 - In 1.512, also not tried by David yet: the "New" label beside the site's name (`tests/new_tag.js`), search keeps the keyboard (`tests/search_keyboard.js`), grouping the same story in half the time (`group0`/`near`).
 - The check-up page of 27 Dec lists `edition_live` and `we_menu` as failed: both were the tests' fault (an issue with an empty first section; a slow machine where every story's text had already arrived) and are fixed in 1.513.
@@ -27,7 +28,7 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 - The Play bundle is kept on GitHub for 30 days only: download the one sent to Google before then.
 
 ### Seen, not fixed
-- Purple site banner in Sepia Rosewood; the NASA story repeats its headline; the magazine's Fold cover has a dark band at the top; "This morning" button wraps at 130% text on the Fold.
+- The NASA story repeats its headline. A drawn magazine cover on the Fold (No. 33, 859x847): the first cover line on the right-hand page runs under the Menu button.
 - World Edition No. 33 (27 Dec) was published with no home-news stories ("Home" and "America" both 0; No. 32 had 3 and 2). The reviewed second build that morning has them again; why the first had none was not looked into. Checks must not assume section 0 has a page.
 - A real one-word headline would be dropped from Google News lists (`gnBare`). Agencies Universal Images Group and Bettmann are missing from `AGENCY` in `scripts/edition/cover.js`.
 
