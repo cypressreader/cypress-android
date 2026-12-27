@@ -7909,11 +7909,12 @@ const GRP1=o=>{/* audit E03-7: the card is one of the group's newest stories (wi
 const SWX=new Set('with from that this have will after over into about their they been were what when your more than them says said just also could would news who how why and for his her its are was has had not but you all new two one out off she him may can get first year years week day days people least now being during while made make take amid against before under where there which some other live latest report reports video watch monday tuesday wednesday thursday friday saturday sunday january february march april june july august september october november december according the top best back still here most many next last three four five'.split(' '));
 const stemW=w=>{for(const s of ['ings','ing','ers','ies','ed','es','er','s'])if(w.endsWith(s)&&w.length-s.length>=4)return w.slice(0,-s.length);return w};
 const stemS=t=>new Set((String(t||'').toLowerCase().replace(/[’']s\b/g,'').match(/[\p{L}\p{N}$]+/gu)||[]).filter(w=>(w.length>2||w==='ai')&&!SWX.has(w)).map(stemW));
-const STC=new WeakMap(),stemA=a=>{let c=STC.get(a);if(!c||c.t!==a.title||c.s!==a.summary){const T=stemS(a.title);c={t:a.title,s:a.summary,T,A:new Set([...T,...stemS(String(a.summary||'').replace(/<[^>]*>/g,' ').slice(0,170))]),n:0};STC.set(a,c)}return c};
+const RUP=/\. (And|Plus),? |^(up first|(morning|evening|daily|weekend) (briefing|news brief|roundup|edition))\b/i;/* a roundup of the day is not a report of any one story in it */
+const STC=new WeakMap(),stemA=a=>{let c=STC.get(a);if(!c||c.t!==a.title||c.s!==a.summary){const T=stemS(a.title);c={t:a.title,s:a.summary,T,r:RUP.test(a.title),A:new Set([...T,...stemS(String(a.summary||'').replace(/<[^>]*>/g,' ').slice(0,170))]),n:0};STC.set(a,c)}return c};
 function group0(list){
- const X=list.length>=30?list.map(stemA):null,sdf=new Map(),swx=new Map(),pos=X&&new Map(list.map((a,i)=>[a,i]));
- if(X){for(const x of X)for(const w of x.A)sdf.set(w,(sdf.get(w)||0)+1);for(const x of X){x.n=0;for(const w of x.A)x.n+=Math.log(X.length/sdf.get(w))}}
- const RUP=/\. (And|Plus),? |^(up first|(morning|evening|daily|weekend) (briefing|news brief|roundup|edition))\b/i,/* a roundup of the day is not a report of any one story in it */near=(a,b)=>{if(RUP.test(a.title)||RUP.test(b.title))return 0;const x=stemA(a),y=stemA(b);let t=0,k=0,s=0;for(const w of x.A)if(y.A.has(w)){k++;s+=Math.log(X.length/sdf.get(w));if(x.T.has(w)&&y.T.has(w))t++}return t>=2&&k>=4&&s/Math.sqrt(x.n*y.n)>=.2?s/Math.sqrt(x.n*y.n):0};
+ const X=list.length>=30?list.map(stemA):null,sdf=new Map(),wt=new Map(),swx=new Map(),pos=X&&new Map(list.map((a,i)=>[a,i]));
+ if(X){for(const x of X)for(const w of x.A)sdf.set(w,(sdf.get(w)||0)+1);for(const [w,n] of sdf)wt.set(w,Math.log(X.length/n));for(const x of X){x.n=0;for(const w of x.A)x.n+=wt.get(w)}}
+ /* two shared headline words first: nearly every pair stops there (26 Dec 2026: this ran for a second or two on a slow phone, and a story tapped meanwhile waited for it) */const near=(x,y)=>{if(x.r||y.r)return 0;let t=0,k=0,s=0;for(const w of x.T)if(y.T.has(w))t++;if(t<2)return 0;for(const w of x.A)if(y.A.has(w)){k++;s+=wt.get(w)}return k>=4&&s/Math.sqrt(x.n*y.n)>=.2?s/Math.sqrt(x.n*y.n):0};
  const DM=deskSame(),dgi=new Map();
  const tk=a=>{let t=TKC.get(a);if(!t||t.ti!==a.title){t=new Set((a.title||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>3&&!STOP.has(w)));t.ti=a.title;TKC.set(a,t)}return t};/* audit E03-3: letters of every alphabet count as words (a-z only threw away accented and non-Latin headlines whole) *//* each story's words are worked out once */
  /* same grouping as comparing every story with every earlier group, but only groups that share a word with the story are looked at (the Daily groups every story you have, so the full comparison got slow) */
@@ -7929,12 +7930,13 @@ function group0(list){
    for(const[w]of ws){const l=idx.get(w);if(l)for(const gi of l)cand.add(gi)}
    for(const gi of cand){if(best>=0&&gi>best)continue;const o=out[gi];if(o.fs.has(a.feedId)||far(a,o))continue;let inter=0;for(const w of t)if(o.t.has(w))inter++;if(inter>=3&&inter/(t.size+o.t.size-inter)>=.45)best=gi}}
   const sk=tkey(a.title),sk3=sk.split(' ').length>=3;if(best<0&&sk3){const gi=same.get(sk);if(gi!=null&&!out[gi].fs.has(a.feedId)&&!far(a,out[gi]))best=gi}
-  if(X&&best<0){const c=new Set();let bs=0;for(const w of X[pos.get(a)].T)for(const gi of swx.get(w)||[])c.add(gi);
-   for(const gi of c){const o=out[gi];if(o.fs.has(a.feedId)||far(a,o))continue;let hits=0,m=0;for(const b of o.all){const v=near(a,b);if(v){hits++;if(v>m)m=v}}if(m>bs&&hits>=Math.ceil(o.all.length*.3)){bs=m;best=gi}}}
+  const xa=X&&X[pos.get(a)];
+  if(X&&best<0&&!xa.r){const c=new Set();let bs=0;for(const w of xa.T)for(const gi of swx.get(w)||[])c.add(gi);
+   for(const gi of c){const o=out[gi];if(o.fs.has(a.feedId)||far(a,o))continue;let hits=0,m=0;for(const y of o.x){const v=near(xa,y);if(v){hits++;if(v>m)m=v}}if(m>bs&&hits>=Math.ceil(o.all.length*.3)){bs=m;best=gi}}}
   const dg=DM&&DM.size?(DM.get(a.link)||DM.get(a.title)):0;if(dg){const gi=dgi.get(dg);if(gi!=null&&!out[gi].fs.has(a.feedId))best=gi}
-  if(best>=0){const g=out[best];g.all.push(a);g.fs.add(a.feedId);if((a.date||0)>g.d)g.d=a.date}
-  else{const gi=out.length;out.push({t,all:[a],fs:new Set([a.feedId]),d:a.date||0});if(sk3&&!same.has(sk))same.set(sk,gi);for(const w of t){let l=idx.get(w);if(!l)idx.set(w,l=[]);l.push(gi)}}
-  if(X){const gi=best>=0?best:out.length-1;for(const w of X[pos.get(a)].T){let l=swx.get(w);if(!l)swx.set(w,l=new Set());l.add(gi)}}
+  if(best>=0){const g=out[best];g.all.push(a);g.x.push(xa);g.fs.add(a.feedId);if((a.date||0)>g.d)g.d=a.date}
+  else{const gi=out.length;out.push({t,all:[a],x:[xa],fs:new Set([a.feedId]),d:a.date||0});if(sk3&&!same.has(sk))same.set(sk,gi);for(const w of t){let l=idx.get(w);if(!l)idx.set(w,l=[]);l.push(gi)}}
+  if(X){const gi=best>=0?best:out.length-1;for(const w of xa.T){let l=swx.get(w);if(!l)swx.set(w,l=new Set());l.add(gi)}}
   if(dg&&!dgi.has(dg))dgi.set(dg,best>=0?best:out.length-1);
  });
  return out;
@@ -17273,7 +17275,7 @@ async function startFresh(){
 
 /* ===================== v2 features ===================== */
 const APP_VERSION='2026.12.26c';const APP_LABEL='1.512';
-const CHANGES=["The \"New\" label no longer covers the site's name on stories without a picture.","The \"In today's edition\" label is readable in every theme and no longer cut off in narrow columns.","Tapping search keeps the keyboard open.","Search shows your recent searches once, on the page, not in a second list on top."];
+const CHANGES=["The \"New\" label no longer covers the site's name on stories without a picture.","The \"In today's edition\" label is readable in every theme and no longer cut off in narrow columns.","Tapping search keeps the keyboard open.","Search shows your recent searches once, on the page, not in a second list on top.","Stories open sooner on slower phones when you tap one while the app is still sorting the news."];
 const DEF_ON=new Set(['widget','pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
