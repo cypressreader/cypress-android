@@ -3629,15 +3629,15 @@ html:is([data-theme=eink],[data-theme=einkd]) :is(#set .sh h2,#grid .card h3,#gr
 #whair{position:fixed;top:0;z-index:60;height:3px;background:color-mix(in srgb,var(--ink) 12%,transparent);pointer-events:none}#whair i{display:block;height:100%;background:var(--a1,#0f5a3b);transition:width var(--dur-1) linear}#whair[hidden]{display:none}
 /* (every card photo had translate3d+scale here: it out-ranked B104's 'only big cards drift' rule, so every photo was its own graphics layer and was decoded and redrawn on its own while scrolling) */
 /* experiment, cluster 13: rhythm and density */
-.wmom{grid-column:1/-1;position:relative;display:block;margin:12px calc(-1 * clamp(14px,3vw,32px)) 28px;min-width:calc(100% + 2 * clamp(14px,3vw,32px));/* David 2026-11-01: with a height cap the shape rule also narrowed the box, leaving a dark band on the right; the picture always spans edge to edge (the crop takes up the difference) */aspect-ratio:4/5;max-height:82svh;overflow:hidden;background:var(--b,#223);color:#fff;text-decoration:none}
-.wmom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:var(--cover-filter)}
-.wmom::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,22,15,0) 40%,rgba(4,22,15,.85))}
-.wmom-t{position:absolute;z-index:2;left:clamp(18px,5vw,40px);right:clamp(18px,5vw,40px);bottom:clamp(20px,5vw,40px)}
-.wmom-t small{display:block;margin-bottom:8px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.92;text-shadow:1px 0 0 rgba(0,0,0,.6),-1px 0 0 rgba(0,0,0,.6),0 1px 0 rgba(0,0,0,.6),0 -1px 0 rgba(0,0,0,.6),0 0 2px #000,0 1px 4px rgba(0,0,0,.7)}
-/* David 2026-11-15: white words over a light part of the picture (a pale wall, big lettering in the photo) were hard to read; a thin dark outline keeps every letter visible on any color (the small line gets a lighter one: a full-strength edge crowds small capitals) */
-.wmom-t b{display:block;font:400 clamp(34px,9.5vw,64px)/.94 var(--disp);letter-spacing:-.01em;text-shadow:1px 0 0 rgba(0,0,0,.85),-1px 0 0 rgba(0,0,0,.85),0 1px 0 rgba(0,0,0,.85),0 -1px 0 rgba(0,0,0,.85),1px 1px 0 rgba(0,0,0,.85),-1px 1px 0 rgba(0,0,0,.85),1px -1px 0 rgba(0,0,0,.85),-1px -1px 0 rgba(0,0,0,.85),0 2px 18px rgba(0,0,0,.5)}
-@media(min-width:700px){.wmom{aspect-ratio:21/9}}
-@media(min-aspect-ratio:3/4){.wmom{max-height:min(56svh,480px)}}/* squarish screens (an unfolded phone, a tablet): a picture story never fills the screen */
+.wmom{--mof:1;container-type:inline-size/* its letters follow its own width: beside an open story on the Fold it is half as wide */;grid-column:1/-1;position:relative;display:block;margin:12px calc(-1 * clamp(14px,3vw,32px)) 28px;min-width:calc(100% + 2 * clamp(14px,3vw,32px));overflow:hidden;background:var(--mob,var(--plate,#24211d));color:var(--moi,#f6f1e8);text-decoration:none}/* David 2026-12-27 (banner looks, 'Let the app choose'): the whole picture stands clear and the words have their own ground under it. A picture whose foot is dark and calm melts into its own color (.mlt, momFoot); every other one sits on a slab in the theme's color. Both are the same size, so nothing moves when the picture has been measured */
+.wmom-p{display:block;position:relative;overflow:hidden;aspect-ratio:max(1.5,min(2.6,var(--mor,1.91)));width:100%;max-height:62svh}.wmom.noimg .wmom-p{display:none}.wmom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wmom.mlt{background:var(--mom);color:#f4f1ea}.wmom.mlt .wmom-p::after{content:'';position:absolute;inset:auto 0 -1px;height:22%;background:linear-gradient(180deg,transparent,var(--mom) 96%)}.wmom.mlt .wmom-t{--moa:#f4f1ea}
+.wmom-t{display:block;padding:18px clamp(18px,4.4cqw,40px) 26px}
+.wmom-t small{display:block;margin-bottom:8px;font:600 13px/1.35 var(--sans);color:var(--moa,currentColor)}
+:root[data-theme=halcyon]{--mob:#123524;--moi:#f3ecdc;--moa:#d6b660}:root[data-theme=halcyond]{--mob:#17442f;--moi:#f3ecdc;--moa:#d6b660}html[data-theme=press]{--mob:#24211d;--moi:#f2efe9;--moa:#d8d2c6}html[data-theme=pressd]{--mob:#2c333b;--moi:#ece4d6;--moa:#c9c2b4}html:is([data-theme=rosewood],[data-theme=rosewoodd]){--mob:#52222c;--moi:#fbf3ec;--moa:#e8b98a}:root[data-theme=eink]{--mob:#141414;--moi:#fbfbf9;--moa:#d4d4d0}:root[data-theme=einkd]{--mob:#1f1f1f;--moi:#ededea;--moa:#cfcfcf}html:is([data-theme=eink],[data-theme=einkd]) .wmom{filter:grayscale(1)}html:is([data-theme=press],[data-theme=pressd]) .wmom{--mof:.86}html:is([data-theme=rosewood],[data-theme=rosewoodd]) .wmom{--mof:.88}
+.wmom-t b{display:block;font:400 calc(var(--mof)*clamp(30px,8.3cqw,52px))/1.05 var(--disp);letter-spacing:-.005em;text-wrap:balance;overflow-wrap:break-word}
+
+
 .wmeta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}.wmeta .nr-meta{margin:0}
 .wmeta{flex-wrap:wrap;max-width:100%}#grid.wire{overflow-x:clip}.wdens{flex:none;display:inline-flex;border:1px solid var(--ln);border-radius:999px;overflow:hidden}
 .wdens button{padding:4px 13px;min-height:32px;border:0;background:transparent;color:var(--mut);font:600 11px var(--sans);letter-spacing:.04em;cursor:pointer}.wdens button[aria-pressed=true]{background:var(--ink);color:var(--pn)}
@@ -3960,7 +3960,7 @@ html.dkart .ddiv{color:var(--brass)}
 html.dkart .dwell{background:#05110c;color:var(--ivory)}html.dkart:not([data-theme=halcyond]) .dwell{background:color-mix(in srgb,var(--bg) 52%,#000)}html.dkart .dwell-k,html.dkart .dwf figcaption{color:var(--ivory)}
 /* the last page and the full-screen finish wear the cover's own frame (25 Dec 2026) */html:is([data-theme=halcyon],[data-theme=halcyond]) .dback.dback.dback::after,html:is([data-theme=halcyon],[data-theme=halcyond]) #fin .fin-frame.fin-frame{border:2px solid #c9a24a;box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),inset 0 0 0 5px rgba(201,162,74,.6)}html:is([data-theme=press],[data-theme=pressd]) .dback.dback.dback::after,html:is([data-theme=press],[data-theme=pressd]) #fin .fin-frame.fin-frame{border:1px solid rgba(255,255,255,.7);box-shadow:none}html:is([data-theme=rosewood],[data-theme=rosewoodd]) .dback.dback.dback::after,html:is([data-theme=rosewood],[data-theme=rosewoodd]) #fin .fin-frame.fin-frame{border:2px solid var(--a2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),0 0 0 1px rgba(255,255,255,.18)}html:is([data-theme=eink],[data-theme=einkd]) .dback.dback.dback::after,html:is([data-theme=eink],[data-theme=einkd]) #fin .fin-frame.fin-frame{border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}html.dkart .dback{background:#030b07}html.dkart .dback::after{border-color:#2d8a5e;box-shadow:inset 0 0 0 1px rgba(243,234,214,.3),0 0 26px rgba(45,138,94,.34)}
 html.dkart .dbk-end,html.dkart .dbk-ed{color:var(--ivory)}
-html.dkart .wmom::after{background:linear-gradient(180deg,rgba(2,10,7,0) 35%,rgba(2,10,7,.92))}
+
 
 html.dkart #whair i{background:var(--brass)}
 html.dkart .rbrk{color:var(--brass)}
@@ -4832,7 +4832,7 @@ html.dkbg.hli::highlight(mark-r){background-color:rgba(255,120,150,.16);text-dec
 /* (card photos had backface-visibility:hidden here: it gave every photo and every card its own graphics layer, 47 layers instead of 15, and photos scrolling in cost slow frames on the Fold) */
 
 /* 1.106 headline clamp + containment (collision pass) */
-.card h1,.cvlead:not(.dcv-lead) h1,.card .headline,.cvlead:not(.dcv-lead) .headline,.cvlead:not(.dcv-lead) .wmom-t b,.cvlead:not(.dcv-lead) .fd-fb b{font-size:clamp(1.15rem,4vw,1.7rem)!important;line-height:1.15!important;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.card h1,.cvlead:not(.dcv-lead) h1,.card .headline,.cvlead:not(.dcv-lead) .headline,.cvlead:not(.dcv-lead) .fd-fb b{font-size:clamp(1.15rem,4vw,1.7rem)!important;line-height:1.15!important;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
 .cvlead:not(.dcv-lead) .fd-fb b{font-size:clamp(1.4rem,5.4vw,2rem)!important}.fd-fb em{font-size:16px;font-style:normal}/* a site's lead: headline clearly above its summary */
 #rdprog{position:fixed;top:0;left:0;right:0;height:2px;z-index:90;pointer-events:none;background:transparent}#rdprog i{display:block;height:100%;width:100%;background:var(--logo);transform:scaleX(0);transform-origin:0 50%}#rdprog[hidden]{display:none}
 #rd .cols .body p.dropcap .dcap.dc-k{margin-right:2px;padding-right:0;letter-spacing:-.04em}
@@ -5207,11 +5207,11 @@ html[data-theme^=halcyon] #grid .card.list-row .src .sn{font:600 12px var(--sans
 .tmast.art .tx2{color:#fff;border-color:rgba(255,255,255,.65);background:rgba(0,0,0,.28)}
 html.magx #grid.wire h3.dsh.wsec::after{background:var(--sa,var(--a1,var(--brass,var(--ink))))}
 /* magazine pass 4 (2026-10-23): feed and folder pages. Photo cover, full-bleed picture story, colored section bands */
-#grid.fed .wmom{max-height:min(46svh,440px)}
+
 @media(min-aspect-ratio:3/4){#grid .fd-feat .fd-fa{max-height:min(36svh,340px);aspect-ratio:3/2;height:auto}}/* on a big, nearly square screen (an unfolded phone) a full-width picture story used to fill the whole screen; capped, not fixed: a fixed height made the picture square in the Fold's narrow list column (self-check 12 Dec) */
-#grid.fed .wmom.fd-spl{aspect-ratio:4/3}
-@media(min-width:700px){#grid.fed .wmom.fd-spl{aspect-ratio:21/9}}
-#grid.fed .wmom.fd-spl .wmom-t b{font-size:clamp(30px,8.5vw,56px)!important;line-height:.98!important}
+
+
+
 html.magx #grid.fed.wire h3.dsh.wsec{background:var(--sa,color-mix(in srgb,var(--fa) 62%,#000))!important;color:#fff;border-bottom:0;border-radius:10px;padding:14px 16px;margin-top:30px}
 html.magx #grid.fed.wire h3.dsh.wsec>span{color:#fff}
 html.magx #grid.fed.wire h3.dsh.wsec small{color:rgba(255,255,255,.82)}
@@ -5219,7 +5219,7 @@ html.magx #grid.fed.wire h3.dsh.wsec::after{display:none}
 html.magx #grid.fed.wire h3.dsh.wsec .dsr{color:#fff;border-color:rgba(255,255,255,.6);background:transparent}
 html.magx .wmom img{transition:opacity var(--dur-2) ease}
 html.magx .wmom img:not(.ok){opacity:0}
-html.magx #grid.fed .wmom.fd-spl img{filter:none}
+
 /* a story with no picture is a text row: no letter tile standing where a picture would be, the headline gets the whole width and a thin line in the site's color marks it */
 #grid .card.card:is(.list-row,.nr-row,.nr-late).noimg::before{content:none!important;display:none!important}
 #grid .card.card.list-row.noimg{grid-template-columns:minmax(0,1fr) auto!important;border-left:3px solid color-mix(in srgb,var(--b,var(--a1)) 70%,transparent);padding-left:12px}
@@ -8267,7 +8267,7 @@ function analyzePx(im){
   if(j>=H*.5){ls+=.299*R+.587*G+.114*B;ln++}const wt=sat*(1-Math.abs(lum-128)/160);if(wt>0){r+=R*wt;g+=G*wt;b+=B*wt;w+=wt;const dh=mx-mn,hh=mx===R?((G-B)/dh)%6:mx===G?(B-R)/dh+2:(R-G)/dh+4,q=hb[((hh*2+12)%12)|0];q[0]+=R*wt;q[1]+=G*wt;q[2]+=B*wt;q[3]+=wt}
   const Y=.299*R+.587*G+.114*B,Cb=128-.168736*R-.331264*G+.5*B,Cr=128+.5*R-.418688*G-.081312*B;
   if(Y>60&&Cb>77&&Cb<127&&Cr>133&&Cr<173){if(j<H*.4)top++;else if(j>=H*.55)low++}}
- let whn=0;for(let k=0;k<d.length;k+=4)if(Math.min(d[k],d[k+1],d[k+2])>205)whn++;/* how much of it is near white: a chart, a map, a screenshot, snow */
+ /* the picture's foot, its lowest quarter: how bright, how uneven, and the color of its last rows (momFoot) */let fs=0,fq=0;const fc=[0,0,0];for(let k=30*W*4;k<d.length;k+=4){const y=.299*d[k]+.587*d[k+1]+.114*d[k+2];fs+=y;fq+=y*y;if(k>=36*W*4)for(let c=0;c<3;c++)fc[c]+=d[k+c]}fs/=10*W;const ft=fs<65&&fq/(10*W)-fs*fs<1600?'rgb('+fc.map(v=>Math.round(v/(4*W))).join(',')+')':'';let whn=0;for(let k=0;k<d.length;k+=4)if(Math.min(d[k],d[k+1],d[k+2])>205)whn++;/* how much of it is near white: a chart, a map, a screenshot, snow */
  const topF=top/(H*.4*W),lowF=low/(H*.45*W);
  /* where to keep the picture when it is cropped: a face (skin tones) if there is one, otherwise where the detail is */
  let sx=0,sy=0,sn=0,ex=0,ey=0,en=0;const Yv=new Float32Array(W*H);
@@ -8285,7 +8285,7 @@ function analyzePx(im){
  /* the picture's other main colors (hue families at least 60 degrees apart from each other, each at least 8% of the colorful pixels): the Dynamic reader gives them the label and the quotes */
  const bs=hb.map((q,i)=>[q,i]).sort((x,y)=>y[0][3]-x[0][3]),hd=(i,j)=>{const e=Math.abs(i-j);return Math.min(e,12-e)},pk=[bs[0]];
  for(const x of bs){if(pk.length>2||x[0][3]<=0||x[0][3]<w*.08)break;if(pk.every(y=>hd(y[1],x[1])>=2))pk.push(x)}
- return{v:5,wh:+(whn/(W*H)).toFixed(2),lo,hi,pa:pk[0][0][3]>0?pk.slice(1).map(([q])=>toTint(q[0]/q[3],q[1]/q[3],q[2]/q[3])):[],bz:bzn?Math.round(bzs/bzn):0,s:bzn?+(sts/bzn).toFixed(2):0,t:w>0?toTint(r/w,g/w,b/w):'',f:(lowF>.15&&lowF>topF*1.3)?1:0,l:ln?Math.round(ls/ln):0,px:Math.round(Math.max(15,Math.min(85,fx))),py:Math.round(Math.max(15,Math.min(85,fy)))};
+ return{v:5,ft,wh:+(whn/(W*H)).toFixed(2),lo,hi,pa:pk[0][0][3]>0?pk.slice(1).map(([q])=>toTint(q[0]/q[3],q[1]/q[3],q[2]/q[3])):[],bz:bzn?Math.round(bzs/bzn):0,s:bzn?+(sts/bzn).toFixed(2):0,t:w>0?toTint(r/w,g/w,b/w):'',f:(lowF>.15&&lowF>topF*1.3)?1:0,l:ln?Math.round(ls/ln):0,px:Math.round(Math.max(15,Math.min(85,fx))),py:Math.round(Math.max(15,Math.min(85,fy)))};
 }
 /* Where to keep a photo when a card crops it. Faces first (the browser's own on-device FaceDetector, where there is one; nothing is uploaded), then, for a portrait photo, a point near the top (faces sit high); otherwise the detail-based point already worked out above. */
 async function faceAdjust(url,o){
@@ -8907,9 +8907,14 @@ function wireLabel(key,an){
 const WIRE_PAT=['lead','mid','row','row','row','mid','row'];
 /* ---- experiment, cluster 13: rhythm and density ----
    Every dozen stories an edge-to-edge picture breaks the card grid. A small switch picks the density: magazine cards, or a tight newspaper-column headline river. */
+/* a banner's picture is in: its true shape while it is still below the screen (so nothing jumps), its subject in view if it has to be trimmed, and its foot measured once */
+function momFoot(im){const m=im.closest('.wmom'),u=im.getAttribute('src');if(!m)return;m.classList.remove('noimg');im.classList.add('ok');IMGOK.add(u);
+ if(im.naturalHeight&&m.getBoundingClientRect().top>innerHeight)m.style.setProperty('--mor',(im.naturalWidth/im.naturalHeight).toFixed(3));cardFocus(im);
+ const q=IIS[u];if(q&&q.ft==null){delete IIS[u];IINFO.delete(u)}/* measured before this was asked of it */
+ imgInfo(u).then(o=>{if(o&&o.ft&&m.isConnected){m.style.setProperty('--mom',o.ft);m.classList.add('mlt')}}).catch(()=>{})}
 function momentHtml(a,ix){
- const f=fof(a);WHY[a.link]='A picture break: a story with a strong photo from '+f.title+'.';
- return `<a class="cvlead wmom" href="${esc(a.link)}" data-i="${ix}" style="--b:${brand(f)}"><img ${IMGOK.has(a.img)?'class="ok" ':''}loading="lazy" decoding="async"${imgWH(a.img)} referrerpolicy="no-referrer" alt="" src="${esc(a.img)}" onload="this.classList.add('ok');IMGOK.add(this.getAttribute('src'))" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="wmom-t"><small>${esc(f.title)} · <time>${esc(ago(a.date))} ago</time></small><b>${escT(a.title)}</b></span></a>`;
+ const f=fof(a),q=IIS[a.img]||{},wh=IMGDIM.get(a.img)||[];WHY[a.link]='A picture break: a story with a strong photo from '+f.title+'.';
+ return `<a class="cvlead wmom${q.ft?' mlt':''}" href="${esc(a.link)}" data-i="${ix}" style="${q.ft?`--mom:${q.ft};`:''}${wh[1]?`--mor:${(wh[0]/wh[1]).toFixed(3)}`:''}"><span class="wmom-p"><img ${IMGOK.has(a.img)?'class="ok" ':''}loading="lazy" decoding="async"${imgWH(a.img)} referrerpolicy="no-referrer" alt="" src="${esc(a.img)}" onload="momFoot(this)" onerror="this.closest('.wmom').classList.add('noimg');this.parentNode.remove()"></span><span class="wmom-t"><small>${esc(f.title)} · <time>${esc(ago(a.date))} ago</time></small><b>${escT(a.title)}</b></span></a>`;
 }
 function colItem(u,ix,deck,top){
  const a=u.head,f=fof(a),pic=a.img&&!imgWeak(a.img)?(top?/* a section's top story has a real picture: it sits in a window (pf-i) and drifts like a card's; the 44 px thumbnails stay plain */`<pf-i class="wci"><img class="wci" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(a.img)}" onerror="this.parentNode.remove()"></pf-i>`:`<img class="wci" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(a.img)}" onerror="this.remove()">`):'';if(top)deck=1;WHY[a.link]=u.more.length?'A developing story: '+(u.more.length+1)+' updates, newest first.':'A story from '+f.title+'.';
@@ -18307,7 +18312,7 @@ function fedMods(us,FD,c){
  while(us.length){
   if(bad(us[0])){const k=us.findIndex(u=>!bad(u));if(k>0)us.unshift(us.splice(k,1)[0])}
   /* David 2026-11-21: every video plays in the list, so a video always takes a card (the text-only looks have no Play button) */if(!us[0].more.length&&ytId(us[0].head)){const u=us.shift();why(u.head);B.push(c.card(u.head,ix(u.head),'mid cu'));last='mid';continue}
-  if(isOn('mag3')&&++spl>=4&&us.length>=3){const t=us.find(u=>!u.more.length&&nrHas(u.head)&&!ytId(u.head)&&!bad(u));if(t){us.splice(us.indexOf(t),1);note(t.head);B.push(momentHtml(t.head,ix(t.head)).replace('class="cvlead wmom"','class="cvlead wmom fd-spl"'));spl=0;last='splash';continue}}
+  if(isOn('mag3')&&++spl>=4&&us.length>=3){const t=us.find(u=>!u.more.length&&nrHas(u.head)&&!ytId(u.head)&&!bad(u));if(t){us.splice(us.indexOf(t),1);note(t.head);B.push(momentHtml(t.head,ix(t.head)).replace('class="cvlead wmom','class="cvlead wmom fd-spl'));spl=0;last='splash';continue}}
   let m=SEQ[(mi+rot)%SEQ.length];mi++;
   if(m==='voice'){
    const t=pe('fedvoice',ft,'fv'+FD.id+mi);if(t&&t!==PE_NEUTRAL.fedvoice&&last!=='voice'){B.push(`<p class="fd-voice">${B.fdv?'':(B.fdv=1,`<small>${esc(new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))}</small>`)}${esc(t)}</p>`);last='voice'}

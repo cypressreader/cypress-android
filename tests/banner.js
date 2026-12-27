@@ -1,0 +1,33 @@
+/* David, 27 Dec 2026: on the big picture banners the words were hard to read or covered the picture. The words stand on their own ground under the picture: a dark, calm foot melts into its own color, anything else (and anything that cannot be measured) sits on the theme's slab. */
+const {APP}=require('./env');const {mock,PW}=require('./mock');const {chromium}=require(PW);
+let bad=0;const ck=(n,ok,x)=>{if(!ok)bad++;console.log(ok?'ok':'FAIL',n,ok?'':JSON.stringify(x||''))};
+const T=['Rescue teams reach the flooded village after three days of rain and find almost every one of its residents safe in the old school','New chip arrives','Court blocks the merger of two giants in a ruling that surprises both sides','Farmers adopt sensors'];
+const KIND=['dark','pale','busy','broken','tall','odd'];
+(async()=>{const b=await chromium.launch();
+ const m=await b.newPage();const pics=await m.evaluate(()=>{const o={};const mk=(n,w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);o[n]=c.toDataURL('image/png').split(',')[1]};
+  mk('dark',1200,630,(x,w,h)=>{x.fillStyle='#01233c';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.beginPath();x.arc(w/2,h*.42,170,0,7);x.fill()});
+  mk('pale',1200,600,(x,w,h)=>{x.fillStyle='#fafafa';x.fillRect(0,0,w,h);x.fillStyle='#111';x.font='700 110px serif';x.fillText('One picture',220,200);x.fillText('with words',220,330)});
+  mk('busy',1200,600,(x,w,h)=>{for(let i=0;i<24;i++){x.fillStyle=i%2?'#b7dd6a':'#0d0d0d';x.fillRect(i*50,0,50,h)}});
+  mk('tall',600,1000,(x,w,h)=>{x.fillStyle='#d9b48a';x.fillRect(0,0,w,h)});mk('odd',1300,500,(x,w,h)=>{x.fillStyle='#101112';x.fillRect(0,0,w,h)});return o});await m.close();
+ const RUNS=[[360,640,'halcyon'],[412,915,'pressd'],[412,915,'eink'],[859,850,'halcyond'],[859,850,'rosewood'],[859,480,'press'],[1280,800,'einkd'],[859,850,'rosewoodd']];
+ const one=async([W,H,th])=>{const n0=W+'x'+H+' '+th,p=await(await b.newContext({viewport:{width:W,height:H},hasTouch:true})).newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await mock(p,{n:6});await p.route('https://pic.test/**',r=>{const k=r.request().url().split('/')[3];return pics[k]?r.fulfill({body:Buffer.from(pics[k],'base64'),contentType:'image/png',headers:{'access-control-allow-origin':'*'}}):r.fulfill({status:404,body:''})});
+  await p.goto('file://'+APP);await p.waitForTimeout(1200);await p.click('text=Get started').catch(()=>{});
+  const r=await p.evaluate(async({T,KIND,th})=>{const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelectorAll('dialog[open]').forEach(d=>d.close());S.welcome=0;S.split=innerHeight===850&&th!=='halcyond'?false:undefined;S.theme=th;applyTheme();await w(300);
+   const f=S.feeds[1],g=document.querySelector('#grid');items[f.id]=KIND.flatMap((k,i)=>[{feedId:f.id,title:T[i%4],link:'https://w.test/'+k,date:Date.now()-36e5*i,summary:'x',img:'https://pic.test/'+k+'/a.png'}]);S.sel='s:'+f.id;_lastSel=null;render();await w(500);
+   g.className='wire fed';g.innerHTML='<div style="height:1500px;grid-column:1/-1"></div>'+items[f.id].map((a,i)=>momentHtml(a,i)).join('');const el=[...g.querySelectorAll('.wmom')],h0=el.map(e=>0);
+   g.querySelectorAll('img').forEach(i=>i.loading='eager');await w(700);el.forEach((e,i)=>h0[i]=e.offsetHeight);const h1=()=>el.map(e=>e.offsetHeight);for(let i=0;i<60&&!(IIS['https://pic.test/odd/a.png']);i++)await w(150);await w(500);
+   const L=c=>{const v=c.match(/[\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]},C=(a,c)=>{a=L(a);c=L(c);return(Math.max(a,c)+.05)/(Math.min(a,c)+.05)};
+   const H1=h1();return{th:document.documentElement.dataset.theme,over:document.documentElement.scrollWidth-innerWidth,b:el.map((e,i)=>{const P=e.querySelector('.wmom-p'),t=e.querySelector('.wmom-t'),B=e.querySelector('b'),s=e.querySelector('small'),bg=getComputedStyle(e).backgroundColor,pr=P&&P.getBoundingClientRect();
+    return{k:KIND[i],melt:e.classList.contains('mlt'),pic:P?+(pr.width/pr.height).toFixed(2):0,clear:!P||t.getBoundingClientRect().top>=pr.bottom-1,cut:B.scrollHeight>B.clientHeight+parseFloat(getComputedStyle(B).fontSize)*.3||e.scrollHeight>e.clientHeight+1,c:Math.min(C(getComputedStyle(B).color,bg),C(getComputedStyle(s).color,bg)),moved:H1[i]-h0[i],fs:parseFloat(getComputedStyle(B).fontSize),wide:Math.round(e.getBoundingClientRect().width)}})}},{T,KIND,th});
+  if(process.env.SHOT){await p.evaluate(()=>{document.querySelector('#grid').firstElementChild.remove();scrollTo(0,0)});await p.waitForTimeout(300);await(await p.$('#grid')).screenshot({path:process.env.SHOT+'/b-'+W+'-'+H+'-'+th+'.png'})}
+  ck(n0+' theme is on',r.th===th,r.th);
+  ck(n0+' words never touch the picture',r.b.every(x=>x.clear),r.b);ck(n0+' whole headline, nothing cut',r.b.every(x=>!x.cut),r.b);
+  ck(n0+' words read clearly (4.5 to 1)',r.b.every(x=>x.c>=4.5),r.b);
+  ck(n0+' only dark, calm pictures melt',r.b.every(x=>x.melt===/dark|odd/.test(x.k)),r.b);
+  ck(n0+' nothing moves once measured',r.b.every(x=>x.moved===0),r.b);
+  if(H>=600)ck(n0+' ordinary pictures are whole',Math.abs(r.b[0].pic-1.905)<.03&&Math.abs(r.b[1].pic-2)<.03,r.b);
+  ck(n0+' a missing picture leaves words on the slab',r.b[3].pic===0,r.b[3]);
+  ck(n0+' the headline is big',r.b.every(x=>x.fs>=25),r.b);ck(n0+' no sideways scroll, no errors',r.over<=0&&!errs.length,[r.over,errs[0]]);await p.context().close()};
+ for(let i=0;i<RUNS.length;i+=3)await Promise.all(RUNS.slice(i,i+3).map(one));
+ await b.close();console.log('banner',bad?bad+' FAILED':'all passed');process.exit(bad?1:0)})();
