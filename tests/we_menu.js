@@ -18,4 +18,9 @@ let bad=0;const ck=(n,c,x='')=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c
  await p.evaluate(()=>{const f=S.feeds[0].id,n=Date.now();items[f]=[0,1,2].map(i=>({feedId:f,title:'Short version story '+i,link:'https://s.test/b'+i,date:n-i*6e5,html:'<p>x</p>',summary:'x',img:''}));state[f]='ok';S.brief=null;S.sel='brief';render()});await p.waitForTimeout(500);
  ck(T('and there is a button at the top and at the end'),await p.evaluate(()=>document.querySelectorAll('#grid .bbk').length)===2,await p.evaluate(()=>document.querySelector('#grid').innerText.slice(0,200)));await p.click('#grid .bbk',{timeout:3000}).catch(()=>{});await p.waitForTimeout(500);ck(T('which goes there'),(await st()).sel==='today');
  await app.close?.()}
+ /* 27 Dec 2026: on the cover without a picture (it could not load) the right-hand page's first line ran under the Menu button (No. 33 on the open Fold), and on a short screen the list climbed off the top */
+ for(const h of [847,480]){const app=await openApp({viewport:{width:859,height:h},wake:false}),p=app.page;await p.waitForTimeout(800);await p.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());S.sel='we';render()});await p.waitForSelector('.we-mn',{timeout:30000});
+  await p.evaluate(()=>{const e=weEd(WE.d);e.cover=Object.assign({},e.cover,{photo:null,art:null,draw:{url:'we-art/not-there.jpg',w:1200,h:720,cap:'x'},frame:0,mood:'ordinary'});WE.cvl=null;WE.sig='';render()});await p.waitForTimeout(2500);
+  const r=await p.evaluate(()=>{const l=document.querySelector('.we-cvb .we-cls'),m=document.querySelector('.we-mn');return l&&m&&{list:Math.round(l.getBoundingClientRect().top),lines:l.children.length,menu:Math.round(m.getBoundingClientRect().bottom)}});
+  ck('859x'+h+' the cover lines start below the Menu button',r&&r.lines>0&&r.list>=r.menu,r);await app.close()}
  console.log(bad?bad+' FAILED':'all ok');process.exit(bad?1:0)})();
