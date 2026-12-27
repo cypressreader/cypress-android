@@ -37,8 +37,9 @@ const BODY = '<p>' + Array.from({ length: 16 }, (_, i) => 'The decision landed l
     if (again !== wide) bad('unfolding moved the reader from "' + wide + '" to "' + again + '"'); else ok('unfolding keeps the reader on "' + wide + '"');
 
     /* 3. a story opened from a headline gives focus back to that headline when it closes */
-    const f = await p.evaluate(B => new Promise(res => { const sc = document.querySelector('.we-sc'); const from = [...sc.children].findIndex(x => x.id === 'we-s0');
-      WE.go(from, 1); setTimeout(() => { const link = sc.children[from].querySelector('a[data-we]'); link.focus(); acPut(WE.cur[0].link, B); weRead(0, from);
+    /* the section is whichever comes first: an issue with no home news has no we-s0 (No. 33, 27 Dec 2026, hung here for an hour) */
+    const f = await p.evaluate(B => new Promise((res, rej) => { const sc = document.querySelector('.we-sc'); const from = [...sc.children].findIndex(x => /^we-s\d/.test(x.id) && x.querySelector('a[data-we]'));
+      if (from < 0) return rej(new Error('no section page has a headline')); WE.go(from, 1); setTimeout(() => { const link = sc.children[from].querySelector('a[data-we]'); const i = +link.dataset.we; link.focus(); acPut(WE.cur[i].link, B); weRead(i, from);
         setTimeout(() => { weRdClose(); setTimeout(() => res({ same: document.activeElement === link, tag: document.activeElement && document.activeElement.tagName }), 400) }, 1500) }, 700) }), BODY);
     if (!f.same) bad('closing a story left focus on ' + f.tag + ', not on the headline it was opened from'); else ok('closing a story returns focus to its headline');
   } catch (e) { bad('we_fold_nav threw: ' + (e && e.message || e)) }

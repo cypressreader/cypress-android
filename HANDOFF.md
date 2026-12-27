@@ -23,6 +23,7 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 ### Seen, not fixed
 - Arabic story: the picture is a thin strip on the open Fold. Daily cover on a phone in Cypress: empty dark gap between the picture and the headline. (Offered to David 26 Dec; he has not answered.)
 - Purple site banner in Sepia Rosewood; the NASA story repeats its headline; the magazine's Fold cover has a dark band at the top; "This morning" button wraps at 130% text on the Fold.
+- World Edition No. 33 (27 Dec) was published with no home-news stories ("Home" and "America" both 0; No. 32 had 3 and 2). Why was not looked into. Checks must not assume section 0 has a page.
 - A real one-word headline would be dropped from Google News lists (`gnBare`). Agencies Universal Images Group and Bettmann are missing from `AGENCY` in `scripts/edition/cover.js`.
 
 ### Next 3 tasks
