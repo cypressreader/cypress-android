@@ -309,11 +309,13 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
   await step('save-from-another-app', async s => {
     const url = 'https://www.bbc.co.uk/news/articles/cypress-device-test';
     await sx('input keyevent 3'); await sleep(1000);
-    await sx(`am start -n ${PKG}/com.cypress.reader.CySaveActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT ${url}`);
-    await sleep(1200); await shot(s, 'note'); const front = await sx('dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity"');
+    const am = await sx(`am start -n ${PKG}/com.cypress.reader.CySaveActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT ${url} 2>&1`);
+    s.shots.push('note.png'); await dev.screenshot({ path: path.join(OUT, 'note.png') }); /* at once: the note stands for two seconds */
+    s.info = { am: am.slice(0, 300), kept: (await sx(`run-as ${PKG} cat shared_prefs/cypress.xml`)).includes('cypress-device-test') };
+    if (!s.info.kept) throw new Error('the link was not kept: ' + am.slice(0, 200)); const front = await sx('dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity"');
     if (front.includes(PKG)) throw new Error('saving from another app opened CyPress instead of staying where the reader was');
-    await inApp(); await page.waitForFunction(u => S.saved.some(a => a.link === u), url, { timeout: 20000 }).catch(() => { throw new Error('the saved link never reached Saved') });
-    await page.evaluate(u => { S.saved = S.saved.filter(a => a.link !== u); save() }, url); return { arrived: true };
+    await inApp(); await page.waitForFunction(u => S.saved.some(a => a.link === u), url, { timeout: 20000 }).catch(() => async () => { throw new Error('the saved link never reached Saved: ' + JSON.stringify(await page.evaluate(async () => ({ hidden: document.hidden, can: nFeat('shsave'), left: await CyX().shareSaved(), saved: S.saved.length })))) });
+    await page.evaluate(u => { S.saved = S.saved.filter(a => a.link !== u); save() }, url); return Object.assign(s.info, { arrived: true });
   }, picksAndroid);
 
   await step('notices', async s => {
@@ -324,7 +326,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       await x.bgRunNow(); return { hour: h, alert: t.shown } });
     if (!r.alert) throw new Error('the new-stories notice was not shown');
     let all = ''; for (let i = 0; i < 24; i++) { all = await sx('dumpsys notification --noredact').catch(() => ''); if (/The Daily is ready|week in review is ready/.test(all)) break; await sleep(5000) }
-    await sx('cmd statusbar expand-notifications'); await sleep(1500); await shot(s, 'shade'); await sx('cmd statusbar collapse'); await page.evaluate(() => bgSync()).catch(() => {});
+    await sx('cmd statusbar expand-notifications'); await sleep(3500); await shot(s, 'shade'); await sx('cmd statusbar collapse'); await page.evaluate(() => bgSync()).catch(() => {});
     if (!/CyPress alerts are working/.test(all)) throw new Error('Android does not list the new-stories notice');
     if (!/The Daily is ready|week in review is ready/.test(all)) throw new Error('the notice for a new edition did not come within two minutes');
     return r;
@@ -349,8 +351,8 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     for (const [name, cls] of [['Top Story', 'CyWidgetProvider'], ['Headlines', 'CyWidgetListProvider'], ['Ticker', 'CyWidgetTickerProvider'], ['Continue listening', 'CyListenWidget'], ['The Daily', 'CyDailyWidget']]) {
       try {
         await sx('input keyevent 3'); await sleep(1200); await sx('input keyevent 3'); await sleep(800);
-        /* a fresh, empty home page for each: the launcher adds one when there is no room */
-        await sx(`input swipe ${W >> 1} ${Math.round(H * .42)} ${W >> 1} ${Math.round(H * .42)} 1300`); await sleep(1000);
+        /* the launcher adds a home page by itself when there is no room */
+        const px = Math.round(W * .1), py = Math.round(H * .67); await sx(`input swipe ${px} ${py} ${px} ${py} 1300`); await sleep(1000); /* the free cell beside the icons: anywhere higher is the widget placed before */
         await tap(/^widgets$/i); await sleep(1500); await tap(/search/i); await sx('input text CyPress'); await sleep(2500); await sx('input keyevent 111'); await sleep(600);
         let w = await find(new RegExp('^CyPress ' + name, 'i'), 2500);
         if (!w) { await tap(/^cypress( reader)?$/i); for (let k = 0; k < 6 && !(w = await find(new RegExp('^CyPress ' + name, 'i'), 1500)); k++) await sx(`input swipe ${W >> 1} ${Math.round(H * .8)} ${W >> 1} ${Math.round(H * .45)} 400`) }
@@ -367,12 +369,17 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
 
   await step('spare', async s => {
     await inApp(); const b = await page.evaluate(() => window.__CYB || ''); if (!b) throw new Error('this copy was built without a spare page');
-    /* a broken version: two starts in a row that end in a fault, counted the way a real one counts them */
-    for (let i = 0; i < 2; i++) { await page.evaluate(() => { window.__cyCounted = 0; window.__cyBad() }); await sx(`am force-stop ${PKG}`); await sleep(1000); await launch(); await attach(); await sleep(2500) }
-    await page.waitForSelector('#grid .card', { timeout: 60000 }); const at = await page.evaluate(() => ({ page: location.pathname, sites: S.feeds.length, version: APP_LABEL })); await sleep(1500); await shot(s, 'spare');
-    await page.evaluate(() => localStorage.removeItem('cy-boot')); await page.evaluate(() => location.replace('index.html')).catch(() => {}); await sleep(3000); if (page.isClosed()) await attach();
-    if (!/last\.html/.test(at.page)) throw new Error('after two broken starts the spare did not open (' + at.page + ')'); if (!at.sites) throw new Error('the spare opened without the reader\u2019s sites');
-    await page.waitForFunction(() => /index\.html|\/$/.test(location.pathname), null, { timeout: 20000 }); return at;
+    /* the same app with a fault in its first line (device-test.yml builds it): two starts end in the fault, the third opens the last release's page */
+    if (!fs.existsSync('cypress-broken.apk')) throw new Error('the broken copy was not built');
+    const install = f => require('child_process').execFileSync('adb', ['install', '-r', f], { timeout: 180000, stdio: 'ignore' }), seen = [];
+    try {
+      install('cypress-broken.apk');
+      for (let i = 1; i <= 3; i++) { await sx(`am force-stop ${PKG}`); await sleep(1000); await launch(); await attach(); await sleep(6000); seen.push(await page.evaluate(() => location.pathname + (document.getElementById('cyfail') ? ' (says it could not start)' : ''))); if (i !== 2) await shot(s, 'start' + i) }
+      s.info = { starts: seen }; if (!/last\.html/.test(seen[2])) throw new Error('after two broken starts the spare did not open: ' + seen.join(', '));
+      await page.waitForSelector('#grid .card', { timeout: 60000 }); s.info.sites = await page.evaluate(() => S.feeds.length); s.info.version = await page.evaluate(() => APP_LABEL); await shot(s, 'spare');
+      if (!s.info.sites) throw new Error('the spare opened without the reader\u2019s sites');
+    } finally { install('cypress-debug.apk'); await launch(); await attach(); await page.evaluate(() => localStorage.removeItem('cy-boot')); await restart() }
+    return s.info;
   }, picksAndroid);
 
   /* runs 17-20: the emulator itself stops (no message, no memory shortage) around the 2nd or 3rd change of screen size. So the two steps that change it run last: when it stops, only they are lost */

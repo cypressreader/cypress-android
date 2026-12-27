@@ -113,6 +113,9 @@ jobs:
           done
           [ "$ok" = 1 ]
           cp "$(find android/app/build/outputs/apk/debug -name '*.apk' | head -1)" cypress-debug.apk
+          # a copy that is broken on purpose, for the step that proves the spare page takes over
+          sed -i "0,/const APP_VERSION='/s//throw new Error('broken on purpose');const APP_VERSION='/" android/app/src/main/assets/public/index.html
+          (cd android && ./gradlew assembleDebug --no-daemon -q) && cp "$(find android/app/build/outputs/apk/debug -name '*.apk' | head -1)" cypress-broken.apk || echo "::warning::The broken copy could not be built"
           npm install -g --no-audit --no-fund playwright@1.63.0
 
       - name: Let the emulator use hardware speed-up
