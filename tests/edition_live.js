@@ -15,7 +15,7 @@ const LIVE='https://cypressreader.com/app/world-edition.json';
 
 /* the same edition with a different date and a headline we can look for */
 const stamp=(date,headline)=>{const d=JSON.parse(JSON.stringify(BUILT));d.date=date;
- d.editions[0].sections[0].stories[0].h=headline;return JSON.stringify(d)};
+ d.editions[0].sections.find(s=>s.stories.length).stories[0].h=headline;return JSON.stringify(d)};
 
 const MIME={'.html':'text/html','.json':'application/json','.js':'text/javascript','.css':'text/css','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
 const serve=()=>new Promise(res=>{const s=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';
@@ -37,7 +37,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'
  const p=await ctx.newPage();
  const open=async()=>{await p.evaluate(()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());WE.st='';WE.d=null;S.sel='we';render()});
    await p.waitForTimeout(4500)};
- const lead=()=>p.evaluate(()=>((WE.d&&WE.d.editions[0].sections[0].stories[0].h)||''));
+ const lead=()=>p.evaluate(()=>((WE.d&&WE.d.editions[0].sections.find(s=>s.stories.length).stories[0].h)||''));
  /* the app checks at most once every three hours; these opens are seconds apart, so the clock is wound back
     between phases to stand for a reader coming back the next day */
  const laterDay=()=>p.evaluate(()=>{try{localStorage.removeItem('we-ck')}catch(e){}});
