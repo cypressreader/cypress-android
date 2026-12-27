@@ -58,6 +58,7 @@ const WIDTHS = [{ name: 'phone', width: 412, height: 915 }, { name: 'fold', widt
         const e = (WE.d.editions || []).find(x => x.id === (WE.ed || (WE.d.editions[0] || {}).id)) || WE.d.editions[0];
         return (e.sections || []).filter(s => (s.stories || []).length && !(s.name === 'In pictures' && !s.stories.some(x => x.photo && !weAgency(x.photo))))/* a picture page with no photograph is not printed (22 Dec 2026) */.map(s => ({
           name: s.name, left: s.stories.length - 1,
+          bare: s.stories.length === 2 && !wePhotoOk(s.stories[1].photo, false, s.stories[1].h || s.stories[1].t) && !weArtPass(s.stories[1].art, s.name) && !weLn(s.stories[1]),
           big: !!(wePhotoOk(s.stories[0].photo, false, s.stories[0].t) && weBigPic(s.stories[0].photo)),
           /* a one-story section runs its photograph across both pages only if it is big and the seam will not cut a face */
           carries: !s.stories[0].note && (ph => !!(wePhotoOk(ph, false, s.stories[0].t) && weBigPic(ph) && (ph.people === false || (Array.isArray(ph.focus) && Math.abs(ph.focus[0] - 50) >= 15))))(s.stories[0].photo)
@@ -76,7 +77,8 @@ const WIDTHS = [{ name: 'phone', width: 412, height: 915 }, { name: 'fold', widt
            picture across both pages; any other one-story section takes ONE page and the next section sits
            beside it ('couldn't we just put another story next to it'). */
         const fold = w.name === 'fold', rt = fold && got.idx % 2 === 1;
-        const shouldSplit = s.left > 2 || (s.left > 0 && (s.big || (fold && !rt)));
+        /* one leftover with no picture and no summary never takes a page of its own (27 Dec 2026) */
+        const shouldSplit = s.left > 2 || (s.left > 0 && !s.bare && (s.big || (fold && !rt)));
         /* the two-page picture spread is switched off in the app (David, 2 Dec: weSpread returns false), so a
            one-story section takes ONE page whatever its photograph. Put `fold && s.left === 0 && s.carries` back
            here if the spread ever returns. */

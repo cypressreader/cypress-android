@@ -13,7 +13,7 @@ const R=await p.evaluate(async()=>{
  o.stale=freqText(L(200,230,260));
  o.one=freqText(L(3));
  o.none=freqText([]);
- o.burst=freqText([{date:now},{date:now-1000}]);
+ o.burst=freqText([{date:now},{date:now-1000},{date:now-2000}]);
  o.perDay=freqText(L(0.05,0.3,0.55,0.8,1.05,1.3,1.55,1.8));
  // UI flow with a stubbed feed
  const rss='<?xml version="1.0"?><rss version="2.0"><channel><title>T</title><link>https://t.test/</link>'+[1,3,5,7,9,11].map(d=>'<item><title>Story '+d+'</title><link>https://t.test/p'+d+'</link><pubDate>'+new Date(now-d*D).toUTCString()+'</pubDate><description>x</description></item>').join('')+'</channel></rss>';
