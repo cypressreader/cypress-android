@@ -6,16 +6,17 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 ## Active state
 *(the one place that says what is true now; rewrite it, do not add a diary under it)*
 
-- **1.512 is out** (v1235, web 2026.12.26c, 26 Dec 2026, 11:40 PM PT); every build step green. David has not tried it yet. Nothing is half done and nothing waits on the branch.
+- **1.513 is out** (v1238, web 2026.12.27a, 27 Dec 2026, 10:08 AM PT); every build step green. David has not tried it yet. Nothing is half done and nothing waits on the branch.
+- In 1.513: on a phone the Daily cover's picture reaches down to a short headline (`.dcv-wide .dcv-art` max-height 1.55, was 1.22); a short story's picture on the open Fold keeps its shape (`briefPic`: it grows only if no text or foot moves to another page, so a story that exactly fills one page keeps a low picture). Guard `tests/pic_room.js`.
+- In 1.512, also not tried by David yet: the "New" label beside the site's name (`tests/new_tag.js`), search keeps the keyboard (`tests/search_keyboard.js`), grouping the same story in half the time (`group0`/`near`).
+- The check-up page of 27 Dec lists `edition_live` and `we_menu` as failed: both were the tests' fault (an issue with an empty first section; a slow machine where every story's text had already arrived) and are fixed in 1.513.
+- `CASE=count-vertical|count-page|tall-vertical|tall-page node tests/stats_count.js` runs one of its four parts, so they can run side by side.
 - A merge that changes only tests or notes does NOT start a phone build; then `gh api -X POST repos/cypressreader/cypress-android/actions/workflows/build-apk.yml/dispatches -f ref=main`, and check that a run really started.
-- In 1.512: the "New" label stands beside the site's name (guard `tests/new_tag.js`), "In today's edition" readable and never cut, search keeps the keyboard (guard `tests/search_keyboard.js`), recent searches shown once, and grouping the same story from different sites takes about half the time (`group0`/`near`; same groups on 58 lists).
-- Two builds of it were stopped first: `we_fold_nav` waited an hour for a home-news page No. 33 does not have (fixed; a hung guard now stops after 8 minutes), and the speed check met the old grouping hitch, which 1.511 has too.
-- The nightly page of 26 Dec lists `stats_count` and `keep_redraw` as failed: both were already put right after that run and pass on this branch (run again 27 Dec). `stats_count` takes about 2 minutes; `CASE=count-vertical|count-page|tall-vertical|tall-page` runs one of its four parts, so they can run side by side.
-- **Finished on the branch, NOT built** (David said yes 27 Dec; waits for his `build`, needs the version bump and release notes then): the Daily cover's picture on a phone fills the empty dark band above a short headline (`.dcv-wide .dcv-art` max-height 1.55, was 1.22); a short story's picture on the open Fold is no longer a strip, in any language (`briefPic`: grows only if no text or foot moves to another page). Guard `tests/pic_room.js`.
+- A cloud session's copy is shallow: if a merge says "unrelated histories", run `git fetch --shallow-since=<a week ago> origin main <branch>` and merge again.
 - **What is true right now, by script:** `git fetch origin self-check && git show FETCH_HEAD:NOW.md` (written every morning), or `NODE_USE_ENV_PROXY=1 node scripts/now.js`.
 
 ### Waiting for David (do not start these without him)
-- Try 1.512 on the Fold: tap Search, the keyboard must stay. The cause was worked out from his video, not measured on his phone.
+- Try 1.513 on the Fold: tap Search, the keyboard must stay. The cause was worked out from his video, not measured on his phone.
 - Publish the share worker once (`docs/worker/share-worker.js`, Cloudflare).
 - One deliberately broken build, to prove the spare page works.
 - The paintings branch (about 5 Jan). A real Instapaper file to test with. The ten lines in `TESTING.md`.
@@ -26,13 +27,12 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 
 ### Seen, not fixed
 - Purple site banner in Sepia Rosewood; the NASA story repeats its headline; the magazine's Fold cover has a dark band at the top; "This morning" button wraps at 130% text on the Fold.
-- World Edition No. 33 (27 Dec) was published with no home-news stories ("Home" and "America" both 0; No. 32 had 3 and 2). Why was not looked into. Checks must not assume section 0 has a page.
+- World Edition No. 33 (27 Dec) was published with no home-news stories ("Home" and "America" both 0; No. 32 had 3 and 2). The reviewed second build that morning has them again; why the first had none was not looked into. Checks must not assume section 0 has a page.
 - A real one-word headline would be dropped from Google News lists (`gnBare`). Agencies Universal Images Group and Bettmann are missing from `AGENCY` in `scripts/edition/cover.js`.
 
 ### Next 3 tasks
-1. Read David's answer about search and the "New" label on 1.512; fix what he reports first.
-2. `build` when David says so: the two picture fixes above.
-3. The first build whose commits carry a `Reports:` or `Fixes:` line: check its last step really marked them fixed (never yet proven; `build-marks` branch, `POST /api/built`).
+1. Read David's answer about search and the "New" label, and the two picture fixes, on 1.513; fix what he reports first.
+2. The first build whose commits carry a `Reports:` or `Fixes:` line: check its last step really marked them fixed (never yet proven; `build-marks` branch, `POST /api/built`).
 
 ### Never build or propose again (David skipped these)
 Review cards (page https://claude.ai/artifact/MUMXgTN9wLcyTLtjE3YjMy, ids like `mag-9`): color-3, habit-1, habit-4, mag-9, 10, 11, 12, fold-4, 5, 6, first-5, sources-9, library-9, listen-7, outside-7, access-3, safety-4, 5, data-4. Also: an "N new" pill, a pinned section bar, whole-screen story covers, card tilt or glow, new settings.
