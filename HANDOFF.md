@@ -18,6 +18,7 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 - **What is true right now, by script:** `git fetch origin self-check && git show FETCH_HEAD:NOW.md` (written every morning), or `NODE_USE_ENV_PROXY=1 node scripts/now.js`.
 
 ### Waiting for David (do not start these without him)
+- **Big picture banners** (27 Dec, David: the words are hard to read or cover the picture): eight looks on his private page "Big banner looks", https://claude.ai/artifact/RPG1Ewy1D3eGMubUpNi8od (slug c576effa-5235-471b-8c16-2664669b6f64; his picks: `db_list`, collection `decisions`). Recommended: "Let the app choose" (dark calm foot = picture melts into its own color; anything else = whole picture over a slab in the theme's color; unreadable picture = slab). The code is `momentHtml()` and `.wmom` / `.fd-spl`. Build nothing until he picks.
 - Try 1.513 on the Fold: tap Search, the keyboard must stay. The cause was worked out from his video, not measured on his phone.
 - Publish the share worker once (`docs/worker/share-worker.js`, Cloudflare).
 - One deliberately broken build, to prove the spare page works.
