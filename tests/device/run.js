@@ -311,28 +311,32 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     await sx('input keyevent 3'); await sleep(1000);
     const am = await sx(`am start -n ${PKG}/com.cypress.reader.CySaveActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT ${url} 2>&1`);
     s.shots.push('note.png'); await dev.screenshot({ path: path.join(OUT, 'note.png') }); /* at once: the note stands for two seconds */
-    s.info = { am: am.slice(0, 300), kept: (await sx(`run-as ${PKG} cat shared_prefs/cypress.xml`)).includes('cypress-device-test') };
-    if (!s.info.kept) throw new Error('the link was not kept: ' + am.slice(0, 200)); const front = await sx('dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity"');
+    s.info = { am: am.slice(0, 300), kept: false };
+    for (let i = 0; i < 6 && !s.info.kept; i++) { s.info.kept = (await sx(`run-as ${PKG} cat shared_prefs/cy_extras.xml`)).includes('cypress-device-test'); if (!s.info.kept) await sleep(1000) }
+    if (!s.info.kept) throw new Error('the link was not kept: ' + (await sx('logcat -d -t 400')).split('\n').filter(l => /CySave|cypress/i.test(l)).slice(-6).join(' | ').slice(0, 380)); const front = await sx('dumpsys activity activities | grep -m1 -E "topResumedActivity|mResumedActivity"');
     if (front.includes(PKG)) throw new Error('saving from another app opened CyPress instead of staying where the reader was');
     await inApp(); await page.waitForFunction(u => S.saved.some(a => a.link === u), url, { timeout: 20000 }).catch(() => async () => { throw new Error('the saved link never reached Saved: ' + JSON.stringify(await page.evaluate(async () => ({ hidden: document.hidden, can: nFeat('shsave'), left: await CyX().shareSaved(), saved: S.saved.length })))) });
     await page.evaluate(u => { S.saved = S.saved.filter(a => a.link !== u); save() }, url); return Object.assign(s.info, { arrived: true });
   }, picksAndroid);
 
   await step('notices', async s => {
+    await inApp();
     const r = await page.evaluate(async () => { const x = CyX(), d = new Date(), h = d.getHours(), t = await x.alertsTest();
       /* whichever hour the test runs at, one of the two editions' notices is due now: the week's before midday, the evening's after */
       await x.bgConfigure({ feeds: S.feeds.slice(0, 3).map(f => ({ id: f.id, url: f.url, title: f.title })), alerts: { enabled: false }, pack: { enabled: false }, paper: { enabled: false }, widget: { enabled: false }, big: { enabled: false },
         digest: { enabled: true, when: 'evening', weekly: true, weekday: d.getDay(), morningHour: 0, eveningHour: Math.max(12, Math.min(19, h)), open: '', pics: true } });
       await x.bgRunNow(); return { hour: h, alert: t.shown } });
     if (!r.alert) throw new Error('the new-stories notice was not shown');
-    let all = ''; for (let i = 0; i < 24; i++) { all = await sx('dumpsys notification --noredact').catch(() => ''); if (/The Daily is ready|week in review is ready/.test(all)) break; await sleep(5000) }
+    const DGN = /android\.title=\S+ \((The Daily is ready|Your week in review is ready)\)/; /* a notice's own title, not the name of a channel */
+    let all = ''; for (let i = 0; i < 24; i++) { all = await sx('dumpsys notification --noredact').catch(() => ''); if (DGN.test(all)) break; await sleep(5000) }
     await sx('cmd statusbar expand-notifications'); await sleep(3500); await shot(s, 'shade'); await sx('cmd statusbar collapse'); await page.evaluate(() => bgSync()).catch(() => {});
     if (!/CyPress alerts are working/.test(all)) throw new Error('Android does not list the new-stories notice');
-    if (!/The Daily is ready|week in review is ready/.test(all)) throw new Error('the notice for a new edition did not come within two minutes');
+    if (!DGN.test(all)) throw new Error('the notice for a new edition did not come within two minutes');
     return r;
   }, picksAndroid);
 
   await step('backup', async s => {
+    await inApp();
     const n = await page.evaluate(() => { window.__bk = 'waiting'; makeBackup().then(o => window.__bk = o, e => window.__bk = String(e)); return S.feeds.length });
     await tap(/^save$/i, 15000); await sleep(2500); await shot(s, 'saved');
     if (await page.evaluate(() => window.__bk) !== true) throw new Error('the backup was not written: ' + await page.evaluate(() => window.__bk));
@@ -354,11 +358,11 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
         /* the launcher adds a home page by itself when there is no room */
         const px = Math.round(W * .1), py = Math.round(H * .67); await sx(`input swipe ${px} ${py} ${px} ${py} 1300`); await sleep(1000); /* the free cell beside the icons: anywhere higher is the widget placed before */
         await tap(/^widgets$/i); await sleep(1500); await tap(/search/i); await sx('input text CyPress'); await sleep(2500); await sx('input keyevent 111'); await sleep(600);
-        let w = await find(new RegExp('^CyPress ' + name, 'i'), 2500);
-        if (!w) { await tap(/^cypress( reader)?$/i); for (let k = 0; k < 6 && !(w = await find(new RegExp('^CyPress ' + name, 'i'), 1500)); k++) await sx(`input swipe ${W >> 1} ${Math.round(H * .8)} ${W >> 1} ${Math.round(H * .45)} 400`) }
+        const RE = new RegExp('^CyPress ' + name + '(?!, CyPress)', 'i'); let w = await find(RE, 2500); /* the closed list names them all in one line */
+        if (!w) { await tap(/^cypress( reader)?$/i); for (let k = 0; k < 6 && !(w = await find(RE, 1500)); k++) await sx(`input swipe ${W >> 1} ${Math.round(H * .8)} ${W >> 1} ${Math.round(H * .45)} 400`) }
         if (!w) throw new Error('not in the list of widgets');
-        await sx(`input tap ${w.x} ${Math.max(200, w.y - 160)}`); await sleep(1200);
-        const add = await find(/^(add|add widget|add to home screen)$/i, 3000);
+        await sx(`input tap ${w.x} ${w.y}`); await sleep(1200);
+        const ADD = /^(add|add widget|add to home screen)$/i; let add = await find(ADD, 2500); if (!add) { await sx(`input tap ${w.x} ${Math.max(200, w.y - 160)}`); add = await find(ADD, 2500) }
         if (add) await sx(`input tap ${add.x} ${add.y}`); else await sx(`input draganddrop ${w.x} ${w.y - 160} ${W >> 1} ${H >> 1} 2500`);
         await sleep(5000); out[name] = (await placed()).some(c => c.endsWith('.' + cls)); await shot(s, name.toLowerCase().replace(/ /g, '-'));
       } catch (e) { out[name] = String(e.message || e).slice(0, 300); await shot(s, name.toLowerCase().replace(/ /g, '-') + '-FAILED') }

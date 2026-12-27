@@ -224,7 +224,7 @@ final class CyWidgets {
             AppWidgetManager m = AppWidgetManager.getInstance(c);
             for (int id : ids(c, CyDailyWidget.class)) {
                 try {
-                    m.updateAppWidget(id, buildDaily(c, widthDp(m, id), heightDp(m, id)));
+                    m.updateAppWidget(id, daily(c, m, id));
                 } catch (Throwable t) {
                     Log.w(TAG, "daily refresh " + id + ": " + t);
                 }
@@ -1149,6 +1149,24 @@ final class CyWidgets {
     }
 
     // ---------------------------------------------------------------- The Daily 4x2
+
+    /** One version for each shape the widget can take (upright, sideways, folded): one height alone is the sideways one, and gave the upright widget a single line. */
+    static RemoteViews daily(Context c, AppWidgetManager m, int id) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            try {
+                Bundle o = m.getAppWidgetOptions(id);
+                java.util.ArrayList<android.util.SizeF> sz = o == null ? null : o.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES);
+                if (sz != null && !sz.isEmpty()) {
+                    java.util.Map<android.util.SizeF, RemoteViews> by = new java.util.HashMap<>();
+                    for (android.util.SizeF z : sz) if (z != null && by.size() < 8) by.put(z, buildDaily(c, Math.round(z.getWidth()), Math.round(z.getHeight())));
+                    if (!by.isEmpty()) return new RemoteViews(by);
+                }
+            } catch (Throwable t) {
+                Log.w(TAG, "daily sizes: " + t);
+            }
+        }
+        return buildDaily(c, widthDp(m, id), heightDp(m, id));
+    }
 
     static RemoteViews buildDaily(Context c, int wDp, int hDp) {
         RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.cy_widget_daily);

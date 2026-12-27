@@ -11,7 +11,7 @@ public class CyDailyWidget extends AppWidgetProvider {
     public void onUpdate(Context context, AppWidgetManager manager, int[] appWidgetIds) {
         for (int id : appWidgetIds) {
             try {
-                manager.updateAppWidget(id, CyWidgets.buildDaily(context, CyWidgets.widthDp(manager, id), CyWidgets.heightDp(manager, id)));
+                manager.updateAppWidget(id, CyWidgets.daily(context, manager, id));
             } catch (Throwable t) {
                 // one bad widget must not stop the others
             }
@@ -21,7 +21,7 @@ public class CyDailyWidget extends AppWidgetProvider {
     @Override
     public void onAppWidgetOptionsChanged(Context context, AppWidgetManager manager, int id, Bundle newOptions) {
         try {
-            manager.updateAppWidget(id, CyWidgets.buildDaily(context, CyWidgets.widthDp(manager, id), CyWidgets.heightDp(manager, id)));
+            manager.updateAppWidget(id, CyWidgets.daily(context, manager, id));
         } catch (Throwable t) {
             // never crash
         }
