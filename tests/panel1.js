@@ -1,0 +1,21 @@
+/* 27 Dec 2026, panel review, round 1: a pile of posts from one site never leads All Stories, a story reopens on the page you left, a photo asked for wider keeps its shape, a member's own address is recognized, site names are not chopped, the short phone gets the clean cover. */
+const {APP}=require('./env');const {mock,seed,PW}=require('./mock');const {chromium}=require(PW);
+let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else console.log('ok',n)};
+(async()=>{const b=await chromium.launch();
+ const p=await (await b.newContext({viewport:{width:412,height:915}})).newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));await mock(p,{n:6});
+ await p.addInitScript(s=>{if(!localStorage.getItem('folio'))localStorage.setItem('folio',JSON.stringify(s))},{...seed(['Alpha','Beta']),sel:'all',scroll:'pages'});
+ await p.goto('file://'+APP);await p.waitForFunction(()=>typeof items!=='undefined'&&Object.values(items).flat().length>8);await p.waitForTimeout(800);
+ const u=await p.evaluate(()=>[hi0('https://a.test/x.jpg?resize=640%2C427'),hi0('https://a.test/x.jpg?resize=640,427'),hi0('https://a.test/x.jpg?w=600&h=400'),hi0('https://a.test/x.jpg?w=600')]);
+ ck('a wider photo is asked for in the same shape',/=1200%2C801$/.test(u[0])&&/=1200,801$/.test(u[1])&&/w=1200&h=800$/.test(u[2])&&/w=1200$/.test(u[3]),u.join(' '));
+ const pr=await p.evaluate(()=>[['https://a.test/feed/3f2a9c1e-7b44-4d0a-9e21-0a1b2c3d4e5f.rss','https://a.test/feeds/9f8e7d6c5b4a39281706f5e4d3c2b1a0','https://a.test/rss?auth=AbCdEf123456789','https://a.test/content/eyJ0IjoicCJ9.rss'].map(privAddr),['https://feeds.bbci.co.uk/news/rss.xml','https://www.theguardian.com/world/2026/dec/27/a-story-about-2026-and-27-things','https://www.youtube.com/feeds/videos.xml?channel_id=UCabcdefghijklmnopqrstuv','https://feeds.simplecast.com/BqbsxVfO'].map(privAddr)]);
+ ck('personal addresses are recognized, ordinary ones are not',pr[0].every(Boolean)&&!pr[1].some(Boolean),JSON.stringify(pr));
+ const lead=await p.evaluate(()=>{const now=Date.now(),mk=(f,i,h,t)=>({feedId:f,link:'https://'+f+'.test/'+i,title:t,date:now-h*36e5,img:'https://img.test/'+f+i+'.jpg',summary:'Some words about it.'}),[A,B]=S.feeds.map(f=>f.id);
+  items[A]=Array.from({length:40},(_,i)=>mk(A,i,24*90+i,'Archive episode number '+i));items[B]=[mk(B,1,5,'The mayor opens a bridge')];S.sel='all';render();const e=document.querySelector('.fd-feat');return e&&e.textContent});
+ ck('the lead is a recent story, not a pile from one site',/mayor opens a bridge/.test(lead||''),lead);
+ ck('a pile from one site is not called updates',!await p.evaluate(()=>/earlier updates? on this story/.test(document.querySelector('#grid').textContent)));
+ await p.reload();await p.waitForFunction(()=>typeof items!=='undefined'&&Object.values(items).flat().length>8);await p.waitForTimeout(800);
+ const rp=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),a=Object.values(items).flat()[0],P='The council met again on Tuesday to talk about the old bridge and what it would cost to mend it before the winter came. ';
+  acPut(a.link,Array.from({length:40},(_,i)=>'<p>Part '+i+'. '+P.repeat(1+i%4)+'</p>').join(''));openReader(a);await w(2500);const n=Math.floor(R.np*.6);for(let i=0;i<n;i++){go(1);await w(60)}await w(900);const was=R.pg,t=document.caretRangeFromPoint;document.querySelector('#cl').click();await w(700);openReader(a);await w(3500);const s=document.querySelector('#toast').textContent;return{was,now:R.pg,np:R.np,s}}).catch(e=>({err:e.message}));
+ ck('a story reopens on the page you left',!rp.err&&rp.np>5&&(rp.now===rp.was||new RegExp('page '+(rp.was+1)+' of').test(rp.s)),JSON.stringify(rp));
+ for(const w of [320,412])ck('['+w+'] a long site name is printed whole',await (async()=>{await p.setViewportSize({width:w,height:800});return p.evaluate(()=>{const c=document.querySelector('#cl');if(document.querySelector('#rd.on')&&c)c.click();S.feeds[0].title='The Hacker News Weekly';S.sel='s:'+S.feeds[0].id;render();const h=document.querySelector('.fmast h2');return h?[h.scrollHeight-h.clientHeight,h.scrollWidth-h.clientWidth,h.clientWidth]:[99]})})().then(x=>x[0]<=4&&x[1]<=1||(console.log(x),false)));
+ ck('no page errors',!errs.length,errs[0]);await b.close();console.log(bad?'panel1 '+bad+' FAILED':'panel1 all passed');process.exit(bad?1:0)})();
