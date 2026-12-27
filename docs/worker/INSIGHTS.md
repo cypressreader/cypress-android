@@ -23,6 +23,10 @@ Until this is done, the app quietly keeps working: Report a problem says it coul
 Open https://cypressreader.com/insights, type your key, tick "Remember on this browser". You should see the page (empty until the first counts arrive, about a week after people turn them on; turn it on yourself in the app to see one sooner, it sends about 45 seconds after the next app start).
 Want a look first? https://cypressreader.com/insights?demo shows made-up numbers.
 
+## 5. Let the morning page count the open reports (optional)
+1. In the worker's **Variables and Secrets**, add a second **Secret**: name `INSIGHTS_COUNT_KEY`, value another long password. It opens only the number of reports in each state, never what anyone wrote.
+2. In GitHub, this repository, **Settings**, **Secrets and variables**, **Actions**, **New repository secret**: the same name, `INSIGHTS_COUNT_KEY`, and the same value.
+
 ## What is stored
 Each weekly count is one entry with no ID and no internet address. Problem reports keep the person's words and the details shown to them. Everything expires after about 13 months.
 

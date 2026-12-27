@@ -92,12 +92,15 @@ jobs:
       - name: Write the page and publish it
         env:
           GH_TOKEN: ${{ github.token }}
+          # how many problem reports are open. It opens the counts only, never what anyone wrote (docs/worker/INSIGHTS.md, step 5)
+          INSIGHTS_KEY: ${{ secrets.INSIGHTS_COUNT_KEY }}
         run: |
           REPO="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # the nights already kept, if the branch exists yet
           git clone -q --depth 1 --branch self-check "$REPO" self-check-page 2>/dev/null || mkdir self-check-page
           mkdir -p tests-out && gh run download "$GITHUB_RUN_ID" -p 'tests-*' -D tests-out && node scripts/selfcheck/tests.js --join tests-out self-check-page || echo "no test results tonight"
-          KEEP=self-check-page node scripts/selfcheck/page.js
+          git clone -q --depth 1 --branch device-results "$REPO" device-results 2>/dev/null || true   # the last run on a pretend Android phone
+          KEEP=self-check-page DEVICE=device-results node scripts/selfcheck/page.js
           node scripts/now.js --out self-check-page/NOW.md || true   # the short page of what is true right now
           cd self-check-page
           [ -d .git ] || git init -q -b self-check .

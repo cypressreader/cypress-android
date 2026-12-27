@@ -33,6 +33,13 @@ try{const t=JSON.parse(fs.readFileSync(path.join(KEEP,'tests.json'),'utf8')),age
  let x=age>40?`**The nightly tests did not finish last night.** The last full run was ${Math.round(age/24)} days ago.\n\n`:t.bad.length?`## ${n(t.bad.length,'test')} of ${t.n} failed last night\n\n`:`**All ${t.n} tests passed last night.**\n\n`;
  if(age<=40)for(const b of t.bad)x+=`- **${b.t}**: ${b.why.replace(/[\r\n]+/g,' ')}  \n  ${b.after.length?'Changed since it last passed: '+b.after.join('; '):b.since?'Nothing in the app changed since it last passed.':'It has not passed on this page yet.'}\n`;
  md=md.slice(0,at)+x+(t.bad.length&&age<=40?'\n':'')+md.slice(at)}catch(e){}
+/* the Android parts, tried on a pretend phone whenever they change (tests/device/run.js; its results stand on the device-results branch) */
+try{const D=process.env.DEVICE,rp=path.join(D,'report.json'),r=JSON.parse(fs.readFileSync(rp,'utf8')),SAY={'save-from-another-app':'Saving a page from another app',notices:'The two notices',backup:'Making and restoring a backup','widgets-placed':'Placing each widget',widgets:'Drawing each widget',spare:'A broken version hands over to the spare one'};
+ const st=(r.steps||[]).filter(x=>SAY[x.name]),bad=st.filter(x=>!x.ok),cr=(r.crashes||[]).length,to=path.join(KEEP,'android');fs.rmSync(to,{recursive:true,force:true});
+ if(st.length){fs.mkdirSync(to,{recursive:true});const when=require('child_process').execFileSync('git',['log','-1','--format=%cI'],{cwd:D,encoding:'utf8'}).trim();
+  md+=`\n## The Android parts: ${bad.length||cr?n(bad.length,'part')+' of '+st.length+' failed'+(cr?', and the app closed by itself':''):'all '+st.length+' work'}\n\nTried on a pretend Android phone on ${nice(new Date(when).toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'}))}, app version ${r.app||'?'}. It runs again whenever these parts change.\n\n`;
+  for(const x of [...bad,...st.filter(x=>x.ok)]){const ph=(x.shots||[]).filter(f=>fs.existsSync(path.join(D,f)));ph.forEach(f=>fs.copyFileSync(path.join(D,f),path.join(to,f)));md+=`- **${x.ok?'Works':'Failed'}** - ${SAY[x.name]}.${x.ok?'':' '+String(x.error||'').replace(/[\r\n]+/g,' ')}${ph.length?' '+ph.map((f,i)=>`[Photograph${ph.length>1?' '+(i+1):''}](android/${f})`).join(', '):''}\n`}}
+}catch(e){}
 for(const {d,r,fl,errs} of all){
  md+=`\n## ${nice(d)} - app ${r.app||r.web}\n\n`;
  if(!fl.length&&!errs.length){md+=`Nothing wrong found on ${n(r.shots.length,'screen')}.\n`;continue}

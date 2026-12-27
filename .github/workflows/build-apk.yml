@@ -335,7 +335,10 @@ jobs:
 
       # our own notes stay here: the copy in the app has the same lines without them (about a quarter less to carry)
       - name: Leave our notes out of the app's copy
-        run: node scripts/strip-notes.js android/app/src/main/assets/public/index.html
+        run: |
+          node scripts/strip-notes.js android/app/src/main/assets/public/index.html
+          # the spare page (the last release) carries the same notes, about 0.7 MB of them; if they cannot be taken out it goes along as it is
+          S=android/app/src/main/assets/public/last.html; [ ! -f "$S" ] || node scripts/strip-notes.js "$S" || echo "::warning::The spare page keeps its notes"
 
       - name: Accept the Android licences
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true

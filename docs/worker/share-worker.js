@@ -377,6 +377,11 @@ async function insights(req, env) {
   if (limited(req, 'ins', 20)) return tooMany();
   const a = new TextEncoder().encode(key), b = new TextEncoder().encode(got);
   let diff = a.length ^ b.length; for (let i = 0; i < a.length; i++) diff |= a[i] ^ (b[i] || 0);
+  // INSIGHTS_COUNT_KEY, a second key that opens the counts only: how many problem reports stand in each state, and nothing anyone wrote. The morning page on GitHub uses it.
+  if (diff && env.INSIGHTS_COUNT_KEY && env.INSIGHTS_COUNT_KEY !== key && req.method === 'GET') {
+    const c = new TextEncoder().encode(env.INSIGHTS_COUNT_KEY); let d2 = c.length ^ b.length; for (let i = 0; i < c.length; i++) d2 |= c[i] ^ (b[i] || 0);
+    if (!d2) { const out = []; for (const k of await listAll(env.STATS, 'r:', 5000)) { try { out.push({ st: (JSON.parse(await env.STATS.get(k.name)) || {}).st || 'new' }); } catch (e) {} } return jres({ reports: out }); }
+  }
   if (diff) return jres({ error: 'Wrong key' }, 401);
   // POST {t, st}: mark one problem report New, Working or Fixed (kept inside the report itself), or st 'delete' removes it
   if (req.method === 'POST') {
