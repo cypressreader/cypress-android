@@ -1,4 +1,4 @@
-# The narration, through ElevenLabs (uses David's credits: ask first). Run in an empty folder: python3 voice.py [voice...], then mix.py.
+# The narration, through ElevenLabs (uses David's credits: ask first). Run in an empty folder: python3 voice.py [--tall] [voice...], then mix.py.
 # One unbroken take each, so it sounds like a person talking (David, 28 Dec: lines read one by one, repeating the captions, were not natural).
 # The script never repeats the words on the screen. Writes <voice>-<take>.mp3 and .json (where each sentence group starts and ends).
 # The music came from POST /v1/music (43 s, instrumental): "Elegant, warm instrumental for a premium magazine app film. Felt piano
@@ -18,6 +18,9 @@ L=["You know that feeling... a good magazine, and nowhere to be?",
 "And your next story's right there on your home screen.",
 "You don't need an account. And what you read? That's your business.",
 "Cypress Reader."]
+if '--tall' in sys.argv: # the 15-second vertical cut
+    sys.argv.remove('--tall');CUE="[bright, quick, warm, talking to a friend, smiling] ";L=["Remember when reading the news felt good?",
+"Here, you turn pages, like a magazine.","Got a foldable? Even better.","Books, podcasts, videos? All in here.","And what you read is your business.","Cypress Reader."]
 V={'zara':'jqcCZkN6Knx8BJ5TBdYR','brian':'Gubgw9l4dtIoQA9YZHgx','david':'v1jVu1Ky28piIPEJqRrm'}
 def go(a):
     n,k=a;T=CUE;at=[]
@@ -33,4 +36,4 @@ def go(a):
     json.dump(out,open(f'{n}-{k}.json','w'));return n,k,[(round(a,2),round(b-a,2)) for a,b in out]
 if __name__=='__main__':
     with F.ThreadPoolExecutor(3) as x:
-        for r in x.map(go,[(n,k) for n in(sys.argv[1:] or V) for k in(1,2)]):print(*r)
+        for r in x.map(go,[(n,k) for n in(sys.argv[1:] or V) for k in(1,2,3)]):print(*r)

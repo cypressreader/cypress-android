@@ -1,9 +1,9 @@
-const {open,close}=require('./f.js');const fs=require('fs');
+const {open,close}=require('./f.js');const fs=require('fs'),Z=+process.env.SHARP||1;/* SHARP=1.5 films larger pictures, for the tall cut */
 /* film(page,name,seconds,script): script is [[t,fn]...] in film seconds */
 async function film(p,name,dur,acts,K){const d='c-'+name;fs.rmSync(d,{recursive:true,force:true});fs.mkdirSync(d);const s=await p.context().newCDPSession(p);await s.send('Animation.enable');await s.send('Animation.setPlaybackRate',{playbackRate:1/K});await p.evaluate(k=>__k(k),K);
  const t0=await p.evaluate(()=>__v()),w0=Date.now(),v=()=>(Date.now()-w0)/1000/K;const F=[];acts=acts.slice();
  while(v()<dur){while(acts.length&&acts[0][0]<=v()){const f=acts.shift()[1];await f(p,s).catch(e=>console.log(name,e.message.slice(0,200)))}
-  const t=v(),r=await s.send('Page.captureScreenshot',{format:'jpeg',quality:93});const n=String(F.length).padStart(4,0)+'.jpg';fs.writeFileSync(d+'/'+n,Buffer.from(r.data,'base64'));F.push([+t.toFixed(4),n]);const nx=w0+(Math.floor(v()*30)+1)/30*1000*K-Date.now();if(nx>0)await new Promise(r=>setTimeout(r,nx))}
+  const t=v(),r=await s.send('Page.captureScreenshot',{format:'jpeg',quality:93,...(Z>1?{clip:{x:0,y:0,...p.viewportSize(),scale:Z}}:{})});const n=String(F.length).padStart(4,0)+'.jpg';fs.writeFileSync(d+'/'+n,Buffer.from(r.data,'base64'));F.push([+t.toFixed(4),n]);const nx=w0+(Math.floor(v()*30)+1)/30*1000*K-Date.now();if(nx>0)await new Promise(r=>setTimeout(r,nx))}
  fs.writeFileSync(d+'/t.json',JSON.stringify(F));console.log(name,F.length,'frames for',dur,'s')}
 const key=k=>[p=>p.keyboard.press(k)][0];
 const voice=()=>{const fake={speaking:false,pending:false,paused:false,getVoices:()=>[{voiceURI:'v1',name:'Alice',lang:'en-US',default:true}],cancel(){this.speaking=false},speak(u){this.speaking=true;setTimeout(()=>u.onstart&&u.onstart({}),50)},pause(){},resume(){},addEventListener(){},removeEventListener(){}};Object.defineProperty(window,'speechSynthesis',{value:fake,configurable:true});window.SpeechSynthesisUtterance=class{constructor(t){this.text=t}}};
