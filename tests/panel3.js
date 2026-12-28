@@ -16,6 +16,12 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
  ck('beside The Daily the right page leads with another story',s.day&&s.day!==s.all,JSON.stringify(s));
  const f=await p.evaluate(()=>{const d=document.createElement('div');d.className='we-sc';d.innerHTML='<section class="we-pg we-cv" style="width:300px"><h2 class="we-m" style="font-size:200px;white-space:nowrap;display:block">CyPress</h2></section>';document.body.append(d);weFitAll();const m=d.querySelector('.we-m'),r=document.createRange();r.selectNodeContents(m);const w=r.getBoundingClientRect().width;d.remove();return Math.round(w)});
  ck('the magazine’s name fits a narrow cover',f>0&&f<=300,f);
+ /* the self-check's three leftovers, 27 Dec: a byline in the story's own language, a wrapped footer lined up, the cover inside its column on the Fold */
+ const l=await p.evaluate(()=>{const n=new Date();return{ar:rdWhen(n,rtlLg('مجلس المدينة')),he:rtlLg('הגשר הישן'),fa:rtlLg('گزارش'),en:rdWhen(n,rtlLg('The bridge'))}});
+ ck('a story in Arabic says its time in Arabic, one in English in English',/^اليوم، /.test(l.ar)&&!/Today|AM|PM/.test(l.ar)&&l.he==='he'&&l.fa==='fa'&&/^Today, /.test(l.en),JSON.stringify(l));
+ await p.setViewportSize({width:859,height:847});await p.waitForTimeout(900);
+ const o=await p.evaluate(()=>{const g=document.querySelector('#grid').getBoundingClientRect(),c=document.querySelector('.dcov').getBoundingClientRect(),t=document.createElement('article');t.className='card';t.innerHTML='<div class="tx"><div class="cfoot"><time>1 hr ago</time><span class="pw tr">+13 more sites</span></div></div>';document.querySelector('#grid').append(t);const f=t.querySelector('.cfoot'),r=[getComputedStyle(f).rowGap,getComputedStyle(f.lastChild).columnGap];t.remove();return{l:c.left-g.left,r:g.right-c.right,f:r}});
+ ck('on the Fold the cover stays inside its column',Math.abs(o.l)<1&&Math.abs(o.r)<1,JSON.stringify(o));ck('a footer in two lines sits close and starts level',o.f[0]==='4px'&&/^0|normal/.test(o.f[1]),o.f);
  ck('no page errors',!errs.length,errs[0]);await b.close();
  const now=fs.readFileSync(path.resolve(__dirname,'../scripts/now.js'),'utf8');ck('the morning page tells what to do about the report box',/To do:/.test(now)&&/INSIGHTS_COUNT_KEY/.test(now));
  /* the worker's second key opens counts, nothing else */
