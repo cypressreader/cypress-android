@@ -6,7 +6,7 @@ TALL='--tall' in sys.argv;D,V,SI,OUT=[a for a in sys.argv[1:] if a!='--tall'];R=
 def rd(f,af='anull',ch=1):return np.frombuffer(sp.run(['ffmpeg','-v','error','-i',f,'-af',af,'-ac',str(ch),'-ar',str(R),'-f','f32le','-'],capture_output=True,check=True).stdout,dtype='f4').reshape(-1,ch).copy()
 def wr(f,x):
     w=wave.open(f,'wb');w.setnchannels(x.shape[1]);w.setsampwidth(2);w.setframerate(R);w.writeframes((np.clip(x,-1,1)*32767).astype('<i2').tobytes());w.close()
-AT=[.4,4.5,9,11.95,16.4,20.75,23.85,25.8,29.5,32,34.5,37.1,41.3]
+AT=[.4,4.5,9,11.95,16.4,20.75,23.95,25.5,29.5,32,34.5,37.1,41.3]
 if TALL:AT=[.25,2.6,5.1,7.1,10,12.9]
 # the take is only cut in the silences between sentences, and only its pauses change length: no line is sped up or leveled by itself
 T=json.load(open(f'{D}/{V}.json'));x=rd(f'{D}/{V}.mp3','highpass=70,acompressor=threshold=0.12:ratio=2.2:attack=12:release=180')

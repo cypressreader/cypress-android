@@ -4,7 +4,7 @@
 # The music came from POST /v1/music (43 s, instrumental): "Elegant, warm instrumental for a premium magazine app film. Felt piano
 # motif, light pizzicato strings, soft upright bass and brushed percussion, 96 BPM, D major..." A new take needs new join points in mix.py.
 import json,subprocess,sys,base64,concurrent.futures as F
-CUE="[relaxed, warm, talking to a friend, smiling] "
+CUE="[casual, unhurried, just talking] "
 L=["You know that feeling... a good magazine, and nowhere to be?",
 "That's how reading the news should feel. No endless scrolling. Just pages.",
 "You pick the sites, and how they look.",
@@ -19,13 +19,13 @@ L=["You know that feeling... a good magazine, and nowhere to be?",
 "You don't need an account. And what you read? That's your business.",
 "Cypress Reader."]
 if '--tall' in sys.argv: # the 15-second vertical cut
-    sys.argv.remove('--tall');CUE="[bright, quick, warm, talking to a friend, smiling] ";L=["Remember when reading the news felt good?",
+    sys.argv.remove('--tall');CUE="[casual, easygoing, just talking] ";L=["Remember when reading the news felt good?",
 "Here, you turn pages, like a magazine.","Got a foldable? Even better.","Books, podcasts, videos? All in here.","And what you read is your business.","Cypress Reader."]
-V={'zara':'jqcCZkN6Knx8BJ5TBdYR','brian':'Gubgw9l4dtIoQA9YZHgx','david':'v1jVu1Ky28piIPEJqRrm'}
+V={'nate':'R0NHZSY77YjjG5oXHqmE','zara':'jqcCZkN6Knx8BJ5TBdYR','brian':'Gubgw9l4dtIoQA9YZHgx','david':'v1jVu1Ky28piIPEJqRrm'}
 def go(a):
     n,k=a;T=CUE;at=[]
     for i,s in enumerate(L):at.append((len(T),len(T)+len(s)));T+=s+(' ' if i in(6,)else '\n\n' if i in(0,1,3,4,7,10,11) else ' ')
-    b={"text":T.strip(),"model_id":"eleven_v4","seed":11+k,"voice_settings":{"stability":.4,"similarity_boost":.75}}
+    b={"text":T.strip(),"model_id":"eleven_v4","seed":11+k,"voice_settings":{"stability":.45,"similarity_boost":.75}}
     r=json.loads(subprocess.run(['curl','-s','-m','150','-H','xi-api-key: x','-H','content-type: application/json','--data',json.dumps(b),f'https://api.elevenlabs.io/v1/text-to-speech/{V[n]}/with-timestamps?output_format=mp3_44100_192'],capture_output=True,text=True).stdout)
     if 'audio_base64' not in r:return n,k,str(r)[:300]
     open(f'{n}-{k}.mp3','wb').write(base64.b64decode(r['audio_base64']));A=r['alignment'];S,E=A['character_start_times_seconds'],A['character_end_times_seconds'];C=''.join(A['characters'])
@@ -36,4 +36,4 @@ def go(a):
     json.dump(out,open(f'{n}-{k}.json','w'));return n,k,[(round(a,2),round(b-a,2)) for a,b in out]
 if __name__=='__main__':
     with F.ThreadPoolExecutor(3) as x:
-        for r in x.map(go,[(n,k) for n in(sys.argv[1:] or V) for k in(1,2,3)]):print(*r)
+        for r in x.map(go,[(n,k) for n in(sys.argv[1:] or ['nate']) for k in(1,2,3)]):print(*r)
