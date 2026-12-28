@@ -2353,7 +2353,7 @@ html.rmo #fxl,html.lowp #fxl{display:none!important}
 #set[open]{display:flex;flex-direction:column}
 #set .sh{display:flex;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top)) 14px 6px 12px;flex:none}
 #set .sh h2{flex:1;margin:0;font:600 21px var(--serif);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#ttl,.sh h2{font-size-adjust:cap-height .78}#set .sh h2{line-height:28px}/* David 2026-11-19: top bar and page headings match Black & White's letter size and position in every theme, whatever its typeface */
+#ttl,.sh h2{font-size-adjust:cap-height .78}#set .sh h2{line-height:max(28px,1.33em)}/* 28px at normal text; it grows with larger text, or the foot of the g is cut off *//* David 2026-11-19: top bar and page headings match Black & White's letter size and position in every theme, whatever its typeface */
 #setback{display:none;place-items:center}
 #set.inpage #setback{display:grid}
 #setshell{flex:1;min-height:0;display:flex}
