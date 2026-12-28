@@ -22,6 +22,9 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
  await p.setViewportSize({width:859,height:847});await p.waitForTimeout(900);
  const o=await p.evaluate(()=>{const g=document.querySelector('#grid').getBoundingClientRect(),c=document.querySelector('.dcov').getBoundingClientRect(),t=document.createElement('article');t.className='card';t.innerHTML='<div class="tx"><div class="cfoot"><time>1 hr ago</time><span class="pw tr">+13 more sites</span></div></div>';document.querySelector('#grid').append(t);const f=t.querySelector('.cfoot'),r=[getComputedStyle(f).rowGap,getComputedStyle(f.lastChild).columnGap];t.remove();return{l:c.left-g.left,r:g.right-c.right,f:r}});
  ck('on the Fold the cover stays inside its column',Math.abs(o.l)<1&&Math.abs(o.r)<1,JSON.stringify(o));ck('a footer in two lines sits close and starts level',o.f[0]==='4px'&&/^0|normal/.test(o.f[1]),o.f);
+ /* David, 28 Dec (Fold, Dynamic): three text stories side by side, one a solid box and two bare */
+ const k=await p.evaluate(()=>{const d=document.createElement('div');d.className='fd-decks';d.style.cssText='--n:3';d.innerHTML='<a class="cvlead fd-deck" href="#"><small><i>Alpha</i> · <time>1 hr ago</time></small><b>One</b></a>'.repeat(3);document.querySelector('#grid').append(d);const r=[...d.children].map(e=>{const g=getComputedStyle(e);return g.backgroundImage+g.backgroundColor+g.color+g.paddingLeft+g.borderTopColor});d.remove();return r});
+ ck('text stories side by side all look alike',k.length===3&&new Set(k).size===1&&/^none/.test(k[0]),k);
  ck('no page errors',!errs.length,errs[0]);await b.close();
  const now=fs.readFileSync(path.resolve(__dirname,'../scripts/now.js'),'utf8');ck('the morning page tells what to do about the report box',/To do:/.test(now)&&/INSIGHTS_COUNT_KEY/.test(now));
  /* the worker's second key opens counts, nothing else */
