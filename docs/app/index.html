@@ -17197,8 +17197,8 @@ async function startFresh(){
 }
 
 /* ===================== v2 features ===================== */
-const APP_VERSION='2026.12.27c';const APP_LABEL='1.515';
-const CHANGES=["The Daily starts with the biggest stories, the ones several sites carry, and never repeats one event.","After a few days away, you see the biggest news of each day you missed.","Stories open faster, and All Stories comes up almost at once.","Stories read cleaner: captions stay with their pictures, wide pictures show whole, and share lists and join requests are gone.","The clean Daily cover now also shows on small phones, open foldables and tablets.","The World Edition puts the day's biggest news in both editions, and its pictures and headlines glide into place when you open a story.","With an open foldable, the page beside The Daily suggests what to read next.","Newsprint and Sepia Rosewood keep their own colors on every page."];
+const APP_VERSION='2026.12.27d';const APP_LABEL='1.516';
+const CHANGES=["On an open foldable, the Daily cover now sits evenly inside its column in every theme.","Stories in Arabic, Persian, Urdu and Hebrew show their date and reading time in their own language.","When the line under a story card runs onto a second line, the two now line up."];
 const DEF_ON=new Set(['widget','pdim','mag3','pfshort','shortlinks','cine','sysfs','cont','dglock','haptic','wire','pfwifi','keysOn','fcheck','intro','skippay','nroom','lowfx','pcomp','tlay','dynx','sop','wesum','tline','caps','disc','mnote','trend','must','pqc','seal','rib','ten','tidy','alm','szn','fbleed','toc','spread','pqs','folio','endm','cyfx','rainv','curl','sitecol','tod','czoom','clive','micro','season','sdown','typo','group','just','preload','mag','cover','intro','covers','ptint','thaptic']);
 DEF_ON.delete('thaptic');/* polish-2026-10 G3: the page-turn tick now really vibrates, so it starts off (it used to show On but did nothing); restore by deleting this line */
 /* side-by-side reading starts on by itself on a touch tablet or an open Fold held landscape (800px or wider), until the person sets it in Settings */
