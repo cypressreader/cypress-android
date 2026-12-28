@@ -40,6 +40,8 @@ const AMP = `<!doctype html><html><head><title>Stand-in</title></head><body><art
       await p.context().route(u => /r\.jina\.ai/.test(u.href), r => { if (r.request().url().includes(base)) jina++; r.fulfill({ status: 403, body: 'no' }) });
       /* the publisher's light site (lite.cnn.com and the like) refuses too: No. 28 opened on a CNN story and its real words came in */
       const path = new URL(base).pathname; await p.context().route(u => !u.href.startsWith(base) && !/r\.jina\.ai/.test(u.href) && path.length > 12 && u.pathname.includes(path), r => r.fulfill({ status: 403, body: 'no' }));
+      /* ...and so does the publisher's own WordPress copy, which asks by the story's short name, not its address: No. 34 opened on such a site and its real words came in */
+      const host = new URL(base).host.replace(/^www\./, ''); await p.context().route(u => u.host.endsWith(host) && /wp-json|rest_route|\/feed\/?$/.test(u.href), r => r.fulfill({ status: 403, body: 'no' }));
       await p.context().route(u => u.href.startsWith(base), r => {
         const u = r.request().url();
         const isAmp = u === base + '/amp/' || /[?&]amp=1/.test(u);
