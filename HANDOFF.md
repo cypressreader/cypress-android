@@ -22,6 +22,7 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 - **What is true right now, by script:** `git fetch origin self-check && git show FETCH_HEAD:NOW.md` (written every morning), or `NODE_USE_ENV_PROXY=1 node scripts/now.js`.
 
 ### Waiting for David (do not start these without him)
+- A small fix from the weekly check-up job is ready on `claude/fix-checkup-20261228` (28 Dec, not built): with larger text the foot of the "g" in the Settings heading was cut off. Ships when he says build.
 - Try 1.515 on the Fold: tap Search, the keyboard must stay. The cause was worked out from his video, not measured on his phone.
 - Publish the share worker once (`docs/worker/share-worker.js`, Cloudflare), and at the same time add the second key `INSIGHTS_COUNT_KEY` there and in GitHub (`docs/worker/INSIGHTS.md`, step 5), so the morning page can count the open reports.
 - The paintings branch (about 5 Jan). A real Instapaper file to test with. The ten lines in `TESTING.md`.
