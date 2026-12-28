@@ -53,7 +53,7 @@ const $=s=>document.getElementById(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),
 const pose=(e,x,y,s,ry=0,rx=0,rz=0)=>e.style.transform=`translate3d(${x}px,${y}px,0) scale(${s}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
 const type=(id,t,a,gap=.16)=>[...$(id).querySelectorAll('b')].forEach((b,i)=>{const p=o(P(t,a+i*gap,a+i*gap+.8));b.style.transform=`translateY(${(1-p)*112}%)`;b.style.opacity=p>.02?1:0});
 /* the running order: [scene, how long it leads, where its own clock starts]. Each new one slides over the last like a sheet of paper and has .6 s to do it */
-const ORD=[['a',3.75,0],['b',4.375,4],['j',3.125,0],['c',4.375,9.6],['d',4.375,15.1],['k',3.125,0],['l',3.125,0],['m',3.125,0],['g',2.5,22.5],['e',2.5,20.4],['h',2.5,24.6],['i',6.725,26.6]]/* lengths are whole beats of the music, 96 a minute */;
+const ORD=[['a',3.75,0],['b',5,4],['j',3.125,0],['c',4.375,9.6],['d',4.375,15.1],['k',3.125,0],['l',2.5,0],['m',3.125,0],['g',2.5,22.5],['e',2.5,20.4],['h',2.5,24.6],['i',6.725,26.6]]/* lengths are whole beats of the music, 96 a minute */;
 let _s=0;const SC=ORD.map(([id,d,n],k)=>{const o=[id,_s,_s+d+(k<ORD.length-1?.6:9),n];_s+=d;return o});window.LEN=_s;
 const three=[0,1,2].map(n=>{const d=document.createElement('div');d.className='ph';d.innerHTML='<div class=s><img></div>';$('j').append(d);const l=document.createElement('div');l.className='lb';l.textContent=['CARDS','COLUMNS','LIST'][n];$('j').append(l);return[d,l]});
 const T={};let CL={};

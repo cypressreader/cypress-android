@@ -1,13 +1,36 @@
-# The spoken lines, through ElevenLabs (uses David's credits: ask first). Run in an empty folder, then mix.py.
+# The narration, through ElevenLabs (uses David's credits: ask first). Run in an empty folder: python3 voice.py [voice...], then mix.py.
+# One unbroken take each, so it sounds like a person talking (David, 28 Dec: lines read one by one, repeating the captions, were not natural).
+# The script never repeats the words on the screen. Writes <voice>-<take>.mp3 and .json (where each sentence group starts and ends).
 # The music came from POST /v1/music (43 s, instrumental): "Elegant, warm instrumental for a premium magazine app film. Felt piano
 # motif, light pizzicato strings, soft upright bass and brushed percussion, 96 BPM, D major..." A new take needs new join points in mix.py.
-import json,subprocess,sys,concurrent.futures as F
-L=["The news, made beautiful.","Turn pages. Don't scroll.","Every site you love, your way.","A fresh World Edition, twice a day.","Unfold it, and one page becomes two.","Bring your own books.","Play your podcasts.","Watch videos, right here.","Have any story read aloud.","Day, night, or newsprint.","On your home screen, too.","No accounts. Nothing tracked. Just your stories.","Cypress Reader."]
-V={'brian':'nPczCjzI2devNBz1zQrb','sarah':'EXAVITQu4vr4xnSDxMaL'}
+import json,subprocess,sys,base64,concurrent.futures as F
+CUE="[relaxed, warm, talking to a friend, smiling] "
+L=["You know that feeling... a good magazine, and nowhere to be?",
+"That's how reading the news should feel. No endless scrolling. Just pages.",
+"You pick the sites, and how they look.",
+"And every morning and evening, there's a new edition of what's going on in the world.",
+"Got a phone that unfolds? Well... now it's a real magazine.",
+"That novel you keep meaning to finish? It's in here too.",
+"So are your podcasts...",
+"and the channels you love.",
+"Busy making dinner? It'll read to you.",
+"Easy on the eyes, day or night.",
+"And your next story's right there on your home screen.",
+"You don't need an account. And what you read? That's your business.",
+"Cypress Reader."]
+V={'zara':'jqcCZkN6Knx8BJ5TBdYR','brian':'Gubgw9l4dtIoQA9YZHgx','david':'v1jVu1Ky28piIPEJqRrm'}
 def go(a):
-    n,i=a;f=f'{n}-{i:02d}.mp3'
-    b={"text":L[i],"model_id":"eleven_multilingual_v2","seed":7,"previous_text":" ".join(L[max(0,i-2):i]) or None,"next_text":L[i+1] if i+1<len(L) else None,"voice_settings":{"stability":.5,"similarity_boost":.8,"style":.15,"use_speaker_boost":True,"speed":.95}}
-    r=subprocess.run(['curl','-s','-m','60','-o',f,'-w','%{http_code}','-H','xi-api-key: x','-H','content-type: application/json','--data',json.dumps(b),f'https://api.elevenlabs.io/v1/text-to-speech/{V[n]}?output_format=mp3_44100_192'],capture_output=True,text=True).stdout
-    d=subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip();return f,r,d
-with F.ThreadPoolExecutor(4) as x:
-    for r in x.map(go,[(n,i) for n in V for i in range(len(L))]):print(*r)
+    n,k=a;T=CUE;at=[]
+    for i,s in enumerate(L):at.append((len(T),len(T)+len(s)));T+=s+(' ' if i in(6,)else '\n\n' if i in(0,1,3,4,7,10,11) else ' ')
+    b={"text":T.strip(),"model_id":"eleven_v4","seed":11+k,"voice_settings":{"stability":.4,"similarity_boost":.75}}
+    r=json.loads(subprocess.run(['curl','-s','-m','150','-H','xi-api-key: x','-H','content-type: application/json','--data',json.dumps(b),f'https://api.elevenlabs.io/v1/text-to-speech/{V[n]}/with-timestamps?output_format=mp3_44100_192'],capture_output=True,text=True).stdout)
+    if 'audio_base64' not in r:return n,k,str(r)[:300]
+    open(f'{n}-{k}.mp3','wb').write(base64.b64decode(r['audio_base64']));A=r['alignment'];S,E=A['character_start_times_seconds'],A['character_end_times_seconds'];C=''.join(A['characters'])
+    out=[]
+    p=0
+    for s in L:
+        i=C.find(s,p);assert i>=0,(n,k,s,C[:200]);p=i+len(s);out.append([S[i],E[p-1]])
+    json.dump(out,open(f'{n}-{k}.json','w'));return n,k,[(round(a,2),round(b-a,2)) for a,b in out]
+if __name__=='__main__':
+    with F.ThreadPoolExecutor(3) as x:
+        for r in x.map(go,[(n,k) for n in(sys.argv[1:] or V) for k in(1,2)]):print(*r)
