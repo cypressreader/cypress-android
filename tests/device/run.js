@@ -357,8 +357,8 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
         await sx('input keyevent 3'); await sleep(1200); await sx('input keyevent 3'); await sleep(800);
         /* the launcher adds a home page by itself when there is no room */
         /* the free cell beside the icons first, then other spots, then the next home page: a widget placed before may stand on any of them */
-        let menu = null; for (const [x, y, next] of [[.1, .67], [.5, .5], [.5, .3], [.5, .6, 1], [.5, .3], [.5, .6, 1], [.5, .3]]) {
-          if (next) { await sx(`input swipe ${Math.round(W * .9)} ${H >> 1} ${Math.round(W * .1)} ${H >> 1} 200`); await sleep(1200) }
+        let menu = null; for (const [x, y, next] of [[.1, .67], [.5, .5], [.1, .67, -1], [.5, .6, 1], [.5, .3], [.5, .6, 1], [.5, .3]]) {
+          if (next) { await sx(`input swipe ${Math.round(W * (next > 0 ? .9 : .1))} ${H >> 1} ${Math.round(W * (next > 0 ? .1 : .9))} ${H >> 1} 200`); await sleep(1200) }
           const px = Math.round(W * x), py = Math.round(H * y); await sx(`input swipe ${px} ${py} ${px} ${py} 1300`); await sleep(900);
           if ((menu = await find(/^widgets$/i, 1200))) break; if (!next) { await sx('input keyevent 4'); await sleep(500) } }
         if (!menu) throw new Error('no free spot on the home screen'); await sx(`input tap ${menu.x} ${menu.y}`); await sleep(1200);

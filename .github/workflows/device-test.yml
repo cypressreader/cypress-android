@@ -66,7 +66,7 @@ jobs:
           case "$BEFORE" in *[!0]*) ;; *) BEFORE=refs/heads/main ;; esac
           if git fetch -q --depth 1 origin "$BEFORE" && ! git diff --name-only FETCH_HEAD HEAD | grep -qE '^(tests/device/|\.github/workflows/device-test\.yml)'; then
             echo "STEPS=android,widgets" >> "$GITHUB_ENV"; echo "ANDROID_ONLY=1" >> "$GITHUB_ENV"; fi
-          if grep -q '^STEPS=android' tests/device/RUN; then echo "ANDROID_ONLY=1" >> "$GITHUB_ENV"; fi   # the tablet has nothing to add to these
+          if grep -q '^STEPS=.' tests/device/RUN; then echo "ANDROID_ONLY=1" >> "$GITHUB_ENV"; fi   # the tablet has nothing to add to these
 
       - name: Set up Node
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
