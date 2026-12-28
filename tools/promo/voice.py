@@ -4,7 +4,7 @@
 # The music came from POST /v1/music (43 s, instrumental): "Elegant, warm instrumental for a premium magazine app film. Felt piano
 # motif, light pizzicato strings, soft upright bass and brushed percussion, 96 BPM, D major..." A new take needs new join points in mix.py.
 import json,subprocess,sys,base64,concurrent.futures as F
-CUE="[casual, unhurried, just talking] "
+CUE="[calm, confident, warm, premium television commercial] "
 L=["You know that feeling... a good magazine, and nowhere to be?",
 "That's how reading the news should feel. No endless scrolling. Just pages.",
 "You pick the sites, and how they look.",
@@ -19,9 +19,9 @@ L=["You know that feeling... a good magazine, and nowhere to be?",
 "You don't need an account. And what you read? That's your business.",
 "Cypress Reader."]
 if '--tall' in sys.argv: # the 15-second vertical cut
-    sys.argv.remove('--tall');CUE="[casual, easygoing, just talking] ";L=["Remember when reading the news felt good?",
+    sys.argv.remove('--tall');L=["Remember when reading the news felt good?",
 "Here, you turn pages, like a magazine.","Got a foldable? Even better.","Books, podcasts, videos? All in here.","And what you read is your business.","Cypress Reader."]
-V={'nate':'R0NHZSY77YjjG5oXHqmE','zara':'jqcCZkN6Knx8BJ5TBdYR','brian':'Gubgw9l4dtIoQA9YZHgx','david':'v1jVu1Ky28piIPEJqRrm'}
+V={'douglas':'9dOAtmZTvILoncEvsUKb','nate':'R0NHZSY77YjjG5oXHqmE','zara':'jqcCZkN6Knx8BJ5TBdYR','brian':'Gubgw9l4dtIoQA9YZHgx','david':'v1jVu1Ky28piIPEJqRrm'}
 def go(a):
     n,k=a;T=CUE;at=[]
     for i,s in enumerate(L):at.append((len(T),len(T)+len(s)));T+=s+(' ' if i in(6,)else '\n\n' if i in(0,1,3,4,7,10,11) else ' ')
@@ -35,5 +35,5 @@ def go(a):
         i=C.find(s,p);assert i>=0,(n,k,s,C[:200]);p=i+len(s);out.append([S[i],E[p-1]])
     json.dump(out,open(f'{n}-{k}.json','w'));return n,k,[(round(a,2),round(b-a,2)) for a,b in out]
 if __name__=='__main__':
-    with F.ThreadPoolExecutor(3) as x:
-        for r in x.map(go,[(n,k) for n in(sys.argv[1:] or ['nate']) for k in(1,2,3)]):print(*r)
+    with F.ThreadPoolExecutor(2) as x:
+        for r in x.map(go,[(n,k) for n in(sys.argv[1:] or ['douglas']) for k in(1,2,3)]):print(*r)
