@@ -16,31 +16,40 @@ All app screens use the built-in made-up sample stories, so no real publisher na
 **App name (30 max):** CyPress Reader
 
 **Short description (80 max):**
-Your favorite sites, made into a beautiful daily magazine. Private by design.
+Your sites, books, podcasts and videos in one beautiful reader. No account.
 
 **Full description (4000 max):**
-CyPress Reader turns the sites you follow into a calm, beautiful magazine you can read in minutes.
+You know that feeling: a good magazine, and nowhere to be? CyPress Reader brings that to the news. Follow the sites you like and read them in one beautiful place.
 
-EVERY MORNING AND EVENING, A FRESH EDITION
-The Daily gathers the best new stories from your sites into one edition with a cover story, short reads and deep dives. Finish it and you're done. No endless scrolling.
+ALL YOUR SITES, YOUR WAY
+Every new story from the sites, blogs and magazines you follow lands in one feed. See it as cards, columns or a simple list. Search by topic to find new sites, group them into folders, and save stories to read later, even offline.
+
+TURN PAGES, OR SCROLL
+Read a story page by page like a magazine, or scroll the way you always have. Switch whenever you like.
+
+THE DAILY, MORNING AND EVENING
+The best new stories from your own sites, gathered into one edition with a cover story, short reads and long ones. It has an end, so you know when you're caught up.
 
 A WORLD MAGAZINE, TWICE A DAY
 The World Edition reads hundreds of news outlets and counts what they report. The biggest stories become a magazine with a cover, a contents page and sections from World to Science. It is chosen by counting, not by guessing about you.
 
-READING THAT FEELS LIKE PRINT
-Clean pages, beautiful type and four themes: Cypress, Newsprint, Sepia Rosewood, and Black & White. Choose card sizes, layouts and fonts, or pick a Quick Look and start reading.
+KEEP WATCHING WHILE YOU READ
+Follow video channels next to your sites. Play a video in the feed and it stays with you while you scroll, or open a story and read.
 
-LISTEN LIKE A PODCAST
-Read aloud turns any story into audio, with a player on your lock screen. Download a Natural voice for an even more human sound.
+BOOKS AND PODCASTS, TOO
+Open your own EPUB books and pick up where you left off. Follow podcasts and play them right here.
 
-ALL YOUR SITES IN ONE PLACE
-Follow news sites, blogs and magazines. Search by topic to find new ones, group them into folders, and save stories to read later, even offline.
+HAVE IT READ TO YOU
+Listen turns any story into audio, with controls on your lock screen. Download a Natural voice for a more human sound.
+
+EASY ON THE EYES
+Four themes for day and night: Cypress, Newsprint, Sepia Rosewood, and Black & White. Choose your text size, fonts and card sizes. Add widgets to your home screen.
+
+MADE FOR FOLDABLES AND TABLETS
+Unfold your phone and the World Edition opens to two facing pages. Or keep your list on one side and the open story on the other.
 
 PRIVATE BY DESIGN
-No account. No tracking of what you read. Your sites, saved stories and reading history stay on your phone. Optional anonymous usage counts are off unless you turn them on.
-
-MADE FOR BIG SCREENS TOO
-On tablets and foldables, read side by side: your stories on one side, the open story on the other.
+No account. No tracking of what you read. Your sites, saved stories and reading history stay on your device. Anonymous usage counts are optional, and off unless you turn them on.
 
 ## Category and contact
 - App category: News & Magazines
