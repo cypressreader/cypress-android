@@ -43,5 +43,9 @@ const {openApp}=require('../scripts/edition/app');
     const m=document.querySelector('main');m.scrollTop+=2500;window.scrollBy(0,2500);await W(900);o.dock=!!(v()&&v().classList.contains('cyd'));if(o.dock){v().querySelector('.cyo').click();await W(300);o.pop=v().classList.contains('cye')}
     c.scrollIntoView({block:'center'});await W(900);o.back=!!(v()&&c.contains(v())&&!v().classList.contains('cyd')&&!v().classList.contains('cye'));return o});
    if(!r.pic||!r.dock||!r.pop||!r.back)bad(nm+': All Stories video card: picture tap plays / docks / pops up / returns to its card on scrolling back = '+JSON.stringify(r));else console.log('ok '+nm+': All Stories video: picture plays it, docks, pops up, comes back into its card')}
+  /* 28 Dec 2026: after a scroll the tabs are tucked away, and opening a story then pushed the video's bar off the bottom of the screen (it played on, unseen) */
+  if(VW<600){const r=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),x=document.querySelector('div.cyv .cyx');x&&x.click();const m=document.querySelector('main');m.scrollTop=0;await W(400);const c=[...document.querySelectorAll('#grid .card')].find(c=>c.querySelector(':scope>.mb[data-cyt]'));c.querySelector(':scope>.mb[data-cyt]').click();await W(500);
+    for(let i=0;i<30;i++){m.scrollTop+=40;await W(20)}await W(500);const tuck=document.body.classList.contains('tabtuck');openReader(items.ytf[20]);await W(1500);const b=document.querySelector('div.cyv'),q=b&&b.getBoundingClientRect();return{tuck,dock:!!(b&&b.classList.contains('cyd')),reading:document.body.classList.contains('reading'),seen:!!q&&q.bottom<=innerHeight+1}});
+   if(!r.tuck||!r.dock||!r.reading||!r.seen)bad(nm+': video bar inside a story opened from a scrolled list = '+JSON.stringify(r));else console.log('ok '+nm+': the video bar stays on the screen inside a story')}
   await app.close?.()}
  console.log(fails?fails+' FAIL':'all pass');process.exit(fails?1:0)})();

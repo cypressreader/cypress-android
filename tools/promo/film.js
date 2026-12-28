@@ -11,6 +11,7 @@ const we=async(p,ks)=>{await p.evaluate(()=>{S.sel='we';render()});await p.waitF
 const rd=p=>p.evaluate(()=>document.querySelector('.dcov .dcv-lead,.dcov a').click());
 const shot=(p,n)=>p.screenshot({path:'still-'+n+'.png'});
 const go=(p,sel)=>p.evaluate(s=>{S.sel=s;render()},sel).then(()=>p.waitForTimeout(1500));
+/* a finger's scroll: by so many pixels, over so many film seconds */const glide=(sel,by,dur)=>p=>p.evaluate(([s,by,d])=>{const m=document.querySelector(s),a=m.scrollTop,t0=__v();(function f(){const x=Math.min(1,(__v()-t0)/d/1000);m.scrollTop=a+by*(x<.5?2*x*x:1-2*(1-x)*(1-x));if(x<1)requestAnimationFrame(f)})()},[sel,by,dur]);
 const C={
  story:async()=>{const p=await open(412,915,2.5);await film(p,'story',6.4,[[.4,rd],[2.8,key('ArrowRight')],[4.4,key('ArrowRight')]],9)},
  mag:async()=>{const p=await open(412,915,2.5);await we(p,[2,3,4,5,0]);await film(p,'mag',6.4,[[1.3,key('ArrowRight')],[2.2,key('ArrowRight')],[3.4,key('ArrowRight')],[4.6,key('ArrowRight')]],9)},
@@ -19,9 +20,12 @@ const C={
  stills:async()=>{const p=await open(412,915,5);await shot(p,'cover');const q=await open(430,847,3);await we(q,[2]);await shot(q,'outer');await p.close();await q.close();
   for(const [n,t,d] of [['day',null,0],['night',null,1],['press','press',0],['rose','rosewood',0],['ink','eink',0]]){const p=await open(412,915,2.5,t,d);await rd(p);await p.waitForTimeout(2500);await shot(p,'r-'+n);await p.close()}},
  pod:async()=>{const p=await open(412,915,2.5,null,0,1);await go(p,'s:xslowhour');await film(p,'pod',3.6,[[.7,p=>p.evaluate(()=>document.querySelector('#grid [data-epp].epp').click())],[1.45,p=>p.evaluate(()=>{const m=document.querySelector('#tmini');(m.querySelector('button,[role=button]')||m).click()})]],9)},
- video:async()=>{const p=await open(412,915,2.5,null,0,1);await p.addStyleTag({content:'.cyf{display:none!important}'});await go(p,'s:xfieldfilms');await film(p,'video',4,[[.75,p=>p.evaluate(()=>openReader(items.xfieldfilms[0]))],[1.35,p=>p.evaluate(()=>document.querySelector('#rd .yt-tap').click())]],9)},
+ /* one shot: play a video in the list, scroll on, pop it up, open a story, tuck it away, read on */
+ video:async()=>{const p=await open(412,915,2.5,null,0,1);await p.addStyleTag({content:'.cyf{display:none!important}:focus{outline:none!important}'});await p.evaluate(()=>{S.scroll='vertical'});await go(p,'all');
+  await film(p,'video',7.4,[[.4,p=>p.evaluate(()=>document.querySelector('#grid [data-cyt]').click())],[1.3,glide('main',560,1.5)],[2.5,p=>p.evaluate(()=>document.querySelector('.cyo').click())],[3,glide('main',330,1.2)],[4.3,p=>p.evaluate(()=>{const c=[...document.querySelectorAll('#grid .card')].find(c=>/harbor that learned/.test(c.textContent));(c.querySelector('h3 a,h2 a,a,h3')||c).click()})],[5.3,p=>p.evaluate(()=>document.querySelector('.cyn').click())],[5.6,glide('#rd .view',420,1.7)]],9)},
+ vstory:async()=>{const p=await open(412,915,2.5);await p.evaluate(()=>{S.scroll='vertical'});await rd(p);await p.waitForTimeout(2500);await film(p,'vstory',4.6,[[.5,glide('#rd .view',1150,3.8)]],9)},
  book:async()=>{const p=await open(412,915,2.5);await go(p,'books');const [f]=await Promise.all([p.waitForEvent('filechooser'),p.click('#grid [data-bkadd]')]);await f.setFiles(process.env.R+'/tests/fixtures/pride-and-prejudice.epub');await p.waitForTimeout(6000);
   await film(p,'book',4.2,[[1.05,p=>p.evaluate(()=>document.querySelector('#grid .rkc').click())],[2.1,key('ArrowRight')],[3.1,key('ArrowRight')]],9)},
- ...Object.fromEntries([0,1,2].map(n=>['v'+n,async()=>{const p=await open(412,915,2);await p.addStyleTag({content:'.wed{display:none!important}'});await go(p,'all');for(let i=0;i<n;i++){await p.evaluate(()=>document.querySelector('#vw').click());await p.waitForTimeout(900)}
-  await film(p,'v'+n,3.8,[[.5,p=>p.evaluate(()=>{const m=document.querySelector('main'),t0=__v();(function f(){const x=Math.min(1,(__v()-t0)/3000);m.scrollTop=820*(x<.5?2*x*x:1-2*(1-x)*(1-x));if(x<1)requestAnimationFrame(f)})()})]],9)}]))};
+ ...Object.fromEntries([0,1,2].map(n=>['v'+n,async()=>{const p=await open(412,915,2,null,0,1);await p.addStyleTag({content:'.wed{display:none!important}'});await go(p,'all');for(let i=0;i<n;i++){await p.evaluate(()=>document.querySelector('#vw').click());await p.waitForTimeout(900)}
+  await film(p,'v'+n,5.8,[[.7,glide('main',n?1150:1500,4.8)]],9)}]))};
 (async()=>{const w=process.argv.slice(2);await Promise.all(w.map(k=>C[k]()));process.exit(0)})()
