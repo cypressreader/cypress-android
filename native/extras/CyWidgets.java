@@ -322,7 +322,7 @@ final class CyWidgets {
             AppWidgetManager m = AppWidgetManager.getInstance(c);
             for (int id : ids(c, CyWidgetListProvider.class)) {
                 try {
-                    m.updateAppWidget(id, buildList(c, widthDp(m, id), heightDp(m, id)));
+                    m.updateAppWidget(id, list(c, m, id));
                 } catch (Throwable t) {
                     Log.w(TAG, "list refresh " + id + ": " + t);
                 }
@@ -1151,21 +1151,28 @@ final class CyWidgets {
     // ---------------------------------------------------------------- The Daily 4x2
 
     /** One version for each shape the widget can take (upright, sideways, folded): one height alone is the sideways one, and gave the upright widget a single line. */
-    static RemoteViews daily(Context c, AppWidgetManager m, int id) {
+    static RemoteViews daily(Context c, AppWidgetManager m, int id) { return shaped(c, m, id, false); }
+
+    static RemoteViews list(Context c, AppWidgetManager m, int id) { return shaped(c, m, id, true); }
+
+    private static RemoteViews shaped(Context c, AppWidgetManager m, int id, boolean list) {
         if (Build.VERSION.SDK_INT >= 31) {
             try {
                 Bundle o = m.getAppWidgetOptions(id);
                 java.util.ArrayList<android.util.SizeF> sz = o == null ? null : o.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES);
                 if (sz != null && !sz.isEmpty()) {
                     java.util.Map<android.util.SizeF, RemoteViews> by = new java.util.HashMap<>();
-                    for (android.util.SizeF z : sz) if (z != null && by.size() < 8) by.put(z, buildDaily(c, Math.round(z.getWidth()), Math.round(z.getHeight())));
+                    for (android.util.SizeF z : sz) if (z != null && by.size() < (list ? 4 : 8)) { // the headlines carry a picture each: four at most
+                        int w = Math.round(z.getWidth()), h = Math.round(z.getHeight());
+                        by.put(z, list ? buildList(c, w, h) : buildDaily(c, w, h));
+                    }
                     if (!by.isEmpty()) return new RemoteViews(by);
                 }
             } catch (Throwable t) {
-                Log.w(TAG, "daily sizes: " + t);
+                Log.w(TAG, "widget sizes: " + t);
             }
         }
-        return buildDaily(c, widthDp(m, id), heightDp(m, id));
+        return list ? buildList(c, widthDp(m, id), heightDp(m, id)) : buildDaily(c, widthDp(m, id), heightDp(m, id));
     }
 
     static RemoteViews buildDaily(Context c, int wDp, int hDp) {

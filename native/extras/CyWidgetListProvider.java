@@ -12,7 +12,7 @@ public class CyWidgetListProvider extends AppWidgetProvider {
         try {
             for (int id : appWidgetIds) {
                 try {
-                    manager.updateAppWidget(id, CyWidgets.buildList(context, CyWidgets.widthDp(manager, id), CyWidgets.heightDp(manager, id)));
+                    manager.updateAppWidget(id, CyWidgets.list(context, manager, id));
                 } catch (Throwable t) {
                     // one bad widget must not stop the others
                 }
@@ -25,7 +25,7 @@ public class CyWidgetListProvider extends AppWidgetProvider {
     @Override
     public void onAppWidgetOptionsChanged(Context context, AppWidgetManager manager, int appWidgetId, Bundle newOptions) {
         try {
-            manager.updateAppWidget(appWidgetId, CyWidgets.buildList(context, CyWidgets.widthDp(manager, appWidgetId), CyWidgets.heightDp(manager, appWidgetId)));
+            manager.updateAppWidget(appWidgetId, CyWidgets.list(context, manager, appWidgetId));
         } catch (Throwable t) {
             // never crash
         }
