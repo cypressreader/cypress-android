@@ -23,6 +23,9 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 - Report box read 27 Dec, 10:15 AM PT: 28 reports and 12 errors, all marked fixed; nothing new from David on 1.513.
 - **What is true right now, by script:** `git fetch origin self-check && git show FETCH_HEAD:NOW.md` (written every morning), or `NODE_USE_ENV_PROXY=1 node scripts/now.js`.
 
+**Store video (28 Dec):** David asked for a silent promo video for Google Play; draft 1 (30 s) he liked but wanted books, podcasts, video and feed views; draft 2 (40 s) was sent with all of them inside the first 30 s. Everything in it is the real app on invented stories (the widgets scene is redrawn to match the real ones). Remake or change it with `bash tools/promo/make.sh <empty work folder>`: words, order and timing are in `tools/promo/stage.html` (`ORD`). The video never goes in the repo. Music or a voice would use ElevenLabs credits: ask first.
+The side-by-side text stories fix passed all 222 tests here and every GitHub check; it waits for David's `build` (1.517).
+
 ### Waiting for David (do not start these without him)
 - Try 1.516 on the Fold: tap Search, the keyboard must stay. The cause was worked out from his video, not measured on his phone.
 - Publish the share worker once (`docs/worker/share-worker.js`, Cloudflare), and at the same time add the second key `INSIGHTS_COUNT_KEY` there and in GitHub (`docs/worker/INSIGHTS.md`, step 5), so the morning page can count the open reports.
@@ -33,6 +36,7 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 - The Play bundle is kept on GitHub for 30 days only: download the one sent to Google before then.
 
 ### Seen, not fixed
+- List view on a phone: the green "In today's edition · Science & Health" label is cut off at the picture when the section name is long (seen 28 Dec while filming).
 - The NASA story repeats its headline.
 - World Edition No. 33 (27 Dec) was published with no home-news stories ("Home" and "America" both 0; No. 32 had 3 and 2). The reviewed second build that morning has them again; why the first had none was not looked into. Checks must not assume section 0 has a page.
 - A real one-word headline would be dropped from Google News lists (`gnBare`). Agencies Universal Images Group and Bettmann are missing from `AGENCY` in `scripts/edition/cover.js`.
