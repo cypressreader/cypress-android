@@ -2,9 +2,12 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**All 222 tests passed last night.**
+## 1 test of 222 failed last night
 
-**The week so far:** 7 nights checked, 418 screens photographed. **0 broken, 23 that look wrong, 72 small details**. Looking at the photographs has cost about $1.71 this week.
+- **keep_redraw**: FAIL 412 All Stories keeps every piece on a redraw with nothing new, and is what a full redraw makes {"n":17,"st":17,"lost":[],"eq":false,"diff":"xt text text text text text text text text text text text text text…</span></a></div><div data-ed=\"\" class=\"card cu mid nv pf0\" data-href=\"https://w.  
+  Nothing in the app changed since it last passed.
+
+**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 22 that look wrong, 75 small details**. Looking at the photographs has cost about $1.72 this week.
 
 ## The Android parts: all 6 work
 
@@ -16,6 +19,35 @@ Tried on a pretend Android phone on Sunday, December 27, app version 2026.12.27c
 - **Works** - Placing each widget. [Photograph 1](android/07-widgets-placed-top-story.png), [Photograph 2](android/08-widgets-placed-headlines.png), [Photograph 3](android/09-widgets-placed-ticker.png), [Photograph 4](android/10-widgets-placed-continue-listening.png), [Photograph 5](android/11-widgets-placed-the-daily.png)
 - **Works** - A broken version hands over to the spare one. [Photograph 1](android/12-spare-start1.png), [Photograph 2](android/13-spare-start3.png), [Photograph 3](android/14-spare-spare.png)
 - **Works** - Drawing each widget. [Photograph 1](android/15-widgets-halcyon-top-4x3.jpg), [Photograph 2](android/16-widgets-halcyon-top-4x3-page3.jpg), [Photograph 3](android/17-widgets-halcyon-top-2x2.jpg), [Photograph 4](android/18-widgets-halcyon-headlines-4x3.jpg), [Photograph 5](android/19-widgets-halcyon-headlines-4x1.jpg), [Photograph 6](android/20-widgets-halcyon-headlines-2x2.jpg), [Photograph 7](android/21-widgets-halcyon-ticker.jpg), [Photograph 8](android/22-widgets-halcyon-daily-4x2.jpg), [Photograph 9](android/23-widgets-halcyon-listen-4x1.jpg), [Photograph 10](android/24-widgets-halcyon-daily-4x3.jpg), [Photograph 11](android/25-widgets-rosewood-top-4x3.jpg), [Photograph 12](android/26-widgets-rosewood-top-4x3-page3.jpg), [Photograph 13](android/27-widgets-rosewood-top-2x2.jpg), [Photograph 14](android/28-widgets-rosewood-headlines-4x3.jpg), [Photograph 15](android/29-widgets-rosewood-headlines-4x1.jpg), [Photograph 16](android/30-widgets-rosewood-headlines-2x2.jpg), [Photograph 17](android/31-widgets-rosewood-ticker.jpg), [Photograph 18](android/32-widgets-rosewood-daily-4x2.jpg), [Photograph 19](android/33-widgets-rosewood-listen-4x1.jpg), [Photograph 20](android/34-widgets-rosewood-daily-4x3.jpg), [Photograph 21](android/35-widgets-oled-top-4x3.jpg), [Photograph 22](android/36-widgets-oled-top-4x3-page3.jpg), [Photograph 23](android/37-widgets-oled-top-2x2.jpg), [Photograph 24](android/38-widgets-oled-headlines-4x3.jpg), [Photograph 25](android/39-widgets-oled-headlines-4x1.jpg), [Photograph 26](android/40-widgets-oled-headlines-2x2.jpg), [Photograph 27](android/41-widgets-oled-ticker.jpg), [Photograph 28](android/42-widgets-oled-daily-4x2.jpg), [Photograph 29](android/43-widgets-oled-listen-4x1.jpg), [Photograph 30](android/44-widgets-oled-daily-4x3.jpg)
+
+## Monday, December 28 - app 1.516
+
+- **Looks wrong** - The Daily, at the top. In the right-hand pane the "Also today" card floats in the middle with large empty gaps above and below it. The cover-story column looks sparse and unbalanced.  
+  Seen on the unfolded Fold, text at 130%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-28/05-daily.jpg)
+- **Small detail** - A story in Arabic, which reads from right to left. The top bar (Back, site name, Listen, Text, More) keeps the left-to-right order on this right-to-left story, so it does not mirror the page. It is a minor inconsistency and everything is still readable and usable.  
+  Seen on a small phone, text at 130%, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-28/01-arabic.jpg)
+- **Small detail** - The Daily, a screen or two down. At the top of the left list, a line of the intro text is cut in half where it slides under the Today / This week tab bar, so its tops show as a sliver of clipped letters.  
+  Seen on the unfolded Fold, text at 115%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-28/02-daily-lower.jpg)
+- **Small detail** - Settings. The selected Black & White theme tile is outlined in a gold/yellow color, which doesn't match the black-and-white High Contrast look around it.  
+  Seen on the unfolded Fold, text at 115%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-28/02-settings.jpg)
+- **Small detail** - The Daily, at the top. The cover's picture has a hard, visible edge against the dark teal panel. The date text above it sits very close to the top of the picture.  
+  Seen on a phone, normal text, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-28/03-daily.jpg)
+- **Small detail** - A story, first page. The first paragraph's large drop-cap "O" is a different color and weight from the body text and sits slightly low next to the first line. It reads a little awkwardly as "O fficials".  
+  Seen on a phone, normal text, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-28/03-story.jpg)
+- **Small detail** - The Daily, at the top. The cover picture of the city and round platform runs right up to the gold frame on the left and right with no inner margin, so it looks pressed against the border while the text below is inset.  
+  Seen on a small phone, normal text, night, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-28/04-daily.jpg)
+- **Small detail** - All Stories. At the bottom, the 'Last hour' heading and the small round button on the right are partly cut off and crowd each other behind the bottom bar, with a faint label beside the button looking clipped.  
+  Seen on a small phone, normal text, night, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-28/04-all.jpg)
+- **Small detail** - The Daily, at the top. In the dark Daily cover, the "10 stories, then 30 more" text wraps awkwardly and sits cramped next to the small chevron. The Play top 10 button sits tight against the bottom edge of its panel.  
+  Seen on the unfolded Fold, text at 130%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-28/05-daily.jpg)
+- **Small detail** - All Stories. Under the "Mondays" headline in the left list there is a big blank gap before the "6 STORIES / Last hour" heading. The spacing looks uneven.  
+  Seen on the unfolded Fold, text at 130%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-28/05-all.jpg)
+- **Small detail** - A story, first page. In the left list, the "IN BRIEF" label and the italic "The short ones" title sit on different baselines, so they look misaligned.  
+  Seen on the unfolded Fold, text at 130%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-28/05-story.jpg)
+- **Small detail** - The Daily, a screen or two down. The top of the scrolled list is clipped right under the tab bar, so a headline line ('its east wing') is cut in half. The cut line sits against the tab underline and looks untidy.  
+  Seen on a phone, text at 115%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-28/06-daily-lower.jpg)
+- **Small detail** - All Stories. The filter chip row at the top (Sections, For you, Top stories, Quick reads) has uneven spacing: the gap between Sections and For you is wider than the gaps between the other chips.  
+  Seen on a small phone, normal text, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-28/07-all.jpg)
 
 ## Sunday, December 27 - app 1.516
 
@@ -203,30 +235,5 @@ Tried on a pretend Android phone on Sunday, December 27, app version 2026.12.27c
 - **Small detail** - Settings. The round close (X) button at the top right sits very close to the screen's right and top edges. Its ring is clipped tight against the edge and is not lined up with the card margins below it.  
   Seen on a phone, text at 130%, night, Sepia Rosewood theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-22/08-settings.jpg)
 
-## Monday, December 21 - app 1.503
-
-- **Looks wrong** - The Daily, at the top. In the Daily cover's two small columns, the headline "Q&A: the engineer who rebuil…" is cut off with an ellipsis after three lines, while the neighbouring headline shows in full. The "FROM THE MARGIN" label wraps onto two lines, so the two columns do not line up.  
-  Seen on the unfolded Fold, text at 115%, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-21/03-daily.jpg)
-- **Looks wrong** - A story opened with no connection. In the left column the 'All Stories' title is pushed up so its top is cut off by the top edge, and the offline pill sits tight under it; the header is cramped and the title is clipped.  
-  Seen on the unfolded Fold, text at 130%, day, Newsprint theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-21/06-story.jpg)
-- **Small detail** - The Daily, a screen or two down. The headline "Why the price of bread moved twice in one month" runs right up to the right edge of the list and almost touches it, with no margin, unlike the other cards.  
-  Seen on a phone, normal text, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-21/01-daily-lower.jpg)
-- **Small detail** - The Daily, at the top. The 'Today' and 'This week' tab labels look faint and light against the page. The inactive 'This week' tab is the hardest to read.  
-  Seen on a small phone, text at 130%, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-21/02-daily.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). In the open comic on the right, the picture is not centered in its column and there is a large empty area below the caption. The Panels story has no article text, so this is only a minor detail.  
-  Seen on the unfolded Fold, text at 115%, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-21/03-comic.jpg)
-- **Small detail** - All Stories. The Developing row is crowded. The red dot is pressed against the left edge, and the pill after 'Rain 17' is cut off at the right edge.  
-  Seen on a small phone, normal text, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-21/05-all.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The page behind the comic is a cool grey-green, while the top bar and bottom strip are warm cream. The mismatch looks like a piece of a different color theme.  
-  Seen on a small phone, normal text, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-21/05-comic.jpg)
-- **Small detail** - Settings. The 'Settings' title at the top left is clipped along its bottom edge, so the descenders of the letters are cut off.  
-  Seen on the unfolded Fold, text at 130%, day, Newsprint theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-21/06-settings.jpg)
-- **Small detail** - Settings. The 'Downloads & offline' row at the bottom has its subtitle text cut off by the bottom edge of the screen.  
-  Seen on the unfolded Fold, text at 130%, day, Newsprint theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-21/06-settings.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top of the list, the section label above "Next up" ("5 STORIES") is sliced in half by the header bar, so only the bottom of the letters shows.  
-  Seen on a phone, text at 115%, night, Black & White theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-21/07-daily-lower.jpg)
-- **Small detail** - The Daily, at the top. The Edition tab in the bottom bar has no small square badge, while the same tab shows one on the All and Saved screens, so the bar is inconsistent from screen to screen.  
-  Seen on a small phone, normal text, night, High Contrast theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-21/08-daily.jpg)
-
 ---
-Tonight's photographs, all of them: [nights/2026-12-27](nights/2026-12-27). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
+Tonight's photographs, all of them: [nights/2026-12-28](nights/2026-12-28). The situations change every night, so a fault can come and go with the screen, text size or theme it needs.
