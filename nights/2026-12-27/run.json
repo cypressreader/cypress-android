@@ -1,47 +1,47 @@
 {
- "at": "2026-12-27T22:43:00.739Z",
- "app": "1.514",
- "web": "2026.12.27b",
- "day": 20814,
+ "at": "2026-12-28T01:27:03.226Z",
+ "app": "1.515",
+ "web": "2026.12.27c",
+ "day": 20815,
  "situations": [
   {
    "n": 1,
-   "says": "a phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling on",
+   "says": "a small phone, text at 130%, day, Black & White theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 2,
-   "says": "a small phone, normal text, day, Cypress theme, Smoother scrolling off",
+   "says": "the unfolded Fold, text at 115%, day, High Contrast theme, Smoother scrolling off",
    "errors": []
   },
   {
    "n": 3,
-   "says": "the unfolded Fold, normal text, night, Newsprint theme, Smoother scrolling on",
+   "says": "a phone, normal text, night, Sepia Rosewood theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 4,
-   "says": "a phone, text at 130%, night, Black & White theme, Smoother scrolling off",
+   "says": "a small phone, normal text, night, Cypress theme, Smoother scrolling off",
    "errors": []
   },
   {
    "n": 5,
-   "says": "a small phone, text at 115%, day, High Contrast theme, Smoother scrolling on",
+   "says": "the unfolded Fold, text at 130%, day, Newsprint theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 6,
-   "says": "the unfolded Fold, normal text, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost",
+   "says": "a phone, text at 115%, day, Black & White theme, Smoother scrolling off, then the connection is lost",
    "errors": []
   },
   {
    "n": 7,
-   "says": "a phone, normal text, night, Cypress theme, Smoother scrolling on, only one site",
+   "says": "a small phone, normal text, night, High Contrast theme, Smoother scrolling on, only one site",
    "errors": []
   },
   {
    "n": 8,
-   "says": "a small phone, text at 130%, night, Newsprint theme, Smoother scrolling off, no sites yet",
+   "says": "the unfolded Fold, normal text, night, Sepia Rosewood theme, Smoother scrolling off, no sites yet",
    "errors": []
   }
  ],
@@ -58,14 +58,24 @@
    "situation": 1,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The first card's 'COURIER' label sits right under the tab line with almost no gap, and its '+13 more sites' line is indented differently from the lines above it. The check mark floats at the lower right, away from the text it belongs to."
+    }
+   ]
   },
   {
    "file": "01-all.jpg",
    "situation": 1,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The 'DEVELOPING' label and its chips run off the right edge and the second chip 'Rain 1' is cut off. The tabs row also shows a clipped 'Qui' chip. Both rows scroll sideways, so this is minor."
+    }
+   ]
   },
   {
    "file": "01-story.jpg",
@@ -93,16 +103,7 @@
    "situation": 1,
    "screen": "A story in Arabic, which reads from right to left",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the Arabic story's byline, the author's name sits at the right edge, but the time \"Today, 9:49 PM\" is in English and runs left to right. It looks slightly out of step with the right-to-left layout."
-    },
-    {
-     "how_bad": "small",
-     "what": "The paragraph mark (¶) under the Arabic text is centered, not aligned to the right edge where the right-to-left text starts. It looks out of place."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-saved.jpg",
@@ -123,7 +124,12 @@
    "situation": 2,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The text above \"Mondays\" and the two-column headlines at the foot of the cover sit very close to the edges of the dark card. The \"10 stories, then 30 more\" box is cramped, and its small chevron is a tiny tap target."
+    }
+   ]
   },
   {
    "file": "02-daily-lower.jpg",
@@ -132,8 +138,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "At the top, just under the header, a faded card fragment and a grey image stub show through and poke out above the 'Open the issue' card, which looks messy at the header edge."
+     "how_bad": "ugly",
+     "what": "In the left column, the \"Team wins\" card's footer is cramped. The \"+13 more sites\" line sits directly under \"52 min ago\" instead of on the same row, as it does in the Schools card, and it is indented differently from the text above it."
     }
    ]
   },
@@ -163,12 +169,7 @@
    "situation": 2,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The comic page background is a cool grey-white that does not match the warm cream of the header and bottom bar, so the page looks like it belongs to a different theme."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "02-saved.jpg",
@@ -182,19 +183,19 @@
    "situation": 2,
    "screen": "Settings",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The selected \"Black & White\" theme tile is outlined in gold. That color belongs to a different theme and does not fit the High Contrast black-and-white look."
+    }
+   ]
   },
   {
    "file": "03-daily.jpg",
    "situation": 3,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "The Daily cover's dark block is bordered by a thin light outline, and the cover photo is inset with an uneven margin, so it does not line up with the text column or the card edges."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "03-daily-lower.jpg",
@@ -204,7 +205,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "In the story list, the small grey square markers next to the site names (Beacon, Ledger, Signal) are dull and read as empty placeholders. The green check marks sit slightly off the right text edge."
+     "what": "The big headline at the top of the list is sliced off right under the tabs, so only the bottom half of \"its east wing\" shows. It looks clipped, though this is a normal scroll position."
     }
    ]
   },
@@ -222,8 +223,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "ugly",
-     "what": "In the left list, the focused story card has a heavy white double outline that looks crowded and sits close to the screen edge, almost touching the left side of the list."
+     "how_bad": "small",
+     "what": "The large red drop-cap \"O\" at the start of the first paragraph is much bigger than the text beside it. It leaves a visible gap after the letter, so \"Officials\" reads as \"O fficials\"."
     }
    ]
   },
@@ -263,7 +264,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The cover's list of stories shows only two headlines, with a big empty gap between the date and the 'PANELS' cover story, so the cover looks sparse. This is minor."
+     "what": "The cover picture on the Daily screen sits inside the gold frame but its right edge looks cut off and does not line up with the frame. A thin sliver of a different picture shows at the right edge."
     }
    ]
   },
@@ -321,14 +322,24 @@
    "situation": 5,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "In the dark Daily cover, the card with \"10 stories, then 30 more\" has its small chevron pushed against the right edge and partly cut off. The card is also narrower than the cover's content width, so it looks misaligned."
+    }
+   ]
   },
   {
    "file": "05-daily-lower.jpg",
    "situation": 5,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "In the story rows, the \"39 min ago · 2-min read\" line and the \"+13 more sites\" line wrap onto two lines with different left indents and uneven spacing. The meta lines look misaligned across the rows."
+    }
+   ]
   },
   {
    "file": "05-all.jpg",
@@ -342,7 +353,12 @@
    "situation": 5,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "In the left list, the dark highlighted card on \"Council approves the harbor plan\" sits slightly wider than the other content and has a double border. It looks misaligned with the column edges."
+    }
+   ]
   },
   {
    "file": "05-search.jpg",
@@ -363,12 +379,7 @@
    "situation": 5,
    "screen": "A story in Arabic, which reads from right to left",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the right-to-left Arabic story, the byline line puts the English time \"Today, 9:51 PM\" on the left and the Arabic author name on the right, so the mixed text looks slightly uneven. The picture below also sits in a wide empty gap before the footer."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "05-saved.jpg",
@@ -389,31 +400,26 @@
    "situation": 6,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The right-hand cover pane has a large empty gap between the masthead and the 'Also today' card. The card floats in the middle of blank space."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-daily-lower.jpg",
    "situation": 6,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The first story at the top is cut by the header, with its section label hidden. The summary text is light grey on a light grey background and reads faintly."
+    }
+   ]
   },
   {
    "file": "06-all.jpg",
    "situation": 6,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "On the left list there is a large blank gap between the cover story card and the 'Last hour' heading. The spacing looks uneven and leaves a hole."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-story.jpg",
@@ -423,7 +429,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The first paragraph's drop cap 'O' is set apart from the rest of its word, so the text reads 'O fficials'. The big letter also sits lower than the first line."
+     "what": "The drop cap \"O\" at the start of the first paragraph is much larger than the text beside it and sits low. It leaves the word \"Officials\" split from its first letter and the opening lines indented unevenly."
     }
    ]
   },
@@ -432,12 +438,7 @@
    "situation": 6,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The search field underline stops short of the search icon and the left list is inset differently from the header. The result rows start with a different left margin than the header, so they look slightly misaligned."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-saved.jpg",
@@ -475,7 +476,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The cover story headline is drawn with uneven line breaks. The second line ends short and leaves a ragged gap before the third line, so the block looks slightly off compared with the summary below it."
+     "what": "The 'Sections' chip is followed by a wider gap before 'For you' than the gap between the other chips, so the chip row spacing is uneven."
     }
    ]
   },
@@ -533,19 +534,14 @@
    "situation": 8,
    "screen": "Settings",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The title \"Settings\" at the top left has its lower edge slightly clipped, so the descenders of the \"g\" look cut off."
-    }
-   ]
+   "seen": []
   }
  ],
  "looked": {
   "model": "claude-sonnet-5-5",
   "screens": 60,
-  "read": 114516,
-  "wrote": 1298,
+  "read": 113261,
+  "wrote": 1362,
   "cost": 0.24
  }
 }
