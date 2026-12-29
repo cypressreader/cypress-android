@@ -1,8 +1,8 @@
 # A second look at the app change
 
-Read Dec 29, 2:40 PM Pacific, against `origin/main` (636 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 29, 3:01 PM Pacific, against `origin/main` (6,852 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** When requestIdleCallback is missing, the fallback f=>f() runs the heavy grouping immediately inside the timer, and it ignores the timeout argument, so the work is not deferred to a quiet moment.  
-  `(window.requestIdleCallback||(f=>f()))(()=>{try{if(!group.k)group(list)}catch(e){}},{timeout:3000})`
-- **Likely wrong:** The early return skips stories that share fewer than two words, which drops valid matches whenever the headline has only one significant word, so such stories can never be grouped.  
-  `if(k<2&&!(dk&&deskCov(b)===dk))return}`
+- **Likely wrong:** Reader-visible text uses the banned word "free".  
+  `<small>The fonts and free software inside CyPress</small>`
+- **Likely wrong:** The normal-style faces still point at the old 400 static files while declaring weight range 200-900, so weights 350 and 600 are synthesized rather than real variable weights.  
+  `4';font-style:italic;font-weight:200 900;font-display:swap;src:url(fonts/SourceSerif4-italic-200-900-latin-ext.woff2)`
