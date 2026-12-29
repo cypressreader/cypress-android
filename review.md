@@ -1,10 +1,8 @@
 # A second look at the app change
 
-Read Dec 29, 9:49 AM Pacific, against `origin/main` (10,312 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 29, 9:57 AM Pacific, against `origin/main` (19,942 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** The alt button (Email instead) clears the kept text, and every button including Cancel deletes it, so words typed in a long box are lost even when the box is dismissed with Back-like paths; the comment says only Cancel and the main button clear them.  
-  `if(b&&b.dataset.a==='2'&&o.input)o.value=d.querySelector('#ask-i').value;if(b){if(o.keep)delete ASKD[o.keep];`
-- **Likely wrong:** LAYER is a name the change does not show and is likely misspelled or not the layer list used by pushLayer and dropLayer, which would throw when opening find.  
-  `if(b.hidden||!LAYER.includes('find')){b.hidden=false;pushLayer('find')}const`
-- **Likely wrong:** firstTry returns immediately if S.offline is true, but the online event handler may fire while S.offline is still set, so the first retry never runs.  
-  `if(noneYet()){firstTry(3);return}if(S.offline||FROZEN||out<3e4`
+- **Likely wrong:** The old code only set the rate when d.length>=3 and used a local list; now postRate(l) runs unconditionally and a later replace chain with 'Only a few times' text appears mangled, likely producing wrong or undefined rate text.  
+  `hit.rate=postRate(l).replace(/^about (\d+) /,'About $1`
+- **Likely wrong:** Back-handling for the 'fcs' layer: focusTog(true) toggles focus, but if focus was already closed by the Focus button, a stale layer remains and Back would turn focus mode on again.  
+  `if(top==='find'){closeFind(true);return}if(top==='fcs'){focusTog(true);return}`
