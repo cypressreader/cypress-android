@@ -230,6 +230,7 @@ const GRAVE_NOTE='This is a grave story about loss of life. The painting must be
  +'at most ONE page of the whole issue. No sign or lettering on the building. Never the event as it happens, a weapon, '
  +'blood, police tape, a lock or chain, or any symbol that makes a point about it.';
 const FLOWERS=/\b(flowers?|bouquets?|wreaths?|candles?)\b/i;let flowered=0;/* one page an issue */
+const VISUAL=/\b(painter|painters|painting|paintings|watercolou?rs?|artworks?|exhibitions?|sculpt(?:or|ors|ure|ures)|photograph(?:er|ers|s|y)?|illustrators?|illustrations?|murals?|cartoonist|comics?|graphic novel|portraits?|art museum|museum of (?:modern )?art|(?:visual|street|pop) artists?|films?|movies?|trailer|box office|animat(?:ed|ion|or)|architects?)\b/i;
 /* A REAL ANIMAL: the word must stand in the story's own headline as well as in the idea, never on a sports page */
 const CREATURE=/\b(tigers?|lions?|leopards?|cheetahs?|jaguars?|elephants?|rhinos?|hippos?|giraffes?|zebras?|bears?|pandas?|wol(?:f|ves)|fox(?:es)?|deer|moose|elk|bison|horses?|cows?|cattle|sheep|goats?|pigs?|dogs?|puppy|puppies|cats?|kittens?|rabbits?|squirrels?|beavers?|otters?|seals?|walrus(?:es)?|whales?|orcas?|dolphins?|sharks?|octopus(?:es)?|fish|salmon|eels?|crabs?|turtles?|tortoises?|crocodiles?|alligators?|lizards?|snakes?|frogs?|toads?|birds?|eagles?|hawks?|falcons?|owls?|crows?|ravens?|parrots?|penguins?|geese|goose|ducks?|swans?|chickens?|hens?|gulls?|seabirds?|storks?|flamingos?|monkeys?|apes?|gorillas?|chimpanzees?|orangutans?|lemurs?|koalas?|kangaroos?|camels?|llamas?|bats?|bees?|butterfl(?:y|ies)|moths?|beetles?|ants?|spiders?|snails?)\b/ig;
 const root1=w=>w.toLowerCase().replace(/ves$/,'f').replace(/ies$/,'y').replace(/s$/,'');
@@ -412,6 +413,9 @@ const key=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;retu
  for(const e of f.editions||[])for(const s of e.sections||[])for(const st of s.stories||[]){
   if(NEVER.has(s.name))continue;
   if(st.photo&&st.photo.url&&!require('./cover').agency(st.photo))continue;/* a real photograph always wins - unless a news agency's (cover.js AGENCY): that story is painted */
+  /* NEVER A PAINTING OF OURS BESIDE SOMEBODY'S ART (release exam news-7: a page about the painter Charles Burchfield carried a machine's painting, and a reader
+     takes it for his). A story about a visual work or its maker prints the publisher's picture or none; one painted before the rule loses it */
+  if(VISUAL.test(st.h||st.t||'')||(st.tags||[]).some(t=>/^(art|arts|painting|photography|film|movies|sculpture|illustration|design|architecture)$/i.test(t))||VISUAL.test(st.dek||'')&&/^(Culture|Review|From the archive|Life|Ideas|Obituary)$/.test(s.name)){delete st.art;continue}
   if(st.art&&st.art.url&&!REDRAW)continue;/* a drawing already passed an eye: do not spend it again */
   jobs.push({e:e.id,section:s.name,st,big:s.stories[0]===st});/* the story the section opens on */
  }

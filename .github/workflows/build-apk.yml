@@ -138,6 +138,7 @@ jobs:
           done
           node scripts/edition/edit.js --selfcheck | tail -1
           node scripts/edition/extras.js --selfcheck | tail -1 || bad=1
+          node scripts/edition/event.js --selfcheck > /dev/null && node scripts/edition/both.js --selfcheck > /dev/null || bad=1
           node scripts/edition/week.js --selfcheck | tail -1 || bad=1
           node scripts/edition/brief.js --selfcheck | tail -1 || bad=1
           node scripts/edition/tools.js --selfcheck | tail -1 || bad=1

@@ -231,6 +231,8 @@ function coverOf(sections){
   s.stories.forEach((st,ti)=>all.push({st,lead:[si,ti],n:st.n||1}))});
  if(!all.length)return{lead:[0,0],story:null};
  all.sort((a,b)=>b.n-a.n);
+ /* the day's one big event leads when it is in the book (event.js) */
+ const ev=cand.event,on=all.filter(p=>p.n>=3&&require('./event').about(p.st.t,ev));if(on.length)all.splice(0,all.length,...on);
  const top=all[0];
  const coverable=p=>p.st.photo&&p.st.photo.w>=1600&&p.st.photo.h&&p.st.photo.w>=p.st.photo.h;
  /* How far the cover may step down to find a photograph. One newsroom was too tight: on 26 November the lead
@@ -372,7 +374,7 @@ const leadStory=built[0]?built[0].leadStory:null;
 
 const shape=e=>({
  id:e.id,name:e.name,regions:e.regions||[],fallback:!!e.fallback,
- cover:{lead:e.lead,mood:'ordinary',shape:SHAPES[dayN%SHAPES.length],accent:null,
+ cover:{...(cand.event?{event:cand.event}:{}),lead:e.lead,mood:'ordinary',shape:SHAPES[dayN%SHAPES.length],accent:null,
   photo:(()=>{const p=e.leadStory&&e.leadStory.photo;return p&&p.w>=1600?p:null})(),
   logo:dayN%2?'ghost':'top',
   photoNote:(e.leadStory&&e.leadStory.photo&&e.leadStory.photo.w>=1600)
@@ -399,10 +401,11 @@ const file={
     signed Cy. Every machine-made thing is still named here, and each is labeled where it appears. */
  method:[
   'A story is big when separate news companies report it. Two desks of one company count once, and so does the same headline printed twice.',
+  'When many reports are about one event, they are added up, and the cover goes to a story about it.',
   'The cover goes to a big story of the day with a photograph good enough to print, or to the biggest one with a painting made for it.',
   'The sections: '+(built[0]?built[0].sections.filter(x=>x.stories.length).map(x=>x.name).join(', '):'')+'.',
   'Each section has a fixed number of places. On a quiet day it runs short, and a section with more to say may take the place.',
-  'No site is printed more than twice in an edition.',
+  'As a rule, no news company is printed more than twice in an edition.',
   'An automatic editor opens and reads every story before it is printed, by written rules. It may only refuse a story, never rewrite one.',
   'A story that cannot be read, is behind a paywall or a sign-in, or has fewer than three paragraphs or 120 words is left out.',
   'A headline is the publisher’s own. Only a label or the site’s name hung on it is taken off, and one sent With Every Word Capitalized is set like the others.',

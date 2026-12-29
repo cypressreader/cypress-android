@@ -23,7 +23,7 @@
  *   node scripts/edition/pick.js --json cand.json     # write the candidates for gather.js
  *   node scripts/edition/pick.js --hours 48           # how far back a story may be (default 36)
  */
-const {company}=require('./company'),{USA,USPLACE,LANDS}=require('./places');
+const {company}=require('./company'),{bigEvent,about}=require('./event'),{USA,USPLACE,LANDS}=require('./places');
 const fs=require('fs'),path=require('path'),https=require('https'),{openApp}=require('./app');
 
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
@@ -136,6 +136,7 @@ const newsNot=new RegExp(SPORTY.source+'|'+GOSSIP.source+'|'+DEATH.source,'i');
    28 November it LED on "Vance and Rubio learn the price of loyalty to Trump" (politics, from Axios Markets'
    feed) and carried "Chinese military tests new Taiwan landing tactics". Same answer as Food and Science: the
    headline has to be about the desk's own subject. */
+const CRYPTO=/\b(crypto\w*|bitcoin|btc|ethereum|ether|stablecoins?|blockchain|dogecoin|solana|xrp|nfts?|mt\. gox|coinbase|binance|memecoins?)\b/i;
 const MONEY=/\b(markets?|stocks?|share price|shares (fall|fell|rise|rose|jump|slump|drop|surge|soar|slide|tumble|gain|plunge|climb|hit)\w*|shareholders?|earnings|profits?|revenue|sales|banks?|banking|econom(y|ic|ies|ists?)|inflation|interest rates?|recession|gdp|the fed|federal reserve|central bank|tariffs?|trade (deal|war|talks|deficit)|exports?|imports?|jobs report|unemployment|layoffs?|job cuts|hiring|merger|acquisitions?|acquires?|takeover|buyout|ipo|investors?|investment|funding|valuation|oil prices?|crude|opec|compan(y|ies)|corporate|ceo|cfo|startup|retailers?|retail|consumers?|spending|budget|deficit|debt|bonds?|treasur(y|ies)|tax(es)?|workers|strike|unions?|wages?|pay rise|housing market|mortgages?|rents?|crypto|bitcoin|currency|dollar|euro|yen|bankrupt\w*|antitrust|regulators?|supply chain|factory|manufactur\w+|airlines?|automakers?|carmakers?|chipmakers?|insurers?|pension funds?)\b|[$\u00a3\u20ac\u00a5]\s?\d|\b\d[\d.,]*\s?(bn|billion|million|trillion)\b/i;
 /* "shares" alone let in "Rumer Willis shares touching moment with dad Bruce", and "million" alone let in "A million
    satellites?" - both on the first live International pick. A share is a business word when it MOVES, and a
@@ -570,8 +571,10 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
  const tab=await app.ctx.newPage();
  /* each edition picks from the same groups with its own desk */
  const editions=[];
+ /* the day's one big event, its pieces added up (event.js): the Explainer looks for a story about it first, in both editions, and the cover prefers it */
+ const EV=bigEvent(groups.map(g=>({t:g.title,n:g.n})));if(EV)console.log('the day\'s big event: '+EV.w+' ('+EV.k+' pieces, '+EV.n+' reports)');
  for(const E of EDITIONS){
-  const used=new Set(),accepted=[],sections=[],spoke=new Map();
+  let coins=0;const used=new Set(),accepted=[],sections=[],spoke=new Map();
   /* WHO CHOOSES FIRST. The desks print in the order they are written, but they do not all choose in that
      order. The Obituary desk goes first, because the day's biggest death belongs on the obituary page: on
      26 November the Home desk took Andy Taylor's death (11 newsrooms) as news and the Obituary page was left
@@ -582,7 +585,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
   const got=new Map();
   for(const d of order){
    const mine=[];
-   for(let g of groups){
+   for(let g of EV&&d.name==='Explainer'?[...groups.filter(g=>about(g.title,EV)),...groups.filter(g=>!about(g.title,EV))]:groups){
     if(mine.length>=d.n)break;
     if(used.has(g.link)||stale(d,g)||!(g=fresh(d,ourLead(d,g)))||used.has(g.link)||PASS(d,g,mine,E.id,groups[0]))continue;
     /* a desk that is a kind of story only takes a headline that is that kind */
@@ -607,7 +610,9 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
        passed as something else. */
     {const T=ownWords(g.title,g.outlet);if(T!==g.title&&(notAStory(T,g.link)||(T||'').trim().split(/\s+/).length<3||(d.find&&!d.find.test(T))||(d.not&&d.not.test(T))||(d.abroad&&USPLACE.test(T))))continue}
     /* no outlet speaks more than twice in one edition, however loud its feed is */
-    if((spoke.get(g.outlet)||0)>=2)continue;
+    if((spoke.get(company(g.outlet))||0)>=2)continue;/* by company: two Guardian desks printed three (28 Dec 2026) */
+    /* one crypto story in an issue unless ten newsrooms carry it, and it never opens Business (it was three of five, 28 Dec 2026) */
+    const coin=(g.n||1)<10&&CRYPTO.test(g.title||'');if(coin&&(coins||d.name==='Business'&&!mine.length))continue;
     /* one story per outlet per section: a desk whose other feeds went quiet would otherwise fill its whole
        section from whichever outlet publishes most often. A section that cannot be filled from different
        outlets runs short, which the method page allows and a reader reads as a quiet day. */
@@ -617,7 +622,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
        now, while there is still another candidate to fall back on if it does not resolve */
     if(!await resolve(tab,page,g)){used.add(g.link);continue}
     mine.push(g);accepted.push({title:g.title,link:g.link,feedId:g.feedId});
-    spoke.set(g.outlet,(spoke.get(g.outlet)||0)+1);
+    spoke.set(company(g.outlet),(spoke.get(company(g.outlet))||0)+1);if(coin)coins++;
     /* a group's other outlets are the same story: using one spends them all inside THIS edition */
     used.add(g.link);for(const m of g.more)if(m.l)used.add(m.l);
    }
@@ -649,12 +654,14 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
        its furniture off. "I, dishwasher | November 28th 2026" reached Business on a live pick that way, having
        passed as something else. */
     {const T=ownWords(g.title,g.outlet);if(T!==g.title&&(notAStory(T,g.link)||(T||'').trim().split(/\s+/).length<3||(d.find&&!d.find.test(T))||(d.not&&d.not.test(T))||(d.abroad&&USPLACE.test(T))))continue}
-    if((spoke.get(g.outlet)||0)>=2)continue;
+    if((spoke.get(company(g.outlet))||0)>=2)continue;/* by company: two Guardian desks printed three (28 Dec 2026) */
+    /* one crypto story in an issue unless ten newsrooms carry it, and it never opens Business (it was three of five, 28 Dec 2026) */
+    const coin=(g.n||1)<10&&CRYPTO.test(g.title||'');if(coin&&(coins||d.name==='Business'&&!mine.length))continue;
     if(mine.some(x=>x.o===g.outlet||x.outlet===g.outlet))continue;
     if(await isRepeat(accepted,g))continue;
     if(!await resolve(tab,page,g)){used.add(g.link);continue}
     accepted.push({title:g.title,link:g.link,feedId:g.feedId});
-    spoke.set(g.outlet,(spoke.get(g.outlet)||0)+1);
+    spoke.set(company(g.outlet),(spoke.get(company(g.outlet))||0)+1);if(coin)coins++;
     used.add(g.link);for(const m of g.more)if(m.l)used.add(m.l);
     mine.push({t:ownWords(g.title,g.outlet),o:g.outlet,l:g.link,n:g.n,
      dek:g.summary||'',img:g.img||'',date:g.date,outlets:g.outlets,...(g.by?{by:g.by}:{}),
@@ -716,7 +723,7 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     or three groups; the desk reads this list to find them and add their newsrooms to the story's count. */
  const rest=groups.filter(g=>g.n>=2&&now-(g.date||now)<168*HOUR).sort((a,b)=>b.n-a.n).slice(0,250).map(g=>({t:ownWords(g.title,g.outlet),l:g.link,n:g.n,outlets:g.outlets}));
  if(OUT){fs.writeFileSync(OUT,JSON.stringify({picked:new Date().toISOString(),hours:HOURS,sampled,
-   lead:lead?[lead.si,lead.ti]:null,sections,editions,pool:rest},null,1));console.log('written to '+OUT)}
+   lead:lead?[lead.si,lead.ti]:null,sections,editions,event:EV,pool:rest},null,1));console.log('written to '+OUT)}
  await app.close();
  process.exit(total<10?2:0);
 })();

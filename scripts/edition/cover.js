@@ -89,10 +89,13 @@ function openOnPicture(e){let moved=0;
  return moved}
 
 const FRONT_MIN=800,FRONT=['Home','World','Around the world','America','Business','Science & Health','Tech'];
-function choose(e){
+/* THE DAY'S ONE BIG EVENT COMES FIRST (release exam news-4): with a story about it in the book, the cover is chosen among those; only when none of
+   them has a picture or a drawing does the rest of the issue get its turn */
+function choose(e){const ev=e.cover&&e.cover.event;if(ev){const r=choose0(e,ev);const g=r.pick||r.step==='drawn'||!r.top?null:choose0(e);if(!g&&r.top||g&&!g.pick)return{...r,ev};return g||choose0(e)}return choose0(e)}
+function choose0(e,ev){
  const all=[];
  (e.sections||[]).forEach((s,si)=>{if(NOT_COVER.has(s.name))return;
-  (s.stories||[]).forEach((st,ti)=>all.push({st,lead:[si,ti],n:st.n||1,sec:s.name}))});
+  (s.stories||[]).forEach((st,ti)=>{if(!ev||(st.n||1)>=3&&FRONT.includes(s.name)&&require('./event').about(st.h||st.t,ev))all.push({st,lead:[si,ti],n:st.n||1,sec:s.name})})});
  if(!all.length)return{step:'type',why:'the edition has no story that may lead'};
  all.sort((a,b)=>b.n-a.n);
  const top=all[0],near=all.filter(p=>p.n>=top.n-3);
@@ -150,7 +153,7 @@ function apply(e){
  if(r.pick&&r.pick.lead[1]>0){const st=e.sections[r.pick.lead[0]].stories,[x]=st.splice(r.pick.lead[1],1);st.unshift(x);r.pick.lead=[r.pick.lead[0],0]}
  if(r.pick){e.cover.lead=r.pick.lead;e.cover.photo=r.pick.st.photo;if(r.frame)e.cover.frame=true;else delete e.cover.frame}
  else{e.cover.photo=null;delete e.cover.frame;if(r.top){/* a drawn or bare cover's story opens its section too */const[si,ti]=r.top.lead,st=e.sections[si].stories;if(ti>0&&e.sections[si].name!=='Obituary')st.unshift(st.splice(ti,1)[0]);e.cover.lead=[si,e.sections[si].name==='Obituary'?ti:0]}}
- e.cover.photoNote=NOTE[r.step](r);
+ e.cover.photoNote=r.ev&&r.pick?'The cover goes to the biggest event of the day, which '+r.ev.k+' separate stories were about. This one was carried by '+r.pick.n+' newsrooms, with a photograph looked at before it was printed.':NOTE[r.step](r);
  return{...r,moved:!!(r.pick&&!same),opened};
 }
 
@@ -160,6 +163,8 @@ if(process.argv.includes('--selfcheck')){
  const ph=(w,h,extra)=>({url:'https://x.example/p.jpg',credit:'A. Photographer',w,h,clear:MARKS.slice(),people:false,...extra});
  const iss=(stories,draw)=>({cover:{lead:[0,0],...(draw?{draw:{url:'we-art/c.jpg',w:942,h:942}}:{})},sections:[{name:'Home',stories},{name:'Back page',stories:[{t:'A standing page',n:99,photo:ph(4000,2000)}]}]});
  /* the section opens on its pictured story first, so a pictured story is at index 0 by the time the cover is chosen */
+ {const c=[{t:'Putin admits missile entered Finland',n:30,photo:ph(2400,1350)},{t:'Cuba condemns the strikes',n:12,photo:ph(1920,1080)}],a=iss(c);a.cover.event={w:'cuba',k:9,n:90};const b=iss([c[0],{t:'Cuba condemns the strikes',n:12}]);b.cover.event=a.cover.event;
+  if(choose(a).pick.st.t!==c[1].t||choose(b).pick.st.t!==c[0].t){console.log('  FAIL the day\'s biggest event takes the cover when it has a picture');process.exit(1)}}
  const cases=[
   ['the lead has a cover-size photograph',iss([{t:'Lead',n:12,photo:ph(2400,1350)},{t:'Other',n:10}]),'near-big',[0,0],false],
   ['a story within three of the lead has one',iss([{t:'Lead',n:12},{t:'Close',n:9,photo:ph(1920,1080)}]),'near-big',[0,0],false],
