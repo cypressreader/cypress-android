@@ -63,6 +63,9 @@ public class CyNativePlugin extends Plugin {
     /** Sites whose bot check runs from another address; everything else from other companies is blocked in the hidden browser. */
     // datadome.co (9 Dec 2026): Reuters' check runs from there; without it the check never finished and Reuters never opened
     private static final String[] CHECK_HOSTS = {"challenges.cloudflare.com", "captcha-delivery.com", "datadome.co", "hcaptcha.com", "perimeterx.net", "px-cdn.net", "px-cloud.net"};
+    /* THE PLAY STORE COPY (release exam store-1, David, 29 Dec 2026): scripts/prepare_android.py --play turns this to true. That copy
+       reads secure pages only and never waits for, loads or shows a site's robot check: the story page offers the site instead. */
+    private static final boolean PLAY = false;
     private final java.util.ArrayDeque<PluginCall> bQueue = new java.util.ArrayDeque<>();
     private boolean bBusy = false;
 
@@ -72,7 +75,7 @@ public class CyNativePlugin extends Plugin {
     @PluginMethod
     public void browserFetch(PluginCall call) {
         String url = call.getString("url", "");
-        if (!url.startsWith("https://") && !url.startsWith("http://")) { call.reject("bad address"); return; }
+        if (!url.startsWith("https://") && (PLAY || !url.startsWith("http://"))) { call.reject("bad address"); return; }
         synchronized (bQueue) {
             if (bQueue.size() >= 2) { call.reject("busy"); return; } // a third waiting page would time out on the app side before its turn; it is asked again on the next refresh instead
             bQueue.add(call);
@@ -131,31 +134,37 @@ public class CyNativePlugin extends Plugin {
             ws.setUserAgentString(chromeUa(getContext()));
             android.webkit.CookieManager.getInstance().setAcceptCookie(true);
             w.layout(0, 0, 1080, 1920);
-            // only our own script knows this word, so the page's scripts can't hand back text of their own
-            final String tok = Long.toHexString(new java.security.SecureRandom().nextLong());
-            w.addJavascriptInterface(new Object() {
-                @android.webkit.JavascriptInterface
-                public void done(String k, String t) {
-                    if (!tok.equals(k)) return;
-                    got[0] = t == null ? "" : t;
-                    h.post(fin[0]);
-                }
-            }, "CyGrab");
+            // The page gets NO line into the app (Google Play names an added JavaScript interface on unknown pages as a violation):
+            // our script leaves the text under a random name in the page, and the app comes to read it.
+            final String key = "cy" + Long.toHexString(new java.security.SecureRandom().nextLong());
+            final Runnable[] read = new Runnable[1];
+            read[0] = () -> {
+                if (done[0]) return;
+                w.evaluateJavascript("window['" + key + "']||null", v -> {
+                    if (done[0]) return;
+                    Object t = null;
+                    try { if (v != null) t = new org.json.JSONTokener(v).nextValue(); } catch (Throwable e) { /* asked again */ }
+                    if (t instanceof String) { got[0] = (String) t; fin[0].run(); }
+                    else { h.removeCallbacks(read[0]); h.postDelayed(read[0], 250); }
+                });
+            };
             // 'human': a check that wants a person (a captcha frame); 'wait': a check still running; else the page is read.
             // The page is fetched again with its cookies; if that comes back short, the page as drawn is taken instead.
             final String grab = "(function(){var t=document.title||'';"
                 + "if(document.querySelector('iframe[src*=\\\"captcha-delivery.com\\\"],iframe[src*=\\\"hcaptcha.com\\\"],iframe[src*=\\\"challenges.cloudflare.com\\\"],#px-captcha'))return 'human';"
                 + "if(/just a moment|attention required|checking your browser|verify you are human|please wait|one more step|access to this page has been denied/i.test(t))return 'wait';"
-                + "fetch(location.href,{credentials:'include'}).then(function(r){return r.ok?r.text():''}).then(function(x){var d=document.documentElement.outerHTML;CyGrab.done('" + tok + "',x&&x.length>d.length/3?x:d)},function(){CyGrab.done('" + tok + "',document.documentElement.outerHTML)});return 'ok'})()";
+                + "fetch(location.href,{credentials:'include'}).then(function(r){return r.ok?r.text():''}).then(function(x){var d=document.documentElement.outerHTML;window['" + key + "']=x&&x.length>d.length/3?x:d},function(){window['" + key + "']=document.documentElement.outerHTML});return 'ok'})()";
             final Runnable[] check = new Runnable[1];
             check[0] = () -> {
                 if (done[0]) return;
                 w.evaluateJavascript(grab, v -> {
                     if (done[0] || v == null) return;
                     boolean human = v.contains("human"), wait = v.contains("wait");
+                    if (PLAY && (human || wait)) { fin[0].run(); return; }
                     if (wait) waits[0]++;
                     if (show && shown[0] == null && (human || waits[0] >= 4)) putOnScreen(w, shown, fin, h);
                     if (human || wait) h.postDelayed(check[0], 1500);
+                    else { h.removeCallbacks(read[0]); h.postDelayed(read[0], 100); }
                 });
             };
             w.setWebViewClient(new android.webkit.WebViewClient() {
@@ -176,7 +185,7 @@ public class CyNativePlugin extends Plugin {
                 public android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView view, android.webkit.WebResourceRequest req) {
                     String rh = req.getUrl().getHost() == null ? "" : req.getUrl().getHost().toLowerCase(Locale.ROOT);
                     if (rh.equals(host) || rh.endsWith("." + host) || host.endsWith("." + rh)) return null;
-                    for (String c : CHECK_HOSTS) if (rh.equals(c) || rh.endsWith("." + c)) return null;
+                    if (!PLAY) for (String c : CHECK_HOSTS) if (rh.equals(c) || rh.endsWith("." + c)) return null;
                     return new android.webkit.WebResourceResponse("text/plain", "utf-8", new java.io.ByteArrayInputStream(new byte[0]));
                 }
             });

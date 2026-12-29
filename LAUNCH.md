@@ -44,8 +44,8 @@ followed site won't open or is unreadable; audio stops by itself; a button does 
 Claude:
 - [ ] Look into the 3 open reports and the 14 errors from 1.504
 - [ ] Clear the "looks wrong" items from the nightly check-up
-- [ ] Make the store build stop loudly if it fails (today a failure is ignored)
-- [ ] Change the listing drafts to "no purchases" (they say Yes to a subscription)
+- [x] Make the store build stop loudly if it fails (today a failure is ignored)
+- [x] Change the listing drafts to "no purchases" (they say Yes to a subscription)
 - [ ] Retake the store pictures from the final version
 - [ ] Prepare the website's Google Play button, switched on only on launch day
 - [ ] Fix the share page for people not on Android (it offers them a download they can't open)
@@ -67,6 +67,7 @@ David:
       (Applies to personal accounts opened after 13 Nov 2023.)
 
 Claude:
+- [ ] Download the store file of the chosen version the day it is built (GitHub keeps it 90 days)
 - [ ] Make the store file and fix what Google's own automatic device test finds
 - [ ] After the first upload, add Google's signing certificate to the website so links open in the app
 - [ ] Write the invite, a one-page "what to try" and a feedback summary for Google's questions

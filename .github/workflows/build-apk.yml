@@ -414,7 +414,7 @@ jobs:
           fi
 
       # Play Store: the store takes an app bundle (.aab) signed with this same key as its "upload key" (Play App Signing).
-      # Optional: if it fails, the phone download above still publishes.
+      # If it fails, the phone download above still publishes, and the last step turns the run red (release exam store-6).
       - name: Build the Play Store bundle
         continue-on-error: true
         env:
@@ -437,12 +437,12 @@ jobs:
           echo "AAB_OK=1" >> "$GITHUB_ENV"
 
       - name: Keep the Play Store bundle
-        if: env.AAB_OK == '1' && github.ref == 'refs/heads/main' # the only copy of the store bundle, so main's stay 30 days
+        if: env.AAB_OK == '1' && github.ref == 'refs/heads/main' # the only copy of the store bundle, so main's stay 90 days
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: cypress-play-bundle-${{ env.APP_LABEL }}
           path: cypress.aab
-          retention-days: 30
+          retention-days: 90 # the longest GitHub keeps one; the version chosen for launch is downloaded then (LAUNCH.md)
 
       - name: Keep the signed app with the build
         if: always()
@@ -564,3 +564,10 @@ jobs:
           # GitHub hands out the old marks.txt for up to five minutes (1.509 and 1.510 were answered with the version before): ask until it is this one
           grep -q "^${APP_LABEL} " marks.txt || { echo "Nothing to mark in ${APP_LABEL}"; exit 0; }
           for i in 1 2 3 4 5; do sleep 75; A=$(curl -s -m 30 -X POST https://cypressreader.com/api/built || true); echo "$A"; case "$A" in *"\"version\":\"${APP_LABEL}\""*) break;; esac; done
+
+      # LAST ON PURPOSE (release exam store-6): the phone download is out and everything about it is done; a missing store file still turns the run red, and GitHub writes to David.
+      - name: The Play Store bundle was made
+        if: ${{ success() && env.PREVIEW_BUILD != '1' && env.AAB_OK != '1' }}
+        run: |
+          echo "::error title=No Play Store file::The phone download is out as usual, but the Google Play file was not made or failed its safety check. See the step 'Build the Play Store bundle'."
+          exit 1

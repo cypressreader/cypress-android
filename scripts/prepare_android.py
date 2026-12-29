@@ -484,7 +484,13 @@ if PLAY_ONLY:
         x2 = re.sub(r'[ \t]*<uses-permission[^>]*REQUEST_INSTALL_PACKAGES[^>]*/>\r?\n?', '', x)
         if x2 != x:
             open(f, 'w', encoding='utf-8').write(x2)
-    say('Play Store version: in-app updates and the install permission removed')
+    # and it never waits for or shows a site's robot check (release exam store-1)
+    nat = os.path.join(PKG_DIR, 'CyNativePlugin.java')
+    j = open(nat, encoding='utf-8').read()
+    if j.count('boolean PLAY = false;') != 1 or 'addJavascriptInterface' in j:
+        die('Play build: the hidden browser could not be set to its Play Store rules.')
+    open(nat, 'w', encoding='utf-8').write(j.replace('boolean PLAY = false;', 'boolean PLAY = true;'))
+    say('Play Store version: in-app updates, the install permission and robot checks removed')
     print('Done.')
     sys.exit(0)
 

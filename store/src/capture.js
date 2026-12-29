@@ -58,6 +58,7 @@ const JOBS = [
     if (what.page) { await p.evaluate(n => { const g = document.querySelector('.we-pg[aria-label="' + n + '"]'), s = g.parentElement; s.scrollTo({ left: s.scrollLeft + g.getBoundingClientRect().left, behavior: 'instant' }); }, what.page); await p.waitForTimeout(1500); }
     /* no messages, hints or page arrows in a picture */
     await p.addStyleTag({ content: '#toast,.toast,#tipb,.tipb,.we-nv{display:none!important}' }); await p.waitForTimeout(250);
+    await p.evaluate(() => document.activeElement && document.activeElement.blur());/* no keyboard ring around a button */
     for (const f of files) await p.screenshot({ path: path.join(ROOT, f), ...(f.endsWith('.jpg') ? { type: 'jpeg', quality: 82 } : {}) });
     console.log(files.join('  ')); await c.close();
   };

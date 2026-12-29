@@ -301,6 +301,8 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       const c = await page.context().newCDPSession(page); c.send('Page.crash').catch(() => {}); await sleep(6000);
       const now = (await sx(`pidof ${PKG}`)).trim(); if (up !== now) throw new Error('the whole app ended with its page: ' + up + ' then ' + (now || 'nothing')); await attach(); await page.waitForSelector('#grid', { timeout: 60000 }) };
     await sx(`am force-stop ${PKG}`); await launch(); await attach(); await page.waitForSelector('#grid .card', { timeout: 60000 }); await sleep(3000);
+    /* the hidden browser reads a page with no line into the app (store-1) */
+    const got = await page.evaluate(async () => ((await CyN().browserFetch({ url: 'https://example.com/' })) || {}).text || ''); if (!/Example Domain/.test(got)) throw new Error('the hidden browser read nothing: ' + got.slice(0, 80));
     const was = await page.evaluate(() => { openReader(cur.find(a => a.link && !a.book)); return curA.link }); await sleep(4000);
     await kill(); await page.waitForFunction(() => document.querySelector('#rd').classList.contains('on') && curA, null, { timeout: 30000 });
     const now = await page.evaluate(() => curA.link); await sleep(2500); await shot(s, 'back');
