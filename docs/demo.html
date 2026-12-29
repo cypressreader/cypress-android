@@ -21112,9 +21112,11 @@ function sameRun(a,b){if(a.audio||b.audio||RUNNO.test(a.title)||RUNNO.test(b.tit
 function storyTimeline(a){
  const sg=wsig(a);if(sg.size<2)return [];
  const t0=a.date||Date.now(),seen=new Set([a.link]),titles=new Set([String(a.title||'').toLowerCase()]),out=[];
+ /* sameRun asks for two shared words, so a headline without two of them is passed over before it is studied: studying them all made each story open a fifth slower */const sw=[...new Set(sigW(a.title).filter(w=>!RUNW.test(w)).map(w=>w.replace(/(ies|es|s)$/,'')))],dk=deskCov(a);
  const test=b=>{
   if(!b||!b.date||seen.has(b.link)||Math.abs(b.date-t0)<2*36e5||Math.abs(b.date-t0)>14*864e5)return;
   const tt=String(b.title||'').toLowerCase();if(titles.has(tt))return;
+  {let k=0;for(const w of sw)if(tt.includes(w)&&++k>1)break;if(k<2&&!(dk&&deskCov(b)===dk))return}
   if(sameRun(a,b)){seen.add(b.link);titles.add(tt);out.push(b)}
  };
  for(const f of S.feeds)for(const b of (items[f.id]||[]))test(b);
