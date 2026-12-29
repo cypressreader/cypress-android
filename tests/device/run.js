@@ -316,7 +316,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     const was = await page.evaluate(() => { openReader(cur.find(a => a.link && !a.book)); return curA.title }); await sleep(5000); await shot(s, 'before');
     await kill(1); const key = was.replace(/[^A-Za-z ]+/g, ' ').trim().split(/ +/).filter(w => w.length > 3).slice(0, 3), says = async () => (await ui()).map(x => x.t || x.d).filter(Boolean).join(' | '), inStory = t => /\bListen\b/.test(t) && key.every(w => t.includes(w));
     let t = ''; for (const t0 = Date.now(); !inStory(t = await says());) { if (Date.now() - t0 > 40000) { await shot(s, 'notback'); throw new Error('the story did not come back; wanted ' + key + '; the screen says: ' + t.slice(0, 250)) } await sleep(1500) }
-    await shot(s, 'back'); s.info = { log: await gone(), story: 'same' };
+    await shot(s, 'back'); s.info = { log: await gone(), story: 'same' }; await restart(); /* the next step needs a page that answers */
     return s.info;
   }, picksAndroid);
 
