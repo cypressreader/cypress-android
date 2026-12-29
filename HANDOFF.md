@@ -47,7 +47,7 @@ Older notes (everything before 26 Dec 2026, evening) are in `HANDOFF-ARCHIVE.md`
 - A real one-word headline would be dropped from Google News lists (`gnBare`). Agencies Universal Images Group and Bettmann are missing from `AGENCY` in `scripts/edition/cover.js`.
 
 ### Next 3 tasks
-0. David marks the release exam cards. On his go: Round 1 first.
+0. **Build the release exam (David's picks, 29 Dec: every card is Build, none skipped).** On this branch only, one commit per card or small group, rounds 1, 2, 3, then store, then the rest; no release until he says `build`. His notes: `store-3` not done by him, leave it until close to launch; `first-4` drop the two fonts; `look-3` he gives his OK to change the Daily cover on the Fold; `store-1` built as recommended (the store version offers the site itself, the website download stays as it is). What is done stands in the commit subjects (`git log --oneline --grep 'Exam '`).
 1. On his `build` (1.518, held since 28 Dec; screenshots he sends join the same batch): version number, release notes, the two looks (`review.md`, the self-check page), merge. Then read what he says about it first.
 2. The next build whose commits carry a `Reports:` or `Fixes:` line: read the log of its last step and check that one answer names THAT version with `reports` or `errors` above 0. Checked 27 Dec: `marks.txt` is written correctly (1.507, 1.509, 1.510 are in it) and every report is `fixed`, but in 1.507, 1.509 and 1.510 the build asked while GitHub still served the old file, so it marked 0 itself and they were marked soon after by another call. The step now asks again for about 6 minutes; 1.512 and 1.513 had nothing to mark, so that retry has not had a real run yet.
 
