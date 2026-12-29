@@ -2,33 +2,42 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-**All 222 tests passed last night.**
+## 2 tests of 225 failed last night
 
-**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 20 that look wrong, 72 small details**. Looking at the photographs has cost about $1.71 this week.
+- **st9**: FAIL fold explicit font wins  
+  Changed since it last passed: 1.518: version and release notes; Exam, can wait: the World Edition label is whole in lists and small cards, the source line lines up with the headline in list view; handoff brought up to date; Exam, can wait: shopping guides keep names and tables, All Stories opens on the day's subject, right-to-left stories; Exam, can wait: damaged backups are cleaned and a way back to the last daily copy, story groups kept between starts, page-not-found and expired-link pages, which phones it runs on, Fold cover and Newsprint details
+- **delight**: FAIL copy sweep: no "of your sites" or "of your feeds" left in user text idden>. Android also keeps a small copy of your sites, saved stories, hig  
+  Changed since it last passed: 1.518: version and release notes; Exam, can wait: the World Edition label is whole in lists and small cards, the source line lines up with the headline in list view; handoff brought up to date; Exam, can wait: shopping guides keep names and tables, All Stories opens on the day's subject, right-to-left stories; Exam, can wait: damaged backups are cleaned and a way back to the last daily copy, story groups kept between starts, page-not-found and expired-link pages, which phones it runs on, Fold cover and Newsprint details
 
-## Tuesday, December 29 - app 1.517
+**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 22 that look wrong, 72 small details**. Looking at the photographs has cost about $1.71 this week.
 
-- **Looks wrong** - The Daily, a screen or two down. The long headline in the second story card is cut off at the bottom: the tops of another line of letters show under 'counties said about it…', so the headline looks clipped through the text.  
+## Tuesday, December 29 - app 1.518
+
+- **Looks wrong** - Saved stories, with nothing saved. The "Saved" title in the top bar sits inside a heavy black rectangle that looks like a stray focus or debug box. The word is jammed against the top-left corner of the box instead of being centered, and no other screen's title has a box.  
+  Seen on a phone, text at 130%, day, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-29/02-saved.jpg)
+- **Looks wrong** - The Daily, a screen or two down. In the left list, the long Harbor headline ends in '…' and a sliver of a second line of text is cut off just under it, so a clipped line peeks out above the summary.  
   Seen on the unfolded Fold, text at 115%, night, Newsprint theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-29/07-daily-lower.jpg)
-- **Looks wrong** - A story, first page. In the 'This morning' section the heading wraps onto two lines ('This / morning'), and it crowds the 'Mark read' button beside it. The heading sits oddly next to the other section headings.  
+- **Looks wrong** - A story, first page. In the left list, the 'Council approves the harbor plan after a night of debate' card has an uneven headline wrap, with 'a night' and 'of debate' on separate short lines. The 'This morning' section heading also wraps onto two lines beside the 'Mark read' button.  
   Seen on the unfolded Fold, text at 115%, night, Newsprint theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-29/07-story.jpg)
-- **Small detail** - The Daily, a screen or two down. The first story card at the top of the left column is cut off under the Today/This week tabs. Its headline 'Museum reopens' is sliced through the middle by the tab bar's lower edge.  
-  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-29/01-daily-lower.jpg)
-- **Small detail** - A story, first page. The drop cap 'O' at the start of the article is much larger than the text beside it. It leaves a visible gap after it, and the first line's spacing looks off compared to the lines below.  
+- **Looks wrong** - Search, looking for "council". The source label above each search result reads 'ARBOR' instead of 'HARBOR', so the first letter is cut off. Both results show it.  
+  Seen on the unfolded Fold, text at 115%, night, Newsprint theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-29/07-search.jpg)
+- **Small detail** - A story, first page. The first paragraph in the open story has a big drop-cap "O" that is separated from the rest of the word, so it reads as "O fficials" with a visible gap. The last line of that paragraph also has uneven spacing.  
   Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-29/01-story.jpg)
-- **Small detail** - The Daily, at the top. The Today tab underline in the left pane is shorter than the tab and sits off-center under the word, so it looks misaligned.  
-  Seen on the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-29/04-daily.jpg)
-- **Small detail** - Search, looking for "council". The search results are inset from the left edge and don't line up with the search box and the chips above them, and the small square marker at the end of each result's header line has no clear meaning.  
-  Seen on the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-29/04-search.jpg)
-- **Small detail** - Settings. In the theme picker, the Newsprint tile's small preview has a line running through the 'Today' heading, so the heading looks struck out and the preview is untidy.  
+- **Small detail** - Search, looking for "council". Both search results show the site name "ARBOR", while the cover and edition list on the right show "HARBOR" for the same story. The site label looks clipped or mistyped.  
+  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-29/01-search.jpg)
+- **Small detail** - Saved stories, with nothing saved. The 'Saved' title at the top is wrapped in a heavy white rectangle that looks like a stray focus box. The word sits tight against the top-left corner of the box and is not centered inside it.  
+  Seen on a small phone, text at 115%, night, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-29/03-saved.jpg)
+- **Small detail** - The Daily, a screen or two down. The top card in the list is cut off right under the tab bar, so the site label 'COURIER' is half hidden by the header edge.  
+  Seen on the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-29/04-daily-lower.jpg)
+- **Small detail** - Settings. In the Look preview, the tiny text in the magazine cover thumbnail (the 'Top story' label and the two small story lines) is very small and hard to read. The thumbnail's lower text also sits over a busy picture.  
   Seen on the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-29/04-settings.jpg)
-- **Small detail** - The Daily, a screen or two down. The intro line 'The biggest stories right now, some of them on several sites.' is cut off at the top by the header and tabs. It also looks washed out and faint against the background.  
+- **Small detail** - The Daily, a screen or two down. The first summary line, 'The biggest stories right now…', is clipped and faded under the Today/This week tabs at the top. The text looks cut off at its upper edge.  
   Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-29/05-daily-lower.jpg)
-- **Small detail** - A story in Arabic, which reads from right to left. The purple paragraph mark (¶) under the Arabic text sits left of centre, so it looks misaligned and unrelated to the right-aligned body text. It also seems out of place as an end marker.  
+- **Small detail** - A story in Arabic, which reads from right to left. The paragraph mark (¶) under the Arabic text sits left of centre, a little left of the middle of the page. It looks misplaced next to the right-aligned text.  
   Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-29/05-arabic.jpg)
-- **Small detail** - The Daily, at the top. The card near the bottom ('10 stories, then 30 more / 21 min for the 10') is cut off by the bottom bar, and its second line is half hidden. This is mostly scroll position, but the text looks clipped.  
+- **Small detail** - The Daily, at the top. The pill near the bottom ('10 stories, then 30 more / 21 min for the 10') is partly covered by the bottom bar, so its second line is cut off. This is the usual scroll position, so it only counts as a minor detail.  
   Seen on a small phone, text at 130%, day, Cypress theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-29/06-daily.jpg)
-- **Small detail** - A story opened with no connection. The top bar's Back, Listen, Text and More labels sit very close to the top edge, and their icons are tiny and crowded above the labels. The tap targets look small.  
+- **Small detail** - A story opened with no connection. The 'Back' label and chevron are stacked, and the 'Harbor' label sits close beside them, so the top bar looks cramped and uneven. The icons above Listen, Text and More are very small.  
   Seen on a small phone, text at 130%, day, Cypress theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-29/06-story.jpg)
 
 ## Monday, December 28 - app 1.517
