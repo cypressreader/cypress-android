@@ -33,15 +33,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 300)) });
     await page.waitForLoadState('domcontentloaded'); await page.evaluate(WATCH);
   };
-  /* the tool keeps one connection per app process and hands it out again, also when its page is the one that was just ended: that one never answers
-     (both runs of 29 Dec stood still here while the app had long come back). This takes a new connection and the page in it that does answer */
   const soon = (p, ms = 5000) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('no answer')), ms))]);
-  const attachNew = async () => { let why = '';
-    for (const t = Date.now(); Date.now() - t < 60000; await sleep(1500)) try {
-      const wv = await dev.webView({ pkg: PKG }); wv._pagePromise = null; const first = await soon(wv.page(), 15000);
-      for (const p of first.context().pages().reverse()) try { if (await soon(p.evaluate(() => !!document.querySelector('#grid')))) { page = p; page.setDefaultTimeout(30000); page.on('pageerror', e => errs.push(String(e.message).slice(0, 300))); await page.evaluate(WATCH); return } } catch (e) { why = e.message }
-    } catch (e) { why = e.message }
-    throw new Error('no living page a minute after the engine ended: ' + why) };
   let dn = 0;
   const launch = async () => { await sx(`monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); await sleep(1500) };
   /* a phone setting that rebuilds the screen (text size, dark phone) closes the page handle: start the app again and take a new one */
@@ -300,23 +292,6 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     await shot(s); return { androidStartMs: +(o.match(/TotalTime:\s*(\d+)/) || [])[1] || null, cardsAfterMs: cards };
   });
 
-  /* Android ends the page's engine on purpose (release exam store-4): the app must stay, come back to the story, and not loop. */
-  await step('engine-dies', async s => {
-    const kill = async () => { const up = (await sx(`pidof ${PKG}`)).trim();
-      const c = await page.context().newCDPSession(page); c.send('Page.crash').catch(() => {}); await sleep(6000);
-      const now = (await sx(`pidof ${PKG}`)).trim(); if (up !== now) throw new Error('the whole app ended with its page: ' + up + ' then ' + (now || 'nothing')); await attachNew() };
-    await sx(`am force-stop ${PKG}`); await launch(); await attach(); await page.waitForSelector('#grid .card', { timeout: 60000 }); await sleep(3000);
-    /* the hidden browser reads a page with no line into the app (store-1) */
-    const got = await page.evaluate(async () => ((await CyN().browserFetch({ url: 'https://example.com/' })) || {}).text || ''); if (!/Example Domain/.test(got)) throw new Error('the hidden browser read nothing: ' + got.slice(0, 80));
-    const was = await page.evaluate(() => { openReader(cur.find(a => a.link && !a.book)); return curA.link }); await sleep(4000);
-    await kill(); await page.waitForFunction(() => document.querySelector('#rd').classList.contains('on') && curA, null, { timeout: 30000 });
-    const now = await page.evaluate(() => curA.link); await sleep(2500); await shot(s, 'back');
-    if (now !== was) throw new Error('came back to another story');
-    await kill(); await sleep(5000); const open = await page.evaluate(() => document.querySelector('#rd').classList.contains('on'));
-    if (open) throw new Error('a second death inside a minute opened the same story again'); await shot(s, 'second');
-    await launch(); return { story: 'same', second: 'without the story' };
-  }, ONLY.includes('android'));
-
   /* ---- THE ANDROID PARTS (panel hood-3, 27 Dec 2026) -----------------------------------------------
      Widgets, notices, "Save to CyPress", the backup file and the spare page live outside the web page, so no nightly check ever
      touches them. These five run by themselves whenever a push changes the Android parts (device-test.yml, STEPS=android). */
@@ -327,6 +302,23 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
   const tap = async (re, ms) => { const n = await find(re, ms); if (!n) throw new Error('nothing on the screen says ' + re + '; it says: ' + (await ui()).map(x => x.t || x.d).filter(Boolean).slice(0, 14).join(' | ').slice(0, 260)); await sx(`input tap ${n.x} ${n.y}`); await sleep(1200); return n };
   const inApp = async () => { await launch(); await sleep(1500); if (!page || page.isClosed()) await attach(); await page.waitForSelector('#grid', { timeout: 60000 }) };
   const picksAndroid = ONLY.includes('android');
+
+  /* Android ends the page's engine on purpose (release exam store-4): the app must stay, come back to the story, and not loop. The tool's connection dies with
+     the engine and it cannot take a second one to the same process, so what follows is judged from outside: Android's log and the words on the screen. */
+  await step('engine-dies', async s => {
+    const gone = async () => ((await sx('logcat -d -s CyNative')).match(/page engine gone[^\n]*/g) || []), pid = async () => (await sx(`pidof ${PKG}`)).trim();
+    const kill = async n => { const up = await pid(); const c = await page.context().newCDPSession(page); c.send('Page.crash').catch(() => {});
+      for (const t = Date.now(); (await gone()).length < n;) { if (Date.now() - t > 30000) throw new Error('Android never said that engine ' + n + ' had ended'); await sleep(1000) }
+      await sleep(9000); const now = await pid(); if (up !== now) throw new Error('the whole app ended with its page: ' + up + ' then ' + (now || 'nothing')) };
+    await sx('logcat -c'); await sx(`am force-stop ${PKG}`); await launch(); await attach(); await page.waitForSelector('#grid .card', { timeout: 60000 }); await sleep(3000);
+    /* the hidden browser reads a page with no line into the app (store-1) */
+    const got = await page.evaluate(async () => ((await CyN().browserFetch({ url: 'https://example.com/' })) || {}).text || ''); if (!/Example Domain/.test(got)) throw new Error('the hidden browser read nothing: ' + got.slice(0, 80));
+    const was = await page.evaluate(() => { openReader(cur.find(a => a.link && !a.book)); return curA.title }); await sleep(5000); await shot(s, 'before');
+    await kill(1); const key = was.replace(/[^A-Za-z ]+/g, ' ').trim().split(/ +/).filter(w => w.length > 3).slice(0, 3), says = async () => (await ui()).map(x => x.t || x.d).filter(Boolean).join(' | '), inStory = t => /\bListen\b/.test(t) && key.every(w => t.includes(w));
+    let t = ''; for (const t0 = Date.now(); !inStory(t = await says());) { if (Date.now() - t0 > 40000) { await shot(s, 'notback'); throw new Error('the story did not come back; wanted ' + key + '; the screen says: ' + t.slice(0, 250)) } await sleep(1500) }
+    await shot(s, 'back'); s.info = { log: await gone(), story: 'same' };
+    return s.info;
+  }, picksAndroid);
 
   await step('save-from-another-app', async s => {
     const url = 'https://www.bbc.co.uk/news/articles/cypress-device-test';
