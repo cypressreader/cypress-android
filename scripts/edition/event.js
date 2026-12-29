@@ -21,8 +21,8 @@ function bigEvent(list){
  const one=Math.max(0,...L.map(x=>x.n)),
  S=[...W].filter(w=>(low[w]||0)<=(cap[w]||0)*.1).map(w=>{const m=L.filter(x=>about(x.t,{w})),co={};for(const x of m)for(const o of small(x.t))if(!about(o,{w}))co[o]=(co[o]||0)+1;
   return{w,k:m.length,n:m.reduce((s,x)=>s+x.n,0),c:Math.max(0,...Object.values(co))}})
-  /* four pieces or more, clearly more in all than the biggest single story, and a third of them share another word */
-  .filter(x=>x.k>=4&&x.n>=one*1.5&&x.c>=Math.max(3,x.k/3)).sort((a,b)=>b.n-a.n);
+  /* four pieces or more, clearly more in all than the biggest single story, and a third of them (eight at most) share another word */
+  .filter(x=>x.k>=4&&x.n>=one*1.5&&x.c>=Math.max(3,Math.min(8,x.k/3))).sort((a,b)=>b.n-a.n);
  return S.length?{w:S[0].w,k:S[0].k,n:S[0].n}:null}
 module.exports={bigEvent,about};
 if(require.main===module&&process.argv.includes('--selfcheck')){let bad=0;const t=(n,ok)=>{if(!ok)bad++;console.log((ok?'  ok   ':'  FAIL ')+n)};
