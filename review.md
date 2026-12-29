@@ -1,8 +1,10 @@
 # A second look at the app change
 
-Read Dec 28, 7:27 PM Pacific, against `origin/main` (683 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 29, 9:49 AM Pacific, against `origin/main` (10,312 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** undo now dereferences hs without checking it exists (it only guards on im), so it throws if hs is null or undefined, and a throw here leaves the layout half-restored.  
-  `hs.style.removeProperty('--gh');hs.style.removeProperty('--dh')}};`
-- **Likely wrong:** hs is used with no null check, and objectFit is now set to cover only when the mode is not 'glow', so in glow mode the photo is not cropped as before, which contradicts the earlier undo/shrink behavior.  
-  `hs.style.setProperty('--gh',h+'px');hs.style.setProperty('--dh',h+'px');if(hs.dataset.m!=='glow')im.style.objectFit='cover';`
+- **Likely wrong:** The alt button (Email instead) clears the kept text, and every button including Cancel deletes it, so words typed in a long box are lost even when the box is dismissed with Back-like paths; the comment says only Cancel and the main button clear them.  
+  `if(b&&b.dataset.a==='2'&&o.input)o.value=d.querySelector('#ask-i').value;if(b){if(o.keep)delete ASKD[o.keep];`
+- **Likely wrong:** LAYER is a name the change does not show and is likely misspelled or not the layer list used by pushLayer and dropLayer, which would throw when opening find.  
+  `if(b.hidden||!LAYER.includes('find')){b.hidden=false;pushLayer('find')}const`
+- **Likely wrong:** firstTry returns immediately if S.offline is true, but the online event handler may fire while S.offline is still set, so the first retry never runs.  
+  `if(noneYet()){firstTry(3);return}if(S.offline||FROZEN||out<3e4`
