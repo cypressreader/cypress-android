@@ -33,6 +33,15 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     page.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 300)) });
     await page.waitForLoadState('domcontentloaded'); await page.evaluate(WATCH);
   };
+  /* the tool keeps one connection per app process and hands it out again, also when its page is the one that was just ended: that one never answers
+     (both runs of 29 Dec stood still here while the app had long come back). This takes a new connection and the page in it that does answer */
+  const soon = (p, ms = 5000) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('no answer')), ms))]);
+  const attachNew = async () => { let why = '';
+    for (const t = Date.now(); Date.now() - t < 60000; await sleep(1500)) try {
+      const wv = await dev.webView({ pkg: PKG }); wv._pagePromise = null; const first = await soon(wv.page(), 15000);
+      for (const p of first.context().pages().reverse()) try { if (await soon(p.evaluate(() => !!document.querySelector('#grid')))) { page = p; page.setDefaultTimeout(30000); page.on('pageerror', e => errs.push(String(e.message).slice(0, 300))); await page.evaluate(WATCH); return } } catch (e) { why = e.message }
+    } catch (e) { why = e.message }
+    throw new Error('no living page a minute after the engine ended: ' + why) };
   let dn = 0;
   const launch = async () => { await sx(`monkey -p ${PKG} -c android.intent.category.LAUNCHER 1`); await sleep(1500) };
   /* a phone setting that rebuilds the screen (text size, dark phone) closes the page handle: start the app again and take a new one */
@@ -79,10 +88,10 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
   const step = async (name, fn, always) => {
     if (!always && ONLY.length && !ONLY.includes(name)) return;
     const s = { name, ok: true, shots: [] }, t = Date.now(), e0 = errs.length;
-    try { if (page && page.isClosed()) await restart(); if (page) await page.evaluate(() => { window.__lt = [] }).catch(() => {}); let lim; /* a page Android has frozen never answers: the step says so instead of holding the run for an hour */ const info = await Promise.race([fn(s), new Promise((_, no) => { lim = setTimeout(() => no(new Error('no answer for 8 minutes')), 480000) })]).finally(() => clearTimeout(lim)); if (info) s.info = info }
-    catch (e) { s.ok = false; s.error = String(e && e.message || e).split('\n')[0].slice(0, 400); try { await shot(s, 'FAILED') } catch (_) {} }
+    try { if (page && page.isClosed()) await restart(); if (page) await soon(page.evaluate(() => { window.__lt = [] })).catch(() => {}); let lim; /* a page Android has frozen never answers: the step says so instead of holding the run for an hour */ const info = await Promise.race([fn(s), new Promise((_, no) => { lim = setTimeout(() => no(new Error('no answer for 8 minutes')), 480000) })]).finally(() => clearTimeout(lim)); if (info) s.info = info }
+    catch (e) { s.ok = false; s.error = String(e && e.message || e).split('\n')[0].slice(0, 400); try { await soon(shot(s, 'FAILED'), 20000) } catch (_) {} try { await soon(page.evaluate(() => 1)) } catch (_) { try { await soon(restart(), 120000) } catch (_) {} } }
     s.ms = Date.now() - t; s.errors = errs.slice(e0);
-    try { s.stalls = await page.evaluate(() => (window.__lt || []).filter(d => d >= 200)) } catch (_) {}
+    try { s.stalls = await soon(page.evaluate(() => (window.__lt || []).filter(d => d >= 200))) } catch (_) {}
     R.steps.push(s); console.log((s.ok ? 'ok   ' : 'FAIL ') + name + ' ' + s.ms + ' ms' + (s.error ? ' : ' + s.error : '') + (s.errors.length ? ' [' + s.errors.length + ' page errors]' : '') + (s.stalls && s.stalls.length ? ' [stalls ' + s.stalls.join(',') + ' ms]' : ''));
     fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(R, null, 1));
   };
@@ -295,7 +304,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
   await step('engine-dies', async s => {
     const kill = async () => { const up = (await sx(`pidof ${PKG}`)).trim();
       const c = await page.context().newCDPSession(page); c.send('Page.crash').catch(() => {}); await sleep(6000);
-      const now = (await sx(`pidof ${PKG}`)).trim(); if (up !== now) throw new Error('the whole app ended with its page: ' + up + ' then ' + (now || 'nothing')); await attach(); await page.waitForSelector('#grid', { timeout: 60000 }) };
+      const now = (await sx(`pidof ${PKG}`)).trim(); if (up !== now) throw new Error('the whole app ended with its page: ' + up + ' then ' + (now || 'nothing')); await attachNew() };
     await sx(`am force-stop ${PKG}`); await launch(); await attach(); await page.waitForSelector('#grid .card', { timeout: 60000 }); await sleep(3000);
     /* the hidden browser reads a page with no line into the app (store-1) */
     const got = await page.evaluate(async () => ((await CyN().browserFetch({ url: 'https://example.com/' })) || {}).text || ''); if (!/Example Domain/.test(got)) throw new Error('the hidden browser read nothing: ' + got.slice(0, 80));
