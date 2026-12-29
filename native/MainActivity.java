@@ -41,6 +41,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(CyNativePlugin.class);
         super.onCreate(savedInstanceState);
+        CyNativePlugin.guard(this);
 
         // EDGE TO EDGE (expert review x16, Capacitor 8). The page draws under the status bar and the gesture bar, and
         // Capacitor's System Bars feature (capacitor.config.json) hands their sizes to the page as env(safe-area-inset-*),

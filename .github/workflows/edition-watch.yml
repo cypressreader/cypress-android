@@ -1,0 +1,30 @@
+# Raises an alert when the World Edition in readers' hands is more than 18 hours old (release exam store-5, 28 Dec 2026).
+# The build has its own alert, but only when it runs: if the task that starts it never does, nothing else would say so.
+# It judges by the issue's age, never by the clock, because GitHub starts scheduled jobs hours late.
+name: Edition watch
+on:
+  schedule:
+    - cron: "43 1,7,13,16,20 * * *" # about every five hours; 16:43 UTC is 8:43 AM Pacific in winter
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  age:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          T: "The World Edition is late"
+        run: |
+          set -eo pipefail
+          rev=$(curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/docs/app/world-edition.json" | jq -r .rev)
+          age=$(( ( $(date +%s) - $(date -d "$rev" +%s) ) / 3600 ))
+          echo "The live issue is $age hours old ($rev)"
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$T\"" --json number --jq '.[0].number // empty')
+          if [ "$age" -ge 18 ]; then
+            body="The issue readers have is $age hours old (made $(TZ=America/Los_Angeles date -d "$rev" '+%a %d %b, %-I:%M %p') Pacific). The task that starts the build may not have run."
+            if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"
+            else gh issue create --repo "$GITHUB_REPOSITORY" --title "$T" --body "$body"; fi
+          elif [ -n "$n" ]; then gh issue close "$n" --repo "$GITHUB_REPOSITORY" --comment "A new issue is out."; fi

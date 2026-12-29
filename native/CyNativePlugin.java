@@ -165,6 +165,13 @@ public class CyNativePlugin extends Plugin {
                     h.postDelayed(check[0], 800);
                 }
 
+                /* its engine ended: the page is given up, not the app (store-4) */
+                @Override
+                public boolean onRenderProcessGone(android.webkit.WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                    h.post(fin[0]);
+                    return true;
+                }
+
                 @Override
                 public android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView view, android.webkit.WebResourceRequest req) {
                     String rh = req.getUrl().getHost() == null ? "" : req.getUrl().getHost().toLowerCase(Locale.ROOT);
@@ -243,6 +250,52 @@ public class CyNativePlugin extends Plugin {
         } catch (Exception e) {
             // ignore
         }
+    }
+
+    /* RELEASE EXAM, 28 Dec 2026 (store-4): Android runs web pages in a separate engine and may end it at any time, mostly when
+       memory is short. With nobody listening it then ends the whole app. guard() listens: the screen is rebuilt and the page is
+       told (revived) to go back to the story that was open. Never a loop: a second death inside a minute comes back without that
+       story, in case the story is the cause, and a third closes the app. Out of sight nothing is rebuilt - memory is what is
+       short - and the next opening goes back to the place. */
+    private static long[] deaths = {0, 0};
+
+    static void guard(final com.getcapacitor.BridgeActivity a) {
+        if (a.getBridge() == null) return;
+        a.getBridge().addWebViewListener(new com.getcapacitor.WebViewListener() {
+            private boolean gone = false;
+
+            @Override
+            public boolean onRenderProcessGone(android.webkit.WebView view, android.webkit.RenderProcessGoneDetail detail) {
+                if (gone) return true;
+                gone = true;
+                final long now = android.os.SystemClock.elapsedRealtime();
+                final boolean second = deaths[1] > 0 && now - deaths[1] < 60000;
+                final boolean third = second && deaths[0] > 0 && now - deaths[0] < 60000;
+                deaths[0] = deaths[1];
+                deaths[1] = now;
+                android.util.Log.w("CyNative", "page engine gone, crashed: " + (Build.VERSION.SDK_INT >= 26 && detail.didCrash()) + (third ? ", closing" : second ? ", again" : ""));
+                a.getSharedPreferences("cy_ui", Context.MODE_PRIVATE).edit().putLong("died", second ? 0 : System.currentTimeMillis()).commit();
+                // the notification's buttons talk to the page that is gone (does nothing in a build without the extras)
+                try { a.stopService(new Intent().setClassName(a, "com.cypress.reader.CyMediaService")); } catch (Throwable t) { /* ignore */ }
+                final boolean seen = a.getLifecycle().getCurrentState().isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED);
+                new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                    if (a.isFinishing() || a.isDestroyed()) return;
+                    if (third || !seen) a.finish(); else a.recreate();
+                });
+                return true;
+            }
+        });
+    }
+
+    /** Whether this page replaces one Android ended within the last half day. Answers yes once. */
+    @PluginMethod
+    public void revived(PluginCall call) {
+        android.content.SharedPreferences p = getContext().getSharedPreferences("cy_ui", Context.MODE_PRIVATE);
+        long ago = System.currentTimeMillis() - p.getLong("died", 0);
+        p.edit().remove("died").apply();
+        JSObject r = new JSObject();
+        r.put("back", ago >= 0 && ago < 12 * 3600000L);
+        call.resolve(r);
     }
 
     /* expert review x19: the page says whether anything is open for Back to close (see MainActivity.pageBack) */

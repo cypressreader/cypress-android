@@ -66,6 +66,7 @@ public class MainActivity extends BridgeActivity {
             Log.w(TAG, "page curl plugin not registered: " + t);
         }
         super.onCreate(savedInstanceState);
+        CyNativePlugin.guard(this);
         self = new java.lang.ref.WeakReference<>(this);
 
         // EDGE TO EDGE (expert review x16, Capacitor 8). The page draws under the status bar and the gesture bar, and

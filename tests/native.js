@@ -173,6 +173,16 @@ const calls=(p,n)=>p.evaluate(n=>window.__calls.filter(c=>c[0]===n).map(c=>c[1])
   ck('H','story closed: nothing open again',await last()===false,JSON.stringify({c:await calls(p,'backState'),L:await p.evaluate(()=>LAYER.slice())}));
   await p.ctx.close();}
 
+ /* ---------- I: Android ended the page (store-4): the new page goes back to the story, once ---------- */
+ {const p=await mk(b,{native:true});await W(300);const back=v=>p.addInitScript(v=>{window.Capacitor.Plugins.CyNative.revived=async()=>({back:v})},v);
+  const l=await p.evaluate(()=>{openReader(cur[1]);return cur[1].link});await W(1500);
+  ck('I','the open story is noted',await p.evaluate(l=>(JSON.parse(localStorage.getItem('cy-at')||'{}')).l===l,l));
+  await back(true);await p.reload();await W(2500);
+  ck('I','the new page is on the same story',await p.evaluate(l=>document.querySelector('#rd').classList.contains('on')&&curA&&curA.link===l,l));
+  await back(false);await p.reload();await W(2500);
+  ck('I','an ordinary start opens no story',await p.evaluate(()=>!document.querySelector('#rd').classList.contains('on')&&!localStorage.getItem('cy-at')));
+  ck('I','no errors',!p.errs.length,p.errs.join('|'));await p.ctx.close();}
+
  await b.close();
  console.log(log.join('\n'));console.log(`${pass} passed, ${fail} failed`);
 })().catch(e=>{console.error('CRASH',e);process.exit(1)});

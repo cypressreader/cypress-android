@@ -295,6 +295,21 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     await shot(s); return { androidStartMs: +(o.match(/TotalTime:\s*(\d+)/) || [])[1] || null, cardsAfterMs: cards };
   });
 
+  /* Android ends the page's engine on purpose (release exam store-4): the app must stay, come back to the story, and not loop. */
+  await step('engine-dies', async s => {
+    const kill = async () => { const up = (await sx(`pidof ${PKG}`)).trim();
+      const c = await page.context().newCDPSession(page); c.send('Page.crash').catch(() => {}); await sleep(6000);
+      const now = (await sx(`pidof ${PKG}`)).trim(); if (up !== now) throw new Error('the whole app ended with its page: ' + up + ' then ' + (now || 'nothing')); await attach(); await page.waitForSelector('#grid', { timeout: 60000 }) };
+    await sx(`am force-stop ${PKG}`); await launch(); await attach(); await page.waitForSelector('#grid .card', { timeout: 60000 }); await sleep(3000);
+    const was = await page.evaluate(() => { openReader(cur.find(a => a.link && !a.book)); return curA.link }); await sleep(4000);
+    await kill(); await page.waitForFunction(() => document.querySelector('#rd').classList.contains('on') && curA, null, { timeout: 30000 });
+    const now = await page.evaluate(() => curA.link); await sleep(2500); await shot(s, 'back');
+    if (now !== was) throw new Error('came back to another story');
+    await kill(); await sleep(5000); const open = await page.evaluate(() => document.querySelector('#rd').classList.contains('on'));
+    if (open) throw new Error('a second death inside a minute opened the same story again'); await shot(s, 'second');
+    await launch(); return { story: 'same', second: 'without the story' };
+  }, ONLY.includes('android'));
+
   /* ---- THE ANDROID PARTS (panel hood-3, 27 Dec 2026) -----------------------------------------------
      Widgets, notices, "Save to CyPress", the backup file and the spare page live outside the web page, so no nightly check ever
      touches them. These five run by themselves whenever a push changes the Android parts (device-test.yml, STEPS=android). */
