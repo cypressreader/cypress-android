@@ -274,6 +274,13 @@ async function tristan(req, u, env) {
   return site(req, new URL(u.origin + '/tristan-times/'));
 }
 
+// the page an expired short link opens (the same look as docs/404.html)
+const EXPIRED = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>This link has expired · CyPress Reader</title>
+<meta name="theme-color" content="#123524"><link rel="icon" href="https://cypressreader.com/cypress-tree-badge.png">
+<style>body{margin:0;min-height:100vh;box-sizing:border-box;padding:32px 24px;display:grid;place-content:center;justify-items:center;text-align:center;background:#0a1a10;color:#f3ecdc;font:17px/1.55 system-ui,-apple-system,Roboto,sans-serif}h1{margin:20px 0 10px;font:400 clamp(30px,8vw,46px)/1.1 Georgia,'Times New Roman',serif}p{margin:0 0 26px;max-width:32em;color:#c9bd9f}a{display:inline-block;padding:13px 24px;border-radius:999px;background:#c9a24a;color:#10291b;font-weight:600;text-decoration:none}a:focus-visible{outline:3px solid #f3ecdc;outline-offset:3px}</style></head>
+<body><main><img src="https://cypressreader.com/cypress-tree-badge.png" width="72" height="72" alt=""><h1>This link has expired</h1><p>Short links to a shared story stop working after a while. If it was shared a moment ago, try again in a minute. Otherwise ask whoever sent it to share the story again.</p><a href="https://cypressreader.com/">Go to CyPress Reader</a></main></body></html>`;
+
 async function site(req, u) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Not found', { status: 404 });
   let p = u.pathname;
@@ -599,7 +606,7 @@ export default {
       const p = await lookup(env, sc[1]);
       if (p === ERR) return new Response('This link could not be looked up just now. Try again in a moment.', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'retry-after': '5' } });
       if (p && /^[zp][A-Za-z0-9_-]{1,4000}$/.test(p)) return story(u, p);
-      return new Response('This short link has expired or was never created. If it was shared a moment ago, try again in a minute. Otherwise ask whoever sent it to share the story again.', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+      return new Response(EXPIRED, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; img-src https://cypressreader.com" } });
     }
     const m = u.pathname.match(/^\/s\/([zp][A-Za-z0-9_-]{1,4000})$/);
     if (m) return story(u, m[1]);
