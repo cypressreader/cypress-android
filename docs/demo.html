@@ -7975,7 +7975,7 @@ function group(list){let h=list.length;for(const a of list){const t=(a.link||'')
  const d=deskSame();let G=group.G;
  /* the same stories in the same places, not only the same sum: a chance match would put the wrong stories together */if(G&&(group.L.length!==list.length||group.L.some((a,i)=>a!==list[i])))G=null;
  /* the start (release exam tough-3): the stories just read back were already sorted last time, so the first page uses that; the first redraw after it sorts afresh */
- if(!group.k&&list.length>=100){const o=grpLast(list);if(o)return o}
+ if(!group.k&&list.length>=100){const o=grpLast(list);if(o){/* the fresh sorting is made ready in the first quiet moment, or the first tap (All Stories) waits for it */setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>{try{if(!group.k)group(list)}catch(e){}},{timeout:3000}),1200);return o}}
  if(!G||group.k!==h||group.d!==d){group.L=list.slice();const ix=new Map(list.map((a,i)=>[a,i]));G=group0(list).map(o=>o.all.map(a=>ix.get(a)));group.G=G.some(g=>g.some(i=>i===undefined))?null:G;group.k=h;group.d=d;if(!group.G)return group0(list).map(GRP1);if(list.length>=(group.n||100)){group.n=list.length;group.S=[list,group.G]}}
  return G.map(g=>GRP1({all:g.map(i=>list[i])}))}
 const GRP1=o=>{/* audit E03-7: the card is one of the group's newest stories (within six hours of the newest), a picture preferred among those - not simply the first with a picture, which could be yesterday's */const nd=Math.max(0,...o.all.map(x=>x.date||0)),nw=o.all.filter(x=>(x.date||0)>=nd-216e5);const lead=nw.find(x=>x.img)||nw[0]||o.all[0];return{...lead,more:o.all.filter(x=>x!==lead).map(m=>({t:m.title,l:m.link,f:m.feedId}))}};
