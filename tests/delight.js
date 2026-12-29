@@ -4,7 +4,7 @@ const {APP}=require('./env');const {mock,PW}=require('./mock');const {chromium}=
 let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else console.log('ok',n)};
 (async()=>{
  const src=fs.readFileSync(path.join(__dirname,'..','www','index.html'),'utf8');
- ck('copy sweep: no "of your sites" or "of your feeds" left in user text',!/of your (\d+ |\$\{[^}]+\} )?(sites|feeds)\b/.test(src.replace(/<section class="sgrp"[^]*?<\/section>/g,'').replace(/\/\*[^]*?\*\//g,'')),(src.match(/.{40}of your (sites|feeds).{20}/)||[''])[0]);
+ ck('copy sweep: no "of your sites" or "of your feeds" left in user text',!/of your (\d+ |\$\{[^}]+\} )?(sites|feeds)\b/.test(src.replace(/' of your sites':'your '/g,'')/* 'from 14 of your sites': the wording David picked, release exam news-8 */.replace(/<section class="sgrp"[^]*?<\/section>/g,'').replace(/\/\*[^]*?\*\//g,'')),(src.match(/.{40}of your (sites|feeds).{20}/)||[''])[0]);
  const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:412,height:860}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await mock(p,{n:10});await p.goto('file://'+APP);await p.waitForTimeout(1200);await p.click('text=Get started').catch(()=>{});
  const r=await p.evaluate(async()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());const w=ms=>new Promise(r=>setTimeout(r,ms));const now=Date.now();

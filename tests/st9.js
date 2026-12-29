@@ -18,7 +18,7 @@ for(const [n,w,h] of [['fold',884,1000],['phone',380,820]]){
  ck(n+' no app-icon picker (one brand only)',await E(()=>!document.querySelector('#icg,#icrow,#icst')));
  // theme fonts
  ck(n+' match theme font',await E(()=>{S.theme='halcyon';applyTheme(false);return fontKey()==='inter'&&getComputedStyle(document.documentElement).getPropertyValue('--serif').includes('Literata')}));
- ck(n+' explicit font wins',await E(()=>{S.font='lora';const k=fontKey();S.font=undefined;return k==='lora'}));
+ ck(n+' explicit font wins',await E(()=>{S.font='literata';const k=fontKey();S.font=undefined;return k==='literata'}));
  await E(()=>{S.theme='light';applyTheme(false)});
  // features on Today
  await E(()=>{const all=Object.values(items).flat();all.forEach((a,i)=>{a.img=a.img||'x';a.summary='He said “this is the kind of line that a magazine would pull out and set large” today.';if(i%2===0)a.more=[{l:'u'+i,f:'f1',t:'t'},{l:'v'+i,f:'f0',t:'t'}]});cur=[];});
