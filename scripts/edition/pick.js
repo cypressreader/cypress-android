@@ -23,7 +23,7 @@
  *   node scripts/edition/pick.js --json cand.json     # write the candidates for gather.js
  *   node scripts/edition/pick.js --hours 48           # how far back a story may be (default 36)
  */
-const {company}=require('./company');
+const {company}=require('./company'),{USA,USPLACE,LANDS}=require('./places');
 const fs=require('fs'),path=require('path'),https=require('https'),{openApp}=require('./app');
 
 const arg=n=>{const i=process.argv.indexOf(n);return i>0?process.argv[i+1]:null};
@@ -148,7 +148,7 @@ const MONEY=/\b(markets?|stocks?|share price|shares (fall|fell|rise|rose|jump|sl
    refuse foreign names, only stories with nothing American in them. Case matters: "US" is the country, "us" is not. */
 /* college sport reads like news to the sport filter: 'Auburn beats No. 6 Alabama and potentially knocks the Crimson Tide out of the CFP' reached Home on a trial pick (30 Nov) */
 const COLLEGE=/\b(CFP|College Football Playoff|college football|bowl game|Heisman|March Madness|Final Four|NCAA|Crimson Tide|Buckeyes|Longhorns|Seminoles|Sooners|quarterback|touchdowns?|tailback|head coach)\b|\bNo\. \d{1,2} [A-Z]|\b(upsets?|upsetting|knocks? .{0,30} out of)\b/i;
-const USA=new RegExp('\\b(U\\.S\\.|US\\b|USA|United States|Americans?\\b|Washington|White House|Congress\\w*|Senat(e|or|ors)|House (Republicans|Democrats|Speaker)|Capitol|Pentagon|Supreme Court justices?|Trump|Biden|Vance|Harris|Republicans?|Democrats?|GOP|governor|federal (judge|court|government|agency|agencies|workers|prosecutors?)|FBI|CIA|ICE\\b|FDA|CDC|EPA|IRS|FAA|NTSB|DOJ|Justice Department|Medicare|Medicaid|Social Security|Wall Street|Chicago|Los Angeles|L\\.A\\.|San Francisco|Houston|Philadelphia|Boston|Atlanta|Detroit|Miami|Seattle|Phoenix|Denver|Dallas|Minneapolis|New Orleans|Brooklyn|Manhattan|Milwaukee|Baltimore|Portland|Las Vegas|San Diego|San Jose|Nashville|Memphis|Pittsburgh|Cleveland|St\\. Louis|Kansas City|Cincinnati|Indianapolis|Sacramento|Oakland|Tampa|Salt Lake City|Honolulu|Anchorage|Albuquerque|Tucson|Raleigh|Omaha|Louisville|AG-elect|attorney general|state (senate|house|legislature)|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming)\\b');
+/* USA, USPLACE and LANDS are in places.js: both.js files a story by the same words */
 /* AN EVENT THAT HAPPENED IN AMERICA IS AMERICAN NEWS, WHOEVER REPORTED IT (World Edition No. 18, 12 Dec 2026: the
    Milwaukee mosque shooting, 38 newsrooms, came down a Euronews feed, so Home - American newsrooms only - never saw
    it, World took it, and the editor rightly refused it as the wrong page: the US edition went out without it).
@@ -156,7 +156,6 @@ const USA=new RegExp('\\b(U\\.S\\.|US\\b|USA|United States|Americans?\\b|Washing
    print that newsroom's copy (`ourLead`). And the US edition's World page refuses a headline set in an American
    city or state (`USPLACE`) - only places: "Trump urges Putin..." is still world news. Georgia and Washington are
    left out on purpose (a country; the government). */
-const USPLACE=new RegExp('\\b(Chicago|Los Angeles|San Francisco|Houston|Philadelphia|Boston|Atlanta|Detroit|Miami|Seattle|Phoenix|Denver|Dallas|Minneapolis|New Orleans|Brooklyn|Manhattan|'+'Milwaukee|Baltimore|Portland|Las Vegas|San Diego|San Jose|Nashville|Memphis|Pittsburgh|Cleveland|St\\. Louis|Kansas City|Cincinnati|Indianapolis|Sacramento|Oakland|Tampa|Salt Lake City|Honolulu|Anchorage|Albuquerque|Tucson|Raleigh|Omaha|Louisville'+'|Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|West Virginia|Wisconsin|Wyoming)\\b');
 const DESK=[
  /* HOME IS HOME. It read the whole News and Politics categories - 110 outlets, most of them not American -
     with the named list merely added on top. On 28 November the US edition's Home section led on a Canadian
@@ -298,8 +297,6 @@ const BACKHALF=new Set(['Review','Explainer','In pictures','Obituary','Back page
    Around the world, first only when it is the most reported story of the day; in the International edition's Explainer, Obituary, Long read and Life it waits
    until another good one has been looked for (`last`: the second pass). No third story about one country while another country's waits. In Business, a
    headline built on one country's initials waits the same way. */
-const LANDS={America:USA,Britain:/\b(UK|Britain|British|England|Scotland|Wales|London)\b/,China:/\b(China|Chinese|Beijing)\b/,Russia:/\b(Russian?s?|Moscow|Putin|Kremlin)\b/,Ukraine:/\b(Ukrain\w+|Kyiv|Zelensk\w+)\b/,Israel:/\b(Israelis?|Israel|Netanyahu|Gaza|West Bank|Palestin\w+|Hamas)\b/,Iran:/\b(Iran\w*|Tehran)\b/,India:/\b(India|Indian|Delhi|Mumbai|Modi)\b/,Japan:/\b(Japan\w*|Tokyo)\b/,Korea:/\b(Korean?|Seoul|Pyongyang)\b/,France:/\b(France|French|Paris|Macron)\b/,Germany:/\b(German\w*|Berlin)\b/,Australia:/\b(Australian?s?|Sydney|Melbourne)\b/,Canada:/\b(Canad\w+|Ottawa|Toronto)\b/,Mexico:/\b(Mexic\w+)\b/,
- else:/\b(Europe\w*|EU|Taiwan\w*|Pakistan\w*|Afghan\w*|Syria\w*|Leban\w*|Yemen\w*|Iraq\w*|Turk(?:ey|ish)|Egypt\w*|Saudi|Africa\w*|Nigeria\w*|Kenya\w*|Sudan\w*|Congo\w*|Ethiopia\w*|Brazil\w*|Argentin\w*|Venezuel\w*|Colombia\w*|Cuba\w*|Greenland|Denmark|Danish|Poland|Polish|Spain|Spanish|Ital(?:y|ian\w*)|Ireland|Irish|Netherlands|Dutch|Belgi\w+|Swed\w+|Norw\w+|Finland|Finnish|Greece|Greek|Hungar\w+|Romania\w*|Serbia\w*|Philippin\w*|Vietnam\w*|Thai\w*|Indonesia\w*|Malaysia\w*|Singapore|Myanmar|Bangladesh\w*|Sri Lanka\w*|Nepal\w*|New Zealand|Peru\w*|Chile\w*|Haiti\w*|Vatican|Pope|NATO|UN|United Nations)\b/};
 const landsOf=t=>Object.keys(LANDS).filter(k=>LANDS[k].test(t||'')),homeUS=t=>{const l=landsOf(t);return l.length===1&&l[0]==='America'};
 const INITIALS=/\b(?!(?:US|USA|UK|EU|UN|UAE|AI|CEOs?|CFO|IPOs?|GDP|OPEC|IMF|ECB|WTO|NATO|IBM|BMW|EVs?|SUVs?|TV|IT|HSBC|UBS|BP|TSMC|LG|ESG|ETFs?|OECD|BRICS|LNG|PCs?|CNBC|BBC)\b)[A-Z]{3,6}\b/;
 const PASS=(d,g,mine,id,top,last)=>{if(id!=='int')return false;const t=g.title||'',T=x=>x.title||x.t||'';

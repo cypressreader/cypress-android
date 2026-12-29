@@ -156,7 +156,8 @@ function applyVerdicts(f,cards,vs){
  if(Array.isArray(f.brief))f.brief=f.brief.filter(b=>!(proofs.get(b.l)||{}).mute);
  shelf(f,shelve);
  {/* a back-page piece the editor refused is not offered again */const h=require('./remember').h,no=[...drop].filter(l=>backs.has(l)).map(h);if(no.length)f.seen=[...new Set([...no,...(f.seen||[])])]}
- out.both=require('./both').both(f,gone);for(const e of f.editions||[])for(const s of e.sections||[])delete s.spare;
+ /* refused on one page as the wrong page (2.3) is not refused on the right one */const WR=new Map(cards.map(c=>[c.link,c.where])),wrong=new Set(out.partial.filter(p=>String(p.rule).startsWith('2.3')).map(p=>p.no)),WL=new Set(cards.filter(c=>wrong.has(c.no)).map(c=>c.link));
+ out.both=require('./both').both(f,(e,st,page)=>gone(e,st)&&!(!drop.has(st.l)&&WL.has(st.l)&&!(WR.get(st.l)||[]).some(w=>w.startsWith((e.name||e.id)+' / '+page))));out.missing=require('./both').missing(f);for(const e of f.editions||[])for(const s of e.sections||[])delete s.spare;
  Object.assign(out,prune(f));if(Array.isArray(f.brief)&&f.brief.length<4&&SPOKEN.size){delete f.brief;out.briefGone=1}if(Array.isArray(f.brief))f.brief=f.brief.slice(0,7);/* brief.js writes up to ten so that refusals leave enough */
  if(!f.brief&&Array.isArray(f.method))f.method=f.method.filter(x=>!/the spoken briefing/.test(x));
  return{...out,counts}}
@@ -279,6 +280,8 @@ console.log('\nread '+sh.cards.length+', kept '+r.kept+', refused '+r.refused.le
 if(r.topped)console.log('  '+r.topped+' more kept stand-by stor'+(r.topped===1?'y':'ies')+' added to editions under '+TOPUP+' stories');
 if(r.pruned)console.log('  '+r.pruned+' briefing line'+(r.pruned===1?'':'s')+' and desk picks named a refused story and came off'+(r.briefGone?'; under four briefing lines were left, so the briefing went - run brief.js --write for a new one':''));
 if(r.promoted)console.log('  '+r.promoted+' stand-by stor'+(r.promoted===1?'y':'ies')+' took a refused story\u2019s place');
+for(const m of r.missing||[])console.log('  NOT IN '+m.from+': '+m.t.slice(0,70)+' ('+m.n+' newsrooms). Say why in the note, or print it');
+for(const e of f.editions||[]){const b=require('./both').bare(e);if(b)console.log('  NO SUMMARY under '+b+' of '+(e.sections||[]).reduce((n,s)=>n+(s.stories||[]).length,0)+' stories in the '+(e.name||e.id))}
 for(const m of r.both||[])console.log('  also printed in '+m.to+', '+m.page+': '+m.t.slice(0,60)+' ('+m.n+' newsroom'+(m.n===1?'':'s')+')');
 if(!f.brief)console.log('  NO SPOKEN BRIEFING in this issue: say so in the note after the build');
 for(const e of f.editions||[])if(!(e.sections||[]).some(s=>s.name==='Long read'&&(s.stories||[]).length))console.log('  NO LONG READ in the '+(e.name||e.id)+': say so in the note after an evening build');

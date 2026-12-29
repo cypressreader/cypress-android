@@ -141,8 +141,9 @@ function build(src){
       publisher's feed supplies one for nearly all of them and only the first was ever printed, which is why
       a "continued" page read as a list of headlines. The same cleaning and the same tests apply to each. */
    /* no summary in the list: the publisher's own one-line description of the story, from its page (David's pick, 27 Dec 2026: 8 of 22 stories printed none though all 8 had one) */
-   const dk0=st.dek&&!sw?st.dek:(r&&r.desc)||st.dek;
-   if(dk0)for(const src of [...new Set([dk0,(r&&r.desc)||''])]){if(o.dek||!src)break;
+   /* release exam, 28 Dec 2026: a list's summary arrives cut at about 165 characters with '…' on the end. That counted as a finished sentence, so it was printed, the reviewer rightly struck it off as cut short, and the page's own whole description was never tried: 11 of 32 stories had none. A clipped line is now the last choice, and goes back to its last whole sentence */
+   const clip=x=>/(\u2026|\.\.\.)\s*$/.test(x||''),dk0=st.dek&&!sw?st.dek:(r&&r.desc)||st.dek;
+   if(dk0)for(const src of [...new Set([dk0,(r&&r.desc)||''])].sort((a,b)=>clip(a)-clip(b))){if(o.dek)break;if(!src)continue;
     /* stripped until nothing is left to strip: the furniture comes in layers ("...See what's new: Read more…") */
     let d=String(src).replace(/\s+/g,' ').trim();
     for(let i=0;i<4;i++){
@@ -171,7 +172,7 @@ function build(src){
        wherever that fell, and feeds cut their own at about 165, so lines ended 'as the U.S' and 'a central
        plank' - the reading pass dropped eight in one issue (28 Nov). A short line is taken whole; a long one
        is taken back to its last full sentence inside 200 characters; with no sentence end, there is no line. */
-    if(d.length>150){const m=d.slice(0,200).match(/^[\s\S]*[.!?\u2026]["\u201d\u2019)]?(?=\s|$)/);d=m&&m[0].length>=25&&!/\b(U\.S|U\.K|Mr|Mrs|Ms|Dr|St|vs)\.$/.test(m[0])?m[0].trim():''}
+    if(d.length>150||clip(d)){const m=d.slice(0,clip(d)?200:240).match(/^[\s\S]*[.!?]["\u201d\u2019)]?(?=\s|$)/);d=m&&m[0].length>=25&&!/\b(U\.S|U\.K|Mr|Mrs|Ms|Dr|St|vs)\.$/.test(m[0])?m[0].trim():''}
     if(d&&dekFits(o.t,d,r&&r.text))o.dek=d;
    }
    /* `kind` is left out rather than guessed */
@@ -359,7 +360,10 @@ for(const e of thin)console.log('left out: '+e.name+' has only '+e.count+' stori
 const fb=built.find(e=>e.fallback)||built[0];
 built.splice(0,built.length,...built.filter(e=>e.count>=MINED||e===fb));
 if(fb&&built[0]!==fb){built.splice(built.indexOf(fb),1);built.unshift(fb)}
+for(const e of built)console.log('  no summary under '+require('./both').bare(e)+' of '+e.sections.reduce((n,s)=>n+s.stories.length,0)+' stories in the '+e.name);
 for(const m of require('./both').both({editions:built}))console.log('  also in '+m.to+', '+m.page+': '+m.t.slice(0,60)+' ('+m.n+' newsrooms)');
+for(const m of require('./both').missing({editions:built}))console.log('  NOT IN '+m.from+': '+m.t.slice(0,70)+' ('+m.n+' newsrooms)');
+/* and any story of fifteen newsrooms that no edition carries */{const {same,HUGE}=require('./both'),on=built.flatMap(e=>e.sections.flatMap(s=>s.stories));for(const x of (cand.pool||[]).filter(x=>x.n>=HUGE&&!on.some(y=>same(x,y))).slice(0,8))console.log('  IN NEITHER EDITION: '+x.t.slice(0,70)+' ('+x.n+' newsrooms)')}
 for(const e of built){const c=coverOf(e.sections);e.lead=c.lead;e.leadStory=c.story;e.count=e.sections.reduce((n,s)=>n+s.stories.length,0)}
 const total=built[0]?built[0].count:0;
 const sections=built[0]?built[0].sections:[];

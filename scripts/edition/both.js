@@ -3,8 +3,12 @@
  * The two editions have the same two news pages under different names. A story on one of them is also printed on the other edition's page when
  * eight or more newsrooms reported it, or when that page has fewer than three stories. Every story moved was already read for the other edition;
  * nothing unread is printed. A full page gives up its least reported story, which goes back to the stand-bys.
+ * A STORY IS FILED BY WHERE IT HAPPENED (release exam, 28 Dec 2026: a shooting in California, 23 newsrooms, came down a foreign desk, was filed under
+ * World, refused there as the wrong page, and the US Edition went out without it). An event in the US goes to Home / America; a story refused on one
+ * page only because it was the wrong page may still be printed on the right one. `missing` lists any story of fifteen newsrooms an edition lacks.
  *   compose.js runs it when the issue is written, edit.js again after the refusals.      node scripts/edition/both.js --selfcheck */
-const BIG=8,FEW=3,PAGES=[['Home','America'],['World','Around the world']];
+const {inUS}=require('./places');
+const BIG=8,FEW=3,HUGE=15,PAGES=[['Home','America'],['World','Around the world']];
 const W=new Set('that this with from have will were been says said after over into about their they what when where which while would could should than then there these those more most some only just also amid first last year years week weeks today news report reports before under again still every other'.split(' '));
 const words=t=>new Set(String(t||'').toLowerCase().replace(/[‘’']s\b/g,'').replace(/[^a-z0-9\s-]/g,' ').split(/[\s-]+/).filter(w=>w.length>=4&&!W.has(w)).map(w=>w.replace(/ies$/,'y').replace(/(ed|s)$/,'')));
 /* pick.js's test for one event under two headlines; the headlines of the other outlets that told it count too */
@@ -12,15 +16,21 @@ const same=(a,b)=>{if(a.l===b.l)return true;const l=x=>[x.t,...(x.also||[])].map
 /* `refused(edition,story)`: the editor's verdicts, so a story kept out of one edition stays out of it */
 function both(f,refused){const moved=[],E=f.editions||[];
  for(const e of E){const names=new Set((e.sections||[]).map(s=>s.name)),all=()=>(e.sections||[]).flatMap(s=>s.stories||[]);
-  for(const pair of PAGES){const to=(e.sections||[]).find(s=>pair.includes(s.name));if(!to)continue;to.stories=to.stories||[];
-   const from=E.filter(x=>x!==e).flatMap(x=>(x.sections||[]).filter(s=>pair.includes(s.name)&&s.name!==to.name).flatMap(s=>s.stories||[])).sort((a,b)=>(b.n||1)-(a.n||1));
-   for(const st of from){if(!((st.n||1)>=BIG||to.stories.length<FEW)||refused&&refused(e,st)||all().some(x=>same(x,st)))continue;
+  /* home news sitting on this edition's own world page moves to its home page */
+  {const S=n=>(e.sections||[]).find(s=>PAGES[n].includes(s.name)),h=S(0),w=S(1);if(h&&w&&h.stories&&w.stories)for(const st of w.stories.filter(x=>inUS(x.t))){if(refused&&refused(e,st,h.name)||h.stories.some(x=>same(x,st)))continue;const cap=Math.max(+h.places||0,FEW);if(h.stories.length>=cap&&(st.n||1)<BIG)continue;w.stories=w.stories.filter(x=>x!==st);if(h.stories.length>=cap){const low=h.stories.slice().sort((a,b)=>(a.n||1)-(b.n||1))[0];h.stories=h.stories.filter(x=>x!==low);(h.spare=h.spare||[]).unshift(low)}h.stories.push(st);moved.push({to:e.name||e.id,page:h.name,t:st.t,n:st.n||1})}}
+  for(const pair of PAGES){const to=(e.sections||[]).find(s=>pair.includes(s.name));if(!to)continue;to.stories=to.stories||[];const homePage=pair===PAGES[0];
+   const from=E.filter(x=>x!==e).flatMap(x=>(x.sections||[]).filter(s=>PAGES.flat().includes(s.name)&&s.name!==to.name).flatMap(s=>(s.stories||[]).filter(st=>inUS(st.t)?homePage:pair.includes(s.name)))).sort((a,b)=>(b.n||1)-(a.n||1));
+   for(const st of from){if(!((st.n||1)>=BIG||to.stories.length<FEW)||refused&&refused(e,st,to.name)||all().some(x=>same(x,st)))continue;
     const cap=Math.max(+to.places||0,FEW);
     if(to.stories.length>=cap){const low=to.stories.slice().sort((a,b)=>(a.n||1)-(b.n||1))[0];if((low.n||1)>=(st.n||1))continue;to.stories=to.stories.filter(x=>x!==low);(to.spare=to.spare||[]).unshift(low)}
     to.stories.push(JSON.parse(JSON.stringify(st)));moved.push({to:e.name||e.id,page:to.name,t:st.t,n:st.n||1})}
    to.stories=to.stories.map((x,i)=>[x,i]).sort((a,b)=>moved.some(m=>m.t===a[0].t||m.t===b[0].t)?(b[0].n||1)-(a[0].n||1)||a[1]-b[1]:a[1]-b[1]).map(x=>x[0])}}
  return moved}
-module.exports={both,same};
+/* every story of fifteen newsrooms or more that one edition's news pages carry and another's do not */
+const missing=f=>{const E=f.editions||[],news=e=>(e.sections||[]).filter(s=>PAGES.flat().includes(s.name)).flatMap(s=>s.stories||[]);return E.flatMap(e=>{const have=(e.sections||[]).flatMap(s=>s.stories||[]);return E.filter(x=>x!==e).flatMap(news).filter(st=>(st.n||1)>=HUGE&&!have.some(x=>same(x,st))).map(st=>({from:e.name||e.id,t:st.t,n:st.n}))})};
+/* how many stories print a headline and nothing under it */
+const bare=e=>(e.sections||[]).flatMap(s=>s.stories||[]).filter(x=>!x.dek&&!x.sum).length;
+module.exports={both,same,missing,bare,HUGE};
 if(require.main===module){let bad=0;const t=(n,ok)=>{if(!ok)bad++;console.log((ok?'  ok   ':'  FAIL ')+n)},S=(t,n)=>({t,n,l:'https://x/'+t.replace(/\W+/g,'-'),o:'O'});
  const mk=(home,world,around,america)=>({editions:[{id:'us',name:'US',sections:[{name:'Home',places:5,stories:home},{name:'World',places:5,stories:world}]},{id:'intl',name:'International',sections:[{name:'Around the world',places:7,stories:around},{name:'America',places:3,stories:america}]}]});
  const at=(f,e,s)=>f.editions[e].sections[s].stories.map(x=>x.t);
@@ -30,4 +40,8 @@ if(require.main===module){let bad=0;const t=(n,ok)=>{if(!ok)bad++;console.log((o
   t('a full page gives up its least reported story for a big one, and takes no small one',at(f,0,0).length===5&&at(f,0,0)[0].startsWith('Florida')&&!at(f,0,0).includes('Alpha4 beta4 gamma4')&&f.editions[0].sections[0].spare.length===1&&!at(f,0,0).some(x=>x.startsWith('Quiet')))}
  {const f=mk([],[S('Helicopter crash in Nepal kills four people',12)],[S('Four killed in helicopter crash in Nepal',12)],[]);both(f);t('one event under two headlines is printed once',at(f,0,1).length===1&&at(f,1,0).length===1)}
  {const f=mk([],[],[],[S('Florida man killed his family, police say',17)]);both(f,e=>e.id==='us');t('a story refused for one edition stays out of it',at(f,0,0).length===0)}
+ {const T='Man kills one and injures others at California Sikh temple',f=mk([S('Airlines cancel flights after storm',8)],[],[S(T,23)],[]);t('a story an edition lacks is listed',missing(f).length===1);both(f,(e,st,page)=>e.id==='us'&&page==='World');
+  t('an American event sent by a foreign desk goes to Home, even when World refused it as the wrong page',at(f,0,0).includes(T)&&!at(f,0,1).includes(T)&&!missing(f).length)}
+ {const T='Texas storm kills four people overnight',f=mk([],[S(T,9)],[],[]);both(f);t('home news on the world page moves to the home page',at(f,0,0).includes(T)&&!at(f,0,1).includes(T))}
+ {const T='Texas man held in Russia is freed in swap',f=mk([],[],[S(T,9)],[]);both(f);t('a story set in another country stays world news',at(f,0,1).includes(T)&&!at(f,0,0).includes(T))}
  console.log(bad?'both selfcheck: '+bad+' failed':'both selfcheck: all passed');process.exit(bad?1:0)}
