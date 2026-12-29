@@ -79,7 +79,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
   const step = async (name, fn, always) => {
     if (!always && ONLY.length && !ONLY.includes(name)) return;
     const s = { name, ok: true, shots: [] }, t = Date.now(), e0 = errs.length;
-    try { if (page && page.isClosed()) await restart(); if (page) await page.evaluate(() => { window.__lt = [] }).catch(() => {}); const info = await fn(s); if (info) s.info = info }
+    try { if (page && page.isClosed()) await restart(); if (page) await page.evaluate(() => { window.__lt = [] }).catch(() => {}); let lim; /* a page Android has frozen never answers: the step says so instead of holding the run for an hour */ const info = await Promise.race([fn(s), new Promise((_, no) => { lim = setTimeout(() => no(new Error('no answer for 8 minutes')), 480000) })]).finally(() => clearTimeout(lim)); if (info) s.info = info }
     catch (e) { s.ok = false; s.error = String(e && e.message || e).split('\n')[0].slice(0, 400); try { await shot(s, 'FAILED') } catch (_) {} }
     s.ms = Date.now() - t; s.errors = errs.slice(e0);
     try { s.stalls = await page.evaluate(() => (window.__lt || []).filter(d => d >= 200)) } catch (_) {}
@@ -282,11 +282,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     await back(); return f;
   });
 
-  await step('share-in', async s => {
-    await sx(`am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT https://www.theverge.com/rss/index.xml -p ${PKG}`);
-    await sleep(4000); await shot(s); await sx('input keyevent 4'); return facts();
-  });
-
+  /* 'share-in' stood here until 29 Dec 2026: a share is kept without opening CyPress since 27 Dec, which 'save-from-another-app' proves */
   await step('cold-start', async s => {
     await sx(`am force-stop ${PKG}`); await sleep(1000);
     const act = (await sx(`cmd package resolve-activity --brief ${PKG}`)).split('\n').pop().trim();
