@@ -24407,14 +24407,14 @@ function leadFit(c,cw,gap){const bd=c.querySelector(':scope>.body');if(!bd)retur
  if(far(k0)){im.style.removeProperty('max-height');im.removeAttribute('data-lf')}}
 function fitPage1(c,cw,gap){if(curA&&curA.book)return;
  const m=c.querySelector(':scope>.mnotes'),hs=c.querySelector(':scope>.hsf'),im=hs&&hs.querySelector('img.hero');
- const undo=()=>{if(im){im.style.removeProperty('height');im.style.removeProperty('max-height');im.style.removeProperty('object-fit');im.style.removeProperty('aspect-ratio')}};
+ const undo=()=>{if(im){im.style.removeProperty('height');im.style.removeProperty('max-height');im.style.removeProperty('object-fit');im.style.removeProperty('aspect-ratio');hs.style.removeProperty('--gh');hs.style.removeProperty('--dh')}};
  undo();if(m)m.style.removeProperty('display');
  if(R.cpv!==2||!m||!hs||R.web||isVert()||/^(hero|post|ftp|spl|pc)$/.test(hs.dataset.m))return;
  const pitch=cw+gap,cr=()=>c.getBoundingClientRect();
  /* everything in the picture block, and the box, must sit inside column 1 */
  const fits=()=>{const L=cr().left,els=[...(m.style.display==='none'?[]:[m]),...hs.querySelectorAll('*')];for(const e of els)for(const q of e.getClientRects()){if(q.width&&q.height&&q.left-L>=pitch-4)return false}return true};
  if(fits())return;
- const shrink=()=>{if(!im)return false;const h0=im.getBoundingClientRect().height;if(h0<=110)return false;for(let k=1;k<=9;k++){const h=Math.max(80,Math.round(h0*(1-k*.09)));im.style.height=h+'px';im.style.maxHeight=h+'px';im.style.aspectRatio='auto';im.style.objectFit='cover';if(fits())return true}return false};
+ const shrink=()=>{if(!im)return false;const h0=im.getBoundingClientRect().height;if(h0<=110)return false;for(let k=1;k<=9;k++){const h=Math.max(80,Math.round(h0*(1-k*.09)));im.style.height=h+'px';im.style.maxHeight=h+'px';im.style.aspectRatio='auto';/* the backdrop drawn behind the photo is as tall as the photo: left at its own height it covered the credit and the headline (David's Fold, 28 Dec 2026). The small framed photo stays whole */hs.style.setProperty('--gh',h+'px');hs.style.setProperty('--dh',h+'px');if(hs.dataset.m!=='glow')im.style.objectFit='cover';if(fits())return true}return false};
  if(shrink())return;
  undo();m.style.display='none';/* the box does not fit beside the picture: leave it out so the story text still starts in column 2 */
  if(fits())return;
