@@ -16,8 +16,8 @@ const SCENES=[
  ['Other sites with the same story are counted on the card',go('all'),'main','more sites'],
  ['The story buttons carry their names on a phone',read,'#rd .bar .bl','Listen'],
  ['Who owns this site, with the month it was checked',`S.feeds[0].url='https://www.theverge.com/rss';const d=document.createElement('div');d.innerHTML=ownerCard(S.feeds[0].url);document.querySelector('main').prepend(d)`,'.own','Checked in'],
- ['What stays on this phone, one tap from Settings',`$('#gear').click()`,'#set','What stays on this phone'],
- ['Settings says when the last backup was made',set('Sites & backup'),'#bkd','ackup'],
+ ['What stays on this phone, one tap from Settings',`$('#gear').click();await w(400);$('#seal').click()`,'#prv','keeps what is yours'],
+ ['Settings says when the last backup was made',set('Sites & backup'),'#set .line:has(#bkd),#set .tgr:has(#bkd)','Never'],
  ['A search that finds a story you saved',`document.querySelector('#tabs [data-t=search],#tabs button:last-of-type').click();await w(600);const q=document.querySelector('#q,input[type=search]');q.value='number 2';q.dispatchEvent(new Event('input',{bubbles:true}));await w(1200)`,'main','harbor number 2'],
 ];
 (async()=>{let bad=0;const b=await chromium.launch();
@@ -31,6 +31,6 @@ const SCENES=[
    return p.evaluate(async([sel,words])=>{
    const E=[...document.querySelectorAll(sel)].flatMap(e=>[e,...e.querySelectorAll('*')]).filter(e=>e.textContent.includes(words)&&e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})).pop();if(!E)return 'the words are not on the page';
    E.scrollIntoView({block:'center'});await w(250);const r=E.getBoundingClientRect(),h=document.elementFromPoint(Math.min(innerWidth-2,Math.max(1,r.left+Math.min(r.width/2,60))),r.top+Math.min(r.height/2,40));
-   return r.width<4||r.height<4?'drawn with no size':!h||!(E.contains(h)||h.contains(E)||h.closest('.card')&&h.closest('.card')===E.closest('.card'))/* a card's own tap layer lies over its words */?'covered by '+(h?h.tagName+'.'+h.className:'nothing'):''},[sel,words])})().catch(e=>e.message.slice(0,200));
+   return r.width<4||r.height<4?'drawn with no size':!h||!(E.contains(h)||h.contains(E)||h.closest('.card,.line')&&h.closest('.card,.line')===E.closest('.card,.line'))/* a card's or a Settings row's own tap layer lies over its words */?'covered by '+(h?h.tagName+'.'+h.className:'nothing'):''},[sel,words])})().catch(e=>e.message.slice(0,200));
   await p.screenshot({path:OUT+'/promise-'+(i+1)+'.jpg',type:'jpeg'});const no=seen||err;if(no)bad++;console.log(no?'FAIL':'ok',what,no);await p.close()}
  await b.close();console.log(bad?'promises '+bad+' FAILED':'promises all kept');process.exit(bad?1:0)})();
