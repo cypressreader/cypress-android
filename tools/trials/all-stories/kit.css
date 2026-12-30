@@ -1,0 +1,14 @@
+@font-face{font-family:'CyPress Display';src:url(fonts/CyPressDisplay-normal-400.woff2);font-weight:400}
+@font-face{font-family:'CyPress Display';src:url(fonts/CyPressDisplay-italic-400.woff2);font-style:italic;font-weight:400}
+@font-face{font-family:'Literata';src:url(fonts/Literata-normal-400-700-latin.woff2);font-weight:400 700}
+@font-face{font-family:'Literata';src:url(fonts/Literata-italic-400-700-latin.woff2);font-style:italic;font-weight:400 700}
+@font-face{font-family:'Instrument Sans';src:url(fonts/InstrumentSans-normal-400-latin.woff2);font-weight:400 700}
+/* the only colors: paper, ink, gray ink, line, Cypress green, gold. Tints of green and gold are fine (color-mix), nothing else */
+:root{--bg:#f3ecdc;--pn:#fffdf6;--ink:#1d1a12;--mut:#5f574a;--ln:#d9cdb2;--green:#123524;--ongreen:#f3ecdc;--gold:#b08d3e;--goldtx:#7d5f14;--disp:'CyPress Display',Georgia,serif;--text:'Literata',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;color-scheme:light}
+:root[data-dark]{--bg:#0f1712;--pn:#16211a;--ink:#efe8d8;--mut:#a9a693;--ln:#2c3a31;--green:#17442f;--ongreen:#f3ecdc;--gold:#c9a24a;--goldtx:#e2c27a;color-scheme:dark}
+*{box-sizing:border-box;margin:0;min-width:0}html,body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans);-webkit-text-size-adjust:none;text-size-adjust:none;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+/* the app's own frame, the same for every design: do not restyle it */
+.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--gold);height:56px;display:flex;align-items:center;gap:22px;padding:0 18px;font:700 21px var(--text)}
+.top svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}.top svg:last-child{margin-left:auto}
+.tabs{position:sticky;bottom:0;z-index:9;background:var(--pn);border-radius:16px 16px 0 0;border-top:1px solid var(--ln);display:flex;justify-content:space-around;padding:14px 6px 16px;font:600 11.5px var(--sans);color:var(--mut)}.tabs b{color:var(--goldtx)}
