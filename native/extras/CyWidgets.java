@@ -352,6 +352,18 @@ final class CyWidgets {
         }
     }
 
+    /** The widget's height as the phone is held now: the home screen names one for upright (the larger) and one for sideways. */
+    static int nowHeightDp(Context c, AppWidgetManager m, int id) {
+        try {
+            Bundle o = m.getAppWidgetOptions(id);
+            int b = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+            if (b > 0 && c.getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT) return b;
+        } catch (Throwable t) {
+            Log.w(TAG, "height: " + t);
+        }
+        return heightDp(m, id);
+    }
+
     // ---------------------------------------------------------------- refresh on tap, pictures, reboot
 
     /** "Tap to refresh": the tap asks the phone to read the feeds now (and shows "Updating…" meanwhile) instead of just opening the app. */
@@ -560,10 +572,8 @@ final class CyWidgets {
      * The dark behind the words of a photo card: it starts just above the site's name and takes its color from the
      * photo's own lower part, so as little of the picture as possible is covered.
      */
-    private static Bitmap shade(Context c, Bitmap b, int hDp, int wDp, String title, float sp, int max) {
-        float fs = c.getResources().getConfiguration().fontScale, k = b.getHeight() / (float) hDp;
-        int lines = Math.max(1, Math.min(max, (int) Math.ceil(title.length() * sp * fs * 0.52f / Math.max(60, wDp - 36))));
-        float words = (18 + lines * sp * fs * 1.45f + 4 + 16 * fs + 9) * k, top = Math.max(0, b.getHeight() - words - 44 * k);
+    private static Bitmap shade(Context c, Bitmap b, int hDp, int wDp, float headH) {
+        float k = b.getHeight() / (float) hDp, words = (18 + headH + 4 + kickH(c) + 9) * k, top = Math.max(0, b.getHeight() - words - 44 * k);
         Bitmap one = Bitmap.createScaledBitmap(Bitmap.createBitmap(b, 0, b.getHeight() / 2, b.getWidth(), b.getHeight() - b.getHeight() / 2), 1, 1, true);
         int p = one.getPixel(0, 0), r = p >> 16 & 255, g = p >> 8 & 255, u = p & 255;
         float f = 34f / Math.max(34, Math.max(r, Math.max(g, u)));
@@ -575,10 +585,10 @@ final class CyWidgets {
     }
 
     /**
-     * The largest size, from sp down to min, at which the whole headline fits in so many lines, so a headline is made
+     * The largest size, from sp down to min, at which the whole headline fits in so many lines and so many dp of height, so a headline is made
      * smaller before it is ever cut. Returns the size in sp and the height of the lines in dp.
      */
-    static float[] fit(Context c, String title, int wDp, float sp, float min, int lines) {
+    static float[] fit(Context c, String title, int wDp, float sp, float min, int lines, float maxH) {
         android.util.DisplayMetrics dm = c.getResources().getDisplayMetrics();
         android.text.TextPaint p = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG);
         p.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.SERIF, android.graphics.Typeface.BOLD));
@@ -586,14 +596,18 @@ final class CyWidgets {
         for (float z = sp; ; z -= 0.5f) {
             p.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, z, dm));
             android.text.StaticLayout l = android.text.StaticLayout.Builder.obtain(title, 0, title.length(), p, w).setLineSpacing(0f, 1.1f).build();
-            if (l.getLineCount() <= lines || z - 0.5f < min) return new float[]{z, l.getLineBottom(Math.min(lines, l.getLineCount()) - 1) / dm.density};
+            int n = Math.min(lines, l.getLineCount());
+            if (z - 0.5f < min) while (n > 1 && l.getLineBottom(n - 1) / dm.density > maxH) n--; // the smallest size: as many whole lines as there is room for
+            float h = l.getLineBottom(n - 1) / dm.density;
+            if (l.getLineCount() <= lines && h <= maxH || z - 0.5f < min) return new float[]{z, h, n};
         }
     }
 
-    private static void head(Context c, RemoteViews rv, int id, String title, int wDp, float sp, float min, int lines) {
+    private static void head(Context c, RemoteViews rv, int id, String title, int wDp, float sp, float min, int lines, float maxH) {
+        float[] f = fit(c, title, wDp, sp, min, lines, maxH);
         rv.setTextViewText(id, title);
-        rv.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_SP, fit(c, title, wDp, sp, min, lines)[0]);
-        rv.setInt(id, "setMaxLines", lines);
+        rv.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_SP, f[0]);
+        rv.setInt(id, "setMaxLines", (int) f[2]);
     }
 
     /** The height in dp of one line of small letters (a site's name) at the reader's own text size. */
@@ -671,7 +685,7 @@ final class CyWidgets {
      * "first photo only", which left four stories in five bare).
      */
     static void pushTop(Context c, AppWidgetManager m, int id) {
-        int w = widthDp(m, id), h = heightDp(m, id);
+        int w = widthDp(m, id), h = nowHeightDp(c, m, id);
         for (int pics = TOP_N; pics >= 1; pics--) {
             try {
                 m.updateAppWidget(id, buildTop(c, id, w, h, pics));
@@ -791,19 +805,19 @@ final class CyWidgets {
             String src = o.optString("src", "").trim();
             String age = ageLabel(o.optLong("date", 0L));
             String kick = src.toUpperCase(Locale.getDefault());
-            if (age.length() > 0) kick = kick.length() > 0 ? kick + "  ·  " + age : age;
+            if (age.length() > 0 && !(wDp > 0 && wDp < 200)) kick = kick.length() > 0 ? kick + "  ·  " + age : age; // a small square has room for the site's name only
             if (isStale(c)) kick = "TAP TO REFRESH";
 
             boolean compact = (hDp > 0 && hDp < 140) || (wDp > 0 && wDp < 200);
             boolean expanded = hDp >= 220;
-            int w = wDp > 0 ? wDp : 260, h = hDp > 0 ? hDp : 170, lines = compact ? (hDp >= 140 ? 3 : 2) : (hDp >= 320 ? 4 : 3);
+            int w = wDp > 0 ? wDp : 260, h = hDp > 0 ? hDp : 170, lines = compact ? (hDp >= 140 ? 4 : 2) : (hDp >= 320 ? 4 : 3);
             String title = o.optString("title", "");
-            float[] ft = fit(c, title, w - 36, compact ? 17.5f : (expanded ? 22f : 21f), compact ? 14f : 16f, lines);
+            float[] ft = fit(c, title, w - 36, compact ? 17.5f : (expanded ? 22f : 21f), compact ? 12f : 16f, lines, h - kickH(c) - 40);
             // a clear photo above and the words below it on the page's own color; a widget too small for both keeps the words on the photo
             int words = Math.round(12 + kickH(c) + 4 + ft[1] + 18);
             boolean below = h - words >= Math.max(96, h * 0.42f);
             Bitmap pic = hero(c, o.optString("img", ""), w, below ? h - words : h, true, 1000f);
-            if (pic != null && !below) pic = shade(c, pic, h, w, title, ft[0], lines);
+            if (pic != null && !below) pic = shade(c, pic, h, w, ft[1]);
             card.setViewPadding(R.id.cy_card_img, 0, 0, 0, pic != null && below ? Math.round(words * c.getResources().getDisplayMetrics().density) : 0);
             card.setViewVisibility(R.id.cy_card_bar, pic != null && below ? View.GONE : View.VISIBLE);
             int[] th = theme(c);
@@ -852,7 +866,7 @@ final class CyWidgets {
             card.setViewVisibility(R.id.cy_card_src, kick.length() == 0 ? View.GONE : View.VISIBLE);
             card.setTextViewText(R.id.cy_card_head, title);
             card.setTextViewTextSize(R.id.cy_card_head, TypedValue.COMPLEX_UNIT_SP, ft[0]);
-            card.setInt(R.id.cy_card_head, "setMaxLines", lines);
+            card.setInt(R.id.cy_card_head, "setMaxLines", (int) ft[2]);
 
             if (inCollection) {
                 card.setOnClickFillInIntent(R.id.cy_card_root, CyExtras.fillInOpenIntent(link));
@@ -891,7 +905,7 @@ final class CyWidgets {
         } else {
             rv.setViewVisibility(R.id.cy_wlw_img, View.GONE);
         }
-        head(c, rv, R.id.cy_wlw_head, lead.optString("title", ""), Math.round((widthDp > 0 ? widthDp : 300) * (pic != null ? 0.58f : 1f)) - 44, 18f, 14f, next || heightDp < 110 ? 2 : 3);
+        head(c, rv, R.id.cy_wlw_head, lead.optString("title", ""), Math.round((widthDp > 0 ? widthDp : 300) * (pic != null ? 0.58f : 1f)) - 48, 18f, 12f, 4, (heightDp > 0 ? heightDp : 120) - 24 - kickH(c) - (next ? kickH(c) + 4 : 0));
         paint(c, rv, R.id.cy_wlw_src, "setTextColor", th, T_ACC);
         paint(c, rv, R.id.cy_wlw_head, "setTextColor", th, T_INK);
         paint(c, rv, R.id.cy_wlw_next, "setTextColor", th, T_MUT);
@@ -952,25 +966,31 @@ final class CyWidgets {
         String leadSrc = lead.optString("src", "").trim();
         String leadAge = (upd || stale) ? "" : ageLabel(lead.optLong("date", 0L));
         String leadKick = leadSrc.toUpperCase(Locale.getDefault());
-        if (leadAge.length() > 0) leadKick = leadKick.length() > 0 ? leadKick + "  ·  " + leadAge : leadAge;
+        if (leadAge.length() > 0 && !narrow) leadKick = leadKick.length() > 0 ? leadKick + "  ·  " + leadAge : leadAge;
         if (stale) leadKick = "TAP TO REFRESH";
         rv.setTextViewText(R.id.cy_wsp_hero_src, dot(leadKick, lead, upd || stale));
-        // two lines on a standard widget so the label never runs into the edition pill; three on a tall one
-        boolean tall = heightDp >= 280;
-        int heroW = widthDp > 0 ? widthDp : 360, bw = heroW / 2 - 26;
-        int heroH = heightDp > 0 ? Math.round(heightDp * (single ? 1f : 0.6f)) : 150;
+        // a tall widget gives the first story more than its three fifths, so its photo is a picture and not a strip
+        boolean tall = !single && heightDp >= 280 && Build.VERSION.SDK_INT >= 31;
+        if (Build.VERSION.SDK_INT >= 31) rv.setViewLayoutHeight(R.id.cy_wsp_hero, tall ? heightDp * 0.2f : 0f, TypedValue.COMPLEX_UNIT_DIP);
+        int heroW = widthDp > 0 ? widthDp : 360, bw = heroW / 2 - 28;
+        int heroH = heightDp > 0 ? Math.round(heightDp * (single ? 1f : tall ? 0.68f : 0.6f)) : 150;
+        float room = (heightDp > 0 ? heightDp : 250) - heroH - 20 - kickH(c); // for each of the two headlines underneath
         String title = lead.optString("title", "");
-        head(c, rv, R.id.cy_wsp_hero_head, title, heroW - 32, 20.5f, narrow ? 14f : 15f, tall || narrow ? 3 : 2);
+        int hl = narrow ? 4 : heightDp >= 280 ? 3 : 2;
+        float[] hf = fit(c, title, heroW - 32, heightDp >= 280 ? 19f : 20.5f, narrow ? 12f : 14.5f, hl, heroH - kickH(c) - 46);
+        rv.setTextViewText(R.id.cy_wsp_hero_head, title);
+        rv.setTextViewTextSize(R.id.cy_wsp_hero_head, TypedValue.COMPLEX_UNIT_SP, hf[0]);
+        rv.setInt(R.id.cy_wsp_hero_head, "setMaxLines", (int) hf[2]);
         // the photo stays clear and the words stand under it wherever there is room for both
-        int words = Math.round(8 + kickH(c) + 3 + fit(c, title, heroW - 32, 20.5f, narrow ? 14f : 15f, tall || narrow ? 3 : 2)[1] + 10);
-        boolean below = heroH - words >= 84;
-        if (stories.size() > 1) head(c, rv, R.id.cy_wsp_b1_head, stories.get(1).optString("title", ""), bw, 16.5f, 13f, heightDp >= 320 ? 4 : tall ? 3 : 2);
-        if (stories.size() > 2) head(c, rv, R.id.cy_wsp_b2_head, stories.get(2).optString("title", ""), bw, 16.5f, 13f, heightDp >= 320 ? 4 : tall ? 3 : 2);
+        int words = Math.round(8 + kickH(c) + 3 + hf[1] + 10);
+        boolean below = heroH - words >= Math.max(90, heroW * 0.3f);
+        if (stories.size() > 1) head(c, rv, R.id.cy_wsp_b1_head, stories.get(1).optString("title", ""), bw, 16.5f, 12.5f, 5, room);
+        if (stories.size() > 2) head(c, rv, R.id.cy_wsp_b2_head, stories.get(2).optString("title", ""), bw, 16.5f, 12.5f, 5, room);
 
         String ed = sp(c).getString("widget_ed", "");
         if (!narrow) rv.setTextViewText(R.id.cy_wsp_hero_pill, ("CYPRESS  ·  " + (ed.length() > 0 ? ed : "THE FRONT PAGE")).toUpperCase(Locale.getDefault()));
 
-        Bitmap leadPic = hero(c, lead.optString("img", ""), heroW, below ? heroH - words : heroH, false);
+        Bitmap leadPic = hero(c, lead.optString("img", ""), heroW, below ? heroH - words : heroH, below);
         rv.setViewPadding(R.id.cy_wsp_hero_img, 0, 0, 0, leadPic != null && below ? Math.round(words * c.getResources().getDisplayMetrics().density) : 0);
         if (leadPic != null) {
             rv.setImageViewBitmap(R.id.cy_wsp_hero_img, leadPic);
@@ -1129,11 +1149,12 @@ final class CyWidgets {
             paint(c, rv, R.id.cy_wk_empty, "setTextColor", th, T_MUT);
         }
         rv.removeAllViews(R.id.cy_wk_flip);
-        int tw = 0; // the narrowest ticker placed: the headline is sized to fit that one
+        int tw = 0, tz = 0; // the smallest ticker placed: the headline is sized to fit that one
         AppWidgetManager wm = AppWidgetManager.getInstance(c);
         for (int id : wm.getAppWidgetIds(new ComponentName(c, CyWidgetTickerProvider.class))) {
-            int w = widthDp(wm, id);
+            int w = widthDp(wm, id), z = nowHeightDp(c, wm, id);
             if (w > 0) tw = tw == 0 ? w : Math.min(tw, w);
+            if (z > 0) tz = tz == 0 ? z : Math.min(tz, z);
         }
         int pages = 0;
         for (int i = 0; i < h.length() && pages < TICK_N; i++) {
@@ -1183,7 +1204,7 @@ final class CyWidgets {
                 pg.setViewVisibility(R.id.cy_wq_sun_box, View.VISIBLE);
                 pg.setViewVisibility(R.id.cy_wq_bar, View.GONE);
             }
-            head(c, pg, R.id.cy_wq_head, o.optString("title", ""), (tw > 0 ? tw : 300) - 92, 16.5f, 12.5f, 2);
+            head(c, pg, R.id.cy_wq_head, o.optString("title", ""), (tw > 0 ? tw : 300) - 98, 16.5f, 12f, 3, (tz > 0 ? tz : 64) - 18 - kickH(c));
             pg.setOnClickPendingIntent(R.id.cy_wq_root, stale ? refreshIntent(c, 511) : CyExtras.openIntent(c, link, 510 + i));
             rv.addView(R.id.cy_wk_flip, pg);
             pages++;
@@ -1224,7 +1245,7 @@ final class CyWidgets {
                 Log.w(TAG, "widget sizes: " + t);
             }
         }
-        return list ? buildList(c, widthDp(m, id), heightDp(m, id)) : buildDaily(c, widthDp(m, id), heightDp(m, id));
+        return list ? buildList(c, widthDp(m, id), nowHeightDp(c, m, id)) : buildDaily(c, widthDp(m, id), heightDp(m, id));
     }
 
     static RemoteViews buildDaily(Context c, int wDp, int hDp) {
