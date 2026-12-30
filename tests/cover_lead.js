@@ -12,8 +12,8 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    const g=document.querySelector('#grid'),cv=g.querySelector(':scope>.dcov'),o={};
    o.cover=!!cv;o.noPane=!g.querySelector('.d2,.d2l,.d2r');
    const main=document.querySelector('main').getBoundingClientRect(),cr=cv?cv.getBoundingClientRect():{width:0,height:0};
-   o.bleed=cr.width>=Math.min(main.width,720)-4;/* the cover is capped at 720px and centered on wide screens */o.tall=cr.height>=Math.min(innerHeight*.6,500);o.cls=cv&&cv.className.includes('dct-'+t);
-   let nx=cv&&cv.nextElementSibling;if(nx&&nx.classList.contains('dcv-low'))nx=nx.nextElementSibling;/* covers 1: on a phone the smaller headlines stand between the two *//* road to 9, 30 Dec 2026: the news comes right after the cover, and the quiet line stands after the front page's stories */const dm=g.querySelector(':scope>.dmeta');o.meta=!!(nx&&nx.classList.contains('dsec2')&&dm&&g.querySelectorAll('.dmeta').length===1&&nx.compareDocumentPosition(dm)&4);
+   o.bleed=cr.width>=Math.min(main.width-(edOn()?32:0),720)-4;/* Cypress: a rounded card lined up with the story cards, 30 Dec 2026 *//* the cover is capped at 720px and centered on wide screens */o.tall=cr.height>=Math.min(innerHeight*.6,500);o.cls=cv&&cv.className.includes('dct-'+t);
+   let nx=cv&&cv.nextElementSibling;if(nx&&nx.classList.contains('dcv-low'))nx=nx.nextElementSibling;/* covers 1: on a phone the smaller headlines stand between the two *//* road to 9, 30 Dec 2026: the news comes right after the cover, and the quiet line stands after the front page's stories */const dm=g.querySelector(':scope>.dmeta');o.meta=!!(nx&&nx.matches('.dsec2,.eds')&&dm&&g.querySelectorAll('.dmeta').length===1&&nx.compareDocumentPosition(dm)&4);
    o.metaH=dm?dm.getBoundingClientRect().height:999;
    o.loose=[...g.querySelectorAll(':scope>.dateline,:scope>.dexp,:scope>.dtd,:scope>.dgp')].length;
    o.btns=[...g.querySelectorAll('.dmeta .dma .dexp')].filter(b=>{const r=b.getBoundingClientRect();return r.width>20&&r.height>10&&r.right<=innerWidth+1&&r.left>=0}).length;
