@@ -1,0 +1,6 @@
+/* each site: its color (the app already knows these), the color lifted for night, how its name is set, and its headline face. Names are set in type, never the site's real logo */
+const DR={'BBC News':['#b80000','#ff6b62',"800 19px Karla",'Karla',800,-.02],'Al Jazeera':['#b35c00','#ffb04d',"700 19px Baskerville",'SourceS',800,-.012],'Deutsche Welle':['#0a4fc4','#7db0ff',"800 19px Karla",'Karla',800,-.02],'PBS NewsHour':['#23418f','#93b1ff',"700 18px Baskerville",'Baskerville',700,-.02],'TechCrunch':['#067a2b','#4fd67a',"800 20px Karla",'Karla',800,-.02],'ScienceDaily':['#0b6a80','#62cfe6',"700 20px Fraunces",'Fraunces',700,-.012],'The Guardian':['#052962','#9db9ff',"900 21px Playfair",'Playfair',900,-.005],'The Verge':['#5b1fd1','#bb9bff',"400 19px Anton",'Karla',800,-.02],'NPR':['#c22a1d','#ff8175',"800 20px SourceS",'SourceS',800,-.012],'9to5Google':['#1a62d6','#86b4ff',"800 19px Karla",'Karla',800,-.02]};
+const D=i=>DR[G(i).s]||['#333','#ccc','700 19px Karla','Karla',800,0],
+ V=i=>{const d=D(i);return `--c:${d[0]};--cn:${d[1]};--wf:${d[2]};--hf:${d[3]};--hw:${d[4]};--hs:${d[5]}em;--t:${TINT['p'+i]||d[0]}`},
+ X=(i,c,h)=>A(i,c,h).replace(' href',` style="${V(i)}" href`),
+ W=i=>`<span class="wm">${esc(G(i).s)}</span>`,ago=i=>`<small dir="ltr">${G(i).ago} ago${G(i).more?` <i>· also on ${G(i).more} other ${G(i).more>1?'sites':'site'}</i>`:''}</small>`;
