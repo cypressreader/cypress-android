@@ -6,14 +6,10 @@ Things that either happen or don't (an episode played with no connection, a back
 The old list (over 900 lines, back to the first builds) is closed: `TESTING-OLD.md`, kept only to search.
 When a build goes out, this list starts again.
 
-## 1.509
-- [ ] Fold, open: the Daily's cover shows the whole photo, in each of the three cover volumes; nobody's head is cut off.
-- [ ] In a story, swipe left for the next one; at the end, pull up for the next one. Neither should fire by accident while scrolling.
-- [ ] The player: swipe it away and carry on later, hold a story and slide to Save, the arrow back to where you were.
-- [ ] The one full player with your phone's own voices: the Voice pill, the One sentence skip, Play next story.
-- [ ] Side menu and Search at Android's largest text size.
-- [ ] Widgets at night, in Newsprint, Sepia Rosewood and Black & White.
-- [ ] The next World Edition: painted animals, the proofs page, the letter and the shelf; highlighting words in a magazine story by touch.
-- [ ] A YouTube story on the open Fold, and the bottom bar in a two-thirds split screen.
-- [ ] A new phone: Android's own backup brings the library back; scanning from one phone to the other works.
-- [ ] Airplane mode for a minute while the Daily gets ready: the missing pictures come by themselves within about a minute.
+## 1.518
+- [ ] A long podcast download: airplane mode for a moment halfway, then off. It carries on from where it was.
+- [ ] Open a story, use heavy apps until Android closes CyPress, open it again: the story is back.
+- [ ] Android's largest text size on the open Fold: the Daily's cover, a story's bar, the side menu.
+- [ ] The Fold, open: the Daily's cover shows its photo well, and a small photo's backdrop never covers the headline.
+- [ ] Newsprint: the headlines and the story text feel right, by day and at night.
+- [ ] Play a video in All Stories, scroll, open a story: the video's bar stays at the bottom.
