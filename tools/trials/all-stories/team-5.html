@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><style>
+/* Every story: words on one straight left edge, one strip down the right side of the screen. A photo fills it; when there is none, the site's name stands there on gold. Green = carried by the most sites. Between two stories: 3px of paper, with a gold hairline through it under the words. */
+:root{--z:1;--w:min(132px,32.1vw);--hl:#d9b565;--gd:#cb9a40;--on:#0c281a;--hd:var(--green);--rp:#ebe5d6;--al:var(--green)}
+:root:not([data-dark]){--bg:#fbf8f0;--mut:#5f574a}:root[data-dark]{--gd:#c9a24a;--hd:#f3ecdc;--hl:#6b5a2c;--rp:#1c2821;--green:#1d5a3e;--al:#e2c27a}
+:root[data-gold=soft]:not([data-dark]){--gd:#e2bd6c}:root[data-gold=soft][data-dark]{--gd:#6a4a17;--on:#f3dfb4}
+:root[data-few]{--w:calc(60px + 36px*var(--z))}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+article{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--w);min-height:124px}
+article+article::before{content:'';position:absolute;top:-2px;left:0;right:var(--w);height:1px;background:var(--hl)}article.rd.green::before,.rd.green+article::before{right:0}article.green:not(.rd)::before,.green:not(.rd)+article::before{content:none}
+.tx{padding:17px 14px 16px 18px}
+h3{overflow-wrap:break-word;text-wrap:balance}
+.by{font:calc(13px*var(--z))/calc(18px*var(--z)) var(--sans);color:var(--mut);margin-top:8px;margin-inline-start:-11px;clip-path:inset(0 0 0 11px)}.by:dir(rtl){clip-path:inset(0 11px 0 0)}.by>*{display:inline-block;padding-inline-start:11px;position:relative;max-width:100%;overflow-wrap:anywhere}.by>*+*::before{content:'·';font-weight:400;position:absolute;inset-inline-start:5px}
+.by b{font-weight:650;color:var(--goldtx)}.by .m{color:var(--al)}
+/* 1 photo */
+.row h3{font:600 calc(18px*var(--z))/calc(24px*var(--z)) var(--text)}.ph{position:relative}.ph img{position:absolute;inset:0}
+/* 2 no photo: the site's name stands in the middle of the strip where the picture would be. The words on the left are laid out like every other story */
+.words h3{font:400 calc(24px*var(--z))/calc(28px*var(--z)) var(--disp);color:var(--hd)}.words{min-height:104px}.words .tx{padding-top:18px}.long.words h3{font-size:calc(21px*var(--z));line-height:calc(24px*var(--z))}
+.au{background:var(--gd);color:var(--on);padding:10px 8px;display:grid;place-items:center;text-align:center;text-wrap:balance;overflow-wrap:anywhere;font:italic 400 22px/1.1 var(--disp)}
+/* 3 carried by the most sites. With a photo: headline across the top, then a column for site and time, then the photo, whole (3:2) and never smaller than that */
+.green{display:block;min-height:0;background:var(--green);--big:var(--ongreen);--sm:color-mix(in srgb,var(--ongreen) 84%,var(--green))}.green .tx{padding:20px 18px}.green h3{font:400 calc(34px*var(--z))/calc(36px*var(--z)) var(--disp);letter-spacing:-.005em;color:var(--big)}.long.green h3{font-size:calc(29px*var(--z));line-height:calc(32px*var(--z))}
+.green :is(.by,.by>*){color:var(--sm)}.green .by :is(b,.m){font-weight:650;color:var(--big)}
+.green.p{display:grid;grid-template-columns:min(30% + 10%*var(--z),calc(126px*var(--z))) minmax(0,1fr)}.green.p .tx{display:contents}.green.p h3{grid-column:1/-1;padding:20px 18px 16px}.green.p .ph::before{content:'';display:block;padding-top:66.67%}
+.green.p .by{margin:-3px 0 0;clip-path:none;padding:0 6px 13px 18px;display:flex;flex-direction:column}.green.p .m{margin-top:auto}.green.p .by>*{display:block;padding:0;text-wrap:balance}.green.p .by>:not(.ck)::before{content:none}
+/* read: the color drains out. A green story just read keeps its size until the list is made again */
+.rd h3,.rd .by :is(b,.m){color:var(--mut)}.rd.row h3{font-weight:400}.rd .ph img{opacity:.8;filter:grayscale(.25)}.rd .au{background:var(--rp);color:var(--mut)}.rd.green{background:none;--big:var(--mut);--sm:var(--mut)}
+.ck::before{content:'';display:inline-block;width:.7em;height:.38em;margin:0 .08em .23em;margin-inline-end:.54em;border:solid currentColor;border-width:0 0 .14em .14em;transform:rotate(-45deg)}
+.by .ck::before{position:static}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h3:dir(rtl){line-height:1.4!important;letter-spacing:0!important}.words h3:dir(rtl){font-size:calc(20px*var(--z))}
+@media(max-width:339px){:root{--w:calc(108px - 16px*var(--z))}:root[data-few]{--w:min(74px + 10px*var(--z),108px - 16px*var(--z))}.tx{padding-right:10px}.row h3{font-size:calc(17px*var(--z));line-height:calc(23px*var(--z))}.long.row h3{font-size:calc(16px*var(--z));line-height:calc(21px*var(--z))}.words h3{font-size:calc(21px*var(--z));line-height:calc(24px*var(--z))}.long.words h3{font-size:calc(19px*var(--z));line-height:calc(22px*var(--z))}.green h3{font-size:calc(28px*var(--z));line-height:calc(30px*var(--z))}.long.green h3{font-size:calc(25px*var(--z));line-height:calc(28px*var(--z))}}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="cd-focus.js"></script><script>
+/* ?case=webname|longlist|nophoto|nophotoshared|halfphoto|allphoto|noshared|manyshared|tied|long|longname|read|justread|sites|textbig   &big=1: 130% text with any case, &z=1.5: any size   &gold=full|soft */
+const Q=new URLSearchParams(location.search),C=Q.get('case'),R=document.documentElement.dataset,z=+Q.get('z')||(C==='textbig'||Q.get('big')?1.3:1);R.gold=Q.get('gold')||'full';document.documentElement.style.setProperty('--z',z);
+const D=(C==="longlist"?[0,1,2].flatMap(k=>ST.map((x,i)=>({...x,ago:x.ago.replace(/\d+/,n=>+n+k*6),more:[x.more,i%5,i%7?0:6][k],read:k?0:x.read}))):ST).map((x,i)=>({...x,...({nophoto:{p:''},allphoto:{p:x.p||`pics/p${[13,4,16,22,9,19][i%6]}.jpg`},noshared:{more:0},manyshared:{more:[3,2,5,0,2,4][i%6]},read:{read:1},halfphoto:{p:i%2?x.p:''},tied:{more:i%3?2:0},nophotoshared:{p:'',more:[3,2,5,0,2,4][i%6]},webname:{s:['www.bundesgesundheitsministerium.de','Bundesgesundheitsministerium'][i%2]},longname:{s:['Frankfurter Allgemeine Zeitung','Süddeutsche Zeitung','Merriam-Webster Word of the Day','Smithsonian Magazine'][i%4]},sites:{p:'',s:['The New York Times','Süddeutsche Zeitung','NPR','Frankfurter Allgemeine','Android Police','Merriam-Webster Word of the Day','404 Media','Smithsonian Magazine'][i%8]},long:{t:x.t.length>100?x.t:x.t+[', officials say, as neighbors warn that the coming weeks could be harder still',' while families wait for answers that nobody in the capital seems ready to give'][i%2]}}[C]||{})}));
+const mins=x=>parseInt(x.ago)*(/day/.test(x.ago)?1440:/hr/.test(x.ago)?60:1),L=D.sort((a,b)=>mins(a)-mins(b));
+/* green: every story on at least N other sites, N being the smallest number from 2 up that keeps green to a quarter of the list, or an eighth once it is over 40 long (one story is always allowed). When too many tie for the top, none is green: nothing stands out, and the words still say it */
+const max=Math.max(1,L.length/(L.length>40?8:4));let N=2;while(L.filter(x=>x.more>=N).length>max)N++;L.forEach(x=>x.g=x.more>=N);
+if(C==='justread')L.forEach(x=>{if(x.g)x.read=x.just=1});
+/* more than a third without a photo: a narrower strip for the whole list */
+if(L.filter(x=>!x.p).length>L.length/3)R.few='';
+/* print only: curly quotes, with a hair more room before one in the large headline font; a spaced dash that never starts a line, and ends one only when the words around it are too long to stay together; right-to-left headlines are left alone */
+const slim=()=>innerWidth<340,S='\u00a0',nice=(t,d)=>/[\u0590-\u08ff]/.test(t)?t:t.replace(/'(?=\d\ds?\b)/g,'’').replace(/(^|[\s(\[“‘—-])"/g,'$1“').replace(/"/g,'”').replace(/(^|[\s(\[“—-])'/g,'$1‘').replace(/'/g,'’').replace(/(\S+) [-–—] (?=(\S+))/g,(m,a,b)=>a+S+'–'+(a.length+b.length>(slim()?12:14)?' ':'\u2060'+S)).replace(/ (?=[“‘])/g,d?'\u200a ':' ');
+/* 22 (narrow 18), 18 for a long name, smaller only when one word would not fit; a web address that never fits is broken instead */
+const cx=document.createElement('canvas').getContext('2d'),fit=s=>{cx.font='italic 100px "CyPress Display"';const few=R.few!==undefined,w=slim()?Math.min(few?74+10*z:999,108-16*z):few?60+36*z:Math.min(132,innerWidth*.321);const cap=z*(s.length>22?18:slim()?18:22),n=Math.floor((w-18)*100/Math.max(...s.split(/(?<=-)|\s+/).map(q=>cx.measureText(q).width)));return n<12?15:Math.min(cap,n)};
+const rtl=t=>/^[^A-Za-z]*[\u0590-\u08ff]/.test(t),more=x=>x.more?`<span class="m"><bdi>Also on ${x.more} other site${x.more>1?'s':''}</bdi></span>`:'',ago=x=>`<bdi>${esc(x.ago)} ago</bdi>`,ck=x=>x.read?' class="ck"':'',sr=x=>x.read?'<span class="sr">Read. </span>':'';
+const go=()=>{mount('<main>'+L.map(x=>{const g=x.g&&(!x.read||x.just),wd=!g&&!x.p,big=g&&x.p;
+return `<article class="${g?'green'+(x.p?' p':''):wd?'words':'row'}${x.read?' rd':''}${x.t.length>100?' long':''}"><div class="tx"><h3 dir="auto">${esc(nice(x.t,g||wd))}</h3><p class="by"${!big&&rtl(x.t)?' dir="rtl"':''}><b${big?'':ck(x)}>${sr(x)}<bdi>${esc(x.s)}</bdi></b><span${big?ck(x):''}>${ago(x)}</span>${more(x)}</p></div>${wd?`<div class="au" style="font-size:${fit(x.s)}px" aria-hidden="true"><bdi>${esc(x.s)}</bdi></div>`:x.p?`<div class="ph"><img src="${esc(x.p)}" alt=""></div>`:''}</article>`}).join('')+'</main>');tidy();focusPhotos()};
+/* a headline's type goes smaller only when its longest word would not fit; five lines and more are left to fill, not balanced, but no last word stands alone */
+const tidy=()=>{const hs=[...document.querySelectorAll('h3')].map(h=>{const c=getComputedStyle(h),w=h.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);cx.font=`${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;return [h,parseFloat(c.fontSize),w*parseFloat(c.fontSize)/Math.max(...h.textContent.split(/(?<=-)|\s+/).map(q=>cx.measureText(q).width)),h.getClientRects()[0].height/parseFloat(c.lineHeight)]});hs.forEach(([h,f,m,n])=>{if(m<f)h.style.fontSize=Math.floor(m*2-.5)/2+'px';if(n>4.5)h.style.textWrap='pretty'})};
+let W=innerWidth;Promise.all(['28px "CyPress Display"','italic 22px "CyPress Display"','600 18px Literata','13px "Instrument Sans"'].map(f=>document.fonts.load(f))).then(go);
+addEventListener('resize',()=>{if(W!==innerWidth){W=innerWidth;go()}});
+</script></body></html>
