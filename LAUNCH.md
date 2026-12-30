@@ -8,15 +8,15 @@ Plan: launch free, no purchases. Payments come later, if people keep using it.
 
 Ready means ALL of these are true at the same time:
 
-| # | Test | Where it stood on 22 Dec |
+| # | Test | Where it stood on 29 Dec 2026, the day 1.518 went out |
 |---|---|---|
-| 1 | 14 days in a row with no serious bug | Not started |
-| 2 | No new features during those 14 days, only fixes | Three days of builds in a row, features included |
-| 3 | No open problem reports | 3 open (21 Dec, 6 Dec, 3 Dec) |
-| 4 | Nightly check-up: 7 nights with nothing "broken" and nothing that "looks wrong" | 0 broken, 6 look wrong |
-| 5 | A week of check-ins with no app errors | 1.500-1.503 had none; one check-in on 1.504 had 14 |
-| 6 | David passes the 15 phone checks below, on the Fold and on a plain phone | Not started |
-| 7 | All automatic tests pass on the version to be sent | Passing on 1.506 |
+| 1 | 14 days in a row with no serious bug | **Day 0 is 29 Dec 2026.** Done on 12 Jan 2027 if no serious bug turns up |
+| 2 | No new features during those 14 days, only fixes | Starts with 1.518: only fixes until 12 Jan |
+| 3 | No open problem reports | **Met**: all 29 reports are fixed |
+| 4 | Nightly check-up: 7 nights with nothing "broken" and nothing that "looks wrong" | Not met: 0 broken, 20 look wrong in the week to 29 Dec (2 of them on 1.518) |
+| 5 | A week of check-ins with no app errors | Met so far (none since 1.504), though from very few devices; 1.518 has no check-in yet |
+| 6 | David passes the 15 phone checks below, on the Fold and on a plain phone | Not started: 0 of 15 |
+| 7 | All automatic tests pass on the version to be sent | **Met**: every test, layout, speed and emulator check passed on 1.518 |
 
 **Serious bug** (restarts the 14 days): it crashes or freezes; loses saved stories, sites or settings; a story from a
 followed site won't open or is unreadable; audio stops by itself; a button does nothing; you get stuck.
