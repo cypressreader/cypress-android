@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="dress.css"><style>
+/* three fields only: gold, green, white. --f field, --on words on it, --hi the big title, --so quiet words */
+:root{--au:#e9b949;--gn:#134a32;--dk:#0c281a}:root[data-dark]{--au:#c1923b;--gn:#1b5a3e}:root[data-dark] .au{--so:var(--dk)}
+main{padding:0;container-type:inline-size}
+.au{--f:var(--au);--on:var(--dk);--hi:var(--dk);--so:#23391f;--nm:var(--dk)}
+.gn{--f:var(--gn);--on:#fff;--hi:#f2c95f;--so:#e3ead9;--nm:#f2c95f}
+.wh{--f:#fffefa;--on:#16170f;--hi:var(--gn);--so:#5b5748;--nm:var(--gn)}
+:root[data-dark] .wh{--f:#0d2618;--on:#f6f1e3;--hi:#f2c95f;--so:#b9bfac;--nm:#f0cf87}
+:root[data-dark] .card.wh{--f:#0f2c1c}:root[data-site][data-dark] .wh{--f:#141a16}
+section,.po,.sp .q{background:var(--f);color:var(--on)}section{padding:22px 0 26px}
+/* the hour, as big as a poster */
+.hr{display:flex;align-items:stretch;gap:3cqw;padding:0 16px;margin-bottom:20px;color:var(--hi);font:400 10px/1 Anton,sans-serif;letter-spacing:0;text-transform:uppercase}
+.hr b{font-weight:400;font-size:46cqw;line-height:.87}.hr span{font-size:21.6cqw;line-height:.9;display:grid;align-content:space-between}.hr.j b{font-size:33cqw;letter-spacing:-.005em;white-space:nowrap;line-height:.95}
+h2.t,h3{font-family:Karla,sans-serif;font-weight:800;letter-spacing:-.022em}
+.t2 h2{font:400 clamp(31px,9.7cqw,46px)/1.13 Anton,sans-serif;letter-spacing:.002em}
+h3{font-size:19px;line-height:1.17}
+.wm{font:var(--wf);line-height:1.1;color:var(--nm)}
+small,small i{color:var(--so)}a.s{color:var(--on)}
+.q{display:block}.q :is(h2,h3){margin-top:8px}.q p{margin-top:10px;color:var(--so)}.q small{margin-top:11px}
+.ld .q{padding:16px 16px 0}.ld .pic{height:min(70cqw,390px)}.ld.tall .pic{height:min(98cqw,520px)}
+.ld.up .q{padding:0 16px 18px}
+a.s+a.s{margin-top:12px}.ld+a.s,.ld.up+a.s{margin-top:24px}.ld.up+a.s{margin-top:12px}
+.card{margin:12px 12px 0;box-shadow:none;background:var(--f)}
+.wh .card.wh{background:#f3ecdc}:root[data-dark] .wh .card.wh{background:#163826}
+.r{display:grid!important;grid-template-columns:1fr 122px;align-items:stretch}.r .q{padding:15px 12px 15px 16px}.r .pic{min-height:130px}.r .pic img{position:absolute;inset:0}
+.b .pic{height:min(56cqw,320px)}.b .q{padding:15px 16px 17px}.b h3{font-size:clamp(21px,6.2cqw,27px);line-height:1.13}
+.po{padding:20px 18px 20px}.po h2{font-size:clamp(33px,10.8cqw,52px)!important}.po .q{padding:0}
+/* half photo, half solid color, edge to edge */
+.sp{display:grid!important;grid-template-columns:1fr 1fr}.sp .pic{min-height:min(56cqw,320px)}.sp .pic img{position:absolute;inset:0}.sp .q{padding:18px 14px 18px 16px;align-self:stretch}.sp.l .pic{order:-1}a.sp+a.sp{margin-top:0!important}.sp h3{font-size:clamp(17px,4.9cqw,23px)}.sp .wm{zoom:.92}
+.end{padding-bottom:0}
+@media(max-width:340px){.r{grid-template-columns:1fr 92px}.wm{zoom:.86}.hr.j b{font-size:31.5cqw}.sp .wm{zoom:.76}.sp .q{padding:14px 9px 14px 12px}h3{hyphens:manual!important}.r h3{font-size:16.5px!important}.po h2{font-size:30px!important}.t2 h2{font-size:29px}}
+/* each site's own color: the lead story's site paints its hour */
+:root[data-site] :is(.gn,.po,.sp .q),:root[data-site] section.au{--f:var(--c);--on:#fff;--hi:#fff;--so:#fff;--nm:#fff}
+:root[data-site] .wh{--nm:var(--c);--hi:var(--c)}:root[data-site][data-dark] .wh{--nm:var(--cn);--hi:var(--cn)}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script src="tint.js"></script><script src="dress.js"></script><script>
+const q=(i,n,k)=>`<span class="q">${W(i)}${H(i,n)}${k?P(i):''}${ago(i)}</span>`,
+ ld=(i,c='',k)=>X(i,'ld t2 '+c,/up/.test(c)?q(i,2,k)+pic(i,0):pic(i,0)+q(i,2,k)),
+ r=i=>X(i,'card wh r',q(i,3)+pic(i,0)),b=i=>X(i,'card wh b',pic(i,0)+q(i,3)),
+ po=(i,c,k)=>X(i,`card po t2 ${c}`,q(i,2,k)),sp=(i,c)=>X(i,'sp '+c,q(i,3)+pic(i,0)),
+ hr=(n,c,lead,h)=>`<section class="${c}" style="${V(lead)}"><h2 class="hr${n?'':' j'}"${n?` aria-label="${n} hours ago"`:''}>${n?`<b>${n}</b><span><i style="font-style:normal">Hours</i><i style="font-style:normal">ago</i></span>`:'<b>Just in</b>'}</h2>${h}</section>`;
+mount('<main>'+
+hr(0,'au',1,ld(1)+r(2)+r(3))+
+hr(2,'wh end',9,ld(9,'tall')+sp(7,'l au'))+
+hr(3,'gn',0,ld(0,'up')+b(4)+po(11,'au',1))+
+hr(4,'au',10,ld(10,'tall')+r(21)+po(6,'gn',1))+
+hr(5,'wh end',12,ld(12,'',1)+sp(18,'l gn')+sp(15,'au'))+
+hr(6,'gn',16,ld(16,'up')+b(19)+r(22)+po(20,'au',1))+'</main>');
+focusPhotos()</script></body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="dress.css"><style>
+main{padding-top:14px}main>*+*{margin-top:18px}
+h2{font:900 clamp(29px,9vw,38px)/1.03 Playfair,serif;letter-spacing:-.012em}h3{font:800 19px/1.18 Karla,sans-serif;letter-spacing:-.02em;hyphens:manual!important}
+.wm{font:var(--wf);line-height:1.1;color:var(--c)}:root[data-dark] .wm{color:var(--cn)}
+a.s:focus-visible{border-radius:2px;outline-offset:-3px}
+/* the cover: a colored frame, a white keyline, one photo, the masthead, the lead, then cover lines */
+.cv{--fr:var(--c);--ft:#fff;background:var(--fr);color:#fff;padding:12px;border-radius:3px;box-shadow:0 2px 3px #0002,0 10px 24px #0003}
+.in{background:var(--in);outline:2px solid #fff;--in:color-mix(in srgb,var(--t) 72%,#000);overflow:hidden}
+.mh{font:900 60px/.8 Playfair,serif;letter-spacing:-.025em;text-transform:uppercase;white-space:nowrap;display:block;width:max-content;margin:0 auto;font-feature-settings:"lnum"}
+.cv .wm,:root[data-dark] .cv .wm,.cv small,.cv small i{color:#fff}
+.sky{display:block;color:var(--ft)!important;padding:0 2px 12px;text-align:center}.sky h3{font-size:16.5px}.sky .ln{justify-content:center}
+.cv .sky :is(.wm,small,i),:root[data-dark] .cv .sky .wm{color:var(--ft)}
+.ln{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;margin-bottom:5px}.ln .wm{zoom:.82}
+.ld{display:block;position:relative}.ld .mh{position:absolute;z-index:2;top:15px;left:50%;translate:-50%;color:#fff}
+.ld .pic{height:min(93vw,450px)}.ld .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--in) 92%,#0000),color-mix(in srgb,var(--in) 62%,#0000) 17%,#0000 36%,#0000 43%,color-mix(in srgb,var(--in) 78%,#0000) 60%,color-mix(in srgb,var(--in) 94%,#0000) 80%,var(--in))}
+.ld .q{display:block;position:relative;margin-top:-158px;padding:0 16px 18px}.ld .wm{margin-bottom:7px}.ld small{margin-top:9px}
+.ls{display:grid;grid-template-columns:1.12fr .88fr;margin:0 16px;padding:14px 0 16px;border-top:3px solid var(--g)}
+.ls a+a{border-left:1px solid #ffffff4d;padding-left:13px}.ls a:first-child{padding-right:13px}.ls h3{font-size:16.5px}.ls .one{grid-column:1/-1;padding:0}
+.cv.mid{text-align:center}.mid .ln{justify-content:center}.mid .ls h3{font:italic 900 22px/1.15 SourceS,serif;letter-spacing:-.01em}.mid .ld{padding-top:58px}.mid h2{font-size:clamp(26px,7.7vw,33px);line-height:1.06}.mid .ld .pic{height:min(62vw,300px)}.mid .ld .pic::after{background:linear-gradient(var(--in),#0000 24%,#0000 74%,var(--in))}.mid .ld .q{margin-top:-14px}
+/* tidy bold rows: one white sheet, tall pictures like small covers */
+.sh{background:var(--pn);border-radius:3px;box-shadow:0 1px 2px #0001,0 4px 14px #0000000d;padding:0 16px}
+.r{display:grid!important;grid-template-columns:1fr 92px;gap:16px;padding:16px 0;align-items:start}.sh>*+.r{border-top:1px solid var(--ln)}
+.r .pic{height:116px}.r .wm{zoom:.9;margin-bottom:6px}.r small{margin-top:8px}
+/* a small cover on the stand, its headline beside it */
+.st{display:grid!important;grid-template-columns:47% 1fr;gap:16px;padding:16px 0 18px;align-items:center}.st.fl{grid-template-columns:1fr 47%}.fl .mini{order:2}
+.mini{display:block;position:relative;background:var(--fr,var(--c));padding:7px;box-shadow:0 3px 10px #0004}.mini>span{display:block;outline:1.5px solid #fff;position:relative;overflow:hidden;background:color-mix(in srgb,var(--t) 72%,#000)}
+.mini .mh{color:#fff;padding:9px 0 10px}.mini .pic{height:min(43vw,215px)}
+.st h3{font:900 clamp(20px,5.7vw,25px)/1.09 Playfair,serif;letter-spacing:-.01em}.st .wm{margin-bottom:8px}.st small{margin-top:9px}
+/* the all-type cover, for a story without a photo */
+.ty{--fr:var(--c);background:var(--fr);padding:12px;border-radius:3px;box-shadow:0 2px 3px #0002,0 10px 24px #0002;text-align:center;color:#fff!important}.ty>span{display:block;outline:2px solid currentColor;padding:22px 16px 20px}
+.ty h2{font-size:clamp(31px,9.8vw,42px);line-height:1.02}.ty .mh{width:auto;text-transform:none;font:var(--wf);font-size:24px;line-height:1.1;letter-spacing:0;color:inherit!important}.ty .ru{display:block;width:44px;height:4px;background:currentColor;margin:14px auto 16px}.ty :is(small,i){color:inherit}.ty small{margin-top:15px}
+/* our colors: green, gold, cream frames; at night the first frame turns gold so it stands off the green page */
+:root:not([data-site]) .cv{--c:#175038!important;--t:#164430!important}
+:root:not([data-site]) .ld .wm,:root:not([data-site]) .ls .wm{color:#f0cf87!important}
+:root:not([data-site]) :is(.mid,.ty.au){--fr:#dbb45f;--ft:#0c281a}:root:not([data-site]) .ty.au{color:#0c281a!important}
+:root[data-dark]:not([data-site]) .cv:not(.mid){--fr:#dbb45f;--ft:#0c281a}:root[data-dark]:not([data-site]) .mid{--fr:#f3ecdc}
+:root[data-dark]:not([data-site]) .mini{--fr:#dbb45f}:root[data-dark]:not([data-site]) .ty:not(.au){--fr:#23694b}
+:root[data-site] .ls{border-top-color:#fff}
+.nb{white-space:nowrap}@media(max-width:340px){.nb{white-space:normal}}
+@media(max-width:340px){.cv:not(.mid) .ld .pic{height:116vw}.ls{grid-template-columns:1fr;gap:13px}.ls a+a{border-left:0;padding:13px 0 0;border-top:1px solid #ffffff4d}.ls a:first-child{padding:0}.r{grid-template-columns:1fr 74px;gap:12px}.r .pic{height:94px}.st,.st.fl{grid-template-columns:1fr 44%;gap:12px}.st.sf{grid-template-columns:44% 1fr}.st h3{font-size:18px!important}.st .wm,.r .wm{zoom:.76}.sh{padding:0 12px}}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script src="tint.js"></script><script src="dress.js"></script><script>
+const mh=t=>`<b class="mh">${t}</b>`,ln=i=>`<span class="ln">${W(i)}<small dir="ltr">${G(i).ago} ago</small></span>`,
+ line=(i,c='')=>X(i,c,ln(i)+H(i,3)),
+ cover=(t,i,ls,sky,c='')=>`<section class="cv ${c}" style="${V(i)}">${sky?line(sky,'sky'):''}<div class="in">${X(i,'ld',mh(t)+pic(i,0)+`<span class="q">${W(i)}${H(i,2)}${ago(i)}</span>`)}<div class="ls">${ls.map(j=>line(j,ls.length<2?'one':'')).join('')}</div></div></section>`,
+ r=i=>X(i,'r',`<span>${W(i)}${H(i,3)}${ago(i)}</span>`+pic(i,0)),
+ stand=(t,i,c)=>X(i,'st '+c,`<span class="mini"><span>${mh(t)}${pic(i,0)}</span></span><span>${W(i)}${H(i,3).replace(/\w+(-\w+)+/g,'<span class="nb">$&</span>')}${ago(i)}</span>`),
+ sheet=(...a)=>`<section class="sh">${a.join('')}</section>`,
+ ty=(i,c='')=>X(i,'ty '+c,`<span><b class="mh">${esc(G(i).s)}</b><i class="ru"></i>${H(i,2)}${ago(i)}</span>`);
+mount('<main>'+cover('Wednesday',2,[6,20],1)+sheet(r(3),r(7),r(0))+ty(17,'au')+sheet(stand('Tech',10,'sf'),r(18),r(22))+cover('Science',12,[15],0,'mid')+sheet(stand('World',9,'fl'),r(21),r(16),r(13))+ty(8)+'</main>');
+/* each masthead is set as wide as its cover */
+const fit=()=>document.querySelectorAll('.ld .mh,.mini .mh').forEach(m=>{const b=m.parentNode.clientWidth,big=m.closest('.ld');m.style.fontSize='50px';m.style.fontSize=Math.min(50*(b-(big?20:12))/m.offsetWidth,big?92:60)+'px'});
+document.fonts.load('900 50px Playfair').then(fit);addEventListener('resize',fit);
+focusPhotos()</script></body></html>
