@@ -2,12 +2,18 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-## 1 test of 225 failed last night
+## 4 tests of 227 failed last night
 
-- **keep_redraw**: FAIL 412 All Stories keeps every piece on a redraw with nothing new, and is what a full redraw makes {"n":17,"st":13,"lost":["card mid cu noimg pf2 nv <div data-ed=\"\" class=\"card mid cu noimg pf2 nv\" data-href=\"https://w.test/1/12\" data-ini=\"T\" data-i=\"18\" style=\"--b:#6a3df0\"><div class=  
-  Changed since it last passed: Revert "Newsprint's own type: Playfair Display headlines, Source Serif 4 text, Karla labels; and a page with the open source licenses"; Second exam, what 1.518 itself broke: no library swap on the start-up fault page, last paragraphs after a comments button, the big event is a real name, the sun off the button, one cover label, Newsprint cover on the Fold; a tapped story no longer waits 120 ms for a frame that cannot come; Newsprint's own type: Playfair Display headlines, Source Serif 4 text, Karla labels; and a page with the open source licenses; The start's borrowed story groups are replaced in a quiet moment, so the first switch to All Stories does not wait
+- **next_leaf**: FAIL laying out again changes nothing [6]  
+  Changed since it last passed: The seven look fixes: a stalled story says so and ends, Settings opens on its list and previews the real cover, page numbers only in Contents, long words only are broken, night text a little heavier, the site link said once; one rule for the big first letter; Second exam, round 1: the day's big story leads, refresh asks every site, Back behaves; Reapply "Newsprint's own type: Playfair Display headlines, Source Serif 4 text, Karla labels; and a page with the open source licenses"
+- **feed_pool**: FAIL a manual refresh leaves it alone too (2026-11-15) {"all":{"max":10,"n":24,"feeds":24},"auto":false,"manual":true,"later":false,"added":300}  
+  Changed since it last passed: The seven look fixes: a stalled story says so and ends, Settings opens on its list and previews the real cover, page numbers only in Contents, long words only are broken, night text a little heavier, the site link said once; one rule for the big first letter; Second exam, round 1: the day's big story leads, refresh asks every site, Back behaves; Reapply "Newsprint's own type: Playfair Display headlines, Source Serif 4 text, Karla labels; and a page with the open source licenses"
+- **delight**: FAIL copy sweep: no "of your sites" or "of your feeds" left in user text idden>. Android also keeps a small copy of your sites, saved stories, hig  
+  Changed since it last passed: The seven look fixes: a stalled story says so and ends, Settings opens on its list and previews the real cover, page numbers only in Contents, long words only are broken, night text a little heavier, the site link said once; one rule for the big first letter; Second exam, round 1: the day's big story leads, refresh asks every site, Back behaves; Reapply "Newsprint's own type: Playfair Display headlines, Source Serif 4 text, Karla labels; and a page with the open source licenses"
+- **muse**: FAIL at 540 wide the page name is whole {"h":49.248,"n":13,"cut":4}  
+  It has not passed on this page yet.
 
-**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 22 that look wrong, 69 small details**. Looking at the photographs has cost about $1.71 this week.
+**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 18 that look wrong, 74 small details**. Looking at the photographs has cost about $1.70 this week.
 
 ## The Android parts: all 6 work
 
@@ -22,26 +28,28 @@ Tried on a pretend Android phone on Tuesday, December 29, app version 2026.12.29
 
 ## Tuesday, December 29 - app 1.518
 
-- **Looks wrong** - The Daily, a screen or two down. The story cards in the left column sit on a hazy beige gradient that is darker than the page. The text looks washed out and the summaries are faint grey on beige.  
-  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-29/01-daily-lower.jpg)
-- **Looks wrong** - A story, first page. In the open story, the article image runs to the right edge of the pane and is wider than the text column. The text and header have a margin on the right, but the picture does not.  
-  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-29/01-story.jpg)
-- **Looks wrong** - A story in Arabic, which reads from right to left. The paragraph-mark symbol under the Arabic text sits left of center, away from the right-hand edge, so it is out of line with the right-aligned text. The lower part of the page is also left empty.  
-  Seen on a phone, normal text, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-29/05-arabic.jpg)
-- **Looks wrong** - The Daily, at the top. In the right pane, the "Also in this edition" columns are very narrow, so the first headline breaks into seven short lines and is cut off with "that…" while the neighbouring columns stay short. The columns look uneven and cramped.  
-  Seen on the unfolded Fold, text at 115%, night, Newsprint theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-29/07-daily.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The left list has a dark vertical divider line down its right edge, which the other screens do not have. The Harbor card also has a different outline from the other screens.  
-  Seen on the unfolded Fold, normal text, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-29/01-comic.jpg)
-- **Small detail** - The Daily, a screen or two down. The check mark at the right end of the cover story's meta line sits lower than the text beside it, so it looks slightly misaligned.  
-  Seen on a phone, text at 130%, day, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-29/02-daily-lower.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top of the left list, the "COURIER" label of the first card is cut off by the tab bar, so only half of the word shows.  
-  Seen on the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-29/04-daily-lower.jpg)
-- **Small detail** - A story, first page. The big drop-cap "O" at the start of the article is separated from the rest of the word, so it reads as "O fficials" with a gap.  
-  Seen on the unfolded Fold, normal text, night, High Contrast theme, Smoother scrolling off. [Photograph](nights/2026-12-29/04-story.jpg)
-- **Small detail** - A story opened with no connection. The story's top bar is crowded: the Back, Listen, Text and More labels sit very close together and their icons are tiny. The small tap targets are hard to hit at this text size.  
-  Seen on a small phone, text at 130%, day, Cypress theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-29/06-story.jpg)
-- **Small detail** - A story, first page. In the left list, the first story card (Council approves...) has an odd line break, with "a night" on one line and "of debate" on the next, so the headline looks unevenly wrapped inside the narrow card.  
-  Seen on the unfolded Fold, text at 115%, night, Newsprint theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-29/07-story.jpg)
+- **Small detail** - The Daily, a screen or two down. In the 'Beyond your sites' card, the second item's '25 outlets' label sits right after the headline on the same line, while the first item's label is on its own line. The two items are not lined up consistently.  
+  Seen on a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-29/02-daily-lower.jpg)
+- **Small detail** - A story, first page. The big red drop cap 'O' at the start of the article is taller than the two lines beside it and sits slightly low. The gap between it and the word 'fficials' looks loose, so the first word reads as split.  
+  Seen on a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-29/02-story.jpg)
+- **Small detail** - The Daily, at the top. In the cover card's "10 stories, then 30 more / 21 min for the 10" box, the text is crowded and wraps awkwardly beside the small loading ring and arrow. The line "10 stories, then 30 more" breaks with "more" alone on a line.  
+  Seen on the unfolded Fold, text at 130%, night, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-29/03-daily.jpg)
+- **Small detail** - Search, looking for "council". In the first search result, the unread dot after "You read this Dec 30" is cut in half at the right and looks like a clipped crescent. It does not line up with the full round dot on the second result.  
+  Seen on the unfolded Fold, text at 130%, night, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-29/03-search.jpg)
+- **Small detail** - Settings. In the Look preview, the small stack of cover cards shows the title "CYPR" cut off at the right edge of the top card, and the card behind it is also clipped ("Cy").  
+  Seen on the unfolded Fold, text at 130%, night, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-29/03-settings.jpg)
+- **Small detail** - The Daily, at the top. The "Read 5 min" button has a thin dark outline on a black background and is much less visible than the white "Play top 10" button next to it. It also sits slightly off-center inside its box.  
+  Seen on a phone, text at 115%, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-29/04-daily.jpg)
+- **Small detail** - Settings. The rounded card behind the settings list ends after "Sites & backup". "Motion & battery" and the rows below it sit outside the card on the bare background, so the list looks like two different groups.  
+  Seen on a phone, text at 115%, night, Newsprint theme, Smoother scrolling off. [Photograph](nights/2026-12-29/04-settings.jpg)
+- **Small detail** - A story in Arabic, which reads from right to left. The Arabic headline's third line starts with a tall letter that touches the line above it, so the lines look cramped and slightly overlapped.  
+  Seen on a small phone, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2026-12-29/05-arabic.jpg)
+- **Small detail** - The Daily, a screen or two down. At the top of the left list, the "COURIER" label of the first card is sliced off by the tab bar, so only half of its letters show.  
+  Seen on the unfolded Fold, normal text, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-29/06-daily-lower.jpg)
+- **Small detail** - Settings. In the Look preview, the cover thumbnail's "CYPRESS" title is clipped at the right edge of the dark card, so it reads "CYPRE".  
+  Seen on the unfolded Fold, normal text, day, High Contrast theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-29/06-settings.jpg)
+- **Small detail** - All Stories. The lead story's headline is cut off with an ellipsis in the middle of a word ("sai...") after five lines, so the headline is cut off mid-word.  
+  Seen on a phone, text at 130%, night, Sepia Rosewood theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-29/07-all.jpg)
 
 ## Monday, December 28 - app 1.517
 
