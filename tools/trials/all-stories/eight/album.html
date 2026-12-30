@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><style>:root{--bg:#efe6d0}:root[data-dark]{--bg:#12301f}
+main{padding:22px 18px 40px}main>*+*{margin-top:40px}
+.pr{display:block;background:#fffdf6;padding:9px 9px 0;box-shadow:0 1px 1px #0003,0 14px 26px -14px #0009;position:relative}.pr .pic{height:var(--h,300px)}.pr::after{content:"";display:block;height:9px}
+.pr::before{content:"";position:absolute;inset:-7px;z-index:1;pointer-events:none;--c:linear-gradient(var(--g),var(--g));background:conic-gradient(from 135deg at 0 0,#0000 0,#0000 0) 0 0/0 0,linear-gradient(135deg,var(--g) 13px,#0000 13.6px) 0 0/40px 40px,linear-gradient(225deg,var(--g) 13px,#0000 13.6px) 100% 0/40px 40px,linear-gradient(45deg,var(--g) 13px,#0000 13.6px) 0 100%/40px 40px,linear-gradient(315deg,var(--g) 13px,#0000 13.6px) 100% 100%/40px 40px;background-repeat:no-repeat}
+.cp{display:block;padding:16px 6px 0;text-align:center}.cp h2{font-style:italic;font-size:clamp(30px,8.8vw,36px)}.cp p{margin-top:8px;color:var(--mut)}.cp small{margin-top:8px}
+.ov{display:grid;grid-template-columns:repeat(12,1fr);align-items:start}.ov .s:first-child{grid-column:1/9;grid-row:1}.ov .s:last-child{grid-column:7/13;grid-row:1;margin-top:210px;z-index:2}.ov .s:first-child .pr{--h:250px}.ov .s:last-child .pr{--h:150px}
+.ov h3{font-size:17px;margin-top:14px}.ov .s:first-child .x{display:block;width:70%;padding-right:12px}.ov small{margin-top:5px}
+.nt{background:var(--deep);color:#f6efdf!important;padding:30px 24px 26px;text-align:center;box-shadow:0 14px 26px -14px #0009;outline:1px solid var(--g);outline-offset:-9px}.nt small,.nt small i{color:var(--gb)}.nt small{margin-top:12px}.nt h2{font-style:italic}:root[data-dark] .nt{background:var(--g);color:var(--gi)!important;outline-color:var(--gi)}:root[data-dark] .nt :is(small,i){color:var(--gi)}
+.wd .pr{--h:190px}
+.voice{text-align:center;font-size:36px}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script src="tint.js"></script><script>const pr=(i,h)=>`<span class="pr"${h?` style="--h:${h}px"`:''}>${pic(i,0)}</span>`,b=(i,h)=>A(i,'',pr(i,h)+`<span class="cp">${H(i,2)}${P(i)}${meta(i)}</span>`),ov=(a,c)=>`<div class="ov">${[a,c].map(i=>A(i,'',pr(i)+`<span class="x">${H(i,3)}${meta(i)}</span>`)).join('')}</div>`,nt=i=>A(i,'nt',H(i,2)+meta(i));
+mount('<main><p class="voice">Wednesday’s album</p>'+b(21,300)+ov(12,22)+nt(17)+b(7,230)+ov(9,1)+b(10,380)+nt(6)+ov(19,15)+b(18,200)+ov(13,3)+nt(20)+b(16,300)+'</main>');
+focusPhotos()</script></body></html>
