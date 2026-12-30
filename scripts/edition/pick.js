@@ -685,8 +685,10 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
      candidates to 10 and Review from 3 to 3 (it has only what the feeds carry). */
   /* and the shelf is stocked on purpose (David's pick, 27 Dec 2026): a back page with fewer than three pieces waiting is offered three more, so the
      reviewer reads some it can put by. Once the shelf is full it is back to two */
-  const low=d=>SHELVED.has(d.name)&&SHELF.filter(x=>x.sec===d.name).length<3;
-  for(const d of E.desk)await more(d,d.n>=5?d.n:Math.max(2,d.n+1)+(low(d)?3:0),{spare:1});
+  /* STOCK DAYS (road to 9, 30 Dec 2026): three more a day never filled it - on 30 December nothing at all was waiting and the evening had no Long read.
+     On Wednesdays and Saturdays (New York) such a page offers eight more, one from each outlet, all read like the rest. An issue is never held back for want of one */
+  const low=d=>SHELVED.has(d.name)&&SHELF.filter(x=>x.sec===d.name).length<3,stock=/Wed|Sat/.test(new Date(now).toLocaleDateString('en-US',{timeZone:'America/New_York',weekday:'short'}))?8:3;
+  for(const d of E.desk)await more(d,d.n>=5?d.n:Math.max(2,d.n+1)+(low(d)?stock:0),{spare:1});
   /* printed in the order they are written, whatever order they chose in */
   for(const d of E.desk)sections.push({name:d.name,places:d.n,...(d.slow?{slow:1}:{}),stories:got.get(d.name)||[]});
   /* THE SHELF (David's pick, 25 Dec 2026: every evening issue has a Long read, a piece From the archive and an Ideas piece). Pieces the

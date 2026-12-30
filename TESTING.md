@@ -13,3 +13,4 @@ When a build goes out, this list starts again.
 - [ ] The Fold, open: the Daily's cover shows its photo well, and a small photo's backdrop never covers the headline.
 - [ ] Newsprint: the headlines and the story text feel right, by day and at night.
 - [ ] Play a video in All Stories, scroll, open a story: the video's bar stays at the bottom.
+- [ ] The Top Story and Headlines widgets: the photo is clear, the words stand under it, no headline is cut.
