@@ -1,8 +1,6 @@
 # A second look at the app change
 
-Read Dec 29, 5:28 PM Pacific, against `origin/main` (56,269 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 29, 5:44 PM Pacific, against `origin/main` (57,059 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** With more than one query word the minimum match count is now 2, but for a 2-word query the fallback condition still allows it; fine, yet for QW.re.length>1 results require at least two words which equals every word, making the 'most of them' fallback pointless.  
-  `nd=Math.max(2,Math.ceil(QW.re.length/2));cur=qAll.map`
-- **Likely wrong:** Operator precedence is fine, but a topic with many stories is now labeled 'Developing' without the six-hour freshness check the comment says is required.  
-  `if(e.n>=8&&e.f.size>=3||liv.some(x=>String(x.title||'').toLowerCase().includes(q)))e.dev=1`
+- **Likely wrong:** Declares a 200-900 weight range for a font file named for the static 400 weight, so the 350/440 weights used by Newsprint will be synthesized or fall back instead of using a variable file.  
+  `4';font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/SourceSerif4-normal-400-latin-ext.woff2)`
