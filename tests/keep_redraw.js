@@ -7,7 +7,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
  for(const W of [412,859]){
  const b=await chromium.launch();const p=await (await b.newContext({viewport:{width:W,height:860}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await mock(p,{n:10});await p.goto('file://'+APP);await p.waitForTimeout(1200);await p.click('text=Get started').catch(()=>{});
- const r=await p.evaluate(async()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());const now=Date.now();
+ const r=await p.evaluate(async()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());awOk.t=Date.now()+6e5;/* the app draws All Stories ahead of time in a quiet moment (7 s after the start); landing in the middle of this check it showed a page made before the check changed its stories */const now=Date.now();
   const cv=document.createElement('canvas');cv.width=800;cv.height=500;cv.getContext('2d').fillRect(0,0,800,500);const PIC=cv.toDataURL('image/jpeg',.6);
   for(let i=0;i<14;i++)S.feeds.push({id:'k'+i,title:'Site '+i,url:'https://site'+i+'.test/feed',folder:''});/* enough sites for a full issue, and one more that has not answered yet */
   S.feeds.slice(0,S.feeds.length-1).forEach((f,fi)=>{items[f.id]=Array.from({length:14},(_,i)=>({feedId:f.id,title:'Story '+fi+' '+i+' about a number of things',link:'https://w.test/'+fi+'/'+i,date:now-(i*5+fi)*3600e3,summary:'text '.repeat(40),img:i%2?PIC:''}));state[f.id]='ok'});
