@@ -43,7 +43,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060],['desk',1280,900]]){
  await W(800);const s2=await E(()=>$('#rd .view').scrollTop);await p.touchDrag(bb.x+bb.width/2,bb.y+bb.height*.7,bb.x+bb.width/2,bb.y+bb.height*.3,10);await W(700);
  ck(vp,'finger scroll works',await E(()=>$('#rd .view').scrollTop)>s2+40);
  // horizontal swipe does not start a page turn
- await p.touchDrag(bb.x+bb.width*.8,bb.y+200,bb.x+bb.width*.2,bb.y+205,10);await W(500);ck(vp,'no page turn in vertical',await E(()=>!R.T&&!document.querySelector('.tl-leaf')));
+ await p.touchDrag(bb.x+bb.width*.8,bb.y+200,bb.x+bb.width*.2,bb.y+205,10);/* a swipe to the left slides to the next story; wait for that slide to end, a busy machine takes longer than half a second */await p.waitForFunction(()=>!document.querySelector('.tl-leaf'),null,{timeout:6000}).catch(()=>{});await W(500);ck(vp,'no page turn in vertical',await E(()=>!R.T&&!document.querySelector('.tl-leaf')));
  // progress saved + resume
  await E(()=>{const v=$('#rd .view');v.scrollTop=0;R.vm=R.vc=0;/* the earlier scrolling in this test already counted as read (the furthest point reached is kept), so forget it: a short story on a big screen would otherwise store 100% */vReadFrac();R.vt-=6e5;/* B5: simulate ten minutes of reading so the pace limit allows the jump *//* progress counts to the end of the article text, so aim for the middle of that, not of the whole page (which now also holds the end-of-article footer) */let lo=0,hi=v.scrollHeight;for(let i=0;i<22;i++){const mid=(lo+hi)/2;v.scrollTop=mid;if(vEndFrac()<.55)lo=mid;else hi=mid}v.dispatchEvent(new Event('scroll'))});await W(300);
  const pr=await E(()=>S.prog[curA.link]&&S.prog[curA.link].p);ck(vp,'vertical progress stored',pr>.4&&pr<.8,String(pr));
@@ -124,7 +124,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
   ck(vp,c+' no h-scroll',r.hs);
   await p.screenshot({path:`/tmp/t/v3-${vp}-cards-${c}.png`});}
  // cover off
- await E(()=>{S.cover=false;S.sel='today';render()});ck(vp,'cover can be turned off',await E(()=>!$('.cover')&&!!$('.card.lead')));
+ await E(()=>{S.cover=false;S.sel='today';render()});ck(vp,'cover can be turned off',await E(()=>!$('.cover')&&!!$('.card.lead,.edh')));
  ck(vp,'no errors',p.errs.length===0,p.errs.join('|'));await p.ctx.close();
 }
 

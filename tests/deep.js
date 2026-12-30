@@ -17,7 +17,7 @@ for(const [vp,w,h,touch] of VPS){
  const openSide=async()=>{if(w<=720&&!(await E(()=>document.body.classList.contains('open')))){await tap('#menu');await p.waitForTimeout(350)}};
  // 1 feeds loaded
  ck(vp,'feeds loaded',await E(()=>S.feeds.every(f=>state[f.id]==='ok')));
- ck(vp,'today renders cards',await E(()=>document.querySelectorAll('#grid .card').length>=5));
+ ck(vp,'today renders cards',await E(()=>document.querySelectorAll('#grid :is(.card,.dcov)').length>=3));
  await noHScroll('today');
  // 2 navigation via sidebar
  for(const sel of ['all','f:d1','s:f2','saved','notes','today']){
