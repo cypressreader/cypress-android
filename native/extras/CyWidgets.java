@@ -837,6 +837,11 @@ final class CyWidgets {
                 card.setViewVisibility(R.id.cy_card_img, View.GONE);
                 card.setViewVisibility(R.id.cy_card_scrim, View.GONE);
                 card.setViewVisibility(R.id.cy_card_fallback, View.VISIBLE);
+                // the sun stands in the middle of the room between the buttons and the words, and stays away when there is none
+                float room = h - (18 + ft[1] + 4 + kickH(c) + 14) - 56;
+                card.setViewVisibility(R.id.cy_card_sunrow, room >= 42 ? View.VISIBLE : View.GONE);
+                float dn = c.getResources().getDisplayMetrics().density;
+                card.setViewPadding(R.id.cy_card_sunrow, Math.round(28 * dn), Math.round((56 + (room - 34) / 2) * dn), Math.round(28 * dn), 0);
                 card.setInt(R.id.cy_card_src, "setTextColor", col(c, R.color.cy_w_brass));
                 card.setInt(R.id.cy_card_head, "setTextColor", col(c, R.color.cy_w_paper));
                 if (th != null) { // a story with no photo sits on the theme's own page color
@@ -1139,6 +1144,11 @@ final class CyWidgets {
     // ---------------------------------------------------------------- Ticker 4x1
 
     static RemoteViews buildTicker(Context c) {
+        return buildTicker(c, 0, 0);
+    }
+
+    /** For one size when it is given, else for the smallest ticker on the home screen. */
+    static RemoteViews buildTicker(Context c, int wDp, int hDp) {
         RemoteViews rv = new RemoteViews(c.getPackageName(), R.layout.cy_widget_ticker);
         JSONArray h = tickerStories(c), pics = CyExtras.readHeadlines(c);
         boolean upd = isUpdating(c), stale = isStale(c);
@@ -1149,9 +1159,9 @@ final class CyWidgets {
             paint(c, rv, R.id.cy_wk_empty, "setTextColor", th, T_MUT);
         }
         rv.removeAllViews(R.id.cy_wk_flip);
-        int tw = 0, tz = 0; // the smallest ticker placed: the headline is sized to fit that one
+        int tw = wDp, tz = hDp; // the smallest ticker placed: the headline is sized to fit that one
         AppWidgetManager wm = AppWidgetManager.getInstance(c);
-        for (int id : wm.getAppWidgetIds(new ComponentName(c, CyWidgetTickerProvider.class))) {
+        if (hDp == 0) for (int id : wm.getAppWidgetIds(new ComponentName(c, CyWidgetTickerProvider.class))) {
             int w = widthDp(wm, id), z = nowHeightDp(c, wm, id);
             if (w > 0) tw = tw == 0 ? w : Math.min(tw, w);
             if (z > 0) tz = tz == 0 ? z : Math.min(tz, z);
@@ -1204,7 +1214,7 @@ final class CyWidgets {
                 pg.setViewVisibility(R.id.cy_wq_sun_box, View.VISIBLE);
                 pg.setViewVisibility(R.id.cy_wq_bar, View.GONE);
             }
-            head(c, pg, R.id.cy_wq_head, o.optString("title", ""), (tw > 0 ? tw : 300) - 98, 16.5f, 12f, 3, (tz > 0 ? tz : 64) - 18 - kickH(c));
+            head(c, pg, R.id.cy_wq_head, o.optString("title", ""), (tw > 0 ? tw : 300) - 98, 16.5f, 12f, 3, (tz > 0 ? tz : 64) - 10 - kickH(c));
             pg.setOnClickPendingIntent(R.id.cy_wq_root, stale ? refreshIntent(c, 511) : CyExtras.openIntent(c, link, 510 + i));
             rv.addView(R.id.cy_wk_flip, pg);
             pages++;
@@ -1334,7 +1344,7 @@ final class CyWidgets {
         for (int i = 0; i < names.length; i++) {
             try {
                 int w = sz[i][0], h = sz[i][1];
-                RemoteViews rv = i < 3 ? buildTop(c, 0, w, h, TOP_N) : (i < 6 ? buildList(c, w, h) : (i < 7 ? buildTicker(c) : (i == 8 ? CyListenWidget.build(c, w) : buildDaily(c, w, h))));
+                RemoteViews rv = i < 3 ? buildTop(c, 0, w, h, TOP_N) : (i < 6 ? buildList(c, w, h) : (i < 7 ? buildTicker(c, w, h) : (i == 8 ? CyListenWidget.build(c, w) : buildDaily(c, w, h))));
                 View v = rv.apply(c, new android.widget.FrameLayout(c));
                 android.widget.ViewFlipper f = v.findViewById(R.id.cy_flipper);
                 if (f != null && sz[i][2] > 0 && f.getChildCount() > sz[i][2]) {
