@@ -49,6 +49,11 @@ const FX=path.resolve(__dirname,'fixtures/pride-and-prejudice.epub');
  await p.waitForFunction(n=>R.ready&&curA&&curA.n===n,at.n,{timeout:20000});await p.waitForTimeout(900);
  const back=await p.evaluate(()=>({pg:R.pg,np:R.np,n:curA.n}));
  ck('Continue opens the same chapter at the same page',at.pg>=3&&at.f>0&&Math.abs(back.pg-at.pg)<=1,JSON.stringify({at,back}));
+ /* read-11: the book is finished at the end of its last real chapter, not after the publishing notes behind it */
+ {const fin=await p.evaluate(async()=>{const z=t=>new Promise(r=>setTimeout(r,t)),b=(await bkAll())[0],T=b.ch.map(x=>x.t),n=bkLast(T),P=JSON.stringify(S.bkpos),nx=R.ctx.find(x=>x.n===n);openReader(nx);for(let i=0;i<60&&!(R.ready&&curA.n===n);i++)await z(150);await z(900);const f=document.querySelector('.rfbk'),r={n,of:b.ch.length,t:T[n],end:f&&/You finished/.test(f.textContent),more:f&&!!f.querySelector('[data-rnext]')};R.pg=R.np-1;show();await z(1800);r.done=!!(S.bkdone||{})[b.id];r.pos=S.bkpos[b.id];return{...r,P}});
+  await p.evaluate(()=>{document.getElementById('cl').click();S.sel='books';S.bkv=Object.keys(S.bkpos)[0];render()});await p.waitForTimeout(900);fin.go=await p.evaluate(()=>(document.querySelector('#grid .rki .go')||{}).textContent||'');
+  ck('the last real chapter ends on the finished page, and the book then offers Read again',fin.n===fin.of-3&&/LXI|61/.test(fin.t)&&fin.end&&fin.more&&fin.done&&/Read again/.test(fin.go),JSON.stringify({...fin,P:0}));
+  await p.evaluate(P=>{S.bkpos=JSON.parse(P);S.bkdone={};const g=document.querySelector('#grid .rki .go');render()},fin.P);await p.waitForTimeout(700);await p.evaluate(()=>document.querySelector('#grid .rki .go').click());await p.waitForFunction(n=>R.ready&&curA&&curA.n===n,at.n,{timeout:20000});await p.waitForTimeout(700)}
  /* a link inside the book goes to the chapter and the page with its anchor */
  const lk=await p.evaluate(async()=>{const b=(await bkAll())[0];for(let i=0;i<b.ch.length;i++){const h=await bkGet('ch',b.id+'/'+i);const m=h&&h.match(/data-bkh="([^"#]+)#([^"]+)"/);if(m){const j=b.ch.findIndex(c=>c.p===m[1]);if(j>=0&&j!==i)return {from:i,to:j,a:m[2]}}}return null});
  await p.evaluate(()=>{document.getElementById('cl').click();S.sel='books';S.bkv='';render()});await p.waitForTimeout(500);
