@@ -1654,7 +1654,7 @@ html.rdx .cols>.hsf.hs-wide img.hero,.cols>.hsf.hs-wide img.hero{width:var(--sw)
 #rd.cpv2 .cols>.hsf.hs-wide:not(.hs-wcov) img.hero{height:min(calc(var(--ch)*.55),calc(var(--sw)*.66))}
 /* the right page's step under the photo has its height before fitWide measures it, so the blocks placed earlier in the layout (fillVoids) see the final flow */#rd.cpv2 .cols>.hsf.hs-wide:not(.hs-wcov)~.body::before{height:var(--wh2,calc(min(var(--ch)*.55,var(--sw)*.66) + 22px))}
 /* F10: a phone on its side has one short column per page: the photo filled page 1 and pushed the headline to page 2. Here it sits beside the headline instead */
-@media (orientation:landscape) and (max-height:500px){#rd:not(.cpv2) .cols>.hsf.hs-wide{float:left;width:42%;margin:0 24px 10px 0}#rd#rd:not(.cpv2) .cols>.tt{font-size:clamp(26px,3.6vw,34px);line-height:1.08}#rd#rd:not(.cpv2) .cols>.hsf.hs-wide>.hcap{font:400 12px/1.4 var(--sans);color:var(--mut);margin:6px 0 0}#rd:not(.cpv2) .rfoot.rft :is(.rf-src,.rf-next em):where(.rf-src),#rd:not(.cpv2) .rfoot.rft :is(.rf-src,.rf-next em):where(em){display:none}#rd#rd:not(.cpv2) .body .rfoot.rft{margin:0;padding-top:0}#rd#rd:not(.cpv2) .cols>.orig{margin:0 auto}html.rdx #rd:not(.cpv2) .cols>.hsf.hs-wide img.hero,#rd:not(.cpv2) .cols>.hsf.hs-wide img.hero{width:100%;height:calc(var(--ch) - 12px)}}
+@media (orientation:landscape) and (max-height:500px){/* device-10 */.cols.lone>.orig,.cols.lone .endmark{display:none!important}#rd#rd:not(.cpv2) .cols>.hsf.hs-wide+.hcap{display:none}#rd:not(.cpv2) .cols>.hsf.hs-wide{float:left;width:42%;margin:0 24px 10px 0}#rd#rd:not(.cpv2) .cols>.tt{font-size:clamp(26px,3.6vw,34px);line-height:1.08}#rd#rd:not(.cpv2) .cols>.hsf.hs-wide>.hcap{font:400 12px/1.4 var(--sans);color:var(--mut);margin:6px 0 0}#rd:not(.cpv2) .rfoot.rft :is(.rf-src,.rf-next em):where(.rf-src),#rd:not(.cpv2) .rfoot.rft :is(.rf-src,.rf-next em):where(em){display:none}#rd#rd:not(.cpv2) .body .rfoot.rft{margin:0;padding-top:0}#rd#rd:not(.cpv2) .cols>.orig{margin:0 auto}html.rdx #rd:not(.cpv2) .cols>.hsf.hs-wide img.hero,#rd:not(.cpv2) .cols>.hsf.hs-wide img.hero{width:100%;height:calc(var(--ch) - 12px)}}
 #rd.cpv2:not(.rbk) .cols.hsw .body>:first-child{break-before:auto}/* :not(.rbk) only so this outranks the later 'story starts on a fresh page' rule */
 #rd.cpv2 .cols.wfx[hz-16lfl4t] .body::before{display:none}
 #rd.cpv2 .cols[hz-16lfl4t] .body::before{content:'';display:block;break-before:column;height:var(--wh2,0px)}/* David 2026-10-31: while the story is still loading, the 'still trying' note takes the spacer's place below the wide photo instead of landing on top of it */#rd.cpv2 .cols[hz-16lfl4t][hz-oity8s]>.note:not([hidden]){break-before:column;margin-top:var(--wh2,0px)}#rd.cpv2 .cols[hz-16lfl4t][hz-4kl0m][hz-oity8s] .body::before{display:none}
@@ -2411,11 +2411,11 @@ html.hc #set .sgl{border:2px solid var(--ink)}
 #set .sgw>.sbox,#set .smore .sbox{background:none;padding:0;border-radius:0;border-top:1px solid var(--ln)}
 #set .sbox .line{padding:14px 4px}
 #set .sbox .line .lb{font-size:15px}
-:is(#set .sbox,#fset,#tdr) .tg{font-size:0;color:transparent;width:52px;min-width:52px;height:32px;min-height:32px;padding:0;border:0;border-radius:999px;position:relative;background:color-mix(in srgb,var(--mut) 40%,transparent);transition:background var(--dur-1)}
-:is(#set .sbox,#fset,#tdr) .tg::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform var(--dur-1)}
-:is(#set .sbox,#fset,#tdr) .tg.on{background:var(--a1)}
-:is(#set .sbox,#fset,#tdr) .tg.on::after{transform:translateX(20px)}
-@media(prefers-reduced-motion:reduce){:is(#set .sbox,#fset,#tdr) .tg,:is(#set .sbox,#fset,#tdr) .tg::after{transition:none}}
+:is(#set .sbox,#fset,#foset,#tdr) .tg{font-size:0;color:transparent;width:52px;min-width:52px;height:32px;min-height:32px;padding:0;border:0;border-radius:999px;position:relative;background:color-mix(in srgb,var(--mut) 40%,transparent);transition:background var(--dur-1)}
+:is(#set .sbox,#fset,#foset,#tdr) .tg::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform var(--dur-1)}
+:is(#set .sbox,#fset,#foset,#tdr) .tg.on{background:var(--a1)}
+:is(#set .sbox,#fset,#foset,#tdr) .tg.on::after{transform:translateX(20px)}
+@media(prefers-reduced-motion:reduce){:is(#set .sbox,#fset,#foset,#tdr) .tg,:is(#set .sbox,#fset,#foset,#tdr) .tg::after{transition:none}}
 @keyframes sfl{0%,60%{background:color-mix(in srgb,var(--a1,#7c5cff) 22%,transparent)}100%{background:transparent}}
 #set .line[hidden],#set .hint[hidden]{display:none!important}
 #setlegacy{display:none!important}
@@ -2456,7 +2456,7 @@ html.pdark #set .sgi .ico{background:#2f5d47;color:#f6efdf}
 #set .sbox .line.srow>button.tx2:focus-visible{outline:none}
 #set .sbox .line.srow:has(>button.tx2:focus-visible){outline:2px solid var(--a1);outline-offset:-2px;border-radius:8px}
 /* 48 px hit areas that keep their look: the switch, the segmented pills, the small buttons */
-:is(#set .sbox,#fset,#tdr) .tg::before{content:'';position:absolute;inset:-8px -4px}
+:is(#set .sbox,#fset,#foset,#tdr) .tg::before{content:'';position:absolute;inset:-8px -4px}
 #set .sbox select,#set #sset,#set .sset input{min-height:48px}#set .sbox input[type=range]{height:48px}#set .sbox .segs button{min-width:48px}#set #fgrid summary{min-height:48px}#set #sybox button{min-height:48px}
 #dlg #u{min-height:48px}#dlg .row button{min-height:48px}
 .obt button{min-height:40px;position:relative}.obt button::after{content:'';position:absolute;left:0;right:0;top:-4px;bottom:-4px}
@@ -2581,7 +2581,7 @@ html.pdark #set .sgi .ico{background:#2f5d47;color:#f6efdf}
 @media(max-width:699px){.cover .cvm,.cover .cvm.site,.cover .cvm.cir{font-size:clamp(24px,8.5vw,44px)!important;letter-spacing:.02em}.cover .cvd{overflow-wrap:anywhere}}
 .grid>*{min-width:0}.trend,.mrb{min-width:0;max-width:100%}.trs{max-width:100%}
 :root[data-theme=dynamic][data-dm=light]{color-scheme:light;--bg:#eceef2;--pn:#fff;--ink:#14171c;--mut:#454c58;--ln:#d9dce3;--logo:#1f4a33}
-:root[data-theme=dynamic][data-dm=dark]{color-scheme:dark;--bg:#0d0f13;--pn:#15181e;--ink:#eceef2;--mut:#8b93a1;--ln:#262a33;--logo:#9cc9a9;--a1:#9cc9a9;--a2:#e0a35a;--a3:#7fb2d9}
+:root[data-theme=dynamic][data-dm=dark]{color-scheme:dark;--bg:#0d0f13;--pn:#15181e;--ink:#eceef2;--mut:#bdc4cf;--ln:#262a33;--logo:#9cc9a9;--a1:#9cc9a9;--a2:#e0a35a;--a3:#7fb2d9}
 :root[data-theme=dynamic][data-dm=light] #rd{--pn:var(--rpn,color-mix(in srgb,var(--b) 9%,#fff));--bg:var(--rbg,color-mix(in srgb,var(--b) 15%,#fff));--ln:var(--rln,color-mix(in srgb,var(--b) 24%,#fff))}
 :root[data-theme=dynamic][data-dm=dark] #rd{--pn:var(--rpn,color-mix(in srgb,var(--b) 14%,#0f1116));--bg:var(--rbg,color-mix(in srgb,var(--b) 22%,#0f1116));--ln:var(--rln,color-mix(in srgb,var(--b) 30%,#0f1116))}
 #dlg .uhint{display:block;margin:7px 4px 0;font-size:12px;color:var(--mut)}#dlg .uhint[hidden]{display:none}#dlg .uhint .uls{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px}#dlg .uhint .uls .lnk{text-align:left}
@@ -3266,7 +3266,7 @@ html.rmo .tbi,html.lowp .tbi{transition:none}
 #nite{position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:none}#nitw{position:fixed;inset:0;z-index:2147482999;pointer-events:none;display:none;background:#ff9a3c;mix-blend-mode:multiply}/* a warm lamp only takes light away: the film multiplies with the page itself, so dark stays dark */#rd.on~#nite,#rd.on~#nitw,body.wefull>#nite,body.wefull>#nitw{display:block}.aarow input[type=range]{flex:1 1 140px;min-width:0;max-width:220px;height:44px;accent-color:var(--a1)}
 .byi{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:7px;border-radius:50%;background:var(--b,var(--a1));color:var(--bg);font:600 11px/1 var(--sans);font-style:normal;letter-spacing:.02em;vertical-align:middle}.byi:empty{display:none}
 /* Aurora keeps a serif story headline like the other themes (David 2026-11-11) */:root[data-theme=aurora] #rd .tt{font-family:var(--disp)}
-/* All Stories on a phone: only the lead of each group keeps a tall picture; the second card's picture is a short band, so two giant pictures never stack */@media(max-width:699px){#grid.wire[data-w="mag"]>.card.mid{min-height:0!important}#grid.wire[data-w="mag"]>.card.mid>img,#grid.wire[data-w="mag"]>.card.mid>pf-i{aspect-ratio:auto!important;flex:0 0 132px!important;height:132px!important;min-height:0!important;object-fit:cover}}
+/* All Stories on a phone: only the lead of each group keeps a tall picture; the second card's picture is a short band, so two giant pictures never stack */@media(max-width:699px){#grid.wire[data-w="mag"]>.card.mid{min-height:0!important}#grid.wire[data-w="mag"]>.card.mid>img,#grid.wire[data-w="mag"]>.card.mid>pf-i{aspect-ratio:auto!important;flex:0 0 168px!important;height:168px!important;min-height:0!important;object-fit:cover}}
 #grid .nr-m2.hlong h3,#grid .nr-m3.hlong h3,#grid .nr-m4.hlong h3,#grid .nr-m5.hlong h3,#grid .nr-tall.hlong h3{font-size:clamp(13.5px,1vw,16px)}#grid .nr-m1.hlong h3{font-size:clamp(19px,1.8vw,27px)}
 .ddl{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid var(--ln);padding:12px 0 2px}.ddl-n{font:400 40px/1 var(--disp);color:var(--a1);text-align:center;padding-top:8px}.ddl-n small{display:block;margin-top:2px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 /* side by side the narrow column can't fit every chip: the row fades at its right edge so you can tell it scrolls (static, no scroll-driven animation: tests/scroll_cost.js) */body.split .bmseg.chips{padding-right:28px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
@@ -3915,7 +3915,7 @@ html.dkart #fin .fin-frame{border-color:#2d8a5e}
 .sun-c{border-radius:18px;overflow:hidden;min-height:min(78vh,620px);background:linear-gradient(160deg,#0f5a3b,#0b2119);color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
 .sun-c img{position:absolute;inset:0}.sun-c::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,15,11,.92),rgba(5,15,11,.15) 62%)}
 .sun-c .sun-t{position:relative;z-index:1;padding:26px 22px 24px}
-.sun-c .sun-t b{font-size:clamp(32px,7.4vw,56px);color:#fff}.sun-c .sun-t small,.sun-c .sun-t em{color:rgba(255,255,255,.86)}
+/* sized to its own card: 7.4vw of a whole Fold was 56px in a 315px column, nine lines over the person's face */.sun-c{container-type:inline-size}.sun-c .sun-t b{font-size:clamp(28px,8.4cqi,56px);color:#fff}html.dkart .sun-c .sun-t small{color:#f6e7bf;text-shadow:0 1px 6px rgba(0,0,0,.75)}.sun-c .sun-t small,.sun-c .sun-t em{color:rgba(255,255,255,.86)}
 .sun-im{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--b,#1f6a48) 70%,#000),#0b2119);margin-bottom:18px}
 .sun-i.noimg .sun-im{display:none}
 .sun-t{display:block}.sun-t small{display:block;margin-bottom:8px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
@@ -5354,18 +5354,18 @@ html[data-theme=eink] #grid .card.noimg:not(.list-row):not(.nr-row):not(.nr-late
 .rhl blockquote{margin:0 0 8px;font:italic 500 1.05em/1.35 var(--serif)}
 #set .slead{white-space:normal;overflow:visible;text-overflow:clip}
 #set .sbox .line .lb small{display:block;-webkit-line-clamp:unset;overflow:visible}
-:is(#set .sbox,#fset,#tdr) .tg{background:color-mix(in srgb,var(--mut) 22%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mut) 70%,transparent)}
-:is(#set .sbox,#fset,#tdr) .tg:not(.on)::after{width:18px;height:18px;top:7px;left:7px;background:var(--mut);box-shadow:none}/* off: outlined track, small gray knob */
-:is(#set .sbox,#fset,#tdr) .tg.on{background:var(--a1);box-shadow:none}
-:is(#set .sbox,#fset,#tdr) .tg.on::after{background:var(--bg)}/* on: solid track, knob in the page color, so it reads as on at a glance */
+:is(#set .sbox,#fset,#foset,#tdr) .tg{background:color-mix(in srgb,var(--mut) 22%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mut) 70%,transparent)}
+:is(#set .sbox,#fset,#foset,#tdr) .tg:not(.on)::after{width:18px;height:18px;top:7px;left:7px;background:var(--mut);box-shadow:none}/* off: outlined track, small gray knob */
+:is(#set .sbox,#fset,#foset,#tdr) .tg.on{background:var(--a1);box-shadow:none}
+:is(#set .sbox,#fset,#foset,#tdr) .tg.on::after{background:var(--bg)}/* on: solid track, knob in the page color, so it reads as on at a glance */
 /* ---- Settings pages in cards (David, 7 Dec 2026: 'as professional and friendly as possible'): the soft cards of the first Settings screen inside every page, plain group names, readable explanations, a switch that looks off (not broken) when off, a list choice shown as its value on the row, and 'More options' as a row that opens its own page on a phone. ---- */
 #set .sgw>.sbox,#set .smore .sbox{background:var(--bg);border-radius:18px;padding:0 16px;border-top:0}
 #set .sct{font:600 13px var(--sans);font-variant-caps:normal;letter-spacing:0;color:var(--mut);margin:20px 8px 8px;padding:0;border:0}
 #set .sbox .line{padding:13px 0}
 #set .sbox .line .lb small{font-size:13px;line-height:1.4;margin-top:2px}
 #set .sbox>.line.sdep{padding-left:14px;margin-left:0}
-:is(#set .sbox,#fset,#tdr) .tg{background:var(--pn);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mut) 75%,transparent)}
-:is(#set .sbox,#fset,#tdr) .tg:not(.on)::after{width:20px;height:20px;top:6px;left:6px;background:color-mix(in srgb,var(--mut) 80%,var(--pn))}
+:is(#set .sbox,#fset,#foset,#tdr) .tg{background:var(--pn);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mut) 75%,transparent)}
+:is(#set .sbox,#fset,#foset,#tdr) .tg:not(.on)::after{width:20px;height:20px;top:6px;left:6px;background:color-mix(in srgb,var(--mut) 80%,var(--pn))}
 #set .sbox .line>select,#set .sbox .dgc>select{appearance:none;-webkit-appearance:none;border:0;border-radius:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") right center/15px no-repeat;color:var(--a1);font:600 14px var(--sans);padding:0 20px 0 0;text-align:right;text-align-last:right;max-width:62%;cursor:pointer;field-sizing:content}
 #set .sgw>.sbox:first-child{margin-top:12px}
 #set .sbox .line:has(.segs){flex-wrap:wrap}#set .sbox .line:has(.segs) .lb{flex:1 1 100%}#set .sbox .line>:is(.segs,.ctl):where(.segs),#set .sbox .line>:is(.segs,.ctl):where(.ctl){margin-left:auto}#set .sbox .segs{flex-wrap:wrap;justify-content:flex-end;row-gap:8px;max-width:100%}
@@ -5512,7 +5512,7 @@ html #grid.wire[data-w="col"] h3.dsh.wsec .dsr{margin-left:0;min-height:44px}
 /* A4: the scrolling reader drew its progress twice (thin fixed line at the top plus the bar's own underline); the top line stays because it survives the bar hiding */#rd.vert .bar::after{display:none}
 @media(max-width:520px){.dcov .dcv-eds{display:block;height:0;overflow:hidden}}
 .dcov .dcv-q cite{display:none}
-:root[data-theme=dynamic][data-dm=dark] #rd{--mut:#aab2bf}/* round two T1 */::placeholder{color:var(--mut);opacity:1}/* round two A4 */
+:root[data-theme=dynamic][data-dm=dark] #rd{--mut:#bdc4cf}/* round two T1 */::placeholder{color:var(--mut);opacity:1}/* round two A4 */
 #rd .cols>.whyit{background:transparent!important;border:0!important;border-left:2px solid var(--brass,#c9a24a)!important;border-radius:0!important;padding:2px 0 2px 16px!important;box-shadow:none!important}#rd .cols>.whyit p{font-family:var(--serif)!important;font-size:17px!important;line-height:1.5!important}
 .emp .emk{width:34px!important;height:48px!important;opacity:.55!important}.emp h3{font-family:var(--disp,var(--serif))!important;font-weight:500!important;font-size:30px!important;letter-spacing:-.01em}.emp p{max-width:30ch;font-family:var(--serif)!important;font-style:italic;color:var(--mut)}.emp button+button{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ln)!important}
 /* not in Dynamic: it rewrites --a1 with every page tint, which made these boxes jump color while scrolling; there they keep their site color */html:not([data-theme=dynamic]) #grid .card.noimg{--b:color-mix(in srgb,var(--a1) 62%,#0b100d)!important}/* deep dive 3: photo-less Sunday cards were below AA in dark themes */html.dkbg:not([data-theme=dynamic]):not([data-theme^=halcyon]) #grid .card.noimg{--b:color-mix(in srgb,var(--a1) 25%,#0b100d)!important}html:not([data-theme^=halcyon]) #grid .dg.wk .card.noimg .src :is(.sn,.ssec):where(.sn),html:not([data-theme^=halcyon]) #grid .dg.wk .card.noimg .src :is(.sn,.ssec):where(.ssec){color:#fff!important}#grid .card.noimg::after{color:var(--a2,#c9a24a)!important;opacity:.4!important}
@@ -6389,6 +6389,23 @@ html:is([data-theme=halcyon],[data-theme=halcyond]):not(.hfx) body #grid .fd-dec
 html:is([data-theme=halcyon],[data-theme=halcyond]):not(.hfx) body .spe-li b{font-family:var(--serif);font-weight:600;font-size:14px;line-height:1.35;letter-spacing:-.005em}
 html:is([data-theme=halcyon],[data-theme=halcyond]) body #grid#grid .card.nr-tri h3{-webkit-line-clamp:6}
 /* two across in a narrow list: the wide row's 18px side margins left the right card a third narrower than the left */#grid#grid.nrp .nr-trio>.card{padding:0;border-right:0}
+/* second exam, look-6: the hair of the hidden fourth line under a shortened headline */html body #grid#grid.list .card.srr h3{padding-bottom:0}
+/* look-7: two full-width cards in a row keep the space every other piece has */#grid#grid.wire[data-w="mag"].nrp>.card.mid+:is(.card.mid,.fd-pair):where(.card),#grid#grid.wire[data-w="mag"].nrp>.card.mid+:is(.card.mid,.fd-pair):where(.fd-pair){margin-top:18px}
+/* second exam, look-8: Newsprint is square throughout (round picture buttons and switches stay round), and its accents are black and red: no gold, no green */
+html:is([data-theme=press],[data-theme=pressd]){--brass:var(--a2);--ember:var(--a2);--lg:var(--a2);--rbr:var(--a2);--rib:var(--a2)}html:is([data-theme=press],[data-theme=pressd]) #set.sheet,html:is([data-theme=press],[data-theme=pressd]) #set{--sbrs:var(--a2);--sbrt:var(--a2)}html:is([data-theme=press],[data-theme=pressd]) body .rdy.rdy{color:var(--ink);background:var(--pn)}
+html:is([data-theme=press],[data-theme=pressd]) body :is(.go,.tx2,.srst,.chip,.addbtn,.gear,.nav,.segs button,.fh u,.frn u,.sbox,.sgl,.syc,.syk,.tile,.sgc,.sbar i,.fbar,.dgp.qp,.smore>summary,.sprev,.rprev-box,.cvt,.lkv,.tgrid button,#schv button,#lkr button,.wfl button,.tpill,.toast){border-radius:0}
+html:is([data-theme=press],[data-theme=pressd]) body :is(dialog,select,input:not([type=range]):not([type=checkbox]):not([type=radio])):where(dialog),html:is([data-theme=press],[data-theme=pressd]) body :is(dialog,select,input:not([type=range]):not([type=checkbox]):not([type=radio])):where(select),html:is([data-theme=press],[data-theme=pressd]) body :is(dialog,select,input:not([type=range]):not([type=checkbox]):not([type=radio])):where(input){border-radius:0!important}
+html:is([data-theme=press],[data-theme=pressd]) :is(#set .sgw>.sbox,#set .smore .sbox,#tomv):where(.sbox),html:is([data-theme=press],[data-theme=pressd]) :is(#set .sgw>.sbox,#set .smore .sbox,#tomv):where(#tomv){border-radius:0}
+/* device-3: the magazine's pages end above the player, as stories do */body.hasdock.wefull .we{height:calc(100% - var(--dockh,0px))!important;bottom:auto}
+/* device-4: a short message stands above the player, not on it */body.narrow.hasdock #toast,body.narrow.hasdock:has(>#rd.on) #toast{bottom:calc(var(--dockh,0px) + var(--tabh,0px) + 12px + env(safe-area-inset-bottom,0px))}
+/* device-5: an Arabic or Hebrew summary starts from the right, as its headline does */#grid :is(.card,.cvlead,.cvl,.fd-deck,.fd-fa,.fd-brief) :is(span,em,b):where(span),#grid :is(.card,.cvlead,.cvl,.fd-deck,.fd-fa,.fd-brief) :is(span,em,b):where(em),#grid :is(.card,.cvlead,.cvl,.fd-deck,.fd-fa,.fd-brief) :is(span,em,b):where(b){unicode-bidi:plaintext}#grid :is(.card,.cvlead,.cvl) :is(em,.dek):where(em),#grid :is(.card,.cvlead,.cvl) :is(em,.dek):where(.dek){text-align:start}#rd .cols.rtl .hcap{direction:rtl;text-align:right!important}
+/* device-6: the More ways to add boxes use the whole sheet */#dlg .mwl .agl{grid-column:1/-1}
+/* device-9 */#rd .hsf.hs-hero .hov .kick .dln{color:#fff}
+/* device-11: the browser's blue tint is off; rows with no pressed look of their own get a soft one */html{-webkit-tap-highlight-color:transparent}@media(hover:none){:is(.nav,#set .sgi,#set button.line,.list-row,.rsh button,.arow,[role=menuitem]):active{background-color:color-mix(in srgb,var(--ink) 7%,transparent)}}
+/* second exam, device-7: the phone's own text size at 160% or more (html.tz2, measured by tzSet) */.tzp{position:absolute;visibility:hidden;font-size:10px;width:1em;height:0}
+html.tz2 body.split #rd#rd .bar{gap:4px;padding-left:4px;padding-right:4px}html.tz2 body.split #rd#rd .bar :is(#fcs,[aria-label^="Go to "]){visibility:hidden;width:0;min-width:0;padding:0;margin:0 auto 0 0;overflow:hidden}html.tz2 body.split #rd#rd .bar #fcs{display:none}html.tz2 body.split #rd .bar .ib{padding-left:0;padding-right:0}
+html.tz2 .we-toc .we-ft :is(.we-lsm,.we-lk~.we-lk:not(.we-kd):not(.we-lis),.we-rdy):where(.we-lsm),html.tz2 .we-toc .we-ft :is(.we-lsm,.we-lk~.we-lk:not(.we-kd):not(.we-lis),.we-rdy):where(.we-lk),html.tz2 .we-toc .we-ft :is(.we-lsm,.we-lk~.we-lk:not(.we-kd):not(.we-lis),.we-rdy):where(.we-rdy){display:none!important}@media(max-height:700px){html.tz2 .we-toc .we-ft .we-kd{display:none!important}}html.tz2 .we-toc .we-ft .we-lk{padding-top:4px;padding-bottom:4px}
+html.tz2 body:not(.narrow):not(.split):not(.reading):not(.wefull){grid-template-columns:clamp(272px,34vw,400px) 1fr}html.tz2 .fr .frt{overflow-wrap:break-word;hyphens:auto}
 /* David 29 Dec 2026 (Muse 8): at night the cover's color is the picture's, two thirds of the way to the theme's own. Newsprint's was plain black */
 html[data-theme=rosewoodd] .dcov.dcov.dcov.dcv-wide{background:color-mix(in oklab,var(--cvc,rgb(var(--cvs))) 38%,#43202a)}
 html[data-theme=press] .dcov.dcov.dcov.dcv-wide{background:rgb(var(--cvs))}html[data-theme=pressd] .dcov.dcov.dcov.dcv-wide{background:color-mix(in oklab,var(--cvc,rgb(var(--cvs))) 30%,#1b1f24)}
@@ -6719,7 +6736,9 @@ function privAddr(u){try{const x=new URL(u),h=x.hostname;if(x.username||x.passwo
  for(const [k,v] of x.searchParams){if(/^(api_?key|key|token|access_?token|auth\w*|pass\w*|pwd|secret|sig|signature|hash|uid|user_?id|user|member|subscriber|session\w*|sid|email|credentials?)$/i.test(k)&&v.length>=6)return true;
   if(!/^(channel_id|playlist_id|v|list|q|url|u|id)$/i.test(k)&&/^(?=.*\d)(?=.*[a-z])[\w-]{24,}$/i.test(v)&&!/[-_][a-z]+[-_]/i.test(v))return true}
  return !/(^|\.)(dotdashmeredith|purplemanager|notus|surfer|omnycontent|indiatvnews)\.(com|org)$/.test(h)&&!/^\/public\//.test(x.pathname)/* everyone's address there looks like this */&&x.pathname.split('/').some(p=>{p=p.replace(/\.\w{2,4}$/,'');/* any part that looks like a code made for one person; in doubt, personal */return /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(p)||/^eyJ/.test(p)||/^(?=.*\d)(?=.*[a-f])[0-9a-f]{16,}$/i.test(p)||/^(?=.*[a-z])\w{14,}$/i.test(p)&&/\d[a-z_]+\d|\d{5}/i.test(p)})}catch(e){return false}}
-const noReader=u=>{try{if(privAddr(u))return true;const pa=curA&&curA.link===u?curA:null;if(pa&&privAddr((fmap().get(pa.feedId)||{}).url||'https://a.b'))return true;return WENR.has(u)||(S.weDl||[]).some(x=>x&&Array.isArray(x.ls)&&x.ls.includes(u))||(typeof WE==='object'&&WE&&WE.d&&(WE.d.editions||[]).some(e=>(e.sections||[]).some(s=>(s.stories||[]).some(st=>st&&st.l===u))))||isPaywallDomain(u)||(!!curA&&curA.restricted===true&&String(u||'').indexOf(String(curA.link||'~'))===0)}catch(e){return false}};
+/* tough-2: a site the reader added by hand whose every story address carries the same code (?me=ZzTop99xQq, /m/ab12cd34ef/) is a member's own copy: those addresses stay on the phone. Sites on the app's own lists are public. */
+const PCODE=new Map();function feedCode(f){const l=items[f.id]||[],k=l.length+(l[0]?l[0].link:''),c=PCODE.get(f.id);if(c&&c.k===k)return c.v;let v=[];try{if(l.length>1&&(pubFeed(f.url,true)===false||!pubFeed.s.has(f.url))){const parts=a=>{const x=new URL(a.link),o=[];for(const [n,w] of x.searchParams)if(!/^(utm_|at_|cmp|ref|src|source|via|rss|ftag|mod|ns_)/i.test(n)&&w.length>=6)o.push(w);for(const s of x.pathname.split('/'))if(s.length>=8)o.push(s);return o.filter(w=>/^(?=.*\d)(?=.*[a-z])[\w-]+$/i.test(w))};v=parts(l[0]).filter(w=>l.every(a=>a.link.includes(w)))}}catch(e){}PCODE.set(f.id,{k,v});return v}
+const noReader=u=>{try{if(privAddr(u))return true;for(const f of S.feeds)for(const w of feedCode(f))if(String(u).includes(w))return true;const pa=curA&&curA.link===u?curA:null;if(pa&&privAddr((fmap().get(pa.feedId)||{}).url||'https://a.b'))return true;return WENR.has(u)||(S.weDl||[]).some(x=>x&&Array.isArray(x.ls)&&x.ls.includes(u))||(typeof WE==='object'&&WE&&WE.d&&(WE.d.editions||[]).some(e=>(e.sections||[]).some(s=>(s.stories||[]).some(st=>st&&st.l===u))))||isPaywallDomain(u)||(!!curA&&curA.restricted===true&&String(u||'').indexOf(String(curA.link||'~'))===0)}catch(e){return false}};
 const isRestrictedStory=a=>!!a&&(a.restricted===true||isPaywallDomain(a.link));
 function feedRestrictInfo(f){
  if(!f)return null;
@@ -6804,7 +6823,9 @@ function quietRender(){
  if(!document.hidden&&rd&&rd.classList.contains('on')){clearTimeout(QRT);QRT=setTimeout(quietRender,2000);return}
  /* scrolled well down a feed: do not redraw it under the reader's finger. The waterline marks the new stories when you are back at the top */
  if(!document.hidden&&mn&&mn.scrollTop>500&&!(rd&&rd.classList.contains('on'))&&/^(all|today|f:|s:|k:)/.test(S.sel||'')){QRS=0;saveCache();return}
- QRS=0;{const sg=itemsSig();if((sg===LASTSIG||document.hidden)&&mn&&mn.children.length){saveCache();return}}if(RND)RND.n++;BGR=Date.now();SBQ=1;try{render()}finally{SBQ=0}saveCache();
+ QRS=0;{const sg=itemsSig();if((sg===LASTSIG||document.hidden)&&mn&&mn.children.length){saveCache();return}}
+ if(S.sel==='today'&&S.group!==false&&!firstDraw&&!document.hidden&&(quietRender.p||0)<8){if(quietRender.w)return;const l=topList(S.feeds.filter(f=>!paused(f)&&inDaily(f)),400,new Set());if(l.length>=300&&!grpHas(l)){quietRender.p=(quietRender.p||0)+1;quietRender.w=1;clearTimeout(QRT);const go=()=>{quietRender.w=0;quietRender()};grpPrep(l).then(go,go);return}}quietRender.p=0;
+ if(RND)RND.n++;BGR=Date.now();SBQ=1;try{render()}finally{SBQ=0}saveCache();
 }
 /* stories that arrived while the app was in the background are drawn when it comes back */onShow(()=>{if(itemsSig()!==LASTSIG)quietRender()},300);
 let SCT=0,SCP=0;
@@ -7549,8 +7570,10 @@ function extract0(html,base,MT){
   try{f.payload=true}catch(e){}return f;
  }
  /* a shopping guide or a list (release exam read-4). The page also carries its story as bare lines, without the products' headings and with its table taken apart. When the part found above misses a fifth of those lines and a block of the page itself holds the same story, headings and all, that block is read instead */
- if(ld.length>500&&!/"@type"\s*:\s*\[?\s*"Recipe"/.test(html)/* a recipe has its own reading above */)try{const nz=t=>t.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' '),L=new DOMParser().parseFromString(ld,'text/html').body.textContent.split(/\n+/).map(x=>nz(x.trim())).filter(x=>x.length>80).map(x=>x.slice(0,45)),N=node?[...node.querySelectorAll('p')].map(x=>nz(x.textContent.trim())).filter(x=>x.length>80).map(x=>x.slice(0,45)):[],sz=Math.max(ld.length,node?node.textContent.length:0),cv=(t,A)=>A.filter(x=>t.includes(x)).length>=A.length*.8,has=e=>{const t=nz(e.textContent);return cv(t,L)&&cv(t,N)};
-  if(L.length>=2&&!(node&&cv(nz(node.textContent),L))&&has(d.body)){let e=d.body;for(let c=e;c;){c=[...e.children].find(has);if(c)e=c}
+ if(ld.length>500&&!/"@type"\s*:\s*\[?\s*"Recipe"/.test(html)/* a recipe has its own reading above */)try{const nz=t=>t.replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\s+/g,' '),LL=new DOMParser().parseFromString(ld,'text/html').body.textContent.split(/\n+/).map(x=>nz(x.trim())),L=LL.filter(x=>x.length>80).map(x=>x.slice(0,45)),N=node?[...node.querySelectorAll('p')].map(x=>nz(x.textContent.trim())).filter(x=>x.length>80).map(x=>x.slice(0,45)):[],sz=Math.max(ld.length,node?node.textContent.length:0),cv=(t,A)=>A.filter(x=>t.includes(x)).length>=A.length*.8,has=e=>{const t=nz(e.textContent);return cv(t,L)&&cv(t,N)};
+  /* second exam, read-9: two or more of the page's own headings stand in its bare lines and not in the part found (a guide to eight curtains that named three) */
+  const HN=new Set(node?[...node.querySelectorAll('h2,h3,h4')].map(x=>nz(x.textContent.trim())):[]),HP=new Set([...d.querySelectorAll('h2,h3')].map(x=>nz(x.textContent.trim()))),lost=new Set(LL.filter(x=>x.length>7&&x.length<160&&HP.has(x)&&!HN.has(x))).size;
+  if(L.length>=2&&!(node&&lost<2&&cv(nz(node.textContent),L))&&has(d.body)){let e=d.body;for(let c=e;c;){c=[...e.children].find(has);if(c)e=c}
    if(e!==d.body&&e.querySelectorAll('h2,h3,table').length>=3&&e.textContent.length<sz*3.5){const g=tidyFrag(clean(e,base));pruneJunk(g);if(g.textContent.length>=sz*.8)return g}}}catch(e){}
  if(ld.length>500&&(!node||ld.length>node.textContent.length*1.3)){
   ld=new DOMParser().parseFromString(ld,'text/html').body.textContent;
@@ -7855,11 +7878,16 @@ const TKC=new WeakMap();
 let DSC=null,DSD=null;/* 25 Dec 2026, daily 6: the World Edition's counts always come from the newest issue on the phone, not from the one that was there when the app started (or an old issue being read) */const deskD=()=>{try{const k=DSD||(DSD=weKept()),w=WE.d||(WEIN&&WEIN.d);return w&&(!k||String(w.rev||'')>String(k.rev||''))?w:k}catch(e){return null}};function deskNew(){DSD=D3C=null;for(const k in DAYORD)delete DAYORD[k];try{if(OB.step===0&&$('#ob')&&$('#ob').open)obRender();if(S.sel==='today'&&!$('#rd').classList.contains('on')&&($('main')||{}).scrollTop<60)render()}catch(e){}}
 function deskSame(){try{const d=deskD();if(!d)return null;if(DSC&&DSC.d===d)return DSC.m;const m=new Map();let g=0;for(const e of d.editions||[])for(const s of e.sections||[])for(const st of s.stories||[])if(st.also&&st.also.length){g++;if(!m.has(st.l)){m.set(st.l,g);m.set(st.t,g);for(const t of st.also)m.set(t,g)}}DSC={d,m};return m}catch(e){return null}}
 /* 6 Dec 2026: a redraw with the same stories reuses the last grouping (352 ms of a 600-1150 ms frame on an All Stories fling was regrouping an unchanged list). Only WHICH stories go together is remembered, keyed on every address, headline, site and date; the cards are built from the stories as they are now, so a picture or summary that arrived since still shows */
-function group(list){let h=list.length;for(const a of list){const t=(a.link||'')+'\n'+(a.title||'')+'\n'+a.feedId+a.date;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0}
- const d=deskSame();let G=group.G;
+const grpKey=list=>{let h=list.length;for(const a of list){const t=(a.link||'')+'\n'+(a.title||'')+'\n'+a.feedId+a.date;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0}return h};
+/* second exam, tough-4: with 200 sites the sorting took over two seconds in one go on a cheap phone, right after the new stories came in, and no tap was answered. It is done beforehand in short pieces, with room for a tap between them; the redraw then finds it ready (group.P) */
+const grpHas=l=>{const h=grpKey(l);return group.k===h||!!group.P&&group.P.h===h};
+async function grpPrep(list){list=list.slice();const h=grpKey(list),d=deskSame(),g=group0g(list);let r,t=performance.now();while(!(r=g.next()).done)if(performance.now()-t>12){await new Promise(f=>setTimeout(f,0));t=performance.now()}const ix=new Map(list.map((a,i)=>[a,i]));group.P={h,d,L:list,G:r.value.map(o=>o.all.map(a=>ix.get(a)))}}
+function group(list){const h=grpKey(list);
+ const d=deskSame();{const P=group.P;if(P&&P.h===h&&P.d===d&&P.L.length===list.length&&P.L.every((a,i)=>a===list[i])&&!P.G.some(g=>g.some(i=>i===undefined))){group.L=P.L;group.G=P.G;group.k=h;group.d=d;group.P=null;if(list.length>=(group.n||100)){group.n=list.length;group.S=[P.L,P.G]}}
+  /* sites are still answering: the sorting made a moment ago serves this redraw, and what came in since stands alone until the next one, which sorts it in */else if(P&&INFL.size&&list.length>=600){const by=P.by||(P.by=new Map(P.G.flatMap((g,i)=>g.map(k=>[P.L[k].link,i])))),out=[],at=new Map(),seen=new Set();let n=0;for(const a of list){if(seen.has(a.link))continue;seen.add(a.link);const i=by.get(a.link);if(i===undefined){n++;out.push({all:[a]});continue}const o=at.get(i);if(o)o.all.push(a);else{const x={all:[a]};at.set(i,x);out.push(x)}}if(n<list.length*.25)return out.map(GRP1)}}let G=group.G;
  /* the same stories in the same places, not only the same sum: a chance match would put the wrong stories together */if(G&&(group.L.length!==list.length||group.L.some((a,i)=>a!==list[i])))G=null;
  /* the start (release exam tough-3): the stories just read back were already sorted last time, so the first page uses that; the first redraw after it sorts afresh */
- if(!group.k&&list.length>=100){const o=grpLast(list);if(o){/* the fresh sorting is made ready in the first quiet moment, or the first tap (All Stories) waits for it */setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>{try{if(!group.k)group(list)}catch(e){}},{timeout:3000}),1200);return o}}
+ if(!group.k&&list.length>=100){const o=grpLast(list);if(o){/* the fresh sorting is made ready in the first quiet moment, or the first tap (All Stories) waits for it */setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>{if(!group.k)grpPrep(list).then(()=>{if(!group.k)group(list)}).catch(()=>{})},{timeout:3000}),1200);return o}}
  if(!G||group.k!==h||group.d!==d){group.L=list.slice();const ix=new Map(list.map((a,i)=>[a,i]));G=group0(list).map(o=>o.all.map(a=>ix.get(a)));group.G=G.some(g=>g.some(i=>i===undefined))?null:G;group.k=h;group.d=d;if(!group.G)return group0(list).map(GRP1);if(list.length>=(group.n||100)){group.n=list.length;group.S=[list,group.G]}}
  return G.map(g=>GRP1({all:g.map(i=>list[i])}))}
 const GRP1=o=>{/* audit E03-7: the card is one of the group's newest stories (within six hours of the newest), a picture preferred among those - not simply the first with a picture, which could be yesterday's */const nd=Math.max(0,...o.all.map(x=>x.date||0)),nw=o.all.filter(x=>(x.date||0)>=nd-216e5);const lead=nw.find(x=>x.img)||nw[0]||o.all[0];return{...lead,more:o.all.filter(x=>x!==lead).map(m=>({t:m.title,l:m.link,f:m.feedId}))}};
@@ -7874,8 +7902,9 @@ function grpLast(list){if(group.u)return null;group.u=1;try{const m=JSON.parse(l
  for(const a of list){if(seen.has(a.link))continue;seen.add(a.link);const i=by.get(peHash(a.link||''));if(i===undefined){out.push({all:[a]});continue}const o=at.get(i);if(o)o.all.push(a);else{const n={all:[a]};at.set(i,n);out.push(n)}}
  return out.map(GRP1)}catch(e){return null}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden||!group.S)return;const [L,G]=group.S;group.S=null;try{localStorage.setItem('cy-grp',JSON.stringify({t:L.reduce((m,a)=>Math.max(m,a.date||0),0),g:G.filter(g=>g.length>1).map(g=>g.map(i=>peHash(L[i].link||'')))}))}catch(e){}});
-function group0(list){
- const X=list.length>=30?list.map(stemA):null,sdf=new Map(),wt=new Map(),swx=new Map(),pos=X&&new Map(list.map((a,i)=>[a,i]));
+function group0(list){const g=group0g(list);let r;while(!(r=g.next()).done);return r.value}
+function*group0g(list){
+ let X=null;if(list.length>=30){X=[];for(const a of list){X.push(stemA(a));if(!(X.length%20))yield}}const sdf=new Map(),wt=new Map(),swx=new Map(),pos=X&&new Map(list.map((a,i)=>[a,i]));
  if(X){for(const x of X)for(const w of x.A)sdf.set(w,(sdf.get(w)||0)+1);for(const [w,n] of sdf)wt.set(w,Math.log(X.length/n));for(const x of X){x.n=0;for(const w of x.A)x.n+=wt.get(w)}}
  /* two shared headline words first: nearly every pair stops there (26 Dec 2026: this ran for a second or two on a slow phone, and a story tapped meanwhile waited for it) */const near=(x,y)=>{if(x.r||y.r)return 0;let t=0,k=0,s=0;for(const w of x.T)if(y.T.has(w))t++;if(t<2)return 0;for(const w of x.A)if(y.A.has(w)){k++;s+=wt.get(w)}return k>=4&&s/Math.sqrt(x.n*y.n)>=.2?s/Math.sqrt(x.n*y.n):0};
  const DM=deskSame(),dgi=new Map();
@@ -7884,9 +7913,9 @@ function group0(list){
  const out=[],seen=new Set(),idx=new Map(),same=new Map();
  /* audit E03-3 / E03-7: an identical headline of three words or more is one story even when it is too short for the three-shared-words rule ('Fed cuts rates'); and no story joins a group whose newest story is more than 36 hours from it (yesterday's 'Morning briefing' is not today's) */
  const far=(a,o)=>a.date>0&&o.d>0&&Math.abs(a.date-o.d)>1296e5;
- list.forEach(a=>{
+ for(const a of list){yield;
   /* the same address arriving through two feeds is one story, not a second source */
-  if(seen.has(a.link))return;seen.add(a.link);
+  if(seen.has(a.link))continue;seen.add(a.link);
   const t=tk(a);let best=-1;
   /* a group sharing 3 or more words must share at least one of the story's rarest words (all but its 2 most common), so only those word lists are read */
   if(t.size>=3){const ws=[...t].map(w=>[w,(idx.get(w)||[]).length]).sort((x,y)=>x[1]-y[1]).slice(0,t.size-2),cand=new Set();
@@ -7901,7 +7930,7 @@ function group0(list){
   else{const gi=out.length;out.push({t,all:[a],x:[xa],fs:new Set([a.feedId]),d:a.date||0});if(sk3&&!same.has(sk))same.set(sk,gi);for(const w of t){let l=idx.get(w);if(!l)idx.set(w,l=[]);l.push(gi)}}
   if(X){const gi=best>=0?best:out.length-1;for(const w of xa.T){let l=swx.get(w);if(!l)swx.set(w,l=new Set());l.add(gi)}}
   if(dg&&!dgi.has(dg))dgi.set(dg,best>=0?best:out.length-1);
- });
+ }
  return out;
 }
 /* feed by id in one step (fof runs for every card drawn): the map is rebuilt when the list is replaced or a site is added or removed */
@@ -8439,7 +8468,7 @@ function render0(){
  document.body.style.setProperty('--tint',(S.theme==='dynamic'&&S.sel.startsWith('s:')&&fs[0])?`color-mix(in srgb,${brand(fs[0])} 8%,var(--bg))`:'');
  {const mr=$('#mr');const sop=srch.classList.contains('open');/* neither button has a job while you search */if(mr)mr.hidden=sop||/^(saved|hist|stats|hl|notes|books)$/.test(S.sel);{const rf=$('#ref');if(rf)rf.hidden=sop||/^(notes|hist|stats)$/.test(S.sel)}/* round two J3: the Highlights page is 'notes'; Refresh has nothing to do on Highlights, History or Stats */const vw=$('#vw');if(vw)vw.hidden=/^(today|digest|brief|stats|books)$/.test(S.sel)/* the Cards / List button only shows where it changes the page: the weekly magazine, the Brief, Stats and Books look the same either way */}/* Mark all as read has no clear meaning on these pages */
  const q=$('#q').value.trim().toLowerCase();
- const sh0=!q&&S.sel!=='saved'&&srch.classList.contains('open');document.body.classList.toggle('wefull',S.sel==='we'&&!q&&!sh0);/* the edition takes the whole screen; every other view gives the app back */
+ const sh0=!q&&S.sel!=='saved'&&srch.classList.contains('open');{const wf=S.sel==='we'&&!q&&!sh0,B=document.body.classList;if(B.contains('wefull')!==wf){B.toggle('wefull',wf);if(B.contains('hasdock'))requestAnimationFrame(tminiSync)/* device-3: the bottom bar comes or goes, so the player finds its place again */}}/* the edition takes the whole screen; every other view gives the app back */
  if(sh0)return renderSearch();
  if(DNAV&&!q&&pageKey(S.sel)&&dailyRestore())return;
  if(S.sel==='today'&&!q)return renderToday();
@@ -9330,7 +9359,7 @@ function junkClean(root,url){
   if(e.querySelector('img,video,iframe')&&t.length>140)return;
   if(jkNarrative(e)&&!learned.has(jkNorm(t)))return;
   const lk=[...e.querySelectorAll('a')].reduce((q,a)=>q+(a.textContent||'').length,0),ld=lk/Math.max(1,t.length),tail=i>=N*.7;
-  let r='';/* a linked title with a real paragraph about it underneath is a heading of a 'best of' story, not a 'read more' line */const nxp=(()=>{let n=e.nextElementSibling;for(let k=0;n&&k<2&&!(n.textContent||'').trim();k++)n=n.nextElementSibling;const nt=n&&n.tagName==='P'?(n.textContent||'').trim():'';return nt.length>=140&&[...n.querySelectorAll('a')].reduce((q,a)=>q+a.textContent.length,0)<nt.length*.5&&/[.!?]/.test(nt)})(),titled=nxp&&!/^(read|see|watch|listen|more|also|related|further|don['’]?t|up next|catch)\b/i.test(t);
+  let r='';/* a linked title with a real paragraph about it underneath is a heading of a 'best of' story, not a 'read more' line */const nxp=(()=>{let n=e.nextElementSibling;for(let k=0;n&&k<2&&!(n.textContent||'').trim();k++)n=n.nextElementSibling;const nt=n&&n.tagName==='P'?(n.textContent||'').trim():'';return nt.length>=(/^H[2-4]$/.test(e.tagName)?50:140)/* 'Moscow Mule' over two short sentences: a heading needs less under it */&&[...n.querySelectorAll('a')].reduce((q,a)=>q+a.textContent.length,0)<nt.length*.5&&/[.!?]/.test(nt)})(),titled=nxp&&!/^(read|see|watch|listen|more|also|related|further|don['’]?t|up next|catch)\b/i.test(t);
   if(learned.has(jkNorm(t)))r='learned';
   /* a block made only of publisher topic codes (Dow Jones "fcode|i/bks", "djn|I/CFN" on MarketWatch, Barron's, WSJ pages) */
   else if(/^(?:\s*[a-z]{2,8}\|[a-z]{1,3}\/[\w.&-]{1,16}[,;]?)+\s*$/i.test(t))r='codes';
@@ -9949,7 +9978,7 @@ const NRPAT=[['seg','quote','trio','split','stat','river','mosaic','sect','quote
 function nrQuoteText(a){
  const t=String(a.summary||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
  let q=(t.match(/[“"]([^”"]{45,200})[”"]/)||[])[1],real=!!q;
- if(!q)q=(t.match(/[^.!?]+[.!?]/g)||[]).map(x=>x.trim()).find(x=>x.length>=55&&x.length<=170&&!/https?:|@/.test(x));
+ /* news-6: only a whole sentence: the dot of 'U.S.' or 'Gen.' does not end one, and what follows a full stop starts with a capital */if(!q)q=(t.replace(/\b(?:(?:[A-Za-z]\.)+|(?:Mr|Mrs|Ms|Dr|St|Gen|Sen|Rep|Gov|No|vs|Jr|Sr|Prof|Lt|Col|Sgt|Capt|Maj|Inc|Corp|Co|Ltd|Jan|Feb|Aug|Sept?|Oct|Nov|Dec)\.)|\d\.(?=\d)|[.!?](?=\s+\p{Ll})/gu,m=>m.replace(/[.!?]/g,c=>({'.':'\u0001','!':'\u0002','?':'\u0003'}[c]))).match(/[^.!?]+[.!?]/g)||[]).map(x=>x.replace(/[\u0001-\u0003]/g,c=>'.!?'[c.charCodeAt(0)-1]).trim()).filter(x=>/^[“"‘']?[\p{Lu}\p{N}\p{Lo}]/u.test(x)).find(x=>x.length>=55&&x.length<=170&&!/https?:|@/.test(x));
  return q?{q:q.replace(/^["“]|["”]$/g,''),real}:null;
 }
 function nrQuoteHtml(a,idx,look,qt){
@@ -10232,12 +10261,15 @@ function itemFix(a){
  if(a.img!=null&&typeof a.img!=='string')a.img='';
  return true;
 }
+function topList(fs,n,skip,pred){
+ const l=fs.flatMap(f=>items[f.id]||[]).filter(a=>itemFix(a)&&!muted(a)&&!skip.has(a.link)&&(!pred||pred(a))&&!(S.hideRead&&S.read[a.link])).sort((a,b)=>b.date-a.date);
+ return l.length>300?l.slice(0,Math.max(300,(n||0)*12)):l;/* only the newest stories compete for The Daily, so grouping stays fast with many feeds */
+}
 function topOf(fs,n,skip,pred,nocap){
  fs=fs.filter(f=>!paused(f)&&inDaily(f));
- let l=fs.flatMap(f=>items[f.id]||[]).filter(a=>itemFix(a)&&!muted(a)&&!skip.has(a.link)&&(!pred||pred(a))&&!(S.hideRead&&S.read[a.link])).sort((a,b)=>b.date-a.date);
- if(l.length>300)l=l.slice(0,Math.max(300,(n||0)*12));/* only the newest stories compete for The Daily, so grouping stays fast with many feeds */
+ let l=topList(fs,n,skip,pred);
  if(S.group!==false)l=group(l);
- if(fs.length>1&&!nocap)l=capList(l);/* the For you list ranks everything itself, so it isn't capped per site */
+  if(fs.length>1&&!nocap)l=capList(l);/* the For you list ranks everything itself, so it isn't capped per site */
  l=l.map((a,i)=>[a,i,rankOf(a)]).sort((x,y)=>y[2]-x[2]||x[1]-y[1]).map(x=>x[0]);/* ranked once per story, not once per comparison */
  const fresh=l.filter(a=>!S.read[a.link]);
  const out=fresh.concat(l.filter(a=>S.read[a.link]));/* The Daily's pool always holds the edition's own stories: with hundreds unread, the read ones fell off the end of the 400 and out of the count */if(nocap&&out.length>n){const e=new Set([S.edn,S.edprev].flatMap(x=>x&&x.l||[]));return out.slice(0,n).concat(out.slice(n).filter(a=>e.has(a.link)||(a.more||[]).some(m=>e.has(m.l))))}
@@ -10947,6 +10979,7 @@ function layout(){prepDrop();try{$('#rd').classList.toggle('scp',isVert()&&inner
  try{gridSnap(c)}catch(e){elog('gridSnap',e)}
  R.np=Math.max(1,Math.ceil(Math.round((c.scrollWidth+gap)/(cw+gap))/R.cpv));
  try{trimBlankPages(c)}catch(e){elog('trimBlankPages',e)}
+ try{shortEnd(c,cw,gap)}catch(e){elog('shortEnd',e)}
  try{nextLeaf(c,cw,gap)}catch(e){elog('nextLeaf',e)}
  /* Never-blank guard: if the column measurements collapsed (non-sane column
     height/width, or an absurd page count), the pagination is unusable. Fall
@@ -12741,6 +12774,7 @@ function epDockOff(){R.epDock=false;epPause();try{mediaNativeStop()}catch(e){}tm
 function tmEq(th,on){th.closest('#tmini').classList.toggle('run',!!on);if(!th.querySelector('.tmring'))th.insertAdjacentHTML('beforeend','<svg class="tmring" viewBox="0 0 54 54" aria-hidden="true"><rect x="2" y="2" width="50" height="50" rx="11"/><rect class="tmrp" x="2" y="2" width="50" height="50" rx="11" pathLength="100"/></svg>')}
 function tmRing(e,f){const r=e.querySelector('.tmrp');if(r)r.style.strokeDasharray=(100*f).toFixed(1)+' 100'}
 function tminiSync(){
+ requestAnimationFrame(()=>{const B=document.body.classList,h=B.contains('wefull')&&B.contains('hasdock')?getComputedStyle(document.documentElement).getPropertyValue('--dockh'):'';if(h!==(tminiSync.wh||'')){tminiSync.wh=h;if(B.contains('wefull'))dispatchEvent(new Event('resize'))}});/* device-3: the magazine is fitted again when the player comes or goes */
  if(epOn()){
   const e=tmini(),a=findStory(EPL)||{},d=EPA.duration,tb=$('#tabs'),tbh=(tb&&getComputedStyle(tb).display!=='none'&&tb.offsetHeight)||0,r=document.documentElement.style;
   document.body.classList.add('hasdock');e.hidden=false;const fb=tbh?tbh+(parseFloat(getComputedStyle(tb).bottom)||0)+8:0;e.classList.toggle('flt',!!tbh);e.style.bottom=fb+'px';r.setProperty('--dockh',e.offsetHeight+'px');r.setProperty('--tabh',(tbh?tbh+8:0)+'px');
@@ -13312,7 +13346,7 @@ function setIndex(){
 function setTake(key){const e=SET_IX[key];if(!e||SET_USED.has(key))return[];SET_USED.add(key);return e.nodes}
 function setRelabel(nodes,label,sub){const lb=nodes[0]&&nodes[0].querySelector('.lb');if(!lb)return;const o=lb.firstChild.textContent.trim();lb.firstChild.textContent=label;nodes[0].querySelectorAll('[aria-label]').forEach(c=>{if(c.getAttribute('aria-label').trim()===o)c.setAttribute('aria-label',label)})/* R3 S5: a control's spoken name follows its new visible name */;const s=lb.querySelector('small');if(s&&sub!=null)s.textContent=sub}
 /* audit E10-6: the four yes/no choices on a site's sheet are one-tap switches like the ones in Settings. Each dropdown stays in the page as the value the existing code reads and writes; the switch flips it and announces the change. */
-function fsTg(){for(const id of ['fstop','fstoday','fspri','fsal','fsepk']){const s=document.getElementById(id);if(!s)continue;let b=s.nextElementSibling;if(!b||!b.classList.contains('fstg')){b=document.createElement('button');b.type='button';b.className='tg fstg';b.setAttribute('role','switch');const lb=s.closest('.line')&&s.closest('.line').querySelector('.lb');b.setAttribute('aria-label',(lb&&lb.firstChild?lb.firstChild.textContent.trim():'')||s.getAttribute('aria-label')||id);b.onclick=()=>{s.value=s.value==='1'?'0':'1';s.dispatchEvent(new Event('change',{bubbles:true}));fsTg()};s.hidden=true;s.after(b)}const on=s.value==='1';b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')}}
+function fsTg(){for(const id of ['fstop','fstoday','fspri','fsal','fsepk','fotop','fotoday']){const s=document.getElementById(id);if(!s)continue;let b=s.nextElementSibling;if(!b||!b.classList.contains('fstg')){b=document.createElement('button');b.type='button';b.className='tg fstg';b.setAttribute('role','switch');const lb=s.closest('.line')&&s.closest('.line').querySelector('.lb');b.setAttribute('aria-label',(lb&&lb.firstChild?lb.firstChild.textContent.trim():'')||s.getAttribute('aria-label')||id);b.onclick=()=>{s.value=s.value==='1'?'0':'1';s.dispatchEvent(new Event('change',{bubbles:true}));fsTg()};s.hidden=true;s.after(b)}const on=s.value==='1';b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')}}
 function setItems(items){
  const out=[];
  items.forEach(k=>{
@@ -13794,7 +13828,7 @@ function delFolder(id,withFeeds){const fo=S.folders.find(f=>f.id===id);if(!fo)re
    if(withFeeds)gone.slice().sort((x,y)=>x.i-y.i).forEach(g=>S.feeds.splice(Math.min(g.i,S.feeds.length),0,g.f));else inside.forEach(f=>f.folder=fo.id);
    if(was)S.sel='f:'+fo.id;save();render();try{fillFolders()}catch(e){}})}
 
-function openFoset(id){const fo=S.folders.find(x=>x.id===id);if(!fo)return;const d=$('#foset');d.dataset.id=id;$('#foname').value=fo.name;$('#fotop').value=fo.pin?'1':'0';$('#fotoday').value=fo.noToday?'0':'1';const n=S.feeds.filter(f=>f.folder===id).length;$('#focount').innerHTML='Sites in this folder<small>'+n+(n===1?' site':' sites')+'. When you delete the folder you choose whether to delete them too</small>';
+function openFoset(id){const fo=S.folders.find(x=>x.id===id);if(!fo)return;const d=$('#foset');d.dataset.id=id;$('#foname').value=fo.name;$('#fotop').value=fo.pin?'1':'0';$('#fotoday').value=fo.noToday?'0':'1';fsTg();const n=S.feeds.filter(f=>f.folder===id).length;$('#focount').innerHTML='Sites in this folder<small>'+n+(n===1?' site':' sites')+'. When you delete the folder you choose whether to delete them too</small>';
  /* Read You borrow: one choice for the whole folder. The select shows the shared value, or 'leave as is' when the sites differ. */
  {const fs=S.feeds.filter(f=>f.folder===id);$('#foweb').value=fs.length&&fs.every(f=>f.web)?'1':fs.length&&fs.every(f=>!f.web)?'0':'';const sp='speechSynthesis' in window;$('#fovrow').hidden=!sp;if(sp){const v=$('#fovoice');v.innerHTML='<option value="">Leave each site as it is</option>'+voiceOpts().replace(/<option value="">[^<]*<\/option>/,'<option value="same">Same as my setting, all of them</option>');const one=fs.length&&fs.every(f=>(f.voice||'')===(fs[0].voice||''))?(fs[0].voice||'same'):'';v.value=one;if(v.value!==one)v.value=''}}
  if(!d.open)d.showModal()}
@@ -14252,7 +14286,7 @@ function rareFeed(f){if(!f||!f.id)return false;const l=items[f.id]||[],k=l.lengt
 const SRCHN=/\bwhen:\d+[dhy]\b|^\W*site:|\s-\s*Google News\s*$/i;
 function catName(u){const n=nUrl(u),h=siteOf({url:u}),L=CAT.flatMap(c=>c.f);const x=L.find(x=>nUrl(x[1])===n);if(x)return x[0];if(!h)return '';return (L.filter(x=>siteOf({url:x[1]})===h).sort((a,b)=>a[0].length-b[0].length)[0]||[])[0]||''}
 function feedName(t,u,typed){t=String(t||'').trim();/* 'The Seattle Times The Seattle Times' */{const m=t.match(/^(\S+\s.{2,}?)[\s|:,–-]+\1$/);if(m)t=m[1]}/* a search followed on Google News is named by its own words */if(SRCHN.test(t)&&/news\.google\./.test(u))try{const w=(new URL(u).searchParams.get('q')||'').replace(/\bwhen:\S+/g,'').trim();if(w&&!/\bsite:/.test(w))return w.replace(/^"(.*)"$/,'$1')}catch(e){}/* 'U.S. News' says nothing: the paper's own name does */if(/^(u\.?s\.? news|world( news)?|national|news|home|top stories|latest( news)?|the world this week)$/i.test(t)){const c=catName(u);if(c)return c}const bare=typed&&/^(https?:\/\/)?[^\/\s]+\/?$/.test(typed);if(t&&!SRCHN.test(t)&&!bare)return t;const c=catName(u);if(c&&(!t||SRCHN.test(t)||nUrl(u)!==nUrl(typed||'')))return c;return t&&!SRCHN.test(t)?t:siteOf({url:u})||host(u)}
-function postRate(list){const d=(list||[]).map(a=>a.date||0).filter(Boolean).sort((a,b)=>b-a).slice(0,20);if(d.length<3)return '';const days=Math.max((Date.now()-d[d.length-1])/864e5,.04),r=d.length/days,n=x=>Math.max(2,Math.round(x));return r>=1.5?'about '+n(r)+' a day':r>=.9?'about once a day':r*7>=1.5?'about '+n(r*7)+' a week':r*7>=.9?'about once a week':r*30>=1.5?'about '+n(r*30)+' a month':r*30>=.9?'about once a month':'only a few times a year'}
+function postRate(list){const d=(list||[]).map(a=>a.date||0).filter(Boolean).sort((a,b)=>b-a);if(d.length<3)return '';/* first-6: counted, not averaged back to the oldest story: one old story left in a list made a site with 19 stories today 'about once a week'. A list that reaches well past a week gives the week's count; a short one, the busier of today and the days it covers */const now=Date.now(),D=864e5,w=d.filter(x=>x>now-7*D),n1=w.filter(x=>x>now-D).length,l=d.slice(0,20),old=d.length-w.length,r=w.length>=3?(old>=5?w.length/7:Math.max(n1>=3?n1:0,w.length/Math.max((now-w[w.length-1])/D,.04))):l.length/Math.max((now-l[l.length-1])/D,.04),n=x=>Math.max(2,Math.round(x));return r>=1.5?'about '+n(r)+' a day':r>=.9?'about once a day':r*7>=1.5?'about '+n(r*7)+' a week':r*7>=.9?'about once a week':r*30>=1.5?'about '+n(r*30)+' a month':r*30>=.9?'about once a month':'only a few times a year'}
 function freqText(list){
  const d=list.map(a=>a.date||0).filter(Boolean).sort((a,b)=>b-a);
  if(!d.length)return'No stories found on this site yet';
@@ -15069,9 +15103,9 @@ function dynFam(h){return Math.floor((((h%360)+360)%360)/45)}
 function dynTod(){const h=new Date().getHours();return h>=5&&h<12?{l:.9,d:.14}:h>=12&&h<17?{l:.875,d:.13}:{l:.84,d:.105}}
 function dynTone(c,dark){
  const r=anyRgb(c);if(!r)return null;
- let[h,s]=rgb2hsl(r);s=s<.3?Math.max(.1,s):Math.max(.5,Math.min(.9,s));/* idea book D1: a muted picture (fog, stone, sand) keeps a muted page instead of being pushed to a loud color */
+ let[h,s]=rgb2hsl(r);s=s<.3?Math.max(.1,s):Math.max(.5,Math.min(dark?.9:.62,s));/* look-10: by day the page is toned down *//* idea book D1: a muted picture (fog, stone, sand) keeps a muted page instead of being pushed to a loud color */
  if(!SECSET.has(c))try{const k=edKey();if(!S.dyn||S.dyn.k!==k){S.dyn={k,prev:S.dyn?S.dyn.last:-1,last:-1}}
-  let f=dynFam(h);if(f===S.dyn.prev){h=(h+90)%360;f=dynFam(h)}
+  let f=dynFam(h);if(f===S.dyn.prev){/* a quarter turn put mint beside a plum cover: the page steps only into the neighboring family, the shorter way */const o=((h%45)+45)%45;h=(h+(o<22.5?-(o+8):53-o)+360)%360;f=dynFam(h)}
   if(S.dyn.last!==f){S.dyn.last=f;clearTimeout(dynTone.t);dynTone.t=setTimeout(()=>{try{save()}catch(e){}},1500)}}catch(e){}
  const TD=dynTod();
  if(dark&&h>35&&h<100)s=Math.min(s,.45);/* dark yellows and greens turn to mud, so they are held back */
@@ -15143,7 +15177,7 @@ function dynBars(v,snap){dynBars.v=v;for(const e of document.querySelectorAll('.
 /* the page must have been still for 0.9 s (was 0.2): between quick flicks the whole page was recolored, only to change again on the next flick (Android emulator 11 Dec 2026) */
 function dynIdle(){const q=Date.now()-(dynSet.sc||0);if(q<900){dynSet.w=setTimeout(dynIdle,900-q);return}dynApply(dynSet.tgt,dynSet.tt)}
 function dynSet(c,trim){
- if(!c)return;if(trim)dynSet.tt=true;
+ if(!c)return;/* look-10: on the open Fold the story on the right owns the color; the list beside it does not pull the page another way */if(!trim&&document.body.classList.contains('split')&&$('#rd').classList.contains('on')&&curA)return;if(trim)dynSet.tt=true;
  const d=document.getElementById('dynbg'),has=!!(d&&d.classList.contains('has')),now=Date.now();
  dynSet.tgt=c;
  if(has&&dynSet.c&&dynDist(c,dynSet.c)<30){clearTimeout(dynSet.w);if(dynSet.tt){dynSet.tt=false;dynTrim(dynTone(dynSet.c,dynIsDark()))}return}/* a color that is nearly the same is not worth a change */
@@ -15296,7 +15330,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dfol]');if
 /* polish-2026-10 J5: the "…" menu is a bottom sheet: a quick row of six line icons, then one column of 48 px rows, the rarely used ones under "More". Thumbs and the saved state live here now. Ink and brass only. Restore the old popover by making mnMarkup return mnMarkupOld() (the handlers work with both). */
 const RDX_SHR='<path d="M12 3.5v11.5M7.8 7.7 12 3.5l4.2 4.2"/><path d="M5.5 12.5v6a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-6"/>',RDX_AA='<path d="M3.5 19 8.5 5l5 14M5.4 14h6.2"/><path d="M15.5 12.4c.5-.9 1.4-1.4 2.5-1.4 1.6 0 2.5 1 2.5 2.6V19M20.5 15.2c-3.4-.2-5 .7-5 2.1 0 1 .8 1.7 1.9 1.7 1.7 0 3.1-1.3 3.1-3.1"/>',RDX_TR='<path d="M3.5 5.5h8.5M7.7 3.5v2M10.2 5.5c-.8 3.6-2.9 6.4-6 8.3M5.8 9.2c1.2 2 3 3.6 5.2 4.4"/><path d="m12.5 20.5 4-9.5 4 9.5M13.9 17.3h5.2"/>';
 /* line icons for the sheet's rows (menu option C) */
-const RIC={snote:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',auto:'<circle cx="12" cy="12" r="8"/><path d="m10 8.5 5 3.5-5 3.5z"/>',rp:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',hub:'<rect x="3.5" y="5" width="13" height="14" rx="2"/><path d="M19.5 8v11a2 2 0 0 1-2 2h-10M7 9h6M7 12.5h6M7 16h3"/>',fcs:FOCUSI,find:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',jump:'<path d="M5 6h14M5 12h10M5 18h6"/>',upnext:'<path d="M4 6h12M4 11h12M4 16h7M17 14v6M14 17h6"/>',tr:'<path d="M3.5 5.5h8.5M7.7 3.5v2M10.2 5.5c-.8 3.6-2.9 6.4-6 8.3M5.8 9.2c1.2 2 3 3.6 5 4.6"/><path d="m12.5 20.5 4-9 4 9M14 17.5h5"/>',comments:'<path d="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3z"/>',browser:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5z"/>',web:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/>',pdf:'<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10z"/><path d="M14 3.5v5h5M9 13h6M9 16.5h4"/>',kindle:'<rect x="5.5" y="2.5" width="13" height="19" rx="2"/><path d="M8.5 6.5h7M8.5 9.5h7M8.5 12.5h4"/>',shimg:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 16-5-5-8 8.5"/>',md:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M6.5 15V9l2.5 3 2.5-3v6M16.5 9v6M14.5 13l2 2 2-2"/>',follow:'<path d="M12 5v14M5 12h14"/>',unread:'<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8.5"/>',junk:'<path d="M5.5 21V4.5h11l-2 4 2 4h-11"/>',rpt:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/>',cln:'<path d="M6 3.5h8l4 4V20.5H6z"/><path d="M9 11h6M9 14.5h3.5"/>'};
+const RIC={coll:'<path d="M4 7h11M4 12h11M4 17h6"/><path d="M18 13v7M14.5 16.5h7"/>',snote:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',auto:'<circle cx="12" cy="12" r="8"/><path d="m10 8.5 5 3.5-5 3.5z"/>',rp:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',hub:'<rect x="3.5" y="5" width="13" height="14" rx="2"/><path d="M19.5 8v11a2 2 0 0 1-2 2h-10M7 9h6M7 12.5h6M7 16h3"/>',fcs:FOCUSI,find:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',jump:'<path d="M5 6h14M5 12h10M5 18h6"/>',upnext:'<path d="M4 6h12M4 11h12M4 16h7M17 14v6M14 17h6"/>',tr:'<path d="M3.5 5.5h8.5M7.7 3.5v2M10.2 5.5c-.8 3.6-2.9 6.4-6 8.3M5.8 9.2c1.2 2 3 3.6 5 4.6"/><path d="m12.5 20.5 4-9 4 9M14 17.5h5"/>',comments:'<path d="M4.5 5.5h15v10h-8l-4 3.5v-3.5h-3z"/>',browser:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5z"/>',web:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 8.5h17"/>',pdf:'<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10z"/><path d="M14 3.5v5h5M9 13h6M9 16.5h4"/>',kindle:'<rect x="5.5" y="2.5" width="13" height="19" rx="2"/><path d="M8.5 6.5h7M8.5 9.5h7M8.5 12.5h4"/>',shimg:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m20.5 16-5-5-8 8.5"/>',md:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M6.5 15V9l2.5 3 2.5-3v6M16.5 9v6M14.5 13l2 2 2-2"/>',follow:'<path d="M12 5v14M5 12h14"/>',unread:'<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="8.5"/>',junk:'<path d="M5.5 21V4.5h11l-2 4 2 4h-11"/>',rpt:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/>',cln:'<path d="M6 3.5h8l4 4V20.5H6z"/><path d="M9 11h6M9 14.5h3.5"/>'};
 function mnMarkup(){
  const a=curA,sv=!!(a&&(a.book?bkBmIdx()>=0:isSaved(a))),v=a?((S.thm||{})[a.link]||0):0,tts='speechSynthesis' in window;
  const q=(act,ic,l,x)=>`<button type="button" data-act="${act}"${x||''}>${svg(ic,act==='save'&&sv)}<span class="mnl">${l}</span></button>`,row=(act,l,x)=>`<button type="button" data-act="${act}"${x||''}>${RIC[act.replace(/^fby$/,'follow').replace(/^toc$/,'jump')]?svg(RIC[act.replace(/^fby$/,'follow').replace(/^toc$/,'jump')]):''}<span class="mnl">${l}</span></button>`;
@@ -18380,7 +18414,7 @@ function fedMods(us,FD,c){
   if(m===last)m=m==='mid'?'deck':'mid';
   if(m==='mid'){const u=us.shift();why(u.head);B.push(c.card(u.head,ix(u.head),'mid cu'))}
   else if(m==='pair'){
-   /* David 2026-10-31: a pair is two of a kind (both with a photo, or both text only), taken from the next few stories so the order barely moves */const pl=us.filter(u=>!u.more.length).slice(0,5),mate=pl[0]&&pl.slice(1).find(u=>!u.head.img===!pl[0].head.img&&!(u.head.feedId===pl[0].head.feedId&&f1===u.head.feedId)),t=mate?[pl[0],mate]:[];if(t.length<2){const u=us.shift();why(u.head);B.push(c.card(u.head,ix(u.head),'mid cu'));last='mid';continue}
+   /* David 2026-10-31: a pair is two of a kind (both with a photo, or both text only), taken from the next few stories so the order barely moves */const nw=document.body.classList.contains('split')&&nrPhone(),pl=us.filter(u=>!u.more.length).slice(0,5),mate=pl[0]&&pl.slice(1).find(u=>!u.head.img===!pl[0].head.img&&!(u.head.feedId===pl[0].head.feedId&&f1===u.head.feedId)&&!(nw&&(String(u.head.title).length>54||String(pl[0].head.title).length>54))),t=mate?[pl[0],mate]:[];/* look-9: in a column with 170px a card, a long headline ran ten lines; only two short ones share the row there */if(t.length<2){const u=us.shift();why(u.head);B.push(c.card(u.head,ix(u.head),'mid cu'));last='mid';continue}
    t.forEach(u=>us.splice(us.indexOf(u),1));t.forEach(u=>why(u.head));
    B.push(`<div class="fd-pair">${t.map(u=>c.card(u.head,ix(u.head),'mid cu')).join('')}</div>`);
   }else if(m==='deck'){
@@ -19428,7 +19462,9 @@ function weLevel(sc){const W=sc.clientWidth,P=[...sc.children];if(W<600)return;
   const full=()=>inn.scrollHeight>inn.clientHeight+1||hi.scrollHeight>hi.clientHeight+1;for(const k of [1.4,1.3,1.2,1.1,1]){h3.style.fontSize=k>1?s*k+'px':'';if(!full())break}
   const bare=weOpH(hi).closest('.we-ld').parentNode,last=bare.lastElementChild.getBoundingClientRect().bottom,foot=hi.getBoundingClientRect().bottom-last;
   if(foot>H*.16){for(const p of [a,b]){weOpF(p).style.flex=weOpF(p).style.minHeight=''}h3.style.fontSize='';weOpH(lo).style.fontSize=was}})}
-let weLvT=0;const weLvl=()=>{clearTimeout(weLvT);weLvT=setTimeout(()=>{const sc=$('.we-sc');if(sc)weLevel(sc)},60)};
+let weLvT=0;const weLvl=()=>{clearTimeout(weLvT);weLvT=setTimeout(()=>{const sc=$('.we-sc');if(sc){weLevel(sc);weTail(sc)}},60)};
+/* second exam, news-7: a section opener whose headline and credit ran into the room kept for the page number never reports an overflow, so nothing was told it did not fit. Its headline steps down until the credit stands above the number. */
+function weTail(sc){for(const pg of sc.querySelectorAll('.we-pg.we-op')){const b=pg.querySelector('.we-in'),a=b&&b.querySelector(':scope>.we-ld'),h=a&&a.querySelector('h3'),f=pg.querySelector('.we-fo');if(!h||!f||!f.offsetHeight||f.style.visibility==='hidden')continue;const over=()=>a.lastElementChild.getBoundingClientRect().bottom>f.getBoundingClientRect().top-4&&a.getBoundingClientRect().height<pg.clientHeight;let z=parseFloat(getComputedStyle(h).fontSize),min=Math.max(20,z*.6);while(over()&&z>min){z*=.94;h.style.fontSize=z.toFixed(2)+'px'}}}
 function weFitPg(pg){weFitP(pg);const f=weOpF(pg);if(f&&f.querySelector('img')){pg.style.removeProperty('--wfh');f.style.removeProperty('--wfh');weHdFit(pg,pg.getBoundingClientRect().height*.27);weLvl()}}
 function weFitP(pg){if(!pg)return;const b=pg.querySelector('.we-in');if(!b)return;pg.style.removeProperty('--wz');/* a tablet held sideways: the list pages have sizes of their own, so the page is not shrunk to six-pixel type (25 Dec 2026) */pg.querySelectorAll('.we-sd,.we-sf').forEach(x=>{if(x._t!=null){x.textContent=x._t;x._t=null}});pg.classList.toggle('we-wl',weCls()===3&&!pg.classList.contains('we-toc')&&pg.querySelectorAll('.we-in>.we-li').length>1);{const f=weOpF(pg),h=weOpH(pg);if(f){f.style.flex=f.style.minHeight='';if(h)h.style.fontSize='';const q=pg.querySelector('.we-pq');if(q)q.style.fontSize=''}}weWords(pg);weFoot(pg,b);
  /* a column of text can slide down into the room kept for the credit without the page ever reporting an overflow (found at 320 wide, 28 Nov), so on a full-picture page the test is the real one: does the text end above the credit */
@@ -21448,7 +21484,7 @@ function renderDigest(){
   let dh='';const siteW=new Set();
   for(let i=0;i<7;i++){
    const d0=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i).getTime(),d1=d0+864e5;
-   const dl=allW.filter(a=>a.date>=d0&&a.date<d1&&!seenW.has(a.link)).sort((a,b)=>((b.more||[]).length-(a.more||[]).length)||(b.img?1:0)-(a.img?1:0)||b.date-a.date);
+   const dl=allW.filter(a=>a.date>=d0&&a.date<d1&&!seenW.has(a.link)).sort((a,b)=>sportItem(a)-sportItem(b)||((b.more||[]).length-(a.more||[]).length)||(b.img?1:0)-(a.img?1:0)||b.date-a.date);/* news-6: sport waits, as in the list above */
    const dk=i>1?deskFor(d0+432e5).filter(a=>!seenW.has(a.link)):[],top=dk.slice(0,1);for(const a of dl){if(top.length>=2)break;if(i>1&&(S.feeds.length>3&&siteW.has(a.feedId)||top.some(b=>sameEvent(a,b))))continue;top.push(a);if(i>1)siteW.add(a.feedId)}if(top.length<2&&dk[1])top.push(dk[1]);top.forEach(a=>seenW.add(a.link));
    if(!top.length)continue;
    const dt=new Date(d0),st=S.st.d[dayKey(dt)]||{m:0};
@@ -22324,8 +22360,8 @@ const LAYER=[];
 /* PREDICTIVE BACK ON THE FIRST SCREEN (expert review x19): the phone is told whether anything is open for Back to close.
    With nothing open, its Back hook steps aside and Android shows its own "back to home" preview. Checked once per turn
    of the event loop, after popstate and keepView have settled; only a change is sent. */
-let BKS=null,BKQ=0;/* the story on screen is noted, so a page Android ended (CyNativePlugin.guard) comes back to it */let ATN,ATK=null;if(NATIVE)try{ATK=JSON.parse(localStorage.getItem('cy-at'))}catch(e){}const atKeep=()=>{const a=$('#rd').classList.contains('on')&&!$('#rd').classList.contains('ghost')&&curA&&!curA.book?curA:null,l=a?a.link:'';if(l===ATN)return;ATN=l;try{l?localStorage.setItem('cy-at',JSON.stringify({l,t:a.title})):localStorage.removeItem('cy-at')}catch(e){}};
-function revive(){const c=CyN(),k=ATK;if(!c||!c.revived)return;Promise.resolve(c.revived()).then(r=>{if(r&&r.back&&k&&k.l&&!$('#rd').classList.contains('on'))openLink({link:k.l,title:k.t})}).catch(()=>{})}
+let BKS=null,BKQ=0;/* the story on screen is noted, so a page Android ended (CyNativePlugin.guard) comes back to it */let ATN,ATK=null;if(NATIVE)try{ATK=JSON.parse(localStorage.getItem('cy-at'))}catch(e){}const atKeep=()=>{const a=$('#rd').classList.contains('on')&&!$('#rd').classList.contains('ghost')&&curA&&!curA.book?curA:null,l=a?a.link:'';if(l===ATN)return;ATN=l;try{l?localStorage.setItem('cy-at',JSON.stringify({l,t:a.title,at:Date.now()})):localStorage.removeItem('cy-at')}catch(e){}};
+function revive(){const c=CyN(),k=ATK;if(!c||!c.revived)return;Promise.resolve(c.revived()).then(r=>{if(r&&r.back&&k&&k.l&&!(r.killed&&!(Date.now()-(k.at||0)<432e5))&&!$('#rd').classList.contains('on'))openLink({link:k.l,title:k.t})}).catch(()=>{})}
 function backSync(){if(BKQ||!NATIVE)return;BKQ=1;setTimeout(()=>{BKQ=0;atKeep();const o=qaUp()||LAYER.length>0&&!obFirst();if(o===BKS)return;const c=CyN();if(!c||!c.backState)return;BKS=o;Promise.resolve(c.backState({open:o})).catch(()=>{BKS=null})},0)}
 function drawer(o){const b=document.body;if(o===b.classList.contains('open'))return;if(o&&!side.on){side.on=1;if(side.d){side.d=0;side()}}const ae=document.activeElement;b.classList.toggle('open',o);/* focus goes into the drawer when it opens and back to the menu button when it closes */if(o&&b.classList.contains('narrow'))requestAnimationFrame(()=>{const f=[...document.querySelectorAll('body>aside :is(a[href],button):not([hidden])')].find(x=>x.getClientRects().length);if(f)f.focus({preventScroll:true})});else if(!o&&ae&&ae.closest&&ae.closest('body>aside')){const m=$('#menu');if(m)m.focus({preventScroll:true})}if(o)pushLayer('drawer');else dropLayer('drawer')}
 /* round two G2: unfolding to a wide screen forgets the open side bar, so Back is never spent on nothing */onRsz(()=>{if(document.body.classList.contains('open')&&getComputedStyle($('aside')).position!=='fixed')drawer(false)});
@@ -24607,6 +24643,16 @@ function trimBlankPages(c){
   }
  }
 }
+/* second exam, device-10: on a phone held sideways a story ended on a page with only the tree, a line of notes or the link to the site. The lines are set a shade closer so the piece comes back a page; if that does not do it, the lone tree or link is left out (the link is under More) */
+function shortEnd(c,cw,gap){
+ const b=c.querySelector('.body');c.classList.remove('lone');if(!b)return;b.style.removeProperty('--lhp');
+ if(!(innerHeight<=500&&innerWidth>innerHeight)||R.np<3||R.cpv===2||R.web||isVert()||curA&&curA.book)return;
+ const cr=c.getBoundingClientRect(),on=k=>[...b.children,...[...c.children].filter(e=>e!==b)].filter(e=>[...e.getClientRects()].some(q=>q.width>4&&q.height>4&&Math.floor((q.right-6-cr.left)/R.step)>=k)),lone=()=>{const l=on(R.np-1);return l.length&&l.every(e=>e.matches('.endmark,.rnotes,.orig'))},
+  count=()=>{R.np=Math.max(1,Math.ceil(Math.round((c.scrollWidth+gap)/(cw+gap))));trimBlankPages(c)},p=b.querySelector('p');
+ if(!p||!lone())return;const n0=R.np,cs=getComputedStyle(p),lh=parseFloat(cs.lineHeight)/parseFloat(cs.fontSize);
+ for(const k of [.97,.94]){b.style.setProperty('--lhp',(lh*k).toFixed(3));count();if(R.np<n0&&!lone())return}
+ b.style.removeProperty('--lhp');count();if(lone()){c.classList.add('lone');count()}
+}
 /* G10: the last spread's empty right page shows the next story's opening (the story a page turn opens, from data already here); tapping it or turning the page opens it. Placed over the page, so it never adds a page */
 function nextLeaf(c,cw,gap){c.querySelectorAll(':scope>.nxl').forEach(x=>x.remove());
  const n=readerNext();if(!n||R.cpv!==2||isVert()||R.web||(curA&&curA.book))return;
@@ -24665,7 +24711,9 @@ function tsApply(){
  const k=['c','m','l'].includes(S.ts)?S.ts:'m',d=document.documentElement;
  d.dataset.ts=k;d.style.setProperty('--ts',{c:'.9',m:'1',l:'1.16'}[k]);
 }
-try{tsApply()}catch(e){}
+/* the phone's own text size, read off a hidden letter: at 160% and more a few places drop their extras (html.tz2) */
+function tzSet(){const i=document.createElement('i');i.className='tzp';document.body.append(i);const z=parseFloat(getComputedStyle(i).fontSize)/10;i.remove();document.documentElement.classList.toggle('tz2',z>=1.6)}
+try{tsApply();tzSet()}catch(e){}
 render();document.documentElement.classList.remove('boot');/* P3: the first draw, see the note at the start-up code */
 window.__CYBOOT=1;/* only now: a fault while the first screen was drawn left a blank page with no message (25 Dec 2026) */
 if(window.__CYB)setTimeout(()=>{if(document.hidden)return;const g=$('#grid');if(g&&!g.firstElementChild)__cyBad();else try{localStorage.removeItem('cy-boot')}catch(e){}},8000);

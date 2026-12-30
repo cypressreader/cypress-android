@@ -40,6 +40,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(CyNativePlugin.class);
+        CyNativePlugin.restored(this, savedInstanceState != null);
         super.onCreate(savedInstanceState);
         CyNativePlugin.guard(this);
 

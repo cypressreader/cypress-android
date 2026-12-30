@@ -50,6 +50,10 @@ public class CyEpisodes extends Worker {
         }
     }
 
+    private static String text(File f) {
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.FileReader(f))) { String s = r.readLine(); return s == null ? "" : s; } catch (Exception e) { return ""; }
+    }
+
     /** st: wait (for a connection), load (pct done), ok, err, full (no room). */
     private static void put(Context c, String link, String st, int pct) {
         try {
@@ -70,6 +74,7 @@ public class CyEpisodes extends Worker {
         try { WorkManager.getInstance(c).cancelUniqueWork("ep_" + name(link)); } catch (Throwable t) { /* none waiting */ }
         prefs(c).edit().remove(link).apply();
         new File(dir(c), name(link) + ".part").delete();
+        new File(dir(c), name(link) + ".tag").delete();
         new File(dir(c), name(link)).delete();
     }
 
@@ -100,11 +105,18 @@ public class CyEpisodes extends Worker {
         String link = getInputData().getString("link"), url = getInputData().getString("url");
         if (link == null || url == null) return Result.failure();
         File part = new File(dir(c), name(link) + ".part"), done = new File(dir(c), name(link));
+        /* SECOND EXAM, 29 Dec 2026 (store-7): Android gives a download about ten minutes, and what had arrived was thrown away each time, so on a
+           slow line a long episode never finished. The part is kept, with the file's own mark beside it, and the next try asks for the rest.
+           Only when the site gives such a mark: podcast advertising can make every copy a different file, and two halves of those must not be joined. */
+        File mark = new File(dir(c), name(link) + ".tag");
+        String tag = part.length() > 0 ? text(mark) : "";
+        long had = tag.isEmpty() ? 0 : part.length();
+        boolean anew = false; // the site sent the whole file although a part was here
         HttpURLConnection h = null;
         try {
             long used = 0;
             File[] l = dir(c).listFiles();
-            if (l != null) for (File f : l) used += f.length();
+            if (l != null) for (File f : l) if (!f.equals(part)) used += f.length();
             // podcast addresses pass through several counting services before the file: follow them all, http to https included
             for (int hop = 0; ; hop++) {
                 URL u = new URL(url);
@@ -114,22 +126,31 @@ public class CyEpisodes extends Worker {
                 h.setConnectTimeout(20000);
                 h.setReadTimeout(30000);
                 h.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) CyPress/1.0 podcast");
+                if (had > 0) { h.setRequestProperty("Range", "bytes=" + had + "-"); h.setRequestProperty("If-Range", tag); }
                 int code = h.getResponseCode();
                 String to = h.getHeaderField("Location");
                 if (code >= 300 && code < 400 && to != null) { h.disconnect(); url = new URL(u, to).toString(); continue; }
                 if (code == 429 || code >= 500) throw new IOException("busy " + code);
+                if (code == 416 && had > 0) { mark.delete(); throw new IOException("the part does not fit"); }
+                if (code != 206) { anew = had > 0; had = 0; } // the whole file again
+                else if (!String.valueOf(h.getHeaderField("Content-Range")).startsWith("bytes " + had + "-")) { mark.delete(); throw new IOException("not the rest"); }
                 String type = String.valueOf(h.getContentType());
-                if (code != 200 || type.startsWith("text/")) { put(c, link, "err", 0); return Result.failure(); }
+                if (code != 200 && code != 206 || type.startsWith("text/")) { put(c, link, "err", 0); return Result.failure(); }
                 break;
             }
-            long size = h.getContentLengthLong(), got = 0;
-            if (size > MAX_ONE || used + Math.max(size, 0) > MAX_ALL || dir(c).getUsableSpace() < Math.max(size, 0) + 300L * 1024 * 1024) { put(c, link, "full", 0); return Result.failure(); }
+            long left = h.getContentLengthLong(), size = left < 0 ? -1 : left + had, got = had;
+            if (size > MAX_ONE || used + Math.max(size, 0) > MAX_ALL || dir(c).getUsableSpace() < Math.max(left, 0) + 300L * 1024 * 1024) { put(c, link, "full", 0); return Result.failure(); }
             int last = -1;
-            put(c, link, "load", 0);
-            try (InputStream in = h.getInputStream(); FileOutputStream out = new FileOutputStream(part)) {
+            put(c, link, "load", size > 0 ? (int) (got * 100 / size) : 0);
+            if (had == 0) {
+                String t = h.getHeaderField("ETag");
+                if (t == null || t.startsWith("W/")) t = h.getHeaderField("Last-Modified");
+                if (t == null) mark.delete(); else try (FileOutputStream o = new FileOutputStream(mark)) { o.write(t.getBytes("UTF-8")); }
+            }
+            try (InputStream in = h.getInputStream(); FileOutputStream out = new FileOutputStream(part, had > 0)) {
                 byte[] b = new byte[65536];
                 for (int n; (n = in.read(b)) > 0; ) {
-                    if (isStopped()) { part.delete(); return Result.retry(); }
+                    if (isStopped()) throw new IOException("stopped");
                     out.write(b, 0, n);
                     got += n;
                     if (got > MAX_ONE) { part.delete(); put(c, link, "full", 0); return Result.failure(); }
@@ -138,14 +159,19 @@ public class CyEpisodes extends Worker {
                 }
             }
             if (size > 0 && got < size) throw new IOException("cut short");
-            if (isStopped() || !prefs(c).contains(link) || !part.renameTo(done)) { part.delete(); return Result.failure(); }
+            if (isStopped() || !prefs(c).contains(link) || !part.renameTo(done)) { part.delete(); mark.delete(); return Result.failure(); }
+            mark.delete();
             put(c, link, "ok", 100);
             return Result.success();
         } catch (Throwable t) {
             Log.w(TAG, "episode failed: " + t);
-            part.delete();
-            if (isStopped()) return Result.retry();
-            if (getRunAttemptCount() < 4) { put(c, link, "wait", 0); return Result.retry(); }
+            // the part stays for the next try when it can be carried on; nothing stays of an episode the reader let go of
+            boolean wanted = prefs(c).contains(link), keep = wanted && mark.exists() && part.length() > 0;
+            if (!keep) { part.delete(); mark.delete(); }
+            if (!wanted) return Result.failure();
+            // a try that got further does not count against it, up to forty; one that starts from nothing each time stops after five
+            if (getRunAttemptCount() < (keep && !anew ? 40 : 4)) { if (!isStopped()) put(c, link, "wait", 0); return Result.retry(); }
+            part.delete(); mark.delete();
             put(c, link, "err", 0);
             return Result.failure();
         } finally {

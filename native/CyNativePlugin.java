@@ -268,6 +268,22 @@ public class CyNativePlugin extends Plugin {
        short - and the next opening goes back to the place. */
     private static long[] deaths = {0, 0};
 
+    /* SECOND EXAM, 29 Dec 2026 (tough-3): more often Android ends the whole app for its memory, and then nothing above runs. When it
+       opens such an app again it hands the screen the state it kept; a reader who closed the app gets none. So: a new process with a
+       kept state goes back to the story too. Twice inside a minute: the second one starts on the front page, in case the story is the cause. */
+    private static boolean alive = false;
+
+    static void restored(Context c, boolean kept) {
+        if (alive) return;
+        alive = true;
+        if (!kept) return;
+        android.content.SharedPreferences p = c.getSharedPreferences("cy_ui", Context.MODE_PRIVATE);
+        long now = System.currentTimeMillis();
+        boolean again = Math.abs(now - p.getLong("restored", 0)) < 60000;
+        p.edit().putLong("restored", now).putLong("died", again ? 0 : now).putBoolean("killed", true).commit();
+        android.util.Log.w("CyNative", "Android had ended the app" + (again ? ", again" : ""));
+    }
+
     static void guard(final com.getcapacitor.BridgeActivity a) {
         if (a.getBridge() == null) return;
         a.getBridge().addWebViewListener(new com.getcapacitor.WebViewListener() {
@@ -301,8 +317,10 @@ public class CyNativePlugin extends Plugin {
     public void revived(PluginCall call) {
         android.content.SharedPreferences p = getContext().getSharedPreferences("cy_ui", Context.MODE_PRIVATE);
         long ago = System.currentTimeMillis() - p.getLong("died", 0);
-        p.edit().remove("died").apply();
+        boolean killed = p.getBoolean("killed", false);
+        p.edit().remove("died").remove("killed").apply();
         JSObject r = new JSObject();
+        r.put("killed", killed);
         r.put("back", ago >= 0 && ago < 12 * 3600000L);
         call.resolve(r);
     }
