@@ -65,6 +65,7 @@ public class MainActivity extends BridgeActivity {
         } catch (Throwable t) {
             Log.w(TAG, "page curl plugin not registered: " + t);
         }
+        CyNativePlugin.restored(this, savedInstanceState != null);
         super.onCreate(savedInstanceState);
         CyNativePlugin.guard(this);
         self = new java.lang.ref.WeakReference<>(this);
