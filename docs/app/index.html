@@ -6406,7 +6406,7 @@ html:is([data-theme=press],[data-theme=pressd]) :is(#set .sgw>.sbox,#set .smore 
 /* second exam, device-7: the phone's own text size at 160% or more (html.tz2, measured by tzSet) */.tzp{position:absolute;visibility:hidden;font-size:10px;width:1em;height:0}
 html.tz2 body.split #rd#rd .bar{gap:4px;padding-left:4px;padding-right:4px}html.tz2 body.split #rd#rd .bar :is(#fcs,[aria-label^="Go to "]){visibility:hidden;width:0;min-width:0;padding:0;margin:0 auto 0 0;overflow:hidden}html.tz2 body.split #rd#rd .bar #fcs{display:none}html.tz2 body.split #rd .bar .ib{padding-left:0;padding-right:0}
 html.tz2 .we-toc .we-ft :is(.we-lsm,.we-lk~.we-lk:not(.we-kd):not(.we-lis),.we-rdy):where(.we-lsm),html.tz2 .we-toc .we-ft :is(.we-lsm,.we-lk~.we-lk:not(.we-kd):not(.we-lis),.we-rdy):where(.we-lk),html.tz2 .we-toc .we-ft :is(.we-lsm,.we-lk~.we-lk:not(.we-kd):not(.we-lis),.we-rdy):where(.we-rdy){display:none!important}@media(max-height:700px){html.tz2 .we-toc .we-ft .we-kd{display:none!important}}html.tz2 .we-toc .we-ft .we-lk{padding-top:4px;padding-bottom:4px}
-html.tz2 body:not(.narrow):not(.split):not(.reading):not(.wefull){grid-template-columns:clamp(272px,34vw,400px) 1fr}html.tz2 .fr .frt{overflow-wrap:break-word;hyphens:auto}
+html.tz2 body:not(.narrow):not(.split):not(.reading):not(.wefull){grid-template-columns:clamp(272px,34vw,400px) 1fr}html.tz2 .dcov .dcv-lines.dcv-lines{grid-template-columns:1fr 1fr!important}html.tz2 .dcov .dcv-lines>.cvl:nth-of-type(n+3){display:none!important}html.tz2 .fr .frt{overflow-wrap:break-word;hyphens:auto}
 /* David 29 Dec 2026 (Muse 8): at night the cover's color is the picture's, two thirds of the way to the theme's own. Newsprint's was plain black */
 html[data-theme=rosewoodd] .dcov.dcov.dcov.dcv-wide{background:color-mix(in oklab,var(--cvc,rgb(var(--cvs))) 38%,#43202a)}
 html[data-theme=press] .dcov.dcov.dcov.dcv-wide{background:rgb(var(--cvs))}html[data-theme=pressd] .dcov.dcov.dcov.dcv-wide{background:color-mix(in oklab,var(--cvc,rgb(var(--cvs))) 30%,#1b1f24)}
@@ -8784,11 +8784,11 @@ document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('[
 function weGoto(l){S.sel='we';saveSoon();render();let n=0;const t=setInterval(()=>{const i=WE.cur?WE.cur.findIndex(a=>a.link===l):-1;if(i>=0&&document.querySelector('.we-sc')){clearInterval(t);weRead(i,-1)}else if(++n>40)clearInterval(t)},150)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wego]');if(!b)return;e.preventDefault();e.stopPropagation();weGoto(b.dataset.wego)},true);
 function wireThreads(list){
- const units=[],lim=Date.now()-36*36e5;
+ const units=[],lim=Date.now()-36*36e5,ix=new Map();/* word -> the units that carry it: only units sharing three words are compared, in their order (200 sites: every story against every unit was a long pause) */
  for(const a of list){
   const sg=wsig(a);let hit=null;
-  if(a.date>lim&&sg.size>=3){for(const u of units){if(u.sg.size<3||u.head.date<lim)continue;let sh=0;for(const w of sg)if(u.sg.has(w))sh++;if(sh>=3&&sh/Math.min(sg.size,u.sg.size)>=.6&&thrEnt(a,u.head)){hit=u;break}}}
-  if(hit)hit.more.push(a);else units.push({head:a,more:[],sg});
+  if(a.date>lim&&sg.size>=3){const n=new Map();for(const w of sg)for(const i of ix.get(w)||[])n.set(i,(n.get(i)||0)+1);for(const i of [...n.keys()].filter(i=>n.get(i)>=3).sort((x,y)=>x-y)){const u=units[i];if(u.head.date>=lim&&n.get(i)/Math.min(sg.size,u.sg.size)>=.6&&thrEnt(a,u.head)){hit=u;break}}}
+  if(hit)hit.more.push(a);else{for(const w of sg)ix.has(w)?ix.get(w).push(units.length):ix.set(w,[units.length]);units.push({head:a,more:[],sg})}
  }
  const out=[];
  for(const u of units){

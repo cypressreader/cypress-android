@@ -32,4 +32,6 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'
  ck('no errors',!errs.length,errs);await c.close();
  const c2=await b.newContext({viewport:{width:412,height:915}}),q=await c2.newPage();await mock(q,{n:3});await q.goto('file://'+APP);await q.waitForFunction(()=>document.querySelector('#ob')&&document.querySelector('#ob').open,{timeout:9000}).catch(()=>{});await sleep(400);
  const w=await q.evaluate(async()=>{const s0=OB.step,a=cyBack();OB.step=1;obRender();const d=cyBack();await new Promise(r=>setTimeout(r,400));return{open:$('#ob').open,s0,a,d,s:OB.step}});ck('Back on the welcome’s first page leaves the app; later pages step back',w.open&&w.s0===0&&w.a===false&&w.d===true&&w.s===0,w);
+ /* the largest text on a tablet held upright: three narrow columns broke the cover's headlines */
+ const css=require('fs').readFileSync(APP,'utf8');ck('largest text: the cover shows two headlines, not three',/html\.tz2 \.dcov \.dcv-lines\.dcv-lines\{grid-template-columns:1fr 1fr!important\}html\.tz2 \.dcov \.dcv-lines>\.cvl:nth-of-type\(n\+3\)\{display:none!important\}/.test(css));
  console.log(bad?bad+' failed':'exam2 all passed');await b.close();process.exit(bad?1:0)})();
