@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><style>
+/* ONE, melt: a photo has no bottom edge. It dissolves into the color of its own tile, and the headline stands where the two meet */
+main{padding:22px 10px 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+main>*{grid-column:1/-1}main>.half{grid-column:auto}
+.voice{padding:0 8px 6px}.voice.sec{padding-top:26px}
+.s{border-radius:26px;overflow:hidden;background:var(--c,var(--pn));color:var(--ink)}
+a.s.on{--c:var(--deep);color:#f6efdf}.big h2{font-size:clamp(31px,9.3vw,38.5px)}a.s.wd{color:var(--gi)}a.s.wd.gr{color:#f6efdf}.on small{margin-bottom:7px}.on p{margin-top:9px;color:#dcdcca}
+.big .pic{height:min(100vw,430px);-webkit-mask:linear-gradient(#000 46%,transparent 86%);mask:linear-gradient(#000 46%,transparent 86%)}
+.big .w{display:block;position:relative;margin-top:-74px;padding:0 20px 24px}
+.half .pic{height:min(50vw,210px);-webkit-mask:linear-gradient(#000 60%,transparent 99%);mask:linear-gradient(#000 60%,transparent 99%)}
+.half .w{display:block;position:relative;padding:4px 15px 18px;margin-top:-10px}.half small{margin-top:10px}.half h3{font-size:17.5px}
+.side{display:grid!important;grid-template-columns:44% 1fr;min-height:158px}.side .pic{position:absolute;inset:0 auto 0 0;width:50%;-webkit-mask:linear-gradient(90deg,#000 58%,transparent 99%);mask:linear-gradient(90deg,#000 58%,transparent 99%)}
+.side .w{grid-column:2;padding:18px 16px 18px 8px;align-self:center}.side small{margin-top:9px}
+.side.r{grid-template-columns:1fr 44%}.side.r .pic{inset:0 0 0 auto;-webkit-mask:linear-gradient(270deg,#000 58%,transparent 99%);mask:linear-gradient(270deg,#000 58%,transparent 99%)}.side.r .w{grid-column:1;grid-row:1;padding:18px 8px 18px 18px}
+.wd{--c:var(--g);color:var(--gi);padding:24px 20px 22px;min-height:170px}.wd::before{content:attr(data-l);position:absolute;right:-6px;top:-34px;font:400 230px/1 var(--disp);color:var(--gi);opacity:.1;pointer-events:none}
+.wd h2{position:relative;font-size:clamp(29px,8.6vw,36px)}.wd small{position:relative;margin-top:16px}.wd p{margin-top:9px;position:relative}
+.wd.gr{--c:var(--deep);color:#f6efdf}.wd.gr::before{color:var(--g);opacity:.2}.wd.gr small,.wd.gr small i{color:var(--gb)}
+.wd.half h3{position:relative;font:400 27px/1.08 var(--disp)}.wd.half{padding:20px 15px 18px;min-height:210px;display:flex!important;flex-direction:column;justify-content:space-between}.wd.half::before{font-size:170px;top:-20px}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script>
+const big=i=>A(i,'big on',pic(i)+`<span class="w">${meta(i)}${H(i,2)}${P(i)}</span>`),half=i=>A(i,'half',pic(i)+`<span class="w">${H(i,3)}${meta(i)}</span>`),
+ side=(i,r='')=>A(i,'side '+r,pic(i,0)+`<span class="w">${H(i,3)}${meta(i)}</span>`),wd=(i,c)=>A(i,'wd '+c,(/half/.test(c)?H(i,3):H(i,2)+P(i))+meta(i)).replace('href',`data-l="${L(i)}" href`);
+mount('<main><p class="voice">Wednesday morning</p>'+big(0)+half(1)+half(2)+wd(6,'gold')+big(9)+side(7)+side(10,'r')+half(21)+wd(11,'half gr')+big(12)+half(3)+half(5)+wd(17,'gr')+big(19)+
+ '<p class="voice sec">Earlier today</p>'+side(18)+side(13,'r')+big(2+14)+half(15)+wd(20,'half gold')+side(4)+wd(8,'gr')+half(22)+half(23)+wd(14,'gold')+'</main>');focusPhotos();
+</script></body></html>

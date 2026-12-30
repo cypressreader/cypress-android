@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><style>
+/* THREE, sliding sheets: the photo holds still behind while a sheet of paper, green or gold slides up over it with the story and two or three more */
+main{padding-bottom:0;isolation:isolate}
+.ch{position:relative}.ch+.ch{margin-top:-30px}
+.ch>.pic{position:sticky;top:56px;height:min(108vw,440px)}
+.first>.pic{height:min(98vw,404px)}
+.sh{position:relative;background:var(--c,var(--bg));border-radius:30px;margin-top:-54px;padding:26px 20px 30px;box-shadow:0 -10px 34px #0003}
+.sh.on{--c:var(--deep);color:#f6efdf}.sh.gold{--c:var(--g);color:var(--gi)}.sh.wash{--c:var(--wash)}.sh.pn{--c:var(--pn)}
+.sh>.s>small{margin-bottom:9px}.sh>.s>p{margin-top:11px;color:var(--mut)}.on>.s>p{color:#dcdcca}.gold>.s>p{color:var(--gi)}
+.row{display:grid!important;grid-template-columns:104px 1fr;gap:16px;align-items:center;margin-top:20px}.row .pic{height:104px;border-radius:20px}.row small{margin-top:6px}.row.no{grid-template-columns:1fr}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}.two .pic{height:min(43vw,178px);border-radius:20px}.two h3{font-size:17.5px;margin-top:11px}.two small{margin-top:6px}
+.row.first{margin-top:28px}
+.voice{margin-bottom:16px}.voice.top{padding:20px 20px 18px;margin:0;font-size:34px}
+.nop .sh{margin-top:0;border-radius:0 0 30px 30px;box-shadow:none;padding-top:66px;padding-bottom:60px}.nop h2{font-size:clamp(37px,11.6vw,48px);line-height:1}
+.nop .sh::before{content:attr(data-l);position:absolute;right:8px;bottom:-26px;font:400 210px/1 var(--disp);opacity:.1;pointer-events:none}.nop .sh{overflow:hidden}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script>
+let z=50;const lead=i=>A(i,'',meta(i)+H(i,2)+P(i)),row=(i,f='')=>A(i,'row '+f+(G(i).p?'':' no'),pic(i,0)+`<span>${H(i,3)}${meta(i)}</span>`),two=(a,b)=>`<div class="two">${[a,b].map(i=>A(i,'',pic(i,0)+H(i,3)+meta(i))).join('')}</div>`,
+ ch=(i,c,rest='',k='')=>`<section class="ch ${k}" style="z-index:${z--}">${pic(i,0)}<div class="sh ${c}">${lead(i)}${rest}</div></section>`,
+ wd=(i,c)=>`<section class="ch nop" style="z-index:${z--}"><div class="sh ${c}" data-l="${L(i)}">${lead(i)}</div></section>`;
+mount('<main><p class="voice top">Wednesday morning</p>'+ch(0,'',row(1,'first')+row(2)+row(6),'first')+ch(9,'gold',two(21,10))+ch(7,'',row(3,'first')+row(5)+row(11))+ch(12,'on')+ch(19,'',two(22,15)+row(18,'first'))+wd(17,'on')+ch(16,'gold',row(13,'first')+row(8))+ch(23,'',row(4,'first')+row(14)+row(20))+'</main>');focusPhotos();
+</script></body></html>
