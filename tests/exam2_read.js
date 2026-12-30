@@ -21,5 +21,8 @@ const C={
  ck('nothing ends on a bare heading',r.heading&&!/other news/.test(r.heading.t)&&r.heading.p===6,r.heading);
  ck('a line that introduces a list stays',r.colon&&/Three things to know:/.test(r.colon.t)&&r.colon.li===3,r.colon);
  ck('every name in a round-up stays, the last ones too',r.round&&['Mulled Wine','Moscow Mule','Whiskey Sour','Classic Mimosa'].every(n=>r.round.t.includes(n)),r.round);
+ /* a reader's report, 29 Dec 2026: a story opened from a bare address had the address as its headline, and a closing quote copied with it broke the link */
+ const nt=await p.evaluate(async h=>{const f0=fetchText;fetchText=async(u,ok)=>{if(ok)ok(h);return h};S.offline=false;const l='https://w.test/news/council-weighs-harbor-repairs/';openLink({link:l+'\u201d',title:l+'\u201d'});const first=curA.title,link=curA.link;for(let i=0;i<40&&curA.nt;i++)await new Promise(r=>setTimeout(r,200));fetchText=f0;return{first,link,t:curA.title,tt:(document.querySelector('#rd .tt')||{}).textContent}},page(ps(0,6),{'@type':'NewsArticle',headline:'Council weighs the harbor&#39;s repairs'}));
+ ck('a bare address opens as words, then as the page\u2019s own headline',nt.first==='Council weighs harbor repairs'&&nt.link==='https://w.test/news/council-weighs-harbor-repairs/'&&nt.t==="Council weighs the harbor's repairs"&&(nt.tt||"").replace("’","'")===nt.t,nt);
  ck('no errors',!errs.length,errs);
  console.log(bad?bad+' failed':'exam2_read all passed');await b.close();process.exit(bad?1:0)})();
