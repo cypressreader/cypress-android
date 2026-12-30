@@ -482,6 +482,11 @@ if PLAY_ONLY:
     for f in glob.glob(os.path.join(APP, 'src', '**', 'AndroidManifest.xml'), recursive=True):
         x = open(f, encoding='utf-8').read()
         x2 = re.sub(r'[ \t]*<uses-permission[^>]*REQUEST_INSTALL_PACKAGES[^>]*/>\r?\n?', '', x)
+        # no car screens in the store copy until after the launch (David, 29 Dec 2026): this entry alone starts Google's separate car review.
+        # The media service stays: the phone's own player controls use it.
+        x2 = re.sub(r'[ \t]*<meta-data\s+android:name="com\.google\.android\.gms\.car\.application"[^>]*/>\r?\n?', '', x2)
+        if 'gms.car' in x2:
+            die('Play build: the car entry could not be taken out.')
         if x2 != x:
             open(f, 'w', encoding='utf-8').write(x2)
     # and it never waits for or shows a site's robot check (release exam store-1)
@@ -490,7 +495,7 @@ if PLAY_ONLY:
     if j.count('boolean PLAY = false;') != 1 or 'addJavascriptInterface' in j:
         die('Play build: the hidden browser could not be set to its Play Store rules.')
     open(nat, 'w', encoding='utf-8').write(j.replace('boolean PLAY = false;', 'boolean PLAY = true;'))
-    say('Play Store version: in-app updates, the install permission and robot checks removed')
+    say('Play Store version: in-app updates, the install permission, robot checks and the car entry removed')
     print('Done.')
     sys.exit(0)
 

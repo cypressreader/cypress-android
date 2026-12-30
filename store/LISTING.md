@@ -49,7 +49,7 @@ MADE FOR FOLDABLES AND TABLETS
 Unfold your phone and the World Edition opens to two facing pages. Or keep your list on one side and the open story on the other.
 
 PRIVATE BY DESIGN
-No account. No tracking of what you read. Your sites, saved stories and reading history stay on your device. Anonymous usage counts are optional, and off unless you turn them on.
+No account. No ads that follow you. Your sites, saved stories and history are kept on your phone. Anonymous usage counts are optional, and off unless you turn them on.
 
 ## Category and contact
 - App category: News & Magazines

@@ -574,7 +574,9 @@ export default {
     if (u.pathname === '/app/world-edition.json') return edition(req, u, env, ctx);
     if (/^\/app\/(world-edition\.json|we-art\/[\w.-]+)$/.test(u.pathname)) {
       const r = await site(req, u), h = new Headers(r.headers);
-      h.set('access-control-allow-origin', '*'); h.set('cache-control', 'public, max-age=120');
+      h.set('access-control-allow-origin', '*');
+      // a painting never changes once it is printed: the phone keeps it two weeks instead of asking again every two minutes (30 Dec 2026)
+      h.set('cache-control', r.status === 200 && /we-art/.test(u.pathname) ? 'public, max-age=1209600' : 'public, max-age=120');
       return new Response(r.body, { status: r.status, headers: h });
     }
     const fp = String(env.FAMILY_PATH || '').replace(/[^\w-]/g, '');

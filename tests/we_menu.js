@@ -23,4 +23,10 @@ let bad=0;const ck=(n,c,x='')=>{if(!c)bad++;console.log((c?'ok   ':'FAIL ')+n+(c
   await p.evaluate(()=>{const e=weEd(WE.d);e.cover=Object.assign({},e.cover,{photo:null,art:null,draw:{url:'we-art/not-there.jpg',w:1200,h:720,cap:'x'},frame:0,mood:'ordinary'});WE.cvl=null;WE.sig='';render()});await p.waitForTimeout(2500);
   const r=await p.evaluate(()=>{const l=document.querySelector('.we-cvb .we-cls'),m=document.querySelector('.we-mn');return l&&m&&{list:Math.round(l.getBoundingClientRect().top),lines:l.children.length,menu:Math.round(m.getBoundingClientRect().bottom)}});
   ck('859x'+h+' the cover lines start below the Menu button',r&&r.lines>0&&r.list>=r.menu,r);await app.close()}
+ /* second exam, store-2: opening the magazine asked for all its paintings at once; now a page's painting comes when the page is near, and none is missing when it is reached */
+ {const app=await openApp({viewport:{width:412,height:915},wake:false}),p=app.page;await p.waitForTimeout(800);
+  await p.evaluate(async()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());S.sel='we';render()});await p.waitForSelector('.we-mn',{timeout:30000});
+  await p.evaluate(()=>{weEd(WE.d).sections.forEach((s,i)=>s.stories.forEach((t,k)=>{t.photo=null;t.art=k?null:{url:'https://cypressreader.com/app/we-art/t'+i+'.jpg',w:1200,h:720,cap:'x'}}));WE.sig='';render()});await p.waitForTimeout(700);
+  const r=await p.evaluate(()=>{const sc=document.querySelector('.we-sc');return{wait:sc.querySelectorAll('img[data-ls]').length,first:sc.children[0].querySelectorAll('img[data-ls]').length,n:sc.children.length}});ck('far pages wait for their paintings, the cover does not',r.wait>4&&!r.first,r);
+  await p.evaluate(()=>WE.go(document.querySelector('.we-sc').children.length-5,0));await p.waitForTimeout(900);const q=await p.evaluate(()=>[...document.querySelector('.we-sc').children].slice(WE.pg-1,WE.pg+2).reduce((n,x)=>n+x.querySelectorAll('img[data-ls]').length,0));ck('a page reached from afar has asked for its painting',q===0,q);await app.close()}
  console.log(bad?bad+' FAILED':'all ok');process.exit(bad?1:0)})();

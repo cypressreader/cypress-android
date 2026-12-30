@@ -432,6 +432,11 @@ jobs:
             exit 1
           fi
           AAB=$(find android/app/build/outputs/bundle/release -name '*.aab' | head -1)
+          # and it must not announce car screens before the launch: that starts a separate review
+          if unzip -p "$AAB" base/manifest/AndroidManifest.xml | grep -aq "gms.car.application"; then
+            echo "::error title=Car entry found::The Play Store bundle still announces car support."
+            exit 1
+          fi
           echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/cypress.keystore"
           jarsigner -keystore "$RUNNER_TEMP/cypress.keystore" -storepass:env KS_PASS -signedjar cypress.aab "$AAB" cypress
           rm -f "$RUNNER_TEMP/cypress.keystore"

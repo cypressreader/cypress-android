@@ -320,6 +320,16 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     return s.info;
   }, picksAndroid);
 
+  /* second exam, tough-3: with the app out of sight Android takes the whole of it away to make room; opened again, the reader is back in the story */
+  await step('app-ended', async s => {
+    await page.waitForSelector('#grid .card', { timeout: 60000 });
+    const was = await page.evaluate(() => { openReader(cur.find(a => a.link && !a.book)); return curA.link }); await sleep(5000); await shot(s, 'before');
+    await sx('input keyevent 3'); await sleep(4000); const old = (await sx(`pidof ${PKG}`)).trim(); await sx(`am kill ${PKG}`); await sleep(2500);
+    const mid = (await sx(`pidof ${PKG}`)).trim(); if (mid && mid === old) return s.info = { skipped: 'Android kept the app' };
+    await launch(); await attach(); await sleep(6000); const now = await page.evaluate(() => ({ on: $('#rd').classList.contains('on'), link: curA && curA.link })); await shot(s, 'after');
+    if (!now.on || now.link !== was) throw new Error('the story did not come back: ' + JSON.stringify({ was, now })); await restart(); return s.info = { story: 'same' };
+  }, picksAndroid);
+
   await step('save-from-another-app', async s => {
     const url = 'https://www.bbc.co.uk/news/articles/cypress-device-test';
     await sx('input keyevent 3'); await sleep(1000);
