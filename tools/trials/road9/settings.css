@@ -1,0 +1,149 @@
+/* ===== SETTINGS TRIAL: seven row types ===== */
+#set{--rx:18px;--rh:54px;--gap:28px;--vl:var(--mut);--hr:color-mix(in srgb,var(--ln) 80%,transparent)}
+/* bar: plain glyph buttons, one title face */
+#set#set .sh{padding:max(8px,env(safe-area-inset-top)) 8px 4px 8px;gap:2px}
+#set#set .sh .ib,:is(#fset,#foset,#mng,#prv,#tips,#sf,#vhh,#lic,#kbh,#pkd,#rl)#fset .sh .ib,html :is(#fset,#foset,#mng,#prv,#sf,#vhh,#lic,#kbh,#pkd,#rl,#tips) .sh .ib{width:48px;height:48px;border-color:transparent;background:none;box-shadow:none}
+html :is(#fset,#foset,#mng,#prv,#sf,#vhh,#lic,#kbh,#pkd,#rl,#tips) .sh .ib{margin-right:-12px}
+#set#set .sh h2{font-size:26px;padding-left:4px}
+#set#set:not(.inpage) .sh h2{padding-left:16px}
+#set#set .sptt{font:500 30px/1.15 var(--serif);font-family:var(--disp,var(--serif));font-weight:500;margin:4px 0 20px}
+#set#set .slead,#set#set #syc{display:none}
+/* the first list */
+#set#set #sethome{padding:4px 16px 40px}
+#set#set .sset{padding:0 0 18px}
+#set#set .sset{position:relative}
+#set#set #sset{height:46px;min-height:46px;border:0;border-radius:14px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23857a63' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5'/%3E%3C/svg%3E") 14px center/20px no-repeat;padding:0 14px 0 44px;font:400 16px var(--sans);box-shadow:none;color:var(--ink)}
+#set#set .sgl{border-radius:var(--rx);margin:0 0 20px}
+#set#set .sgi{min-height:var(--rh);padding:8px 16px;gap:14px;position:relative}
+#set#set .sgi+.sgi{border-top:0}
+#set#set .sgi+.sgi::before{content:'';position:absolute;left:54px;right:0;top:0;height:1px;background:var(--hr)}
+#set#set .sgi.on::before,#set#set .sgi.on+.sgi::before{opacity:0}
+#set#set .sgi .ico{width:24px;height:24px;border:0;background:none;box-shadow:none;border-radius:0;color:var(--a1);opacity:1}
+#set#set .sgi .ico svg{width:24px;height:24px}
+#set#set .sgi .sgx{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:12px}
+#set#set .sgi b{font:500 16px/1.35 var(--sans)}
+#set#set #setgl .sgi small{font:400 15px/1.35 var(--sans);color:var(--vl);margin:0;display:block;white-space:nowrap}
+#set#set .sgi .chev{width:17px;height:17px;opacity:.7;margin:0 -2px 0 -6px}
+/* groups */
+#set#set .spage .sgw{margin:0 0 var(--gap)}
+#set#set .sgw>.sbox,#set#set .smore .sbox{border-radius:var(--rx);padding:0;margin:0;overflow:hidden}
+#set#set .sct{font:600 13px/1.35 var(--sans);letter-spacing:0;color:var(--mut);margin:0 16px 8px;padding:0;border:0}
+#set#set .sft{font:400 13px/1.45 var(--sans);color:var(--mut);margin:8px 16px 0;text-wrap:pretty}
+/* the row */
+#set#set .sbox .line{position:relative;display:flex;align-items:center;flex-wrap:nowrap;gap:12px;min-height:var(--rh);padding:8px 16px;margin:0;border:0;box-sizing:border-box}
+#set#set .sbox .line[hidden]{display:none!important}
+#set#set .sbox>*:not([hidden])~.line::before{content:'';position:absolute;left:16px;right:0;top:0;height:1px;background:var(--hr);pointer-events:none}
+#set#set .sbox .line .lb{flex:1 1 auto;min-width:0;font:500 16px/1.35 var(--sans);margin:0}
+#set#set .sbox .line.sdep{padding-left:32px}#set#set .sbox>*~.line.sdep::before{left:32px}
+#set#set .sbox .line .lb small:not(.keep){display:none}
+#set#set .sbox .line .lb small.keep{font:400 13px/1.4 var(--sans);color:var(--mut);margin-top:2px}
+/* value: one style, muted, right */
+#set#set .sbox .line>select{color:var(--vl);font:400 16px var(--sans);min-height:44px;margin:-4px 0;padding-right:20px;max-width:58%;background-size:14px;background-position:right -1px center;text-overflow:ellipsis}
+#set#set .sbox .line .val{flex:none;max-width:55%;font:400 16px/1.35 var(--sans);color:var(--vl);text-align:right}
+/* door */
+#set#set .sbox .line.srow>button.tx2{position:static;font-size:0;color:transparent;border:0;background:none;width:12px;min-width:12px;min-height:0;height:20px;padding:0;flex:none;box-shadow:none}
+#set#set .sbox .line.srow>button.tx2::before{content:'';position:absolute;right:19px;left:auto;top:50%;width:7px;height:7px;border:0;border-right:1.7px solid var(--mut);border-top:1.7px solid var(--mut);transform:translateY(-50%) rotate(45deg);opacity:.7}
+#set#set .sbox .line.srow>button.tx2::after{content:'';position:absolute;inset:0}
+/* action */
+#set#set .sbox .line.sact .lb,#set#set .srst{color:var(--act,var(--sbrt));font-weight:var(--actw,500)}
+#set#set .sbox .line.sact.bad .lb{color:var(--warn,#b3261e)}html.pdark #set#set .sbox .line.sact.bad .lb{color:#ff9d92}
+#set#set .sbox .line.sact>button.tx2::before{content:none}
+#set#set .sbox .line.sact>button.tx2{width:0;min-width:0;margin-left:-12px}
+#set#set .sbox .line.sact .val{color:var(--vl)}
+#set#set .sbox .line:is(.srow,.sact):active{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* switch */
+#set#set .sbox .tg{width:50px;min-width:50px;height:30px;min-height:30px;flex:none}
+#set#set .sbox .tg::after{width:24px;height:24px;top:3px;left:3px}
+#set#set .sbox .tg:not(.on)::after{width:18px;height:18px;top:6px;left:6px}
+/* segmented choice: one track, full width */
+#set#set .sbox .line:has(>:is(.segs,.schs)){flex-direction:column;align-items:stretch;gap:9px;padding:14px 16px 16px}
+#set#set .sbox .line .segs,#set#set .sbox .line .schs{display:flex;flex-wrap:nowrap;gap:0;margin:0;padding:3px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent);max-width:none;width:100%;box-sizing:border-box}
+#set#set .sbox .line .segs button,#set#set .sbox .line .schs button{flex:1 1 auto;min-width:0;min-height:36px;height:auto;padding:6px 4px;border:0;border-radius:9px;background:none;color:var(--ink);font:500 14px/1.2 var(--sans);box-shadow:none;position:relative;display:block;text-align:center}
+#set#set .sbox .line .schs button svg{display:none}
+#set#set .sbox .line .segs button::after,#set#set .sbox .line .schs button::after{content:'';position:absolute;inset:-7px 0}
+#set#set .sbox .line .segs button.on,#set#set .sbox .line .schs button.on{background:var(--pn);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgb(0 0 0/.16),0 0 0 .5px rgb(0 0 0/.08)}
+html.pdark #set#set .sbox .line .segs button.on,html.pdark #set#set .sbox .line .schs button.on{background:var(--a1);color:var(--bg)}
+html.hc #set#set .sbox .line :is(.segs,.schs) button.on{background:var(--ink);color:var(--bg)}
+#set#set #schrow .lb{font-size:16px;font-weight:500;margin:0}
+#set#set .schd{margin-top:2px;justify-content:space-between}
+#set#set .schd>span{font:500 16px var(--sans);color:var(--ink)}
+#set#set .schd select{appearance:none;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") right -1px center/14px no-repeat;color:var(--vl);font:400 16px var(--sans);min-height:44px;padding:0 20px 0 0;margin:0;text-align:right;text-align-last:right;field-sizing:content;width:auto}#set#set .schd select:first-of-type{margin-left:auto}#set#set .schd#schtm{margin:0 0 -8px}
+/* slider rows */
+#set#set .sbox .line .rng{display:flex;align-items:center;gap:12px;flex:0 1 200px;width:200px;margin:0}#set#set .sbox .line .rng output{font:400 15px var(--sans);color:var(--vl);min-width:42px;text-align:right}
+#set#set .sbox>.hint{padding:0 16px 12px!important}
+/* reset */
+#set#set #setpane{padding-top:10px}
+#set#set #setback~h2{padding-left:0;margin-left:-4px}#set#set:not(.inpage) #setback~h2{margin-left:0;padding-left:16px}
+#set#set .srst{display:flex;align-items:center;width:100%;min-height:var(--rh);margin:0 0 var(--gap);padding:8px 16px;border:0;border-radius:var(--rx);background:var(--bg);font-size:16px;font-family:var(--sans);text-align:left}
+#set#set .srst[data-arm="1"]{color:var(--warn,#b3261e)}
+#set#set .ver{margin:0 0 8px;text-align:center}
+/* Look */
+#set#set .sprev{display:block;padding:16px;border-radius:var(--rx);margin:0 0 var(--gap)}
+#set#set .sprev .spmh{display:none}#set#set .sprev .spmb{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:center;margin:0;padding:0}
+#set#set .sprev .spcv{width:98px;height:auto;border-radius:8px;overflow:hidden}
+#set#set .spsm small{display:none}#set#set .spsm h5{font-size:21px;margin:0 0 6px}
+#set#set .sbox .pad{padding:14px 16px;border:0;margin:0}
+#set#set #thfam .thf h5{display:none}
+#set#set #thfam .tgrid.rail{gap:10px;padding:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+#set#set #thfam .tgrid.rail button{padding:10px 6px 11px;border-radius:14px;border:1px solid var(--hr);gap:8px;font:500 14px/1.2 var(--sans)}
+#set#set #thfam .tgrid.rail button.on{border-color:var(--a1);box-shadow:0 0 0 1.5px var(--a1);font-weight:600}
+#set#set .lkp .lbx{font:500 16px/1.35 var(--sans);margin:0 0 12px}
+#set#set .lkp .hint{display:none}
+#set#set .lkr{gap:14px;margin:0 -16px;padding:3px 40px 4px 16px}
+#set#set .lkr button{border:0;background:none;padding:0;gap:8px;font:500 13px var(--sans);color:var(--mut)}
+#set#set .lkr button.on{background:none;color:var(--ink);font-weight:600}
+#set#set .lkr button>:first-child{outline:1px solid var(--hr);outline-offset:0;border-radius:9px}
+#set#set .lkr button.on>:first-child{outline:2.5px solid var(--a1);outline-offset:1.5px}
+/* Reading */
+#set#set .rprev-box{border:0;margin:0;padding:18px 16px 10px;background:none;border-radius:0;max-width:none}
+#set#set .sbox .ctl{display:flex;align-items:center;gap:4px;flex:none}
+#set#set .sbox .ctl b{font:400 16px var(--sans);color:var(--vl)}
+#set#set .sbox .ctl .ib{border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);width:44px;height:36px;border-radius:10px;position:relative}
+#set#set .sbox .ctl .ib::after{content:'';position:absolute;inset:-6px 0}
+/* sync */
+
+/* Fold: the list keeps one line per row */
+@media(min-width:760px){#set#set #sethome{flex-basis:320px;padding:4px 16px 40px 20px}#set#set #setpane{padding:8px 28px 48px}#set#set .sh{padding-left:16px}#set#set .sh h2{padding-left:8px}
+#set#set .sgi .chev{display:none}#set#set .sgi.on{background:color-mix(in srgb,var(--a1) 13%,var(--bg))}
+#set#set .sprev .spmb{grid-template-columns:132px minmax(0,1fr)}#set#set .sprev .spcv{width:124px;height:auto}
+#set#set #setpane>.spage{padding-top:6px}}
+/* the flat themes (white card on white): one hairline round each group instead of nothing */
+html:not(.hc):is([data-theme=eink],[data-theme=einkd],[data-theme=press],[data-theme=pressd]) #set#set :is(.sgl,.sgw>.sbox,.srst,.sprev){border:1px solid var(--ln)}
+html:not(.hc):is([data-theme=press],[data-theme=pressd],[data-theme=eink],[data-theme=einkd]) #set#set .sgl+.sgl{margin-top:0}
+/* dialogs: the same rows, no caps headings, no boxes round every field */
+html :is(#fset,#foset) .sct{font:600 13px/1.35 var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--mut);margin:24px 16px 8px!important;padding:0!important;border:0!important}
+html :is(#fset,#foset) .sbox{background:var(--bg);border:0!important;border-radius:18px;padding:0;margin:0;overflow:hidden}
+html :is(#fset,#foset) .sbox .line{position:relative;display:flex;flex-wrap:nowrap;align-items:center;gap:12px;min-height:54px;padding:8px 16px;margin:0;border:0!important;box-sizing:border-box}
+html :is(#fset,#foset) .sbox>*:not([hidden])~.line::before{content:'';position:absolute;left:16px;right:0;top:0;height:1px;background:color-mix(in srgb,var(--ln) 80%,transparent)}
+html :is(#fset,#foset) .sbox .line .lb{flex:1 1 auto;font:500 16px/1.35 var(--sans)}
+html :is(#fset,#foset) .sbox .line .lb small{display:none}
+html :is(#fset,#foset) .sbox .line :is(select,input:not([type=color])){appearance:none;border:0;border-radius:0;box-shadow:none;background-color:transparent;color:var(--mut);font:400 16px var(--sans);text-align:right;text-align-last:right;padding:0;min-height:44px;width:auto;min-width:0;flex:0 1 auto;max-width:58%}
+html :is(#fset,#foset) .sbox .line select:not(.z):not(.y){padding-right:20px;field-sizing:content;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E") right -1px center/14px no-repeat;text-overflow:ellipsis}
+html :is(#fset,#foset) .sbox .line :is(select,input,input[type=color]){margin-top:-4px;margin-bottom:-4px}
+html :is(#fset,#foset) .sbox .line input[type=color]{width:44px;height:44px;margin-right:-8px;border-radius:10px}
+html :is(#fset,#foset) .sh{align-items:center}
+html :is(#fset,#foset) .sbox .line :is(select,input):focus-visible{outline:2px solid var(--a1);outline-offset:2px;border-radius:8px}
+html :is(#fset,#foset) .tg{width:50px;min-width:50px;height:30px;min-height:30px}
+html :is(#fset,#foset) .tg::after{width:24px;height:24px;top:3px;left:3px}html :is(#fset,#foset) .tg:not(.on)::after{width:18px;height:18px;top:6px;left:6px}
+html :is(#fset,#foset) .sh{border:0;padding-bottom:4px}
+html :is(#fset,#foset) .sbox .line.sact .lb{color:var(--warn,#b3261e)}html.pdark :is(#fset,#foset) .sbox .line.sact .lb{color:#ff9d92}
+html :is(#fset,#foset) .sbox .line.sact>button{position:static;font-size:0;width:0;min-width:0;height:20px;min-height:0;padding:0;border:0;background:none;margin-left:-12px}
+html :is(#fset,#foset) .sbox .line.sact>button::before{content:none}
+html :is(#fset,#foset) .sbox .line.sact>button::after{content:'';position:absolute;inset:0}
+html :is(#set,#fset,#foset) .sbox .line.sact:has(>button:focus-visible){outline:2px solid var(--a1);outline-offset:-3px;border-radius:14px}
+#fsown>*{border:0!important;background:var(--bg)!important;border-radius:18px!important;margin:24px 0 0!important;padding:14px 16px!important}
+#fset .fsrc{margin:8px 16px 0}
+.bigt-x{}
+
+html:is([data-theme=press],[data-theme=pressd],[data-theme=eink],[data-theme=einkd]) #set{--act:var(--ink);--actw:600}
+html:is([data-theme=rosewood],[data-theme=rosewoodd]) #set{--act:var(--a1)}
+html:not(.hc):is([data-theme=eink],[data-theme=einkd],[data-theme=press],[data-theme=pressd]) #set#set :is(.sgw>.sbox,#sset){border:1px solid var(--ln)!important}
+html.hc #set#set :is(.sgw>.sbox,.srst,.sprev,#sset){border:2px solid var(--ink)!important}
+html[data-theme^=eink] #set#set .line:has(>#hcgo){display:none}
+html[data-theme^=eink] #set#set .sbox>*:not([hidden]).line:has(>#hcgo)+.line::before{display:none}
+#set#set #hcrow{padding:12px 0 0;min-height:44px}
+#set#set .lkr button{justify-items:start}
+/* every dialog reached from Settings: one title face, no rule under it, sentence-case group names */
+html :is(#mng,#prv,#sf,#vhh,#lic,#kbh,#pkd,#rl) .sh{border:0;align-items:center;padding-bottom:2px}
+#ask h3{font-family:var(--disp,var(--serif))!important;font-weight:500!important;font-size:25px!important;line-height:1.15!important}
+#prv .phs h3{font:600 13px/1.35 var(--sans);font-variant-caps:normal;letter-spacing:0;color:var(--mut);border:0;padding:0;margin:26px 0 8px}

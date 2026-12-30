@@ -1,0 +1,28 @@
+--- wt-p/www/index.html	2026-12-30 04:20:27.249611353 +0000
++++ work3/set2/trial.html	2026-12-30 04:30:14.233632345 +0000
+@@ -13326,0 +13327,19 @@
++
++/* TRIAL set2: fewer rows */
++{const P=id=>SET_PAGES.find(p=>p.id===id);
++ const L=P('look'),R=P('read'),D=P('daily'),T=P('listen'),S1=P('stories'),O=P('dl'),B=P('sites'),M=P('motion'),A=P('about');
++ [L,R,D,T,S1,O,B,M,A].forEach(p=>{p.lead='';p.more=[]});
++ Object.assign(SET_REN,{'L:Bending page turn':['Bending page turn','']});
++ const N=(k,t,d)=>{SET_REN['L:'+k]=[t,d||' ']};
++ N('Follow my phone’s text size','Match phone text size');N('Bigger buttons','Bigger buttons');
++ N('Magazine cover on The Daily','Magazine cover');N('Story card size','Card size');N('Story list text size','Headline size');
++ N('Tell me when it is ready','Tell me when it’s ready');N('Which edition','Edition');N('Show the cover headline on the lock screen','Headline on lock screen');
++ N('Hide stories I’ve read','Hide read stories');N('Muted words','Muted words');N('Hide deals and shopping','Hide deals','Hides sales and coupon posts. You can see what was hidden.');
++ N('Followed phrases','Words to look for','Stories that mention them move up.');N('Topics you follow','Topics');N('Limit per site','Stories per site','Stops a busy site crowding out the rest.');
++ N('Hide counts','Hide unread counts');
++ N('Swipe a card to the left','Swipe left');N('Swipe a card to the right','Swipe right');N('Read as you scroll','Mark read while scrolling');N('Open the website when a story is cut short','Open website if cut short','For stories that need a subscription.');
++ N('Order of stories','Order');
++ D.main=[{h:'Front page',items:['L:Magazine cover on The Daily','X:fpst','L:Story card size','L:Story list text size']},{h:'Notice',items:['L:Tell me when it is ready','L:Which edition','L:Show the cover headline on the lock screen']}];
++ S1.main=[{h:'Your list',items:['L:Order of stories','L:Limit per site','L:Hide stories I’ve read','L:Hide counts']},{h:'More of this',items:['L:Topics you follow','L:Followed phrases']},{h:'Less of this',items:['L:Muted words','L:Hide deals and shopping']},{h:'Gestures',items:['L:Swipe a card to the left','L:Swipe a card to the right','L:Read as you scroll']},{items:['L:Open the website when a story is cut short']}];
++}
++const TRIAL=1;
+@@ -13493 +13512 @@
+- setAdopt();setLeftovers();
++ setAdopt();document.querySelectorAll('#setpane .lb small').forEach(x=>{if(!x.textContent.trim())x.remove()});
+@@ -13537 +13556 @@
+-const SET_DEPS=[['#alke',()=>isOn('alerts')],['#alkt',()=>isOn('alerts')],['#packh',()=>isOn('pack')],['#packo',()=>isOn('pack')],['#bid',()=>isOn('bi')],['[data-tg="dgnotif"]',()=>nFeat('tts')],['#dgwhat',()=>nFeat('wentf')&&isOn('dgnotif')],['#dgwhen',()=>nFeat('tts')&&isOn('dgnotif')&&S.dgwhat!=='w'],['[data-tg="dgwk"]',()=>nFeat('tts')&&isOn('dgnotif')],['#dgwd',()=>nFeat('tts')&&isOn('dgnotif')&&isOn('dgwk')],['[data-tg="dglock"]',()=>nFeat('tts')&&isOn('dgnotif')],['[data-tg="pfwifi"]',()=>($('#pfm')||{}).value!=='off'],['[data-tg="pfshort"]',()=>($('#pfm')||{}).value!=='off'],['[data-tg="pfpow"]',()=>($('#pfm')||{}).value!=='off'],['[data-tg="fbleed"]',()=>isOn('mag')],['[data-tg="keysOn"]',()=>!matchMedia('(hover:none)').matches],['[data-tg="spread"]',()=>isOn('mag')],['[data-tg="lowfx"]',()=>isOn('cyfx')]];
++const SET_DEPS=[['#alke',()=>isOn('alerts')],['#alkt',()=>isOn('alerts')],['#packh',()=>isOn('pack')],['#packo',()=>isOn('pack')],['#bid',()=>isOn('bi')],['[data-tg="dgnotif"]',()=>nFeat('tts')],['#dgwhen',()=>nFeat('tts')&&isOn('dgnotif')&&S.dgwhat!=='w'],['[data-tg="dgwk"]',()=>nFeat('tts')&&isOn('dgnotif')],['#dgwd',()=>nFeat('tts')&&isOn('dgnotif')&&isOn('dgwk')],['[data-tg="dglock"]',()=>nFeat('tts')&&isOn('dgnotif')],['[data-tg="pfwifi"]',()=>($('#pfm')||{}).value!=='off'],['[data-tg="pfshort"]',()=>($('#pfm')||{}).value!=='off'],['[data-tg="pfpow"]',()=>($('#pfm')||{}).value!=='off'],['[data-tg="fbleed"]',()=>isOn('mag')],['[data-tg="keysOn"]',()=>!matchMedia('(hover:none)').matches],['[data-tg="spread"]',()=>isOn('mag')],['[data-tg="lowfx"]',()=>isOn('cyfx')]];
