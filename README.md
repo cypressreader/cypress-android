@@ -2,12 +2,9 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-## 1 test of 229 failed last night
+**All 229 tests passed last night.**
 
-- **muse**: FAIL at 540 wide the page name is whole {"h":59.508,"n":13,"cut":4}  
-  It has not passed on this page yet.
-
-**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 19 that look wrong, 73 small details**. Looking at the photographs has cost about $1.68 this week.
+**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 18 that look wrong, 70 small details**. Looking at the photographs has cost about $1.68 this week.
 
 ## The Android parts: all 6 work
 
@@ -22,35 +19,27 @@ Tried on a pretend Android phone on Wednesday, December 30, app version 2026.12.
 
 ## Wednesday, December 30 - app 1.519
 
-- **Looks wrong** - The Daily, a screen or two down. The story text scrolls up under the header, so the top line of a summary is sliced off by the tab underline. The red underline under 'Today' also sits on top of that text.  
+- **Looks wrong** - The Daily, a screen or two down. The long headline card has a ragged, uneven line break: the third line, "its timetable for the third time", stops well short of the others, leaving a gap before "this year, and what riders...". The card's top edge also sits right under the tabs and cuts off the small site label above the headline.  
+  Seen on a phone, normal text, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-30/03-daily-lower.jpg)
+- **Small detail** - The Daily, a screen or two down. Near the top of the list, the tab underline and the first card's summary text run into each other. The check mark on that card also sits on the divider line beneath the text, so it looks misplaced.  
   Seen on a small phone, text at 115%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-30/01-daily-lower.jpg)
-- **Looks wrong** - Settings. The Cypress and Sepia Rosewood theme previews show colors (cream, teal, pink, brown) that clash with the Black & White theme the screen is drawn in.  
+- **Small detail** - The Daily, a screen or two down. On the left column, the first story card (COURIER) starts immediately under the Today/This week tabs with almost no gap, so its label looks jammed against the tab underline.  
+  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-30/02-daily-lower.jpg)
+- **Small detail** - Settings. The Cypress and Sepia Rosewood theme preview thumbnails show colored previews (cream, teal, brown) that clash with the Black & White theme, but they are theme previews, so this is probably fine. The close (X) button at the top right is boxed with a heavy outline and sits tight against the screen corner, looking cramped.  
   Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-30/02-settings.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top, a green read checkmark is crossed by the divider line above the '39 min ago' row, so the line runs through the check mark.  
-  Seen on a small phone, text at 115%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-30/01-daily-lower.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic page has a gray background that differs from the cream of the header and the bottom page-counter bar. The screen looks like two different shades patched together.  
-  Seen on a small phone, text at 115%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-30/01-comic.jpg)
-- **Small detail** - A story in Arabic, which reads from right to left. The page background is gray, while the bottom '1 OF 3' bar is cream. The two shades clash, so the footer looks like it belongs to a different theme.  
-  Seen on a small phone, text at 115%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-30/01-arabic.jpg)
-- **Small detail** - The Daily, at the top. On the Daily cover, the 'Markets steady as talks continue...' headline is in a column with an empty space beside it, and the headline lines look cramped compared with the Harbor headline above.  
-  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-30/02-daily.jpg)
-- **Small detail** - All Stories. In the left column, below the lead story 'Mondays', there is a large empty gap before the 'Last hour' heading, so the spacing looks uneven.  
-  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-30/02-all.jpg)
-- **Small detail** - The Daily, a screen or two down. The long headline card has uneven line breaks. The third line ("its timetable for the third time") stops well short of the others, which leaves a ragged gap before the fourth line.  
+- **Small detail** - The Daily, a screen or two down. The "World Edition" issue card has a flat gray cover box with only tiny text, and the "Open the issue" label sits in a small dark box pushed against the card's bottom-right corner, so it looks cramped and misaligned.  
   Seen on a phone, normal text, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-30/03-daily-lower.jpg)
-- **Small detail** - The Daily, a screen or two down. The "10-minute version" button has grey text on a black background, noticeably fainter than the other buttons. It looks disabled and is harder to read.  
-  Seen on a phone, normal text, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-30/03-daily-lower.jpg)
-- **Small detail** - A story, first page. The article's picture runs almost to the right edge of the page while the text above it has a wider margin, so the image looks misaligned and cramped on the right.  
-  Seen on the unfolded Fold, text at 115%, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-30/05-story.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic picture reaches nearly to the right edge of the pane, leaving a much smaller margin on the right than on the left.  
-  Seen on the unfolded Fold, text at 115%, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-30/05-comic.jpg)
-- **Small detail** - Settings. The round close (X) button in the top-right corner is pushed against the screen edge and is partly clipped on its right side.  
+- **Small detail** - A story, first page. The story picture runs almost to the screen edges, so its left and right margins are narrower than the text margins above it. The headline and summary sit slightly inset compared with the picture.  
+  Seen on a small phone, text at 130%, night, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-30/04-story.jpg)
+- **Small detail** - Settings. The round close (X) button at the top right is circled by a large ring that nearly touches the screen edge, and it sits higher than the 'Settings' title. It looks slightly off-balance next to the title.  
+  Seen on a small phone, text at 130%, night, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-30/04-settings.jpg)
+- **Small detail** - Settings. The round close (X) button at the top right is pushed against the screen edge, and its circle looks clipped on the right side.  
   Seen on the unfolded Fold, text at 115%, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-30/05-settings.jpg)
-- **Small detail** - The Daily, at the top. On the cover, the "38 READY OFFLINE / NO. 365" box wraps to two lines while the "FROM 15 SITES" box beside it has one line. The two boxes look unbalanced, with an empty gap under the left text.  
+- **Small detail** - The Daily, at the top. On the cover, the '38 READY OFFLINE NO. 365' label wraps onto two lines, while the neighbouring 'FROM 15 SITES' label has one line. The two boxes look unbalanced, with the left one's text sitting at the top and leaving a gap beneath.  
   Seen on a phone, normal text, day, Newsprint theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-30/06-daily.jpg)
-- **Small detail** - Settings. The round close (×) button at the top right sits too close to the top and right edges. Its circle nearly touches the screen edge and crowds the Settings title row, so it looks misaligned with the content margins.  
+- **Small detail** - Settings. The round close (×) button at the top right is pushed against the top and right edges of the screen. Its circle nearly touches the edge and sits higher than the 'Settings' title, so it looks misaligned.  
   Seen on a phone, normal text, day, Newsprint theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-30/06-settings.jpg)
-- **Small detail** - All Stories. The big lead headline breaks unevenly: the third line, "its timetable for the third time", is much shorter than the lines around it. The ragged wrap looks slightly off, but it is readable.  
+- **Small detail** - All Stories. The big headline breaks unevenly. Its third line, "its Timetable for the third time", stops short and leaves a ragged gap before the next line, so the line breaks look uneven.  
   Seen on a small phone, normal text, night, Black & White theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-30/07-all.jpg)
 
 ## Tuesday, December 29 - app 1.518
