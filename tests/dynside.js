@@ -41,12 +41,16 @@ const run=async(W,H,hour)=>{
    Object.values(items).flat().forEach((a,i)=>a.img='https://i.test/'+i+'.jpg');S.sel='all';S.atab='latest';render();await w(1500);const c0=pg();document.querySelector('main').scrollTop=600;await w(1500);out.still=pg()===c0&&/\|212$/.test(c0);out.c0=c0;
    S.sel='s:'+S.feeds[0].id;render();await w(1500);out.site=Math.abs(+pg().split('|')[1]-Math.round(rgb2hsl(anyRgb(brand(S.feeds[0])))[0]))<2;
    S.sel='today';render();await w(1500);const d0=pg();openReader(cur[0]);await w(1800);closeRd();await w(1800);out.back=pg()===d0;out.d=[d0,pg()];
+   /* a page change while the finger is moving changes paper and boxes together (31 Dec 2026) */
+   S.sel='all';render();await w(1500);const wasC=dynSet.c;dynSet.sc=Date.now()+5000;S.sel='s:'+S.feeds[0].id;render();dynLive();out.one=dynSet.c===dynIssue.c&&dynSet.c!==wasC;dynSet.sc=0;
+   /* a cover photo that did not load keeps the issue's color */
+   S.sel='today';render();await w(1200);S.dynh=[120,40];DYNH.clear();dynLive.ph=true;document.querySelectorAll('.dcov img').forEach(i=>i.remove());dynLive();out.keep=S.dynh[0]===120&&dynIssue.v[0]===120;
    return out});
   ck('the side menu is a quiet shade of the page color, never white or loud',(m=>m&&Math.min(...m)>225&&Math.max(...m)<=255)((r.bg.match(/[\d.]+/g)||[]).slice(0,3).map(Number)),r.bg);
   /* since 1.104 the sidebar stays in place beside the story on tablets (it no longer slides away) */
   ck('tablet: sidebar stays in place while reading',r.reading&&!r.hidden,JSON.stringify(r));
   ck('tablet: handle brings the sidebar back',r.shown,JSON.stringify(r));ck('tablet: Escape hides it again',r.escHides);ck('tablet: sidebar returns after reading',r.after,JSON.stringify(r));
-  ck('Dynamic: a list wears its first photo\'s color and scrolling does not move it',r.still,r.c0);ck('Dynamic: a site\'s page wears the site\'s own color',r.site);ck('Dynamic: a closed story gives the page its color back',r.back,JSON.stringify(r.d));
+  ck('Dynamic: a list wears its first photo\'s color and scrolling does not move it',r.still,r.c0);ck('Dynamic: a site\'s page wears the site\'s own color',r.site);ck('Dynamic: a new page changes color in one step, also while scrolling',r.one);ck('Dynamic: a cover photo that fails to load does not turn the Daily gray',r.keep);ck('Dynamic: a closed story gives the page its color back',r.back,JSON.stringify(r.d));
   await b.close();ck('no page errors (tablet)',!errs.length,errs[0]);
  }
  {

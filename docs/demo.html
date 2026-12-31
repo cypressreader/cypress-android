@@ -15999,7 +15999,7 @@ function dynApply(c,trim){
  if(!c||dynSet.c===c)return;dynSet.tt=false;
  let d=document.getElementById('dynbg');
  if(!d){d=document.createElement('div');d.id='dynbg';d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><i></i>';document.body.prepend(d)}
- const [a,b]=d.children,first=!d.classList.contains('has'),next=d.dataset.on==='a'?b:a,prev=next===a?b:a;
+ const [a,b]=d.children,had=d.classList.contains('has'),first=!had||c===dynIssue.c/* a page's own color comes pure and in one step, with its boxes */,next=d.dataset.on==='a'?b:a,prev=next===a?b:a;
  /* each new tint is mixed with the one before it, so fast scrolling through many colors shifts gently instead of flashing */
  next.style.setProperty('--c',first||!dynSet.c?c:'color-mix(in srgb,'+dynSet.c+' 20%,'+c+')');
  {const T=dynOf(c),root=document.documentElement;
@@ -16052,13 +16052,13 @@ function dynLive(){
  if(!on){dynBars('');const d=document.getElementById('dynbg');if(d)d.remove();dynSet.c=null;dynSet.tb=null;dynAccentOff();clearTimeout(dynSet.w);return}
  if(dynBars.v)dynBars(dynBars.v,1);/* bars drawn since the last tint change */
  const g=$('#grid');if(!g)return;
- const k=S.sel+'|'+(S.atab||''),day=S.sel==='today',st=S.sel.startsWith('s:')&&fmap().get(S.sel.slice(2)),sb=st&&anyRgb(brand(st)),go=v=>{dynIssue(v);if(!($('#rd').classList.contains('on')&&!document.body.classList.contains('split')))dynSet(dynIssue.c,true)};
+ const k=S.sel+'|'+(S.atab||''),day=S.sel==='today',st=S.sel.startsWith('s:')&&fmap().get(S.sel.slice(2)),sb=st&&anyRgb(brand(st)),go=v=>{dynIssue(v);if($('#rd').classList.contains('on')&&!document.body.classList.contains('split'))return;if(dynSet.c===dynIssue.c)return dynSet(dynIssue.c,true);clearTimeout(dynSet.w);dynApply(dynIssue.c,true)}/* paper, bars and boxes change together, never the boxes first */,late=v=>{if(dynLive.k!==k)return;const q=Date.now()-(dynSet.sc||0);if(q<900)return setTimeout(late,900-q,v);go(v)}/* a color measured late waits until the page rests */;
  dynLive.k=k;if(sb){const h=rgb2hsl(sb);go(h[1]<.12?[40,8]:[Math.round(h[0]),h[0]>34&&h[0]<80?36:42]);return}/* a site's page wears the site's own color */
  go(DYNH.get(k)||(day&&S.dynh)||null);
  const m=day?g.querySelector('.dcov img'):g.querySelector(':is(.card,.fd-feat,.sun-a,.cover,[data-href]) img[src^="http"]'),u=m&&m.getAttribute('src');
  if(u&&/^https?:/.test(u)&&dynLive.u!==k+u){(async()=>{let o=await imgInfo(u);if(o&&!o.lc){delete IIS[u];IINFO.delete(u);o=await imgInfo(u)}/* measured before the liveliest color was asked for */
-  if(!o||!o.lc||dynLive.k!==k)return;const v=dynRead(o.lc);DYNH.set(k,v);if(day){S.dynh=v;saveSoon()}dynLive.u=k+u;go(v)})().catch(()=>{})}
- else if(day&&!u&&g.querySelector('.dcov')){DYNH.set(k,S.dynh=[40,8]);go([40,8])}
+  if(!o||!o.lc||dynLive.k!==k)return;const v=dynRead(o.lc);DYNH.set(k,v);if(day){S.dynh=v;saveSoon()}dynLive.u=k+u;late(v)})().catch(()=>{})}
+ else if(day&&!u&&!dynLive.ph&&g.querySelector('.dcov')){/* gray only for an issue with no photo at all, not for one that could not load */DYNH.set(k,S.dynh=[40,8]);go([40,8])}
 }
 function dynReader(){
  if(!isOn('dynx')||document.documentElement.dataset.theme!=='dynamic')return;
@@ -22027,7 +22027,7 @@ function edArtSvg(am,seed,wash){
 }
 /* daily-15, how loud the cover speaks, settled with the lead and kept with the edition: 2 = a huge day (45 outlets, which two events in three weeks of World Editions reached, or a third of the reader's sites and at least five), 0 = a quiet one, 1 = every other day */
 const covVol=(l,L)=>{const c=deskCov(l),n=new Set((l.more||[]).map(m=>m.f||m.o||m.l)).size+1;return c&&+c.n>=45||n>=5&&n*3>=S.feeds.length?2:L.some(a=>(a.more||[]).length||deskCov(a))?1:0};
-dayCoverHtml.ran=0;function dayCoverHtml(lead,pool){covSeen();if(/^https?:/.test(lead.img||''))imgInfo(lead.img);/* the face check starts with the picture, so the aim is known when it lands *//* the drawn sky stands behind the same words until the photo arrives, however long that takes */
+dayCoverHtml.ran=0;function dayCoverHtml(lead,pool){covSeen();dynLive.ph=!!lead.img;if(/^https?:/.test(lead.img||''))imgInfo(lead.img);/* the face check starts with the picture, so the aim is known when it lands *//* the drawn sky stands behind the same words until the photo arrives, however long that takes */
  const d=edDate(),issue=issueNo(d),am=edKind(d)==='m',tr=coverTreat(lead);
  const lines=[],seen=new Set([lead.feedId]);
  /* David 2026-11-07: the three story boxes prefer headlines of 45 characters or fewer (three lines in the narrowest box, ~103px at 17px), so the 3-line clamp is only a safety net; long ones fill in when short ones run out, and the boxes keep the pool's order */
