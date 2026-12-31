@@ -11,7 +11,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
   S.feeds.slice(0,4).forEach((f,fi)=>{items[f.id]=Array.from({length:12},(_,i)=>({feedId:f.id,title:'Histoire '+fi+' '+i+' sur des choses diverses',link:'https://w.test/'+fi+'/'+i,date:now-(i*5+fi)*3600e3,summary:'texte '.repeat(30),img:''}));state[f.id]='ok'});
   S.trg='all';
   const C=trfC();for(const f of S.feeds.slice(0,4))for(const a of items[f.id])C[a.link]={l:'fr',t:'Translated '+a.title.slice(9,12),d:''};
-  S.edn=null;S.sel='today';render();
+  /* not the very first opening, which waits for the sites before it prints a cover */S.edprev={k:'',l:[]};S.edn=null;S.sel='today';render();
   const g=document.querySelector('#grid'),count=()=>({orig:[...g.querySelectorAll('h2,h3,h4,a,b,span,p,div,strong,em')].filter(e=>!e.firstElementChild&&/^Histoire \d/.test((e.textContent||'').trim())).length,tr:g.querySelectorAll('[data-tr="t"]').length});
   const first=count();render();const again=count();return {first,again}});
  ck('headlines whose translation is known are translated as the page is drawn',r.first.tr>0&&r.first.orig===0,JSON.stringify(r));

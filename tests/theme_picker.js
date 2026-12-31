@@ -27,6 +27,9 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'
   return out});
  const low=Object.entries(c).filter(([k,v])=>v==='missing'||v<4.5);
  ck('the edition progress text is readable (contrast 4.5 or more) on the Minimal cover in light and dark themes',!low.length,JSON.stringify(low));
+ /* David, 31 Dec 2026: green and blue boxes on site pages in Newsprint: a site's color is plain ink gray there */
+ const ink=await p.evaluate(()=>{const o=[];for(const sch of ['light','dark']){S.theme='press';S.sch=sch;applyTheme(false);for(const f of S.feeds){const m=brand(f).match(/\d+/g).map(Number);if(Math.max(...m)-Math.min(...m)>10||m[0]<m[2])o.push(sch+' '+m)}}return o});
+ ck('in Newsprint a site color carries no hue',!ink.length,ink.slice(0,4).join(' | '));
  ck('no page errors',!errs.length,errs[0]);
  await b.close();console.log('theme_picker',bad?bad+' FAILED':'all passed');process.exit(bad?1:0);
 })();

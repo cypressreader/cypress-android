@@ -16,7 +16,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    /* off switch */
    S.cont=false;const c2=document.querySelector('.rnext');out.offHasCard=!!document.querySelector('.rnext');rdNext&&(document.querySelector('.rnext')&&document.querySelector('.rnext').remove(),rdNext());out.offNoCard=!document.querySelector('.rnext');
    return out},mode);
-  ck(W+' '+mode+' end of story shows what is next',r.card&&r.cardTitle===r.nextIs,JSON.stringify(r));
+  ck(W+' '+mode+' end of story shows what is next',r.card&&r.cardTitle.replace(/\u00a0/g,' ')===r.nextIs/* the last short word is held to its neighbor */,JSON.stringify(r));
   ck(W+' '+mode+' pulling past the end flows into the next story',r.advanced,JSON.stringify(r));
   if(mode==='paged')ck(W+' paged: the first extra turn only arms it',r.armed===true||r.said/* the last page already carries the next story's cover, so one turn is enough */,JSON.stringify(r));
   ck(W+' '+mode+' can be turned off',r.offNoCard,JSON.stringify(r));

@@ -26,10 +26,10 @@ const R=await p.evaluate(async()=>{
  o.tb=lay().style.getPropertyValue('--tb');o.logo=root.style.getPropertyValue('--logo');
  // reader gets the same recipe
  rdB('#6a3df0');o.rbg=$('#rd').style.getPropertyValue('--rbg');o.rexp=dynTone('#6a3df0',dynIsDark()).bg;
- o.sameHue=Math.abs(hue(lay().style.getPropertyValue('--tb').replace(/color-mix.*/,'')||o.tb)-hue(o.rbg))<3;
+ o.sameHue=Math.abs(hue(lay().style.getPropertyValue('--tb').replace(/color-mix.*/,'')||o.tb)-hue(brand(f)))<3;/* the page wears the site's own color, the story its photo's */
  // calm: a nearly identical color is ignored, a different one is applied
  let n=0;const oa=dynApply;window.dynApply=c=>{n++;oa(c)};
- const base=dynSet.c||'#6a3df0';dynSet.c=base;
+ const base='#6a3df0';dynSet.c=base;
  dynSet('#6b3ef1');await new Promise(r=>setTimeout(r,2200));o.nearCalls=n;
  dynSet.c=base;n=0;dynSet('#e0443c');await new Promise(r=>setTimeout(r,3500));o.farCalls=n;
  window.dynApply=oa;
