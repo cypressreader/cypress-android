@@ -1,10 +1,10 @@
 # A second look at the app change
 
-Read Dec 31, 11:50 AM Pacific, against `origin/main` (121,303 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 31, 12:04 PM Pacific, against `origin/main` (121,405 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** The flat-theme rules rely on a class 'sqp' set only for themes starting with 'press', but Black & White 'eink' sets 'sq'; the 'html[data-ed].sq' rules with 'press' (sqp) variables mean --ct in the .sq block is never defined, so var(--ct) falls back to invalid for eink and the cyt color is missing.  
-  `html[data-ed]:is(.sq,.sqp) body #grid#grid#grid#grid#grid#grid#grid#grid.paper .edb{background:none!important`
-- **Likely wrong:** --dh, --ds and --dt are only set by dynIssue at runtime; before that runs, every hsl(var(--dh) ...) value in the Dynamic theme is invalid and the page loses its colors; also --dq uses calc on a percentage, which is fine, but --dt is never given a fallback.  
-  `html[data-ed][data-theme=dynamic]{--dq:calc(var(--ds)*.45);`
-- **Likely wrong:** ftAt can equal CH.length when CH is short or dr+1 exceeds the last index, so the Long Look is never pushed because i===ftAt never matches inside the loop.  
-  `ftAt=dr>0&&dr<CH.length-1&&dr!==wlAt?dr+(well.length&&dr<=wlAt?1:0):well.length?(CH.length>3?3:Math.min(1,CH.length-1)):Math.min(2,CH.length-1)`
+- **Likely wrong:** When the image has no strong color, no bin beats the initial value, so li stays [0,0] and the hue is computed from empty bins via atan2(0,0)=0, giving a fake red hue of 0 instead of a gray result.  
+  `const li=lv.reduce((m,z,i)=>{const n=lv[(i+1)%24],v=z[2]+n[2];return v>m[1]?[i,v]:m},[0,0]),la=lv[li[0]],lb=lv[(li[0]+1)%24]`
+- **Likely wrong:** DG0 is defined later in the file than where this code is shown to run in the same scope, and `ed.fx&&rest.find(a=>a.link===ed.ft)` reads ed.ft which is never set on ed (only S.edn.ft), so the saved feature is never restored.  
+  `if(!ft&&(!dgOpen()||(document.querySelector('main').scrollTop||0)<150)){ft=rest.filter(a=>DG0.has(a.link)`
+- **Likely wrong:** ed.ft is never assigned (the code stores ed.fx and S.edn.ft), so the kept Long Look story is never found again and the feature is re-chosen.  
+  `ft=ed.fx&&rest.find(a=>a.link===ed.ft)||null`
