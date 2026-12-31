@@ -1,6 +1,8 @@
 # A second look at the app change
 
-Read Dec 31, 12:09 PM Pacific, against `origin/main` (122,097 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
+Read Dec 31, 1:02 PM Pacific, against `origin/main` (128,533 characters added). These are things to look at, not verdicts: each one quotes the added text it is about.
 
-- **Likely wrong:** For themes where --k5 is a light tint on a light card (sq/sqp, dynamic day), this color (#dfe6da-like) was previously only used on dark green panels, making the text unreadable on paper-colored backgrounds.  
-  `Sans',sans-serif!important;color:var(--k5)!important}html[data-ed]`
+- **Likely wrong:** --dh, --ds and --dt are only set once dynIssue runs; until then the hsl() values are invalid and the Daily's colors, text and backgrounds fall back to unset/transparent.  
+  `html[data-ed][data-theme=dynamic]{--dq:calc(var(--ds)*.45);--c1:hsl(var(--dh) 60% 99.2%)`
+- **Likely wrong:** If the photo has no measured liveliest color (o.lc missing), nothing is ever applied and the page keeps the previous page's color forever.  
+  `if(!o||!o.lc||dynLive.k!==k)return;const v=dynRead(o.lc);DYNH.set(k,v);if(day){S.dynh=v;saveSoon()}`
