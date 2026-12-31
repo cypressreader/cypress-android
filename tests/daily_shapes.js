@@ -1,0 +1,27 @@
+/* The Daily's shapes (David, 31 Dec 2026: 'Quotes and numbers need to be accurate and make sense'): what may be set as The Number or In their words, what may not, and a planner that never loses a story or repeats a shape */
+const {APP}=require('./env');const {mock,PW}=require('./mock2');const {chromium}=require(PW);
+(async()=>{const b=await chromium.launch(),p=await (await b.newContext({viewport:{width:393,height:851}})).newPage();let bad=0;const ck=(n,c,x='')=>{console.log((c?'ok':'FAIL')+' '+n+(c?'':' '+x));if(!c)bad++};
+await mock(p,{});await p.goto('file://'+APP);await p.waitForTimeout(1200);
+const N=await p.evaluate(()=>{let i=0;const f=(title,summary='')=>{const n=edNum({title,summary,link:'http://x.test/'+i++,date:Date.now()});return n?[n.pre,n.n,n.u].filter(Boolean).join(' '):''};return [
+ ['Regulator widens Tesla door inquiry','The agency is looking at Tesla door handles on nearly 3.7 million Teslas.','nearly 3.7 million'],
+ ['New diet cuts diabetes risk by 31%','','31%'],
+ ['Court asked to allow overhaul of $4bn homelessness program','','$4 billion'],
+ ['More than 18,000 students get a free laptop','','more than 18,000 students'],
+ ['At least 69 dead after ferry sinks','',''],['Man, 34, arrested in Leeds','',''],['Lakers beat Celtics 112-104','',''],['How the 1984 strike changed Britain','',''],
+ ['Get 50% off the best headphones','',''],['Fund could reach $90 billion','',''],['Profits rise 12% as sales top $3 billion','',''],['Boeing 737 makes emergency landing','',''],['Is 40% of the work done?','',''],['Phone reportedly has a 50% larger battery','',''],['You should change 100% of these settings','','']
+].map(([t,s,w])=>[t,w,f(t,s)])});for(const [t,w,g] of N)ck('number: '+t,g===w,`wanted "${w}", got "${g}"`);
+const Q=await p.evaluate(()=>{let i=0;const F='<p>The city opened the new harbor bridge on Tuesday after nine years of work.</p><p>Crowds walked across it in the rain.</p><p>Traffic starts next week.</p>';const f=body=>{const q=edSay({title:'City opens its new harbor bridge after nine years',summary:'The harbor bridge opened on Tuesday.',link:'http://q.test/'+i++,date:Date.now()},F+body);return q?q.q+' | '+q.by+' | '+q.ro:''};return {
+ good:f('<p>“People here waited nine years for this bridge and they earned it,” said Maria Lopez, the city engineer.</p>'),
+ noname:f('<p>“People here waited nine years for this bridge and they earned it,” an official said.</p>'),
+ surname:f('<p>“People here waited nine years for this bridge and they earned it,” said Lopez.</p>'),
+ stranger:f('<p>“People here waited nine years for this bridge and they earned it,” said Maria Lopez.</p>'),
+ pronoun:f('<p>“It was always going to take nine years to build this bridge,” said Maria Lopez, the city engineer.</p>'),
+ half:f('<p>“People here waited nine years for this bridge,” said Maria Lopez, the city engineer, “and then they forgot it.”</p>'),
+ off:f('<p>“Breakfast has always been my favorite meal of the entire day,” said Maria Lopez, the city engineer.</p>')}});
+ck('quote: whole, named, introduced',Q.good==='People here waited nine years for this bridge and they earned it. | Maria Lopez | the city engineer',Q.good);
+for(const k of ['noname','surname','stranger','pronoun','half','off'])ck('quote refused: '+k,Q[k]==='',Q[k]);
+const Z=await p.evaluate(()=>{let s=7;const rn=n=>(s=(s*16807)%2147483647)%n;let lost=0,rep=0,ex='';for(let t=0;t<1500;t++){let last='edh';const used={};for(let i=0;i<5;i++){const L=[...Array(1+rn(16))].map((_,j)=>({link:t+'/'+i+'/'+j,title:'x'.repeat(20+rn(130)),pc:rn(100)<[10,50,95][t%3],img:'u'+j,rt:rn(10)<1,lo:rn(20)<1,dk:rn(10)<7}));
+ const r=edPlan('t'+i,L,{used,last,pic:a=>a.pc,low:a=>a.lo,rtl:a=>a.rt,dek:a=>a.dk,q:rn(3)?'':L[rn(L.length)].link,n:rn(3)?'':L[rn(L.length)].link}),f=r.flatMap(x=>x[1]);if(f.length!==L.length||new Set(f).size!==L.length)lost++;
+ /* the same shape side by side: only the plain list may, and only across a section's headline */r.forEach((x,k)=>{if(x[0]===last&&(k||x[0]!=='edl')){rep++;ex=ex||x[0]}last=x[0]})}}return {lost,rep,ex}});
+ck('every story printed once',!Z.lost,Z.lost);ck('no shape twice in a row',!Z.rep,Z.rep+' '+Z.ex);
+await b.close();console.log(bad?bad+' FAILED':'all passed');process.exit(bad?1:0)})();
