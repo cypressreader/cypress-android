@@ -4566,7 +4566,7 @@ html[data-theme=halcyon] body #grid:not(.list):not([data-cards=narrow]):not([dat
 #grid .card.read>img,#grid .card.read>pf-i,html.pdim.dkbg #grid .card.read>img.ld:not(.duo),html.pdim.dkbg #grid .card.read>:where(pf-i):has(>img.ld:not(.duo)){filter:saturate(.3)}
 #grid .card.read .src::after{content:', read';position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}/* R8: a read story shows only by its lighter headline; the word stays for screen readers */
 #grid.list .card.read h3,#grid:not(.list):not([data-cards=narrow]):not([data-cards=compact]) .card[data-ed]:not(.lead):not(.nr):not(.list-row):not(.noimg).read h3{color:var(--mut)}
-#grid .card.read:is(.lead,.nr,.noimg):not(.list-row) .tx{opacity:.72}
+#grid .card.read:is(.lead,.nr,.noimg):not(.list-row) .tx>*{opacity:.72}/* the words fade, not their box: a floating card must stay solid over its photo */
 /* 11. Intrinsic columns and fluid type: widths come from the feed pane, so any screen density or zoom lands on 1, 2 or 3 columns by itself */
 #grid .wcols{column-gap:14px;column-rule:1px solid var(--ln)}
 @container feed (min-width:270px){#grid .wcols{column-width:auto;column-count:2}}
