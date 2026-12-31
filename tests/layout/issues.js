@@ -36,6 +36,8 @@ const SHAPES = {
   pictures(f) { const ph = photoOf(f); let k = 0; return each(f, e => { for (const s of e.sections) for (const t of s.stories) { delete t.art;
     t.photo = Object.assign({}, ph, k++ % 2 ? { credit: 'A long line of description that a publisher filed where the credit belongs, naming the place, the day and the agency that took it' } : {}) }
     if (e.cover) { e.cover.photo = Object.assign({}, ph, { w: 1600, h: 1000 }); delete e.cover.frame } }) },
+  /* very long words in a small issue (30 Dec 2026: 'underestimati-ng' at the largest text size, on an opened story) */
+  words(f) { const T = ['You are underestimating your “self”', 'Telecommunications regulators warn of misunderstandings', 'Internationalization, explained', 'Disproportionately expensive']; let k = 0; return each(f, e => { e.sections = e.sections.slice(0, 3); for (const s of e.sections) { s.stories = s.stories.slice(0, 2); for (const t of s.stories) t.t = T[k++ % 4] } }) },
   /* headlines and summary lines as long as publishers really write them */
   long(f) { const more = ' as ministers, regulators and the companies involved argue over who should pay for it and how soon'; return each(f, e => { for (const s of e.sections) for (const t of s.stories) {
     t.t = String(t.t || '') + more; t.dek = (t.dek ? t.dek + ' ' : '') + 'A second sentence follows the first, and a third after that, because some desks file a whole paragraph where one line was asked for.' } }) },
