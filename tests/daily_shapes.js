@@ -3,7 +3,7 @@ const {APP}=require('./env');const {mock,PW}=require('./mock2');const {chromium}
 (async()=>{const b=await chromium.launch(),p=await (await b.newContext({viewport:{width:393,height:851}})).newPage();let bad=0;const ck=(n,c,x='')=>{console.log((c?'ok':'FAIL')+' '+n+(c?'':' '+x));if(!c)bad++};
 await mock(p,{});await p.goto('file://'+APP);await p.waitForTimeout(1200);
 const N=await p.evaluate(()=>{let i=0;const f=(title,summary='')=>{const n=edNum({title,summary,link:'http://x.test/'+i++,date:Date.now()});return n?[n.pre,n.n,n.u].filter(Boolean).join(' '):''};return [
- ['Regulator widens Tesla door inquiry','The agency is looking at Tesla door handles on nearly 3.7 million Teslas.','nearly 3.7 million'],
+ ['Regulator widens Tesla door inquiry','The agency is looking at Tesla door handles on nearly 3.7 million Teslas.','nearly 3.7 million Teslas'],
  ['New diet cuts diabetes risk by 31%','','31%'],
  ['Court asked to allow overhaul of $4bn homelessness program','','$4 billion'],
  ['More than 18,000 students get a free laptop','','more than 18,000 students'],
@@ -20,8 +20,8 @@ const Q=await p.evaluate(()=>{let i=0;const F='<p>The city opened the new harbor
  off:f('<p>“Breakfast has always been my favorite meal of the entire day,” said Maria Lopez, the city engineer.</p>')}});
 ck('quote: whole, named, introduced',Q.good==='People here waited nine years for this bridge and they earned it. | Maria Lopez | the city engineer',Q.good);
 for(const k of ['noname','surname','stranger','pronoun','half','off'])ck('quote refused: '+k,Q[k]==='',Q[k]);
-const Z=await p.evaluate(()=>{let s=7;const rn=n=>(s=(s*16807)%2147483647)%n;let lost=0,rep=0,ex='';for(let t=0;t<1500;t++){let last='edh';const used={};for(let i=0;i<5;i++){const L=[...Array(1+rn(16))].map((_,j)=>({link:t+'/'+i+'/'+j,title:'x'.repeat(20+rn(130)),pc:rn(100)<[10,50,95][t%3],img:'u'+j,rt:rn(10)<1,lo:rn(20)<1,dk:rn(10)<7}));
- const r=edPlan('t'+i,L,{used,last,pic:a=>a.pc,low:a=>a.lo,rtl:a=>a.rt,dek:a=>a.dk,q:rn(3)?'':L[rn(L.length)].link,n:rn(3)?'':L[rn(L.length)].link}),f=r.flatMap(x=>x[1]);if(f.length!==L.length||new Set(f).size!==L.length)lost++;
+const Z=await p.evaluate(()=>{let s=7;const rn=n=>(s=(s*16807)%2147483647)%n;let lost=0,rep=0,ex='';for(let t=0;t<1500;t++){let last='edh';const used={},hb=rn(5),hq=rn(5),hn=rn(5);for(let i=0;i<5;i++){const L=[...Array(1+rn(16))].map((_,j)=>({link:t+'/'+i+'/'+j,title:'x'.repeat(20+rn(130)),pc:rn(100)<[10,50,95][t%3],img:'u'+j,rt:rn(10)<1,lo:rn(20)<1,dk:rn(10)<7,w:1+rn(4)}));
+ const r=edPlan('t'+i,L,{used,last,pic:a=>a.pc,low:a=>a.lo,rtl:a=>a.rt,dek:a=>a.dk,mt:[76,58,40][t%3],wt:a=>a.w,b:i!==hb?'':L[rn(L.length)].link,q:i!==hq?'':L[rn(L.length)].link,n:i!==hn?'':L[rn(L.length)].link}),f=r.flatMap(x=>x[1]);if(f.length!==L.length||new Set(f).size!==L.length)lost++;
  /* the same shape side by side: only the plain list may, and only across a section's headline */r.forEach((x,k)=>{if(x[0]===last&&(k||x[0]!=='edl')){rep++;ex=ex||x[0]}last=x[0]})}}return {lost,rep,ex}});
 ck('every story printed once',!Z.lost,Z.lost);ck('no shape twice in a row',!Z.rep,Z.rep+' '+Z.ex);
 await b.close();console.log(bad?bad+' FAILED':'all passed');process.exit(bad?1:0)})();
