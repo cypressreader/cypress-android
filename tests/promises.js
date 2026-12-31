@@ -6,7 +6,7 @@ const {APP,OUT}=require('./env');const {mock,PW}=require('./mock');const {chromi
 const go=v=>`S.sel='${v}';render()`,set=t=>`$('#gear').click();await w(400);[...document.querySelectorAll('#set *')].filter(e=>!e.children.length&&e.textContent.trim()==='${t}').pop().scrollIntoView({block:'center'})`;
 const read=`S.sel='all';render();openReader(items[S.feeds[0].id][0]);await w(1600)`;
 const SCENES=[
- ['The Daily says how long it takes and offers to read it out',go('today')+';await w(3500)','.dcov button','Play top'],
+ ['The Daily says how long it takes and offers to read it out',go('today')+';await w(3500)','.dcov button','Play aloud'],
  ['The Daily\'s ten-minute version',go('today'),'main','10-minute version'],
  ['History jumps to a day',go('hist'),'main button','Last week'],
  ['History shows the headlines you opened',go('hist'),'main','harbor number 1'],
