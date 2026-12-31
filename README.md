@@ -4,7 +4,7 @@ Every night the app is opened in eight awkward situations (small screens, larger
 
 **All 229 tests passed last night.**
 
-**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 15 that look wrong, 78 small details**. Looking at the photographs has cost about $1.68 this week.
+**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 17 that look wrong, 74 small details**. Looking at the photographs has cost about $1.68 this week.
 
 ## The Android parts: all 6 work
 
@@ -19,40 +19,36 @@ Tried on a pretend Android phone on Wednesday, December 30, app version 2026.12.
 
 ## Thursday, December 31 - app 1.519
 
-- **Looks wrong** - The Daily, a screen or two down. The list scrolls up under the header tabs, so the previous card's summary text shows through right beneath the "Today" tab and its red underline. The line of text is sliced in half and collides with the tab indicator.  
+- **Looks wrong** - The Daily, a screen or two down. The red tab underline and the divider line sit on top of the first story's summary text just below the header. The text is clipped and runs under the header, and the green read-check mark for that story is crossed by the divider line.  
   Seen on a small phone, text at 115%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-31/01-daily-lower.jpg)
-- **Looks wrong** - All Stories. The lead story card in the left column has a large empty gap below the headline 'Mondays' and above the 'Last hour' heading, so the spacing looks uneven and leaves a hole.  
-  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-31/02-all.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top of the list, a green read-checkmark sits on top of the card's divider line instead of lining up with the "39 min ago" row, so it looks misplaced.  
-  Seen on a small phone, text at 115%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-31/01-daily-lower.jpg)
-- **Small detail** - Settings. The close (X) button at top right is circled with a heavy outline that sits very close to the right edge and nearly touches the top of the screen, so it looks cramped and out of line with the search box below.  
-  Seen on a small phone, text at 115%, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-31/01-settings.jpg)
-- **Small detail** - The Daily, a screen or two down. The first story's COURIER label sits tight against the Today tab underline with almost no gap, so the list looks cramped under the tab bar.  
-  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-31/02-daily-lower.jpg)
-- **Small detail** - Settings. The Cypress and Sepia Rosewood theme previews are colored (beige, teal, brown) and do not look black and white, though they only preview other themes.  
+- **Looks wrong** - Settings. The theme preview cards for Cypress, Newsprint and Sepia Rosewood are drawn in beige, cream and pink. These colors belong to other themes and clash with the Black & White theme that is selected.  
   Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-31/02-settings.jpg)
-- **Small detail** - The Daily, a screen or two down. The headline card is partly tucked under the Today/This week tab bar at the top, so its site label ("HARBOR") is cut off and only the tops of the letters show.  
-  Seen on a phone, normal text, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-31/03-daily-lower.jpg)
-- **Small detail** - The Daily, a screen or two down. The long headline in the card breaks unevenly. The third line is short and the fourth is long, which leaves a ragged gap in the text block.  
-  Seen on a phone, normal text, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-31/03-daily-lower.jpg)
-- **Small detail** - The Daily, a screen or two down. The "10-minute version" button text is dim grey on black and looks faint next to the other controls in High Contrast.  
-  Seen on a phone, normal text, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-31/03-daily-lower.jpg)
-- **Small detail** - Search, looking for "council". The story's number "1" sits at the left of the Stories list and is not aligned with the headline text beside it, and the bar at the bottom cuts the headline off. The bottom bar is by design, so this is minor.  
-  Seen on a small phone, text at 130%, night, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-31/04-search.jpg)
-- **Small detail** - All Stories. The cover card's picture in the left column runs edge to edge while the rest of the page has side margins, so it looks misaligned with the 'All Stories' heading and the chips above.  
-  Seen on the unfolded Fold, text at 115%, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-31/05-all.jpg)
-- **Small detail** - A story, first page. The story's picture runs almost to the right edge, while the text on the left has a wider margin, so the right side margin is uneven and the picture looks misaligned with the headline and text column.  
+- **Looks wrong** - A story, first page. In the left column, the header shows "All Stories / Last hour" and the "Last hour" heading sits right under it. A cut-off line of text peeks out between them, so the title area looks cramped and doubled.  
   Seen on the unfolded Fold, text at 115%, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-31/05-story.jpg)
-- **Small detail** - Settings. The round close (X) button at the top right is pushed against the screen edge and is partly clipped on the right, with its outline touching the edge.  
+- **Looks wrong** - A comic strip opened (one picture and a caption; there is no article). The left column has the same cramped header: "All Stories / Last hour" is repeated right above the big "Last hour" heading, with a clipped line of text between them.  
+  Seen on the unfolded Fold, text at 115%, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-31/05-comic.jpg)
+- **Small detail** - The Daily, a screen or two down. At the top of the list, a headline is cut off under the Today / This week tabs. The tab underline also sits on top of the half-hidden text, which looks cluttered.  
+  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-31/02-daily-lower.jpg)
+- **Small detail** - A story, first page. The drop cap "O" at the start of the article is separated from the rest of the word "fficials". Because of the gap, the first word reads as "O fficials".  
+  Seen on the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-31/02-story.jpg)
+- **Small detail** - The Daily, a screen or two down. The top of the story card is cut off under the Today / This week tabs, so the first line of the headline is clipped. The tab underline also overlaps the card's top border.  
+  Seen on a phone, normal text, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-31/03-daily-lower.jpg)
+- **Small detail** - Settings. The close (X) button in the top right sits in a heavy outlined box that is taller than the title row and crowds the Search settings box below it. It is not lined up with the 'Settings' title.  
+  Seen on a phone, normal text, night, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-31/03-settings.jpg)
+- **Small detail** - Settings. The round close (X) button at the top right sits against the screen edge. Its outline ring runs almost to the edge and is not lined up with the Settings title or the cards below it.  
+  Seen on a small phone, text at 130%, night, Sepia Rosewood theme, Smoother scrolling off. [Photograph](nights/2026-12-31/04-settings.jpg)
+- **Small detail** - Settings. The round close (X) button at top right touches the right edge of the screen, and its outline is partly clipped.  
   Seen on the unfolded Fold, text at 115%, day, Cypress theme, Smoother scrolling on. [Photograph](nights/2026-12-31/05-settings.jpg)
-- **Small detail** - The Daily, at the top. The 'Today' tab underline is a thick red bar that sits slightly below the tab row, apart from the thin line. It looks misaligned with the divider.  
+- **Small detail** - The Daily, at the top. The 'NO. 365' line sits right under '38 READY OFFLINE' inside the right-hand box, while the left box has only one line. The two boxes end up with uneven text and the rules around them look misaligned.  
   Seen on a phone, normal text, day, Newsprint theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-31/06-daily.jpg)
-- **Small detail** - All Stories. The 'Mondays' lead story title is set in a light, small-looking face compared with other headlines, and the 'H' watermark in the dark card is dark red on near-black, so it is barely visible.  
-  Seen on a phone, normal text, day, Newsprint theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-31/06-all.jpg)
-- **Small detail** - Settings. The round close (×) button at the top right is pushed against the top and right edges of the screen and is not lined up with the 'Settings' title. Its outline also sits very close to the search box below it.  
+- **Small detail** - Settings. The round close (X) button at the top right is pushed against the right edge and sits higher than the 'Settings' title. Its circle almost touches the screen edge and extends past the search box's right edge.  
   Seen on a phone, normal text, day, Newsprint theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-31/06-settings.jpg)
-- **Small detail** - All Stories. The big headline breaks into lines of uneven length: the third line ("its warrant for the third time") ends much shorter than the others, leaving a ragged gap. The summary below it repeats the headline at nearly the same size, which looks cluttered.  
+- **Small detail** - All Stories. The long lead headline breaks unevenly. The third line is short and the fourth starts further left, so the right edge looks ragged.  
   Seen on a small phone, normal text, night, Black & White theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-31/07-all.jpg)
+- **Small detail** - Saved stories, with nothing saved. The 'Browse today's stories' button text wraps onto two lines and sits tight against the top and bottom edges of the button, while the button's width is much wider than the other buttons, so it looks cramped and out of line with the other screens.  
+  Seen on the unfolded Fold, text at 130%, night, High Contrast theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-31/08-saved.jpg)
+- **Small detail** - Settings. In the preview card at the top of the Look panel, the small cover thumbnail has a stray 'Cy' fragment sticking out on its left edge and tiny unreadable text on the stacked cards, so the picture looks messy.  
+  Seen on the unfolded Fold, text at 130%, night, High Contrast theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-31/08-settings.jpg)
 
 ## Wednesday, December 30 - app 1.519
 
