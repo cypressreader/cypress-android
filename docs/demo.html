@@ -9152,7 +9152,7 @@ function feedHead(){
  /* idea book 2: in a run of cards with no picture, every second one takes a deep shade of its color, so a wall of bright blocks is broken up */
  if(!g.classList.contains('list')){let n=0;g.querySelectorAll('.card').forEach(c=>{if(!c.classList.contains('noimg')){n=0;return}if(++n%2)return;const b=c.style.getPropertyValue('--b');if(b&&!/^color-mix/.test(b))c.style.setProperty('--b','color-mix(in srgb,'+b+' 42%,#14161a)')})}
  /* one measure per render: 'fbig' only fades the title, so the bar height is the same with it; --toph is rewritten only when it changes (a root variable restyles the whole page) */
- const th=t.getBoundingClientRect().bottom|0;if(th!==feedHead.th){feedHead.th=th;document.documentElement.style.setProperty('--toph',th+'px')}
+ const tr=t.getBoundingClientRect(),th=(Math.max(0,tr.top)+tr.height)|0;/* the bar's own height, also while it is slid away: read as 0 there, the whole page was restyled at every switch from a scrolled Daily (30 Dec 2026) */if(th!==feedHead.th){feedHead.th=th;document.documentElement.style.setProperty('--toph',th+'px')}
  const m=g.querySelector('.fmast')||g.querySelector('.tm-day h2');/* the heading itself: on a phone All Stories prints no big heading, so the bar keeps its title */
  if(m&&'IntersectionObserver' in window){t.classList.add('fbig');feedHead.io=new IntersectionObserver(es=>{t.classList.toggle('fbig',es[0].isIntersecting)},{rootMargin:-th+'px 0px 0px'});feedHead.io.observe(m)}
 }
