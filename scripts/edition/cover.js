@@ -91,7 +91,9 @@ function openOnPicture(e){let moved=0;
 const FRONT_MIN=800,FRONT=['Home','World','Around the world','America','Business','Science & Health','Tech'];
 /* THE DAY'S ONE BIG EVENT COMES FIRST (release exam news-4): with a story about it in the book, the cover is chosen among those; only when none of
    them has a picture or a drawing does the rest of the issue get its turn */
-function choose(e){const ev=e.cover&&e.cover.event;if(ev){const r=choose0(e,ev);const g=r.pick||r.step==='drawn'||!r.top?null:choose0(e);if(!g&&r.top||g&&!g.pick)return{...r,ev};return g||choose0(e)}return choose0(e)}
+function choose(e){const ev=e.cover&&e.cover.event;if(ev){const r=choose0(e,ev);const g=r.pick||r.step==='drawn'||!r.top?null:choose0(e);/* and never a smaller story than the event's own: a NASA item from two newsrooms had the US cover on the day of the Cuba strikes (31 Dec 2026) */if(!g&&r.top||g&&(!g.pick||g.pick.n<r.top.n))return{...r,ev};return g||choose0(e)}return choose0(e)}
+/* an event without a picture in one edition borrows the painting made for it in the other */
+function lend(f){const E=f.editions||[],ab=(e,ev)=>{const st=((e.sections||[])[(e.cover.lead||[])[0]]||{stories:[]}).stories[(e.cover.lead||[])[1]];return st&&require('./event').about(st.h||st.t,ev)};for(const e of E){const ev=e.cover&&e.cover.event;if(!ev||(e.cover.draw||{}).url)continue;const r=choose0(e,ev);if(r.pick||!r.top)continue;const o=E.find(x=>x!==e&&x.cover&&(x.cover.draw||{}).url&&ab(x,ev));if(o)e.cover.draw={...o.cover.draw}}}
 function choose0(e,ev){
  const all=[];
  (e.sections||[]).forEach((s,si)=>{if(NOT_COVER.has(s.name))return;
@@ -157,7 +159,7 @@ function apply(e){
  return{...r,moved:!!(r.pick&&!same),opened};
 }
 
-module.exports={choose,apply,usable,agency};
+module.exports={choose,lend,apply,usable,agency};
 if(require.main!==module)return;/* draw.js asks `choose` whether a photograph will do before it draws one */
 if(process.argv.includes('--selfcheck')){
  const ph=(w,h,extra)=>({url:'https://x.example/p.jpg',credit:'A. Photographer',w,h,clear:MARKS.slice(),people:false,...extra});
@@ -254,7 +256,7 @@ async function tintAll(f){let br=null,tab=null;
  if(br)await br.close()}
 
 const f=JSON.parse(fs.readFileSync(EDITION,'utf8'));
-let bare=0;
+let bare=0;lend(f);
 for(const e of f.editions||[]){
  const r=apply(e),st=r.pick?r.pick.st:(r.top&&r.top.st);
  console.log((e.name||e.id)+': '+({'near-big':'a full-page photograph',best:'the best photograph in the news pages','near-framed':'a framed photograph',strong:'a photograph from a strong story',front:'the best photograph on the news pages',drawn:'a drawing for the lead',any:'the best photograph in the issue',type:'NO PICTURE'})[r.step]
