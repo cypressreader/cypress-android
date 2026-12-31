@@ -81,6 +81,7 @@ function measure(){
   if(process.env.ONLY&&+process.env.ONLY!==s.n)continue;
   ZOOM=s.zoom;const [,w,h,dsf]=s.screen,t0=Date.now();
   const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:dsf,hasTouch:true,isMobile:w<600,colorScheme:s.dark?'dark':'light'}),p=await ctx.newPage();
+  /* a phone's own status bar and gesture bar: without them the Daily's cut-off title was never in a photograph (31 Dec 2026) */await (await ctx.newCDPSession(p)).send('Emulation.setSafeAreaInsetsOverride',{insets:{top:44,topMax:44,bottom:20,bottomMax:20}});
   const errs=[];p.on('pageerror',e=>errs.push(String(e.message).slice(0,200)));
   let off=false;
   await p.route(/^https?:\/\/(?!localhost)/,r=>{if(off)return r.abort();const u=decodeURIComponent(r.request().url()),m=u.match(/https?:\/\/(\w+)\.test\/(feed|story-\d+|img-(\d))/);if(!m)return r.abort();
