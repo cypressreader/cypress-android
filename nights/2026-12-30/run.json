@@ -1,47 +1,47 @@
 {
- "at": "2026-12-30T18:26:43.336Z",
- "app": "1.518",
- "web": "2026.12.29c",
- "day": 20817,
+ "at": "2026-12-31T06:31:18.720Z",
+ "app": "1.519",
+ "web": "2026.12.30a",
+ "day": 20818,
  "situations": [
   {
    "n": 1,
-   "says": "a phone, normal text, day, High Contrast theme, Smoother scrolling on",
+   "says": "a small phone, text at 115%, day, Newsprint theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 2,
-   "says": "a small phone, normal text, day, Sepia Rosewood theme, Smoother scrolling off",
+   "says": "the unfolded Fold, normal text, day, Black & White theme, Smoother scrolling off",
    "errors": []
   },
   {
    "n": 3,
-   "says": "the unfolded Fold, text at 130%, night, Cypress theme, Smoother scrolling on",
+   "says": "a phone, normal text, night, High Contrast theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 4,
-   "says": "a phone, text at 115%, night, Newsprint theme, Smoother scrolling off",
+   "says": "a small phone, text at 130%, night, Sepia Rosewood theme, Smoother scrolling off",
    "errors": []
   },
   {
    "n": 5,
-   "says": "a small phone, normal text, day, Black & White theme, Smoother scrolling on",
+   "says": "the unfolded Fold, text at 115%, day, Cypress theme, Smoother scrolling on",
    "errors": []
   },
   {
    "n": 6,
-   "says": "the unfolded Fold, normal text, day, High Contrast theme, Smoother scrolling off, then the connection is lost",
+   "says": "a phone, normal text, day, Newsprint theme, Smoother scrolling off, then the connection is lost",
    "errors": []
   },
   {
    "n": 7,
-   "says": "a phone, text at 130%, night, Sepia Rosewood theme, Smoother scrolling on, only one site",
+   "says": "a small phone, normal text, night, Black & White theme, Smoother scrolling on, only one site",
    "errors": []
   },
   {
    "n": 8,
-   "says": "a small phone, text at 115%, night, Cypress theme, Smoother scrolling off, no sites yet",
+   "says": "the unfolded Fold, text at 130%, night, High Contrast theme, Smoother scrolling off, no sites yet",
    "errors": []
   }
  ],
@@ -51,19 +51,23 @@
    "situation": 1,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The row of tabs (Today / This week) sits tight against the dark cover, and the black underline under Today runs straight into the cover's black background, so the tab looks merged with the cover."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-daily-lower.jpg",
    "situation": 1,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "The story text scrolls up under the header, so the top line of a summary is sliced off by the tab underline. The red underline under 'Today' also sits on top of that text."
+    },
+    {
+     "how_bad": "small",
+     "what": "At the top, a green read checkmark is crossed by the divider line above the '39 min ago' row, so the line runs through the check mark."
+    }
+   ]
   },
   {
    "file": "01-all.jpg",
@@ -94,7 +98,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The comic page is a light gray, but the app bar and the 'Mondays' title area above are nearly white, so the page background looks mismatched. Most of the page below the caption is also empty."
+     "what": "The comic page has a gray background that differs from the cream of the header and the bottom page-counter bar. The screen looks like two different shades patched together."
     }
    ]
   },
@@ -103,7 +107,12 @@
    "situation": 1,
    "screen": "A story in Arabic, which reads from right to left",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The page background is gray, while the bottom '1 OF 3' bar is cream. The two shades clash, so the footer looks like it belongs to a different theme."
+    }
+   ]
   },
   {
    "file": "01-saved.jpg",
@@ -124,7 +133,12 @@
    "situation": 2,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "On the Daily cover, the 'Markets steady as talks continue...' headline is in a column with an empty space beside it, and the headline lines look cramped compared with the Harbor headline above."
+    }
+   ]
   },
   {
    "file": "02-daily-lower.jpg",
@@ -138,7 +152,12 @@
    "situation": 2,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "In the left column, below the lead story 'Mondays', there is a large empty gap before the 'Last hour' heading, so the spacing looks uneven."
+    }
+   ]
   },
   {
    "file": "02-story.jpg",
@@ -159,12 +178,7 @@
    "situation": 2,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The comic page background is a cool grey-beige, different from the warm pink-cream of the other screens and the header. It looks slightly off for the Sepia Rosewood theme."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "02-saved.jpg",
@@ -178,19 +192,19 @@
    "situation": 2,
    "screen": "Settings",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "ugly",
+     "what": "The Cypress and Sepia Rosewood theme previews show colors (cream, teal, pink, brown) that clash with the Black & White theme the screen is drawn in."
+    }
+   ]
   },
   {
    "file": "03-daily.jpg",
    "situation": 3,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "In the right-hand \"Also in this edition\" list, the three columns are so narrow at this text size that headlines break into one or two words per line. They run six or more lines and are cut off at the bottom of the screen."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "03-daily-lower.jpg",
@@ -200,7 +214,11 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "In the left column the \"01\" section number and the \"VOL. 26 / NO. 364\" line are partly hidden under the tab bar. The top of the \"Front Page\" header is clipped."
+     "what": "The long headline card has uneven line breaks. The third line (\"its timetable for the third time\") stops well short of the others, which leaves a ragged gap before the fourth line."
+    },
+    {
+     "how_bad": "small",
+     "what": "The \"10-minute version\" button has grey text on a black background, noticeably fainter than the other buttons. It looks disabled and is harder to read."
     }
    ]
   },
@@ -223,12 +241,7 @@
    "situation": 3,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The small dot at the right end of the first result's label line (\"You read this Dec 30\") is cut in half at the edge, so it looks like a clipped half-circle instead of a full dot like the one in the second result."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "03-comic.jpg",
@@ -270,12 +283,7 @@
    "situation": 4,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "The lead story's picture runs edge to edge in the list, and the 'Mondays' title under it is plain, thin text. The 'Last hour' card below is a grey box with no clear divide from the page, so it looks like it belongs to a different theme."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "04-story.jpg",
@@ -331,19 +339,19 @@
    "situation": 5,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "At the bottom of the list, the 'Last hour' section heading and the 'Mark read' label next to the small chevron button are clipped by the bottom bar and look cramped. This is partly the bar covering the page, so it is only a minor detail."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "05-story.jpg",
    "situation": 5,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The article's picture runs almost to the right edge of the page while the text above it has a wider margin, so the image looks misaligned and cramped on the right."
+    }
+   ]
   },
   {
    "file": "05-search.jpg",
@@ -357,7 +365,12 @@
    "situation": 5,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The comic picture reaches nearly to the right edge of the pane, leaving a much smaller margin on the right than on the left."
+    }
+   ]
   },
   {
    "file": "05-arabic.jpg",
@@ -378,62 +391,52 @@
    "situation": 5,
    "screen": "Settings",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The round close (X) button in the top-right corner is pushed against the screen edge and is partly clipped on its right side."
+    }
+   ]
   },
   {
    "file": "06-daily.jpg",
    "situation": 6,
    "screen": "The Daily, at the top",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "On the cover, the \"38 READY OFFLINE / NO. 365\" box wraps to two lines while the \"FROM 15 SITES\" box beside it has one line. The two boxes look unbalanced, with an empty gap under the left text."
+    }
+   ]
   },
   {
    "file": "06-daily-lower.jpg",
    "situation": 6,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The first card on the left is cut off at the top, so its COURIER label is half hidden under the Today / This week tabs. This looks like normal scrolling, but the label is clipped."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-all.jpg",
    "situation": 6,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "In the left column, there is a large empty gap between the 'Mondays' lead story and the 'Last hour' heading. A big blank area also sits between the sections heading rule and the lead card."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-story.jpg",
    "situation": 6,
    "screen": "A story opened with no connection",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "The left list is scrolled down with a large empty gap under the header, and the 'Offline' pill sits left-aligned, not centered, and crowds the header rule. The list looks unfinished at the top."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-search.jpg",
    "situation": 6,
    "screen": "Search, looking for \"council\"",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The 'Offline · showing downloaded stories' pill sits off-center, jammed against the header line under the search box. The search field's thick border is also crowded by the pill."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-saved.jpg",
@@ -447,7 +450,12 @@
    "situation": 6,
    "screen": "Settings",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The round close (×) button at the top right sits too close to the top and right edges. Its circle nearly touches the screen edge and crowds the Settings title row, so it looks misaligned with the content margins."
+    }
+   ]
   },
   {
    "file": "07-daily.jpg",
@@ -471,7 +479,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The lead story's headline is cut off with an ellipsis in the middle of a word (\"sai...\"), which looks unpolished."
+     "what": "The big lead headline breaks unevenly: the third line, \"its timetable for the third time\", is much shorter than the lines around it. The ragged wrap looks slightly off, but it is readable."
     }
    ]
   },
@@ -480,12 +488,7 @@
    "situation": 7,
    "screen": "A story, first page",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The story picture runs almost to the left and right edges of the screen, so its side margins are narrower than the text above and below it. The image looks slightly misaligned with the text column."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "07-search.jpg",
@@ -540,8 +543,8 @@
  "looked": {
   "model": "claude-sonnet-5-5",
   "screens": 60,
-  "read": 114516,
-  "wrote": 1296,
+  "read": 113257,
+  "wrote": 1262,
   "cost": 0.24
  }
 }
