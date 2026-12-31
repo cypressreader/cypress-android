@@ -742,7 +742,7 @@ body.narrow .top:has(>#srch.open) :is(#mr,#vw,#ref,#tmore):where(#mr),body.narro
 body.narrow .srch:not(.open) #sb{display:none}
 /* FR01: under 480 px the bar keeps three icons; "More actions" swaps the title for Mark all as read and Switch layout, and the title steps one size down before it would be cut */
 #tmore{display:none}
-@media(max-width:479px){.top:has(>#mr:not([hidden])):has(>#vw:not([hidden])) #tmore{display:grid}.top:not(.tmo):has(>#mr:not([hidden])):has(>#vw:not([hidden])) :is(#mr,#vw):where(#mr),.top:not(.tmo):has(>#mr:not([hidden])):has(>#vw:not([hidden])) :is(#mr,#vw):where(#vw){display:none}.top.tmo:has(>#mr:not([hidden])):has(>#vw:not([hidden])) #ttl{display:none}.top.tmo #mr{margin-left:auto}}
+@media(max-width:620px){.top:has(>#mr:not([hidden])):has(>#vw:not([hidden])) #tmore{display:grid}.top:not(.tmo):has(>#mr:not([hidden])):has(>#vw:not([hidden])) :is(#mr,#vw):where(#mr),.top:not(.tmo):has(>#mr:not([hidden])):has(>#vw:not([hidden])) :is(#mr,#vw):where(#vw){display:none}.top.tmo:has(>#mr:not([hidden])):has(>#vw:not([hidden])) #ttl{display:none}.top.tmo #mr{margin-left:auto}}
 body.narrow .top #ttl[data-fit]{font-size:clamp(15px,4.4vw,22px)}
 .dateline{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:italic 500 20px var(--serif);color:var(--mut);padding:2px 2px 4px}
 .dateline small{font:13px var(--sans);font-style:normal}.cover+.dateline{margin-top:6px}
