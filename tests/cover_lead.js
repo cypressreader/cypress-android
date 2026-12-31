@@ -18,13 +18,13 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    o.loose=[...g.querySelectorAll(':scope>.dateline,:scope>.dexp,:scope>.dtd,:scope>.dgp')].length;
    o.btns=[...g.querySelectorAll('.dmeta .dma .dexp')].filter(b=>{const r=b.getBoundingClientRect();return r.width>20&&r.height>10&&r.right<=innerWidth+1&&r.left>=0}).length;
    const lead=cur[0];o.once=[...g.querySelectorAll('.droy, .droy-k')].length===0&&[...g.querySelectorAll('a,h2,h3')].filter(a=>!cv.contains(a)&&a.textContent.trim()===lead.title).length===0;
-   o.names=[...g.querySelectorAll('.dmeta .dma .dexp')].map(b=>b.textContent+'/'+(b.getAttribute('aria-label')||'')).join('|');const d=g.querySelector('.dmeta details');d&&(d.open=true);await w(100);o.openOk=!d||d.querySelector('.dmb').children.length>=1;
+   o.names=[...g.querySelectorAll('.dmeta .dma .dexp')].map(b=>b.textContent+'/'+(b.getAttribute('aria-label')||'')).join('|');const d=g.querySelector('.dmeta details');o.ed=edOn();o.ten=!!(d&&d.querySelector('[data-ten]'));d&&(d.open=true);await w(100);o.openOk=!d||d.querySelector('.dmb').children.length>=1;
    return o},[t]);
   const tag='['+W+' '+t+'] ';
   ck(tag+'cover is full-bleed and leads',r.cover&&r.bleed&&r.tall&&r.noPane&&r.cls,JSON.stringify(r));
-  ck(tag+'admin chrome is one quiet line',r.meta&&r.metaH<200&&r.loose===0&&r.btns===1,JSON.stringify(r));/* one action on the line, the rest under More */
+  ck(tag+'admin chrome is one quiet line',r.meta&&r.metaH<200&&r.loose===0&&r.btns===(r.ed?0:1),JSON.stringify(r));/* one action on the line, the rest under More */
   ck(tag+'Share cover is still under More',await p.evaluate(()=>!!document.querySelector('.dmeta details [data-edshare]')));
-  ck(tag+'the 10-minute version is there without opening anything: '+r.names,/10-minute version/.test(r.names));ck(tag+'rest folds away',r.openOk);ck(tag+'cover story appears once',r.once);ck(tag+'no page errors',errs.length===0,errs.join('|'));
+  /* 30 Dec 2026, four experts: in the planned Daily (Cypress) it stands inside the closed line 'More in this edition' */ck(tag+'the 10-minute version is there'+(r.ed?' under More in this edition':' without opening anything: '+r.names),r.ed?r.ten:/10-minute version/.test(r.names));ck(tag+'rest folds away',r.openOk);ck(tag+'cover story appears once',r.once);ck(tag+'no page errors',errs.length===0,errs.join('|'));
   await p.close();
  }
  await b.close();console.log(bad?'FAILED '+bad:'cover_lead all passed');process.exit(bad?1:0);
