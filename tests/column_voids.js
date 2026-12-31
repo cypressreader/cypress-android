@@ -19,7 +19,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    for(const a of items[f.id]){openReader(a);await w(3800);
     const c=document.querySelector('.cols'),bd=c.querySelector('.body'),cs=getComputedStyle(c),gap=parseFloat(cs.columnGap)||0,colH=c.clientHeight,ncc=+cs.columnCount||1,pitch=(c.clientWidth+gap)/ncc;
     const bl=bd.getBoundingClientRect(),bt=bl.top,nC=Math.ceil((bd.offsetWidth+gap)/pitch),low=new Array(nC).fill(0);
-    for(const e of bd.querySelectorAll('p,li,h2,h3,h4,blockquote,figure,img,table,pre,figcaption,.pullq,.tbl,.emb,.rfoot,.rtags,.endmark')){for(const q of e.getClientRects()){if(!q.width||!q.height)continue;const k=Math.floor((q.left-bl.left+2)/pitch);if(k>=0&&k<nC){const bb=q.bottom-bt;if(bb>low[k])low[k]=bb}}}
+    for(const e of bd.querySelectorAll('p,li,h2,h3,h4,blockquote,figure,img,table,pre,figcaption,.pullq,.tbl,.emb,.rfoot,.rtags,.endmark')){for(const q of e.getClientRects()){if(!q.width||!q.height)continue;const k=Math.floor((q.left-bl.left+2)/pitch);if(k>=0&&k<nC){const bb=q.bottom-bt;if(bb>low[k])low[k]=bb;/* a picture across both pages fills the column beside it as well */if(q.width>pitch*1.2&&k+1<nC&&bb>low[k+1])low[k+1]=bb}}}
     const em=bd.querySelector('.endmark,.rtags,.rfoot'),eq=em&&em.getClientRects()[0],endC=eq?Math.floor((eq.left-bl.left+2)/pitch):nC-1;
     const fill=low.map(x=>Math.round(x/colH*100));
     const ps=[...bd.querySelectorAll(':scope>p')].filter(p=>!p.classList.contains('endmark')&&!p.classList.contains('rtags')&&!p.classList.contains('dropcap')||p.classList.contains('dropcap')).map(p=>p.textContent.replace(/\s+/g,' ').trim().slice(0,40));

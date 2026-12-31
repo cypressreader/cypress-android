@@ -1,0 +1,51 @@
+@font-face{font-family:'BB Serif';src:url(FONT);font-weight:200 900}
+@font-face{font-family:'BB K';src:url(FONT);font-weight:400 800}
+@font-face{font-family:'BB B';src:url(FONT);font-weight:400 700}
+@font-face{font-family:'BB F';src:url(FONT);font-weight:400 700}
+@font-face{font-family:'BB P';src:url(FONT);font-weight:400 900}
+html{--cy:#175038;--cyt:#175038;--go:#dbb45f;--goi:#0c281a;--wp:#fffefa;--sh:0 1px 2px #0000000d,0 5px 16px #00000010;--hl:#ddd2b8;--in:#16170f;--mu:#625d4e}
+html[data-theme=halcyond]{--cy:#1f5c42;--cyt:#e6c477;--go:#d0a950;--wp:#163826;--sh:none;--hl:#2e5140;--in:#f6f1e3;--mu:#b3b9a6}
+/* one bold headline face, the one the app already carries */
+html body #grid#grid :is(h3,.fd-deck>b,.fd-bl>b,.wmom-t>b,.fd-fb>b),html body #grid#grid .card h3 a{font-family:'BB Serif',Georgia,serif!important;font-weight:800!important;letter-spacing:-.012em!important;font-stretch:normal!important;color:var(--in)!important}
+html body #grid#grid .wm{display:block!important;font:var(--ww) 18px/1.15 var(--wf),Georgia,serif!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--cyt)!important;margin:0 0 5px!important;opacity:1!important;white-space:nowrap}
+html body #grid#grid .fd-pair .wm{font-size:15.5px!important}
+/* white cards, no outlines */
+html body #grid#grid .card:not(.noimg),html body #grid#grid .fd-brief,html body #grid#grid .fd-feat{background:var(--wp)!important;border:0!important;border-radius:14px!important;box-shadow:var(--sh)!important;overflow:hidden}
+html body #grid#grid .fd-feat{padding:0!important;margin:12px 0 0!important;border-bottom:0!important}html body #grid#grid .fd-feat .fd-fa{border-radius:0!important;margin:0!important}html body #grid#grid .fd-feat .fd-fb{padding:15px 17px 18px!important;display:block}
+html body #grid#grid .fd-fb>b{font-size:27px!important;line-height:1.13!important;display:block;margin-top:9px!important}html body #grid#grid .fd-fb>em{font-size:16px!important;line-height:1.45!important;color:var(--mu)!important;margin-top:9px!important}
+html body #grid#grid small,html body #grid#grid time,html body #grid#grid .cfoot,html body #grid#grid .cfoot *{color:var(--mu)!important;letter-spacing:0!important;text-transform:none!important;font-weight:500!important}
+html body #grid#grid .fd-fb .wm{font-weight:var(--ww)!important}
+html body #grid#grid>.card h3{font-size:23px!important;line-height:1.16!important}
+html body #grid#grid .fd-pair .card h3{font-size:18px!important;line-height:1.2!important}
+html body #grid#grid .cfoot .by,html body #grid#grid .cfoot .cby,html body #grid#grid .cfoot .rdt,html body #grid#grid .rdy,html body #grid#grid .wed{display:none!important}
+html body #grid#grid .card.rdp::after,html body #grid#grid .card.rdp::before{display:none!important}
+html body #grid#grid .cfoot{border-top:0!important;padding-top:4px!important}
+/* words only: solid green, solid gold */
+html body #grid#grid .card.noimg{background:var(--cy)!important;border:0!important;border-radius:14px!important;box-shadow:var(--sh)!important}html body #grid#grid .card.noimg :is(h3,h3 a){color:#fff!important}html body #grid#grid .card.noimg .wm{color:#f0cf87!important}html body #grid#grid .card.noimg .cfoot *{color:#dfe6da!important}
+html body #grid#grid .card.noimg::after{display:none!important}
+html body #grid#grid .fd-pair .card.noimg+.card.noimg{background:var(--go)!important}html body #grid#grid .fd-pair .card.noimg+.card.noimg :is(h3,h3 a,.wm,.cfoot *){color:var(--goi)!important}
+/* the run of rows: gold card first, then one white card with hairlines */
+html body #grid#grid .fd-deck{margin:0!important;padding:16px 17px 17px!important;border:0!important;background:var(--wp)!important;border-radius:0!important;box-shadow:none!important}
+html body #grid#grid .fd-decks{border-radius:14px;overflow:hidden;box-shadow:var(--sh);border:0!important;padding:0!important}
+html body #grid#grid .fd-deck+.fd-deck+.fd-deck{border-top:1px solid var(--hl)!important}
+html body #grid#grid .fd-deck:first-child{background:var(--go)!important}html body #grid#grid .fd-deck:first-child :is(b,span,small,time,.wm){color:var(--goi)!important}
+html body #grid#grid .fd-deck>b{font-size:21px!important;line-height:1.18!important;display:block;margin-top:7px!important}html body #grid#grid .fd-deck>span{font-size:15px!important;color:var(--mu)!important;margin-top:7px!important}
+/* the green moment stays, with a bold headline */
+html body #grid#grid .wmom-t>b{color:#fff!important;font-size:31px!important;line-height:1.1!important}html body #grid#grid .wmom .wm{color:#f0cf87!important;font-size:20px!important}html body #grid#grid .wmom-t small :not(.wm){color:#dfe6da!important}
+html body #grid#grid .wmom-t{padding-top:18px!important}
+html body #grid#grid .fd-brief{padding:17px!important}html body #grid#grid .fd-brief h4{font:800 25px/1.1 'BB Serif',serif!important;letter-spacing:-.015em!important;text-transform:none!important;color:var(--in)!important}html body #grid#grid .fd-brief h4 em{display:none}
+html body #grid#grid .fd-bl>b{font-size:17.5px!important;line-height:1.22!important}html body #grid#grid .fd-bl .wm{font-size:15px!important;margin-bottom:2px!important}
+html body #grid#grid .fd-dot{background:var(--go)!important;border-radius:50%!important}
+html body #grid#grid .wsec span{font:800 34px/1 'BB Serif',serif!important;letter-spacing:-.02em!important;color:var(--in)!important}
+html body #grid#grid .fd-brief,html body #grid#grid .fd-decks,html body #grid#grid .fd-pair,html body #grid#grid>.card,html body #grid#grid .wmom{margin-block:0 16px!important}html body #grid{row-gap:0!important}
+html body #grid#grid .fd-pair .card .tx{display:flex!important;flex-direction:column!important;justify-content:flex-start!important}html body #grid#grid .fd-pair .card .cfoot{margin-top:auto!important}html body #grid#grid .fd-pair .card.noimg .tx{align-self:stretch!important;margin-top:0!important}html body #grid#grid .fd-pair .card.noimg{align-items:stretch!important}
+html body #grid#grid .card .src{margin:0!important}
+
+html body #grid#grid .bh{font:800 25px/1.1 'BB Serif',serif;letter-spacing:-.015em;color:var(--in);margin:0 0 14px}
+html body #grid#grid .wmom.wht *{text-shadow:none!important}
+html body #grid#grid .fd-deck:first-child time,html body #grid#grid .fd-pair .card.noimg+.card.noimg :is(.cfoot,.cfoot *){color:var(--goi)!important;opacity:1!important}
+html body #grid#grid .fd-bl{min-height:0!important}
+
+html body #grid#grid .fd-bs{margin-inline:0!important;width:100%!important;padding:0!important;transform:none!important;left:0!important;margin-bottom:6px!important}html body #grid#grid .fd-brief{padding-inline:17px!important}
+html body #grid#grid .fd-brief .fd-bl{padding-block:11px!important;margin:0!important;padding-inline:0!important}html body #grid#grid .fd-brief .fd-bl+.fd-bl{border-top:1px solid var(--hl)!important}html body #grid#grid .fd-bl::before{display:none!important}
+html body #grid#grid .fd-deck:first-child>small,html body #grid#grid .fd-deck:first-child>small *{color:var(--goi)!important}

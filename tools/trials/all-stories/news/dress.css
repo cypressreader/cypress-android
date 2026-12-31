@@ -1,0 +1,21 @@
+@font-face{font-family:Anton;src:url(fonts/Anton.woff2)}
+@font-face{font-family:Playfair;src:url(fonts/PlayfairDisplay-normal-400-latin.woff2);font-weight:400 900}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-normal-400-latin.woff2);font-weight:400 700}
+@font-face{font-family:Baskerville;src:url(fonts/LibreBaskerville-normal-400-latin.woff2);font-weight:400 700}
+@font-face{font-family:SourceS;src:url(fonts/SourceSerif4-normal-400-latin.woff2);font-weight:200 900}
+@font-face{font-family:SourceS;src:url(fonts/SourceSerif4-italic-200-900-latin.woff2);font-weight:200 900;font-style:italic}
+@font-face{font-family:Karla;src:url(fonts/Karla-normal-400-800-latin.woff2);font-weight:400 800}
+/* crisp white paper by day, near-black by night, green and gold only for the app's own voice */
+:root{--bg:#f1f1ef;--pn:#fff;--ink:#121212;--mut:#66665f;--ln:#dfdfda;--goldtx:#7a5a0c}
+:root[data-dark]{--bg:#070b08;--pn:#161c18;--ink:#f4f4f0;--mut:#a5a9a3;--ln:#2a312c;--goldtx:#e2c27a}
+.top{border-bottom-color:var(--ln)}
+main{padding:0 12px 30px;max-width:560px;margin:auto}
+.card{background:var(--pn);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px #0001,0 4px 14px #0000000d;margin-top:12px}
+.wm{display:block;line-height:1;white-space:nowrap}
+small,small i{color:var(--mut);font-weight:500}
+a.s.read :is(h2,h3,p,small){opacity:.6}
+/* our colors (default): cypress green speaks, gold accents. data-site puts each site's own color back */
+:root:not([data-site]){--bg:#f3ecdc;--pn:#fffefa;--ink:#16170f;--mut:#625d4e;--ln:#ddd2b8}
+:root[data-dark]:not([data-site]){--bg:#0d2618;--pn:#163826;--ink:#f6f1e3;--mut:#b3b9a6;--ln:#2a4a37}
+:root:not([data-site]) a.s{--c:#175038!important;--cn:#e6c477!important;--t:#164430!important}
+:root:not([data-site]) :is(.o,.m) .wm,:root:not([data-site]) .d .wm{color:#f0cf87!important}

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><style>
+/* TWO, open page: no cards at all. The photo runs off one side of the screen and the headline tucks into a corner cut out of it */
+main{padding:26px 0 40px;overflow-x:clip}
+main>*+*{margin-top:52px}
+.voice{padding:0 20px;font-size:clamp(46px,14vw,58px);line-height:.95;font-style:normal}.voice em{color:var(--goldtx)}
+.voice+*{margin-top:24px!important}
+.big{--h:min(104vw,430px)}.big .pic{height:var(--h);margin-inline:26px 0;border-radius:30px 0 0 0}
+.big .w{display:block;position:relative;margin:-84px 34px 0 0;padding:20px 20px 0 20px;background:var(--bg);border-radius:0 30px 0 0}
+.big .w::before,.big .w::after{content:"";position:absolute;width:30px;height:30px;background:radial-gradient(circle at 100% 0,transparent 29.5px,var(--bg) 30px)}
+.big .w::before{left:26px;top:-30px}.big .w::after{left:100%;top:54px}
+.big h2{font-size:clamp(32px,9.6vw,39.5px)}.big small{margin-bottom:9px}.big p{margin-top:12px;color:var(--mut);padding-right:0;margin-right:-24px}
+.big.r .pic{margin-inline:0 26px;border-radius:0 30px 0 0}.big.r .w{margin:-84px 0 0 34px;border-radius:30px 0 0 0}.big.r .w::before{left:auto;right:26px;transform:scaleX(-1)}.big.r .w::after{left:auto;right:100%;transform:scaleX(-1)}.big.r p{margin:12px 0 0}
+.duo{display:grid;grid-template-columns:1.32fr 1fr;gap:16px;align-items:start;padding-right:20px}.duo .s:first-child .pic{height:min(66vw,280px);border-radius:0 24px 24px 0}.duo .s:first-child :is(h3,small){margin-left:20px}
+.duo .s:last-child{margin-top:64px}.duo .s:last-child .pic{height:min(44vw,186px);border-radius:24px}
+.duo.f{grid-template-columns:1fr 1.32fr;padding:0 0 0 20px}.duo.f .s:first-child{margin-top:64px}.duo.f .s:first-child .pic{height:min(44vw,186px);border-radius:24px}.duo.f .s:first-child :is(h3,small){margin-left:0}.duo.f .s:last-child{margin-top:0}.duo.f .s:last-child .pic{height:min(66vw,280px);border-radius:24px 0 0 24px}.duo.f .s:last-child :is(h3,small){margin-right:16px}
+.duo h3{margin-top:13px}.duo small{margin-top:7px}
+.wd{padding:0 20px}.wd::before{content:"";display:block;width:54px;height:5px;border-radius:3px;background:var(--g);margin-bottom:18px}
+.wd h2{font-size:clamp(38px,11.8vw,49px);line-height:1;color:var(--deep)}:root[data-dark] .wd h2{color:var(--g)}.wd p{margin-top:12px;color:var(--mut)}.wd small{margin-top:12px}
+.br{background:var(--wash);border-radius:34px 0 0 34px;margin-left:20px;padding:26px 20px 28px 24px}.br .voice{padding:0;font-size:34px;font-style:italic;margin-bottom:6px}
+.br .s{display:grid;grid-template-columns:1fr 78px;gap:16px;align-items:center;margin-top:20px}.br .pic{width:78px;height:78px;border-radius:50%}.br small{margin-top:6px}.br .s:not(:has(img)){grid-template-columns:1fr}
+.gr{background:var(--deep);color:#f6efdf;padding:0 0 34px;margin-top:52px}.gr .big{--p:var(--deep)}
+.gr .big .w{background:var(--deep)}.gr .big .w::before,.gr .big .w::after{background:radial-gradient(circle at 100% 0,transparent 29.5px,var(--deep) 30px)}.gr .big p{color:#dcdcca}.gr .big .pic{margin:0;border-radius:0}.gr .big .w::before{left:0}
+.gr .big.r .w::before{left:auto;right:0}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script>
+const big=(i,r='')=>A(i,'big '+r,pic(i)+`<span class="w">${meta(i)}${H(i,2)}${P(i)}</span>`),sm=i=>A(i,'',pic(i,0)+H(i,3)+meta(i)),duo=(a,b,f='')=>`<div class="duo ${f}">${sm(a)}${sm(b)}</div>`,
+ wd=i=>A(i,'wd',H(i,2)+P(i)+meta(i)),br=(t,l)=>`<section class="br"><p class="voice">${t}</p>${l.map(i=>A(i,'',`<span>${H(i,3)}${meta(i)}</span>`+pic(i,0))).join('')}</section>`;
+mount('<main><p class="voice">Wednesday<br><em>morning</em></p>'+big(0)+duo(1,2)+wd(6)+big(9,'r')+br('In brief',[21,22,11])+big(10)+duo(3,5,'f')+`<div class="gr on">${big(12)}</div>`+wd(17)+
+ '<p class="voice">Earlier<br><em>today</em></p>'+big(19,'r')+duo(7,18)+wd(8)+br('Quick ones',[13,4,14])+`<div class="gr on">${big(16,'r')}</div>`+duo(23,15,'f')+wd(20)+'</main>');focusPhotos();
+</script></body></html>

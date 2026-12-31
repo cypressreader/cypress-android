@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="dress.css"><style>
+/* edge to edge: no cards, no side margins. A picture melts into the panel (--pc) that holds its words: green, gold or white */
+main{padding:0;max-width:560px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+h2,h3{font-family:SourceS,serif;font-weight:850;letter-spacing:-.02em;hyphens:none!important;text-wrap:balance}
+h2{font-size:clamp(27px,8.3vw,36px);line-height:1.06}h3{font-size:21px;line-height:1.14;letter-spacing:-.012em}
+.big h2{font-size:clamp(31px,9.9vw,43px);line-height:1.02;letter-spacing:-.027em}
+p{font:400 16px/1.45 var(--text);margin-top:10px;color:var(--mut);text-wrap:pretty}
+.wm{font:var(--wf);line-height:1.15;color:var(--c)}:root[data-dark] .wm{color:var(--cn)}
+.q{display:block;padding:16px 20px 20px;position:relative}.q :is(h2,h3){margin-top:7px}.q small{margin-top:12px;font-size:13px}
+.w,.v,.u{--pc:var(--pn);background:var(--pc)}
+.pic{height:var(--h,58vw);max-height:calc(var(--m,1)*560px)}
+/* melts */
+.e,.y,.u{background:var(--pc)}
+.e .pic:after,.y .pic:after,.u .pic:after{content:"";position:absolute;inset:var(--f,55%) 0 -1px;background:linear-gradient(#0000,color-mix(in srgb,var(--pc) 22%,#0000) 24%,color-mix(in srgb,var(--pc) 66%,#0000) 55%,color-mix(in srgb,var(--pc) 94%,#0000) 82%,var(--pc))}
+.e .q,.y .q,.u .q{margin-top:-14px;padding-top:0;padding-bottom:26px}
+a.s:is(.e,.k){--pc:var(--t);color:#fff}.e p,.k p{color:#fffd}.e small,.e small i,.k small,.k small i{color:#ffffffd9}
+:root[data-dark]:not([data-site]) :is(.e,.k){--pc:#1d5a40}
+:root:not([data-site]) :is(.e,.k) .wm{color:#f0cf87}:root[data-site] :is(.e,.k) .wm{color:#fff}
+.k,.l{background:var(--pc)}.k .q,.l .q{padding:30px 20px 30px}
+a.s:is(.y,.l){--pc:var(--g);color:var(--gi)}.y .wm,.l .wm,:root[data-dark] :is(.y,.l) .wm{color:var(--gi)}.y p,.l p,.y small,.y small i,.l small,.l small i{color:#0c281a}
+.y .q{text-align:center}
+:root[data-site] a.s.k{--pc:color-mix(in srgb,var(--c) 80%,#000)}
+:root[data-site] a.s.y{--pc:var(--t);color:#fff}:root[data-site] .y :is(.wm,p,small,small i){color:#fff}
+/* the picture rises out of the words */
+.u .q{margin:0;padding:22px 20px 0}.u .pic{margin-top:10px}.u .pic:after{inset:-1px 0 var(--f,55%);transform:scaleY(-1)}
+/* picture down one whole side */
+.v{display:grid!important;grid-template-columns:minmax(0,1fr) 43%;min-height:232px}.v .pic{height:100%;max-height:none}.v img{position:absolute;inset:0}.v .q{padding:18px 16px 18px 20px}
+.v.z{grid-template-columns:43% minmax(0,1fr)}.v.z .pic{order:-1}.v.z .q{padding:18px 20px 18px 16px}
+.hd{font:900 clamp(35px,11.2vw,48px)/1 SourceS,serif;letter-spacing:-.035em;padding:26px 20px 12px;color:var(--ink)}
+@media(max-width:340px){.q,.u .q{padding-left:16px;padding-right:16px}h3{font-size:18px!important}.v .q{padding:15px 10px 15px 14px}.v.z .q{padding:15px 12px 15px 12px}.v,.v.z{min-height:200px;grid-template-columns:minmax(0,1fr) 38%}.v.z{grid-template-columns:38% minmax(0,1fr)}.v .wm{zoom:.85}.hd{padding-left:16px}}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script src="tint.js"></script><script src="dress.js"></script><script>
+const Z=(i,c,css,h)=>X(i,c,h).replace('style="',`style="${css};`),
+ words=(i,n,k)=>`<span class="q">${W(i)}${H(i,n)}${k?P(i):''}${ago(i)}</span>`,
+ /* c: e melts to green, y melts to gold, w plain white, u rises out of white. h: picture height, f: where the melt begins */
+ big=(i,c,h,f,k=1)=>Z(i,c,`--h:${h}vw;--m:${h/100};--f:${f}%`,pic(i,0)+words(i,2,k)),
+ up=(i,h,f)=>Z(i,'u',`--h:${h}vw;--m:${h/100};--f:${f}%`,words(i,2,1)+pic(i,0)),
+ side=(i,c='')=>X(i,'v '+c,words(i,3)+pic(i,0)),
+ type=(i,c)=>X(i,c+' big',words(i,2,1)),hd=t=>`<div class="hd">${t}</div>`;
+mount('<main>'+big(1,'e big',98,66)+big(2,'w',58,0)+side(3)
+ +hd('A Few Hours Ago')+big(9,'y big',118,64)+big(7,"w",70,0)+side(0,"z")+type(6,'k')+big(10,'w',104,0,0)
+ +hd('Earlier Today')+big(12,'e',100,70)+big(13,'w',62,0)+type(17,'l')+side(15)+big(18,'e big',88,52)+up(16,100,66)+side(19)+side(22,'z')+type(20,'k')+'</main>');
+focusPhotos()</script></body></html>

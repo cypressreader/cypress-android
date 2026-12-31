@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><style>main{padding:20px 18px 46px}main>*+*{margin-top:44px}
+.w h2{font-size:clamp(35px,10.9vw,45px);line-height:1.12;text-wrap:wrap}.w .in{display:inline-block;height:.94em;width:var(--w,2.3em);border-radius:.5em;overflow:hidden;vertical-align:-.13em;margin:0 .06em}
+.w small{margin-top:12px}.w p{margin-top:10px;color:var(--mut)}
+.st .pic{height:min(50vw,206px);border-radius:999px;margin-bottom:18px}
+.gr{background:var(--deep);color:#f6efdf;margin-inline:-18px;padding:40px 18px 42px}.gr>*+*{margin-top:40px}.gr :is(small,i){color:var(--gb)}.gr p{color:#dcdcca}
+.go{background:var(--g);color:var(--gi);margin-inline:-18px;padding:40px 18px 42px}.go :is(small,i,p){color:var(--gi)!important}.go>*+*{margin-top:40px}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script src="tint.js"></script><script>const w=(i,n=2,W=2.3,p=0)=>{const t=G(i).t.split(' '),im=G(i).p?`<span class="in" style="--w:${W}em"><img src="${G(i).p}" alt=""></span> `:'';return A(i,'w',`<h2>${esc(t.slice(0,n).join(' '))} ${im}${esc(t.slice(n).join(' '))}</h2>${p?P(i):''}${meta(i)}`)},st=i=>A(i,'w st',pic(i,0)+H(i,2)+P(i)+meta(i));
+mount('<main>'+w(1,2,3,1)+w(9,1,1.8)+st(7)+w(21,1,2.6)+'<div class="gr">'+w(12,3,2.2,1)+w(17)+'</div>'+w(10,4,1.6)+st(2)+w(22,2,1.5)+'<div class="go">'+w(6,0,2,1)+'</div>'+w(19,3,3)+w(15,2,2.4)+st(18)+'<div class="gr">'+w(16,2,2.6,1)+'</div>'+w(20)+w(13,3,2.4)+'</main>');
+focusPhotos()</script></body></html>

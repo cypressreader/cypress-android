@@ -1,0 +1,27 @@
+--- wt-p/www/index.html	2026-12-30 04:20:27.249611353 +0000
++++ work3/read/trial.html	2026-12-30 04:51:41.245678372 +0000
+@@ -1402 +1402 @@
+-.gcard .gbtn{align-self:flex-start;margin-top:4px;padding:9px 16px;border-radius:99px;background:var(--ink);color:var(--bg,#fff);font:700 14px var(--sans);text-decoration:none}
++#rd .gcard a.gbtn{color:var(--bg,#fff)}.gcard .gbtn{align-self:flex-start;margin-top:4px;padding:9px 16px;border-radius:99px;background:var(--ink);color:var(--bg,#fff);font:700 14px var(--sans);text-decoration:none}
+@@ -7534 +7534 @@
+- if(best&&best===best0&&bc)try{const lp=x=>[...x.querySelectorAll('p')].filter(p=>p.textContent.trim().length>=80).length,art=best.closest('article'),bl=[...d.getElementsByTagName(best.tagName)].filter(x=>x===best||x.className===bc&&!x.contains(best)&&!best.contains(x)&&x.closest('article')===art&&lp(x)>=2&&!x.querySelector('h1')&&!x.closest('a,[class*="related" i],[class*="recommend" i],[class*="comment" i]'));
++ if(best&&best===best0&&bc)try{const lp=x=>[...x.querySelectorAll('p')].filter(p=>p.textContent.trim().length>=80).length,art=best.closest('article'),bl=[...d.getElementsByTagName(best.tagName)].filter(x=>x===best||x.className===bc&&!x.contains(best)&&!best.contains(x)&&x.closest('article')===art&&(lp(x)>=2||[...x.querySelectorAll('p')].filter(p=>SENT(p.textContent.trim())).length>=3)&&!x.querySelector('h1')&&!x.closest('a,[class*="related" i],[class*="recommend" i],[class*="comment" i]'));
+@@ -9310 +9310 @@
+- if(/^H[2-5]$/.test(tg)&&as.length===1&&t.length>=30&&t.length<200&&lk>=t.length*.9&&same(as[0]))return 'teaser-head';
++ if(/^H[2-5]$/.test(tg)&&as.length===1&&t.length>=30&&t.length<200&&lk>=t.length*.9&&same(as[0])&&!((n,k)=>{for(;n&&k<3&&(!(n.textContent||'').trim()||/^(FIGURE|PICTURE|IMG)$/.test(n.tagName));k++)n=n.nextElementSibling;return n&&n.tagName==='P'&&n.textContent.trim().length>=80&&[...n.querySelectorAll('a')].reduce((q,a)=>q+a.textContent.length,0)<n.textContent.length*.5})(e.nextElementSibling,0))return 'teaser-head';
+@@ -9337 +9337 @@
+-function junkClean(root,url){
++function junkClean(root,url){try{root.querySelectorAll('a:not([href]),a[href^="#"]').forEach(a=>{if(!a.closest('sup'))a.replaceWith(...a.childNodes)})}catch(e){}
+@@ -9363,2 +9363,2 @@
+-  let r='';/* a linked title with a real paragraph about it underneath is a heading of a 'best of' story, not a 'read more' line */const nxp=(()=>{let n=e.nextElementSibling;for(let k=0;n&&k<2&&!(n.textContent||'').trim();k++)n=n.nextElementSibling;const nt=n&&n.tagName==='P'?(n.textContent||'').trim():'';return nt.length>=(/^H[2-4]$/.test(e.tagName)?50:140)/* 'Moscow Mule' over two short sentences: a heading needs less under it */&&[...n.querySelectorAll('a')].reduce((q,a)=>q+a.textContent.length,0)<nt.length*.5&&/[.!?]/.test(nt)})(),titled=nxp&&!/^(read|see|watch|listen|more|also|related|further|don['’]?t|up next|catch)\b/i.test(t);
+-  if(learned.has(jkNorm(t)))r='learned';
++  let r='';/* a linked title with a real paragraph about it underneath is a heading of a 'best of' story, not a 'read more' line */const nxp=(()=>{let n=e.nextElementSibling;for(let k=0;n&&k<3&&(!(n.textContent||'').trim()||/^(FIGURE|PICTURE|IMG)$/.test(n.tagName));k++)n=n.nextElementSibling;const nt=n&&n.tagName==='P'?(n.textContent||'').trim():'';return nt.length>=(/^H[2-4]$/.test(e.tagName)?50:140)/* 'Moscow Mule' over two short sentences: a heading needs less under it */&&[...n.querySelectorAll('a')].reduce((q,a)=>q+a.textContent.length,0)<nt.length*.5&&/[.!?]/.test(nt)})(),titled=nxp&&!/^(read|see|watch|listen|more|also|related|further|don['’]?t|up next|catch)\b/i.test(t);
++  if(learned.has(jkNorm(t)))r='learned';else if(/^\[(read|listen|watch|from the)\b.{3,160}\]$/i.test(t))r='phrase';
+@@ -11575,0 +11576 @@
++const SENT=t=>t.split(' ').length>4&&/[.!?\u2026]["'\u201d\u2019)]*$/.test(t);
+@@ -11628 +11629 @@
+-   if((rest.filter(k=>txt(k).length>=90).length>=2&&rest.reduce((q,k)=>q+txt(k).length,0)>total*.25)||(/^(read (more|next)|related)\b/i.test(t)&&rest.some(k=>txt(k).length>=200))){drop(kids[i]);continue}
++   if((rest.filter(k=>txt(k).length>=90).length>=2&&rest.reduce((q,k)=>q+txt(k).length,0)>total*.25)||(/^(read (more|next)|related|advertisement|recommended|sign up for|subscribe)\b/i.test(t)&&(rest.some(k=>txt(k).length>=200)||rest.slice(0,3).filter(k=>k.tagName==='P'&&SENT(txt(k))&&!/subscribe|sign up|newsletter|copyright|©|affiliate|follow |contact|opinions/i.test(txt(k))).length>=2))){drop(kids[i]);continue}
+@@ -11634 +11635 @@
+-  while(i>0&&n<8){const k=kids[i-1],t=txt(k);if(t.length>=90)break;i--;n++}
++  while(i>0&&n<8){const k=kids[i-1],t=txt(k);if(t.length>=90||SENT(t))break;i--;n++}

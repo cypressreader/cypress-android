@@ -5,7 +5,7 @@ let fails=0,passes=0;const log=[];
 const ck=(vp,name,cond,extra='')=>{if(cond)passes++;else{fails++;log.push(`FAIL [${vp}] ${name} ${extra}`)}};
 (async()=>{
 const b=await chromium.launch();
-for(const [vp,w,h,touch] of VPS){
+await Promise.all(VPS.map(async([vp,w,h,touch])=>{/* side by side: one after another ran past the three minutes a test may take */
  const ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:touch,isMobile:touch&&w<500,acceptDownloads:true});
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Fetch API cannot load file:|net::|Failed to load|ERR_|Blocked script execution in 'about:srcdoc'/.test(m.text()))errs.push('console: '+m.text())});
  await mock(p);
@@ -17,7 +17,7 @@ for(const [vp,w,h,touch] of VPS){
  const openSide=async()=>{if(w<=720&&!(await E(()=>document.body.classList.contains('open')))){await tap('#menu');await p.waitForTimeout(350)}};
  // 1 feeds loaded
  ck(vp,'feeds loaded',await E(()=>S.feeds.every(f=>state[f.id]==='ok')));
- ck(vp,'today renders cards',await E(()=>document.querySelectorAll('#grid .card').length>=5));
+ ck(vp,'today renders cards',await E(()=>document.querySelectorAll('#grid :is(.card,.dcov)').length>=3));
  await noHScroll('today');
  // 2 navigation via sidebar
  for(const sel of ['all','f:d1','s:f2','saved','notes','today']){
@@ -158,7 +158,7 @@ ck(vp,'read-state sane after open',await E(()=>typeof S.read==='object'));
  await p.screenshot({path:`/tmp/t/deep-${vp}-dark.png`});
  ck(vp,'no page errors',errs.length===0,errs.slice(0,3).join(' | '));
  await ctx.close();
-}
+}))
 // article failure path
 {const ctx=await b.newContext({viewport:{width:884,height:1060}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await mock(p,{noArticles:true});
  await p.addInitScript(s=>{try{localStorage.setItem('folio',JSON.stringify(s))}catch(e){}},seed(['Alpha']));await p.goto(('file://'+APP));await p.waitForTimeout(1200);

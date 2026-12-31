@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><style>main{padding:18px 14px 30px;display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;align-items:start}
+.c{aspect-ratio:3/4.35;overflow:hidden;border-radius:4px 7px 7px 4px;color:#fff!important;background:var(--deep);box-shadow:0 1px 2px #0005,0 12px 22px -10px #0008;container-type:inline-size}
+.c::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0004 0 2px,#fff4 3px,#fff0 9px);pointer-events:none}
+.c .pic{position:absolute;inset:0}.c .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0009,#0000 32%,#0000 42%,#000d 88%)}
+.c b{position:absolute;inset:7px 8px auto;text-align:center;font:400 var(--m)/1 var(--disp);white-space:nowrap;text-shadow:0 1px 8px #0006}
+.c .ho{position:absolute;inset:auto 12px 12px}.c h3{font-size:15.5px;line-height:1.2;text-shadow:0 1px 6px #000a}.c small,.c small i{color:#f3e3b8}.c small{margin-top:6px;font-size:11.5px}
+.c.w{grid-column:1/-1;aspect-ratio:1/1.16}.c.w h2{font-size:clamp(27px,7.9vw,32px)}.c.w .ho{inset:auto 18px 18px}.c.w h2{text-shadow:0 1px 10px #0009}.c.w b{inset:12px 14px auto}.c.w small{font-size:13px;margin-top:8px}
+.c.x{background:var(--deep)}.c.x.o{background:var(--g);color:var(--gi)!important}.c.x .ho{inset:62px 14px 14px;text-align:center;display:flex;flex-direction:column;justify-content:center}.c.x h3{font:400 23px/1.06 var(--disp);text-shadow:none}.c.x.o small,.c.x.o small i{color:var(--gi)}.c.x::before{content:"";position:absolute;inset:7px;border:1px solid currentColor;opacity:.5;border-radius:2px}.c.x b{top:16px;text-shadow:none}
+.voice{grid-column:1/-1;padding:4px 2px 0}
+@media(max-width:340px){.c h3{font-size:12.5px!important}.c.x h3{font-size:18px!important}.c small{font-size:10.5px}}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script src="tint.js"></script><script>const cv=(i,k='')=>{const s=G(i),w=/w/.test(k),W=w?innerWidth-56:(innerWidth-42)/2-18,n=s.s.length;return A(i,'c '+k,pic(i,0)+`<b aria-hidden="true" style="--m:${Math.min(w?92:52,W/(n*.43))}px">${esc(s.s)}</b><span class="ho">${H(i,w?2:3)}<small dir="ltr">${s.ago} ago${s.more?` · on ${s.more} other sites`.replace('1 other sites','1 other site'):''}</small></span>`)};
+mount('<main><p class="voice">On the stand this morning</p>'+cv(9,'w')+cv(1)+cv(12)+cv(6,'x o')+cv(21)+cv(10,'w')+cv(2)+cv(17,'x')+cv(7)+cv(22)+cv(16,'w')+cv(3)+cv(18)+cv(20,'x')+cv(15)+cv(8,'x o')+cv(19)+'</main>');
+focusPhotos()</script></body></html>

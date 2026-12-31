@@ -31,6 +31,8 @@ const live = () => fs.existsSync(DOCS) ? DOCS : WWW;
 
 /* Write one file. If it is a live copy, its twin gets the same bytes. A fixture touches neither live copy. */
 const write = (p, obj) => {
+ /* the lines a site repeats in every story travel with the issue (scripts/rules/lines.json; the app's cleaner reads them), so a new one reaches every phone without a new app */
+ if (isLive(p) && obj && obj.editions) try { obj.lines = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../rules/lines.json'), 'utf8')) } catch (e) {}
  const s = JSON.stringify(obj, null, 1);
  fs.writeFileSync(p, s);
  if (!isLive(p)) return;

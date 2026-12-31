@@ -228,10 +228,9 @@ public class CyBgWorker extends Worker {
                     CyExtras.updateWidgets(ctx);
                     CyExtras.saveHeadlines(ctx, h, true);
                     JSONArray brk = new JSONArray();
-                    java.util.regex.Pattern bp = java.util.regex.Pattern.compile("\\b(breaking(?! bad)|just in|developing)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
                     for (Item it : all) {
                         if (brk.length() >= CyWidgets.TICK_N) break;
-                        if (it.title.length() == 0 || !bp.matcher(it.title).find()) continue;
+                        if (it.title.length() == 0 || !BIG_BRK.matcher(it.title).find()) continue;
                         JSONObject bo = new JSONObject();
                         bo.put("title", it.title);
                         bo.put("link", it.link);
@@ -256,7 +255,8 @@ public class CyBgWorker extends Worker {
     private static final int BIG_PER_DAY = 3;
     private static final Set<String> BIG_STOP = new HashSet<String>(java.util.Arrays.asList(
         "with from that this have will after over into about their they been were what when your more than them says said just also could would news".split(" ")));
-    private static final java.util.regex.Pattern BIG_BRK = java.util.regex.Pattern.compile("\\b(breaking(?! bad)|just in)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    // only a label the publisher set at the start of the headline ("Breaking: ...", "BREAKING ..."): a "record-breaking" darts player or "developing countries" is not breaking news
+    private static final java.util.regex.Pattern BIG_BRK = java.util.regex.Pattern.compile("^\\W*(?:(?:breaking(?: news)?|just in|developing)(?:\\s*[:|!]|\\s+[-\u2013\u2014]\\s)|(?-i:BREAKING)\\b)", java.util.regex.Pattern.CASE_INSENSITIVE);
 
     static Set<String> bigWords(String title) {
         Set<String> t = new HashSet<String>();

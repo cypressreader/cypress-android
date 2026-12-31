@@ -1,4 +1,4 @@
-/* Settings and reader UX: the "Aa" appearance popover in the reader bar, the live sample passage on the Reading page, developer tools folded away, and "Reset appearance and reading settings" that keeps feeds, folders, saved stories and highlights. */
+/* Settings and reader UX: the "Aa" appearance popover in the reader bar, the live sample passage on the Reading page, the support rows in one group, and "Reset look and reading" that keeps feeds, folders, saved stories and highlights. */
 const {APP}=require('./env');const {mock,seed,PW}=require('./mock');const {chromium}=require(PW);
 let bad=0,n=0;const ck=(nm,ok,x)=>{n++;if(!ok){bad++;console.log('FAIL',nm,x||'')}else console.log('ok',nm)};
 const P=k=>'<p>'+('Paragraph '+k+' of the story with enough ordinary words to make a real paragraph for reading. ').repeat(6)+'</p>';
@@ -43,22 +43,21 @@ const P=k=>'<p>'+('Paragraph '+k+' of the story with enough ordinary words to ma
   ck(t+'the sample passage sits on the Reading page',pv.inPage);
   ck(t+'the sample follows size, spacing and font ('+pv.b2.fs+', '+pv.b2.ff+')',pv.same&&/Garamond/i.test(pv.b2.ff),JSON.stringify(pv));
   ck(t+'the sample follows alignment',/^(left|start)$/.test(pv.c2.ta)&&pv.a.ta===(W<640?'start':'justify'),JSON.stringify([pv.a.ta,pv.c2.ta]));
-  /* diagnostics folded away */
+  /* the support rows stand in their own group */
   await p.evaluate(()=>{setShow('about')});await p.waitForTimeout(300);
-  const dv=await p.evaluate(()=>{const d=[...document.querySelectorAll('#sp-about details.sdev')].find(x=>/Diagnostics/.test(x.querySelector('summary').textContent))/* Keyboard and Diagnostics are separate folded groups now */;const ids=['diagb','schkb'].map(i=>{const e=document.getElementById(i);return !!e&&!!e.closest('details.sdev')});return {has:!!d,open:d&&d.open,sum:d&&d.querySelector('summary').textContent.trim(),ids,sup:(()=>{const e=document.getElementById('diagb');return e&&e.getBoundingClientRect().width>0})()}});
-  ck(t+'the developer rows live in their own "Developer and diagnostics" group',dv.has&&/Diagnostics/.test(dv.sum)&&dv.ids.every(Boolean),JSON.stringify(dv));
+  const dv=await p.evaluate(()=>['diagb','schkb','junkb'].map(i=>{const g=document.getElementById(i).closest('.sgw');return g&&g.querySelector('.sct').textContent}));
+  ck(t+'the rows for support stand in their own group',dv.every(x=>x==='For support'),JSON.stringify(dv));
   /* reset appearance keeps the library */
-  await p.evaluate(()=>{S.theme='forest';S.cvs='gallery';S.font='garamond';S.fs=24;S.hl=S.hl||[];S.saved=['https://w.test/keep'];save()});
+  await p.evaluate(()=>{S.theme='forest';S.cvs='gallery';S.font='garamond';S.fs=24;S.sch='dark';S.nroom=true;S.rl='sides';S.splitm='always';S.sideh='always';S.pfn=50;S.txo=true;S.hl=S.hl||[];S.saved=['https://w.test/keep'];save()});
   const before=await p.evaluate(()=>({feeds:S.feeds.length,saved:S.saved.length}));
-  await p.evaluate(()=>{document.querySelector('#sp-about details.smore').open=true;const d=[...document.querySelectorAll('#sp-about details.sdev')].find(x=>/Diagnostics/.test(x.querySelector('summary').textContent))/* Keyboard and Diagnostics are separate folded groups now */;});
   await p.click('#resetlookb');await p.waitForTimeout(300);
   const dlg=await p.evaluate(()=>{const d=document.getElementById('ask');return d&&d.open?d.querySelector('h3').textContent:null});
-  ck(t+'Reset asks first',/Reset appearance/.test(dlg||''),dlg);
+  ck(t+'Reset asks first',/Reset look and reading/.test(dlg||''),dlg);
   await p.evaluate(()=>{const d=document.getElementById('ask');d.querySelector('[data-a="0"]').click()});await p.waitForTimeout(300);
   ck(t+'cancelling changes nothing',(await p.evaluate(()=>S.theme))==='forest');
   await p.click('#resetlookb');await p.waitForTimeout(300);await p.evaluate(()=>document.getElementById('ask').querySelector('[data-a="1"]').click());await p.waitForTimeout(800);
-  const af=await p.evaluate(()=>({theme:S.theme,cvs:S.cvs,font:S.font,fs:S.fs,feeds:S.feeds.length,saved:S.saved.length}));
-  ck(t+'Reset puts theme, cover, font and size back to defaults',af.theme===undefined&&af.cvs===undefined&&af.font===undefined&&af.fs===18,JSON.stringify(af));
+  const af=await p.evaluate(()=>({theme:S.theme,cvs:S.cvs,font:S.font,fs:S.fs,feeds:S.feeds.length,saved:S.saved.length,sch:S.sch,left:['nroom','rl','splitm','sideh'].filter(k=>k in S)}));
+  ck(t+'Reset puts theme, cover, font and size back to defaults',af.theme==='halcyon'&&af.sch==='sys'&&!af.left.length&&af.cvs===undefined&&af.font===undefined&&af.fs===18,JSON.stringify(af));
   ck(t+'Reset keeps feeds and saved stories',af.feeds===before.feeds&&af.saved===before.saved,JSON.stringify([af,before]));
   ck(t+'no page errors',!errs.length,errs[0]);await ctx.close()}
  await b.close();console.log(bad?'FAILED '+bad+' of '+n:'settings_ux all '+n+' passed');process.exit(bad?1:0)})();

@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="dress.css"><style>
+main{padding:14px 10px 34px}
+/* one group = one card. --p is the one inner margin everything lines up on */
+.g{--p:20px;--hl:var(--ln);position:relative;background:var(--pn);border-radius:24px;overflow:hidden;margin-top:16px;box-shadow:0 1px 1px #3a2c0a0f,0 10px 26px -12px #3a2c0a38}.g:first-child{margin-top:0}
+:root[data-dark] .g{box-shadow:none}
+:root:not([data-site]) .g{--c:#175038!important;--cn:#e6c477!important}
+.hd{display:block;padding:20px var(--p) 16px}
+.hd h2{font:var(--wf);font-size:min(var(--z),calc(var(--z)*100vw/412px));line-height:1.02;letter-spacing:-.028em;white-space:nowrap;color:var(--c);margin-left:-.03em}:root[data-dark] .hd h2{color:var(--cn)}
+.hd span{display:block;margin-top:8px;font:500 13px/1.3 var(--sans);color:var(--mut)}
+a.s:focus-visible{outline-offset:-4px;border-radius:24px}
+h3{font:700 17.5px/1.23 var(--sans);letter-spacing:-.014em;text-wrap:pretty}
+small{margin-top:8px;font-size:12.5px}
+.ld h3{font:800 clamp(24px,7.4vw,31px)/1.1 SourceS;letter-spacing:-.021em;text-wrap:balance}.ld small{margin-top:10px}
+.ld .q,.q{display:block}.ld .q{padding:16px var(--p) 20px}
+.ld .pic{height:min(62vw,320px)}
+.r{display:grid!important;grid-template-columns:1fr auto;gap:16px;align-items:center;margin:0 var(--p);padding:16px 0;border-top:1px solid var(--hl)}.r:last-child{padding-bottom:20px}.r .pic{width:92px;height:92px;border-radius:14px}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 var(--p);padding:20px 0 18px;border-top:1px solid var(--hl)}.tw .pic{height:min(34vw,180px);border-radius:14px}.tw .q{padding-top:11px}.tw h3{font-size:16.5px}
+/* solid groups */
+.so{background:var(--c);--hl:#ffffff3d;box-shadow:0 14px 30px -14px color-mix(in srgb,var(--c) 70%,#0000)}.so :is(h3,.hd h2){color:#fff!important}.so :is(small,small i,.hd span){color:#fff}
+:root[data-site] .fo .hd h2{color:var(--ink)}
+:root:not([data-site]) .so .hd h2{color:#f0cf87!important}:root[data-dark]:not([data-site]) .so{background:#1f5e42}
+:root:not([data-site]) .so.au{background:#e0b85f;--hl:#0c281a47}:root[data-dark]:not([data-site]) .so.au{background:#d3ab55}:root:not([data-site]) .so.au :is(h3,.hd h2,.hd span,small,small i){color:#0c281a!important}
+/* no photos in the group: the headline is the picture */
+.big .ld h3{font:900 clamp(29px,9.6vw,41px)/1.03 SourceS;letter-spacing:-.028em}.big .ld .q{padding:4px var(--p) 22px}.big .r h3{font:800 clamp(19px,5.6vw,23px)/1.15 SourceS;letter-spacing:-.018em}
+/* one story: photo on the left, full height */
+.one a{display:grid!important;grid-template-columns:43% 1fr;min-height:232px}.one .pic{height:100%}.one .pic img{position:absolute;inset:0}.one .q{padding:20px 16px 18px 18px;align-self:center}.one .wm{font:var(--wf);font-size:min(24px,5.9vw);letter-spacing:-.02em;color:var(--c);margin-bottom:11px}:root[data-dark] .one .wm{color:var(--cn)}.one h3{font:800 clamp(19px,5.7vw,24px)/1.13 SourceS;letter-spacing:-.018em;text-wrap:balance}
+/* a folder of single stories: photos first, each site's own lettering */
+.fo .r{grid-template-columns:auto 1fr}.fo .r .pic{width:116px;height:116px}.fo .wm{font:var(--wf);color:var(--c);margin-bottom:6px;line-height:1.1}:root[data-dark] .fo .wm{color:var(--cn)}
+.pr .tw{border:0;padding:2px 0 22px;gap:12px}.pr .tw .pic{height:min(58vw,300px);border-radius:16px}.pr h3{font:800 20px/1.14 SourceS;letter-spacing:-.016em}
+.top1>.hd{padding-bottom:0}.top1 .ld .q{padding-top:10px}
+.hf .ld .q{padding:0 var(--p) 16px}.hf .ld+.r{border-top:0;padding-top:20px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:340px){h3{hyphens:manual!important}.ld h3{font-size:24px!important}.big .ld h3{font-size:28px!important}.one h3,.big .r h3{font-size:18.5px!important}.tw h3{font-size:15.5px!important}.g{--p:16px;border-radius:20px}.r{gap:12px}.r .pic{width:72px;height:72px}.fo .r .pic{width:80px;height:80px}.fo .wm{zoom:.86}.pr h3{font-size:17px!important}.tw{gap:12px}.one a{min-height:200px}.one .q{padding:16px 10px 16px 13px}}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script src="tint.js"></script><script src="dress.js"></script><script>
+const q=(i,w)=>`<span class="q">${w?W(i):`<span class="vh">${esc(G(i).s)}: </span>`}${H(i,3)}${ago(i).replace(' <i>· ','&nbsp;· <i>')}</span>`,
+ hd=(n,z,k,i)=>`<div class="hd"><h2 style="--z:${z}px">${esc(n)}</h2><span>${k} stories</span></div>`,
+ ld=i=>X(i,'ld',pic(i,0)+q(i)),lh=i=>X(i,'ld',q(i)+pic(i,0)),r=i=>X(i,'r',q(i)+pic(i,0)),l=i=>X(i,'r',pic(i,0)+q(i,1)),
+ tw=(...a)=>`<div class="tw">${a.map(i=>X(i,'',pic(i,0)+q(i))).join('')}</div>`,
+ g=(c,i,h)=>`<section class="g ${c}" style="${V(i)}">${h}</section>`,
+ own=(i,z,k)=>hd(G(i).s,z,k,i);
+mount('<main>'
++g('so',1,own(1,50,3)+ld(1)+r(3)+r(6))
++g('one',2,X(2,'',pic(2,0)+q(2,1)))
++g('top1',9,X(9,'ld',pic(9,0)).replace('</a>','')+own(9,54,4)+q(9)+'</a>'+tw(7,21)+r(0))
++g('so au big',14,own(14,52,3)+ld(14)+r(8)+r(17))
++g('fo',10,hd('Tech',56,3,10).replace('<h2 style="','<h2 style="font-family:Literata;font-weight:700;')+l(10)+l(18)+l(22))
++g('so pr',12,own(12,50,2)+tw(12,15))
++g('hf',16,own(16,43,2)+lh(16)+r(19))
++'</main>');focusPhotos()</script></body></html>

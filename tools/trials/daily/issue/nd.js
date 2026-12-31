@@ -1,0 +1,14 @@
+// node nd.js day|dark [now]  -> ND-<mode>[-now].png tall picture of the whole Daily (cover first)
+const B=require('./bench2/bench-new.js'),fs=require('fs');(async()=>{const [,,m,now]=process.argv,b=await B.open({vw:'phone',wait:5000,app:__dirname+'/snap.html',dark:m==='dark'}),p=b.page,W=t=>p.waitForTimeout(t);p.on('pageerror',e=>console.log('ERR',e.message));
+await p.addStyleTag({content:'pf-i img,pf-i>*{transform:none!important;translate:none!important;animation:none!important}'});await p.evaluate(()=>{S.sel='today';render()});await W(2500);
+const go=()=>p.evaluate(async()=>{const m=document.querySelector('main');for(let i=0;i<20;i++){m.scrollTop+=700;await new Promise(r=>setTimeout(r,90))}});await go();
+if(now){await p.evaluate(()=>{const x=[...document.querySelectorAll('#grid button')].find(x=>/^Show \d+ more/.test(x.textContent));x&&x.click()});await W(900);await go();await p.evaluate(()=>document.activeElement.blur())}
+else{await p.addStyleTag({content:fs.readFileSync(__dirname+'/nd.css','utf8')});console.log(await p.evaluate(fs.readFileSync(__dirname+'/nd-build.js','utf8')));await W(3500);await p.evaluate(async()=>{for(let k=0;k<4;k++){const b=[...document.querySelectorAll('.ND img')].filter(i=>i.complete&&!i.naturalWidth);if(!b.length)break;b.forEach(i=>{const s=i.src;i.src='';i.src=s});await new Promise(r=>setTimeout(r,2500))}});console.log('broken',await p.evaluate(()=>[...document.querySelectorAll('.ND img')].filter(i=>!i.naturalWidth).length));await go();await W(800)}
+const [X,V,H,T]=await p.evaluate(()=>{const mn=document.querySelector('main');[...document.querySelectorAll('body *')].forEach(e=>{const c=getComputedStyle(e);if((c.position==='fixed'||c.position==='sticky')&&e.offsetHeight<170&&!e.contains(mn))e.style.setProperty('visibility','hidden','important')});const r=mn.getBoundingClientRect();return[r.left,r.width,mn.scrollHeight,Math.max(r.top,0)]});
+const vh=p.viewportSize().height,step=600,off=T+140;const {execFileSync}=require('child_process');const L=[];for(let y=0,F=0;y<H;y+=F){F=y?step:vh-T-90;const at=await p.evaluate(y=>{const m=document.querySelector('main');m.scrollTop=y;return m.scrollTop},Math.max(0,y-140));await W(170);const top=T+(y-at);const h=Math.min(F,vh-top,H-y);if(h<=0)break;const f=__dirname+'/nd-tmp/'+m+(now||'')+L.length+'.png';await p.screenshot({path:f,clip:{x:X,y:top,width:V,height:h}});L.push(f)}
+fs.writeFileSync(__dirname+'/nd-tmp/'+m+(now||'')+'.txt',L.join('\n'));await b.close();
+execFileSync('python3',['-c',`from PIL import Image
+L=[Image.open(l).convert('RGB') for l in open('${__dirname}/nd-tmp/${m}${now||''}.txt').read().split()]
+o=Image.new('RGB',(L[0].width,sum(i.height for i in L)));y=0
+for i in L:o.paste(i,(0,y));y+=i.height
+o.save('${__dirname}/ND-${m}${now?'-now':''}.png');print(o.size)`],{stdio:'inherit'})})()

@@ -1,0 +1,22 @@
+/* shared by the three photo-led versions */
+:root{--g:#dbb45f;--gi:#0c281a;--deep:#123524;--wash:#f8edd2;--gb:#efd08a}
+:root[data-dark]{--g:#c39a45;--deep:#17442f;--wash:#1b2b20;--gb:#e2c27a}
+main{display:block}
+a.s{color:inherit;text-decoration:none;display:block;position:relative;-webkit-tap-highlight-color:transparent;transition:opacity .3s}
+a.s:focus-visible{outline:3px solid var(--g);outline-offset:3px;border-radius:12px}
+a.s.read :is(h2,h3,p,small){opacity:.68}a.s.read img{filter:saturate(.35);opacity:.8}
+h2,h3{font-weight:400;text-wrap:balance;overflow-wrap:break-word}
+h2{font-family:var(--disp);font-size:clamp(33px,10.2vw,42px);line-height:1.03;letter-spacing:-.005em}
+h3{font:600 18.5px/1.24 var(--text)}
+p{font:400 15.5px/1.45 var(--text)}
+small{display:block;font:600 12.5px/1.35 var(--sans);color:var(--goldtx)}small i{white-space:nowrap;font-style:normal;font-weight:500;color:var(--mut)}
+.on small,.on small i{color:var(--gb)}.gold small,.gold small i{color:var(--gi)}
+[dir=rtl]{text-align:right}
+.voice{font:italic 400 30px/1.1 var(--disp);color:var(--ink)}
+.pic{overflow:hidden;position:relative}.pic img{will-change:transform}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.pic.mv img{height:112%;animation:mv linear both;animation-timeline:view()}@keyframes mv{from{transform:translateY(-10.5%)}to{transform:none}}}}
+
+/* the app's own night: deep green, not black */
+:root[data-dark]{--bg:#0d2618;--pn:#143423;--ln:#2a4a37;--deep:#1c4d35;--wash:#17382a;--mut:#b3b5a2}
+:root[data-dark] a.s.half,:root[data-dark] a.s.side{--x:1}
+@media(max-width:340px){h3{font-size:16px!important;hyphens:auto}}

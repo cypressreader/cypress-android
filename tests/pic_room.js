@@ -14,7 +14,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,JSON.stringify(
     S.cvs='auto';S.sel='today';S.cvt={n:0,t:'photo',p:''};save();render();await w(1800);
     const c=document.querySelector('.dcov'),a=c&&c.querySelector('.dcv-art'),l=c&&c.querySelector('.dcv-lead small');if(!a||!l)return{none:1};
     const A=a.getBoundingClientRect(),L=l.getBoundingClientRect();return{t:c.querySelector('.dcv-lead h2').textContent.slice(0,30),wide:c.classList.contains('dcv-wide'),gap:Math.round(L.top-A.bottom),pic:[Math.round(A.width),Math.round(A.height)]}},t);
-   ck(T+'cover, '+k+': the picture reaches down to the words, and stays clear of them',r.wide&&r.gap>=0&&r.gap<=32,r)}
+   ck(T+'cover, '+k+': the picture reaches down to the words, and stays clear of them',r.wide&&r.gap>=0&&r.gap<=56/* the photo melts into the green (30 Dec), so the words may start a little lower */,r)}
   for(const rtl of [0,1])for(const n of [1,4,7]){
    const r=await p.evaluate(async([rtl,n])=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),f=S.feeds[0],
      t=rtl?'قال المتحدث باسم المجلس إن الاجتماع ناقش آخر التطورات في المدينة وأكد ضرورة التوصل إلى اتفاق':'Officials said the plan would move ahead despite questions about cost and timing, and several people close to the talks agreed';

@@ -25,7 +25,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
   S.txo=true;txoApply();o.cleared=items[f.id].every(a=>!a.img);o.cls=document.documentElement.classList.contains('txo');
   S.txo=false;txoApply();o.back=items[f.id].every(a=>!!a.img);o.clsOff=!document.documentElement.classList.contains('txo');
   return o});
- ck('quiet day says so with the facts',/A quiet (morning|evening) — 8 stories, all worth your time\./.test(r.quiet),r.quiet);ck('busy day gets the normal line',r.busy==='');
+ ck('quiet day says so with the facts',/8 stories this (morning|evening), all worth your time\./.test(r.quiet),r.quiet);ck('busy day gets the normal line',r.busy==='');
  ck('only genuine progress resurfaces, max 3, bounce and thumbs-down excluded',r.first.length===3&&!/[237]/.test(r.first)&&!/[3]/.test(r.first),r.first);
  ck('same edition keeps the same list',r.again===r.first,r.again);
  ck('next edition shows what is left, never the same ones again',r.next.split('').every(c=>!r.first.includes(c)),r.next+' vs '+r.first);

@@ -12,19 +12,19 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x||'')}else con
    const g=document.querySelector('#grid'),cv=g.querySelector(':scope>.dcov'),o={};
    o.cover=!!cv;o.noPane=!g.querySelector('.d2,.d2l,.d2r');
    const main=document.querySelector('main').getBoundingClientRect(),cr=cv?cv.getBoundingClientRect():{width:0,height:0};
-   o.bleed=cr.width>=Math.min(main.width,720)-4;/* the cover is capped at 720px and centered on wide screens */o.tall=cr.height>=Math.min(innerHeight*.6,500);o.cls=cv&&cv.className.includes('dct-'+t);
-   let nx=cv&&cv.nextElementSibling;if(nx&&nx.classList.contains('dcv-low'))nx=nx.nextElementSibling;/* covers 1: on a phone the smaller headlines stand between the two */o.meta=!!(nx&&nx.classList.contains('dmeta'));
-   o.metaH=nx?nx.getBoundingClientRect().height:999;
+   o.bleed=cr.width>=Math.min(main.width-(edOn()?32:0),720)-4;/* Cypress: a rounded card lined up with the story cards, 30 Dec 2026 *//* the cover is capped at 720px and centered on wide screens */o.tall=cr.height>=Math.min(innerHeight*.6,500);o.cls=cv&&cv.className.includes('dct-'+t);
+   let nx=cv&&cv.nextElementSibling;if(nx&&nx.classList.contains('dcv-low'))nx=nx.nextElementSibling;/* covers 1: on a phone the smaller headlines stand between the two *//* road to 9, 30 Dec 2026: the news comes right after the cover, and the quiet line stands after the front page's stories */const dm=g.querySelector(':scope>.dmeta');o.meta=!!(nx&&nx.matches('.dsec2,.eds')&&dm&&g.querySelectorAll('.dmeta').length===1&&nx.compareDocumentPosition(dm)&4);
+   o.metaH=dm?dm.getBoundingClientRect().height:999;
    o.loose=[...g.querySelectorAll(':scope>.dateline,:scope>.dexp,:scope>.dtd,:scope>.dgp')].length;
    o.btns=[...g.querySelectorAll('.dmeta .dma .dexp')].filter(b=>{const r=b.getBoundingClientRect();return r.width>20&&r.height>10&&r.right<=innerWidth+1&&r.left>=0}).length;
    const lead=cur[0];o.once=[...g.querySelectorAll('.droy, .droy-k')].length===0&&[...g.querySelectorAll('a,h2,h3')].filter(a=>!cv.contains(a)&&a.textContent.trim()===lead.title).length===0;
-   o.names=[...g.querySelectorAll('.dmeta .dma .dexp')].map(b=>b.textContent+'/'+(b.getAttribute('aria-label')||'')).join('|');const d=g.querySelector('.dmeta details');d&&(d.open=true);await w(100);o.openOk=!d||d.querySelector('.dmb').children.length>=1;
+   o.names=[...g.querySelectorAll('.dmeta .dma .dexp')].map(b=>b.textContent+'/'+(b.getAttribute('aria-label')||'')).join('|');const d=g.querySelector('.dmeta details');o.ed=edOn();o.ten=!!(d&&d.querySelector('[data-ten]'));d&&(d.open=true);await w(100);o.openOk=!d||d.querySelector('.dmb').children.length>=1;
    return o},[t]);
   const tag='['+W+' '+t+'] ';
   ck(tag+'cover is full-bleed and leads',r.cover&&r.bleed&&r.tall&&r.noPane&&r.cls,JSON.stringify(r));
-  ck(tag+'admin chrome is one quiet line',r.meta&&r.metaH<200&&r.loose===0&&r.btns===1,JSON.stringify(r));/* one action on the line, the rest under More */
+  ck(tag+'admin chrome is one quiet line',r.meta&&r.metaH<200&&r.loose===0&&r.btns===(r.ed?0:1),JSON.stringify(r));/* one action on the line, the rest under More */
   ck(tag+'Share cover is still under More',await p.evaluate(()=>!!document.querySelector('.dmeta details [data-edshare]')));
-  ck(tag+'the 10-minute version is there without opening anything: '+r.names,/10-minute version/.test(r.names));ck(tag+'rest folds away',r.openOk);ck(tag+'cover story appears once',r.once);ck(tag+'no page errors',errs.length===0,errs.join('|'));
+  /* 30 Dec 2026, four experts: in the planned Daily (Cypress) it stands inside the closed line 'More in this edition' */ck(tag+'the 10-minute version is there'+(r.ed?' under More in this edition':' without opening anything: '+r.names),r.ed?r.ten:/10-minute version/.test(r.names));ck(tag+'rest folds away',r.openOk);ck(tag+'cover story appears once',r.once);ck(tag+'no page errors',errs.length===0,errs.join('|'));
   await p.close();
  }
  await b.close();console.log(bad?'FAILED '+bad:'cover_lead all passed');process.exit(bad?1:0);

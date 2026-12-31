@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="dress.css"><style>
+/* one grid, two columns, one gap, one corner, one headline voice */
+main,.sp{display:grid;grid-template-columns:1fr 1fr;gap:10px}main{padding-top:4px}
+main>.w,main>.hd,.sp{grid-column:1/-1}
+.card{margin:0;border-radius:14px;display:flex!important;flex-direction:column}
+.hd{font:900 clamp(29px,8.4vw,36px)/1.05 SourceS,serif;letter-spacing:-.025em;padding:26px 4px 4px;text-wrap:balance}.hd:first-child{padding-top:14px}
+h2,h3{font-family:SourceS,serif;font-weight:800;letter-spacing:-.014em}h2{font-size:clamp(25px,7.2vw,31px);line-height:1.1}h3{font-size:18px;line-height:1.17;text-wrap:pretty}
+.big h3{font-size:22px;line-height:1.13;text-wrap:pretty}
+.wm{font:var(--wf);line-height:1.1;color:var(--c)}:root[data-dark] .wm{color:var(--cn)}
+.h .wm{zoom:.84}
+.q{display:flex;flex-direction:column;padding:16px 17px 16px;position:relative}.q :is(h2,h3){margin-top:7px}.q p{margin-top:9px;color:var(--mut)}.q small{margin-top:auto;padding-top:11px}
+.h .q{padding:13px 13px 13px}.h .q small{padding-top:9px}
+.card>.pic{flex:none}.pic img{position:absolute;inset:0}
+/* dark surfaces: the photo runs into the color */
+.o{background:var(--t);color:#fff!important}:root .o .wm{color:#fff}.o :is(p,small,small i){color:#ffffffde}
+.hero .pic{height:min(70vw,340px)}.hero.fade .pic::after,.half .pic::after{content:"";position:absolute;inset:auto 0 -1px;height:30%;background:linear-gradient(#0000,var(--t))}.hero.fade .pic{height:min(60vw,320px)}.hero.fade .q{margin-top:-4px;padding-top:0}
+.head .pic{height:min(56vw,300px)}
+.sea .pic{height:min(53vw,280px)}.sea .pic::after{content:"";position:absolute;inset:50% 0 -1px;background:linear-gradient(#0000,color-mix(in srgb,var(--t) 92%,#0000) 55%,var(--t))}.sea .q{margin-top:-52px;padding-top:0}
+.half{min-height:min(79vw,400px)}.half .pic{position:absolute;inset:0;height:72%}.half .q{margin-top:auto;padding-top:0}.half .pic::after{height:62%}
+/* wide and short: the photo stops on the same line the columns do */
+.wd{display:grid!important;grid-template-columns:1fr 1fr;column-gap:10px;min-height:186px}.wd .q{padding:14px 14px 13px 5px}.wd .wm{zoom:.84}.wd .pic{height:auto;order:0}.wd.fl .q{order:-1;padding:14px 5px 13px 14px}
+.gr.tall h3{font-size:25px;line-height:1.12}.h small i{display:block}small b{font-weight:500}.h small b{display:none}.h small i::first-letter{text-transform:uppercase}
+/* tall beside two */
+.sp{grid-template-rows:auto 1fr;grid-auto-flow:dense}.tl{grid-row:span 2}.rt{grid-column:2}
+.tl .pic{flex:1!important;min-height:200px}.sm .pic{height:min(27vw,150px)}
+/* words only */
+.tile{background:var(--c);color:#fff!important}.tile .q{flex:1}:root .tile .wm{color:#fff}.tile :is(p,small,small i){color:#fff}
+:root:not([data-site]) .gr{background:#175038}:root:not([data-site]) .gr .wm{color:#f0cf87}:root[data-dark]:not([data-site]) .gr{background:#1f6044}
+:root:not([data-site]) .au{background:var(--g);color:#0c281a!important}:root:not([data-site]) .au :is(.wm,p,small,small i){color:#0c281a}
+.tile.w .q{padding:22px 20px 18px}.tile.w h2{font-size:clamp(29px,8.8vw,38px);line-height:1.05;margin-top:10px}.tile.w p{margin-top:12px}
+/* too narrow for halves: they stack, and the small ones become wide and short */
+@media(max-width:349px){.sp{display:contents}main{grid-template-columns:1fr}.rt{grid-column:auto}h3,.big h3{font-size:19px!important;hyphens:manual}
+.tl .pic{height:58vw;flex:none!important}.sm{display:grid!important;grid-template-columns:104px 1fr;align-items:start}.sm .pic{height:104px;margin:13px 0 0 13px;border-radius:8px}.half{min-height:300px}
+.wd{grid-template-columns:1fr}.wd .pic{height:46vw;order:-1!important}.wd .q,.wd.fl .q{padding:13px;order:0}}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script src="tint.js"></script><script src="dress.js"></script><script>
+const ag=i=>ago(i).replace('· also','<b>· </b>also'),q=(i,n,k)=>`<span class="q">${W(i)}${H(i,n)}${k?P(i):''}${ag(i)}</span>`,sz=i=>G(i).t.length<56?' big':'',
+hero=(i,c='')=>X(i,'card w hero '+c,pic(i,0)+q(i,2)),head=i=>X(i,'card w head',q(i,2)+pic(i,0)),sea=i=>X(i,'card w o sea',pic(i,0)+q(i,2)),
+wd=(i,c='')=>X(i,'card w wd '+c,pic(i,0)+q(i,3)),tall=(i,c='')=>X(i,'card h tl '+c+sz(i),pic(i,0)+q(i,3)),sm=i=>X(i,'card h sm',pic(i,0)+q(i,3)),
+tile=(i,c)=>X(i,'card h tile '+c+sz(i),q(i,3)),half=i=>X(i,'card h half o',pic(i,0)+q(i,3)),words=(i,c)=>X(i,'card w tile '+c,q(i,2,1)),
+sp=(...a)=>`<div class="sp">${a.join('')}</div>`,hd=t=>`<div class="hd">${t}</div>`;
+mount('<main>'+hd('The Last Three Hours')+hero(1,'o fade')+sp(tall(2),sm(3),tile(11,'au'))+hero(9)+wd(7)
++hd('Four Hours Ago')+sp(tall(10,'rt'),sm(21),tile(14,'gr'))+words(6,'au')
++hd('Five Hours Ago and Earlier')+head(12)+half(15)+tile(17,'gr tall')+sea(18)+sp(tall(19),sm(22),tile(20,'au'))+wd(16,'fl')+'</main>');
+focusPhotos()</script></body></html>

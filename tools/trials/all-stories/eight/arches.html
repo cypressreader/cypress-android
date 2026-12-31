@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><style>main{padding:26px 20px 44px}main>*+*{margin-top:46px}
+.a{text-align:center}.a .f{display:block;position:relative;width:min(76vw,310px);margin:auto}.a .pic{height:min(96vw,392px);border-radius:999px 999px 14px 14px}.f::before{content:"";position:absolute;inset:-9px;border:1.5px solid var(--g);border-radius:999px 999px 22px 22px}
+.a h2{margin-top:26px}.a p{margin:10px auto 0;color:var(--mut);max-width:34ch}.a small{margin-top:10px}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:center}.tw .pic{height:min(54vw,226px);border-radius:999px 999px 10px 10px}.tw .s:last-child .pic{border-radius:10px 10px 999px 999px}.tw h3{margin-top:14px;font-size:17px}.tw small{margin-top:7px}
+.ci{display:grid!important;grid-template-columns:132px 1fr;gap:18px;align-items:center}.ci .pic{height:132px;border-radius:50%}.ci small{margin-top:7px}.ci.r{grid-template-columns:1fr 132px}.ci.r .pic{order:2}.ci+.ci{margin-top:22px}
+.lf .f{width:auto}.lf .pic{height:min(66vw,280px);border-radius:0 150px 0 150px}.lf .f::before{display:none}
+.gt{background:var(--deep);color:#f6efdf!important;border-radius:999px 999px 18px 18px;padding:120px 34px 40px;text-align:center}.gt::before{content:"";position:absolute;left:50%;top:34px;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:var(--g)}.gt :is(small,i){color:var(--gb)}.gt small{margin-top:12px}
+.gt.o{background:var(--g);color:var(--gi)!important}.gt.o::before{background:var(--deep)}.gt.o :is(small,i){color:var(--gi)}
+.voice{text-align:center;font-size:36px}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script src="tint.js"></script><script>const a=(i,k='')=>A(i,'a '+k,`<span class="f">${pic(i,!k)}</span>`+H(i,2)+P(i)+meta(i)),tw=(x,y)=>`<div class="tw">${[x,y].map(i=>A(i,'',pic(i,0)+H(i,3)+meta(i))).join('')}</div>`,ci=(i,r='')=>A(i,'ci '+r,pic(i,0)+`<span>${H(i,3)}${meta(i)}</span>`),gt=(i,o='')=>A(i,'gt '+o,H(i,2)+meta(i));
+mount('<main><p class="voice">Wednesday morning</p>'+a(9)+tw(2,12)+ci(21)+ci(1,'r')+a(7,'lf')+gt(17)+a(10)+tw(19,22)+ci(15)+ci(3,'r')+ci(18)+gt(6,'o')+a(16)+a(13,'lf')+'</main>');
+focusPhotos()</script></body></html>

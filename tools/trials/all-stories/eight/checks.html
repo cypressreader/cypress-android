@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Stories</title><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="base.css"><style>main{display:grid;grid-template-columns:1fr 1fr}
+.p{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr;color:var(--x)!important}.p .pic{aspect-ratio:1/1.08;height:auto;min-height:100%}.p .q{background:var(--y);padding:16px 15px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.p.r .q{order:-1}
+.p h3{font:400 var(--z,25px)/1.06 var(--disp)}.p small,.p small i{color:var(--x)}
+.k1{--y:var(--deep);--x:#f6efdf}.k2{--y:var(--g);--x:#0c281a}.k3{--y:var(--pn);--x:var(--ink)}.k4{--y:#7f9a72;--x:#0c1f14}:root[data-dark] .k4{--y:#486b4f;--x:#f6efdf}
+.f{grid-column:1/-1;color:var(--x)!important}.f .pic{height:min(128vw,528px)}.f .q{position:absolute;bottom:0;left:0;width:76%;background:var(--y);padding:20px 18px 20px}.f.r .q{left:auto;right:0}.f h2{font-size:clamp(25px,7.5vw,31px)}.f small{margin-top:10px}.f :is(small,i){color:var(--x)}
+.t{grid-column:1/-1;background:var(--y);color:var(--x)!important;padding:34px 18px 30px}.t h2{font-size:clamp(38px,11.8vw,49px);line-height:1}.t small{margin-top:14px}.t :is(small,i){color:var(--x)}
+@media(max-width:340px){.p h3{font-size:20px!important}.p .q{padding:12px 11px}}
+</style></head><body><script src="stories.js"></script><script src="kit.js"></script><script src="focus.js"></script><script src="base.js"></script><script src="tint.js"></script><script>let n=0;const p=(i,k)=>A(i,`p k${k}${n++%2?' r':''}`,pic(i,0)+`<span class="q">${H(i,3)}${meta(i)}</span>`).replace('href',`style="--z:${G(i).t.length>75?21:G(i).t.length>55?24:28}px" href`),f=(i,k,r='')=>A(i,`f k${k} ${r}`,pic(i)+`<span class="q">${H(i,2)}${meta(i)}</span>`),t=(i,k)=>A(i,`t k${k}`,H(i,2)+meta(i));
+mount('<main>'+f(10,2)+p(1,1)+p(12,3)+p(21,2)+f(7,1,'r')+p(2,4)+p(9,1)+t(6,2)+p(3,3)+p(22,1)+f(19,3)+p(15,2)+p(18,4)+t(17,1)+p(4,2)+p(13,3)+f(16,1,'r')+t(20,2)+'</main>');
+focusPhotos()</script></body></html>

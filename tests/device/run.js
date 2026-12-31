@@ -13,6 +13,8 @@ const PKG = 'com.cypress.reader', OUT = process.env.OUT || 'device-out';
 const COVERFIX = ((fs.readFileSync(path.join(__dirname, 'RUN'), 'utf8').match(/^COVERFIX=(.*)$/m) || [])[1] || '').split(',').map(x => x.trim()).filter(Boolean);
 const ONLY = (process.env.STEPS || (fs.readFileSync(path.join(__dirname, 'RUN'), 'utf8').match(/^STEPS=(.*)$/m) || [])[1] || '').split(',').map(x => x.trim()).filter(Boolean);
 const APPVER = (fs.readFileSync(path.resolve(__dirname, '../../www/index.html'), 'utf8').match(/const APP_VERSION='([^']+)'/) || [])[1] || '';
+/* the tool's wire to the page is cut when the app is installed anew: the step that was using it fails or takes a new one, the steps after it still run */
+process.on('uncaughtException', e => { if (!/ECONNRESET|EPIPE/.test(e.code || '')) { console.error(e); process.exit(1) } console.log('     a connection was cut: ' + e.message) });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 /* real public feeds: the app fetches them itself through the phone's network stack, which a page-level mock cannot fake */
 const SEED = { feeds: [['BBC News', 'https://feeds.bbci.co.uk/news/rss.xml'], ['NPR', 'https://feeds.npr.org/1001/rss.xml'], ['The Verge', 'https://www.theverge.com/rss/index.xml'], ['Ars Technica', 'https://feeds.arstechnica.com/arstechnica/index']].map(([title, url], i) => ({ id: 'f' + i, title, url, folder: '' })), folders: [], sel: 'all', scroll: 'pages', ver: APPVER, smn: 1, intro: false, setall: 1, theme: 'dynamic' };
@@ -362,7 +364,8 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
   await step('backup', async s => {
     await inApp();
     const n = await page.evaluate(() => { window.__bk = 'waiting'; makeBackup().then(o => window.__bk = o, e => window.__bk = String(e)); return S.feeds.length });
-    await tap(/^save$/i, 15000); await sleep(2500); await shot(s, 'saved');
+    /* the keyboard slides in and lifts the button: a tap sent to its old place misses it, so while the button still stands there, tap again */
+    await tap(/^save$/i, 15000); for (let i = 0; i < 4 && await page.evaluate(() => window.__bk) === 'waiting'; i++) { const n = await find(/^save$/i, 1500); if (n) await sx(`input tap ${n.x} ${n.y}`); await sleep(1500) } await shot(s, 'saved');
     if (await page.evaluate(() => window.__bk) !== true) throw new Error('the backup was not written: ' + await page.evaluate(() => window.__bk));
     const f = (await sx('ls -t /sdcard/Download/ | grep -m1 CyPress-backup')).trim(); if (!f) throw new Error('no backup file in Downloads');
     const txt = (await sx(`cat "/sdcard/Download/${f}"`));

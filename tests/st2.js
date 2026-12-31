@@ -30,6 +30,8 @@ for(const [vp,w,h,touch] of VPS){
  /* reading ahead is one story at a time (the rest is the pre-download's job), and the stories here may already be prepared: check it picked the next one */
  ck(vp,'rolling refill reads one story ahead',after>=before&&!!(await E(()=>PF.nextLink)),before+'→'+after);
  // logo pulse shows checkmarks kept
+ /* the list is drawn a batch at a time, by height, and taller photos put fewer stories in the first batch: scroll down for the rest, then count */
+ await E(async()=>{const m=document.querySelector('main');for(let i=0;i<8;i++){m.scrollTop+=700;await new Promise(r=>setTimeout(r,150))}m.scrollTop=0});
  ck(vp,'check marks on ready',await E(()=>document.querySelectorAll('#grid .rdy').length>=8));
  // warm images
  await E(()=>{const d=document.createElement('div');d.innerHTML='<img src="https://x.test/a.jpg"><img src="https://x.test/b.jpg">';window.__w=WARM.length;warmImgs(d,{img:'https://x.test/h.jpg'})});
