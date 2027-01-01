@@ -185,7 +185,7 @@ for(const [vp,w,h] of [['phone',380,820],['fold',884,1060]]){
 
 /* 35 stats, 36 YIR, 40 quote image, 47 update notice */
 {const p=await mk(b,{seedData:seed(SITES,{hl:[{id:'h1',link:'https://alpha.test/story-1',q:'A memorable sentence from the story that I highlighted.',off:0,note:'',t:Date.now(),art:{title:'Alpha story 1',link:'https://alpha.test/story-1',ft:'Alpha',fc:'#2a6'}}],st:{d:{},src:{},tp:{},hr:Array(24).fill(0),fin:{}}})});const E=p.E;
- const clk=await E(()=>{const n=stNow().getTime();const d=k=>{const x=new Date(n-k*864e5);return dayKey(x)};S.st.d[d(0)]={m:24,n:5,f:3};S.st.d[d(1)]={m:12,n:3,f:1};S.st.d[d(2)]={m:40,n:7,f:4};S.st.d[d(9)]={m:5,n:1,f:0};S.st.src={Alpha:9,Beta:5,Gamma:2};S.st.tp={Tech:10};S.st.hr[22]=30;S.st.hr[8]=5;return streaks()});
+ /* 1-15 January the review is of the year before, and the days below would fall in two years: the test reads as on the 21st */const clk=await E(()=>{{const D=Date,n=new D();if(n.getMonth()===0&&n.getDate()<21){const o=(21-n.getDate())*864e5;window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}}}const n=stNow().getTime();const d=k=>{const x=new Date(n-k*864e5);return dayKey(x)};S.st.d[d(0)]={m:24,n:5,f:3};S.st.d[d(1)]={m:12,n:3,f:1};S.st.d[d(2)]={m:40,n:7,f:4};S.st.d[d(9)]={m:5,n:1,f:0};S.st.src={Alpha:9,Beta:5,Gamma:2};S.st.tp={Tech:10};S.st.hr[22]=30;S.st.hr[8]=5;return streaks()});
  ck('stats','streak math',clk.cur===3&&clk.best===3,JSON.stringify(clk));
  // real tracking
  await E(()=>{S.sel='all';render();openReader(cur[0])});await W(1500);ck('stats','open counted',await E(()=>S.st.d[edDay()].n===6&&S.st.src[fof(curA).title]>=1));
