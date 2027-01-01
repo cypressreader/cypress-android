@@ -99,6 +99,7 @@ function choose0(e,ev){
  (e.sections||[]).forEach((s,si)=>{if(NOT_COVER.has(s.name))return;
   (s.stories||[]).forEach((st,ti)=>{if(!ev||(st.n||1)>=3&&FRONT.includes(s.name)&&require('./event').about(st.h||st.t,ev))all.push({st,lead:[si,ti],n:st.n||1,sec:s.name})})});
  if(!all.length)return{step:'type',why:'the edition has no story that may lead'};
+ {/* kept from the last issue only because its page had too few (both.js): never the cover while there is another */const k=all.filter(p=>!p.st.again);if(k.length)all.splice(0,all.length,...k)}
  all.sort((a,b)=>b.n-a.n);
  const top=all[0],near=all.filter(p=>p.n>=top.n-3);
  /* THE BEST PHOTOGRAPH IN THE NEWS PAGES (David, 13 Dec 2026, after a blurred video frame took the cover because it was the
@@ -267,6 +268,7 @@ for(const e of f.editions||[]){
 }
 tintAll(f).catch(x=>console.log('the cover colours could not be read ('+x.message+'), so the covers keep the house green')).then(()=>{
 if(WRITE){f.rev=new Date().toISOString();
+ for(const e of f.editions||[])for(const s of e.sections||[])for(const x of s.stories||[])delete x.again;
  ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
  console.log('written, rev '+f.rev)}
 else console.log('(nothing written - add --write)');

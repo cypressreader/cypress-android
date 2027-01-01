@@ -271,7 +271,7 @@ if(GOT&&OUT){
 if(!SHEET||!VERD){console.error('need --gathered got.json --out dir   (to lay the stories out)\n  or --sheet dir/sheet.json --verdicts v.json [--write]   (to write the verdicts down)');process.exit(1)}
 const sh=JSON.parse(fs.readFileSync(SHEET,'utf8'));
 if(String(sh.date)!==String(f.date)||String(sh.issue)!==String(f.issue)){console.error('the sheet is for '+sh.date+' No. '+sh.issue+' and the edition is '+f.date+' No. '+f.issue+' - nothing written');process.exit(1)}
-LAST=require('./floor').past().find(d=>String(d.issue)!==String(f.issue))||null;
+LAST=require('./both').before(require('./floor').past(true),f);
 const r=applyVerdicts(f,sh.cards,JSON.parse(fs.readFileSync(VERD,'utf8')));
 for(const x of r.refused||[])console.log('  --  #'+x.no+' ['+x.rule+'] '+String(x.title).slice(0,58)+'  -  '+x.why);
 for(const x of r.partial||[])console.log('  -/  #'+x.no+' ['+x.rule+'] taken out of '+x.except.join(', ')+': '+String(x.title).slice(0,46)+(x.why?'  -  '+x.why:''));

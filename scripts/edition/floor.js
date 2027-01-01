@@ -6,9 +6,9 @@ const fs=require('fs'),path=require('path'),{execFileSync}=require('child_proces
 const R=path.resolve(__dirname,'../..'),F='docs/app/world-edition.json',FEW=20;
 const count=d=>(d.editions||[]).map(e=>{const l=(e.sections||[]).flatMap(s=>s.stories||[]);return{name:e.name||e.id,n:l.length,p:l.filter(s=>(s.photo&&s.photo.url)||(s.art&&s.art.url)).length}});
 const mid=l=>{const s=l.slice().sort((a,b)=>a-b);return s.length?s[s.length>>1]:0};
-/* the last seven issues that went live, one per issue number, newest first */
-function past(){const git=(...a)=>execFileSync('git',a,{cwd:R,encoding:'utf8',maxBuffer:1<<27,stdio:['ignore','pipe','ignore']}),seen=new Set(),out=[];
- try{for(const h of git('log','-40','--format=%h','--',F).split('\n').filter(Boolean)){if(out.length>=7)break;try{const d=JSON.parse(git('show',h+':'+F));const k=d.date+'|'+d.issue;if(!seen.has(k)){seen.add(k);out.push(d)}}catch(e){}}}catch(e){}return out}
+/* the last seven issues that went live, one per issue number, newest first; `all`: every build of them, since one number can go out more than once a day */
+function past(all){const git=(...a)=>execFileSync('git',a,{cwd:R,encoding:'utf8',maxBuffer:1<<27,stdio:['ignore','pipe','ignore']}),seen=new Set(),out=[];
+ try{for(const h of git('log','-40','--format=%h','--',F).split('\n').filter(Boolean)){if(out.length>=7)break;try{const d=JSON.parse(git('show',h+':'+F));const k=d.date+'|'+d.issue;if(all||!seen.has(k)){seen.add(k);out.push(d)}}catch(e){}}}catch(e){}return out}
 /* [] when it may go out, else one plain sentence per thing that is short */
 function short(d,before){const say=[];count(d).forEach((e,i)=>{if(e.n<FEW)say.push('the '+e.name+' has '+e.n+' stories, and the fewest allowed is '+FEW);
  const u=mid(before.map(b=>(count(b)[i]||{}).p).filter(x=>x!=null));if(u>=6&&e.p<u/2)say.push('the '+e.name+' has '+e.p+' pictures, and it usually has '+u)});

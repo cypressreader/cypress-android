@@ -31,15 +31,19 @@ const missing=f=>{const E=f.editions||[],news=e=>(e.sections||[]).filter(s=>PAGE
 /* A STORY PRINTED IN THE LAST ISSUE IS NOT PRINTED AGAIN (fifth exam, 1 Jan 2027: a court report stood in No. 37 and No. 38, a crash in No. 33 and No. 34).
  * The picker checks this, but stories moved between the editions or called up from the stand-bys went round that check. The last look: the same link
  * leaves, a stand-by takes its place, and a page that would fall under three keeps it and says so */
-const again=(f,prev)=>{const had=new Set((prev&&prev.editions||[]).flatMap(e=>(e.sections||[]).flatMap(s=>s.stories||[])).map(x=>x.l).filter(Boolean)),out=[];if(!had.size)return out;
+const links=d=>(d&&d.editions||[]).flatMap(e=>(e.sections||[]).flatMap(s=>s.stories||[])).map(x=>x.l).filter(Boolean);
+/* what this build is held against: the newest build before it, and the newest of another number. Two builds of No. 39 on one day shared stories, since only another number counted
+ * (1 Jan 2027). A build sharing more than half of this one's stories is this same issue, corrected, and is passed over */
+const before=(list,f)=>{const L=new Set(links(f)),old=list.filter(d=>{if(d.rev&&d.rev===f.rev)return false;if(String(d.issue)!==String(f.issue))return true;const o=new Set(links(d));return [...L].filter(l=>o.has(l)).length<=L.size/2});return [old[0],old.find(d=>String(d.issue)!==String(f.issue))].filter((d,i,a)=>d&&a.indexOf(d)===i)};
+const again=(f,prev)=>{const had=new Set([].concat(prev||[]).flatMap(p=>p.editions||[]).flatMap(e=>(e.sections||[]).flatMap(s=>s.stories||[])).map(x=>x.l).filter(Boolean)),out=[];if(!had.size)return out;
  for(const e of f.editions||[])for(const s of e.sections||[]){if(/^(Long read|From the archive|Ideas)$/.test(s.name))continue;
   for(const st of (s.stories||[]).filter(x=>had.has(x.l))){const on=e.sections.flatMap(x=>x.stories||[]),nx=(s.spare||[]).find(x=>!had.has(x.l)&&!on.some(y=>same(x,y))),i=s.stories.indexOf(st);
-   if(nx){s.stories.splice(i,1,nx);s.spare=s.spare.filter(x=>x!==nx)}else if(s.stories.length>FEW)s.stories.splice(i,1);else{out.push({in:e.name||e.id,page:s.name,t:st.t,kept:1});continue}
+   if(nx){s.stories.splice(i,1,nx);s.spare=s.spare.filter(x=>x!==nx)}else if(s.stories.length>FEW)s.stories.splice(i,1);else{st.again=1;out.push({in:e.name||e.id,page:s.name,t:st.t,kept:1});continue}
    out.push({in:e.name||e.id,page:s.name,t:st.t,by:nx&&nx.t})}}
  return out};
 /* how many stories print a headline and nothing under it */
 const bare=e=>(e.sections||[]).flatMap(s=>s.stories||[]).filter(x=>!x.dek&&!x.sum).length;
-module.exports={again,both,same,missing,bare,HUGE};
+module.exports={again,before,both,same,missing,bare,HUGE};
 if(require.main===module){let bad=0;const t=(n,ok)=>{if(!ok)bad++;console.log((ok?'  ok   ':'  FAIL ')+n)},S=(t,n)=>({t,n,l:'https://x/'+t.replace(/\W+/g,'-'),o:'O'});
  const mk=(home,world,around,america)=>({editions:[{id:'us',name:'US',sections:[{name:'Home',places:5,stories:home},{name:'World',places:5,stories:world}]},{id:'intl',name:'International',sections:[{name:'Around the world',places:7,stories:around},{name:'America',places:3,stories:america}]}]});
  const at=(f,e,s)=>f.editions[e].sections[s].stories.map(x=>x.t);
@@ -55,4 +59,6 @@ if(require.main===module){let bad=0;const t=(n,ok)=>{if(!ok)bad++;console.log((o
  {const T='Texas man held in Russia is freed in swap',f=mk([],[],[S(T,9)],[]);both(f);t('a story set in another country stays world news',at(f,0,1).includes(T)&&!at(f,0,0).includes(T))}
  {const f=mk([1,2,3,4].map(n=>S('Alpha'+n+' beta'+n+' gamma'+n,n)),[S('Crash in Nepal kills four',5)],[],[]),p=JSON.parse(JSON.stringify(f));f.editions[0].sections[0].stories[1]=S('Fresh report entirely different',3);f.editions[0].sections[0].stories[2]=S('Another new matter altogether',3);f.editions[0].sections[0].stories[3]=S('Third subject nobody covered',3);f.editions[0].sections[0].spare=[S('Standby item waiting quietly',2)];const r=again(f,p);
   t('a story of the last issue leaves for a stand-by, and a page under four keeps it and says so',!at(f,0,0).includes('Alpha1 beta1 gamma1')&&at(f,0,0)[0].startsWith('Standby')&&r.length===2&&r[1].kept===1)}
+ {const f=mk([S('New one',3),S('New two',3),S('Old one',3)],[],[],[]),b=(i,r,...t)=>({...mk(t.map(x=>S(x,3)),[],[],[]),issue:i,rev:r});f.issue=39;f.rev='c';const L=[b(39,'b','New one','New two','Old one'),b(39,'a','Old one','Else'),b(39,'0','Other'),b(38,'z','Before')];
+  const r=before(L,f);t('the same number built twice: held against the earlier build and the issue before, never against itself corrected',r.length===2&&r[0].rev==='a'&&r[1].issue===38&&again(f,r).length===1)}
  console.log(bad?'both selfcheck: '+bad+' failed':'both selfcheck: all passed');process.exit(bad?1:0)}

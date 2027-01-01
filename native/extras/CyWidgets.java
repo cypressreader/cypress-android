@@ -527,6 +527,11 @@ final class CyWidgets {
         return s;
     }
 
+    /** The same in a narrow column or after other words, where "40 MIN" was cut to "40 …": "40M", "2H", "3D". */
+    static String shortAge(long ms) {
+        return ageLabel(ms).replace(" MIN", "M").replace("JUST NOW", "NOW");
+    }
+
     /** "12 MIN", "2H", "3D", or "" when the story has no date. */
     static String ageLabel(long ms) {
         if (ms <= 0) return "";
@@ -844,6 +849,7 @@ final class CyWidgets {
                     paint(c, card, R.id.cy_card_head, "setTextColor", th, T_INK);
                 } else {
                     card.setInt(R.id.cy_card_src, "setTextColor", photoLabel(c, th));
+                    card.setInt(R.id.cy_card_bar, "setBackgroundColor", photoLabel(c, th));
                     card.setInt(R.id.cy_card_head, "setTextColor", col(c, R.color.cy_w_photo_text));
                 }
             } else {
@@ -1010,6 +1016,7 @@ final class CyWidgets {
 
         String ed = sp(c).getString("widget_ed", "");
         glass(rv, R.id.cy_wsp_hero_pill, th, 0xA6101010);
+        rv.setInt(R.id.cy_wsp_hero_pill, "setTextColor", photoLabel(c, th));
         if (!narrow) rv.setTextViewText(R.id.cy_wsp_hero_pill, ("CYPRESS  ·  " + (ed.length() > 0 ? ed : "THE FRONT PAGE")).toUpperCase(Locale.getDefault()));
 
         Bitmap leadPic = hero(c, lead.optString("img", ""), heroW, below ? heroH - words : heroH, below);
@@ -1046,7 +1053,7 @@ final class CyWidgets {
         if (stories.size() > 1) {
             JSONObject b1 = stories.get(1);
             String b1Src = b1.optString("src", "").trim().toUpperCase(Locale.getDefault());
-            String b1Age = (upd || stale) ? "" : ageLabel(b1.optLong("date", 0L));
+            String b1Age = (upd || stale) ? "" : shortAge(b1.optLong("date", 0L));
             String b1Kick = b1Age.length() > 0 ? (b1Src.length() > 0 ? b1Src + "  ·  " + b1Age : b1Age) : b1Src;
             rv.setTextViewText(R.id.cy_wsp_b1_src, dot(b1Kick, b1, upd || stale));
             paint(c, rv, R.id.cy_wsp_b1_src, "setTextColor", th, T_ACC);
@@ -1061,7 +1068,7 @@ final class CyWidgets {
         if (stories.size() > 2) {
             JSONObject b2 = stories.get(2);
             String b2Src = b2.optString("src", "").trim().toUpperCase(Locale.getDefault());
-            String b2Age = (upd || stale) ? "" : ageLabel(b2.optLong("date", 0L));
+            String b2Age = (upd || stale) ? "" : shortAge(b2.optLong("date", 0L));
             String b2Kick = b2Age.length() > 0 ? (b2Src.length() > 0 ? b2Src + "  ·  " + b2Age : b2Age) : b2Src;
             rv.setTextViewText(R.id.cy_wsp_b2_src, dot(b2Kick, b2, upd || stale));
             paint(c, rv, R.id.cy_wsp_b2_src, "setTextColor", th, T_ACC);
@@ -1192,7 +1199,7 @@ final class CyWidgets {
             RemoteViews pg = new RemoteViews(c.getPackageName(), R.layout.cy_widget_ticker_page);
             boolean brk = !stale && !upd && o.optBoolean("brk", false);
             String kick = stale ? "TAP TO REFRESH" : (upd ? "UPDATING…" : (brk ? "BREAKING" : "LATEST"));
-            String age = (upd || stale) ? "" : ageLabel(o.optLong("date", 0L));
+            String age = (upd || stale) ? "" : shortAge(o.optLong("date", 0L));
             String src = o.optString("src", "").trim().toUpperCase(Locale.getDefault());
             int sites = o.optInt("n", 0);
             if (brk && sites >= 2) src = sites + " SITES";
