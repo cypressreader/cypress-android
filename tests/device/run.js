@@ -186,7 +186,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
 
   await step('themes', async s => {
     const out = {};
-    for (const t of ['halcyon', 'press', 'oled']) {
+    for (const t of ['halcyon', 'press', 'eink']) {
       await page.evaluate(t => { S.theme = t; applyTheme(); render() }, t); await sleep(1500);
       await page.evaluate(() => scrollTo(0, 0)); await shot(s, t); out[t] = await storyTour({ name: s.name + '-' + t, shots: s.shots }, 1, 1);
     }
@@ -496,7 +496,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
 
   await step('widgets', async s => {
     const out = {};
-    for (const t of ['halcyon', 'rosewood', 'oled']) {
+    for (const t of ['halcyon', 'rosewood', 'eink']) {
       const r = await page.evaluate(async t => { S.theme = t; applyTheme(); await new Promise(r => setTimeout(r, 600)); const x = CyX(), top = widgetList(), th = widgetTheme(), br = widgetBreaking(); /* show each new sign once: a saved lead, a new-story dot, a Breaking label */ if (top[0]) top[0].sv = true; if (top[1]) top[1].nw = true; if (br[0]) Object.assign(br[0], { brk: true, n: 4 }); await x.widgetUpdate({ headlines: top, breaking: br, edition: 'Morning edition', theme: th, daily: widgetDaily() }); return { n: top.length, pics: top.filter(a => a.img).length, theme: th, shown: document.documentElement.dataset.theme, p: await x.widgetProbe({}) } }, t);
       out[t] = { stories: r.n, withPicture: r.pics, colors: r.theme, shown: r.shown, errors: {} };
       for (const [k, v] of Object.entries(r.p || {})) {

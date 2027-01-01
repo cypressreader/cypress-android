@@ -99,6 +99,8 @@ A death is printed **once**, on the Obituary page.
 
 **Refuse**:
 
+- a story from a site known for false health claims or state propaganda **(David, 2027-01-01: NaturalNews,
+  RT and Pravda; the list is `NOT_NEWSROOMS` in `scripts/edition/pick.js`)**. Another newsroom has the news;
 - a story whose headline promises what the article does not deliver (clickbait: "…you won't believe",
   "what happens next is incredible", "looks unrecognizable");
 - gossip on a news page. Celebrity news is real and **Culture is where it goes** **(David, 2026-11-27)**;
