@@ -26,6 +26,9 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'
   const f={id:'zz',url:'https://guild.test/feed?me=ZzTop99xQq'},mk=u=>({link:u,date:n,title:'x',feedId:'zz'});S.feeds.push(f);items.zz=[0,1,2].map(i=>mk('https://guild.test/p/'+i+'?me=ZzTop99xQq'));o.code=[noReader(items.zz[1].link),noReader('https://other.test/p/1')];S.feeds.pop();delete items.zz;
   const W='harbor bridge council vote storm teacher strike museum fire engine budget senate climate river flood rescue'.split(' '),l=Array.from({length:240},(_,i)=>({link:'https://g.test/'+i,title:['The',W[i%16],W[(i*3+i%5)%16],W[(i*7)%16],W[(i%40)%16],'news'].join(' '),summary:'',date:n-i*6e4,feedId:'f'+i%30}));
   const a=group0(l).map(x=>x.all.map(y=>y.link).join()).join('|');await grpPrep(l);o.same=group.P.G.map(x=>x.map(i=>l[i].link).join()).join('|')===a;o.n=a.split('|').length;return o});
+ /* 1 Jan 2027, 1.524 stopped at the speed limit: All Stories and the day's count each pushed the other's sorting out, so every drawing sorted twice and a tap waited for it */
+ const two=await p.evaluate(()=>{const mk=(k,n)=>Array.from({length:n},(_,i)=>({feedId:'z'+i%9,title:k+' headline number '+i+' about harbor bridge '+(i*7919%997),link:'https://z.test/'+k+i,date:Date.now()-i*6e4,summary:''})),A=mk('one',320),B=mk('two',340);group(A);group(B);const a=group.O&&group.O.G;group(A);const o={kept:!!a&&group.G===a,both:grpHas(A)&&grpHas(B)};return o});
+ ck('two lists in turn are each sorted once',two.kept&&two.both,JSON.stringify(two));
  ck('19 stories today is not once a week; a weekly letter is',/^about (19|2\d) a day/.test(g2.pace[0])&&g2.pace[1]==='about once a week'&&g2.pace[2]==='about 5 a week',g2.pace);
  ck('a large quote is a whole sentence: U.S. does not end one',/^Taiwan/.test(g2.q),g2.q);ck('a story address with the member’s code stays on the phone',g2.code[0]&&!g2.code[1],g2.code);
  ck('sorting in pieces gives the same groups',g2.same&&g2.n>20&&g2.n<240,g2);
