@@ -2,14 +2,9 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-## 2 tests of 237 failed last night
+**All 237 tests passed last night.**
 
-- **hero_once**: FAIL [1100] same shape under another file name: top copy dropped (R-04) {"max":0,"frames":169,"hero":false,"heroAny":true,"inBody":false,"total":2}  
-  Changed since it last passed: Fifth exam: the devices' findings, and whole headlines on a Fold [skip ci]; Fifth exam repairs and the three Text panel faults, first part [skip ci]; Version 1.523 is ready, waiting for the checks [skip ci]; New website and store pictures, History without fading, plainer reason on a partial story [skip ci]
-- **glow_back**: FAIL 900x690 pages glow 700x560 long: the backdrop ends with the photo {"np":6,"mn":true,"box":true,"cut":false,"ph":300,"back":304,"top":0,"css":["299.562px","none","auto",""]}  
-  Changed since it last passed: Fifth exam: the devices' findings, and whole headlines on a Fold [skip ci]; Fifth exam repairs and the three Text panel faults, first part [skip ci]; Version 1.523 is ready, waiting for the checks [skip ci]; New website and store pictures, History without fading, plainer reason on a partial story [skip ci]
-
-**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 17 that look wrong, 75 small details**. Looking at the photographs has cost about $1.71 this week.
+**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 16 that look wrong, 76 small details**. Looking at the photographs has cost about $1.71 this week.
 
 ## The Android parts: all 6 work
 
@@ -24,30 +19,30 @@ Tried on a pretend Android phone on Friday, January 1, app version 2027.01.01a. 
 
 ## Friday, January 1 - app 1.523
 
-- **Looks wrong** - All Stories. The big cover-story area on the right has a huge empty gap between the short summary and the list of headlines at the bottom. The content floats in the middle with nothing around it.  
-  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-all.jpg)
-- **Small detail** - A story, first page. On the right page, the summary line under the headline runs almost to the page's right edge. It sits slightly wider than the divider line and the picture below it.  
+- **Small detail** - A story, first page. In the story on the right, the big drop-cap "O" sits beside the first lines and leaves an odd gap, so the opening word reads as "O fficials" with a visible space.  
   Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-story.jpg)
-- **Small detail** - Settings. The preview card in the top-left of the Look panel shows a tiny stack of cover cards with very small, barely legible text, and the left card is cut off at the edge.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-settings.jpg)
-- **Small detail** - A story, first page. The large green drop-cap "O" at the start of the article leaves the first word reading as "fficials". The cap sits slightly apart from the text and is misaligned with the lines beside it.  
+- **Small detail** - Search, looking for "council". The search field's underline stops well short of the right-hand search icon, so the field looks misaligned with the header and the icon floats apart from it.  
+  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-search.jpg)
+- **Small detail** - A story, first page. The large green drop cap "O" at the start of the article is drawn taller than the two lines beside it. The rest of the first word sits beside it and reads as "fficials", so the opening word looks detached.  
   Seen on a phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2027-01-01/02-story.jpg)
-- **Small detail** - The Daily, at the top. On the Daily cover card, the "3 stories" box has a tiny dropdown arrow at the right and a faint circle icon, both very small and low in contrast, so they are hard to see and tap.  
+- **Small detail** - A story, first page. The first line of the article text near the bottom ends mid-sentence, and the page count and progress bar sit right below it. The text looks cramped against the footer, although the page is probably meant to turn.  
+  Seen on a small phone, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2027-01-01/03-story.jpg)
+- **Small detail** - The Daily, at the top. The 'Read 5 min' and 'Play aloud' buttons are cramped and sit tight against the bottom edge of the '3 stories' panel, with their heights slightly different from each other.  
   Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2027-01-01/04-daily.jpg)
-- **Small detail** - A story, first page. In the open story, the big drop-cap "O" at the start of the first paragraph sits apart from the rest of the word, so it reads as "O fficials" with a gap.  
+- **Small detail** - All Stories. On the right page, the Cover story headline 'Mondays' is followed by a large empty gap before the list of stories, which looks like a missing summary line.  
+  Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2027-01-01/04-all.jpg)
+- **Small detail** - A story, first page. The drop cap 'O' at the start of the article is detached from the rest of the word, so the text reads 'fficials' beside a large separate 0-shaped letter.  
   Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2027-01-01/04-story.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top of the screen, just under the Today / This week tabs, the bottom of a heading is visible and cut off by the tab bar. Only the lower half of the letters shows, which looks like a clipped scrap of text.  
+- **Small detail** - The Daily, a screen or two down. At the top, just under the Today / This week tabs, a sliver of a heading ("Beyond your sites") is cut off and shows as a jagged strip of letter tops. It pokes out between the tab underline and the first headline.  
   Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2027-01-01/05-daily-lower.jpg)
-- **Small detail** - All Stories. The opening story's photo runs edge to edge, but its text card sticks out at the bottom. The card's lower part sits on the white page, and a dark strip of the photo shows beside the card's top right corner. It looks slightly untidy.  
-  Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2027-01-01/05-all.jpg)
-- **Small detail** - All Stories. The story photo at the top of the list is wider than it is tall and looks slightly stretched sideways compared with the same picture on other screens, so the shopping cart appears a little flattened.  
-  Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-01/06-all.jpg)
-- **Small detail** - A story opened with no connection. The big red drop-cap 'O' at the start of the article sits low and is taller than the two lines beside it, so it hangs below the first line and looks slightly misaligned with the text.  
+- **Small detail** - The Daily, a screen or two down. In the World Edition banner, the small dark cover thumbnail on the left is a plain dark box with only a little text at the top, so it looks empty next to the text and is not vertically lined up with it.  
+  Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-01/06-daily-lower.jpg)
+- **Small detail** - A story opened with no connection. The big red drop-cap 'O' at the start of the article sits low and is detached from the rest of the word, so the first word reads as 'O fficials' with a visible gap.  
   Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-01/06-story.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top of the left column, the small 'WORLD EDITION' label on the issue card is jammed against the tab underline, and the headline next to it is cut off at the top. It reads as a tight crop, though it is only the card scrolling under the tabs.  
-  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-daily-lower.jpg)
-- **Small detail** - Settings. The round close button at the top right sits very close to the right edge. It is also outside the left and right margin that the search box and the lists below it follow, so it looks slightly misaligned.  
-  Seen on a phone, normal text, night, Newsprint theme, Smoother scrolling off, no sites yet. [Photograph](nights/2027-01-01/08-settings.jpg)
+- **Small detail** - All Stories. In the filter chip row, the fourth chip ("Quick…") is cut off by a hard edge with no fade, well short of the screen edge inside the narrow left column.  
+  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-all.jpg)
+- **Small detail** - A story, first page. The drop cap "O" at the start of the article is set apart from the rest of its word: "fficials" sits beside the big gold letter with a visible gap, and the first two lines are indented while the lines below run full width.  
+  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-story.jpg)
 
 ## Thursday, December 31 - app 1.522
 
