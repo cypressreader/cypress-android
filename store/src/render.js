@@ -11,7 +11,7 @@ const PHONE = [
   ['3-reader', 'Reading that<br>feels like print', 'Clean pages and beautiful type, with nothing in the way of the story.', 'reader.png'],
   ['4-all', 'Every site you love,<br>one calm place', 'Sorted, grouped and ready whenever you are.', 'phone-feed.jpg'],
   ['5-listen', 'Listen like<br>a podcast', 'Natural voices read any story aloud, with a player you can take anywhere.', 'player-now-playing.jpg'],
-  ['6-themes', 'Make it<br>your own', 'Cypress, Newsprint, Sepia Rosewood, and Black & White, by day and by night.', 'rosewood.png,daily.png,newsprint.png'],
+  ['6-themes', 'Make it<br>your own', 'Cypress, Newsprint, Sepia Rosewood, Dynamic, and Black & White, by day and by night.', 'rosewood.png,daily.png,newsprint.png'],
   ['7-private', 'Private<br>by design', 'No account. No ads that follow you. Your sites, saved stories and history are kept on your phone.', 'privacy.png']
 ];
 (async () => {

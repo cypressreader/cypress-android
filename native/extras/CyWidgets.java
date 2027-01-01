@@ -482,6 +482,18 @@ final class CyWidgets {
         else tint(rv, id, "setBackgroundTintList", th[k], th[k + 5]);
     }
 
+    /** The button or the shade over a photo: dark green glass in Cypress, plain dark glass in every other theme. */
+    static void glass(RemoteViews rv, int id, int[] th, int argb) {
+        if (Build.VERSION.SDK_INT < 31) return;
+        if (th == null) rv.setColorStateList(id, "setBackgroundTintList", (android.content.res.ColorStateList) null);
+        else tint(rv, id, "setBackgroundTintList", argb, argb);
+    }
+
+    /** The label over a photo: gold belongs to Cypress; the other themes print it in the headline's light color. */
+    private static int photoLabel(Context c, int[] th) {
+        return col(c, th == null ? R.color.cy_w_brass : R.color.cy_w_photo_text);
+    }
+
     static void tint(RemoteViews rv, int id, String m, int day, int night) {
         if (Build.VERSION.SDK_INT >= 31) rv.setColorStateList(id, m, android.content.res.ColorStateList.valueOf(day), android.content.res.ColorStateList.valueOf(night));
     }
@@ -830,7 +842,7 @@ final class CyWidgets {
                     paint(c, card, R.id.cy_card_src, "setTextColor", th, T_ACC);
                     paint(c, card, R.id.cy_card_head, "setTextColor", th, T_INK);
                 } else {
-                    card.setInt(R.id.cy_card_src, "setTextColor", col(c, R.color.cy_w_brass));
+                    card.setInt(R.id.cy_card_src, "setTextColor", photoLabel(c, th));
                     card.setInt(R.id.cy_card_head, "setTextColor", col(c, R.color.cy_w_photo_text));
                 }
             } else {
@@ -859,12 +871,15 @@ final class CyWidgets {
             card.setViewVisibility(R.id.cy_card_acts, acts ? View.VISIBLE : View.GONE);
             if (acts) {
                 boolean saved = o.optBoolean("sv", false) || pendingSaves(c).contains(link);
+                glass(card, R.id.cy_card_save, th, 0xA6101010);
                 card.setImageViewResource(R.id.cy_card_save, saved ? R.drawable.cy_ic_save : R.drawable.cy_w_save_off);
                 card.setContentDescription(R.id.cy_card_save, saved ? "Saved" : "Save for later");
                 if (!saved) card.setOnClickPendingIntent(R.id.cy_card_save, saveIntent(c, link, 320 + position));
+                glass(card, R.id.cy_card_listen, th, 0xA6101010);
                 card.setOnClickPendingIntent(R.id.cy_card_listen, CyExtras.openIntent(c, CyExtras.LISTEN_MARK + link, 330 + position));
             }
             String folio = (position + 1) + " / " + Math.max(1, total);
+            glass(card, R.id.cy_card_folio, th, 0xA6101010);
             card.setTextViewText(R.id.cy_card_folio, acts && wDp > 0 && wDp < 400 ? folio : "CYPRESS  ·  " + folio);
             card.setViewVisibility(R.id.cy_card_folio, compact || (wDp > 0 && wDp < 200) ? View.GONE : View.VISIBLE);
             card.setTextViewText(R.id.cy_card_src, kick);
@@ -993,6 +1008,7 @@ final class CyWidgets {
         if (stories.size() > 2) head(c, rv, R.id.cy_wsp_b2_head, stories.get(2).optString("title", ""), bw, 16.5f, 12.5f, 5, room);
 
         String ed = sp(c).getString("widget_ed", "");
+        glass(rv, R.id.cy_wsp_hero_pill, th, 0xA6101010);
         if (!narrow) rv.setTextViewText(R.id.cy_wsp_hero_pill, ("CYPRESS  ·  " + (ed.length() > 0 ? ed : "THE FRONT PAGE")).toUpperCase(Locale.getDefault()));
 
         Bitmap leadPic = hero(c, lead.optString("img", ""), heroW, below ? heroH - words : heroH, below);
@@ -1006,8 +1022,9 @@ final class CyWidgets {
                 paint(c, rv, R.id.cy_wsp_hero_src, "setTextColor", th, T_ACC);
                 paint(c, rv, R.id.cy_wsp_hero_head, "setTextColor", th, T_INK);
             } else {
-                rv.setInt(R.id.cy_wsp_hero_src, "setTextColor", col(c, R.color.cy_w_brass));
+                rv.setInt(R.id.cy_wsp_hero_src, "setTextColor", photoLabel(c, th));
                 rv.setInt(R.id.cy_wsp_hero_head, "setTextColor", col(c, R.color.cy_w_photo_text));
+                glass(rv, R.id.cy_wsp_hero_scrim, th, 0xFF101010);
             }
         } else {
             rv.setViewVisibility(R.id.cy_wsp_hero_img, View.GONE);
@@ -1079,7 +1096,8 @@ final class CyWidgets {
             f.setViewVisibility(R.id.cy_wf_scrim, View.VISIBLE);
             f.setViewVisibility(R.id.cy_wf_sun_box, View.GONE);
             f.setInt(R.id.cy_wf_frame, "setBackgroundResource", R.drawable.cy_w_photo_frame);
-            f.setInt(R.id.cy_wf_src, "setTextColor", col(c, R.color.cy_w_brass));
+            f.setInt(R.id.cy_wf_src, "setTextColor", photoLabel(c, theme(c)));
+            glass(f, R.id.cy_wf_scrim, theme(c), 0xFF101010);
             f.setInt(R.id.cy_wf_head, "setTextColor", col(c, R.color.cy_w_photo_text));
         } else {
             f.setViewVisibility(R.id.cy_wf_img, View.GONE);
@@ -1320,7 +1338,8 @@ final class CyWidgets {
         rv.setTextViewText(R.id.cy_wd_kick, src.length() > 0 ? "UP NEXT  ·  " + src : "UP NEXT");
         rv.setTextViewText(R.id.cy_wd_head, next.optString("title", ""));
         int left = d.optInt("left", 0);
-        rv.setTextViewText(R.id.cy_wd_sub, ed + (left > 0 ? "  ·  " + (left >= 60 ? left / 60 + " hr" + (left % 60 > 0 ? " " + left % 60 + " min" : "") : left + " min") + " left" : ""));
+        // on a narrow widget the time left is what the reader needs; "Morning edition" in front of it cut it off
+        rv.setTextViewText(R.id.cy_wd_sub, (left > 0 && wDp > 0 && wDp < 300 ? "" : ed) + (left > 0 ? (wDp > 0 && wDp < 300 ? "" : "  ·  ") + (left >= 60 ? left / 60 + " hr" + (left % 60 > 0 ? " " + left % 60 + " min" : "") : left + " min") + " left" : ""));
         rv.setViewVisibility(R.id.cy_wd_go, wDp > 0 && wDp < 220 ? View.GONE : View.VISIBLE);
         rv.setTextViewText(R.id.cy_wd_go, "Read next");
         PendingIntent open = CyExtras.openIntent(c, next.optString("link", ""), 601);

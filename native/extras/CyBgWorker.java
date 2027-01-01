@@ -689,7 +689,7 @@ public class CyBgWorker extends Worker {
             ok = CyExtras.postEdition(ctx, CyExtras.CH_DIGEST, nid, title, head, big, top == null || !CyExtras.isHttpUrl(top.link) ? CyExtras.DIGEST_URL : CyExtras.DIGEST_URL + "?s=" + android.net.Uri.encode(top.link), dg.optBoolean("lock", true), pic);
         } else {
             ok = CyExtras.post(ctx, CyExtras.CH_DIGEST, nid, title,
-                n + " new " + (n == 1 ? "story" : "stories"), "dg_w".equals(slot) ? CyExtras.WEEK_URL : CyExtras.DIGEST_URL, null, false);
+                n + " new " + (n == 1 ? "story" : "stories") + " from your sites", "dg_w".equals(slot) ? CyExtras.WEEK_URL : CyExtras.DIGEST_URL, null, false);
         }
         if (ok) {
             android.content.SharedPreferences.Editor ed = CyExtras.prefs(ctx).edit().putString(slot, today);
