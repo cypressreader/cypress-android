@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T19:49:35.561Z",
+ "at": "2027-01-01T22:44:28.819Z",
  "app": "1.523",
  "web": "2027.01.01a",
  "day": 20819,
@@ -72,7 +72,12 @@
    "situation": 1,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "On the right, the summary line under the headline runs almost to the page's right edge and is wider than the headline and other content, so it does not line up with the right margin."
+    }
+   ]
   },
   {
    "file": "01-search.jpg",
@@ -86,12 +91,7 @@
    "situation": 1,
    "screen": "A comic strip opened (one picture and a caption; there is no article)",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The comic's right-hand page has a gray-beige background that is slightly different from the pink-cream of the Sepia Rosewood theme used everywhere else, so it looks like a different theme."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "01-arabic.jpg",
@@ -100,8 +100,8 @@
    "found": [],
    "seen": [
     {
-     "how_bad": "small",
-     "what": "The Arabic story page has a gray-beige background that does not match the pink-cream Sepia Rosewood theme on the rest of the screens."
+     "how_bad": "ugly",
+     "what": "The Arabic headline is set very large and takes four heavy lines, so it overpowers the page and is out of scale with the small summary and byline below it."
     }
    ]
   },
@@ -148,7 +148,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "The large green drop cap \"O\" at the start of the article is detached from the word. It reads as \"O fficials\" with a visible gap, and the first line's text sits higher than the letter."
+     "what": "The large green drop cap \"O\" at the start of the article sits tall next to the first two lines, with a gap between it and the word \"fficials\". The opening word reads as split and slightly awkward."
     }
    ]
   },
@@ -192,12 +192,7 @@
    "situation": 3,
    "screen": "The Daily, a screen or two down",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The small brown \"World Edition\" cover thumbnail is mostly empty dark space with tiny text at the top. It looks unfinished next to the text beside it, and it is not lined up with the headline."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "03-all.jpg",
@@ -211,7 +206,12 @@
    "situation": 3,
    "screen": "A story, first page",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The story's first paragraph stops after two lines at the bottom, just above the '1 OF 14' marker, with the sentence cut mid-thought. It reads as clipped text, but it is probably only the page end, so this is a minor detail."
+    }
+   ]
   },
   {
    "file": "03-search.jpg",
@@ -260,19 +260,19 @@
    "situation": 4,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "In the left column, the 'Quick' chip is cut off at the right edge. The row slides sideways, so this is fine, but the 'Developing' chips are clipped mid-chip with a hairline sliver at the right edge."
+    }
+   ]
   },
   {
    "file": "04-story.jpg",
    "situation": 4,
    "screen": "A story, first page",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the open story, the large drop-cap 'O' is separated from the rest of the word 'fficials', so the first word reads as 'O fficials' with a visible gap."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "04-search.jpg",
@@ -303,7 +303,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "In the Theme picker, the Cypress and Newprint and Sepia preview tiles are coloured (green, brown) while the chosen theme is Black & White. These are only theme samples, so this is a minor point."
+     "what": "In the Look preview card at the top, the small cover thumbnail has tiny text and the stacked cards crowd together. The word 'Cy' is clipped at the left edge of the thumbnail."
     }
    ]
   },
@@ -322,7 +322,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "Under the Today / This week tabs, a heading ('Beyond your sites') is cut in half. Only the bottom edge of its letters shows, and it looks like a dark smear against the tab underline."
+     "what": "Just under the Today / This week tabs, the bottom of a section heading (\"Beyond your sites\") shows as a sliver of clipped text, and it is crossed by the black tab underline. It looks like a glitch, not a clean scroll edge."
     }
    ]
   },
@@ -359,12 +359,7 @@
    "situation": 5,
    "screen": "A story in Arabic, which reads from right to left",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "ugly",
-     "what": "The Arabic headline is packed so tightly that the dots and marks of one line touch the line below (for example the top of the second and third lines). The lines look crowded and are harder to read."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "05-saved.jpg",
@@ -399,23 +394,19 @@
    "situation": 6,
    "screen": "All Stories",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "The story photo at the top of the list is very wide and short, so it looks stretched sideways. The buildings and the cart look wider than in the same picture on the other screens."
-    },
-    {
-     "how_bad": "small",
-     "what": "The All Stories screen has no 'Offline' notice, although the connection is lost. The Search and Saved screens both show one."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "06-story.jpg",
    "situation": 6,
    "screen": "A story opened with no connection",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The story screen was opened with no connection, but unlike the Search and Saved screens it shows no offline notice. This is a minor inconsistency, not something that stops reading."
+    }
+   ]
   },
   {
    "file": "06-search.jpg",
@@ -453,7 +444,7 @@
    "seen": [
     {
      "how_bad": "small",
-     "what": "At the top of the left column, the 'Today' tab underline is drawn over the edge of the 'WORLD EDITION' cover thumbnail, which is cut off by the tab bar. This is mostly scroll overlap, so it is a minor detail."
+     "what": "At the top of the scrolled list, the tiny 'WORLD EDITION' label on the issue card's cover picture sits right against the tab bar's underline, and the card's headline is cut off beneath it. This looks cramped but is only the normal scroll-under effect."
     }
    ]
   },
@@ -462,19 +453,19 @@
    "situation": 7,
    "screen": "All Stories",
    "found": [],
-   "seen": []
+   "seen": [
+    {
+     "how_bad": "small",
+     "what": "The 'Quick' chip at the right edge of the chip row is clipped and fades out. This is a sliding row, so it is a small detail only."
+    }
+   ]
   },
   {
    "file": "07-story.jpg",
    "situation": 7,
    "screen": "A story, first page",
    "found": [],
-   "seen": [
-    {
-     "how_bad": "small",
-     "what": "In the open story, the drop cap 'O' sits beside only two lines, and the gap between it and 'fficials' looks wide, so the first word reads as split. The 'Harbor' label in the second list card is also indented slightly differently from the first card."
-    }
-   ]
+   "seen": []
   },
   {
    "file": "07-search.jpg",
@@ -530,7 +521,7 @@
   "model": "claude-sonnet-5-5",
   "screens": 60,
   "read": 121278,
-  "wrote": 1115,
+  "wrote": 969,
   "cost": 0.25
  }
 }
