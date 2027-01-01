@@ -43,7 +43,7 @@ HAVE IT READ TO YOU
 Listen turns any story into audio, with controls on your lock screen. Download a Natural voice for a more human sound.
 
 EASY ON THE EYES
-Four themes for day and night: Cypress, Newsprint, Sepia Rosewood, and Black & White. Choose your text size, fonts and card sizes. Add widgets to your home screen.
+Five themes for day and night: Cypress, Newsprint, Sepia Rosewood, Black & White, and Dynamic, which takes its color from the picture on your cover. Choose your text size, fonts and card sizes. Add widgets to your home screen.
 
 MADE FOR FOLDABLES AND TABLETS
 Unfold your phone and the World Edition opens to two facing pages. Or keep your list on one side and the open story on the other.
