@@ -2,12 +2,9 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-## 1 test of 236 failed last night
+**All 236 tests passed last night.**
 
-- **deep3**: FAIL [yir] has slides 6  
-  Changed since it last passed: 1.522: version and release notes; start the full checks; The Daily's tabs stop under the status bar in every theme; Settings' X keeps its margin; lists opened from For You keep the new look [skip ci]
-
-**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 18 that look wrong, 75 small details**. Looking at the photographs has cost about $1.70 this week.
+**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 20 that look wrong, 73 small details**. Looking at the photographs has cost about $1.70 this week.
 
 ## The Android parts: all 6 work
 
@@ -22,39 +19,39 @@ Tried on a pretend Android phone on Wednesday, December 30, app version 2026.12.
 
 ## Thursday, December 31 - app 1.522
 
-- **Looks wrong** - A story, first page. In the left list, the Beacon card's summary text is drawn white on a white card, so it is nearly invisible and leaves a blank-looking gap under the headline "Team wins".  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-31/01-story.jpg)
-- **Looks wrong** - A comic strip opened (one picture and a caption; there is no article). In the left list, the Beacon card's summary text is white on a white card and can barely be seen, leaving an apparent empty gap under the headline.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-31/01-comic.jpg)
-- **Looks wrong** - All Stories. The lead story card's picture is cropped and the text box sits over its lower part. The picture's bottom edge shows beside and below the box, so the card looks misaligned and messy.  
+- **Looks wrong** - All Stories. The big cover picture at the top is stretched behind the white headline card. A dark strip of the picture sticks out at the card's left and right edges below the image. The card looks pasted on rather than sitting neatly on the picture.  
+  Seen on a phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-31/02-all.jpg)
+- **Looks wrong** - All Stories. The lead story's text card overlaps the bottom of the big picture and leaves a dark strip of the image poking out at the left and right edges, so the card looks misaligned with the picture.  
   Seen on a small phone, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-31/03-all.jpg)
-- **Looks wrong** - The Daily, a screen or two down. In the left column, the last line of the previous headline ("emergency over cyberattacks") is clipped and squeezed directly under the Today/This week tabs, so it looks cut off at the top.  
+- **Looks wrong** - The Daily, a screen or two down. In the left column, a headline ('emergency over cyberattacks' with '14 outlets') is cut off by the Today / This week tab bar, so the top of its text is hidden and it sits tight against the tab underline.  
   Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-31/04-daily-lower.jpg)
-- **Looks wrong** - All Stories. The cover card's text box sits partly over the picture and hangs off the bottom of it. The picture is a full-width strip cropped heavily at the sides, which makes the card look misaligned.  
+- **Looks wrong** - All Stories. The cover story card in the left column has its picture cut off behind the text box, and the box sits off to one side of the picture. The picture runs to the screen edges while the text below it is inset, so the two do not line up.  
   Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-31/04-all.jpg)
-- **Small detail** - A story, first page. The drop cap "O" at the start of the article is separated from the rest of the word, so it reads "O fficials" with a visible gap, and it is sized awkwardly against the two lines beside it.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-31/01-story.jpg)
-- **Small detail** - A story, first page. The "All Stories" title in the left header wraps onto two lines and is crammed tight between the menu icon and the buttons, unlike the single-line title on other screens.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-31/01-story.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The "All Stories" title in the left header wraps onto two lines and is crammed tight between the menu icon and the buttons.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-31/01-comic.jpg)
-- **Small detail** - The Daily, a screen or two down. In the story card at the top, the "14 outlets" label sits on the same line as the end of the headline and is jammed right up against it. It looks crowded and does not line up with the headline text.  
-  Seen on a phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-31/02-daily-lower.jpg)
-- **Small detail** - A story, first page. The large green drop cap "O" at the start of the article is taller than the two lines beside it and sits slightly low. It leaves a gap between the O and "fficials", so the first word reads as split.  
-  Seen on a phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-31/02-story.jpg)
-- **Small detail** - A story, first page. The large drop-cap "O" in the story body is separated from the rest of the word "fficials", so the first word reads as "O fficials".  
-  Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-31/04-story.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top, the headline "Russia, Ukraine exchange 350 POWs" is partly hidden under the Today / This week tab bar, so its first line is clipped.  
+- **Looks wrong** - The Daily, a screen or two down. At the top, the first headline ("Russia, Ukraine exchange 350 POWs…") is clipped and tucked right under the Today / This week tabs, so the top of its first line is cut off.  
   Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-31/05-daily-lower.jpg)
-- **Small detail** - All Stories. The lead card's white box sits over the bottom of the picture. The picture is wider than the box and continues at the right and below it, so the card looks misaligned with the image.  
+- **Looks wrong** - All Stories. The white title card ("Panels / Mondays") sits over the bottom of the lead picture and is misaligned with it, leaving picture slivers poking out at both sides and below the card's top edge. It looks like a misplaced overlap.  
   Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-31/05-all.jpg)
-- **Small detail** - A story opened with no connection. The first paragraph has a large drop-cap 'O' that sits apart from the rest of its word, so it reads as 'O fficials' and the cap is taller than the two text lines beside it.  
-  Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-31/06-story.jpg)
-- **Small detail** - All Stories. The first card's site banner shows "Harbor" in a large font pressed close to the banner's top-left, with less padding than the cards on the Story screen. The banner is also noticeably tighter than the text block below it.  
+- **Looks wrong** - All Stories. The big cover picture at the top of the list runs edge to edge and is overlapped by the white story card, which sits partly over the picture's bottom edge, so it looks cut off and misaligned with the page margins used elsewhere.  
+  Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2026-12-31/06-all.jpg)
+- **Small detail** - A story, first page. The drop cap "O" at the start of the article is drawn as a separate large letter, so the first word reads "O fficials" with a visible gap and the letter sits lower than the first line.  
+  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-31/01-story.jpg)
+- **Small detail** - A story, first page. In the left list the "All Stories" title wraps onto two lines and is crowded in the header, unlike the single-line title on the other screens.  
+  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2026-12-31/01-story.jpg)
+- **Small detail** - The Daily, a screen or two down. The story card at the top is cut off by the tab bar, so its headline sits right against the bar with no padding. The '14 outlets' label sits awkwardly on the same line as the end of the headline.  
+  Seen on a phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2026-12-31/02-daily-lower.jpg)
+- **Small detail** - The Daily, a screen or two down. The World Edition cover thumbnail is a plain brown block with small text and sits lower than the text beside it, so it looks slightly misaligned and empty.  
+  Seen on a small phone, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2026-12-31/03-daily-lower.jpg)
+- **Small detail** - A story, first page. The drop cap 'O' in the article is set apart from the rest of the word, so it reads as 'O fficials' with a visible gap.  
+  Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2026-12-31/04-story.jpg)
+- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The page background is gray, while the strip at the bottom holding the "1 OF 2" page indicator is white. The two don't match, leaving a visible band at the foot of the screen.  
+  Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-31/05-comic.jpg)
+- **Small detail** - A story in Arabic, which reads from right to left. The page background is gray, while the strip holding "1 OF 2" at the bottom is white. The mismatch leaves a visible band.  
+  Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2026-12-31/05-arabic.jpg)
+- **Small detail** - All Stories. The first card's "Harbor" banner sits tight against the card's left edge, and the text inside it is not lined up with the headline text below it.  
   Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-31/07-all.jpg)
-- **Small detail** - The Daily, at the top. The World Edition tab at the bottom has no dot on this screen, but the same tab shows a dot on the other screens. The indicator is inconsistent.  
-  Seen on a phone, normal text, night, Newsprint theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-31/08-daily.jpg)
-- **Small detail** - Settings. The round close button at the top right sits very close to the right edge of the screen. It reaches further out than the search box and the lists below it, so it looks misaligned with them.  
+- **Small detail** - A story, first page. The story's opening paragraph has a big gold drop-cap "O" that is separated from the rest of the word, so it reads "O fficials". The gap after the cap is noticeable.  
+  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2026-12-31/07-story.jpg)
+- **Small detail** - Settings. The round close button at the top right sits very close to the right edge. It extends past the right edge of the search box and list panels below, so it does not line up with them.  
   Seen on a phone, normal text, night, Newsprint theme, Smoother scrolling off, no sites yet. [Photograph](nights/2026-12-31/08-settings.jpg)
 
 ## Wednesday, December 30 - app 1.519
