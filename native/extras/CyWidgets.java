@@ -740,6 +740,7 @@ final class CyWidgets {
             rv.setViewVisibility(R.id.cy_wt_controls, wDp > 0 && wDp < 200 ? View.GONE : View.VISIBLE);
 
             // Previous and Next immediate flip controls
+            glass(rv, R.id.cy_wt_prev, theme(c), 0xA6101010); glass(rv, R.id.cy_wt_next, theme(c), 0xA6101010);
             rv.setOnClickPendingIntent(R.id.cy_wt_prev, flipIntent(c, -1));
             rv.setOnClickPendingIntent(R.id.cy_wt_next, flipIntent(c, 1));
 
@@ -871,15 +872,15 @@ final class CyWidgets {
             card.setViewVisibility(R.id.cy_card_acts, acts ? View.VISIBLE : View.GONE);
             if (acts) {
                 boolean saved = o.optBoolean("sv", false) || pendingSaves(c).contains(link);
-                glass(card, R.id.cy_card_save, th, 0xA6101010);
+                glass(card, R.id.cy_card_save, th, 0xA6101010); card.setInt(R.id.cy_card_save, "setColorFilter", photoLabel(c, th));
                 card.setImageViewResource(R.id.cy_card_save, saved ? R.drawable.cy_ic_save : R.drawable.cy_w_save_off);
                 card.setContentDescription(R.id.cy_card_save, saved ? "Saved" : "Save for later");
                 if (!saved) card.setOnClickPendingIntent(R.id.cy_card_save, saveIntent(c, link, 320 + position));
-                glass(card, R.id.cy_card_listen, th, 0xA6101010);
+                glass(card, R.id.cy_card_listen, th, 0xA6101010); card.setInt(R.id.cy_card_listen, "setColorFilter", photoLabel(c, th));
                 card.setOnClickPendingIntent(R.id.cy_card_listen, CyExtras.openIntent(c, CyExtras.LISTEN_MARK + link, 330 + position));
             }
             String folio = (position + 1) + " / " + Math.max(1, total);
-            glass(card, R.id.cy_card_folio, th, 0xA6101010);
+            glass(card, R.id.cy_card_folio, th, 0xA6101010); card.setInt(R.id.cy_card_folio, "setTextColor", photoLabel(c, th));
             card.setTextViewText(R.id.cy_card_folio, acts && wDp > 0 && wDp < 400 ? folio : "CYPRESS  ·  " + folio);
             card.setViewVisibility(R.id.cy_card_folio, compact || (wDp > 0 && wDp < 200) ? View.GONE : View.VISIBLE);
             card.setTextViewText(R.id.cy_card_src, kick);
