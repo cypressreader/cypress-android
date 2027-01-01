@@ -71,7 +71,7 @@ No account. No ads that follow you. Your sites, saved stories and history are ke
 - Age groups: 18 and over (optionally 16-17). Do **not** pick any age under 13, and do not join the Families program.
 
 ## News app declaration
-- Is it a news app? **Yes** (News & Magazines). Google asks for contact details and the publisher's ownership on the store page and in the app; the app shows each site's name and links to its original story.
+- Is it a news app? **Yes** (News & Magazines). Google asks for contact details and the publisher's ownership on the store page and in the app; the app shows each site's name and links to its original story. Contact page: https://cypressreader.com/help.html
 
 ## Data safety form: suggested answers
 Rewritten 29 Dec 2026 from what the app sends today. **Draft: David approves these before anything goes to Google.** Recheck against Google's wording on the day.

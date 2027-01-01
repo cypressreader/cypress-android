@@ -482,6 +482,18 @@ final class CyWidgets {
         else tint(rv, id, "setBackgroundTintList", th[k], th[k + 5]);
     }
 
+    /** The button or the shade over a photo: dark green glass in Cypress, plain dark glass in every other theme. */
+    static void glass(RemoteViews rv, int id, int[] th, int argb) {
+        if (Build.VERSION.SDK_INT < 31) return;
+        if (th == null) rv.setColorStateList(id, "setBackgroundTintList", (android.content.res.ColorStateList) null);
+        else tint(rv, id, "setBackgroundTintList", argb, argb);
+    }
+
+    /** The label over a photo: gold belongs to Cypress; the other themes print it in the headline's light color. */
+    private static int photoLabel(Context c, int[] th) {
+        return col(c, th == null ? R.color.cy_w_brass : R.color.cy_w_photo_text);
+    }
+
     static void tint(RemoteViews rv, int id, String m, int day, int night) {
         if (Build.VERSION.SDK_INT >= 31) rv.setColorStateList(id, m, android.content.res.ColorStateList.valueOf(day), android.content.res.ColorStateList.valueOf(night));
     }
@@ -513,6 +525,11 @@ final class CyWidgets {
         android.text.SpannableString s = new android.text.SpannableString("\u25CF  " + kick);
         s.setSpan(new android.text.style.RelativeSizeSpan(0.8f), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return s;
+    }
+
+    /** The same in a narrow column or after other words, where "40 MIN" was cut to "40 …": "40M", "2H", "3D". */
+    static String shortAge(long ms) {
+        return ageLabel(ms).replace(" MIN", "M").replace("JUST NOW", "NOW");
     }
 
     /** "12 MIN", "2H", "3D", or "" when the story has no date. */
@@ -728,6 +745,7 @@ final class CyWidgets {
             rv.setViewVisibility(R.id.cy_wt_controls, wDp > 0 && wDp < 200 ? View.GONE : View.VISIBLE);
 
             // Previous and Next immediate flip controls
+            glass(rv, R.id.cy_wt_prev, theme(c), 0xA6101010); glass(rv, R.id.cy_wt_next, theme(c), 0xA6101010);
             rv.setOnClickPendingIntent(R.id.cy_wt_prev, flipIntent(c, -1));
             rv.setOnClickPendingIntent(R.id.cy_wt_next, flipIntent(c, 1));
 
@@ -830,7 +848,8 @@ final class CyWidgets {
                     paint(c, card, R.id.cy_card_src, "setTextColor", th, T_ACC);
                     paint(c, card, R.id.cy_card_head, "setTextColor", th, T_INK);
                 } else {
-                    card.setInt(R.id.cy_card_src, "setTextColor", col(c, R.color.cy_w_brass));
+                    card.setInt(R.id.cy_card_src, "setTextColor", photoLabel(c, th));
+                    card.setInt(R.id.cy_card_bar, "setBackgroundColor", photoLabel(c, th));
                     card.setInt(R.id.cy_card_head, "setTextColor", col(c, R.color.cy_w_photo_text));
                 }
             } else {
@@ -859,12 +878,15 @@ final class CyWidgets {
             card.setViewVisibility(R.id.cy_card_acts, acts ? View.VISIBLE : View.GONE);
             if (acts) {
                 boolean saved = o.optBoolean("sv", false) || pendingSaves(c).contains(link);
+                glass(card, R.id.cy_card_save, th, 0xA6101010); card.setInt(R.id.cy_card_save, "setColorFilter", photoLabel(c, th));
                 card.setImageViewResource(R.id.cy_card_save, saved ? R.drawable.cy_ic_save : R.drawable.cy_w_save_off);
                 card.setContentDescription(R.id.cy_card_save, saved ? "Saved" : "Save for later");
                 if (!saved) card.setOnClickPendingIntent(R.id.cy_card_save, saveIntent(c, link, 320 + position));
+                glass(card, R.id.cy_card_listen, th, 0xA6101010); card.setInt(R.id.cy_card_listen, "setColorFilter", photoLabel(c, th));
                 card.setOnClickPendingIntent(R.id.cy_card_listen, CyExtras.openIntent(c, CyExtras.LISTEN_MARK + link, 330 + position));
             }
             String folio = (position + 1) + " / " + Math.max(1, total);
+            glass(card, R.id.cy_card_folio, th, 0xA6101010); card.setInt(R.id.cy_card_folio, "setTextColor", photoLabel(c, th));
             card.setTextViewText(R.id.cy_card_folio, acts && wDp > 0 && wDp < 400 ? folio : "CYPRESS  ·  " + folio);
             card.setViewVisibility(R.id.cy_card_folio, compact || (wDp > 0 && wDp < 200) ? View.GONE : View.VISIBLE);
             card.setTextViewText(R.id.cy_card_src, kick);
@@ -993,6 +1015,8 @@ final class CyWidgets {
         if (stories.size() > 2) head(c, rv, R.id.cy_wsp_b2_head, stories.get(2).optString("title", ""), bw, 16.5f, 12.5f, 5, room);
 
         String ed = sp(c).getString("widget_ed", "");
+        glass(rv, R.id.cy_wsp_hero_pill, th, 0xA6101010);
+        rv.setInt(R.id.cy_wsp_hero_pill, "setTextColor", photoLabel(c, th));
         if (!narrow) rv.setTextViewText(R.id.cy_wsp_hero_pill, ("CYPRESS  ·  " + (ed.length() > 0 ? ed : "THE FRONT PAGE")).toUpperCase(Locale.getDefault()));
 
         Bitmap leadPic = hero(c, lead.optString("img", ""), heroW, below ? heroH - words : heroH, below);
@@ -1006,8 +1030,9 @@ final class CyWidgets {
                 paint(c, rv, R.id.cy_wsp_hero_src, "setTextColor", th, T_ACC);
                 paint(c, rv, R.id.cy_wsp_hero_head, "setTextColor", th, T_INK);
             } else {
-                rv.setInt(R.id.cy_wsp_hero_src, "setTextColor", col(c, R.color.cy_w_brass));
+                rv.setInt(R.id.cy_wsp_hero_src, "setTextColor", photoLabel(c, th));
                 rv.setInt(R.id.cy_wsp_hero_head, "setTextColor", col(c, R.color.cy_w_photo_text));
+                glass(rv, R.id.cy_wsp_hero_scrim, th, 0xFF101010);
             }
         } else {
             rv.setViewVisibility(R.id.cy_wsp_hero_img, View.GONE);
@@ -1028,7 +1053,7 @@ final class CyWidgets {
         if (stories.size() > 1) {
             JSONObject b1 = stories.get(1);
             String b1Src = b1.optString("src", "").trim().toUpperCase(Locale.getDefault());
-            String b1Age = (upd || stale) ? "" : ageLabel(b1.optLong("date", 0L));
+            String b1Age = (upd || stale) ? "" : shortAge(b1.optLong("date", 0L));
             String b1Kick = b1Age.length() > 0 ? (b1Src.length() > 0 ? b1Src + "  ·  " + b1Age : b1Age) : b1Src;
             rv.setTextViewText(R.id.cy_wsp_b1_src, dot(b1Kick, b1, upd || stale));
             paint(c, rv, R.id.cy_wsp_b1_src, "setTextColor", th, T_ACC);
@@ -1043,7 +1068,7 @@ final class CyWidgets {
         if (stories.size() > 2) {
             JSONObject b2 = stories.get(2);
             String b2Src = b2.optString("src", "").trim().toUpperCase(Locale.getDefault());
-            String b2Age = (upd || stale) ? "" : ageLabel(b2.optLong("date", 0L));
+            String b2Age = (upd || stale) ? "" : shortAge(b2.optLong("date", 0L));
             String b2Kick = b2Age.length() > 0 ? (b2Src.length() > 0 ? b2Src + "  ·  " + b2Age : b2Age) : b2Src;
             rv.setTextViewText(R.id.cy_wsp_b2_src, dot(b2Kick, b2, upd || stale));
             paint(c, rv, R.id.cy_wsp_b2_src, "setTextColor", th, T_ACC);
@@ -1079,7 +1104,8 @@ final class CyWidgets {
             f.setViewVisibility(R.id.cy_wf_scrim, View.VISIBLE);
             f.setViewVisibility(R.id.cy_wf_sun_box, View.GONE);
             f.setInt(R.id.cy_wf_frame, "setBackgroundResource", R.drawable.cy_w_photo_frame);
-            f.setInt(R.id.cy_wf_src, "setTextColor", col(c, R.color.cy_w_brass));
+            f.setInt(R.id.cy_wf_src, "setTextColor", photoLabel(c, theme(c)));
+            glass(f, R.id.cy_wf_scrim, theme(c), 0xFF101010);
             f.setInt(R.id.cy_wf_head, "setTextColor", col(c, R.color.cy_w_photo_text));
         } else {
             f.setViewVisibility(R.id.cy_wf_img, View.GONE);
@@ -1173,7 +1199,7 @@ final class CyWidgets {
             RemoteViews pg = new RemoteViews(c.getPackageName(), R.layout.cy_widget_ticker_page);
             boolean brk = !stale && !upd && o.optBoolean("brk", false);
             String kick = stale ? "TAP TO REFRESH" : (upd ? "UPDATING…" : (brk ? "BREAKING" : "LATEST"));
-            String age = (upd || stale) ? "" : ageLabel(o.optLong("date", 0L));
+            String age = (upd || stale) ? "" : shortAge(o.optLong("date", 0L));
             String src = o.optString("src", "").trim().toUpperCase(Locale.getDefault());
             int sites = o.optInt("n", 0);
             if (brk && sites >= 2) src = sites + " SITES";
@@ -1320,7 +1346,8 @@ final class CyWidgets {
         rv.setTextViewText(R.id.cy_wd_kick, src.length() > 0 ? "UP NEXT  ·  " + src : "UP NEXT");
         rv.setTextViewText(R.id.cy_wd_head, next.optString("title", ""));
         int left = d.optInt("left", 0);
-        rv.setTextViewText(R.id.cy_wd_sub, ed + (left > 0 ? "  ·  " + (left >= 60 ? left / 60 + " hr" + (left % 60 > 0 ? " " + left % 60 + " min" : "") : left + " min") + " left" : ""));
+        // on a narrow widget the time left is what the reader needs; "Morning edition" in front of it cut it off
+        rv.setTextViewText(R.id.cy_wd_sub, (left > 0 && wDp > 0 && wDp < 300 ? "" : ed) + (left > 0 ? (wDp > 0 && wDp < 300 ? "" : "  ·  ") + (left >= 60 ? left / 60 + " hr" + (left % 60 > 0 ? " " + left % 60 + " min" : "") : left + " min") + " left" : ""));
         rv.setViewVisibility(R.id.cy_wd_go, wDp > 0 && wDp < 220 ? View.GONE : View.VISIBLE);
         rv.setTextViewText(R.id.cy_wd_go, "Read next");
         PendingIntent open = CyExtras.openIntent(c, next.optString("link", ""), 601);
