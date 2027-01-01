@@ -404,7 +404,9 @@ const pool=async(list,n,fn)=>{const out=[];let i=0;await Promise.all(Array.from(
     contributors' notes ("U.S. Government Interest Payments On Debt, Interest Rates, Tax Receipts..."). */
  const NOT_NEWSROOMS=new Set(['Hacker News','DEV Community','Seeking Alpha','Lobsters','Product Hunt','Reddit','Medium',
   /* stock-tip mills: "The Best Natural Gas Stocks to Buy and Hold Through 2040" led a live Business pick */
-  'The Motley Fool','Motley Fool','Insider Monkey','Insider Monkey','Zacks','Benzinga','InvestorPlace','24/7 Wall St.']);
+  'The Motley Fool','Motley Fool','Insider Monkey','Insider Monkey','Zacks','Benzinga','InvestorPlace','24/7 Wall St.',
+  /* never in the magazine (David, 1 Jan 2027): false health claims, and state propaganda */
+  'NaturalNews','RT','Pravda']);
  const want=[...new Set(DESKS.flatMap(d=>[...(d.cats||[]).flatMap(inCat),...(d.count||[]).flatMap(inCat),...(d.outlets||[])]))].filter(o=>!NOT_NEWSROOMS.has(o));
  const missing=[...new Set(DESKS.flatMap(d=>d.outlets||[]))].filter(o=>!cat.m[o]);
  if(missing.length)console.log('named but not in the app catalogue, skipped: '+missing.join(', '));

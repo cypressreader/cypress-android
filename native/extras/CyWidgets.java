@@ -1320,7 +1320,7 @@ final class CyWidgets {
         rv.setTextViewText(R.id.cy_wd_kick, src.length() > 0 ? "UP NEXT  ·  " + src : "UP NEXT");
         rv.setTextViewText(R.id.cy_wd_head, next.optString("title", ""));
         int left = d.optInt("left", 0);
-        rv.setTextViewText(R.id.cy_wd_sub, ed + (left > 0 ? "  ·  " + left + " min left" : ""));
+        rv.setTextViewText(R.id.cy_wd_sub, ed + (left > 0 ? "  ·  " + (left >= 60 ? left / 60 + " hr" + (left % 60 > 0 ? " " + left % 60 + " min" : "") : left + " min") + " left" : ""));
         rv.setViewVisibility(R.id.cy_wd_go, wDp > 0 && wDp < 220 ? View.GONE : View.VISIBLE);
         rv.setTextViewText(R.id.cy_wd_go, "Read next");
         PendingIntent open = CyExtras.openIntent(c, next.optString("link", ""), 601);
