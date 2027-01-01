@@ -25,7 +25,7 @@ const R=await p.evaluate(async()=>{
  const root=document.documentElement,lay=()=>[...document.getElementById('dynbg').children].find(x=>x.classList.contains('on'));
  o.tb=lay().style.getPropertyValue('--tb');o.logo=root.style.getPropertyValue('--logo');
  // reader gets the same recipe
- rdB('#6a3df0');o.rbg=$('#rd').style.getPropertyValue('--rbg');o.rexp=dynTone('#6a3df0',dynIsDark()).bg;
+ rdB('#6a3df0');o.rbg=$('#rd').style.getPropertyValue('--rbg');o.rexp=rdPaper('#6a3df0',dynIsDark()).bg;/* 1 Jan 2027: a story's page is as quiet as the lists (it was a full color beside near-black lists) */o.quiet=(x=>dynIsDark()?x[2]<.15&&x[1]<.3:x[2]>.9)(rgb2hsl(anyRgb(rdPaper('#6a3df0',dynIsDark()).pn)));
  o.sameHue=Math.abs(hue(lay().style.getPropertyValue('--tb').replace(/color-mix.*/,'')||o.tb)-hue(brand(f)))<3;/* the page wears the site's own color, the story its photo's */
  // calm: a nearly identical color is ignored, a different one is applied
  let n=0;const oa=dynApply;window.dynApply=c=>{n++;oa(c)};
@@ -47,7 +47,7 @@ ck(pre+'dark yellow is held back',R.oliveSat<=.45,String(R.oliveSat));
 ck(pre+'color parser',R.parse.every(Boolean),JSON.stringify(R.parse));
 ck(pre+'accent contrast direction',R.accL<.5&&R.accD>.6,JSON.stringify([R.accL,R.accD]));
 ck(pre+'page uses the rich tint',/^hsl\(/.test(R.tb),R.tb);
-ck(pre+'reader uses the same recipe',R.rbg===R.rexp&&R.sameHue,JSON.stringify([R.rbg,R.rexp,R.sameHue]));
+ck(pre+'reader uses the same recipe',R.rbg===R.rexp&&R.sameHue&&R.quiet,JSON.stringify([R.rbg,R.rexp,R.sameHue]));
 ck(pre+'site color on details',/^hsl\(/.test(R.logo),R.logo);
 ck(pre+'calm: near color ignored',R.nearCalls===0,String(R.nearCalls));
 ck(pre+'calm: different color applied',R.farCalls>=1,String(R.farCalls));
