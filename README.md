@@ -4,7 +4,7 @@ Every night the app is opened in eight awkward situations (small screens, larger
 
 **All 237 tests passed last night.**
 
-**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 24 that look wrong, 70 small details**. Looking at the photographs has cost about $1.71 this week.
+**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 21 that look wrong, 74 small details**. Looking at the photographs has cost about $1.72 this week.
 
 ## The Android parts: all 6 work
 
@@ -19,34 +19,36 @@ Tried on a pretend Android phone on Wednesday, December 30, app version 2026.12.
 
 ## Friday, January 1 - app 1.522
 
-- **Looks wrong** - All Stories. The lead story's picture runs to the very edges of the left column while every other item has a margin. The white title card sits on top of the picture and covers its lower part.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-all.jpg)
-- **Looks wrong** - All Stories. The big cover picture at the top of the list is cut off oddly. The white headline card sits over its lower part, and the picture's edge shows as a ragged strip below the card's left and right sides.  
-  Seen on a phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2027-01-01/02-all.jpg)
-- **Looks wrong** - All Stories. The big cover picture on the first story card is cropped very wide, and the dark title box sits over its lower part. The picture's bottom edge shows to the left and right of the box, so the card looks misaligned and messy.  
+- **Looks wrong** - All Stories. The big lead story card at the top is drawn oddly. The title box (Panels / Mondays) sits over the lower part of the picture, and the picture's bottom edge shows beside and below the box, so the card looks misaligned and cluttered.  
   Seen on a small phone, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2027-01-01/03-all.jpg)
-- **Looks wrong** - The Daily, a screen or two down. In the left column, a headline ('emergency over cyberattacks') is sliced off by the tab bar as it scrolls under it. Only the bottom half of the line is visible.  
+- **Looks wrong** - The Daily, a screen or two down. In the left column, the bottom of the previous card's headline ('emergency over cyberattacks') is clipped and sits right under the Today/This week tabs, so the text looks cut off and crammed against the tab underline.  
   Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2027-01-01/04-daily-lower.jpg)
-- **Looks wrong** - All Stories. In the left column, the Mondays card's picture runs edge to edge while the rest of the page has side margins. The title box sits on top of the picture, and the picture's bottom edge shows out on both sides of the box, so the card looks misaligned.  
+- **Looks wrong** - All Stories. The cover story card's picture in the left column is cut off and misaligned. The image spills out beyond the card's width on both sides, and it continues behind the text box at the bottom, so the card looks uneven.  
   Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2027-01-01/04-all.jpg)
-- **Looks wrong** - The Daily, a screen or two down. At the top of the scrolled page, a line of heading text ("Beyond your sites") is sliced in half and shows as a black smear just under the Today / This week tabs. It looks like a glitch.  
+- **Looks wrong** - The Daily, a screen or two down. Just under the Today / This week tabs, the bottom of a section heading is clipped and shows as a thin sliver of black text poking out from under the tab bar, which looks like a rendering glitch.  
   Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2027-01-01/05-daily-lower.jpg)
-- **Looks wrong** - All Stories. The lead story's picture is cut off in an odd way. It extends past the white title card on the left and right, and the bottom edge of the picture shows as a strip beside and below the card, so the card and the picture look misaligned.  
+- **Looks wrong** - All Stories. The lead story's picture runs edge to edge and continues to the right and below the white title card. The card overlaps the picture's lower part, leaving odd slivers of image at the left and right edges and making the card look misaligned with the picture.  
   Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2027-01-01/05-all.jpg)
-- **Looks wrong** - The Daily, a screen or two down. In the left column, the headline of the Open the issue card is cut off at the top and slides under the Today / This week tab bar. The small issue cover picture is also clipped by the tab underline, which looks like a broken overlap.  
-  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-daily-lower.jpg)
-- **Small detail** - A story, first page. The story's opening paragraph has a big drop-cap 'O' that is separated from the rest of the word, so the text reads 'O fficials'. The letter's baseline also looks misaligned with the first line.  
+- **Small detail** - A story, first page. The story's first paragraph starts with a large drop-cap "O" that is separated from the rest of the word, so it reads "O fficials" with a visible gap.  
   Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-story.jpg)
-- **Small detail** - A story, first page. The summary line under the headline runs almost to the right edge of the reading pane, beyond the margin that the picture and rule above it respect.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-story.jpg)
-- **Small detail** - The Daily, a screen or two down. The story card near the top is cut off by the sticky Today / This week tabs. Its headline starts right at the tab line with no padding above it, so the card looks clipped.  
+- **Small detail** - The Daily, a screen or two down. The top edge of the white story card is hidden under the Today / This week tab bar, so its first line of text sits right against the bar and looks clipped.  
   Seen on a phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2027-01-01/02-daily-lower.jpg)
-- **Small detail** - All Stories. The big cover picture runs edge to edge while the filter chips and the rest of the page keep side margins, and the story card laid over its bottom has a hard cut at the lower edge of the picture, so the picture and card look misaligned.  
+- **Small detail** - All Stories. The big cover story picture runs edge to edge, while the rest of the page keeps side margins. The white title card overlaps the picture's bottom, leaving a strip of image poking out below the card on the left and right.  
+  Seen on a phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2027-01-01/02-all.jpg)
+- **Small detail** - The Daily, at the top. The picture at the top of the Daily cover card fades into a dark smear at the bottom edge, so the bottom of the picture looks muddy rather than cleanly cropped.  
+  Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2027-01-01/04-daily.jpg)
+- **Small detail** - A story in Arabic, which reads from right to left. The three lines of the Arabic headline are packed so tightly that the dots and marks of one line touch the line below, so the headline feels cramped.  
+  Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2027-01-01/05-arabic.jpg)
+- **Small detail** - All Stories. The cover story's picture runs edge to edge while the white title card below it is inset and overlaps the picture's bottom edge. The picture also ends in a hard dark strip beside the card, so the two look slightly misaligned.  
   Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-01/06-all.jpg)
-- **Small detail** - A story opened with no connection. The drop cap 'O' at the start of the article is much taller than the two lines beside it and sits low, so it hangs below the first line and crowds the second line of text.  
+- **Small detail** - A story opened with no connection. The big red drop-cap 'O' is much taller than the two lines of text beside it. It sits low and leaves a gap between it and the rest of the word 'Officials', so the first word reads as split.  
   Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-01/06-story.jpg)
-- **Small detail** - The Daily, a screen or two down. On the left, the outlet count "16 outlets" sits on the same line as the end of the headline, while "14 outlets" drops to its own line. The two items in the Beyond your sites card are laid out inconsistently.  
+- **Small detail** - The Daily, a screen or two down. At the top of the left column, the edition card's headline is clipped by the Today/This week tab bar, and the top of the cover image touches the tab underline. This looks like ordinary scrolling under a sticky header, so it is only a minor detail.  
   Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-daily-lower.jpg)
+- **Small detail** - A story, first page. The 'Mark read' label sits low, next to the 'This morning' heading, and is not aligned with the circle button beside it. In the 'Last hour' section it is aligned differently.  
+  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-story.jpg)
+- **Small detail** - A story, first page. The two story cards in the left list have different left text margins. 'Harbor' and 'Rain' start further left than 'Harbor' and the headline in the second card.  
+  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-story.jpg)
 
 ## Thursday, December 31 - app 1.522
 
