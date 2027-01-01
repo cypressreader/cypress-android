@@ -2,12 +2,9 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-## 1 test of 237 failed last night
+**All 237 tests passed last night.**
 
-- **look2**: FAIL open Fold: every box in a row has its site bar "one box"  
-  Changed since it last passed: Saved as a list wears the app's look: no numbers, site lettering, ordinary times, rounded photos, a gap between boxes
-
-**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 16 that look wrong, 75 small details**. Looking at the photographs has cost about $1.71 this week.
+**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 17 that look wrong, 75 small details**. Looking at the photographs has cost about $1.71 this week.
 
 ## The Android parts: all 6 work
 
@@ -22,28 +19,30 @@ Tried on a pretend Android phone on Friday, January 1, app version 2027.01.01a. 
 
 ## Friday, January 1 - app 1.523
 
-- **Small detail** - The Daily, at the top. On the Daily cover, the small circle next to "3 stories" and the tiny chevron at the far right are very small and faint, so they are hard to see and tap.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-daily.jpg)
-- **Small detail** - A story, first page. In the story view, the summary line under the headline runs almost to the right edge of the page. It sits tighter against the edge than the other content and the scrollbar.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-story.jpg)
-- **Small detail** - A story, first page. The large green drop cap 'O' at the start of the article is not lined up with the first lines. It sits low and the word 'Officials' reads as 'fficials' with a gap after the big letter.  
+- **Looks wrong** - A story in Arabic, which reads from right to left. The Arabic headline is packed so tightly that the dots and marks of one line touch the line below (for example the top of the second and third lines). The lines look crowded and are harder to read.  
+  Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2027-01-01/05-arabic.jpg)
+- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic's right-hand page has a gray-beige background that is slightly different from the pink-cream of the Sepia Rosewood theme used everywhere else, so it looks like a different theme.  
+  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-comic.jpg)
+- **Small detail** - A story in Arabic, which reads from right to left. The Arabic story page has a gray-beige background that does not match the pink-cream Sepia Rosewood theme on the rest of the screens.  
+  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-arabic.jpg)
+- **Small detail** - A story, first page. The large green drop cap "O" at the start of the article is detached from the word. It reads as "O fficials" with a visible gap, and the first line's text sits higher than the letter.  
   Seen on a phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2027-01-01/02-story.jpg)
-- **Small detail** - A story, first page. The first paragraph is cut off after only two lines, and the page counter and progress bar are packed right against the bottom edge. The text looks clipped rather than flowing naturally.  
-  Seen on a small phone, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2027-01-01/03-story.jpg)
-- **Small detail** - All Stories. In the left column, the Developing chips row ends with a chip that is cut off at the edge, and the lead story's text card does not line up with the picture. This is minor.  
-  Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2027-01-01/04-all.jpg)
-- **Small detail** - A story, first page. The large drop-cap "O" at the start of the article is separated from the rest of the word, so the text reads "O fficials" with a visible gap after the letter.  
+- **Small detail** - The Daily, a screen or two down. The small brown "World Edition" cover thumbnail is mostly empty dark space with tiny text at the top. It looks unfinished next to the text beside it, and it is not lined up with the headline.  
+  Seen on a small phone, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2027-01-01/03-daily-lower.jpg)
+- **Small detail** - A story, first page. In the open story, the large drop-cap 'O' is separated from the rest of the word 'fficials', so the first word reads as 'O fficials' with a visible gap.  
   Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2027-01-01/04-story.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top, just under the Today / This week tabs, a line of heading text ("Beyond your sites") is sliced in half, so only its bottom half shows and it looks like a smudge next to the tab underline.  
+- **Small detail** - Settings. In the Theme picker, the Cypress and Newprint and Sepia preview tiles are coloured (green, brown) while the chosen theme is Black & White. These are only theme samples, so this is a minor point.  
+  Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2027-01-01/04-settings.jpg)
+- **Small detail** - The Daily, a screen or two down. Under the Today / This week tabs, a heading ('Beyond your sites') is cut in half. Only the bottom edge of its letters shows, and it looks like a dark smear against the tab underline.  
   Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2027-01-01/05-daily-lower.jpg)
-- **Small detail** - All Stories. The "Sections" chip row has the fourth chip ("Quick rea…") cut off and faded at the right edge. It is a row that slides sideways, so this is only a minor note.  
-  Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2027-01-01/05-all.jpg)
-- **Small detail** - A story opened with no connection. The large drop-cap 'O' at the start of the article is a separate letter from the rest of the word. It sits low beside the text and leaves a visible gap before 'fficials', so the first word reads as broken apart.  
-  Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-01/06-story.jpg)
-- **Small detail** - The Daily, a screen or two down. The tiny 'WORLD EDITION' label on the small brown cover thumbnail sits tight against the top edge of the image, and the scroll hides the rest of the card. The label is very small and close to being cut off.  
+- **Small detail** - All Stories. The story photo at the top of the list is very wide and short, so it looks stretched sideways. The buildings and the cart look wider than in the same picture on the other screens.  
+  Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-01/06-all.jpg)
+- **Small detail** - All Stories. The All Stories screen has no 'Offline' notice, although the connection is lost. The Search and Saved screens both show one.  
+  Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-01/06-all.jpg)
+- **Small detail** - The Daily, a screen or two down. At the top of the left column, the 'Today' tab underline is drawn over the edge of the 'WORLD EDITION' cover thumbnail, which is cut off by the tab bar. This is mostly scroll overlap, so it is a minor detail.  
   Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-daily-lower.jpg)
-- **Small detail** - All Stories. The 'Quick' chip at the right edge of the chip row is cut off with a hard edge. That is only a fade-out in a sliding row, so it is a minor detail.  
-  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-all.jpg)
+- **Small detail** - A story, first page. In the open story, the drop cap 'O' sits beside only two lines, and the gap between it and 'fficials' looks wide, so the first word reads as split. The 'Harbor' label in the second list card is also indented slightly differently from the first card.  
+  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-story.jpg)
 
 ## Thursday, December 31 - app 1.522
 
