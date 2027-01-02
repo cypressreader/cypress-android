@@ -4,11 +4,11 @@ Every night the app is opened in eight awkward situations (small screens, larger
 
 **All 240 tests passed last night.**
 
-**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 16 that look wrong, 81 small details**. Looking at the photographs has cost about $1.70 this week.
+**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 14 that look wrong, 80 small details**. Looking at the photographs has cost about $1.70 this week.
 
 ## The Android parts: all 6 work
 
-Tried on a pretend Android phone on Saturday, January 2, app version 2027.01.02a. It runs again whenever these parts change.
+Tried on a pretend Android phone on Saturday, January 2, app version 2027.01.02b. It runs again whenever these parts change.
 
 - **Works** - Saving a page from another app. [Photograph](android/note.png)
 - **Works** - The two notices. [Photograph](android/74-notices-shade.png)
@@ -19,37 +19,31 @@ Tried on a pretend Android phone on Saturday, January 2, app version 2027.01.02a
 
 ## Saturday, January 2 - app 1.526
 
-- **Looks wrong** - The Daily, at the top. The Daily cover card is dark green with a cream and peach frame. The rest of the Sepia Rosewood screen is dark brown and maroon, so the green card clashes with the theme.  
+- **Small detail** - The Daily, at the top. The 'World Edition' line and the 'US Edition · Jan 2, Night' line sit together on the cover and name different editions, which looks inconsistent. The small gap between them is also uneven.  
+  Seen on a phone, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2027-01-02/01-daily.jpg)
+- **Small detail** - A story in Arabic, which reads from right to left. The Arabic story keeps its Back button on the left and the Listen/Text/More buttons on the right, so the top bar is not mirrored for right-to-left reading. The headline and body are right-aligned correctly.  
+  Seen on a phone, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2027-01-02/01-arabic.jpg)
+- **Small detail** - The Daily, at the top. The selected tab underline under "Today" is thicker and shorter than the thin line under the other tab, and it does not span the tab's width. It looks slightly misaligned.  
+  Seen on a small phone, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2027-01-02/02-daily.jpg)
+- **Small detail** - The Daily, a screen or two down. The "Also Today" heading is cut off under the tab bar at the top, with the thick tab underline running through its letters. This is a normal scroll-under, but the underline overlaps the heading text awkwardly.  
+  Seen on a small phone, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2027-01-02/02-daily-lower.jpg)
+- **Small detail** - The Daily, at the top. On the right, the "The Meeting" headline sits very close under its label line, and the picture above has no caption gap. This is tight but readable.  
   Seen on the unfolded Fold, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-02/03-daily.jpg)
-- **Looks wrong** - A story opened with no connection. In the left column the "Offline · showing downloaded stories" banner sits tight against the two-line "All Stories" title and the top of the list, so it looks cramped and touches the header line.  
-  Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-02/06-story.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic picture is shown a little wider and shorter than the fish artwork on the other screens. The fish looks slightly squashed.  
-  Seen on a phone, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2027-01-02/01-comic.jpg)
-- **Small detail** - Settings. The Settings page has a warm cream background, while every other screen is pure grey and white. It looks like it belongs to a different color theme than Black & White.  
-  Seen on a phone, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2027-01-02/01-settings.jpg)
-- **Small detail** - All Stories. The date line "Saturday, January 2 · 40 new today" wraps onto two lines and sits tight against the Sections button and the rule below it. It looks cramped but can be read.  
-  Seen on a small phone, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2027-01-02/02-all.jpg)
-- **Small detail** - Search, looking for "council". The highlighted Search tab in the bottom bar extends almost to the right edge of the screen, and its highlight is wider than the others, so it looks crowded against the edge.  
-  Seen on a small phone, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2027-01-02/02-search.jpg)
-- **Small detail** - The Daily, a screen or two down. The small story cards in the left column show a headline such as "Team wins" with nothing in between. The cards look sparse and the spacing is uneven.  
-  Seen on the unfolded Fold, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-02/03-daily-lower.jpg)
-- **Small detail** - All Stories. In the left list, the first story's photo runs edge to edge. The "Developing" row and the lists above it are inset, so the photo does not line up with the other content.  
-  Seen on the unfolded Fold, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-02/03-all.jpg)
-- **Small detail** - A story, first page. The big red drop-cap "O" of the article is separated from the rest of the word, so it reads "O fficials" with a gap. The drop cap also sits a little low against the first line.  
+- **Small detail** - A story, first page. The big drop-cap "O" at the start of the article is separated from the rest of the word, so it reads "O fficials" with a visible gap. The cap also sits slightly low against the first lines.  
   Seen on the unfolded Fold, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-02/03-story.jpg)
-- **Small detail** - The Daily, at the top. In the Daily cover headline, the word "producing" sits alone on a short line and the line spacing around it looks slightly tighter than the rest. This is a minor detail and the text is still readable.  
+- **Small detail** - The Daily, at the top. In the cover headline, the word "producing" sits alone on a short line and the line spacing before "military drones" looks tighter than the other lines. It is a minor unevenness in an otherwise readable headline.  
   Seen on a phone, normal text, night, Cypress theme, Smoother scrolling off. [Photograph](nights/2027-01-02/04-daily.jpg)
-- **Small detail** - A story, first page. The Beacon site dot next to the name is gray, while the Panels dot on the other story screens is green. The color looks inconsistent.  
-  Seen on a small phone, normal text, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2027-01-02/05-story.jpg)
-- **Small detail** - A story in Arabic, which reads from right to left. The Arabic headline lines are packed so tightly that the top of the third line touches the bottom of the second. The line spacing looks cramped.  
+- **Small detail** - A story in Arabic, which reads from right to left. The Arabic story is in a right-to-left language, but the top bar still has Back on the left and the source name 'Panels' left-aligned, so the bar does not mirror the right-to-left page. The source dot for Panels also sits beside a different-looking story.  
   Seen on a small phone, normal text, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2027-01-02/05-arabic.jpg)
-- **Small detail** - All Stories. The "All Stories" title wraps onto two lines and sits tight against the header icons. The title is crowded and the header looks uneven next to the other screens.  
+- **Small detail** - All Stories. The "All Stories" title wraps onto two lines and is packed tightly against the header icons, so the header looks cramped compared with the other screens.  
   Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-02/06-all.jpg)
-- **Small detail** - A story opened with no connection. The drop cap "O" at the start of the article body is taller than the two lines it sits beside and it sits a bit low. The first letter looks detached from the rest of the word "Officials".  
+- **Small detail** - A story opened with no connection. In the open story on the right, the large drop-cap "O" is a separate letter with a gap after it, so the first word reads as "O fficials". The cap is also taller than the two lines beside it and sits awkwardly.  
   Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-02/06-story.jpg)
-- **Small detail** - A story, first page. The large drop cap "O" at the start of the article is set apart from the rest of the word. It reads as "O fficials" with a gap, and the first two lines are indented beside it, so the opening word looks split.  
+- **Small detail** - A story opened with no connection. On the left, the "Offline" banner is jammed tightly under the All Stories title bar, with the "6 STORIES" heading squeezed right beneath it. The spacing looks cramped.  
+  Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-02/06-story.jpg)
+- **Small detail** - A story, first page. The large drop cap "O" at the start of the article is a separate letter that does not line up with "fficials", so the first word reads as "O fficials" with a gap. The drop cap also sits lower than the first line of text.  
   Seen on a phone, text at 115%, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-02/07-story.jpg)
-- **Small detail** - Settings. The close (X) button at the top right sits inside a large pink ring that is bigger than the X and touches the edge of the search field below it. It looks heavier than the other controls and is cramped against the search box.  
+- **Small detail** - Settings. The close (X) button at the top right is drawn with a large pink ring that is much bigger than the small X inside it. It sits close to the right edge and the search box below, so it looks oversized and slightly out of line with the title.  
   Seen on a small phone, normal text, night, Sepia Rosewood theme, Smoother scrolling off, no sites yet. [Photograph](nights/2027-01-02/08-settings.jpg)
 
 ## Friday, January 1 - app 1.524
