@@ -4,11 +4,11 @@ Every night the app is opened in eight awkward situations (small screens, larger
 
 **All 237 tests passed last night.**
 
-**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 17 that look wrong, 73 small details**. Looking at the photographs has cost about $1.71 this week.
+**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 17 that look wrong, 76 small details**. Looking at the photographs has cost about $1.70 this week.
 
 ## The Android parts: all 6 work
 
-Tried on a pretend Android phone on Friday, January 1, app version 2027.01.01a. It runs again whenever these parts change.
+Tried on a pretend Android phone on Friday, January 1, app version 2027.01.01b. It runs again whenever these parts change.
 
 - **Works** - Saving a page from another app. [Photograph](android/note.png)
 - **Works** - The two notices. [Photograph](android/33-notices-shade.png)
@@ -17,28 +17,34 @@ Tried on a pretend Android phone on Friday, January 1, app version 2027.01.01a. 
 - **Works** - A broken version hands over to the spare one. [Photograph 1](android/42-spare-start1.png), [Photograph 2](android/43-spare-start3.png), [Photograph 3](android/44-spare-spare.png)
 - **Works** - Drawing each widget. [Photograph 1](android/45-widgets-halcyon-top-4x3.jpg), [Photograph 2](android/46-widgets-halcyon-top-4x3-page3.jpg), [Photograph 3](android/47-widgets-halcyon-top-2x2.jpg), [Photograph 4](android/48-widgets-halcyon-headlines-4x3.jpg), [Photograph 5](android/49-widgets-halcyon-headlines-4x1.jpg), [Photograph 6](android/50-widgets-halcyon-headlines-2x2.jpg), [Photograph 7](android/51-widgets-halcyon-ticker.jpg), [Photograph 8](android/52-widgets-halcyon-daily-4x2.jpg), [Photograph 9](android/53-widgets-halcyon-listen-4x1.jpg), [Photograph 10](android/54-widgets-halcyon-daily-4x3.jpg), [Photograph 11](android/55-widgets-press-top-4x3.jpg), [Photograph 12](android/56-widgets-press-top-4x3-page3.jpg), [Photograph 13](android/57-widgets-press-top-2x2.jpg), [Photograph 14](android/58-widgets-press-headlines-4x3.jpg), [Photograph 15](android/59-widgets-press-headlines-4x1.jpg), [Photograph 16](android/60-widgets-press-headlines-2x2.jpg), [Photograph 17](android/61-widgets-press-ticker.jpg), [Photograph 18](android/62-widgets-press-daily-4x2.jpg), [Photograph 19](android/63-widgets-press-listen-4x1.jpg), [Photograph 20](android/64-widgets-press-daily-4x3.jpg), [Photograph 21](android/65-widgets-rosewood-top-4x3.jpg), [Photograph 22](android/66-widgets-rosewood-top-4x3-page3.jpg), [Photograph 23](android/67-widgets-rosewood-top-2x2.jpg), [Photograph 24](android/68-widgets-rosewood-headlines-4x3.jpg), [Photograph 25](android/69-widgets-rosewood-headlines-4x1.jpg), [Photograph 26](android/70-widgets-rosewood-headlines-2x2.jpg), [Photograph 27](android/71-widgets-rosewood-ticker.jpg), [Photograph 28](android/72-widgets-rosewood-daily-4x2.jpg), [Photograph 29](android/73-widgets-rosewood-listen-4x1.jpg), [Photograph 30](android/74-widgets-rosewood-daily-4x3.jpg), [Photograph 31](android/75-widgets-eink-top-4x3.jpg), [Photograph 32](android/76-widgets-eink-top-4x3-page3.jpg), [Photograph 33](android/77-widgets-eink-top-2x2.jpg), [Photograph 34](android/78-widgets-eink-headlines-4x3.jpg), [Photograph 35](android/79-widgets-eink-headlines-4x1.jpg), [Photograph 36](android/80-widgets-eink-headlines-2x2.jpg), [Photograph 37](android/81-widgets-eink-ticker.jpg), [Photograph 38](android/82-widgets-eink-daily-4x2.jpg), [Photograph 39](android/83-widgets-eink-listen-4x1.jpg), [Photograph 40](android/84-widgets-eink-daily-4x3.jpg)
 
-## Friday, January 1 - app 1.523
+## Friday, January 1 - app 1.524
 
-- **Looks wrong** - A story in Arabic, which reads from right to left. The Arabic headline is set very large and takes four heavy lines, so it overpowers the page and is out of scale with the small summary and byline below it.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-arabic.jpg)
-- **Small detail** - A story, first page. On the right, the summary line under the headline runs almost to the page's right edge and is wider than the headline and other content, so it does not line up with the right margin.  
-  Seen on the unfolded Fold, text at 130%, day, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-story.jpg)
-- **Small detail** - A story, first page. The large green drop cap "O" at the start of the article sits tall next to the first two lines, with a gap between it and the word "fficials". The opening word reads as split and slightly awkward.  
-  Seen on a phone, text at 115%, day, Cypress theme, Smoother scrolling off. [Photograph](nights/2027-01-01/02-story.jpg)
-- **Small detail** - A story, first page. The story's first paragraph stops after two lines at the bottom, just above the '1 OF 14' marker, with the sentence cut mid-thought. It reads as clipped text, but it is probably only the page end, so this is a minor detail.  
-  Seen on a small phone, normal text, night, Newsprint theme, Smoother scrolling on. [Photograph](nights/2027-01-01/03-story.jpg)
-- **Small detail** - All Stories. In the left column, the 'Quick' chip is cut off at the right edge. The row slides sideways, so this is fine, but the 'Developing' chips are clipped mid-chip with a hairline sliver at the right edge.  
-  Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2027-01-01/04-all.jpg)
-- **Small detail** - Settings. In the Look preview card at the top, the small cover thumbnail has tiny text and the stacked cards crowd together. The word 'Cy' is clipped at the left edge of the thumbnail.  
-  Seen on the unfolded Fold, normal text, night, Black & White theme, Smoother scrolling off. [Photograph](nights/2027-01-01/04-settings.jpg)
-- **Small detail** - The Daily, a screen or two down. Just under the Today / This week tabs, the bottom of a section heading ("Beyond your sites") shows as a sliver of clipped text, and it is crossed by the black tab underline. It looks like a glitch, not a clean scroll edge.  
-  Seen on a phone, text at 130%, day, High Contrast theme, Smoother scrolling on. [Photograph](nights/2027-01-01/05-daily-lower.jpg)
-- **Small detail** - A story opened with no connection. The story screen was opened with no connection, but unlike the Search and Saved screens it shows no offline notice. This is a minor inconsistency, not something that stops reading.  
-  Seen on a small phone, text at 115%, day, Sepia Rosewood theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-01/06-story.jpg)
-- **Small detail** - The Daily, a screen or two down. At the top of the scrolled list, the tiny 'WORLD EDITION' label on the issue card's cover picture sits right against the tab bar's underline, and the card's headline is cut off beneath it. This looks cramped but is only the normal scroll-under effect.  
-  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-daily-lower.jpg)
-- **Small detail** - All Stories. The 'Quick' chip at the right edge of the chip row is clipped and fades out. This is a sliding row, so it is a small detail only.  
-  Seen on the unfolded Fold, normal text, night, Cypress theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-all.jpg)
+- **Looks wrong** - The Daily, a screen or two down. The right-hand pane holds only a small logo and the words "CYPRESS No. 1" in the middle of an otherwise empty dark area, with no cover story or open story shown, so the column looks like an unfinished hole.  
+  Seen on the unfolded Fold, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/03-daily-lower.jpg)
+- **Small detail** - Settings. The Settings panel has a warm cream background, and its icons and dividers look warm-toned. The rest of the app is pure black and white, so the panel looks like it belongs to a different color theme.  
+  Seen on a phone, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2027-01-01/01-settings.jpg)
+- **Small detail** - The Daily, a screen or two down. The cover thumbnail in the World Edition card is a plain dark grey box with small, low-contrast text, and it sits off-center beside the text block. It looks like an empty placeholder.  
+  Seen on a small phone, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2027-01-01/02-daily-lower.jpg)
+- **Small detail** - Search, looking for "council". The highlight behind the Search button at the bottom runs almost to the right edge of the screen, and it sits off-center compared with the highlights on the other tabs.  
+  Seen on a small phone, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2027-01-01/02-search.jpg)
+- **Small detail** - A story, first page. The drop cap "O" at the start of the article is detached from the rest of its word, leaving a visible gap before "fficials", so the first word reads as two pieces.  
+  Seen on the unfolded Fold, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-01/03-story.jpg)
+- **Small detail** - The Daily, a screen or two down. The "More in this edition ▾" label sits tight under the tab underline, nearly touching it. It looks squeezed against the tab bar and is faint against the background.  
+  Seen on a phone, normal text, night, Cypress theme, Smoother scrolling off. [Photograph](nights/2027-01-01/04-daily-lower.jpg)
+- **Small detail** - A story, first page. The story's first line of body text is cut off after two lines right above the "1 of 14" marker. The text sentence stops mid-thought at the bottom of the page, which looks slightly abrupt.  
+  Seen on a small phone, normal text, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2027-01-01/05-story.jpg)
+- **Small detail** - A story in Arabic, which reads from right to left. The Arabic headline's three lines are packed tightly, and the tops of the second and third lines nearly touch the line above. The byline row also has an odd stray "٠" mark between the author and the time.  
+  Seen on a small phone, normal text, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2027-01-01/05-arabic.jpg)
+- **Small detail** - The Daily, a screen or two down. Under the tabs in the left column, the "Open the issue" button is cut off at the top, so its label is sliced through. It is sliding under the tab bar while scrolling, so this is a minor detail.  
+  Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-01/06-daily-lower.jpg)
+- **Small detail** - A story opened with no connection. In the open story on the right, the large drop-cap "O" is separated from the rest of the word, so it reads as "O fficials". The paragraph's first line is also taller than the lines below it.  
+  Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-01/06-story.jpg)
+- **Small detail** - A story opened with no connection. In the left list, the "Offline · showing downloaded stories" banner sits tight against the "All Stories" title above it and the "6 STORIES" label below it, so it looks squeezed.  
+  Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-01/06-story.jpg)
+- **Small detail** - All Stories. The grey summary text under the big headline is fairly faint against the black background, and the small "The lead · 1hr ago" line below it is cut off by the bottom bar.  
+  Seen on a phone, text at 115%, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-all.jpg)
+- **Small detail** - A story, first page. The big drop-cap "O" at the start of the first paragraph is not tied in with its text. The first two lines are indented beside it, but the first line's word "fficials" reads as cut off from the letter, and the second line runs to the right edge.  
+  Seen on a phone, text at 115%, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-01/07-story.jpg)
 
 ## Thursday, December 31 - app 1.522
 
