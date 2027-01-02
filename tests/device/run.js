@@ -435,7 +435,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       s.info = { starts: seen }; if (!/last\.html/.test(seen[2])) throw new Error('after two broken starts the spare did not open: ' + seen.join(', '));
       await page.waitForSelector('#grid .card', { timeout: 60000 }); s.info.sites = await page.evaluate(() => S.feeds.length); s.info.version = await page.evaluate(() => APP_LABEL); await shot(s, 'spare');
       if (!s.info.sites) throw new Error('the spare opened without the reader\u2019s sites');
-    } finally { install('cypress-test.apk'); await launch(); await attach(); await page.evaluate(() => localStorage.removeItem('cy-boot')); await restart() }
+    } finally { install('cypress-test.apk'); await launch(); await attach(); await page.evaluate(() => localStorage.removeItem('cy-boot')); await sleep(7000); /* stopped sooner, the phone had not yet written it down and the next steps ran on the spare page (2 Jan 2027) */ await restart(); if (/last\.html/.test(await page.evaluate(() => location.pathname))) note('still on the spare page after the spare step') }
     return s.info;
   }, picksAndroid);
 
