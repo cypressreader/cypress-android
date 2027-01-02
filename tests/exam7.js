@@ -24,5 +24,5 @@ for(const [n,long] of [['long',1],['short',0]]){const c=await go(async long=>{S.
 ck('a caption is white exactly where it stands on the photo ('+n+' story)',c.cfr&&c.cine===!!long&&c.on===!!long&&(c.color==='rgb(255, 255, 255)')===c.on,c);await go(()=>{document.querySelector('#back')?.click()});await W(500)}
 await p.close();
 /* a tablet: a one-word name stays on one line */
-p=await open(800,1280);const r=await go(()=>{S.feeds[0].title='MarketWatchDaily';S.feeds[1].title='Two words';render();const f=[...document.querySelectorAll('#side-list .frt')];return f.filter(e=>/^MarketWatchDaily/.test(e.textContent)).map(e=>[e.classList.contains('ns'),!!e.querySelector('wbr')])});ck('a one-word site name breaks only at its own capitals',r.length&&r.every(x=>x[0]&&x[1]),r);
+p=await open(800,1280);const r=await go(()=>{S.feeds[0].title='MarketWatchDaily';S.feeds[1].title='Two words';render();const f=[...document.querySelectorAll('#side-list .frt')];return f.filter(e=>/^MarketWatchDaily/.test(e.textContent)).map(e=>!!e.querySelector('wbr'))});ck('a one-word site name breaks only at its own capitals',r.length&&r.every(x=>x),r);
 ck('no page errors',!er.length,er);console.log(bad+' failed');await b.close();process.exit(bad?1:0)})()

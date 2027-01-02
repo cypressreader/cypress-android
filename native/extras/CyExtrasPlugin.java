@@ -460,7 +460,7 @@ public class CyExtrasPlugin extends Plugin {
             CyWidgetProvider.fetchImages(c, CyExtras.readHeadlines(c));
             getActivity().runOnUiThread(() -> {
                 try {
-                    call.resolve(CyExtras.obj(CyWidgets.probe(c).toString()));
+                    call.resolve(CyExtras.obj(CyWidgets.probe(c, Boolean.TRUE.equals(call.getBoolean("night", false))).toString()));
                 } catch (Throwable t) {
                     call.reject("widgetProbe failed: " + msg(t));
                 }
