@@ -627,6 +627,16 @@ final class CyWidgets {
         rv.setInt(id, "setMaxLines", (int) f[2]);
     }
 
+    /** Whether a label ("THE TIMES  ·  3H") stands whole on one line so many dp wide, with room for the dot; when it does not, the age is left off instead of being cut. */
+    private static boolean lineFits(Context c, String s, int wDp) {
+        android.util.DisplayMetrics dm = c.getResources().getDisplayMetrics();
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        p.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 12f, dm));
+        p.setLetterSpacing(0.1f);
+        return p.measureText("●  " + s) <= wDp * dm.density;
+    }
+
     /** The height in dp of one line of small letters (a site's name) at the reader's own text size. */
     private static float kickH(Context c) {
         return 16f * c.getResources().getConfiguration().fontScale;
@@ -1054,7 +1064,7 @@ final class CyWidgets {
             JSONObject b1 = stories.get(1);
             String b1Src = b1.optString("src", "").trim().toUpperCase(Locale.getDefault());
             String b1Age = (upd || stale) ? "" : shortAge(b1.optLong("date", 0L));
-            String b1Kick = b1Age.length() > 0 ? (b1Src.length() > 0 ? b1Src + "  ·  " + b1Age : b1Age) : b1Src;
+            String b1Kick = b1Age.length() > 0 && (b1Src.length() == 0 || lineFits(c, b1Src + "  ·  " + b1Age, bw)) ? (b1Src.length() > 0 ? b1Src + "  ·  " + b1Age : b1Age) : b1Src;
             rv.setTextViewText(R.id.cy_wsp_b1_src, dot(b1Kick, b1, upd || stale));
             paint(c, rv, R.id.cy_wsp_b1_src, "setTextColor", th, T_ACC);
             paint(c, rv, R.id.cy_wsp_b1_head, "setTextColor", th, T_INK);
@@ -1069,7 +1079,7 @@ final class CyWidgets {
             JSONObject b2 = stories.get(2);
             String b2Src = b2.optString("src", "").trim().toUpperCase(Locale.getDefault());
             String b2Age = (upd || stale) ? "" : shortAge(b2.optLong("date", 0L));
-            String b2Kick = b2Age.length() > 0 ? (b2Src.length() > 0 ? b2Src + "  ·  " + b2Age : b2Age) : b2Src;
+            String b2Kick = b2Age.length() > 0 && (b2Src.length() == 0 || lineFits(c, b2Src + "  ·  " + b2Age, bw)) ? (b2Src.length() > 0 ? b2Src + "  ·  " + b2Age : b2Age) : b2Src;
             rv.setTextViewText(R.id.cy_wsp_b2_src, dot(b2Kick, b2, upd || stale));
             paint(c, rv, R.id.cy_wsp_b2_src, "setTextColor", th, T_ACC);
             paint(c, rv, R.id.cy_wsp_b2_head, "setTextColor", th, T_INK);
@@ -1238,6 +1248,10 @@ final class CyWidgets {
             } else {
                 pg.setViewVisibility(R.id.cy_wq_img, View.GONE);
                 pg.setViewVisibility(R.id.cy_wq_sun_box, View.VISIBLE);
+                if (th != null) { // the green square belongs to Cypress; the other themes print the sun in their own ink and paper
+                    tintBg(pg, R.id.cy_wq_sun_box, th, T_LN);
+                    paint(c, pg, R.id.cy_wq_sun, "setColorFilter", th, T_ACC);
+                }
                 pg.setViewVisibility(R.id.cy_wq_bar, View.GONE);
             }
             head(c, pg, R.id.cy_wq_head, o.optString("title", ""), (tw > 0 ? tw : 300) - 98, 16.5f, 12f, 3, (tz > 0 ? tz : 64) - 10 - kickH(c));

@@ -268,7 +268,7 @@ for(const e of f.editions||[]){
 }
 tintAll(f).catch(x=>console.log('the cover colours could not be read ('+x.message+'), so the covers keep the house green')).then(()=>{
 if(WRITE){f.rev=new Date().toISOString();
- for(const e of f.editions||[])for(const s of e.sections||[])for(const x of s.stories||[])delete x.again;
+ /* `again` stays on the story: this runs twice a day, and the second run put the repeated cover back (the app does not read it) */
  ED.write(EDITION,f);/* the pair never parts, and a fixture touches neither live copy: scripts/edition/twin.js */
  console.log('written, rev '+f.rev)}
 else console.log('(nothing written - add --write)');
