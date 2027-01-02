@@ -1,0 +1,1758 @@
+{
+ "sha": "6b43cf72a7d23dfc4ceb2c92107b51822a1d4632",
+ "branch": "main",
+ "app": "2027.01.02b",
+ "android": "16",
+ "sdk": "36",
+ "model": "sdk_gphone64_x86_64",
+ "steps": [
+  {
+   "name": "first-run",
+   "ok": true,
+   "shots": [
+    "01-first-run.png"
+   ],
+   "info": {
+    "w": 412,
+    "h": 842,
+    "dpr": 2.625,
+    "sideways": false,
+    "cards": 0,
+    "theme": "halcyon",
+    "reader": false,
+    "native": true
+   },
+   "ms": 20617,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "stalls": [
+    315
+   ]
+  },
+  {
+   "name": "feed",
+   "ok": true,
+   "shots": [
+    "02-feed.png"
+   ],
+   "info": {
+    "w": 412,
+    "h": 842,
+    "dpr": 2.625,
+    "sideways": false,
+    "cards": 7,
+    "theme": "halcyon",
+    "reader": false,
+    "firstCardMs": 8814
+   },
+   "ms": 19235,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Refused to load the script 'https://mps.nbcuni.com/fetch/ext/load-nbcnews-bento.js?nowrite=jq' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)",
+    "console: Failed to load resource: the server responded with a status of 404 (OK)"
+   ],
+   "stalls": [
+    1444,
+    253,
+    429
+   ]
+  },
+  {
+   "name": "story",
+   "ok": true,
+   "shots": [
+    "03-story-story.png",
+    "04-story-turn1.png",
+    "05-story-turn2.png",
+    "06-story-turn3.png"
+   ],
+   "info": {
+    "w": 412,
+    "h": 842,
+    "dpr": 2.625,
+    "sideways": false,
+    "cards": 7,
+    "theme": "halcyon",
+    "reader": true
+   },
+   "ms": 32125,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ],
+   "stalls": [
+    485,
+    253,
+    227,
+    424,
+    261,
+    260,
+    291,
+    230
+   ]
+  },
+  {
+   "name": "curl",
+   "ok": true,
+   "shots": [
+    "07-curl-before.png",
+    "08-curl-fwd-30.png",
+    "09-curl-fwd-55.png",
+    "10-curl-fwd-80.png",
+    "11-curl-fwd-landed.png",
+    "12-curl-back-30.png",
+    "13-curl-back-55.png",
+    "14-curl-back-80.png",
+    "15-curl-back-landed.png",
+    "16-curl-cover-before.png",
+    "17-curl-cover-30.png",
+    "18-curl-cover-55.png",
+    "19-curl-cover-80.png",
+    "20-curl-cover-landed.png",
+    "21-curl-cover-later.png",
+    "22-curl-cover2-30.png",
+    "23-curl-cover2-55.png",
+    "24-curl-cover2-80.png",
+    "25-curl-cover2-landed.png",
+    "26-curl-cover2-later.png",
+    "27-curl-cover3-30.png",
+    "28-curl-cover3-55.png",
+    "29-curl-cover3-80.png",
+    "30-curl-cover3-landed.png",
+    "31-curl-cover3-later.png",
+    "32-curl-cover4-30.png",
+    "33-curl-cover4-55.png",
+    "34-curl-cover4-80.png",
+    "35-curl-cover4-landed.png",
+    "36-curl-cover4-later.png",
+    "37-curl-cover5-30.png",
+    "38-curl-cover5-55.png",
+    "39-curl-cover5-80.png",
+    "40-curl-cover5-landed.png",
+    "41-curl-cover5-later.png",
+    "42-curl-coverapp1-landed.png",
+    "43-curl-coverapp2-landed.png",
+    "44-curl-coverapp3-landed.png",
+    "45-curl-coverapp4-landed.png",
+    "46-curl-coverapp5-landed.png",
+    "47-curl-after-finger.png"
+   ],
+   "info": {
+    "screen": {
+     "w": 412,
+     "h": 842,
+     "dpr": 2.625,
+     "two": false,
+     "pages": 22
+    },
+    "forward": {
+     "from": 4,
+     "begin": {
+      "how": "copy",
+      "ms": 42
+     },
+     "run": {
+      "frames": 10,
+      "worst": 103
+     },
+     "at": 5,
+     "scroll": [
+      2060,
+      412,
+      5
+     ]
+    },
+    "back": {
+     "from": 5,
+     "begin": {
+      "how": "copy",
+      "ms": 17
+     },
+     "target": {
+      "ms": 71,
+      "tries": 1
+     },
+     "run": {
+      "frames": 7,
+      "worst": 136
+     },
+     "at": 4,
+     "scroll": [
+      1648,
+      412,
+      4
+     ]
+    },
+    "cover": {
+     "from": 0,
+     "begin": {
+      "how": "copy",
+      "ms": 21
+     },
+     "run": {
+      "frames": 9,
+      "worst": 99
+     },
+     "at": 1,
+     "scroll": [
+      412,
+      412,
+      1
+     ],
+     "scrollLater": 412
+    },
+    "coverAgain": [
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 34
+      },
+      "run": {
+       "frames": 9,
+       "worst": 90
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 18
+      },
+      "run": {
+       "frames": 8,
+       "worst": 86
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 24
+      },
+      "run": {
+       "frames": 9,
+       "worst": 105
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     },
+     {
+      "from": 0,
+      "begin": {
+       "how": "copy",
+       "ms": 14
+      },
+      "run": {
+       "frames": 9,
+       "worst": 92
+      },
+      "at": 1,
+      "scroll": [
+       412,
+       412,
+       1
+      ],
+      "scrollLater": 412
+     }
+    ],
+    "coverApp": [
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 16,
+       "wait": 0,
+       "frames": 7,
+       "worst": 150
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 22,
+       "wait": 0,
+       "frames": 8,
+       "worst": 190
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 18,
+       "wait": 0,
+       "frames": 7,
+       "worst": 131
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 21,
+       "wait": 0,
+       "frames": 8,
+       "worst": 127
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     },
+     {
+      "pg": 1,
+      "last": {
+       "how": "copy",
+       "begin": 18,
+       "wait": 0,
+       "frames": 8,
+       "worst": 127
+      },
+      "why": null,
+      "scroll": 412,
+      "cur": 1
+     }
+    ],
+    "appTurn": {
+     "pg": 2,
+     "last": {
+      "how": "copy",
+      "begin": 19,
+      "wait": 0,
+      "frames": 8,
+      "worst": 185
+     },
+     "why": null,
+     "left": 0
+    },
+    "appBack": {
+     "pg": 1,
+     "last": {
+      "how": "copy",
+      "begin": 20,
+      "target": 110,
+      "tries": 1,
+      "wait": 0,
+      "frames": 9,
+      "worst": 118
+     },
+     "why": null
+    },
+    "finger": {
+     "pg": 2,
+     "last": {
+      "how": "copy",
+      "begin": 18,
+      "wait": 438,
+      "frames": 7,
+      "worst": 126
+     },
+     "why": null
+    }
+   },
+   "ms": 124397,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: {message: busy}",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ],
+   "stalls": [
+    606,
+    377,
+    1435,
+    535,
+    216,
+    271,
+    219
+   ]
+  },
+  {
+   "name": "themes",
+   "ok": true,
+   "shots": [
+    "48-themes-halcyon.png",
+    "49-themes-halcyon-all.png",
+    "50-themes-halcyon-story.png",
+    "51-themes-halcyon-turn1.png",
+    "52-themes-press.png",
+    "53-themes-press-all.png",
+    "54-themes-press-story.png",
+    "55-themes-press-turn1.png",
+    "56-themes-rosewood.png",
+    "57-themes-rosewood-all.png",
+    "58-themes-rosewood-story.png",
+    "59-themes-rosewood-turn1.png",
+    "60-themes-dynamic.png",
+    "61-themes-dynamic-all.png",
+    "62-themes-dynamic-story.png",
+    "63-themes-dynamic-turn1.png",
+    "64-themes-eink.png",
+    "65-themes-eink-all.png",
+    "66-themes-eink-story.png",
+    "67-themes-eink-turn1.png"
+   ],
+   "info": {
+    "halcyon": {
+     "w": 412,
+     "h": 842,
+     "dpr": 2.625,
+     "sideways": false,
+     "cards": 6,
+     "theme": "halcyon",
+     "reader": true
+    },
+    "press": {
+     "w": 412,
+     "h": 842,
+     "dpr": 2.625,
+     "sideways": false,
+     "cards": 6,
+     "theme": "press",
+     "reader": true
+    },
+    "rosewood": {
+     "w": 412,
+     "h": 842,
+     "dpr": 2.625,
+     "sideways": false,
+     "cards": 6,
+     "theme": "rosewood",
+     "reader": true
+    },
+    "dynamic": {
+     "w": 412,
+     "h": 842,
+     "dpr": 2.625,
+     "sideways": false,
+     "cards": 6,
+     "theme": "dynamic",
+     "reader": true
+    },
+    "eink": {
+     "w": 412,
+     "h": 842,
+     "dpr": 2.625,
+     "sideways": false,
+     "cards": 6,
+     "theme": "eink",
+     "reader": true
+    }
+   },
+   "ms": 107446,
+   "errors": [],
+   "stalls": [
+    293,
+    240,
+    258,
+    214
+   ]
+  },
+  {
+   "name": "leave-and-return",
+   "ok": true,
+   "shots": [
+    "68-leave-and-return.png"
+   ],
+   "info": {
+    "w": 412,
+    "h": 842,
+    "dpr": 2.625,
+    "sideways": false,
+    "cards": 6,
+    "theme": "dynamic",
+    "reader": true
+   },
+   "ms": 18501,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+   ],
+   "stalls": [
+    268
+   ]
+  },
+  {
+   "name": "cold-start",
+   "ok": true,
+   "shots": [
+    "69-cold-start.png"
+   ],
+   "info": {
+    "androidStartMs": 2260,
+    "cardsAfterMs": 5588
+   },
+   "ms": 11682,
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "stalls": [
+    296
+   ]
+  },
+  {
+   "name": "engine-dies",
+   "ok": true,
+   "shots": [
+    "70-engine-dies-before.png",
+    "71-engine-dies-back.png"
+   ],
+   "info": {
+    "log": [
+     "page engine gone, crashed: true"
+    ],
+    "story": "same"
+   },
+   "ms": 47477,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)"
+   ],
+   "stalls": []
+  },
+  {
+   "name": "app-ended",
+   "ok": true,
+   "shots": [
+    "72-app-ended-before.png",
+    "73-app-ended-after.png"
+   ],
+   "info": {
+    "story": "same"
+   },
+   "ms": 33971,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)"
+   ],
+   "stalls": []
+  },
+  {
+   "name": "save-from-another-app",
+   "ok": true,
+   "shots": [
+    "note.png"
+   ],
+   "info": {
+    "am": "Starting: Intent { act=android.intent.action.SEND typ=text/plain cmp=com.cypress.reader/.CySaveActivity (has extras) }",
+    "kept": true,
+    "arrived": true
+   },
+   "ms": 29135,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 429 (Unknown)"
+   ],
+   "stalls": [
+    345,
+    226
+   ]
+  },
+  {
+   "name": "notices",
+   "ok": true,
+   "shots": [
+    "74-notices-shade.png"
+   ],
+   "info": {
+    "hour": 18,
+    "alert": true
+   },
+   "ms": 12846,
+   "errors": [],
+   "stalls": []
+  },
+  {
+   "name": "backup",
+   "ok": true,
+   "shots": [
+    "75-backup-saved.png",
+    "76-backup-asks.png",
+    "77-backup-back.png"
+   ],
+   "info": {
+    "file": "CyPress-backup-2027-01-02.json",
+    "sites": 4
+   },
+   "ms": 21653,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "stalls": []
+  },
+  {
+   "name": "natural-voice",
+   "ok": true,
+   "shots": [],
+   "info": {
+    "log": [
+     "model loaded in 2820 ms, rate 24000",
+     "clip 0: 2668 ms for 4270 ms of audio"
+    ]
+   },
+   "ms": 28547,
+   "errors": [
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "stalls": []
+  },
+  {
+   "name": "translate",
+   "ok": true,
+   "shots": [],
+   "info": {
+    "lang": "es",
+    "out": [
+     "The cat sleeps in the house."
+    ]
+   },
+   "ms": 6324,
+   "errors": [],
+   "stalls": []
+  },
+  {
+   "name": "widgets-placed",
+   "ok": true,
+   "shots": [
+    "78-widgets-placed-top-story.png",
+    "79-widgets-placed-headlines.png",
+    "80-widgets-placed-ticker.png",
+    "81-widgets-placed-continue-listening.png",
+    "82-widgets-placed-the-daily.png"
+   ],
+   "info": {
+    "Top Story": true,
+    "Headlines": true,
+    "Ticker": true,
+    "Continue listening": true,
+    "The Daily": true
+   },
+   "ms": 223844,
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "stalls": []
+  },
+  {
+   "name": "spare",
+   "ok": true,
+   "shots": [
+    "83-spare-start1.png",
+    "84-spare-start3.png",
+    "85-spare-spare.png"
+   ],
+   "info": {
+    "starts": [
+     "/ (says it could not start)",
+     "/ (says it could not start)",
+     "/last.html"
+    ],
+    "sites": 4,
+    "version": "1.525"
+   },
+   "ms": 71891,
+   "errors": [
+    "console: ReferenceError: Cannot access 'sayCount' before initialization\n    at https://localhost/:14094:66",
+    "Cannot access 'sayCount' before initialization",
+    "console: ReferenceError: Cannot access 'isOn' before initialization\n    at nrOn (https://localhost/:10668:16)\n    at nrMode (https://localhost/:10748:18)\n    at https://localhost/:10865:112",
+    "Cannot access 'isOn' before initialization",
+    "console: ReferenceError: Cannot access 'sayCount' before initialization\n    at https://localhost/:14094:66",
+    "Cannot access 'sayCount' before initialization",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "stalls": []
+  },
+  {
+   "name": "podcast",
+   "ok": true,
+   "shots": [
+    "86-podcast-playing.png",
+    "87-podcast-shade.png",
+    "88-podcast-shade-home.png"
+   ],
+   "info": {
+    "after6s": {
+     "paused": false,
+     "t": 7.5,
+     "eps": "",
+     "on": true,
+     "media": {
+      "feat": true,
+      "start": true,
+      "update": true,
+      "mperm": 1,
+      "native": true
+     },
+     "log": [
+      "mediaStop {} @8160 paused=? eps= via ttsStop :23609:220 < openReader :13338:644 < openReader :13616:21 < eval (eval at evaluate (:311:30), <anonymous>:9:13)",
+      "mediaStart {} @29775",
+      "mediaUpdate {\"playing\":true} @29775",
+      "audio play @29777",
+      "audio waiting @29812",
+      "mediaUpdate {\"playing\":true} @29814",
+      "audio playing @30109"
+     ]
+    },
+    "after12s": {
+     "paused": false,
+     "t": 16.8,
+     "eps": "",
+     "on": true,
+     "media": {
+      "feat": true,
+      "start": true,
+      "update": true,
+      "mperm": 1,
+      "native": true
+     },
+     "log": [
+      "mediaStop {} @8160 paused=? eps= via ttsStop :23609:220 < openReader :13338:644 < openReader :13616:21 < eval (eval at evaluate (:311:30), <anonymous>:9:13)",
+      "mediaStart {} @29775",
+      "mediaUpdate {\"playing\":true} @29775",
+      "audio play @29777",
+      "audio waiting @29812",
+      "mediaUpdate {\"playing\":true} @29814",
+      "audio playing @30109"
+     ]
+    },
+    "otherStory": {
+     "paused": false,
+     "t": 22.6,
+     "eps": "",
+     "on": true,
+     "media": {
+      "feat": true,
+      "start": true,
+      "update": true,
+      "mperm": 1,
+      "native": true
+     },
+     "log": [
+      "mediaStop {} @8160 paused=? eps= via ttsStop :23609:220 < openReader :13338:644 < openReader :13616:21 < eval (eval at evaluate (:311:30), <anonymous>:9:13)",
+      "mediaStart {} @29775",
+      "mediaUpdate {\"playing\":true} @29775",
+      "audio play @29777",
+      "audio waiting @29812",
+      "mediaUpdate {\"playing\":true} @29814",
+      "audio playing @30109"
+     ]
+    },
+    "home8s": {
+     "paused": false,
+     "t": 30.4,
+     "eps": "",
+     "on": true,
+     "media": {
+      "feat": true,
+      "start": true,
+      "update": true,
+      "mperm": 1,
+      "native": true
+     },
+     "log": [
+      "mediaStop {} @8160 paused=? eps= via ttsStop :23609:220 < openReader :13338:644 < openReader :13616:21 < eval (eval at evaluate (:311:30), <anonymous>:9:13)",
+      "mediaStart {} @29775",
+      "mediaUpdate {\"playing\":true} @29775",
+      "audio play @29777",
+      "audio waiting @29812",
+      "mediaUpdate {\"playing\":true} @29814",
+      "audio playing @30109"
+     ]
+    },
+    "back": {
+     "paused": false,
+     "t": 37.3,
+     "eps": "",
+     "on": true,
+     "media": {
+      "feat": true,
+      "start": true,
+      "update": true,
+      "mperm": 1,
+      "native": true
+     },
+     "log": [
+      "mediaStop {} @8160 paused=? eps= via ttsStop :23609:220 < openReader :13338:644 < openReader :13616:21 < eval (eval at evaluate (:311:30), <anonymous>:9:13)",
+      "mediaStart {} @29775",
+      "mediaUpdate {\"playing\":true} @29775",
+      "audio play @29777",
+      "audio waiting @29812",
+      "mediaUpdate {\"playing\":true} @29814",
+      "audio playing @30109"
+     ]
+    },
+    "sys6s": {
+     "notif": "NotificationRecord(0x06a62696: pkg=com.cypress.reader user=UserHandle{0} id=7301 tag=null importance=2 key=0|com.cypress.reader|7301|null|10216: Notification(channel=cy_media shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|NO_DISMISS color=0xff133a28 category=transport actions=4 vis=PUBLIC))\n      uid=10216 userId=0\n      opPkg=com.cypress.reader\n      icon=Icon(typ=RESOURCE pkg=com.cypress.reader id=0x7f07006e)\n      flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|NO_DISMISS\n      originalFlags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|NO_DISMISS\n      pri=0\n      key=0|com.cypress.reader|7301|null|10216\n      seen=false\n      groupKey=0|com.cypress.reader|7301|null|10216",
+     "session": "from com.android.bluetooth\n  Last MediaButtonReceiver: null\n  Media button session is com.cypress.reader/CyPress/6 (userId=0)\n  Sessions Stack - have 1 sessions:\n    CyPress com.cypress.reader/CyPress/6 (userId=0)\n      ownerPid=16728, ownerUid=10216, userId=0\n      package=com.cypress.reader\n      launchIntent=null\n      mediaButtonReceiver=null\n      active=true\n      flags=0\n      rating type=0\n      controllers: 8\n      state=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=871350, actions=3847, custom actions=[Action:mName='Skip back, mIcon=2131165298, mExtras=null, Action:mName='Skip forward, mIcon=2131165292, mExtras=null], active item id=-1, error=null}\n      audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null\n      volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null\n      metadata: size=4, description=Device test episode, TechCrunch, null\n      queueTitle=null, size=0\nAudio playback (lastly played comes first)\n  uid=10216 packages=com.cypress.reader \nMedia session config:\n  media_button_receiver_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]\n  media_session_calback_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]\n  media_session_callback_fgs_while_in_use_temp_allow_duration_ms: [cur: 10000, def: 10000]\n  media_session_temp_user_engaged_duration_ms: [cur: 600000, def: 600000]",
+     "focus": "Audio Focus stack entries (last is top of stack):\n  source:android.os.BinderProxy@5c7ef07 -- pack: com.cypress.reader -- client: android.media.AudioManager@147128org.chromium.content.browser.AudioFocusDelegate@1e8e41 -- gain: GAIN -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10216 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null -- sdk:36\n\n\nNo external focus policy\n\n\n\n Notify on duck:  true\n\n In ring or call: false",
+     "service": "3",
+     "perm": "android.permission.POST_NOTIFICATIONS\n        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]"
+    },
+    "sysOther": {
+     "notif": "NotificationRecord(0x06a62696: pkg=com.cypress.reader user=UserHandle{0} id=7301 tag=null importance=2 key=0|com.cypress.reader|7301|null|10216: Notification(channel=cy_media shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|NO_DISMISS color=0xff133a28 category=transport actions=4 vis=PUBLIC))\n      uid=10216 userId=0\n      opPkg=com.cypress.reader\n      icon=Icon(typ=RESOURCE pkg=com.cypress.reader id=0x7f07006e)\n      flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|NO_DISMISS\n      originalFlags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|NO_DISMISS\n      pri=0\n      key=0|com.cypress.reader|7301|null|10216\n      seen=false\n      groupKey=0|com.cypress.reader|7301|null|10216",
+     "session": "from com.android.bluetooth\n  Last MediaButtonReceiver: null\n  Media button session is com.cypress.reader/CyPress/6 (userId=0)\n  Sessions Stack - have 1 sessions:\n    CyPress com.cypress.reader/CyPress/6 (userId=0)\n      ownerPid=16728, ownerUid=10216, userId=0\n      package=com.cypress.reader\n      launchIntent=null\n      mediaButtonReceiver=null\n      active=true\n      flags=0\n      rating type=0\n      controllers: 8\n      state=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=871350, actions=3847, custom actions=[Action:mName='Skip back, mIcon=2131165298, mExtras=null, Action:mName='Skip forward, mIcon=2131165292, mExtras=null], active item id=-1, error=null}\n      audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null\n      volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null\n      metadata: size=4, description=Device test episode, TechCrunch, null\n      queueTitle=null, size=0\nAudio playback (lastly played comes first)\n  uid=10216 packages=com.cypress.reader \nMedia session config:\n  media_button_receiver_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]\n  media_session_calback_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]\n  media_session_callback_fgs_while_in_use_temp_allow_duration_ms: [cur: 10000, def: 10000]\n  media_session_temp_user_engaged_duration_ms: [cur: 600000, def: 600000]",
+     "focus": "Audio Focus stack entries (last is top of stack):\n  source:android.os.BinderProxy@5c7ef07 -- pack: com.cypress.reader -- client: android.media.AudioManager@147128org.chromium.content.browser.AudioFocusDelegate@1e8e41 -- gain: GAIN -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10216 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null -- sdk:36\n\n\nNo external focus policy\n\n\n\n Notify on duck:  true\n\n In ring or call: false",
+     "service": "3",
+     "perm": "android.permission.POST_NOTIFICATIONS\n        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]"
+    },
+    "sysHome": {
+     "notif": "NotificationRecord(0x06a62696: pkg=com.cypress.reader user=UserHandle{0} id=7301 tag=null importance=2 key=0|com.cypress.reader|7301|null|10216: Notification(channel=cy_media shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|NO_DISMISS color=0xff133a28 category=transport actions=4 vis=PUBLIC))\n      uid=10216 userId=0\n      opPkg=com.cypress.reader\n      icon=Icon(typ=RESOURCE pkg=com.cypress.reader id=0x7f07006e)\n      flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|NO_DISMISS\n      originalFlags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|NO_DISMISS\n      pri=0\n      key=0|com.cypress.reader|7301|null|10216\n      seen=false\n      groupKey=0|com.cypress.reader|7301|null|10216",
+     "session": "from com.android.bluetooth\n  Last MediaButtonReceiver: null\n  Media button session is com.cypress.reader/CyPress/6 (userId=0)\n  Sessions Stack - have 1 sessions:\n    CyPress com.cypress.reader/CyPress/6 (userId=0)\n      ownerPid=16728, ownerUid=10216, userId=0\n      package=com.cypress.reader\n      launchIntent=null\n      mediaButtonReceiver=null\n      active=true\n      flags=0\n      rating type=0\n      controllers: 8\n      state=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=871350, actions=3847, custom actions=[Action:mName='Skip back, mIcon=2131165298, mExtras=null, Action:mName='Skip forward, mIcon=2131165292, mExtras=null], active item id=-1, error=null}\n      audioAttrs=AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null\n      volumeType=LOCAL, controlType=ABSOLUTE, max=0, current=0, volumeControlId=null\n      metadata: size=4, description=Device test episode, TechCrunch, null\n      queueTitle=null, size=0\nAudio playback (lastly played comes first)\n  uid=10216 packages=com.cypress.reader \nMedia session config:\n  media_button_receiver_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]\n  media_session_calback_fgs_allowlist_duration_ms: [cur: 10000, def: 10000]\n  media_session_callback_fgs_while_in_use_temp_allow_duration_ms: [cur: 10000, def: 10000]\n  media_session_temp_user_engaged_duration_ms: [cur: 600000, def: 600000]",
+     "focus": "Audio Focus stack entries (last is top of stack):\n  source:android.os.BinderProxy@5c7ef07 -- pack: com.cypress.reader -- client: android.media.AudioManager@147128org.chromium.content.browser.AudioFocusDelegate@1e8e41 -- gain: GAIN -- flags:  -- loss: none -- notified: true -- limbofalse -- uid: 10216 -- attr: AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_UNKNOWN flags=0x800 tags= bundle=null -- sdk:36\n\n\nNo external focus policy\n\n\n\n Notify on duck:  true\n\n In ring or call: false",
+     "service": "3",
+     "perm": "android.permission.POST_NOTIFICATIONS\n        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]"
+    }
+   },
+   "ms": 61332,
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 422 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 422 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 422 (Unknown)",
+    "console: Failed to load resource: the server responded with a status of 422 (Unknown)",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 422 (Unknown)"
+   ],
+   "stalls": [
+    398
+   ]
+  },
+  {
+   "name": "widgets",
+   "ok": true,
+   "shots": [
+    "89-widgets-halcyon-top-4x3.jpg",
+    "90-widgets-halcyon-top-4x3-page3.jpg",
+    "91-widgets-halcyon-top-2x2.jpg",
+    "92-widgets-halcyon-headlines-4x3.jpg",
+    "93-widgets-halcyon-headlines-4x1.jpg",
+    "94-widgets-halcyon-headlines-2x2.jpg",
+    "95-widgets-halcyon-ticker.jpg",
+    "96-widgets-halcyon-daily-4x2.jpg",
+    "97-widgets-halcyon-listen-4x1.jpg",
+    "98-widgets-halcyon-daily-4x3.jpg",
+    "99-widgets-press-top-4x3.jpg",
+    "100-widgets-press-top-4x3-page3.jpg",
+    "101-widgets-press-top-2x2.jpg",
+    "102-widgets-press-headlines-4x3.jpg",
+    "103-widgets-press-headlines-4x1.jpg",
+    "104-widgets-press-headlines-2x2.jpg",
+    "105-widgets-press-ticker.jpg",
+    "106-widgets-press-daily-4x2.jpg",
+    "107-widgets-press-listen-4x1.jpg",
+    "108-widgets-press-daily-4x3.jpg",
+    "109-widgets-rosewood-top-4x3.jpg",
+    "110-widgets-rosewood-top-4x3-page3.jpg",
+    "111-widgets-rosewood-top-2x2.jpg",
+    "112-widgets-rosewood-headlines-4x3.jpg",
+    "113-widgets-rosewood-headlines-4x1.jpg",
+    "114-widgets-rosewood-headlines-2x2.jpg",
+    "115-widgets-rosewood-ticker.jpg",
+    "116-widgets-rosewood-daily-4x2.jpg",
+    "117-widgets-rosewood-listen-4x1.jpg",
+    "118-widgets-rosewood-daily-4x3.jpg",
+    "119-widgets-eink-top-4x3.jpg",
+    "120-widgets-eink-top-4x3-page3.jpg",
+    "121-widgets-eink-top-2x2.jpg",
+    "122-widgets-eink-headlines-4x3.jpg",
+    "123-widgets-eink-headlines-4x1.jpg",
+    "124-widgets-eink-headlines-2x2.jpg",
+    "125-widgets-eink-ticker.jpg",
+    "126-widgets-eink-daily-4x2.jpg",
+    "127-widgets-eink-listen-4x1.jpg",
+    "128-widgets-eink-daily-4x3.jpg",
+    "129-widgets-dynamic-top-4x3.jpg",
+    "130-widgets-dynamic-top-4x3-page3.jpg",
+    "131-widgets-dynamic-top-2x2.jpg",
+    "132-widgets-dynamic-headlines-4x3.jpg",
+    "133-widgets-dynamic-headlines-4x1.jpg",
+    "134-widgets-dynamic-headlines-2x2.jpg",
+    "135-widgets-dynamic-ticker.jpg",
+    "136-widgets-dynamic-daily-4x2.jpg",
+    "137-widgets-dynamic-listen-4x1.jpg",
+    "138-widgets-dynamic-daily-4x3.jpg",
+    "139-widgets-halcyon-night-top-4x3.jpg",
+    "140-widgets-halcyon-night-top-4x3-page3.jpg",
+    "141-widgets-halcyon-night-top-2x2.jpg",
+    "142-widgets-halcyon-night-headlines-4x3.jpg",
+    "143-widgets-halcyon-night-headlines-4x1.jpg",
+    "144-widgets-halcyon-night-headlines-2x2.jpg",
+    "145-widgets-halcyon-night-ticker.jpg",
+    "146-widgets-halcyon-night-daily-4x2.jpg",
+    "147-widgets-halcyon-night-listen-4x1.jpg",
+    "148-widgets-halcyon-night-daily-4x3.jpg",
+    "149-widgets-press-night-top-4x3.jpg",
+    "150-widgets-press-night-top-4x3-page3.jpg",
+    "151-widgets-press-night-top-2x2.jpg",
+    "152-widgets-press-night-headlines-4x3.jpg",
+    "153-widgets-press-night-headlines-4x1.jpg",
+    "154-widgets-press-night-headlines-2x2.jpg",
+    "155-widgets-press-night-ticker.jpg",
+    "156-widgets-press-night-daily-4x2.jpg",
+    "157-widgets-press-night-listen-4x1.jpg",
+    "158-widgets-press-night-daily-4x3.jpg",
+    "159-widgets-rosewood-night-top-4x3.jpg",
+    "160-widgets-rosewood-night-top-4x3-page3.jpg",
+    "161-widgets-rosewood-night-top-2x2.jpg",
+    "162-widgets-rosewood-night-headlines-4x3.jpg",
+    "163-widgets-rosewood-night-headlines-4x1.jpg",
+    "164-widgets-rosewood-night-headlines-2x2.jpg",
+    "165-widgets-rosewood-night-ticker.jpg",
+    "166-widgets-rosewood-night-daily-4x2.jpg",
+    "167-widgets-rosewood-night-listen-4x1.jpg",
+    "168-widgets-rosewood-night-daily-4x3.jpg",
+    "169-widgets-eink-night-top-4x3.jpg",
+    "170-widgets-eink-night-top-4x3-page3.jpg",
+    "171-widgets-eink-night-top-2x2.jpg",
+    "172-widgets-eink-night-headlines-4x3.jpg",
+    "173-widgets-eink-night-headlines-4x1.jpg",
+    "174-widgets-eink-night-headlines-2x2.jpg",
+    "175-widgets-eink-night-ticker.jpg",
+    "176-widgets-eink-night-daily-4x2.jpg",
+    "177-widgets-eink-night-listen-4x1.jpg",
+    "178-widgets-eink-night-daily-4x3.jpg"
+   ],
+   "info": {
+    "halcyon": {
+     "stories": 6,
+     "withPicture": 6,
+     "colors": null,
+     "shown": "halcyon",
+     "errors": {}
+    },
+    "press": {
+     "stories": 6,
+     "withPicture": 6,
+     "colors": {
+      "bg": "#f2efe9",
+      "ink": "#24211d",
+      "a1": "#111111",
+      "mut": "#5f5a52",
+      "ln": "#24211d",
+      "n": {
+       "bg": "#1b1f24",
+       "ink": "#ece4d6",
+       "a1": "#eeeae2",
+       "mut": "#a9a395",
+       "ln": "#3a4048"
+      }
+     },
+     "shown": "press",
+     "errors": {}
+    },
+    "rosewood": {
+     "stories": 6,
+     "withPicture": 6,
+     "colors": {
+      "bg": "#f4e4dc",
+      "ink": "#2f1e22",
+      "a1": "#74313e",
+      "mut": "#6a524c",
+      "ln": "#e5cfc4",
+      "n": {
+       "bg": "#1d1216",
+       "ink": "#f2e2da",
+       "a1": "#e09a8e",
+       "mut": "#b29890",
+       "ln": "#3c2830"
+      }
+     },
+     "shown": "rosewood",
+     "errors": {}
+    },
+    "eink": {
+     "stories": 6,
+     "withPicture": 6,
+     "colors": {
+      "bg": "#fbfbf9",
+      "ink": "#141414",
+      "a1": "#141414",
+      "mut": "#5d5d5b",
+      "ln": "#cfcfcb",
+      "n": {
+       "bg": "#000000",
+       "ink": "#ededea",
+       "a1": "#ededea",
+       "mut": "#9a9a97",
+       "ln": "#2e2e2e"
+      }
+     },
+     "shown": "eink",
+     "errors": {}
+    },
+    "dynamic": {
+     "stories": 6,
+     "withPicture": 6,
+     "colors": null,
+     "shown": "dynamic",
+     "errors": {}
+    },
+    "halcyon-night": {
+     "stories": 6,
+     "withPicture": 6,
+     "colors": null,
+     "shown": "halcyon",
+     "errors": {}
+    },
+    "press-night": {
+     "stories": 6,
+     "withPicture": 6,
+     "colors": {
+      "bg": "#f2efe9",
+      "ink": "#24211d",
+      "a1": "#111111",
+      "mut": "#5f5a52",
+      "ln": "#24211d",
+      "n": {
+       "bg": "#1b1f24",
+       "ink": "#ece4d6",
+       "a1": "#eeeae2",
+       "mut": "#a9a395",
+       "ln": "#3a4048"
+      }
+     },
+     "shown": "press",
+     "errors": {}
+    },
+    "rosewood-night": {
+     "stories": 6,
+     "withPicture": 6,
+     "colors": {
+      "bg": "#f4e4dc",
+      "ink": "#2f1e22",
+      "a1": "#74313e",
+      "mut": "#6a524c",
+      "ln": "#e5cfc4",
+      "n": {
+       "bg": "#1d1216",
+       "ink": "#f2e2da",
+       "a1": "#e09a8e",
+       "mut": "#b29890",
+       "ln": "#3c2830"
+      }
+     },
+     "shown": "rosewood",
+     "errors": {}
+    },
+    "eink-night": {
+     "stories": 6,
+     "withPicture": 6,
+     "colors": {
+      "bg": "#fbfbf9",
+      "ink": "#141414",
+      "a1": "#141414",
+      "mut": "#5d5d5b",
+      "ln": "#cfcfcb",
+      "n": {
+       "bg": "#000000",
+       "ink": "#ededea",
+       "a1": "#ededea",
+       "mut": "#9a9a97",
+       "ln": "#2e2e2e"
+      }
+     },
+     "shown": "eink",
+     "errors": {}
+    }
+   },
+   "ms": 12979,
+   "errors": [
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "console: Failed to load resource: the server responded with a status of 422 (Unknown)"
+   ],
+   "stalls": []
+  }
+ ],
+ "webview": "Chrome/133.0.6943.137",
+ "extra": [
+  {
+   "noTurn": "story",
+   "swipe": 1,
+   "before": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 5,
+    "loaded": 2
+   },
+   "after": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 8,
+    "loaded": 3
+   },
+   "ev": [
+    "29161 pointerdown 350,372 IMG.",
+    "29161 touchstart 350,372 IMG.",
+    "29176 touchmove x1",
+    "29176 pointercancel 0,0 IMG.",
+    "29313 touchmove x6",
+    "29487 touchend 62,372 IMG."
+   ]
+  },
+  {
+   "noTurn": "story",
+   "swipe": 2,
+   "before": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 8,
+    "loaded": 3
+   },
+   "after": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 0,
+    "loaded": 0
+   },
+   "ev": [
+    "29161 pointerdown 350,372 IMG.",
+    "29161 touchstart 350,372 IMG.",
+    "29176 touchmove x1",
+    "29176 pointercancel 0,0 IMG.",
+    "29313 touchmove x6",
+    "29487 touchend 62,372 IMG.",
+    "34435 pointerdown 350,372 DIV.cols rfok",
+    "34435 touchstart 350,372 DIV.cols rfok",
+    "34435 touchmove x1",
+    "34482 pointercancel 0,0 DIV.cols rfok",
+    "34636 touchmove x6",
+    "34883 touchend 62,372 DIV.cols rfok"
+   ]
+  },
+  {
+   "noTurn": "story",
+   "swipe": 3,
+   "before": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 0,
+    "loaded": 0
+   },
+   "after": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 0,
+    "loaded": 0
+   },
+   "ev": [
+    "29176 pointercancel 0,0 IMG.",
+    "29313 touchmove x6",
+    "29487 touchend 62,372 IMG.",
+    "34435 pointerdown 350,372 DIV.cols rfok",
+    "34435 touchstart 350,372 DIV.cols rfok",
+    "34435 touchmove x1",
+    "34482 pointercancel 0,0 DIV.cols rfok",
+    "34636 touchmove x6",
+    "34883 touchend 62,372 DIV.cols rfok",
+    "43374 pointerdown 350,372 IMG.hero",
+    "43375 touchstart 350,372 IMG.hero",
+    "43569 touchmove x1",
+    "43800 pointercancel 0,0 IMG.hero",
+    "43804 touchend 62,372 IMG.hero"
+   ]
+  },
+  {
+   "tour": "story",
+   "trace": [
+    {
+     "f": "openReader",
+     "t": 29718,
+     "what": "What we know about US and Israel's latest strikes on Iran",
+     "stack": [
+      "at https://localhost/:24855:47"
+     ],
+     "ev": [
+      "29161 pointerdown 350,372 IMG.",
+      "29161 touchstart 350,372 IMG.",
+      "29176 touchmove x1",
+      "29176 pointercancel 0,0 IMG.",
+      "29313 touchmove x6",
+      "29487 touchend 62,372 IMG."
+     ]
+    },
+    {
+     "f": "openReader",
+     "t": 35117,
+     "what": "How fresh attacks on Iran by US and Israel have unfolded",
+     "stack": [
+      "at https://localhost/:24855:47"
+     ],
+     "ev": [
+      "29161 pointerdown 350,372 IMG.",
+      "29161 touchstart 350,372 IMG.",
+      "29176 touchmove x1",
+      "29176 pointercancel 0,0 IMG.",
+      "29313 touchmove x6",
+      "29487 touchend 62,372 IMG.",
+      "34435 pointerdown 350,372 DIV.cols rfok",
+      "34435 touchstart 350,372 DIV.cols rfok",
+      "34435 touchmove x1",
+      "34482 pointercancel 0,0 DIV.cols rfok",
+      "34636 touchmove x6",
+      "34883 touchend 62,372 DIV.cols rfok"
+     ]
+    }
+   ]
+  },
+  {
+   "noTurn": "themes-halcyon",
+   "swipe": 1,
+   "before": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 6,
+    "loaded": 2
+   },
+   "after": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 3,
+    "loaded": 0
+   },
+   "ev": [
+    "167894 touchmove x1",
+    "168166 touchmove x6",
+    "168314 pointerup 82,372 DIV.we we-fd we-day",
+    "168315 touchend 82,372 BUTTON.",
+    "178161 popstate  ",
+    "183655 pointerdown 206,677 A.cl",
+    "183658 pointerup 206,677 A.cl",
+    "183658 click 206,676 A.cl",
+    "191419 pointerdown 350,372 IMG.hero",
+    "191419 touchstart 350,372 IMG.hero",
+    "191442 touchmove x1",
+    "191443 pointercancel 0,0 IMG.hero",
+    "191592 touchmove x6",
+    "191810 touchend 62,372 IMG.hero"
+   ]
+  },
+  {
+   "tour": "themes-halcyon",
+   "trace": [
+    {
+     "f": "openReader",
+     "t": 192042,
+     "what": "How Pepsi lost its fizz in the soda wars",
+     "stack": [
+      "at https://localhost/:24855:47"
+     ],
+     "ev": [
+      "34482 pointercancel 0,0 DIV.cols rfok",
+      "34636 touchmove x6",
+      "34883 touchend 62,372 DIV.cols rfok",
+      "43374 pointerdown 350,372 IMG.hero",
+      "43375 touchstart 350,372 IMG.hero",
+      "43569 touchmove x1",
+      "43800 pointercancel 0,0 IMG.hero",
+      "43804 touchend 62,372 IMG.hero",
+      "49525 popstate  ",
+      "167836 pointerdown 350,372 BUTTON.",
+      "167837 touchstart 350,372 BUTTON.",
+      "167894 touchmove x1",
+      "168166 touchmove x6",
+      "168314 pointerup 82,372 DIV.we we-fd we-day",
+      "168315 touchend 82,372 BUTTON.",
+      "178161 popstate  ",
+      "183655 pointerdown 206,677 A.cl",
+      "183658 pointerup 206,677 A.cl",
+      "183658 click 206,676 A.cl",
+      "191419 pointerdown 350,372 IMG.hero",
+      "191419 touchstart 350,372 IMG.hero",
+      "191442 touchmove x1",
+      "191443 pointercancel 0,0 IMG.hero",
+      "191592 touchmove x6",
+      "191810 touchend 62,372 IMG.hero"
+     ]
+    }
+   ]
+  },
+  {
+   "noTurn": "themes-press",
+   "swipe": 1,
+   "before": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 6,
+    "loaded": 2
+   },
+   "after": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 3,
+    "loaded": 0
+   },
+   "ev": [
+    "191442 touchmove x1",
+    "191443 pointercancel 0,0 IMG.hero",
+    "191592 touchmove x6",
+    "191810 touchend 62,372 IMG.hero",
+    "196281 popstate  ",
+    "204335 pointerdown 206,599 A.cl",
+    "204340 pointerup 206,599 A.cl",
+    "204341 click 206,599 A.cl",
+    "211892 pointerdown 350,372 DIV.cols rfok",
+    "211892 touchstart 350,372 DIV.cols rfok",
+    "211925 touchmove x1",
+    "211951 pointercancel 0,0 DIV.cols rfok",
+    "212193 touchmove x6",
+    "212285 touchend 62,372 DIV.cols rfok"
+   ]
+  },
+  {
+   "tour": "themes-press",
+   "trace": [
+    {
+     "f": "openReader",
+     "t": 212516,
+     "what": "How Pepsi lost its fizz in the soda wars",
+     "stack": [
+      "at https://localhost/:24855:47"
+     ],
+     "ev": [
+      "167837 touchstart 350,372 BUTTON.",
+      "167894 touchmove x1",
+      "168166 touchmove x6",
+      "168314 pointerup 82,372 DIV.we we-fd we-day",
+      "168315 touchend 82,372 BUTTON.",
+      "178161 popstate  ",
+      "183655 pointerdown 206,677 A.cl",
+      "183658 pointerup 206,677 A.cl",
+      "183658 click 206,676 A.cl",
+      "191419 pointerdown 350,372 IMG.hero",
+      "191419 touchstart 350,372 IMG.hero",
+      "191442 touchmove x1",
+      "191443 pointercancel 0,0 IMG.hero",
+      "191592 touchmove x6",
+      "191810 touchend 62,372 IMG.hero",
+      "196281 popstate  ",
+      "204335 pointerdown 206,599 A.cl",
+      "204340 pointerup 206,599 A.cl",
+      "204341 click 206,599 A.cl",
+      "211892 pointerdown 350,372 DIV.cols rfok",
+      "211892 touchstart 350,372 DIV.cols rfok",
+      "211925 touchmove x1",
+      "211951 pointercancel 0,0 DIV.cols rfok",
+      "212193 touchmove x6",
+      "212285 touchend 62,372 DIV.cols rfok"
+     ]
+    }
+   ]
+  },
+  {
+   "noTurn": "themes-rosewood",
+   "swipe": 1,
+   "before": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 6,
+    "loaded": 2
+   },
+   "after": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 3,
+    "loaded": 0
+   },
+   "ev": [
+    "211925 touchmove x1",
+    "211951 pointercancel 0,0 DIV.cols rfok",
+    "212193 touchmove x6",
+    "212285 touchend 62,372 DIV.cols rfok",
+    "216541 popstate  ",
+    "224744 pointerdown 206,606 A.cl",
+    "224746 pointerup 206,606 A.cl",
+    "224746 click 206,606 A.cl",
+    "232356 pointerdown 350,372 IMG.hero",
+    "232357 touchstart 350,372 IMG.hero",
+    "232393 touchmove x1",
+    "232439 pointercancel 0,0 IMG.hero",
+    "232499 touchmove x6",
+    "232777 touchend 62,372 IMG.hero"
+   ]
+  },
+  {
+   "tour": "themes-rosewood",
+   "trace": [
+    {
+     "f": "openReader",
+     "t": 233011,
+     "what": "How Pepsi lost its fizz in the soda wars",
+     "stack": [
+      "at https://localhost/:24855:47"
+     ],
+     "ev": [
+      "191419 touchstart 350,372 IMG.hero",
+      "191442 touchmove x1",
+      "191443 pointercancel 0,0 IMG.hero",
+      "191592 touchmove x6",
+      "191810 touchend 62,372 IMG.hero",
+      "196281 popstate  ",
+      "204335 pointerdown 206,599 A.cl",
+      "204340 pointerup 206,599 A.cl",
+      "204341 click 206,599 A.cl",
+      "211892 pointerdown 350,372 DIV.cols rfok",
+      "211892 touchstart 350,372 DIV.cols rfok",
+      "211925 touchmove x1",
+      "211951 pointercancel 0,0 DIV.cols rfok",
+      "212193 touchmove x6",
+      "212285 touchend 62,372 DIV.cols rfok",
+      "216541 popstate  ",
+      "224744 pointerdown 206,606 A.cl",
+      "224746 pointerup 206,606 A.cl",
+      "224746 click 206,606 A.cl",
+      "232356 pointerdown 350,372 IMG.hero",
+      "232357 touchstart 350,372 IMG.hero",
+      "232393 touchmove x1",
+      "232439 pointercancel 0,0 IMG.hero",
+      "232499 touchmove x6",
+      "232777 touchend 62,372 IMG.hero"
+     ]
+    }
+   ]
+  },
+  {
+   "noTurn": "themes-dynamic",
+   "swipe": 1,
+   "before": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 6,
+    "loaded": 2
+   },
+   "after": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 3,
+    "loaded": 0
+   },
+   "ev": [
+    "232393 touchmove x1",
+    "232439 pointercancel 0,0 IMG.hero",
+    "232499 touchmove x6",
+    "232777 touchend 62,372 IMG.hero",
+    "237183 popstate  ",
+    "247030 pointerdown 206,621 A.cl",
+    "247034 pointerup 206,621 A.cl",
+    "247035 click 206,621 A.cl",
+    "255033 pointerdown 350,372 IMG.hero",
+    "255034 touchstart 350,372 IMG.hero",
+    "255076 touchmove x1",
+    "255101 pointercancel 0,0 IMG.hero",
+    "255406 touchmove x6",
+    "255495 touchend 62,372 IMG.hero"
+   ]
+  },
+  {
+   "tour": "themes-dynamic",
+   "trace": [
+    {
+     "f": "openReader",
+     "t": 255731,
+     "what": "How Pepsi lost its fizz in the soda wars",
+     "stack": [
+      "at https://localhost/:24855:47"
+     ],
+     "ev": [
+      "211892 touchstart 350,372 DIV.cols rfok",
+      "211925 touchmove x1",
+      "211951 pointercancel 0,0 DIV.cols rfok",
+      "212193 touchmove x6",
+      "212285 touchend 62,372 DIV.cols rfok",
+      "216541 popstate  ",
+      "224744 pointerdown 206,606 A.cl",
+      "224746 pointerup 206,606 A.cl",
+      "224746 click 206,606 A.cl",
+      "232356 pointerdown 350,372 IMG.hero",
+      "232357 touchstart 350,372 IMG.hero",
+      "232393 touchmove x1",
+      "232439 pointercancel 0,0 IMG.hero",
+      "232499 touchmove x6",
+      "232777 touchend 62,372 IMG.hero",
+      "237183 popstate  ",
+      "247030 pointerdown 206,621 A.cl",
+      "247034 pointerup 206,621 A.cl",
+      "247035 click 206,621 A.cl",
+      "255033 pointerdown 350,372 IMG.hero",
+      "255034 touchstart 350,372 IMG.hero",
+      "255076 touchmove x1",
+      "255101 pointercancel 0,0 IMG.hero",
+      "255406 touchmove x6",
+      "255495 touchend 62,372 IMG.hero"
+     ]
+    }
+   ]
+  },
+  {
+   "noTurn": "themes-eink",
+   "swipe": 1,
+   "before": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 6,
+    "loaded": 2
+   },
+   "after": {
+    "pg": 0,
+    "np": 1,
+    "busy": false,
+    "web": false,
+    "cls": "book",
+    "imgs": 3,
+    "loaded": 0
+   },
+   "ev": [
+    "255076 touchmove x1",
+    "255101 pointercancel 0,0 IMG.hero",
+    "255406 touchmove x6",
+    "255495 touchend 62,372 IMG.hero",
+    "260691 popstate  ",
+    "270069 pointerdown 206,595 A.cl",
+    "270086 pointerup 206,595 A.cl",
+    "270086 click 206,595 A.cl",
+    "277945 pointerdown 350,372 IMG.hero",
+    "277945 touchstart 350,372 IMG.hero",
+    "277976 touchmove x1",
+    "278003 pointercancel 0,0 IMG.hero",
+    "278246 touchmove x6",
+    "278376 touchend 62,372 IMG.hero"
+   ]
+  },
+  {
+   "tour": "themes-eink",
+   "trace": [
+    {
+     "f": "openReader",
+     "t": 278611,
+     "what": "How Pepsi lost its fizz in the soda wars",
+     "stack": [
+      "at https://localhost/:24855:47"
+     ],
+     "ev": [
+      "232357 touchstart 350,372 IMG.hero",
+      "232393 touchmove x1",
+      "232439 pointercancel 0,0 IMG.hero",
+      "232499 touchmove x6",
+      "232777 touchend 62,372 IMG.hero",
+      "237183 popstate  ",
+      "247030 pointerdown 206,621 A.cl",
+      "247034 pointerup 206,621 A.cl",
+      "247035 click 206,621 A.cl",
+      "255033 pointerdown 350,372 IMG.hero",
+      "255034 touchstart 350,372 IMG.hero",
+      "255076 touchmove x1",
+      "255101 pointercancel 0,0 IMG.hero",
+      "255406 touchmove x6",
+      "255495 touchend 62,372 IMG.hero",
+      "260691 popstate  ",
+      "270069 pointerdown 206,595 A.cl",
+      "270086 pointerup 206,595 A.cl",
+      "270086 click 206,595 A.cl",
+      "277945 pointerdown 350,372 IMG.hero",
+      "277945 touchstart 350,372 IMG.hero",
+      "277976 touchmove x1",
+      "278003 pointercancel 0,0 IMG.hero",
+      "278246 touchmove x6",
+      "278376 touchend 62,372 IMG.hero"
+     ]
+    }
+   ]
+  },
+  {
+   "podcastAfter6s": [
+    "mediaStop {} @8160 paused=? eps= via ttsStop :23609:220 < openReader :13338:644 < openReader :13616:21 < eval (eval at evaluate (:311:30), <anonymous>:9:13)",
+    "mediaStart {} @29775",
+    "mediaUpdate {\"playing\":true} @29775",
+    "audio play @29777",
+    "audio waiting @29812",
+    "mediaUpdate {\"playing\":true} @29814",
+    "audio playing @30109"
+   ],
+   "state": "state=PlaybackState"
+  },
+  {
+   "podcastCalls": [
+    "mediaStop {} @8160 paused=? eps= via ttsStop :23609:220 < openReader :13338:644 < openReader :13616:21 < eval (eval at evaluate (:311:30), <anonymous>:9:13)",
+    "mediaStart {} @29775",
+    "mediaUpdate {\"playing\":true} @29775",
+    "audio play @29777",
+    "audio waiting @29812",
+    "mediaUpdate {\"playing\":true} @29814",
+    "audio playing @30109"
+   ]
+  }
+ ],
+ "crashes": []
+}
