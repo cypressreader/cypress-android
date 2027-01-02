@@ -40,8 +40,8 @@ concurrency:
 env:
   ICON: tree
   EXTRAS: "1"
-  # the Natural voice is left out: its library is built for real phones only (arm64) and the emulator is x86_64
-  NEURAL: "0"
+  # the Natural voice too (2 Jan 2027): its library also comes for the emulator's kind of chip (x86_64), so the slimmed app's voice can be heard at work
+  NEURAL: "1"
   # higher than any release, so the test copy never shows the "update available" box over the screens
   BUILD_NUMBER: "999999"
   OUT: device-out
@@ -89,18 +89,24 @@ jobs:
           key: device-gradle-${{ hashFiles('package.json', 'package-lock.json') }}
           restore-keys: device-gradle-
 
-      - name: Build the test copy of the app (debug, so the page inside can be inspected)
+      # 2 Jan 2027: the copy tested is the RELEASE build, slimmed like the one people get; only marked so that the page inside can be inspected
+      - name: Build the test copy of the app
         run: |
           set -e
           echo "APP_LABEL=$(grep -m1 -oP 'APP_LABEL: "\K[^"]+' .github/workflows/build-apk.yml)" >> "$GITHUB_ENV"
           export APP_LABEL="$(grep -m1 -oP 'APP_LABEL: "\K[^"]+' .github/workflows/build-apk.yml)"
           npm ci --no-audit --no-fund
           npx cap add android
+          # the voice engine, same file and same check as the phone build
+          SH=$(grep -m1 -oP 'SHERPA: "\K[^"]+' .github/workflows/build-apk.yml); SHA=$(grep -m1 -oP 'SHERPA_SHA256: \K\w+' .github/workflows/build-apk.yml)
+          mkdir -p android/app/libs
+          curl -fsSL --retry 3 -o android/app/libs/sherpa-onnx.aar "https://github.com/k2-fsa/sherpa-onnx/releases/download/v${SH}/sherpa-onnx-${SH}.aar"
+          echo "${SHA}  android/app/libs/sherpa-onnx.aar" | sha256sum -c -
           python3 scripts/prepare_android.py
-          # deep dive 3: test the release manifest (install permission, services, widgets, network config), not the debug one
-          mkdir -p android/app/src/debug && cp android/app/src/release/AndroidManifest.xml android/app/src/debug/AndroidManifest.xml
-          # the Natural voice step normally sets this; the on-phone summary library needs Android 8 or newer
-          printf '\nandroid { defaultConfig { minSdkVersion 26 } }\n' >> android/app/build.gradle
+          sed -i "s/abiFilters 'arm64-v8a'/abiFilters 'x86_64'/" android/app/build.gradle; grep -q "abiFilters 'x86_64'" android/app/build.gradle
+          # said in the manifest and not in build.gradle, or the slimmer would leave out half its work
+          sed -i 's/<application /<application android:debuggable="true" /' android/app/src/release/AndroidManifest.xml; grep -q 'android:debuggable' android/app/src/release/AndroidManifest.xml
+          printf '\nandroid {\n  buildTypes { release { signingConfig signingConfigs.debug } }\n  lint { checkReleaseBuilds false }\n}\n' >> android/app/build.gradle
           npx cap sync android
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           # run 62 never reached the emulator: Maven Central answered 429 (Too Many Requests) to every
@@ -108,14 +114,14 @@ jobs:
           chmod +x android/gradlew
           ok=0
           for i in 1 2 3; do
-            if (cd android && ./gradlew assembleDebug --no-daemon); then ok=1; break; fi
+            if (cd android && ./gradlew assembleRelease --no-daemon); then ok=1; break; fi
             echo "gradle attempt $i failed; waiting 60s before trying again"; sleep 60
           done
           [ "$ok" = 1 ]
-          cp "$(find android/app/build/outputs/apk/debug -name '*.apk' | head -1)" cypress-debug.apk
+          cp "$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)" cypress-test.apk
           # a copy that is broken on purpose, for the step that proves the spare page takes over
           sed -i "0,/const APP_VERSION='/s//throw new Error('broken on purpose');const APP_VERSION='/" android/app/src/main/assets/public/index.html
-          (cd android && ./gradlew assembleDebug --no-daemon -q) && cp "$(find android/app/build/outputs/apk/debug -name '*.apk' | head -1)" cypress-broken.apk || echo "::warning::The broken copy could not be built"
+          (cd android && ./gradlew assembleRelease --no-daemon -q) && cp "$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)" cypress-broken.apk || echo "::warning::The broken copy could not be built"
           npm install -g --no-audit --no-fund playwright@1.63.0
 
       - name: Let the emulator use hardware speed-up
@@ -139,7 +145,7 @@ jobs:
           # swiftshader took the whole emulator down again (22 Dec 2026, twice, on the first page of real pictures); the tablet, on angle, passed
           emulator-options: -no-snapshot-save -no-window -gpu angle_indirect -noaudio -no-boot-anim -no-metrics
           script: |
-            adb install -r cypress-debug.apk
+            adb install -r cypress-test.apk
             adb logcat -v time '*:W' > /tmp/logcat.txt 2>&1 &
             node tests/device/run.js
 
@@ -160,7 +166,7 @@ jobs:
           disable-animations: false
           emulator-options: -no-snapshot-save -no-window -gpu angle_indirect -noaudio -no-boot-anim -no-metrics
           script: |
-            adb install -r cypress-debug.apk
+            adb install -r cypress-test.apk
             adb logcat -v time '*:W' > /tmp/logcat-tablet.txt 2>&1 &
             OUT=device-out/tablet STEPS=world,we-widths node tests/device/run.js
 

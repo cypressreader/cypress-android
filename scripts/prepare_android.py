@@ -534,6 +534,17 @@ if anchor in g2 and 'androidx.core:core:' not in g2:
 open(gradle, 'w', encoding='utf-8').write(g2)
 say('version set to %s (build number %s)' % (LABEL, BUILD))
 
+# 2a. code slimming (R8): Google Play asks for it from 15 February 2027 when an app carries more than 10 MB of program code.
+#     12.0 MB became 3.6 MB. What it must leave alone: native/proguard-rules.pro.
+g = open(gradle, encoding='utf-8').read()
+g, n = re.subn(r"minifyEnabled\s*=?\s*false(\s+proguardFiles\s+getDefaultProguardFile\()'proguard-android\.txt'",
+               r"minifyEnabled true\1'proguard-android-optimize.txt'", g, count=1)
+if n != 1:
+    die('Could not switch on code slimming in build.gradle. Capacitor may have changed its project layout.')
+open(gradle, 'w', encoding='utf-8').write(g)
+copy(os.path.join(ROOT, 'native', 'proguard-rules.pro'), os.path.join(APP, 'proguard-rules.pro'))
+say('code slimming switched on')
+
 # 2b. target Android 16 (API 36): Google Play requires it for new apps
 var = os.path.join(ROOT, 'android', 'variables.gradle')
 if not os.path.isfile(var):

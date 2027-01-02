@@ -1,4 +1,4 @@
-/* Device test: drives the REAL Android app (debug APK) on an Android emulator, through adb and the WebView's debug port.
+/* Device test: drives the REAL Android app (the release build, slimmed, marked inspectable) on an Android emulator, through adb and the WebView's debug port.
    Run by .github/workflows/device-test.yml (needs a booted emulator with the app installed; it cannot run in a cloud session: no KVM).
    Real taps/swipes/back/rotation go through `adb shell input`; page checks go through Playwright's Android WebView support.
    Every step leaves real-screen screenshots (status bar and system bars included) and a line in report.json:
@@ -374,6 +374,27 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
     await page.evaluate(() => { const b = [...document.querySelectorAll('dialog[open] button')].find(b => /replace|restore/i.test(b.textContent)); if (!b) throw new Error('no Replace button'); b.click() });
     await sleep(5000); if (page.isClosed()) await attach(); await page.waitForSelector('#grid .card', { timeout: 60000 });
     const m = await page.evaluate(() => S.feeds.length); await shot(s, 'back'); if (m !== n) throw new Error('the backup brought back ' + m + ' of ' + n + ' sites'); return { file: f, sites: m };
+  }, picksAndroid);
+
+  /* 2 Jan 2027: the app's program code is slimmed. These two lean on libraries that find their parts by name, which slimming can break without a word at build time */
+  await step('natural-voice', async s => {
+    await inApp(); await sx('cmd netpolicy set metered-network AndroidWifi false').catch(() => ''); await sx('logcat -c');
+    let v = await page.evaluate(() => CyX().ttsNeural({ tier: 'compact' })); if (!v.need && !v.compact) throw new Error('this copy has no Natural voice');
+    for (let i = 0; i < 60 && !v.ready; i++) { await sleep(5000); v = await page.evaluate(i => CyX().ttsNeural(i % 6 ? {} : { tier: 'compact' }), i) }
+    const log = async () => (await sx('logcat -d -s CyNeural')).split('\n').filter(l => /CyNeural/.test(l)).map(l => l.replace(/^.*?CyNeural\s*(\(\s*\d+\))?:\s*/, ''));
+    if (!v.ready) throw new Error('the voice did not download: ' + JSON.stringify(v) + ' ' + (await log()).join(' | '));
+    await page.evaluate(() => CyX().ttsSpeak({ id: 'dt1', text: 'They read the record yesterday, and Anthea Quillfeather will record another.', rate: 1, pitch: 1, volume: 1, pause: 0, voice: 'neural:kokoro-en' }));
+    let l = []; for (let i = 0; i < 24; i++) { await sleep(5000); l = await log(); if (l.some(x => /^clip 0|failed/.test(x))) break }
+    const clip = l.find(x => /^clip 0/.test(x)) || '', made = +(clip.match(/for (\d+) ms of audio/) || [])[1] || 0;
+    await page.evaluate(() => CyX().ttsNeural({ tier: 'phone' }));
+    /* a missing word list or tagger only leaves a note in the log: the voice would go on, pronouncing worse */
+    if (made < 1000 || l.some(x => /^(en-pos|g2p-en|misaki-het|cmu-extra|synthesis failed|play):?/.test(x))) throw new Error('the Natural voice did not work: ' + l.join(' | ')); return { log: l };
+  }, picksAndroid);
+
+  await step('translate', async s => {
+    await inApp();
+    const r = await page.evaluate(async () => { const x = CyTR(), texts = ['El gato duerme en la casa.']; return { lang: (await x.detect({ text: 'El gobierno anunció ayer nuevas medidas para la economía del país.' })).lang, out: (await x.translate({ src: 'es', tgt: 'en', texts })).texts } });
+    if (r.lang !== 'es' || !/cat/i.test(r.out[0])) throw new Error('translation did not work: ' + JSON.stringify(r)); return r;
   }, picksAndroid);
 
   await step('widgets-placed', async s => {
