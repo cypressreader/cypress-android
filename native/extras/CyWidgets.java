@@ -1249,8 +1249,8 @@ final class CyWidgets {
                 pg.setViewVisibility(R.id.cy_wq_img, View.GONE);
                 pg.setViewVisibility(R.id.cy_wq_sun_box, View.VISIBLE);
                 if (th != null) { // the green square belongs to Cypress; the other themes print the sun in their own ink and paper
-                    tintBg(pg, R.id.cy_wq_sun_box, th, T_LN);
-                    paint(c, pg, R.id.cy_wq_sun, "setColorFilter", th, T_ACC);
+                    tintBg(pg, R.id.cy_wq_sun_box, th, T_INK);
+                    paint(c, pg, R.id.cy_wq_sun, "setColorFilter", th, T_BG);
                 }
                 pg.setViewVisibility(R.id.cy_wq_bar, View.GONE);
             }

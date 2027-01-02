@@ -3070,7 +3070,7 @@ html{font-synthesis-weight:none}
 }
 /* phone layout */
 #grid.nrp{padding:4px 14px 96px;max-width:none}
-#grid.nrp .nr-meta{margin:0 0 12px;font-size:13px}#grid.nrp .wmeta>.nr-meta:not(:only-child){margin:0}
+#grid.nrp .nr-meta{margin:0 0 12px;font-size:13px}#grid.nrp .wmeta>.nr-meta:not(:only-child){margin:0}#grid .wmeta>.nr-meta:not(:only-child){flex:1 1 0;min-width:0}#grid .tm-day .wsecb{grid-area:1/2}
 
 #grid .card.nr-hero{aspect-ratio:4/5;width:100%;border-radius:22px}
 /* in the list view the Daily's lead story is a normal list row (it used to keep the tall hero shape with a thin picture strip and a big empty area) */
@@ -10295,7 +10295,7 @@ function aaSync(){
  for(const [k,on] of [['focusr',isOn('focusr')],['sep',!!S.sep]]){const b=pop.querySelector('[data-tg="'+k+'"]');b.classList.toggle('on',on);b.setAttribute('aria-checked',String(on));if(k==='sep')b.hidden=S.theme==='dynamic'/* it has no effect there */}
  {const th=S.theme||'auto',nm=Object.fromEntries(THEME_NAMES);$('#aathn').textContent=th==='dynamic'?'Dynamic':(nm[th]||'Light & Dark')}
  /* the sample paragraph reads exactly like the story will */
- const p=$('#aasample'),ls={t:'-0.01em',n:'',o:'0.03em'}[S.tsp||'n']||'';/* R-06 */p.style.cssText='letter-spacing:'+ls+';max-width:'+({n:'72%',c:'88%',w:'100%'}[S.rw||'c'])+';margin:0';const sz=()=>{smpSet(p);const l=parseFloat(getComputedStyle(p).lineHeight);if(l>0)p.style.height=Math.max(1,Math.floor(106/l))*l+'px'/* whole lines only */};sz();clearTimeout(aaSync.t);aaSync.t=setTimeout(()=>{if(!pop.hidden)sz()},450);/* again once the story behind has been laid out */
+ const p=$('#aasample'),ls={t:'-0.01em',n:'',o:'0.03em'}[S.tsp||'n']||'';/* R-06 */p.style.cssText='letter-spacing:'+ls+';max-width:'+({n:'72%',c:'88%',w:'100%'}[S.rw||'c'])+';margin:0';const sz=()=>{smpSet(p);p.style.marginBottom='';const c=getComputedStyle(p),l=parseFloat(c.lineHeight),h=Math.max(1,Math.floor(106/l))*l;if(h>0){p.style.height=h+'px';p.style.marginBottom=(parseFloat(c.marginBottom)||0)+Math.max(0,106-h)+'px'}/* whole lines only, and the rows below never move */};sz();clearTimeout(aaSync.t);aaSync.t=setTimeout(()=>{if(!pop.hidden)sz()},450);/* again once the story behind has been laid out */
 }
 function aaClose(back,fromPop){const pop=$('#aapop'),aa=$('#raa');if(pop&&!pop.hidden){shOut(pop);pop.hidden=true;if(!fromPop)dropLayer('aa');pop.style.transform='';if(aa)aa.setAttribute('aria-expanded','false');const o=(aaOpener&&document.contains(aaOpener)&&!aaOpener.hidden)?aaOpener:(aa&&!aa.hidden?aa:$('#mo'));aaOpener=null;if(back&&o)o.focus()}}
 /* the two menus inside a story: a 'You were on page 2' note goes, the Sites tab at the edge waits, and both sheets slide in and out */
