@@ -435,7 +435,7 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
       s.info = { starts: seen }; if (!/last\.html/.test(seen[2])) throw new Error('after two broken starts the spare did not open: ' + seen.join(', '));
       await page.waitForSelector('#grid .card', { timeout: 60000 }); s.info.sites = await page.evaluate(() => S.feeds.length); s.info.version = await page.evaluate(() => APP_LABEL); await shot(s, 'spare');
       if (!s.info.sites) throw new Error('the spare opened without the reader\u2019s sites');
-    } finally { install('cypress-debug.apk'); await launch(); await attach(); await page.evaluate(() => localStorage.removeItem('cy-boot')); await restart() }
+    } finally { install('cypress-test.apk'); await launch(); await attach(); await page.evaluate(() => localStorage.removeItem('cy-boot')); await restart() }
     return s.info;
   }, picksAndroid);
 

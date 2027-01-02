@@ -8,7 +8,7 @@
 -keep class com.k2fsa.sherpa.onnx.** { *; }
 
 # the word tagger of the Natural voice makes its parts from names written inside the model file (en-pos.bin)
+# (no -dontwarn here on purpose: a version that needs something Android lacks must stop the build)
 -keep class opennlp.tools.** { *; }
--dontwarn opennlp.**
 
 -keepattributes SourceFile,LineNumberTable

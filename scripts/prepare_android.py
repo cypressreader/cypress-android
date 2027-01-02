@@ -678,9 +678,10 @@ if os.environ.get('NEURAL', '').strip() == '1':
         copy(os.path.join(NATIVE, 'neural', f), os.path.join(MAIN, 'assets', f))
     g = open(GRADLE, encoding='utf-8').read()
     anchor = "implementation project(':capacitor-android')"
+    # the word tagger stays at 2.5.10: from 2.5.11 on it needs java.io.ObjectInputFilter, which Android does not have, and the voice went without it in silence (2 Jan 2027)
     g = g.replace(anchor, anchor + "\n    implementation files('libs/sherpa-onnx.aar')"
                   "\n    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'"
-                  "\n    implementation 'org.apache.opennlp:opennlp-tools:2.5.12'", 1)
+                  "\n    implementation 'org.apache.opennlp:opennlp-tools:2.5.10'", 1)
     test = os.environ.get('VOICES_TEST', '').strip() == '1'
     g += ("\nandroid {\n    defaultConfig { ndk { abiFilters 'arm64-v8a' }; minSdkVersion 26 }\n"
           + ("    buildTypes { release { applicationIdSuffix '.tts'; versionNameSuffix '-voices' } }\n" if test else "") +
