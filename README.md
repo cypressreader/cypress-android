@@ -2,20 +2,9 @@
 
 Every night the app is opened in eight awkward situations (small screens, larger text, night, different themes, "Smoother scrolling" on and off, one site, no sites, no connection), every main screen is photographed, and the photographs are looked over for anything broken or ugly. This page is the last seven nights. It only reports; nothing is changed in the app.
 
-## 5 tests of 240 failed last night
+**All 240 tests passed last night.**
 
-- **cover_lead**: FAIL [1180 photo] admin chrome is one quiet line {"cover":true,"noPane":true,"bleed":true,"tall":true,"cls":true,"meta":false,"metaH":38.1875,"loose":1,"btns":0,"once":true,"names":"","ed":true,"ten":true,"openOk":true}  
-  Changed since it last passed: The World Edition's cover stands on The Daily while an issue is new; the play bar moves under the cover; a way back at every step of the magazine
-- **cover_rules**: FAIL 360x740 type: text cut off: SPAN "Iran war latest: Putin loses"; text cut off: SPAN "Fortune’s Weave: new classes"  
-  Changed since it last passed: The World Edition's cover stands on The Daily while an issue is new; the play bar moves under the cover; a way back at every step of the magazine
-- **theme_picker**: FAIL the edition progress text is readable (contrast 4.5 or more) on the Minimal cover in light and dark themes [["typewriter/light",2.45],["light/light",2.19],["mono/light",2.5],["sepia/light",2.45],["rose/light",2.45],["inkwash/light",2.45]]  
-  Changed since it last passed: The World Edition's cover stands on The Daily while an issue is new; the play bar moves under the cover; a way back at every step of the magazine
-- **cover_art**: page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')  
-  Changed since it last passed: The World Edition's cover stands on The Daily while an issue is new; the play bar moves under the cover; a way back at every step of the magazine
-- **exam3_r1**: FAIL halcyon: the open panel can be read null  
-  Changed since it last passed: The World Edition's cover stands on The Daily while an issue is new; the play bar moves under the cover; a way back at every step of the magazine
-
-**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 14 that look wrong, 80 small details**. Looking at the photographs has cost about $1.70 this week.
+**The week so far:** 7 nights checked, 420 screens photographed. **0 broken, 14 that look wrong, 78 small details**. Looking at the photographs has cost about $1.70 this week.
 
 ## The Android parts: all 6 work
 
@@ -30,32 +19,28 @@ Tried on a pretend Android phone on Saturday, January 2, app version 2027.01.01b
 
 ## Saturday, January 2 - app 1.524
 
-- **Small detail** - A story in Arabic, which reads from right to left. In the Arabic story, the top bar and the '1 OF 2' footer keep their left-to-right layout with Back on the left, while the text below reads right to left. The chrome does not mirror the page.  
-  Seen on a phone, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2027-01-02/01-arabic.jpg)
-- **Small detail** - Settings. The Settings page has a warm cream background and brownish-grey lines, while every other screen is pure grey, black and white. It looks like part of a different color theme.  
+- **Small detail** - Settings. The Settings panel has a warm cream background and brownish-grey lines, unlike the pure grey, black and white of the other screens in this Black & White theme.  
   Seen on a phone, normal text, day, Black & White theme, Smoother scrolling on. [Photograph](nights/2027-01-02/01-settings.jpg)
-- **Small detail** - The Daily, a screen or two down. The site name at the top of the list is sliced in half by the tab row, so only the bottom of the word shows. This is just the page scrolling under the tabs, so it barely matters.  
+- **Small detail** - The Daily, a screen or two down. The site name above the "We did not expect this many people" headline is cut off by the tab row at the top, so only the bottom of its letters shows. This is a headline passing under the tabs as the page scrolls, so it is a minor detail.  
   Seen on a small phone, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2027-01-02/02-daily-lower.jpg)
-- **Small detail** - All Stories. The 'Developing' row is crowded. The chips 'Council 17' and 'Rain 1' run to the right edge, and the 'Developing' label sits tight against the first chip.  
-  Seen on a small phone, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2027-01-02/02-all.jpg)
-- **Small detail** - The Daily, at the top. On the left, the Today tab underline sits at the bottom of the tab bar and is clipped by it, so it looks cut off.  
+- **Small detail** - Search, looking for "council". The highlighted Search button at the bottom right extends almost to the screen edge, with its highlight box nearly touching the right side. It is closer to the edge than the other highlighted items.  
+  Seen on a small phone, text at 130%, day, High Contrast theme, Smoother scrolling off. [Photograph](nights/2027-01-02/02-search.jpg)
+- **Small detail** - The Daily, at the top. The Today tab's underline sits lower than the tab row's lower edge and looks slightly detached from the label. The left-column cover card's outer border is also very close to the left screen edge.  
   Seen on the unfolded Fold, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-02/03-daily.jpg)
-- **Small detail** - A story, first page. The drop cap 'O' in the article is separated from the rest of the word, so the first line reads 'O fficials' with a visible gap.  
+- **Small detail** - The Daily, a screen or two down. The selected tab's underline is cut off by the story text scrolling beneath it, so it looks like a broken fragment. Cut-off text lines are also visible just under the tab bar.  
+  Seen on the unfolded Fold, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-02/03-daily-lower.jpg)
+- **Small detail** - A story, first page. In the story's opening paragraph, the large drop-cap 'O' is separated from the rest of the word 'fficials', so it reads as 'O fficials'. The paragraph's first lines are also indented unevenly next to the cap.  
   Seen on the unfolded Fold, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-02/03-story.jpg)
-- **Small detail** - A comic strip opened (one picture and a caption; there is no article). The comic's picture is shown with a different crop and proportions than the cover picture, and a tall empty area sits under the one-line caption. The blank space is minor.  
-  Seen on the unfolded Fold, text at 115%, night, Sepia Rosewood theme, Smoother scrolling on. [Photograph](nights/2027-01-02/03-comic.jpg)
-- **Small detail** - All Stories. The photo under the opening story's card is cut off on the right and bottom: a red patch sticks out past the card's lower-right corner, so the edge of the picture looks ragged.  
-  Seen on a phone, normal text, night, Cypress theme, Smoother scrolling off. [Photograph](nights/2027-01-02/04-all.jpg)
-- **Small detail** - A story in Arabic, which reads from right to left. In the Arabic story, the headline is drawn in a thin, light font that looks different from the bold headlines on other screens. The line spacing is tight, so the lines nearly touch each other.  
+- **Small detail** - A story in Arabic, which reads from right to left. The three-line Arabic headline is set very tight, so the dots and marks of one line nearly touch the line above it. The headline's right edge is slightly out of line with the byline and the picture below.  
   Seen on a small phone, normal text, day, Newsprint theme, Smoother scrolling on. [Photograph](nights/2027-01-02/05-arabic.jpg)
-- **Small detail** - A story opened with no connection. In the story on the right, the large drop-cap 'O' sits apart from the rest of the first word, so it reads as 'O fficials'. The paragraph's first line is also indented while the lines below it run back to the left edge.  
+- **Small detail** - All Stories. In the left column, the "All Stories" title wraps to two lines and is squeezed close to the header icons, making the header look cramped.  
+  Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-02/06-all.jpg)
+- **Small detail** - A story opened with no connection. On the left, the "Offline · showing downloaded stories" banner sits tight under the "All Stories" title and touches the header's bottom line. The "6 STORIES" label starts right under it with almost no space.  
   Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-02/06-story.jpg)
-- **Small detail** - A story opened with no connection. In the left column, the 'Offline' banner sits tight under the 'All Stories' title and is slightly narrower than the column. It looks squeezed in and not lined up with the header.  
-  Seen on the unfolded Fold, text at 130%, day, Black & White theme, Smoother scrolling off, then the connection is lost. [Photograph](nights/2027-01-02/06-story.jpg)
-- **Small detail** - A story, first page. The first line of the opening paragraph sits beside a large drop cap "O". The cap's left edge lines up, but its size and the gap after it look slightly loose, so the first word reads as "fficials" at a glance.  
+- **Small detail** - All Stories. In the first story's card, the headline and summary are indented more than the left edge of the banner and the rest of the page, so the text is not lined up with the other content.  
+  Seen on a phone, text at 115%, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-02/07-all.jpg)
+- **Small detail** - A story, first page. The large drop-cap "O" at the start of the first paragraph sits apart from the rest of the word, so it reads as "O fficials" with a gap, and the first two lines are indented around it.  
   Seen on a phone, text at 115%, night, High Contrast theme, Smoother scrolling on, only one site. [Photograph](nights/2027-01-02/07-story.jpg)
-- **Small detail** - Settings. The close (X) button at the top right sits inside a large pink ring that is oversized for the small X. It also hangs close to the right edge and sits higher than the 'Settings' title, so the two are not lined up.  
-  Seen on a small phone, normal text, night, Sepia Rosewood theme, Smoother scrolling off, no sites yet. [Photograph](nights/2027-01-02/08-settings.jpg)
 
 ## Friday, January 1 - app 1.524
 
