@@ -10,6 +10,7 @@ When a build goes out, this list starts again.
 - [ ] A long podcast download: airplane mode for a moment halfway, then off. It carries on from where it was.
 - [ ] Open a story, use heavy apps until Android closes CyPress, open it again: the story is back.
 - [ ] Android's largest text size on the open Fold: the Daily's cover, a story's bar, the side menu.
+- [ ] A new World Edition issue takes the Daily's cover the first time the app is opened after it comes out; opened or scrolled past, the Daily's own cover is back next time.
 - [ ] The Fold, open: the Daily's cover shows its photo well, and a small photo's backdrop never covers the headline.
 - [ ] Newsprint: the headlines and the story text feel right, by day and at night.
 - [ ] Play a video in All Stories, scroll, open a story: the video's bar stays at the bottom.
