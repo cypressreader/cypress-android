@@ -1366,7 +1366,7 @@ final class CyWidgets {
         else rv.setTextViewText(R.id.cy_wd_head, next.optString("title", ""));
         int left = d.optInt("left", 0);
         // on a narrow widget the time left is what the reader needs; "Morning edition" in front of it cut it off
-        rv.setTextViewText(R.id.cy_wd_sub, (left > 0 && wDp > 0 && wDp < 300 ? "" : ed) + (left > 0 ? (wDp > 0 && wDp < 300 ? "" : "  ·  ") + (left >= 60 ? left / 60 + " hr" + (left % 60 > 0 ? " " + left % 60 + " min" : "") : left + " min") + " left" : ""));
+        rv.setTextViewText(R.id.cy_wd_sub, (left > 0 && wDp > 0 && wDp < 360 ? "" : ed) + (left > 0 ? (wDp > 0 && wDp < 360 ? "" : "  ·  ") + (left >= 60 ? left / 60 + " hr" + (left % 60 > 0 ? " " + left % 60 + " min" : "") : left + " min") + " left" : ""));
         rv.setViewVisibility(R.id.cy_wd_go, wDp > 0 && wDp < 220 ? View.GONE : View.VISIBLE);
         rv.setTextViewText(R.id.cy_wd_go, "Read next");
         PendingIntent open = CyExtras.openIntent(c, next.optString("link", ""), 601);
