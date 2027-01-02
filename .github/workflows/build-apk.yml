@@ -74,7 +74,7 @@ env:
   PREVIEW_BUILD: ${{ ((github.event_name == 'workflow_dispatch' && inputs.preview) || (github.event_name == 'push' && github.ref != 'refs/heads/main' && github.ref != 'refs/heads/master')) && '1' || '0' }}
   BUILD_NUMBER: ${{ github.run_number }}
   # The version name people see. Change it when you want a new release label (1.3, 1.4, ...). The build number behind it always counts up by itself.
-  APP_LABEL: "1.525"
+  APP_LABEL: "1.526"
   # The Natural voice (on-device, downloaded from our own release when the person picks it): sherpa-onnx engine, Apache-2.0, no eSpeak.
   NEURAL: "1"
   SHERPA: "2.0.1"
@@ -368,6 +368,21 @@ jobs:
               exit 1
             fi
           fi
+
+      # Google Play's line (15 Feb 2027) is 10 MB of program code; the slimmer keeps it near 3.6 MB. Over 8 means the slimming is off.
+      - name: Check the program code is still slim
+        run: |
+          N=$(unzip -l "$(find android/app/build/outputs/apk/release -name '*.apk' | head -1)" | awk '/classes[0-9]*\.dex$/{s+=$1} END{print s+0}')
+          echo "Program code: $N bytes"
+          if [ "$N" -lt 500000 ] || [ "$N" -gt 8000000 ]; then echo "::error title=Program code size::$N bytes. Expected about 3.6 million: see native/proguard-rules.pro and step 2a of scripts/prepare_android.py."; exit 1; fi
+
+      - name: Keep the slimmer's list of names (it turns shortened names in an error report back into the real ones)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: cypress-names-${{ env.BUILD_NUMBER }}
+          path: android/app/build/outputs/mapping/release/mapping.txt
+          retention-days: 90
+          if-no-files-found: warn
 
       - name: Sign the app
         env:

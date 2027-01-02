@@ -534,6 +534,17 @@ if anchor in g2 and 'androidx.core:core:' not in g2:
 open(gradle, 'w', encoding='utf-8').write(g2)
 say('version set to %s (build number %s)' % (LABEL, BUILD))
 
+# 2a. code slimming (R8): Google Play asks for it from 15 February 2027 when an app carries more than 10 MB of program code.
+#     12.0 MB became 3.6 MB. What it must leave alone: native/proguard-rules.pro.
+g = open(gradle, encoding='utf-8').read()
+g, n = re.subn(r"minifyEnabled\s*=?\s*false(\s+proguardFiles\s+getDefaultProguardFile\()'proguard-android\.txt'",
+               r"minifyEnabled true\1'proguard-android-optimize.txt'", g, count=1)
+if n != 1:
+    die('Could not switch on code slimming in build.gradle. Capacitor may have changed its project layout.')
+open(gradle, 'w', encoding='utf-8').write(g)
+copy(os.path.join(ROOT, 'native', 'proguard-rules.pro'), os.path.join(APP, 'proguard-rules.pro'))
+say('code slimming switched on')
+
 # 2b. target Android 16 (API 36): Google Play requires it for new apps
 var = os.path.join(ROOT, 'android', 'variables.gradle')
 if not os.path.isfile(var):
@@ -667,9 +678,10 @@ if os.environ.get('NEURAL', '').strip() == '1':
         copy(os.path.join(NATIVE, 'neural', f), os.path.join(MAIN, 'assets', f))
     g = open(GRADLE, encoding='utf-8').read()
     anchor = "implementation project(':capacitor-android')"
+    # the word tagger stays at 2.5.10: from 2.5.11 on it needs java.io.ObjectInputFilter, which Android does not have, and the voice went without it in silence (2 Jan 2027)
     g = g.replace(anchor, anchor + "\n    implementation files('libs/sherpa-onnx.aar')"
                   "\n    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'"
-                  "\n    implementation 'org.apache.opennlp:opennlp-tools:2.5.12'", 1)
+                  "\n    implementation 'org.apache.opennlp:opennlp-tools:2.5.10'", 1)
     test = os.environ.get('VOICES_TEST', '').strip() == '1'
     g += ("\nandroid {\n    defaultConfig { ndk { abiFilters 'arm64-v8a' }; minSdkVersion 26 }\n"
           + ("    buildTypes { release { applicationIdSuffix '.tts'; versionNameSuffix '-voices' } }\n" if test else "") +

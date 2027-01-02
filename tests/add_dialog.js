@@ -18,11 +18,14 @@ const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,
   ck(t+'opening the dialog does not put the cursor in the search box (no keyboard in the way)',f0!=='u',f0);
   /* Back */
   await p.evaluate(()=>{cat=-8;pop()});await p.waitForTimeout(300);
-  const bk=await p.evaluate(()=>{const b=document.querySelector('#pop .aback');if(!b)return null;const r=b.getBoundingClientRect(),cs=getComputedStyle(b),h=document.querySelector('#pop .ahd').getBoundingClientRect(),bg=getComputedStyle(document.getElementById('dlg')).backgroundColor;return {w:r.width,h:r.height,col:cs.color,bg:cs.backgroundColor,dlg:bg,label:b.getAttribute('aria-label'),top:r.top,headTop:h.top,vis:r.width>0}});
-  ck(t+'Back is a real button with a name, at the top of the list, at least 44 points tall and wide',bk&&bk.vis&&bk.h>=44&&bk.w>=64&&bk.top<bk.headTop&&/back/i.test(bk.label||''),JSON.stringify(bk));
-  ck(t+'Back text is easy to read (contrast 4.5 or more against its own background)',bk&&cr(bk.col,bk.bg)>=4.5,bk&&cr(bk.col,bk.bg).toFixed(2));
-  await p.click('#pop .aback');await p.waitForTimeout(300);
-  const st=await p.evaluate(()=>({rows:document.querySelectorAll('#pop .agl .arow').length,back:!!document.querySelector('#pop .aback')}));
+  const bk=await p.evaluate(()=>{const b=document.getElementById('dlgback'),r=b.getBoundingClientRect(),x=document.getElementById('dlgx').getBoundingClientRect(),h=document.getElementById('dlg-t').getBoundingClientRect(),mid=r=>r.top+r.height/2;return {w:r.width,h:r.height,col:getComputedStyle(b).color,dlg:getComputedStyle(document.getElementById('dlg')).backgroundColor,label:b.getAttribute('aria-label'),ttl:document.getElementById('dlg-t').textContent,left:r.right<=h.left+1,line:Math.abs(mid(r)-mid(x))<3&&Math.abs(mid(h)-mid(x))<6,box:[...document.querySelectorAll('#pop .agl')].length}});
+  ck(t+'the top is the one Settings has: the arrow beside the page name, the cross on the same line, each at least 44 points',bk.h>=44&&bk.w>=44&&bk.left&&bk.line&&bk.ttl==='Browse topics'&&/back/i.test(bk.label||''),JSON.stringify(bk));
+  ck(t+'the arrow is easy to see (contrast 4.5 or more)',cr(bk.col,bk.dlg)>=4.5,cr(bk.col,bk.dlg).toFixed(2));
+  await p.evaluate(()=>{cat=0;pop()});const bx=await p.evaluate(()=>({loose:document.querySelectorAll('#pop>.pf').length,inBox:document.querySelectorAll('#pop>.abox>.pf').length,ttl:document.getElementById('dlg-t').textContent,want:CAT[0].n}));
+  ck(t+"a topic's sites share one box and the title says which topic",!bx.loose&&bx.inBox>2&&bx.ttl===bx.want,JSON.stringify(bx));
+  await p.click('#dlgback');await p.waitForTimeout(200);ck(t+'back from a topic stands on the row it was opened from',await p.evaluate(()=>document.activeElement.dataset.cat==='0'));
+  await p.click('#dlgback');await p.waitForTimeout(300);
+  const st=await p.evaluate(()=>({rows:document.querySelectorAll('#pop .agl .arow').length,back:!document.getElementById('dlgback').hidden}));
   ck(t+'Back returns to the start (For you, Starter packs, Near you, Browse topics)',st.rows>=3&&!st.back,JSON.stringify(st));
   /* a pasted address: where will it go? */
   const d1=await p.evaluate(async()=>{const u=document.getElementById('u');u.value='https://newsite.test/';u.dispatchEvent(new Event('input',{bubbles:true}));await new Promise(r=>setTimeout(r,2500));return {hint:document.getElementById('fodest').textContent,pop:document.getElementById('pop').textContent,fo:document.getElementById('fo').value,chip:(document.querySelector('#pop .chip.on')||{}).textContent}});
