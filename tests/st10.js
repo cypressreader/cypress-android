@@ -25,7 +25,7 @@ for(const [n,w,h] of [['fold',884,1000],['phone',380,820]]){
  ck(n+' no why in list',await E(()=>{const y=document.querySelector('.grid.list .why');return S.sel==='today'||!y||getComputedStyle(y).display==='none'}));
  // section opener
  await E(()=>{S.sop=true;S.sel='s:'+S.feeds[0].id;S.view='cards';save();render()});await p.waitForTimeout(300);
- ck(n+' section opener (off by default, shows when switched on)',await E(()=>!!document.querySelector('.sop,.secop,[class*=sop]')));
+ ck(n+' a site opens under its own name band, in cards and in the list',await E(()=>document.querySelectorAll('#grid>.fmast').length===1));
  // update button logic
  ck(n+' update fn exists',await E(()=>typeof nativeUpdateNow==='function'&&typeof nativeAppLine==='function'));
  // reader: timeline, captions

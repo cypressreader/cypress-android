@@ -102,7 +102,7 @@ const note=p=>p.evaluate(()=>{const t=document.querySelector('#toast');return {m
   await p.evaluate(async()=>{S.sel='saved';render();await new Promise(r=>setTimeout(r,800))});
   await p.evaluate(()=>{SVSEL=new Set();render()});/* a shelf of three has no row of choices; picking itself is what is tested */await p.waitForTimeout(500);
   const st=await p.evaluate(()=>({bar:!!document.getElementById('svbar'),cks:document.querySelectorAll('#grid .svck').length,txt:(document.getElementById('svbar')||{}).textContent||''}));
-  ck('Pick stories shows a check on every card and an action bar',st.bar&&st.cks===3&&/0 picked/.test(st.txt),JSON.stringify(st));
+  ck('Pick stories shows a check on every card and an action bar',st.bar&&st.cks===3&&/Tap the stories you want/.test(st.txt),JSON.stringify(st));
   const dis0=await p.evaluate(()=>[...document.querySelectorAll('#svbar [data-svact="pdf"],#svbar [data-svact="kindle"]')].every(b=>b.disabled));
   ck('with nothing picked, Save as PDF and Kindle are off',dis0);
   const boxes=await p.evaluate(()=>[...document.querySelectorAll('#grid .svck')].map(b=>{const r=b.getBoundingClientRect();return [b.getAttribute('role'),b.getAttribute('aria-checked'),/Pick:/.test(b.getAttribute('aria-label')),r.width>=44&&r.height>=44]}));

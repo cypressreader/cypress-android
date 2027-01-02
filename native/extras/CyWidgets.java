@@ -627,6 +627,16 @@ final class CyWidgets {
         rv.setInt(id, "setMaxLines", (int) f[2]);
     }
 
+    /** Whether a label ("THE TIMES  ·  3H") stands whole on one line so many dp wide, its dot counted only when it has one; when it does not, the age is left off instead of being cut. */
+    private static boolean lineFits(Context c, CharSequence s, int wDp) {
+        android.util.DisplayMetrics dm = c.getResources().getDisplayMetrics();
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        p.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 12f, dm));
+        p.setLetterSpacing(0.1f);
+        return p.measureText(s.toString()) <= (wDp - 2) * dm.density;
+    }
+
     /** The height in dp of one line of small letters (a site's name) at the reader's own text size. */
     private static float kickH(Context c) {
         return 16f * c.getResources().getConfiguration().fontScale;
@@ -1054,7 +1064,7 @@ final class CyWidgets {
             JSONObject b1 = stories.get(1);
             String b1Src = b1.optString("src", "").trim().toUpperCase(Locale.getDefault());
             String b1Age = (upd || stale) ? "" : shortAge(b1.optLong("date", 0L));
-            String b1Kick = b1Age.length() > 0 ? (b1Src.length() > 0 ? b1Src + "  ·  " + b1Age : b1Age) : b1Src;
+            String b1Kick = b1Age.length() > 0 && (b1Src.length() == 0 || lineFits(c, dot(b1Src + "  ·  " + b1Age, b1, upd || stale), bw)) ? (b1Src.length() > 0 ? b1Src + "  ·  " + b1Age : b1Age) : b1Src;
             rv.setTextViewText(R.id.cy_wsp_b1_src, dot(b1Kick, b1, upd || stale));
             paint(c, rv, R.id.cy_wsp_b1_src, "setTextColor", th, T_ACC);
             paint(c, rv, R.id.cy_wsp_b1_head, "setTextColor", th, T_INK);
@@ -1069,7 +1079,7 @@ final class CyWidgets {
             JSONObject b2 = stories.get(2);
             String b2Src = b2.optString("src", "").trim().toUpperCase(Locale.getDefault());
             String b2Age = (upd || stale) ? "" : shortAge(b2.optLong("date", 0L));
-            String b2Kick = b2Age.length() > 0 ? (b2Src.length() > 0 ? b2Src + "  ·  " + b2Age : b2Age) : b2Src;
+            String b2Kick = b2Age.length() > 0 && (b2Src.length() == 0 || lineFits(c, dot(b2Src + "  ·  " + b2Age, b2, upd || stale), bw)) ? (b2Src.length() > 0 ? b2Src + "  ·  " + b2Age : b2Age) : b2Src;
             rv.setTextViewText(R.id.cy_wsp_b2_src, dot(b2Kick, b2, upd || stale));
             paint(c, rv, R.id.cy_wsp_b2_src, "setTextColor", th, T_ACC);
             paint(c, rv, R.id.cy_wsp_b2_head, "setTextColor", th, T_INK);
@@ -1204,7 +1214,10 @@ final class CyWidgets {
             int sites = o.optInt("n", 0);
             if (brk && sites >= 2) src = sites + " SITES";
             if (!stale && !upd && src.length() > 0) kick = kick + "  ·  " + src;
-            if (age.length() > 0) kick = kick + "  ·  " + age;
+            if (age.length() > 0) {
+                String whole = kick + "  ·  " + age; // the age only when the whole line fits; the picture or sun and the arrow stand beside it
+                if (lineFits(c, brk ? "  " + whole : dot(whole, o, stale || upd), (tw > 0 ? tw : 300) - 90)) kick = whole;
+            }
             if (brk) {
                 // a small red "Breaking" label, white letters
                 android.text.SpannableString bs = new android.text.SpannableString(" BREAKING " + kick.substring(8));
@@ -1238,6 +1251,10 @@ final class CyWidgets {
             } else {
                 pg.setViewVisibility(R.id.cy_wq_img, View.GONE);
                 pg.setViewVisibility(R.id.cy_wq_sun_box, View.VISIBLE);
+                if (th != null) { // the green square belongs to Cypress; the other themes print the sun in their own ink and paper
+                    tintBg(pg, R.id.cy_wq_sun_box, th, T_INK);
+                    paint(c, pg, R.id.cy_wq_sun, "setColorFilter", th, T_BG);
+                }
                 pg.setViewVisibility(R.id.cy_wq_bar, View.GONE);
             }
             head(c, pg, R.id.cy_wq_head, o.optString("title", ""), (tw > 0 ? tw : 300) - 98, 16.5f, 12f, 3, (tz > 0 ? tz : 64) - 10 - kickH(c));
@@ -1344,10 +1361,12 @@ final class CyWidgets {
         String src = next.optString("src", "").trim().toUpperCase(Locale.getDefault());
         rv.setViewVisibility(R.id.cy_wd_kick, hDp > 0 && hDp < 170 ? View.GONE : View.VISIBLE); // a short 4x2 keeps its room for the headline
         rv.setTextViewText(R.id.cy_wd_kick, src.length() > 0 ? "UP NEXT  ·  " + src : "UP NEXT");
-        rv.setTextViewText(R.id.cy_wd_head, next.optString("title", ""));
+        if (hDp > 0 && hDp < 170) // a short 4x2: smaller letters on two lines, as on the other widgets, not one line cut in a word
+            head(c, rv, R.id.cy_wd_head, next.optString("title", ""), (wDp > 0 ? wDp : 300) - 32, 18f, 14f, 2, hDp - 56f - 45f * c.getResources().getConfiguration().fontScale);
+        else rv.setTextViewText(R.id.cy_wd_head, next.optString("title", ""));
         int left = d.optInt("left", 0);
         // on a narrow widget the time left is what the reader needs; "Morning edition" in front of it cut it off
-        rv.setTextViewText(R.id.cy_wd_sub, (left > 0 && wDp > 0 && wDp < 300 ? "" : ed) + (left > 0 ? (wDp > 0 && wDp < 300 ? "" : "  ·  ") + (left >= 60 ? left / 60 + " hr" + (left % 60 > 0 ? " " + left % 60 + " min" : "") : left + " min") + " left" : ""));
+        rv.setTextViewText(R.id.cy_wd_sub, (left > 0 && wDp > 0 && wDp < 360 ? "" : ed) + (left > 0 ? (wDp > 0 && wDp < 360 ? "" : "  ·  ") + (left >= 60 ? left / 60 + " hr" + (left % 60 > 0 ? " " + left % 60 + " min" : "") : left + " min") + " left" : ""));
         rv.setViewVisibility(R.id.cy_wd_go, wDp > 0 && wDp < 220 ? View.GONE : View.VISIBLE);
         rv.setTextViewText(R.id.cy_wd_go, "Read next");
         PendingIntent open = CyExtras.openIntent(c, next.optString("link", ""), 601);
@@ -1362,8 +1381,10 @@ final class CyWidgets {
      * Draws the widgets the way a home screen would (the same RemoteViews, applied in this app) and returns them as JPEGs (base64),
      * so the device test can look at them. A widget that cannot be built or applied is reported as "<name>_error".
      */
-    static JSONObject probe(Context ctx) {
-        final Context c = ctx.getApplicationContext(); // like a home screen: plain Android views, not the app's own styled ones
+    static JSONObject probe(Context ctx, boolean night) {
+        android.content.res.Configuration cf = new android.content.res.Configuration(ctx.getResources().getConfiguration());
+        cf.uiMode = (cf.uiMode & ~android.content.res.Configuration.UI_MODE_NIGHT_MASK) | (night ? android.content.res.Configuration.UI_MODE_NIGHT_YES : android.content.res.Configuration.UI_MODE_NIGHT_NO);
+        final Context c = ctx.getApplicationContext().createConfigurationContext(cf); // like a home screen: plain Android views, not the app's own styled ones
         JSONObject out = new JSONObject();
         String[] names = {"top-4x3", "top-4x3-page3", "top-2x2", "headlines-4x3", "headlines-4x1", "headlines-2x2", "ticker", "daily-4x2", "listen-4x1", "daily-4x3"};
         int[][] sz = {{300, 226, 0}, {300, 226, 2}, {146, 146, 1}, {300, 226, 0}, {300, 120, 0}, {146, 146, 0}, {300, 64, 0}, {300, 146, 0}, {300, 64, 0}, {300, 226, 0}};

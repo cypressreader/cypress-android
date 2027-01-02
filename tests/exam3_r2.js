@@ -6,7 +6,7 @@ let p=await open(412,842);
 ck('a caption coded twice is read',await p.evaluate(()=>capT('Nasa&amp;amp;#39;s probe')==="Nasa's probe"),await p.evaluate(()=>capT('Nasa&amp;amp;#39;s probe')));
 ck('a joined word stays whole in a headline',await p.evaluate(()=>{const a={...Object.values(items).flat()[0],title:'A 9-year-old finds a map'};return /nowrap[^>]*>9-year-old</.test(card(a,0))}));
 await p.evaluate(()=>{S.sel='all';render()});await p.waitForTimeout(600);await p.evaluate(()=>document.querySelector('#tmore').click());await p.waitForTimeout(400);
-ck('the three dots open named choices',await p.evaluate(()=>{const d=document.querySelector('#tmm');return !!d&&d.open&&/Mark/.test(d.textContent)&&/Close/.test(d.textContent)}));await p.keyboard.press('Escape');await p.waitForTimeout(400);
+ck('the three dots open named choices',await p.evaluate(()=>{const d=document.querySelector('#tmm');return !!d&&d.open&&/Mark/.test(d.textContent)&&!!d.querySelector('[aria-label=Close]')}));await p.keyboard.press('Escape');await p.waitForTimeout(400);
 const n=await p.evaluate(async()=>{openTopic(Object.values(items).flat().find(a=>a.title).title.split(' ').find(w=>w.length>4)||'news');await new Promise(r=>setTimeout(r,700));const m=document.querySelector('.tmast .tm-s'),c=document.querySelector('.wmeta .nr-meta');return [m&&m.textContent,c&&c.textContent]});ck('a topic says its count once',!/\d stor(y|ies)/.test(n[1]||''),n);await p.close();
 /* sideways */
 p=await open(915,412);

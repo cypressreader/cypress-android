@@ -496,8 +496,9 @@ const WATCH = () => { if (!window.__lto) { window.__lt = []; try { window.__lto 
 
   await step('widgets', async s => {
     const out = {};
-    for (const t of ['halcyon', 'press', 'rosewood', 'eink']) {
-      const r = await page.evaluate(async t => { S.theme = t; applyTheme(); await new Promise(r => setTimeout(r, 600)); const x = CyX(), top = widgetList(), th = widgetTheme(), br = widgetBreaking(); /* show each new sign once: a saved lead, a new-story dot, a Breaking label */ if (top[0]) top[0].sv = true; if (top[1]) top[1].nw = true; if (br[0]) Object.assign(br[0], { brk: true, n: 4 }); await x.widgetUpdate({ headlines: top, breaking: br, edition: 'Morning edition', theme: th, daily: widgetDaily() }); return { n: top.length, pics: top.filter(a => a.img).length, theme: th, shown: document.documentElement.dataset.theme, p: await x.widgetProbe({}) } }, t);
+    /* each theme by day; then by night with a story that never has a photo, so the sun in its place is seen too (2 Jan 2027: a repair to it could only be read, not seen) */
+    for (const t of ['halcyon', 'press', 'rosewood', 'eink', 'dynamic', 'halcyon-night', 'press-night', 'rosewood-night', 'eink-night']) {
+      const r = await page.evaluate(async key => { const t = key.split('-')[0], night = key !== t; S.theme = t; applyTheme(); await new Promise(r => setTimeout(r, 600)); const x = CyX(), top = widgetList(), th = widgetTheme(), br = widgetBreaking(); /* show each new sign once: a saved lead, a new-story dot, a Breaking label */ if (top[0]) top[0].sv = true; if (top[1]) top[1].nw = true; if (br[0]) Object.assign(br[0], { brk: true, n: 4 }); if (night && br[0]) { br.unshift({ ...br[0], title: 'A story without a photo, to show the sun in its place', img: '', link: 'https://example.com/no-photo', brk: false, n: 0 }) } await x.widgetUpdate({ headlines: top, breaking: br, edition: 'Morning edition', theme: th, daily: widgetDaily() }); return { n: top.length, pics: top.filter(a => a.img).length, theme: th, shown: document.documentElement.dataset.theme, p: await x.widgetProbe({ night }) } }, t);
       out[t] = { stories: r.n, withPicture: r.pics, colors: r.theme, shown: r.shown, errors: {} };
       for (const [k, v] of Object.entries(r.p || {})) {
         if (/_error$/.test(k)) { out[t].errors[k] = v; continue }

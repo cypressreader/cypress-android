@@ -13,7 +13,7 @@ for(const sel of ['#grid .edc','.dcov .cvlead']){const r=await p.evaluate(s=>{co
 /* words on their own ground: the open panel on the cover, and a second story without a picture */
 const con=()=>p.evaluate(()=>{const L=c=>{const v=c.map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]},cv=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),px=(c,b)=>{cv.fillStyle=`rgb(${b})`;cv.fillRect(0,0,1,1);cv.fillStyle=c;cv.fillRect(0,0,1,1);return [...cv.getImageData(0,0,1,1).data].slice(0,3)},
   ground=e=>{const s=[];for(;e;e=e.parentElement)s.unshift(getComputedStyle(e).backgroundColor);return s.reduce((b,c)=>px(c,b),[255,255,255])},ct=(e,g)=>{const a=L(px(getComputedStyle(e).color,g)),b=L(g);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
-  return Math.min(...[...document.querySelectorAll('.dcov .dgp button,.dcov .dgp p')].filter(e=>e.offsetHeight).map(e=>ct(e,ground(e))))});
+  return Math.min(...[...document.querySelectorAll('#grid>.dgp button,#grid>.dgp p')].filter(e=>e.offsetHeight).map(e=>ct(e,ground(e))))});
 for(const th of ['halcyon','press','rosewood','eink']){await p.evaluate(th=>{S.theme=th;applyTheme();S.sel='today';render();const b=document.querySelector('[data-qpt]');if(b&&b.getAttribute('aria-expanded')!=='true')b.click()},th);await p.waitForTimeout(700);const c=await con();ck(th+': the open panel can be read',c>=3&&c<30,c)}
 /* a tab keeps its place; the open tab tapped again goes up */
 const tap=async k=>{await p.evaluate(k=>document.querySelector(`#tabs [data-tab="${k}"]`).click(),k);await p.waitForTimeout(700)},top=()=>p.evaluate(()=>document.querySelector('main').scrollTop);

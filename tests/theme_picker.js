@@ -18,7 +18,7 @@ let bad=0;const ck=(n,ok,x)=>{if(!ok){bad++;console.log('FAIL',n,x===undefined?'
   const uw=n=>{let x=(n+3)*7919,o='';for(let k=0;k<6;k++){o+=String.fromCharCode(97+x%26);x=Math.floor(x/26)+k*5+1}return o};
   S.feeds.slice(0,4).forEach((f,fi)=>{items[f.id]=Array.from({length:14},(_,i)=>({feedId:f.id,title:[0,1,2,3].map(k=>uw((fi*14+i)*4+k+40)).join(' '),link:'https://w.test/'+fi+'/'+i,date:now-(i*55+fi*9+30)*6e4,summary:'A standfirst.',img:'',html:'<p>'+'Body. '.repeat(40)+'</p>'}));state[f.id]='ok'});
   const d0=new Date();if(d0.getHours()<5)d0.setDate(d0.getDate()-1);const dn=Math.floor(Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate())/864e5);
-  const L=c=>{const m=String(c).match(/[\d.]+/g);if(!m)return null;return {l:(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255,a:m.length>3?+m[3]:1}};
+  const L=c=>{const m=String(c).match(/[\d.]+/g);if(!m)return null;const v=m.slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});/* WCAG's own luminance: the plain average called 5:1 2.2 */return {l:0.2126*v[0]+0.7152*v[1]+0.0722*v[2],a:m.length>3?+m[3]:1}};
   const bgOf=el=>{for(let e=el;e;e=e.parentElement){const q=L(getComputedStyle(e).backgroundColor);if(q&&q.a>.5)return q.l}return L(getComputedStyle(document.body).backgroundColor).l};
   const out={};for(const [th,sch] of [['typewriter','light'],['typewriter','dark'],['light','light'],['mono','light'],['sepia','light'],['dark','dark'],['rose','light'],['inkwash','light']]){
    S.theme=th;S.sch=sch;S.cvt={n:dn,t:'min',p:''};applyTheme(false);S.sel='today';render();await w(600);
