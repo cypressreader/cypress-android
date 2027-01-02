@@ -4,8 +4,8 @@ const fs=require('fs'),path=require('path'),{seed,mock,PW}=require('./mock2'),{A
 let bad=0;const ck=(n,ok,x)=>{console.log((ok?'ok   ':'FAIL ')+n+(ok?'':' -> '+x));if(!ok)bad++};
 const ISS=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/app/world-edition.json'),'utf8'));
 (async()=>{const b=await chromium.launch();
- const open=async(w,h)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:w<600}),p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await mock(p,{});
-  const d=JSON.parse(JSON.stringify(ISS));d.rev=new Date(Date.now()-36e5).toISOString();d.date=d.rev.slice(0,10);
+ const open=async(w,h,fix)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:w<600}),p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await mock(p,{});
+  const d=JSON.parse(JSON.stringify(ISS));d.rev=new Date(Date.now()-36e5).toISOString();d.date=d.rev.slice(0,10);if(fix)fix(d);
   await p.addInitScript(([s,d])=>{if(!localStorage.getItem('__k')){localStorage.setItem('__k','1');localStorage.setItem('folio',s);localStorage.setItem('we-ed',d)}},[JSON.stringify(seed(['Alpha','Bravo','Carol','Delta','Echoo'],{sel:'today'})),JSON.stringify(d)]);
   await p.route('**/we-art/**',r=>r.fulfill({contentType:'image/svg+xml',headers:{'access-control-allow-origin':'*'},body:'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="1200" height="900" fill="#467"/></svg>'}));await p.goto('file://'+APP);await p.waitForTimeout(3500);return p};
  const go=async(p,s)=>{await p.evaluate(s=>{S.sel=s;render()},s);await p.waitForTimeout(600)};
@@ -36,4 +36,9 @@ const ISS=JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/app/world-edit
   await go(p,'today');ck(N+'opened: the own cover is back',await kind(p)==='own',await kind(p));
   await p.evaluate(()=>{S.weCvS='';S.cover=false;S.sel='all';render();S.sel='today';render()});await p.waitForTimeout(500);ck(N+'covers switched off stay off',await kind(p)==='none',await kind(p));
   ck(N+'no errors',!p.errs.length,p.errs.join());await p.context().close()}
+ /* 2 Jan 2027: a cover story with a long headline and no picture pushed the button and the play bar off the first screen */
+ const LONG='Officials say more strikes are possible as the island’s government acknowledges producing military drones for its own defense';
+ for(const pic of [0,1])for(const n of [70,95,LONG.length])await Promise.all([[412,915],[412,820],[360,740],[884,1040]].map(async([w,h])=>{const p=await open(w,h,d=>{const c=e=>{const c=e.cover=e.cover||{},i=c.lead||[e.sections.findIndex(x=>x.stories.length),0],L=e.sections[i[0]].stories[i[1]];c.lead=i;c.mood=pic?'calm':'heavy';L.h=L.t=LONG.slice(0,n).trim();L.photo=null;c.photo=pic?{url:'https://cypressreader.com/app/we-art/x.jpg',credit:'Jane Doe, Wikimedia Commons',w:1600,h:1200,clear:['logo','text','child','body','grief','mugshot'],people:false}:null};Object.values(d.editions).forEach(c)}),N=w+'x'+h+', '+n+' letters, '+(pic?'picture':'no picture')+': ';
+  const m=await p.evaluate(()=>{const R=q=>{const e=document.querySelector(q);return e?e.getBoundingClientRect():{}},t=document.querySelector('#tabs'),vb=t&&t.offsetHeight?t.getBoundingClientRect().top:innerHeight;return {no:!!document.querySelector('.dct-we.wcv-no'),we:!!document.querySelector('.dct-we'),btn:Math.round(R('.wcv-b').bottom),bar:Math.round(R('#grid>.dgp').top),vb:Math.round(vb),new:Math.round(R('.wcv-new').bottom),m:Math.round(R('.wcv-m').top),fs:getComputedStyle(document.querySelector('.wcv-h')).fontSize}});
+  ck(N+'button and bar on the first screen',m.we&&m.no===!pic&&m.btn<=m.vb&&m.bar<m.vb&&m.m>=m.new,JSON.stringify(m));if(process.env.SHOT)await p.screenshot({path:process.env.SHOT+'/c-'+w+'x'+h+'-'+n+'-'+pic+'.png'});await p.context().close()}))
  await b.close();console.log(bad?bad+' FAIL(s)':'we_daily_cover: all good');process.exit(bad?1:0)})();
